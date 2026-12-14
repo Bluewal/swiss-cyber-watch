@@ -40,6 +40,11 @@ MAX_ITEMS = 3000
 LATEST_COUNT = 5
 CLUSTER_WINDOW_DAYS = 4
 CLUSTER_THRESHOLD = 0.5
+RARE_WORD_MAX = 8  # a word in at most this many stored titles is treated as a name
+GENERIC_WORDS = set("""
+cyberangriff cyberangriffe cyberattaque cyberattaques hackerangriff ransomware angriff attaque update suisse schweiz schweizer
+daten donnees datenabfluss datenleck kundendaten cyberkriminelle hacker betroffen folgen dienste services systeme
+""".split())
 
 UTC = dt.timezone.utc
 
@@ -135,6 +140,7 @@ class Rules:
 
         self.cyber = compile_all(raw["cyber"])
         self.swiss = compile_all(raw["swiss"])
+        self.foreign = compile_all(raw.get("foreign", []))
         # Order matters: the first category that matches wins.
         self.categories = [(name, compile_all(raw["categories"][name]))
                            for name in ("law", "incident", "advisory", "policy")]
@@ -148,6 +154,9 @@ class Rules:
 
     def is_swiss(self, text: str) -> bool:
         return self._any(self.swiss, fold(text))
+
+    def is_foreign(self, text: str) -> bool:
+        return self._any(self.foreign, fold(text))
 
     def category(self, text: str) -> str:
         folded = fold(text)
@@ -271,7 +280,11 @@ def collect_feed(source: dict, rules: Rules, now: dt.datetime, fetcher=fetch) ->
             published = now
         if published < oldest:
             continue
-        swiss = source["kind"] == "official" or rules.is_swiss(title)
+        category = rules.category(title)
+        # Swiss outlets report foreign incidents too, but rarely: their incident and law-enforcement
+        # stories count as Swiss-related even when the title names only the company.
+        swiss = (source["kind"] == "official" or rules.is_swiss(title)
+                 or (source.get("local", False) and category in ("incident", "law") and not rules.is_foreign(title)))
         items.append({
             "id": item_id(link),
             "title": title,
@@ -281,7 +294,7 @@ def collect_feed(source: dict, rules: Rules, now: dt.datetime, fetcher=fetch) ->
             "kind": source["kind"],
             "lang": source["lang"],
             "published": iso(published),
-            "category": rules.category(title),
+            "category": category,
             "swiss": swiss,
         })
     health["kept"] = len(items)
@@ -309,7 +322,12 @@ def merge(existing: list[dict], new: list[dict], now: dt.datetime) -> list[dict]
 
 
 def assign_clusters(items: list[dict]) -> None:
-    """Group near-identical headlines published within a few days (oldest first)."""
+    """Group stories about the same event (items sorted oldest first).
+
+    1. Near-identical headlines published within a few days share a cluster.
+    2. Incident headlines that share a rare word (usually the victim's name: 'Bedag',
+       'Abacus') within the same window are merged too, since outlets word them differently.
+    """
     window = dt.timedelta(days=CLUSTER_WINDOW_DAYS)
     heads: list[tuple[dt.datetime, set[str], str]] = []
     for item in items:
@@ -327,6 +345,37 @@ def assign_clusters(items: list[dict]) -> None:
         else:
             item["cluster"] = item["id"]
             heads.append((when, words, item["id"]))
+
+    # Pass 2: rare shared words among incidents.
+    df = Counter(w for item in items for w in tokens(item["title"]))
+    parent: dict[str, str] = {}
+
+    def find(x):
+        while parent.get(x, x) != x:
+            x = parent[x]
+        return x
+
+    def names(title: str) -> set[str]:
+        # Capitalised words only: names are, verbs ('greifen') are not. German nouns are capitalised
+        # too, but two different incidents rarely share a rare noun within a few days.
+        found = {fold(w) for w in re.findall(r"\b[A-ZÄÖÜÉÈ][\wÀ-ÿ-]{3,}", title)}
+        return {w for w in found if df[w] <= RARE_WORD_MAX and w not in GENERIC_WORDS}
+
+    incidents = [i for i in items if i["category"] == "incident"]
+    for a_idx, a in enumerate(incidents):
+        a_words = names(a["title"])
+        if not a_words:
+            continue
+        a_when = parse_iso(a["published"])
+        for b in incidents[a_idx + 1:]:
+            if parse_iso(b["published"]) - a_when > window:
+                break
+            if a_words & names(b["title"]):
+                ra, rb = find(a["cluster"]), find(b["cluster"])
+                if ra != rb:
+                    parent[rb] = ra
+    for item in items:
+        item["cluster"] = find(item["cluster"])
 
 
 # ---------------------------------------------------------------------------
@@ -346,7 +395,8 @@ def ransomware_aggregates(payload, now: dt.datetime) -> dict:
         if not isinstance(record, dict):
             continue
         when = None
-        for key in ("attackdate", "discovered", "published", "date"):
+        # When the claim was posted, not the attack date the group claims: the page counts posts.
+        for key in ("discovered", "published", "date", "attackdate"):
             when = parse_date(str(record.get(key) or ""))
             if when:
                 break
@@ -513,7 +563,22 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA) ->
         ransomware = load_json(data_dir / "stats.json", {}).get("ransomware")
     assert_no_victim_names(ransomware)
 
-    items = merge(load_json(data_dir / "items.json", []), new_items, now)
+    # Drop stored items from sources that were removed from sources.json (and re-check old ones
+    # against the current rules), so the counts always reflect the current configuration.
+    known = {s["id"]: s for s in sources["feeds"]}
+    existing = []
+    for item in load_json(data_dir / "items.json", []):
+        source = known.get(item.get("source"))
+        if not source:
+            continue
+        if source["scope"] != "security" and not rules.is_cyber(item["title"]):
+            continue
+        item["category"] = rules.category(item["title"])
+        item["swiss"] = (source["kind"] == "official" or rules.is_swiss(item["title"])
+                         or (source.get("local", False) and item["category"] in ("incident", "law")
+                             and not rules.is_foreign(item["title"])))
+        existing.append(item)
+    items = merge(existing, new_items, now)
     stats = build_stats(items, now)
     stats["ransomware"] = ransomware
 

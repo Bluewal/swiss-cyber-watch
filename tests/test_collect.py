@@ -71,11 +71,19 @@ class RuleTests(unittest.TestCase):
         self.assertEqual(RULES.category("Hacker in Genf verhaftet"), "law")
         self.assertEqual(RULES.category("L'OFCS met en garde contre un phishing"), "advisory")
         self.assertEqual(RULES.category("Bundesrat verabschiedet Cybersicherheitsverordnung"), "policy")
+        # Cases seen in real data
+        self.assertEqual(RULES.category("Cyberkriminelle greifen IT-Infrastruktur der Bedag an"), "incident")
+        self.assertEqual(RULES.category("Chocolatier Läderach meldet Abfluss von Kundendaten"), "incident")
+        self.assertEqual(RULES.category("Le Conseil fédéral va signer la Convention de l’ONU contre la cybercriminalité (update)"), "policy")
+        self.assertEqual(RULES.category("Gefälschte Amavita-E-Mails locken mit Rabatt"), "advisory")
+        self.assertNotEqual(RULES.category("La police enquête sur un nouveau processus"), "law")
 
     def test_swiss(self):
         self.assertTrue(RULES.is_swiss("Attaque contre une PME valaisanne à Sion"))
         self.assertTrue(RULES.is_swiss("Schweizer Firmen im Visier"))
         self.assertFalse(RULES.is_swiss("Microsoft patches Windows zero-day"))
+        self.assertFalse(RULES.is_swiss("Nouvelle version du logiciel, décision globale"))  # 'sion', 'bale' inside words
+        self.assertTrue(RULES.is_swiss("Mobiliar sperrt Kundenportal und App nach Cyberangriff"))
 
 
 class PipelineTests(unittest.TestCase):
@@ -87,6 +95,46 @@ class PipelineTests(unittest.TestCase):
         merged = collect.merge([], items, NOW)
         self.assertEqual(len({i["cluster"] for i in merged}), 1, "two headlines on the same attack should cluster")
         self.assertTrue(all(i["swiss"] for i in merged))
+
+    def test_local_incident_is_swiss(self):
+        feed = b"""<rss><channel><item><title>Cyberangriff legt Musterfirma lahm</title><link>https://e.ch/x</link></item>
+        <item><title>Microsoft warnt vor Zero-Day-L\xc3\xbccke</title><link>https://e.ch/y</link></item></channel></rss>"""
+        source = {"id": "t", "name": "T", "kind": "press", "lang": "de", "scope": "general", "local": True, "urls": ["u"]}
+        items, _ = collect.collect_feed(source, RULES, NOW, fetcher=lambda url: feed)
+        flags = {i["title"][:12]: i["swiss"] for i in items}
+        self.assertTrue(flags["Cyberangriff"])
+        self.assertFalse(flags["Microsoft wa"])
+
+    def test_foreign_incident_not_swiss(self):
+        feed = b"""<rss><channel><item><title>Russische Gruppen bekennen sich zum Cyberangriff auf Firmen in Europa</title><link>https://e.ch/z</link></item></channel></rss>"""
+        source = {"id": "t", "name": "T", "kind": "press", "lang": "de", "scope": "general", "local": True, "urls": ["u"]}
+        items, _ = collect.collect_feed(source, RULES, NOW, fetcher=lambda url: feed)
+        self.assertFalse(items[0]["swiss"])
+
+    def test_removed_source_is_purged(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            stale = [{"id": "old1", "title": "Cyberangriff auf X", "link": "https://e.ch/o", "source": "gone", "source_name": "Gone",
+                      "kind": "press", "lang": "de", "published": collect.iso(NOW), "category": "incident", "swiss": True,
+                      "first_seen": collect.iso(NOW), "cluster": "old1"}]
+            (out / "items.json").write_text(json.dumps(stale))
+            collect.run(NOW, lambda url: (_ for _ in ()).throw(collect.FeedError("offline")), out)
+            self.assertEqual(json.loads((out / "items.json").read_text()), [])
+
+    def test_incidents_cluster_on_shared_name(self):
+        def it(i, title, hours):
+            return {"id": f"i{i}", "title": title, "link": f"https://e.ch/{i}", "source": "t", "source_name": f"S{i}",
+                    "kind": "press", "lang": "de", "published": collect.iso(NOW - dt.timedelta(hours=hours)),
+                    "category": "incident", "swiss": True}
+        items = [it(1, "Cyberkriminelle greifen IT-Infrastruktur der Bedag an", 30),
+                 it(2, "Cyberangriff auf Bedag (Update)", 20),
+                 it(3, "Auch Bedag Informatik von Cyberangriff betroffen", 10),
+                 it(4, "Cyberangriff auf Abacus: Dienste bleiben offline", 5)]
+        merged = collect.merge([], items, NOW)
+        by_id = {i["id"]: i["cluster"] for i in merged}
+        self.assertEqual(by_id["i1"], by_id["i2"])
+        self.assertEqual(by_id["i1"], by_id["i3"])
+        self.assertNotEqual(by_id["i1"], by_id["i4"])
 
     def test_fallback_url(self):
         source = {"id": "t", "name": "Test", "kind": "press", "lang": "de", "scope": "security", "urls": ["bad", "good"]}
@@ -104,7 +152,7 @@ class PipelineTests(unittest.TestCase):
         dumped = json.dumps(agg)
         for record in RANSOM:
             self.assertNotIn(record["victim"], dumped)
-        self.assertEqual(agg["last30"], 2)
+        self.assertEqual(agg["last30"], 2)  # discovered date wins over attackdate
         self.assertEqual(agg["ytd"], 2)
         self.assertEqual(agg["top_groups_90d"][0]["count"], 1)
         self.assertEqual(agg["last30_prev_year"], 1)
