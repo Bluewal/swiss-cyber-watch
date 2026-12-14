@@ -1,0 +1,159 @@
+{
+  "_comment": "Each source lists one or more candidate URLs; the first one that returns a valid feed wins. 'verified' records whether the URL was confirmed by hand. 'scope': 'security' = every item is cyber-related, 'general' = items are kept only if they match the cyber keywords.",
+  "feeds": [
+    {
+      "id": "admin-ch",
+      "name": "Swiss Federal Administration",
+      "kind": "official",
+      "lang": "fr",
+      "scope": "general",
+      "verified": false,
+      "urls": [
+        "https://www.newsd.admin.ch/newsd/feeds/rss?lang=fr",
+        "https://www.admin.ch/gov/fr/accueil/documentation/communiques.rss"
+      ]
+    },
+    {
+      "id": "admin-ch-de",
+      "name": "Bundesverwaltung",
+      "kind": "official",
+      "lang": "de",
+      "scope": "general",
+      "verified": false,
+      "urls": [
+        "https://www.newsd.admin.ch/newsd/feeds/rss?lang=de"
+      ]
+    },
+    {
+      "id": "ictjournal",
+      "name": "ICTjournal",
+      "kind": "press",
+      "lang": "fr",
+      "scope": "general",
+      "verified": false,
+      "urls": [
+        "https://www.ictjournal.ch/rss.xml",
+        "https://www.ictjournal.ch/news/rss"
+      ]
+    },
+    {
+      "id": "rts",
+      "name": "RTS Info",
+      "kind": "press",
+      "lang": "fr",
+      "scope": "general",
+      "verified": false,
+      "urls": [
+        "https://www.rts.ch/info/?format=rss/news"
+      ]
+    },
+    {
+      "id": "letemps",
+      "name": "Le Temps",
+      "kind": "press",
+      "lang": "fr",
+      "scope": "general",
+      "verified": false,
+      "urls": [
+        "https://www.letemps.ch/articles.rss"
+      ]
+    },
+    {
+      "id": "inside-it",
+      "name": "Inside IT",
+      "kind": "press",
+      "lang": "de",
+      "scope": "general",
+      "verified": true,
+      "urls": [
+        "https://www.inside-it.ch/rss.xml"
+      ]
+    },
+    {
+      "id": "netzwoche",
+      "name": "Netzwoche",
+      "kind": "press",
+      "lang": "de",
+      "scope": "general",
+      "verified": true,
+      "urls": [
+        "https://www.netzwoche.ch/taxonomy/term/31/feed"
+      ]
+    },
+    {
+      "id": "itmagazine",
+      "name": "Swiss IT Magazine",
+      "kind": "press",
+      "lang": "de",
+      "scope": "general",
+      "verified": true,
+      "urls": [
+        "https://www.itmagazine.ch/rss/news.xml"
+      ]
+    },
+    {
+      "id": "swisscybersecurity",
+      "name": "Swisscybersecurity.net",
+      "kind": "press",
+      "lang": "de",
+      "scope": "security",
+      "verified": false,
+      "urls": [
+        "https://www.swisscybersecurity.net/rss.xml",
+        "https://www.swisscybersecurity.net/news/rss"
+      ]
+    },
+    {
+      "id": "srf",
+      "name": "SRF News",
+      "kind": "press",
+      "lang": "de",
+      "scope": "general",
+      "verified": false,
+      "urls": [
+        "https://www.srf.ch/news/bnf/rss/1646"
+      ]
+    },
+    {
+      "id": "nzz-tech",
+      "name": "NZZ Technologie",
+      "kind": "press",
+      "lang": "de",
+      "scope": "general",
+      "verified": false,
+      "urls": [
+        "https://www.nzz.ch/technologie.rss"
+      ]
+    },
+    {
+      "id": "switch-security",
+      "name": "SWITCH Security Blog",
+      "kind": "community",
+      "lang": "en",
+      "scope": "security",
+      "verified": false,
+      "urls": [
+        "https://securityblog.switch.ch/feed/"
+      ]
+    },
+    {
+      "id": "abuse-ch",
+      "name": "abuse.ch",
+      "kind": "community",
+      "lang": "en",
+      "scope": "security",
+      "verified": true,
+      "urls": [
+        "https://abuse.ch/rss/"
+      ]
+    }
+  ],
+  "ransomware": {
+    "id": "ransomware-live",
+    "name": "ransomware.live",
+    "enabled": true,
+    "country": "CH",
+    "url": "https://api.ransomware.live/v2/countryvictims/CH",
+    "attribution": "https://www.ransomware.live"
+  }
+}

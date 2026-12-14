@@ -1,0 +1,47 @@
+{
+  "_comment": "Regular expressions, matched against lower-case text with accents removed (é -> e, ü -> u). Edit freely; tests/test_collect.py checks a few known cases.",
+  "cyber": [
+    "cyber", "hacker", "\\bhack(?!athon)", "gehackt", "ransomware", "rancongiciel", "phishing", "hameconnage",
+    "malware", "logiciel malveillant", "schadsoftware", "trojan", "cheval de troie", "botnet", "ddos",
+    "spyware", "logiciel espion", "infostealer", "zero[- ]day", "\\bcve-\\d", "piratage", "pirate(?:e|s|es)?\\b(?! de la route)",
+    "datenleck", "datenabfluss", "datendiebstahl", "fuite de donnees", "data breach", "donnees (?:derobees|volees|piratees)",
+    "daten (?:gestohlen|erbeutet|abgeflossen)", "sicherheitslucke", "schwachstelle", "vulnerabilit", "faille (?:de securite|critique|informatique)",
+    "\\bbacs\\b", "\\bofcs\\b", "\\bncsc\\b", "cybersicherheit", "cybersecurite", "cybersecurity", "it-sicherheit", "securite informatique",
+    "online-betrug", "arnaque en ligne", "escroquerie en ligne", "betrugs-?mail", "smishing", "deepfake", "\\bdarknet\\b", "darkweb", "dark web",
+    "erpresser", "extorsion", "infiltr\\w* (?:informatique|reseau)", "kompromittiert"
+  ],
+  "categories": {
+    "law": [
+      "verhaftet", "festgenommen", "festnahme", "verurteilt", "anklage", "staatsanwaltschaft", "polizei",
+      "arrete", "arrestation", "interpelle", "condamne", "inculpe", "ministere public", "police", "proces",
+      "europol", "interpol", "fedpol", "\\bfbi\\b", "takedown", "zerschlagen", "demantele", "beschlagnahm", "saisi"
+    ],
+    "incident": [
+      "cyberattaque", "cyber-attaque", "attaque informatique", "piratage", "pirate", "victime d", "rancongiciel",
+      "ransomware-angriff", "cyberangriff", "hackerangriff", "hackerattacke", "gehackt", "angriff auf", "angegriffen",
+      "datenleck", "datendiebstahl", "datenabfluss", "fuite de donnees", "donnees (?:derobees|volees|piratees)",
+      "daten (?:gestohlen|erbeutet|abgeflossen)", "lahmgelegt", "paralys", "hit by", "attack on", "breach",
+      "erpress", "extorsion", "\\bleak", "ransomware attack", "systeme(?:s)? (?:hors service|bloque)", "ausfall nach"
+    ],
+    "advisory": [
+      "vulnerabilit", "faille", "sicherheitslucke", "schwachstelle", "\\bcve-\\d", "\\bpatch", "update", "mise a jour",
+      "warnt", "warnung", "met en garde", "mise en garde", "alerte", "achtung", "attention", "phishing", "smishing",
+      "betrug", "arnaque", "escroquer", "falsche", "faux", "fausses", "rapport", "bericht", "lagebild", "semestriel", "halbjahr"
+    ],
+    "policy": [
+      "conseil federal", "bundesrat", "\\bloi\\b", "gesetz", "ordonnance", "verordnung", "strateg", "parlement", "parlament",
+      "obligation de signaler", "meldepflicht", "consultation", "vernehmlassung", "postulat", "\\bmotion\\b", "confederation",
+      "regulier", "regulation", "regulierung", "budget", "armee", "\\bvbs\\b", "\\bddps\\b"
+    ]
+  },
+  "swiss": [
+    "suisse", "schweiz", "svizzera", "switzerland", "\\bswiss", "helveti", "confederation", "eidgenoss", "\\bbund(?:es)?\\b",
+    "romand", "tessin", "ticino",
+    "geneve", "genf", "vaud", "waadt", "lausanne", "valais", "wallis", "sion", "sitten", "brig", "fribourg", "freiburg",
+    "neuchatel", "neuenburg", "\\bjura\\b", "berne", "\\bbern\\b", "zurich", "basel", "bale", "luzern", "lucerne", "\\bzug\\b",
+    "zoug", "st\\. ?gallen", "saint-gall", "aargau", "argovie", "thurgau", "thurgovie", "solothurn", "soleure", "graubunden",
+    "grisons", "schaffhausen", "schaffhouse", "appenzell", "glarus", "glaris", "schwyz", "obwalden", "nidwalden", "\\buri\\b",
+    "winterthur", "lugano", "bienne", "biel", "martigny", "montreux", "yverdon", "\\bcff\\b", "\\bsbb\\b", "swisscom", "\\bpost\\b(?=.*schweiz)",
+    "la poste", "postfinance", "\\bubs\\b", "\\bepfl\\b", "\\beth\\b", "\\bfinma\\b", "\\bsnb\\b", "\\bbns\\b", "\\bahv\\b", "\\bavs\\b"
+  ]
+}
