@@ -137,11 +137,15 @@ function placeCounts(period) {
     const text = fold(c.items.map((i) => i.title).join(" "));
     for (const [name, re] of PLACE_RE) {
       if (!re.test(text)) continue;
-      const row = counts.get(name) || { stories: 0, incidents: 0 };
+      const row = counts.get(name) || { stories: 0, incidents: 0, last: null };
       row.stories++;
       if (c.latest.category === "incident") row.incidents++;
+      if (!row.last || c.newest.published > row.last.newest.published) row.last = c;
       counts.set(name, row);
     }
+  }
+  for (const row of counts.values()) {
+    row.fresh = Date.now() - Date.parse(row.last.newest.published) < 86400e3;
   }
   return counts;
 }
@@ -216,6 +220,32 @@ function renderMap(period) {
   });
 
   const counts = placeCounts(period);
+  let pings = 0;
+  const card = el("div", { class: "map-card", role: "status", "aria-live": "polite" });
+  card.hidden = true;
+  const showCard = (name, row, cx, cy, touch) => {
+    const lead = row.last.latest;
+    card.replaceChildren(
+      el("div", { class: "mc-head" }, el("b", { text: name }),
+        row.fresh ? el("span", { class: "mc-new", text: "new · 24 h" }) : null),
+      el("div", { class: "mc-counts" },
+        el("span", { text: `${row.stories} ${row.stories > 1 ? "stories" : "story"}` }),
+        el("span", { class: row.incidents ? "crit" : "", text: `${row.incidents} incident${row.incidents === 1 ? "" : "s"}` })),
+      el("div", { class: "mc-title", text: lead.title }),
+      el("div", { class: "mc-meta", text: `${lead.source_name} · ${ago(row.last.newest.published)}` }),
+      el("div", { class: "mc-hint", text: touch ? "tap again to see its stories" : "click to see its stories" }));
+    card.dataset.for = name;
+    card.hidden = false;
+    // Next to the point, flipped and clamped so the card stays inside the map on any width.
+    const bw = box.clientWidth, bh = box.clientHeight, cw = card.offsetWidth, ch = card.offsetHeight, gap = 14;
+    const px = (cx / W) * bw, py = (cy / H) * bh;
+    let left = px + gap, top = py + gap;
+    if (left + cw > bw) left = px - gap - cw;
+    if (top + ch > bh) top = py - gap - ch;
+    card.style.left = `${Math.max(0, Math.min(left, bw - cw))}px`;
+    card.style.top = `${Math.max(0, Math.min(top, bh - ch))}px`;
+  };
+  const hideCard = () => { card.hidden = true; delete card.dataset.for; };
   const list = $("places");
   list.replaceChildren();
   const ranked = [...counts.entries()].sort((a, b) => b[1].stories - a[1].stories);
@@ -225,17 +255,31 @@ function renderMap(period) {
     const cx = sx(lon * k), cy = sy(lat);
     const g = svg("g", { class: "city-g" + (state.place === name ? " active" : ""), role: "button", tabindex: "0",
       "aria-label": `${name}: show its stories`, "data-place": name });
-    g.addEventListener("click", () => selectPlace(state.place === name ? null : name));
+    // Touch has no hover: the first tap shows the card, a second tap on the same place filters.
+    let pointer = "mouse";
+    g.addEventListener("pointerdown", (e) => { pointer = e.pointerType; });
+    g.addEventListener("click", () => {
+      if (pointer === "touch" && card.dataset.for !== name) { showCard(name, row, cx, cy, true); return; }
+      hideCard();
+      selectPlace(state.place === name ? null : name);
+    });
     g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectPlace(state.place === name ? null : name); } });
+    g.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch") showCard(name, row, cx, cy, false); });
+    g.addEventListener("pointerleave", (e) => { if (e.pointerType !== "touch") hideCard(); });
+    // Keyboard focus only: a tap also focuses the place, and must not count as the first tap.
+    g.addEventListener("focus", () => { if (g.matches(":focus-visible")) showCard(name, row, cx, cy, false); });
+    g.addEventListener("blur", hideCard);
     const size = 3 + Math.min(6, Math.sqrt(row.stories) * 2);
+    if (row.fresh) {
+      const ping = svg("circle", { cx, cy, r: size + 2, class: "ping" + (row.incidents ? " inc" : "") });
+      ping.style.animationDelay = `${(pings++ % 5) * 0.7}s`;
+      g.append(ping);
+    }
     if (row.incidents) g.append(svg("circle", { cx, cy, r: size + 2, class: "ring" }));
     g.append(svg("circle", { cx, cy, r: size, class: "city" + (row.incidents ? " inc" : "") }));
     const label = svg("text", { x: cx + size + 4, y: cy + 3 });
     label.textContent = name;
     g.append(label);
-    const tip = svg("title");
-    tip.textContent = `${name}: ${row.stories} ${row.stories > 1 ? "stories" : "story"}, ${row.incidents} incident${row.incidents === 1 ? "" : "s"}`;
-    g.append(tip);
     root.append(g);
   }
   for (const [name, row] of ranked.slice(0, 10)) {
@@ -245,7 +289,9 @@ function renderMap(period) {
     list.append(el("li", { class: row.incidents ? "inc" : "" }, btn));
   }
   if (!ranked.length) list.append(el("li", {}, el("span", { text: "No place named yet" })));
-  box.replaceChildren(root);
+  box.replaceChildren(root, card);
+  box.onkeydown = (e) => { if (e.key === "Escape") hideCard(); };
+  box.onclick = (e) => { if (!e.target.closest(".city-g")) hideCard(); };
 }
 
 /* ---------------------------------------------------------------- ticker and sparklines */
