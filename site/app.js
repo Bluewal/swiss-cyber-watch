@@ -15,7 +15,7 @@ const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const INC_FIRST = 3, INC_ARTICLES = 2;
 const state = { days: 30, cat: "all", swiss: true, source: "", q: "", shown: PAGE, place: null, incOpen: false };
-let ITEMS = [], STATS = {}, META = {};
+let ITEMS = [], STATS = {}, META = {}, RADAR = null;
 
 const $ = (id) => document.getElementById(id);
 
@@ -442,16 +442,27 @@ function barChart(container, series, opts) {
   // series: [{label, values: [{key, value, color}]}] stacked
   container.replaceChildren();
   // Draw at the container's real width so axis text is never stretched.
-  const W = Math.max(280, Math.round(container.clientWidth || 600)), H = Math.round(container.clientHeight) || opts.height || 150, padL = 26, padB = 18, padT = 6;
-  const max = Math.max(4, ...series.map((s) => s.values.reduce((a, v) => a + v.value, 0)));
-  const nice = Math.ceil(max / 4) * 4;
+  const W = Math.max(280, Math.round(container.clientWidth || 600)), H = Math.round(container.clientHeight) || opts.height || 150, padL = opts.padL || 26, padB = 18, padT = 6;
+  const total = series.map((s) => s.values.reduce((a, v) => a + v.value, 0));
+  // Counts: whole steps, at least 4. Shares (opts.unit): a round step such as 0.25 or 0.5.
+  const step = opts.unit ? niceStep(Math.max(...total, 1e-6) / 4) : Math.ceil(Math.max(4, ...total) / 4);
+  const nice = step * 4;
   const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H });
   for (let i = 0; i <= 4; i++) {
     const y = padT + (H - padT - padB) * (1 - i / 4);
     root.append(svg("line", { x1: padL, x2: W, y1: y, y2: y, class: "gridline" }));
     const t = svg("text", { x: padL - 6, y: y + 3, "text-anchor": "end", class: "axis" });
-    t.textContent = String((nice / 4) * i);
+    t.textContent = opts.unit ? `${+(step * i).toFixed(2)}${opts.unit}` : String(step * i);
     root.append(t);
+  }
+  const overlay = [];
+  if (opts.baseline) {
+    // Reference level (e.g. the usual value), dashed across the chart over the bars, with a label.
+    const y = padT + (H - padT - padB) * (1 - Math.min(opts.baseline.value, nice) / nice);
+    overlay.push(svg("line", { x1: padL, x2: W, y1: y, y2: y, class: "baseline" }));
+    const t = svg("text", { x: W - 4, y: y - 5, "text-anchor": "end", class: "baseline-label" });
+    t.textContent = opts.baseline.label;
+    overlay.push(t);
   }
   const slot = (W - padL) / series.length, bw = Math.max(1, slot * 0.72);
   if (opts.partial) {
@@ -481,7 +492,7 @@ function barChart(container, series, opts) {
       const r = svg("rect", { x, y, width: bw, height: h, rx: 1.5, fill: v.color, class: "bar" });
       r.style.animationDelay = `${idx * 8}ms`;
       const tip = svg("title");
-      tip.textContent = `${s.label}: ${v.value} ${v.key}`;
+      tip.textContent = v.tip || `${s.label}: ${v.value} ${v.key}`;
       r.append(tip);
       root.append(r);
     }
@@ -491,7 +502,72 @@ function barChart(container, series, opts) {
       root.append(t);
     }
   });
+  overlay.forEach((n) => root.append(n));
   container.append(root);
+}
+
+function ordinal(n) {
+  const s = n % 100 >= 11 && n % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" })[n % 10] || "th";
+  return `${n}${s}`;
+}
+
+function niceStep(x) {
+  const p = 10 ** Math.floor(Math.log10(x)), m = x / p;
+  return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p;
+}
+
+/* Cloudflare Radar: Switzerland's share of the web attacks Cloudflare mitigated worldwide, per day.
+   A share of a total, not a count; the target is the billing country of the site under attack. */
+function renderRadar() {
+  const box = $("radar-chart"), sum = $("radar-sum");
+  const daily = (RADAR && RADAR.daily) || {};
+  const days = Object.keys(daily).sort();
+  if (!days.length) {
+    box.replaceChildren(el("p", { class: "empty", text: "No data yet." }));
+    sum.textContent = "";
+    return;
+  }
+  const last = days[days.length - 1];
+  // Usual level: the median over the whole stored history (up to 90 days). A day above twice that
+  // level is marked as unusual.
+  const shares = days.map((d) => daily[d].share).sort((a, b) => a - b);
+  const typical = shares[Math.floor(shares.length / 2)];
+  const unusual = (v) => typical > 0 && v > 2 * typical;
+  const series = [];
+  for (let i = state.days - 1; i >= 0; i--) {
+    const key = new Date(Date.parse(last) - i * 86400e3).toISOString().slice(0, 10);
+    const row = daily[key];
+    const share = row ? row.share : 0;
+    series.push({
+      key, label: shortDate(key), short: shortDate(key),
+      values: [{ key: "share", value: share, color: unusual(share) ? C.crit : C.blue,
+        tip: row ? `${shortDate(key)}: ${row.rank ? `rank ${row.rank}` : "not in the top 100"} · ${share.toFixed(2)} % of mitigated web attacks`
+                   + (unusual(share) ? ` · unusual (over twice the typical ${typical.toFixed(2)} %)` : "")
+                 : `${shortDate(key)}: no data` }],
+    });
+  }
+  barChart(box, series, { height: 190, labels: state.days === 7 ? 7 : 10, unit: " %", padL: 40,
+    baseline: { value: typical, label: "typical level" } });
+
+  // Average over the period, typical rank, and the period before when the history covers it.
+  const avg = (keys) => keys.reduce((a, k) => a + daily[k].share, 0) / keys.length;
+  const span = (from, n) => days.filter((d) => d <= from && Date.parse(from) - Date.parse(d) < n * 86400e3);
+  const now = span(last, state.days);
+  const before = span(new Date(Date.parse(last) - state.days * 86400e3).toISOString().slice(0, 10), state.days);
+  // The rank reads better than a share: it leads, the share follows.
+  const rankOf = (keys) => {
+    const r = keys.map((k) => daily[k].rank).filter(Boolean).sort((a, b) => a - b);
+    return r.length ? r[Math.floor(r.length / 2)] : null;
+  };
+  const rank = rankOf(now), rankBefore = rankOf(before);
+  const odd = now.filter((k) => unusual(daily[k].share)).length;
+  let text = rank ? `Usually the ${ordinal(rank)} most targeted country over the last ${state.days} days`
+                  : `Outside the top 100 targeted countries over the last ${state.days} days`;
+  text += ` (${avg(now).toFixed(2)} % of mitigated web attacks worldwide`;
+  if (before.length >= state.days * 0.8) text += `; previous ${state.days} days: ${rankBefore ? `${ordinal(rankBefore)}, ` : ""}${avg(before).toFixed(2)} %`;
+  text += "). ";
+  text += odd ? `${odd} unusual ${odd > 1 ? "days" : "day"} in red.` : "No unusual day.";
+  sum.textContent = text;
 }
 
 function renderDaily(period) {
@@ -611,7 +687,7 @@ function renderSources() {
     const status = s.ok ? el("span", { class: "ok", text: "working" }) : el("span", { class: "err", text: s.error === "disabled" ? "disabled" : "unreachable" });
     const name = s.url && s.kind !== "ransomware" ? link(s.url, s.name) : el("span", { text: s.name });
     body.append(el("tr", {}, el("td", {}, name), el("td", { text: s.kind }), el("td", {}, status),
-      el("td", { text: s.kind === "ransomware" ? "counts only" : String(kept30[s.id] || 0) })));
+      el("td", { text: s.kind === "ransomware" ? "counts only" : s.kind === "radar" ? "shares only" : String(kept30[s.id] || 0) })));
     if (s.kind !== "ransomware" && !select.querySelector(`option[value="${CSS.escape(s.id)}"]`)) {
       select.append(el("option", { value: s.id, text: s.name }));
     }
@@ -633,6 +709,7 @@ function render() {
   renderSparks(period);
   renderMap(period);
   renderIncidents(period);
+  renderRadar();
   renderDaily(period);
   renderFeed(period);
 }
@@ -657,8 +734,9 @@ async function init() {
   bind();
   boot();
   let placesData;
-  [ITEMS, STATS, META, placesData] = await Promise.all([
+  [ITEMS, STATS, META, placesData, RADAR] = await Promise.all([
     getJSON("data/items.json", []), getJSON("data/stats.json", {}), getJSON("data/meta.json", {}), getJSON("data/places.json", {}),
+    getJSON("data/radar.json", null),
   ]);
   setPlaces(placesData);
   state.place = placeFromHash();
@@ -678,7 +756,7 @@ async function init() {
     resize = setTimeout(() => {
       if (window.innerWidth === lastWidth) return;
       lastWidth = window.innerWidth;
-      renderRansomware(); renderDaily(inPeriod(ITEMS));
+      renderRansomware(); renderRadar(); renderDaily(inPeriod(ITEMS));
     }, 200);
   });
 }

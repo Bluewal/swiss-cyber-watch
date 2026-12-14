@@ -221,6 +221,44 @@ class PipelineTests(unittest.TestCase):
         s = collect.build_summary(items, {}, cfg, NOW)
         self.assertEqual((s["counts"]["stories"], s["counts"]["incidents"]), (1, 0))
 
+    def test_radar_day(self):
+        top = {"success": True, "result": {"top_0": [
+            {"targetCountryAlpha2": "US", "value": "56.5", "rank": 1},
+            {"targetCountryAlpha2": "CH", "targetCountryName": "Switzerland", "value": "0.522948", "rank": 17}]}}
+        self.assertEqual(collect.radar_day(top), {"share": 0.5229, "rank": 17})
+        self.assertEqual(collect.radar_day({"success": True, "result": {"top_0": []}}), {"share": 0.0, "rank": None})
+        with self.assertRaises(collect.FeedError):
+            collect.radar_day({"success": False, "errors": [{"message": "auth"}]})
+
+    def test_radar_backfill_then_refresh(self):
+        calls = []
+        def fetcher(url, token):
+            calls.append(url)
+            return json.dumps({"success": True, "result": {"top_0": [
+                {"targetCountryAlpha2": "CH", "value": "0.6", "rank": 16}]}}).encode()
+        radar, health = collect.collect_radar({}, NOW, "t", fetcher)
+        self.assertTrue(health["ok"])
+        self.assertEqual(len(calls), collect.RADAR_DAYS)
+        self.assertEqual(len(radar["daily"]), collect.RADAR_DAYS)
+        self.assertNotIn(NOW.date().isoformat(), radar["daily"], "today is not complete yet")
+        self.assertIn("dateStart=", calls[0])
+        calls.clear()
+        radar2, _ = collect.collect_radar(radar, NOW, "t", fetcher)
+        self.assertEqual(len(calls), collect.RADAR_SETTLE_DAYS, "only the last days are fetched again")
+        self.assertEqual(set(radar2), {"daily", "attribution"}, "aggregates only")
+
+    def test_radar_without_token_or_on_error_keeps_history(self):
+        day = (NOW.date() - dt.timedelta(days=5)).isoformat()
+        previous = {"daily": {day: {"share": 0.4, "rank": 20}, "2020-01-01": {"share": 1, "rank": 1}}}
+        radar, health = collect.collect_radar(previous, NOW, None)
+        self.assertEqual(health["error"], "no token")
+        self.assertEqual(list(radar["daily"]), [day], "older than 90 days is dropped")
+        def broken(url, token):
+            raise collect.FeedError("HTTP 403")
+        radar, health = collect.collect_radar(previous, NOW, "t", broken)
+        self.assertFalse(health["ok"])
+        self.assertEqual(radar["daily"][day]["share"], 0.4)
+
     def test_corrections(self):
         items = [{"link": "https://e.ch/1", "category": "incident", "swiss": True},
                  {"link": "https://e.ch/2", "category": "incident", "swiss": True},
