@@ -22,10 +22,13 @@ Live at **https://watch.lucienpannatier.ch** · made by Lucien Pannatier ([@Blue
 ## How it runs
 
 ```
-GitHub Actions (every 2 h) ──► collector/collect.py ──► site/data/*.json ──► commit if changed ──► Cloudflare Pages
+GitHub Actions (every 2 h) ──► collector/collect.py ──► site/data/*.json
+                                                           │ changed?
+                                                           ├─► commit to the repo (history)
+                                                           └─► wrangler pages deploy (Direct Upload)
 ```
 
-A run that finds nothing new creates no commit, so it costs no Cloudflare Pages build (the free plan allows 500 builds a month per account).
+The Cloudflare Pages project is **not** connected to this repository: the workflow uploads the `site` folder itself, and only when the data changed (or on a manual run, or when the page code changes). So data commits trigger no Git build, and the account's monthly build quota stays free for other sites.
 
 `site/data/latest.json` holds the five most recent Swiss stories for the widget on [lucienpannatier.ch](https://lucienpannatier.ch). It is the only file served with a CORS header, for that origin only.
 
@@ -37,12 +40,14 @@ python3 collector/collect.py            # fetch the feeds, write site/data/
 python3 -m http.server -d site 8000     # open http://localhost:8000
 ```
 
-## Cloudflare Pages settings
+## Deployment setup
 
-- Framework preset: none
-- Build command: *(empty)*
-- Build output directory: `site`
-- Custom domain: `watch.lucienpannatier.ch`
+1. **Cloudflare API token**: My Profile → API Tokens → Create Token → Custom token, with the single permission *Account → Cloudflare Pages → Edit*, limited to your account. Optionally restrict it to GitHub's IP ranges and give it an expiry date.
+2. **GitHub environment**: Settings → Environments → New environment `cloudflare`. Deployment branches: `main` only. Add the secret `CLOUDFLARE_API_TOKEN` and the variable `CLOUDFLARE_ACCOUNT_ID`.
+3. **First deploy**: Actions → *Collect and deploy* → Run workflow. It creates the Pages project `swiss-cyber-watch` if needed.
+4. **Domain**: in Cloudflare, Workers & Pages → `swiss-cyber-watch` → Custom domains → `watch.lucienpannatier.ch`.
+
+Wrangler is pinned in the workflow (`WRANGLER_VERSION`); the checkout action is pinned by commit SHA.
 
 ## Adding or fixing a source
 
