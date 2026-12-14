@@ -1,0 +1,539 @@
+#!/usr/bin/env python3
+"""Swiss Cyber Watch collector.
+
+Fetches the feeds listed in sources.json, keeps cyber-related items,
+classifies them, groups near-duplicate stories and writes the static
+JSON files the dashboard reads (site/data/*.json).
+
+Standard library only, on purpose: nothing to install, nothing to audit
+beyond this file.
+
+Ransomware data is reduced to aggregate counts before anything is written.
+No victim name ever reaches the output files or the repository.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import email.utils
+import hashlib
+import html
+import json
+import re
+import sys
+import unicodedata
+import urllib.error
+import urllib.request
+import xml.etree.ElementTree as ET
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+COLLECTOR = ROOT / "collector"
+DATA = ROOT / "site" / "data"
+
+USER_AGENT = "swiss-cyber-watch/1.0 (+https://watch.lucienpannatier.ch; RSS reader)"
+TIMEOUT = 20
+MAX_BYTES = 5 * 1024 * 1024
+KEEP_DAYS = 120
+MAX_ITEMS = 3000
+LATEST_COUNT = 5
+CLUSTER_WINDOW_DAYS = 4
+CLUSTER_THRESHOLD = 0.5
+
+UTC = dt.timezone.utc
+
+STOPWORDS = set("""
+le la les un une des de du d l et ou en au aux a pour par sur dans avec sans est sont ete qui que quoi
+der die das ein eine einer eines und oder im in am an auf fur mit von zu zum zur ist sind wird werden bei nach
+the a an of to in on for and or is are was be by with from at as its it this that
+""".split())
+
+
+# ---------------------------------------------------------------------------
+# Text helpers
+# ---------------------------------------------------------------------------
+
+def fold(text: str) -> str:
+    """Lower-case and strip accents, so 'Sécurité' and 'securite' match."""
+    text = unicodedata.normalize("NFKD", text)
+    text = "".join(c for c in text if not unicodedata.combining(c))
+    return text.lower()
+
+
+TAG_RE = re.compile(r"<[^>]+>")
+SPACE_RE = re.compile(r"\s+")
+
+
+def clean_text(text: str | None, limit: int = 300) -> str:
+    if not text:
+        return ""
+    text = html.unescape(TAG_RE.sub(" ", text))
+    text = SPACE_RE.sub(" ", text).strip()
+    return text[:limit]
+
+
+def safe_link(link: str | None) -> str | None:
+    if not link:
+        return None
+    link = link.strip()
+    if not re.match(r"^https?://[^\s<>\"']+$", link, re.I):
+        return None
+    return link
+
+
+def tokens(title: str) -> set[str]:
+    words = re.findall(r"[a-z0-9]+", fold(title))
+    return {w for w in words if len(w) > 2 and w not in STOPWORDS}
+
+
+def jaccard(a: set[str], b: set[str]) -> float:
+    if not a or not b:
+        return 0.0
+    return len(a & b) / len(a | b)
+
+
+def iso(ts: dt.datetime) -> str:
+    return ts.astimezone(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def parse_iso(value: str) -> dt.datetime:
+    return dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
+def parse_date(value: str | None) -> dt.datetime | None:
+    if not value:
+        return None
+    value = value.strip()
+    try:
+        parsed = email.utils.parsedate_to_datetime(value)
+        if parsed is not None:
+            return parsed if parsed.tzinfo else parsed.replace(tzinfo=UTC)
+    except (TypeError, ValueError, IndexError):
+        pass
+    try:
+        parsed = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return parsed if parsed.tzinfo else parsed.replace(tzinfo=UTC)
+    except ValueError:
+        pass
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M:%S.%f", "%Y-%m-%d"):
+        try:
+            return dt.datetime.strptime(value, fmt).replace(tzinfo=UTC)
+        except ValueError:
+            continue
+    return None
+
+
+# ---------------------------------------------------------------------------
+# Rules
+# ---------------------------------------------------------------------------
+
+class Rules:
+    def __init__(self, raw: dict):
+        def compile_all(patterns):
+            return [re.compile(p) for p in patterns]
+
+        self.cyber = compile_all(raw["cyber"])
+        self.swiss = compile_all(raw["swiss"])
+        # Order matters: the first category that matches wins.
+        self.categories = [(name, compile_all(raw["categories"][name]))
+                           for name in ("law", "incident", "advisory", "policy")]
+
+    @staticmethod
+    def _any(patterns, text: str) -> bool:
+        return any(p.search(text) for p in patterns)
+
+    def is_cyber(self, text: str) -> bool:
+        return self._any(self.cyber, fold(text))
+
+    def is_swiss(self, text: str) -> bool:
+        return self._any(self.swiss, fold(text))
+
+    def category(self, text: str) -> str:
+        folded = fold(text)
+        for name, patterns in self.categories:
+            if self._any(patterns, folded):
+                return name
+        return "other"
+
+
+# ---------------------------------------------------------------------------
+# Fetching and parsing
+# ---------------------------------------------------------------------------
+
+class FeedError(Exception):
+    pass
+
+
+def fetch(url: str) -> bytes:
+    request = urllib.request.Request(url, headers={
+        "User-Agent": USER_AGENT,
+        "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, application/json;q=0.9, */*;q=0.5",
+    })
+    try:
+        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+            data = response.read(MAX_BYTES + 1)
+    except urllib.error.HTTPError as exc:
+        raise FeedError(f"HTTP {exc.code}") from None
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        raise FeedError(type(exc).__name__) from None
+    if len(data) > MAX_BYTES:
+        raise FeedError("response too large")
+    return data
+
+
+def local(tag: str) -> str:
+    return tag.rsplit("}", 1)[-1].lower()
+
+
+def child_text(node: ET.Element, *names: str) -> str | None:
+    for child in node:
+        if local(child.tag) in names and (child.text or "").strip():
+            return child.text
+    return None
+
+
+def atom_link(node: ET.Element) -> str | None:
+    fallback = None
+    for child in node:
+        if local(child.tag) != "link":
+            continue
+        href = child.get("href")
+        if href and child.get("rel", "alternate") == "alternate":
+            return href
+        fallback = fallback or href or (child.text or None)
+    return fallback
+
+
+def parse_feed(data: bytes) -> list[dict]:
+    """Return raw entries {title, link, date} from RSS 2.0, RSS 1.0 or Atom."""
+    if b"<!ENTITY" in data[:4096].upper() or b"<!ENTITY" in data.upper():
+        raise FeedError("entity declarations refused")
+    try:
+        root = ET.fromstring(data)
+    except ET.ParseError:
+        raise FeedError("not valid XML") from None
+
+    entries = []
+    for node in root.iter():
+        name = local(node.tag)
+        if name not in ("item", "entry"):
+            continue
+        title = child_text(node, "title")
+        link = child_text(node, "link") if name == "item" else atom_link(node)
+        if name == "item" and not link:
+            link = atom_link(node) or child_text(node, "guid")
+        date = child_text(node, "pubdate", "date", "published", "updated", "issued")
+        entries.append({"title": title, "link": link, "date": date})
+    if not entries and local(root.tag) not in ("rss", "feed", "rdf"):
+        raise FeedError("not a feed")
+    return entries
+
+
+# ---------------------------------------------------------------------------
+# Collection
+# ---------------------------------------------------------------------------
+
+def item_id(link: str) -> str:
+    return hashlib.sha1(link.encode("utf-8")).hexdigest()[:16]
+
+
+def collect_feed(source: dict, rules: Rules, now: dt.datetime, fetcher=fetch) -> tuple[list[dict], dict]:
+    health = {"id": source["id"], "name": source["name"], "kind": source["kind"],
+              "verified": source.get("verified", False), "ok": False, "url": None,
+              "entries": 0, "kept": 0, "error": None}
+    errors = []
+    entries = None
+    for url in source["urls"]:
+        try:
+            entries = parse_feed(fetcher(url))
+            health["url"] = url
+            break
+        except FeedError as exc:
+            errors.append(f"{url}: {exc}")
+    if entries is None:
+        health["error"] = "; ".join(errors)[:500]
+        return [], health
+
+    health["ok"] = True
+    health["entries"] = len(entries)
+    oldest = now - dt.timedelta(days=KEEP_DAYS)
+    items = []
+    for entry in entries:
+        title = clean_text(entry["title"])
+        link = safe_link(entry["link"])
+        if not title or not link:
+            continue
+        if source["scope"] != "security" and not rules.is_cyber(title):
+            continue
+        published = parse_date(entry["date"]) or now
+        if published > now + dt.timedelta(days=1):
+            published = now
+        if published < oldest:
+            continue
+        swiss = source["kind"] == "official" or rules.is_swiss(title)
+        items.append({
+            "id": item_id(link),
+            "title": title,
+            "link": link,
+            "source": source["id"],
+            "source_name": source["name"],
+            "kind": source["kind"],
+            "lang": source["lang"],
+            "published": iso(published),
+            "category": rules.category(title),
+            "swiss": swiss,
+        })
+    health["kept"] = len(items)
+    return items, health
+
+
+def merge(existing: list[dict], new: list[dict], now: dt.datetime) -> list[dict]:
+    """Add new items, keep first_seen, drop expired ones, assign story clusters."""
+    by_id = {item["id"]: item for item in existing}
+    for item in new:
+        if item["id"] in by_id:
+            old = by_id[item["id"]]
+            # Keep history fields; refresh what the feed may have corrected.
+            old.update({k: item[k] for k in ("title", "category", "swiss")})
+            continue
+        item["first_seen"] = iso(now)
+        by_id[item["id"]] = item
+
+    oldest = now - dt.timedelta(days=KEEP_DAYS)
+    items = [i for i in by_id.values() if parse_iso(i["published"]) >= oldest]
+    items.sort(key=lambda i: (i["published"], i["id"]))
+    assign_clusters(items)
+    items.sort(key=lambda i: (i["published"], i["id"]), reverse=True)
+    return items[:MAX_ITEMS]
+
+
+def assign_clusters(items: list[dict]) -> None:
+    """Group near-identical headlines published within a few days (oldest first)."""
+    window = dt.timedelta(days=CLUSTER_WINDOW_DAYS)
+    heads: list[tuple[dt.datetime, set[str], str]] = []
+    for item in items:
+        when = parse_iso(item["published"])
+        words = tokens(item["title"])
+        best, best_score = None, 0.0
+        for head_when, head_words, cluster in heads:
+            if abs(when - head_when) > window:
+                continue
+            score = jaccard(words, head_words)
+            if score > best_score:
+                best, best_score = cluster, score
+        if best and best_score >= CLUSTER_THRESHOLD:
+            item["cluster"] = best
+        else:
+            item["cluster"] = item["id"]
+            heads.append((when, words, item["id"]))
+
+
+# ---------------------------------------------------------------------------
+# Ransomware aggregates (no names, ever)
+# ---------------------------------------------------------------------------
+
+def ransomware_aggregates(payload, now: dt.datetime) -> dict:
+    """Reduce a ransomware.live response to counts. Victim names are discarded."""
+    records = payload
+    if isinstance(payload, dict):
+        records = payload.get("victims") or payload.get("data") or payload.get("results") or []
+    if not isinstance(records, list):
+        raise FeedError("unexpected ransomware payload")
+
+    dates, groups, sectors = [], Counter(), Counter()
+    for record in records:
+        if not isinstance(record, dict):
+            continue
+        when = None
+        for key in ("attackdate", "discovered", "published", "date"):
+            when = parse_date(str(record.get(key) or ""))
+            if when:
+                break
+        if not when or when > now + dt.timedelta(days=1):
+            continue
+        dates.append(when)
+        if now - when <= dt.timedelta(days=90):
+            group = str(record.get("group") or record.get("group_name") or "unknown").strip()[:40]
+            sector = str(record.get("activity") or record.get("sector") or "").strip()[:40]
+            groups[group or "unknown"] += 1
+            if sector and sector.lower() not in ("not found", "unknown", "n/a"):
+                sectors[sector] += 1
+
+    def between(start, end):
+        return sum(1 for d in dates if start <= d < end)
+
+    last30 = between(now - dt.timedelta(days=30), now + dt.timedelta(days=1))
+    year_ago = now - dt.timedelta(days=365)
+    prev30 = between(year_ago - dt.timedelta(days=30), year_ago)
+    jan1 = dt.datetime(now.year, 1, 1, tzinfo=UTC)
+    ytd = between(jan1, now + dt.timedelta(days=1))
+    jan1_prev = dt.datetime(now.year - 1, 1, 1, tzinfo=UTC)
+    try:
+        same_day_prev = now.replace(year=now.year - 1)
+    except ValueError:  # 29 February
+        same_day_prev = now.replace(year=now.year - 1, day=28)
+    ytd_prev = between(jan1_prev, same_day_prev)
+
+    daily = Counter(d.date().isoformat() for d in dates if now - d <= dt.timedelta(days=90))
+    weeks = []
+    for w in range(12, -1, -1):
+        start = (now - dt.timedelta(days=now.weekday(), weeks=w)).replace(hour=0, minute=0, second=0, microsecond=0)
+        weeks.append({"week": start.date().isoformat(), "count": between(start, start + dt.timedelta(days=7))})
+
+    return {
+        "last30": last30,
+        "last30_prev_year": prev30,
+        "ytd": ytd,
+        "ytd_prev_year": ytd_prev,
+        "weekly": weeks,
+        "daily90": dict(sorted(daily.items())),
+        "top_groups_90d": [{"name": g, "count": c} for g, c in groups.most_common(8)],
+        "top_sectors_90d": [{"name": s, "count": c} for s, c in sectors.most_common(6)],
+    }
+
+
+def collect_ransomware(config: dict, now: dt.datetime, fetcher=fetch) -> tuple[dict | None, dict]:
+    health = {"id": config["id"], "name": config["name"], "kind": "ransomware",
+              "verified": True, "ok": False, "url": config["url"], "entries": 0, "kept": 0, "error": None}
+    if not config.get("enabled"):
+        health["error"] = "disabled"
+        return None, health
+    try:
+        payload = json.loads(fetcher(config["url"]).decode("utf-8"))
+        aggregates = ransomware_aggregates(payload, now)
+    except (FeedError, ValueError, UnicodeDecodeError) as exc:
+        health["error"] = str(exc)[:300] or type(exc).__name__
+        return None, health
+    health["ok"] = True
+    health["entries"] = aggregates["ytd"]
+    aggregates["attribution"] = config["attribution"]
+    return aggregates, health
+
+
+# ---------------------------------------------------------------------------
+# Outputs
+# ---------------------------------------------------------------------------
+
+CATEGORIES = ("incident", "law", "advisory", "policy", "other")
+
+
+def build_stats(items: list[dict], now: dt.datetime) -> dict:
+    def window(days):
+        start = now - dt.timedelta(days=days)
+        return [i for i in items if parse_iso(i["published"]) >= start]
+
+    windows = {}
+    for days in (7, 30, 90):
+        subset = window(days)
+        stories = {i["cluster"] for i in subset}
+        windows[str(days)] = {
+            "items": len(subset),
+            "stories": len(stories),
+            "swiss_stories": len({i["cluster"] for i in subset if i["swiss"]}),
+            "incident_stories": len({i["cluster"] for i in subset if i["category"] == "incident"}),
+            "official": sum(1 for i in subset if i["kind"] == "official"),
+            "by_category": {c: len({i["cluster"] for i in subset if i["category"] == c}) for c in CATEGORIES},
+        }
+
+    daily = defaultdict(lambda: {"incident": 0, "other": 0})
+    seen = set()
+    for item in sorted(window(90), key=lambda i: i["published"]):
+        if item["cluster"] in seen:
+            continue
+        seen.add(item["cluster"])
+        day = item["published"][:10]
+        daily[day]["incident" if item["category"] == "incident" else "other"] += 1
+    days = []
+    for offset in range(89, -1, -1):
+        day = (now - dt.timedelta(days=offset)).date().isoformat()
+        days.append({"day": day, **daily.get(day, {"incident": 0, "other": 0})})
+
+    return {"windows": windows, "daily": days}
+
+
+def build_latest(items: list[dict]) -> list[dict]:
+    """A few recent, Swiss-related stories for the homepage widget. Never ransomware claims."""
+    picked, clusters = [], set()
+    for item in items:
+        if item["cluster"] in clusters:
+            continue
+        if not item["swiss"] or item["category"] == "other":
+            continue
+        clusters.add(item["cluster"])
+        picked.append({k: item[k] for k in ("title", "link", "source_name", "lang", "published", "category")})
+        if len(picked) == LATEST_COUNT:
+            break
+    return picked
+
+
+def write_json(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(data, ensure_ascii=False, indent=1, sort_keys=False) + "\n"
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    tmp.replace(path)
+
+
+def load_json(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        return default
+
+
+def assert_no_victim_names(ransomware: dict | None) -> None:
+    """Belt and braces: the ransomware block may only hold counts and group/sector labels."""
+    if not ransomware:
+        return
+    allowed = {"last30", "last30_prev_year", "ytd", "ytd_prev_year", "weekly", "daily90",
+               "top_groups_90d", "top_sectors_90d", "attribution"}
+    extra = set(ransomware) - allowed
+    if extra:
+        raise SystemExit(f"refusing to write unexpected ransomware fields: {sorted(extra)}")
+
+
+def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA) -> int:
+    now = now or dt.datetime.now(UTC)
+    sources = load_json(COLLECTOR / "sources.json", None)
+    rules = Rules(load_json(COLLECTOR / "keywords.json", None))
+
+    new_items, health = [], []
+    for source in sources["feeds"]:
+        items, status = collect_feed(source, rules, now, fetcher)
+        new_items.extend(items)
+        health.append(status)
+        print(f"[{'ok ' if status['ok'] else 'ERR'}] {source['id']}: {status['kept']}/{status['entries']} kept"
+              + (f" - {status['error']}" if status["error"] else ""), file=sys.stderr)
+
+    ransomware, status = collect_ransomware(sources["ransomware"], now, fetcher)
+    health.append(status)
+    print(f"[{'ok ' if status['ok'] else 'ERR'}] ransomware: " + (status["error"] or "aggregates only"), file=sys.stderr)
+    if ransomware is None:  # keep the last good aggregates rather than showing nothing
+        ransomware = load_json(data_dir / "stats.json", {}).get("ransomware")
+    assert_no_victim_names(ransomware)
+
+    items = merge(load_json(data_dir / "items.json", []), new_items, now)
+    stats = build_stats(items, now)
+    stats["ransomware"] = ransomware
+
+    write_json(data_dir / "items.json", items)
+    write_json(data_dir / "stats.json", stats)
+    # No timestamp here on purpose: an unchanged file means no commit and no Pages build.
+    write_json(data_dir / "latest.json", {"items": build_latest(items),
+                                          "dashboard": "https://watch.lucienpannatier.ch"})
+    write_json(data_dir / "meta.json", {"generated": iso(now), "sources": health})
+
+    working = sum(1 for h in health if h["ok"])
+    print(f"{len(items)} items stored, {working}/{len(health)} sources working", file=sys.stderr)
+    return 0 if working else 1
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.parse_args()
+    return run()
+
+
+if __name__ == "__main__":
+    sys.exit(main())
