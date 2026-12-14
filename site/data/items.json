@@ -224,6 +224,20 @@
   "cluster": "614b6cba1b8a91f7"
  },
  {
+  "id": "5eda45e681719b53",
+  "title": "Swiss energy firms join forces to tackle cyber threats",
+  "link": "https://www.swissinfo.ch/eng/energy-transition/swiss-energy-firms-join-forces-to-tackle-cyber-threats/92531752",
+  "source": "swissinfo",
+  "source_name": "Swissinfo",
+  "kind": "press",
+  "lang": "en",
+  "published": "2026-12-12T11:35:47Z",
+  "category": "other",
+  "swiss": true,
+  "first_seen": "2026-12-14T12:05:46Z",
+  "cluster": "5eda45e681719b53"
+ },
+ {
   "id": "5d03a83ef47f3833",
   "title": "Hiver, cyberattaques, guerre: êtes-vous prêt en cas de crise?",
   "link": "https://www.20min.ch/fr/story/faites-le-test-hiver-cyberattaques-guerre-etes-vous-pret-en-cas-de-crise-103680738",
@@ -558,6 +572,20 @@
   "swiss": false,
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "6dc0bc54d8af8a19"
+ },
+ {
+  "id": "6fa76b776ee1d873",
+  "title": "Nestle confirms cyberattack after hackers demand $80 million",
+  "link": "https://www.thelocal.ch/20261210/nestle-confirms-cyberattack-after-hackers-demand-80-million",
+  "source": "thelocal",
+  "source_name": "The Local Switzerland",
+  "kind": "press",
+  "lang": "en",
+  "published": "2026-12-10T13:39:42Z",
+  "category": "other",
+  "swiss": true,
+  "first_seen": "2026-12-14T12:05:46Z",
+  "cluster": "a245b41b9055b89f"
  },
  {
   "id": "6354878cc46cfeb8",
