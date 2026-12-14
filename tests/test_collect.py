@@ -198,6 +198,19 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(collect.lead_item([it("de", 1), it("en", 5)])["lang"], "en")
         self.assertEqual(collect.lead_item([it("de", 1), it("de", 5)])["title"], "de")
 
+    def test_summary_places_and_map(self):
+        cfg = json.loads((collect.ROOT / "site" / "data" / "places.json").read_text(encoding="utf-8"))
+        def it(i, title, cat):
+            return {"id": f"s{i}", "title": title, "link": f"https://e.ch/s{i}", "source": "t", "source_name": "S", "kind": "press",
+                    "lang": "de", "published": collect.iso(NOW - dt.timedelta(days=1)), "category": cat, "swiss": True, "cluster": f"s{i}"}
+        items = [it(1, "Cyberangriff auf Bedag", "incident"), it(2, "Neue Version von Software XY", "other")]
+        s = collect.build_summary(items, {"ransomware": {"last30": 7}}, cfg, NOW)
+        names = {p["name"]: p for p in s["map"]["places"]}
+        self.assertEqual(names["Bern"]["incidents"], 1)
+        self.assertNotIn("Sion", names, "'version' must not match Sion")
+        self.assertGreater(len(s["map"]["dots"]), 300)
+        self.assertEqual(s["ransomware_30d"], 7)
+
     def test_corrections(self):
         items = [{"link": "https://e.ch/1", "category": "incident", "swiss": True},
                  {"link": "https://e.ch/2", "category": "incident", "swiss": True},
@@ -250,6 +263,8 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(len(stats["daily"]), 90)
             self.assertEqual(stats["collection_start"], collect.iso(NOW))
             self.assertEqual(len(latest["items"]), 1)
+            self.assertIn("summary", latest)
+            self.assertEqual(latest["summary"]["counts"]["incidents"], 1)
             self.assertNotIn("Secret Company", (out / "stats.json").read_text())
             self.assertTrue(any(s["ok"] for s in meta["sources"]))
             feed = out.parent / "feed.xml"

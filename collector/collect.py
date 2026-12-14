@@ -540,6 +540,80 @@ def build_latest(items: list[dict]) -> list[dict]:
     return picked
 
 
+MAP_W, MAP_H, MAP_STEP = 640, 400, 0.05
+
+
+def _inside(x: float, y: float, poly: list) -> bool:
+    hit = False
+    j = len(poly) - 1
+    for i in range(len(poly)):
+        xi, yi = poly[i]
+        xj, yj = poly[j]
+        if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi) + xi:
+            hit = not hit
+        j = i
+    return hit
+
+
+def build_summary(items: list[dict], stats: dict, places_cfg: dict, now: dt.datetime) -> dict:
+    """Compact, factual summary for the section on lucienpannatier.ch: 30-day counts,
+    places named in stories (same rules as the dashboard map) and a dot-matrix map."""
+    import math
+    since = now - dt.timedelta(days=30)
+    recent = [i for i in items if parse_iso(i["published"]) >= since]
+    clusters: dict[str, list[dict]] = {}
+    for item in recent:
+        clusters.setdefault(item["cluster"], []).append(item)
+
+    def lead_cat(group):
+        return lead_item(group)["category"]
+
+    swiss = [g for g in clusters.values() if any(i["swiss"] for i in g)]
+    counts = {"stories": len(swiss), "incidents": sum(1 for g in swiss if lead_cat(g) == "incident")}
+
+    k = math.cos(math.radians(46.8))
+    x0, x1, y0, y1 = 5.9 * k, 10.55 * k, 47.86, 45.76
+    sx = lambda x: round((x - x0) / (x1 - x0) * MAP_W)
+    sy = lambda y: round((y0 - y) / (y0 - y1) * MAP_H)
+    poly = [(lon * k, lat) for lon, lat in places_cfg.get("outline", [])]
+    dots = []
+    if poly:
+        lat = 47.84
+        while lat >= 45.78:
+            x = 5.9 * k
+            while x <= 10.55 * k:
+                if _inside(x, lat, poly):
+                    dots.append([sx(x), sy(lat)])
+                x += MAP_STEP
+            lat -= MAP_STEP
+
+    patterns = []
+    for place in places_cfg.get("places", []):
+        words = "|".join(re.escape(fold(w)) for w in place["words"])
+        patterns.append((place, re.compile(f"(^|[^a-z])({words})([^a-z]|$)")))
+    marks = {}
+    for group in clusters.values():
+        text = fold(" ".join(i["title"] for i in group))
+        for place, rx in patterns:
+            if rx.search(text):
+                row = marks.setdefault(place["name"], {"name": place["name"], "x": sx(place["lon"] * k), "y": sy(place["lat"]),
+                                                      "stories": 0, "incidents": 0})
+                row["stories"] += 1
+                if lead_cat(group) == "incident":
+                    row["incidents"] += 1
+
+    rw = stats.get("ransomware") or {}
+    return {
+        "window_days": 30,
+        "collection_start": stats.get("collection_start"),
+        "counts": counts,
+        "ransomware_30d": rw.get("last30"),
+        "ransomware_top_group_30d": rw.get("top_group_30d"),
+        "map": {"w": MAP_W, "h": MAP_H, "dots": dots,
+                "places": sorted(marks.values(), key=lambda r: (-r["stories"], r["name"]))},
+    }
+
+
 FEED_COUNT = 50
 SITE = "https://watch.lucienpannatier.ch"
 LANG_RANK = {"fr": 0, "en": 1, "de": 2}  # headline shown for a story: French, then English, then German
@@ -591,9 +665,12 @@ def build_atom(items: list[dict]) -> str:
             + "\n".join(entries) + "\n</feed>\n")
 
 
-def write_json(path: Path, data) -> None:
+def write_json(path: Path, data, compact: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(data, ensure_ascii=False, indent=1, sort_keys=False) + "\n"
+    if compact:
+        text = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
+    else:
+        text = json.dumps(data, ensure_ascii=False, indent=1, sort_keys=False) + "\n"
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(text, encoding="utf-8")
     tmp.replace(path)
@@ -690,8 +767,10 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA) ->
     write_json(data_dir / "items.json", items)
     write_json(data_dir / "stats.json", stats)
     # No timestamp here on purpose: an unchanged file means no commit and no Pages build.
+    places_cfg = load_json(data_dir / "places.json", {})
     write_json(data_dir / "latest.json", {"items": build_latest(items),
-                                          "dashboard": "https://watch.lucienpannatier.ch"})
+                                          "summary": build_summary(items, stats, places_cfg, now),
+                                          "dashboard": "https://watch.lucienpannatier.ch"}, compact=True)
     write_json(data_dir / "meta.json", {"generated": iso(now), "sources": health})
     feed_path = data_dir.parent / "feed.xml"
     feed_path.write_text(build_atom(items), encoding="utf-8")
