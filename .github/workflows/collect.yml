@@ -79,5 +79,12 @@ jobs:
           fi
           # Creates the project on the first run; fails harmlessly once it exists.
           npx --yes "wrangler@${WRANGLER_VERSION}" pages project create "$PAGES_PROJECT" --production-branch=main >/dev/null 2>&1 || true
-          npx --yes "wrangler@${WRANGLER_VERSION}" pages deploy site \
+          # Cache busting: deploy a copy where style.css and app.js carry a content hash, so a
+          # browser that kept an old copy loads the new one right after a deploy.
+          rm -rf /tmp/out && cp -r site /tmp/out
+          css=$(sha256sum site/style.css | cut -c1-10)
+          js=$(sha256sum site/app.js | cut -c1-10)
+          sed -i "s#href=\"style.css\"#href=\"style.css?v=${css}\"#; s#src=\"app.js\"#src=\"app.js?v=${js}\"#" /tmp/out/index.html /tmp/out/about.html
+          grep -q "style.css?v=" /tmp/out/index.html
+          npx --yes "wrangler@${WRANGLER_VERSION}" pages deploy /tmp/out \
             --project-name="$PAGES_PROJECT" --branch=main --commit-dirty=true

@@ -365,7 +365,9 @@ function renderIncidents(period) {
   for (const c of list) {
     const first = c.items[c.items.length - 1];
     const ul = el("ul");
-    for (const item of c.items.slice(0, 4)) {
+    // The story's headline (French, then English, then German) comes first, then the other articles.
+    const ordered = [c.latest, ...c.items.filter((i) => i !== c.latest)];
+    for (const item of ordered.slice(0, 4)) {
       ul.append(el("li", {}, link(item.link, item.title), " ",
         el("span", { class: "info", text: `· ${item.source_name} · ${ago(item.published)}` })));
     }

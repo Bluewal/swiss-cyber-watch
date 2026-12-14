@@ -2,7 +2,7 @@
 
 Swiss cyber news, incidents and official publications, collected every two hours. Original titles, links to the sources.
 
-Live at **https://watch.lucienpannatier.ch** · made by Lucien Pannatier ([@Bluewall](https://x.com/Bluewall))
+Live at **https://watch.lucienpannatier.ch** · made by [Lucien Pannatier](https://lucienpannatier.ch)
 
 ## What it does
 
