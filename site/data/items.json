@@ -1,5 +1,33 @@
 [
  {
+  "id": "87d3f507058a0dd6",
+  "title": "Explosion in Munitionsfabrik – Rüstungsexperte: «Es zeigt die Vulnerabilität unserer Versorgung»",
+  "link": "https://www.srf.ch/news/international/explosion-in-munitionsfabrik-ruestungsexperte-es-zeigt-die-vulnerabilitaet-unserer-versorgung",
+  "source": "srf",
+  "source_name": "SRF News",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-14T19:09:10Z",
+  "category": "advisory",
+  "swiss": false,
+  "first_seen": "2026-12-14T19:29:20Z",
+  "cluster": "87d3f507058a0dd6"
+ },
+ {
+  "id": "c15918ffd7f2d2af",
+  "title": "Une escroquerie aux cryptos démantelée, des milliers de victimes",
+  "link": "https://www.20min.ch/fr/story/en-europe-une-escroquerie-aux-cryptos-demantelee-des-milliers-de-victimes-103685539",
+  "source": "20min-fr",
+  "source_name": "20 minutes",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-14T18:50:53Z",
+  "category": "law",
+  "swiss": false,
+  "first_seen": "2026-12-14T19:29:20Z",
+  "cluster": "c15918ffd7f2d2af"
+ },
+ {
   "id": "3ff003533a41b140",
   "title": "Gros bug pour les hackers: leur chef de la maintenance arrêté",
   "link": "https://www.20min.ch/fr/story/suisseroumanie-gros-bug-pour-les-hackers-leur-chef-de-la-maintenance-arrete-103685431",
