@@ -1,44 +1,44 @@
 {
  "items": [
   {
-   "title": "Les bases légales existantes suffisent pour un appui de l’OFCS par l’armée en cas de cyberincident",
-   "link": "https://www.admin.ch/fr/newnsb/1oSN7wl8OxwR",
-   "source_name": "Swiss Federal Administration",
-   "lang": "fr",
-   "published": "2026-12-11T00:00:00Z",
-   "category": "policy"
-  },
-  {
-   "title": "Unterstützung des BACS durch die Armee bei Cybervorfällen: Bestehende Rechtsgrundlagen genügen",
-   "link": "https://www.admin.ch/de/newnsb/1oSN7wl8OxwR",
-   "source_name": "Bundesverwaltung",
+   "title": "Bundesrat will Datenschutzrecht stärken",
+   "link": "https://www.swisscybersecurity.net/news/2026-12-14/bundesrat-will-datenschutzrecht-staerken",
+   "source_name": "Swisscybersecurity.net",
    "lang": "de",
-   "published": "2026-12-11T00:00:00Z",
+   "published": "2026-12-14T11:55:14Z",
    "category": "policy"
   },
   {
-   "title": "Faille critique chez Microsoft: Neuchâtel a suspendu ses services en ligne par précaution",
-   "link": "https://www.ictjournal.ch/news/2026-12-10/faille-critique-chez-microsoft-neuchatel-a-suspendu-ses-services-en-ligne-par",
-   "source_name": "ICTjournal",
-   "lang": "fr",
-   "published": "2026-12-10T16:39:19Z",
-   "category": "advisory"
-  },
-  {
-   "title": "Computerschule Bern erleidet Ransomware-Angriff",
-   "link": "https://www.inside-it.ch/computerschule-bern-erleidet-ransomware-angriff-20261209",
+   "title": "Nidwalden revidiert sein Datenschutzgesetz",
+   "link": "https://www.inside-it.ch/nidwalden-revidiert-sein-datenschutzgesetz-20261214",
    "source_name": "Inside IT",
    "lang": "de",
-   "published": "2026-12-09T13:14:38Z",
+   "published": "2026-12-14T10:54:32Z",
+   "category": "policy"
+  },
+  {
+   "title": "Cyberkriminelle greifen Primarschule Wilen an",
+   "link": "https://www.inside-it.ch/cyberkriminelle-greifen-primarschule-wilen-an-20261214",
+   "source_name": "Inside IT",
+   "lang": "de",
+   "published": "2026-12-14T09:38:02Z",
    "category": "incident"
   },
   {
-   "title": "Le Conseil fédéral a décidé de signer la Convention des Nations Unies contre la cybercriminalité",
-   "link": "https://www.admin.ch/fr/newnsb/bFYtSUh25rPp",
-   "source_name": "Swiss Federal Administration",
+   "title": "Schweizer Ärztin warnt vor Hype um koreanische Beautyprodukte",
+   "link": "https://www.20min.ch/story/k-beauty-welche-koreanischen-hautpflege-trends-der-haut-schaden-koennen-103682781",
+   "source_name": "20 Minuten",
+   "lang": "de",
+   "published": "2026-12-14T09:01:22Z",
+   "category": "advisory"
+  },
+  {
+   "title": "Londres accuse Moscou d’une cyberattaque, une première",
+   "link": "https://www.20min.ch/fr/story/guerre-hybride-londres-accuse-moscou-d-une-cyberattaque-une-premiere-103685152",
+   "source_name": "20 minutes",
    "lang": "fr",
-   "published": "2026-12-04T00:00:00Z",
-   "category": "policy"
+   "published": "2026-12-14T08:35:21Z",
+   "category": "incident"
   }
  ],
  "dashboard": "https://watch.lucienpannatier.ch"

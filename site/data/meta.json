@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T11:51:48Z",
+ "generated": "2026-12-14T12:01:19Z",
  "sources": [
   {
    "id": "admin-ch",
@@ -9,18 +9,7 @@
    "ok": true,
    "url": "https://www.newsd.admin.ch/newsd/feeds/rss?lang=fr&org-nr=1&offer-nr=308",
    "entries": 499,
-   "kept": 6,
-   "error": null
-  },
-  {
-   "id": "admin-ch-de",
-   "name": "Bundesverwaltung",
-   "kind": "official",
-   "verified": false,
-   "ok": true,
-   "url": "https://www.newsd.admin.ch/newsd/feeds/rss?lang=de&org-nr=1&offer-nr=308",
-   "entries": 499,
-   "kept": 6,
+   "kept": 8,
    "error": null
   },
   {
@@ -64,7 +53,7 @@
    "ok": true,
    "url": "https://www.inside-it.ch/rss.xml",
    "entries": 20,
-   "kept": 7,
+   "kept": 9,
    "error": null
   },
   {
@@ -75,7 +64,7 @@
    "ok": true,
    "url": "https://www.netzwoche.ch/taxonomy/term/31/feed",
    "entries": 20,
-   "kept": 7,
+   "kept": 10,
    "error": null
   },
   {
@@ -97,7 +86,7 @@
    "ok": true,
    "url": "https://www.swisscybersecurity.net/rss.xml",
    "entries": 20,
-   "kept": 20,
+   "kept": 13,
    "error": null
   },
   {
@@ -108,7 +97,7 @@
    "ok": true,
    "url": "https://www.srf.ch/news/bnf/rss/1646",
    "entries": 82,
-   "kept": 0,
+   "kept": 1,
    "error": null
   },
   {
@@ -131,6 +120,72 @@
    "url": "https://abuse.ch/rss/",
    "entries": 19,
    "kept": 0,
+   "error": null
+  },
+  {
+   "id": "20min-fr",
+   "name": "20 minutes",
+   "kind": "press",
+   "verified": false,
+   "ok": true,
+   "url": "https://partner-feeds.20min.ch/rss/20minutes",
+   "entries": 120,
+   "kept": 4,
+   "error": null
+  },
+  {
+   "id": "24heures",
+   "name": "24 heures",
+   "kind": "press",
+   "verified": false,
+   "ok": true,
+   "url": "https://partner-feeds.publishing.tamedia.ch/rss/24heures",
+   "entries": 63,
+   "kept": 0,
+   "error": null
+  },
+  {
+   "id": "watson-fr",
+   "name": "watson",
+   "kind": "press",
+   "verified": false,
+   "ok": true,
+   "url": "https://www.watson.ch/fr/api/1.0/rss/index.xml",
+   "entries": 126,
+   "kept": 1,
+   "error": null
+  },
+  {
+   "id": "nouvelliste",
+   "name": "Le Nouvelliste",
+   "kind": "press",
+   "verified": false,
+   "ok": false,
+   "url": null,
+   "entries": 0,
+   "kept": 0,
+   "error": "https://www.lenouvelliste.ch/rss: HTTP 404; https://www.lenouvelliste.ch/rss.xml: HTTP 404"
+  },
+  {
+   "id": "swissinfo",
+   "name": "Swissinfo",
+   "kind": "press",
+   "verified": false,
+   "ok": false,
+   "url": null,
+   "entries": 0,
+   "kept": 0,
+   "error": "https://www.swissinfo.ch/eng/rss: HTTP 410; https://www.swissinfo.ch/eng/latest-news/rss: HTTP 404"
+  },
+  {
+   "id": "20min-de",
+   "name": "20 Minuten",
+   "kind": "press",
+   "verified": false,
+   "ok": true,
+   "url": "https://partner-feeds.20min.ch/rss/20minuten",
+   "entries": 115,
+   "kept": 3,
    "error": null
   },
   {

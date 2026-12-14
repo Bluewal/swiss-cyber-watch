@@ -1,45 +1,45 @@
 {
  "windows": {
   "7": {
-   "items": 49,
-   "stories": 42,
-   "swiss_stories": 11,
-   "incident_stories": 13,
+   "items": 54,
+   "stories": 35,
+   "swiss_stories": 27,
+   "incident_stories": 14,
    "official": 4,
    "by_category": {
-    "incident": 13,
+    "incident": 14,
     "law": 0,
-    "advisory": 8,
-    "policy": 4,
-    "other": 17
+    "advisory": 10,
+    "policy": 5,
+    "other": 6
    }
   },
   "30": {
-   "items": 58,
-   "stories": 51,
-   "swiss_stories": 19,
-   "incident_stories": 15,
-   "official": 12,
+   "items": 61,
+   "stories": 42,
+   "swiss_stories": 33,
+   "incident_stories": 17,
+   "official": 8,
    "by_category": {
-    "incident": 15,
+    "incident": 17,
     "law": 0,
-    "advisory": 8,
-    "policy": 8,
-    "other": 20
+    "advisory": 10,
+    "policy": 7,
+    "other": 8
    }
   },
   "90": {
-   "items": 60,
-   "stories": 53,
-   "swiss_stories": 19,
-   "incident_stories": 16,
-   "official": 12,
+   "items": 63,
+   "stories": 44,
+   "swiss_stories": 33,
+   "incident_stories": 18,
+   "official": 8,
    "by_category": {
-    "incident": 16,
+    "incident": 18,
     "law": 0,
-    "advisory": 8,
-    "policy": 8,
-    "other": 21
+    "advisory": 10,
+    "policy": 7,
+    "other": 9
    }
   }
  },
@@ -366,13 +366,13 @@
   },
   {
    "day": "2026-11-19",
-   "incident": 2,
+   "incident": 1,
    "other": 0
   },
   {
    "day": "2026-11-20",
    "incident": 0,
-   "other": 2
+   "other": 1
   },
   {
    "day": "2026-11-21",
@@ -436,13 +436,13 @@
   },
   {
    "day": "2026-12-03",
-   "incident": 0,
-   "other": 2
+   "incident": 1,
+   "other": 1
   },
   {
    "day": "2026-12-04",
    "incident": 0,
-   "other": 2
+   "other": 1
   },
   {
    "day": "2026-12-05",
@@ -456,7 +456,7 @@
   },
   {
    "day": "2026-12-07",
-   "incident": 0,
+   "incident": 1,
    "other": 0
   },
   {
@@ -467,32 +467,32 @@
   {
    "day": "2026-12-09",
    "incident": 2,
-   "other": 6
+   "other": 3
   },
   {
    "day": "2026-12-10",
-   "incident": 4,
-   "other": 7
+   "incident": 3,
+   "other": 4
   },
   {
    "day": "2026-12-11",
-   "incident": 7,
-   "other": 8
+   "incident": 4,
+   "other": 5
   },
   {
    "day": "2026-12-12",
-   "incident": 0,
+   "incident": 3,
    "other": 0
   },
   {
    "day": "2026-12-13",
    "incident": 0,
-   "other": 1
+   "other": 0
   },
   {
    "day": "2026-12-14",
-   "incident": 0,
-   "other": 6
+   "incident": 2,
+   "other": 8
   }
  ],
  "ransomware": {
