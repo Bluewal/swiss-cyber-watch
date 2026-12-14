@@ -96,6 +96,7 @@ class RuleTests(unittest.TestCase):
         self.assertEqual(RULES.category("Post, Schoggi oder Tiefkühler: So greifen uns Hacker an"), "other")
         self.assertEqual(RULES.category("Die Welle der automatischen Cyberangriffe mit KI ist am Anrollen"), "other")
         self.assertEqual(RULES.category("Cyberangriff auf Bedag (Update)"), "incident")
+        self.assertEqual(RULES.category("Les cyberattaques recourant à l'IA se multiplient en Suisse, 12 cas signalés"), "other")
 
     def test_swiss(self):
         self.assertTrue(RULES.is_swiss("Attaque contre une PME valaisanne à Sion"))
@@ -169,6 +170,17 @@ class PipelineTests(unittest.TestCase):
         by_id = {i["id"]: i["cluster"] for i in collect.merge([], items, NOW)}
         self.assertEqual(by_id["x1"], by_id["x2"])
         self.assertNotEqual(by_id["x3"], by_id["x4"], "a common vendor name must not merge different stories")
+
+    def test_french_and_german_name_of_same_company(self):
+        def it(i, title, hours, lang):
+            return {"id": f"m{i}", "title": title, "link": f"https://e.ch/m{i}", "source": "t", "source_name": f"S{i}",
+                    "kind": "press", "lang": lang, "published": collect.iso(NOW - dt.timedelta(hours=hours)),
+                    "category": "incident", "swiss": True}
+        items = [it(1, "Mobiliar sperrt Kundenportal und App nach Cyberangriff", 20, "de"),
+                 it(2, "La Mobilière limite ses services après une cyberattaque", 10, "fr")]
+        by_id = {i["id"]: i["cluster"] for i in collect.merge([], items, NOW)}
+        self.assertEqual(by_id["m1"], by_id["m2"])
+        self.assertTrue(RULES.is_swiss("La Mobilière limite ses services après une cyberattaque"))
 
     def test_roundup_does_not_bridge(self):
         def it(i, title, hours):

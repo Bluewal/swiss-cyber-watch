@@ -40,6 +40,9 @@ MAX_ITEMS = 3000
 LATEST_COUNT = 5
 CLUSTER_WINDOW_DAYS = 4
 CLUSTER_THRESHOLD = 0.5
+# Same organisation, different language: names are mapped to one form before grouping.
+NAME_ALIASES = {"mobiliere": "mobiliar", "cff": "sbb", "ffs": "sbb", "rhetiques": "rhatischen", "rhatische": "rhatischen",
+                "poste": "post", "nestle": "nestle", "confederation": "bund"}
 ROUNDUP_RE = re.compile(r"(?:\b[A-ZÄÖÜÉ][\w-]+\s*,\s*){2,}|^(?:en bref|in kürze|kurz gemeldet|news)\b", re.I)
 RARE_WORD_MAX = 8  # a word in at most this many stored titles is treated as a name
 GENERIC_WORDS = set("""
@@ -380,7 +383,8 @@ def assign_clusters(items: list[dict]) -> None:
         # Capitalised words only: names are, verbs ('greifen') are not. German nouns are capitalised
         # too, but two different incidents rarely share a rare noun within a few days.
         found = {fold(w) for w in re.findall(r"\b[A-ZÄÖÜÉÈ][\wÀ-ÿ-]{3,}", title)}
-        return {w for w in found if df[w] <= RARE_WORD_MAX and w not in GENERIC_WORDS}
+        rare = {w for w in found if df[w] <= RARE_WORD_MAX and w not in GENERIC_WORDS}
+        return {NAME_ALIASES.get(w, w) for w in rare}
 
     incidents = items  # all categories; the list is sorted oldest first
     for a_idx, a in enumerate(incidents):
