@@ -1,5 +1,19 @@
 [
  {
+  "id": "e049037578a11bf8",
+  "title": "Swica à son tour victime d'une cyberattaque",
+  "link": "https://www.lfm.ch/actualite/suisse/swica-a-son-tour-victime-dune-cyberattaque/",
+  "source": "lfm",
+  "source_name": "LFM",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-14T14:50:46Z",
+  "category": "incident",
+  "swiss": false,
+  "first_seen": "2026-12-14T14:50:05Z",
+  "cluster": "e049037578a11bf8"
+ },
+ {
   "id": "2f69a697cc412b1c",
   "title": "Abacus-Systeme nach Cybervorfall stabilisiert",
   "link": "https://www.inside-it.ch/abacus-systeme-nach-cybervorfall-stabilisiert-20261214",

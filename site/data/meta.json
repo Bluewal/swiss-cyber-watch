@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T14:10:36Z",
+ "generated": "2026-12-14T14:50:05Z",
  "sources": [
   {
    "id": "admin-ch",
@@ -17,22 +17,22 @@
    "name": "ICTjournal (news)",
    "kind": "press",
    "verified": true,
-   "ok": true,
-   "url": "https://www.ictjournal.ch/taxonomy/term/31/feed",
-   "entries": 20,
-   "kept": 5,
-   "error": null
+   "ok": false,
+   "url": null,
+   "entries": 0,
+   "kept": 0,
+   "error": "https://www.ictjournal.ch/taxonomy/term/31/feed: URLError; https://www.ictjournal.ch/rss.xml: URLError"
   },
   {
    "id": "ictjournal-articles",
    "name": "ICTjournal (articles)",
    "kind": "press",
    "verified": true,
-   "ok": true,
-   "url": "https://www.ictjournal.ch/taxonomy/term/404/feed",
-   "entries": 20,
-   "kept": 2,
-   "error": null
+   "ok": false,
+   "url": null,
+   "entries": 0,
+   "kept": 0,
+   "error": "https://www.ictjournal.ch/taxonomy/term/404/feed: URLError"
   },
   {
    "id": "inside-it",
@@ -50,33 +50,33 @@
    "name": "Netzwoche",
    "kind": "press",
    "verified": true,
-   "ok": true,
-   "url": "https://www.netzwoche.ch/taxonomy/term/31/feed",
-   "entries": 20,
-   "kept": 9,
-   "error": null
+   "ok": false,
+   "url": null,
+   "entries": 0,
+   "kept": 0,
+   "error": "https://www.netzwoche.ch/taxonomy/term/31/feed: URLError"
   },
   {
    "id": "itmagazine",
    "name": "Swiss IT Magazine",
    "kind": "press",
    "verified": true,
-   "ok": true,
-   "url": "https://www.itmagazine.ch/rss/news.xml",
-   "entries": 25,
-   "kept": 5,
-   "error": null
+   "ok": false,
+   "url": null,
+   "entries": 0,
+   "kept": 0,
+   "error": "https://www.itmagazine.ch/rss/news.xml: HTTP 403"
   },
   {
    "id": "swisscybersecurity",
    "name": "Swisscybersecurity.net",
    "kind": "press",
    "verified": true,
-   "ok": true,
-   "url": "https://www.swisscybersecurity.net/rss.xml",
-   "entries": 20,
-   "kept": 13,
-   "error": null
+   "ok": false,
+   "url": null,
+   "entries": 0,
+   "kept": 0,
+   "error": "https://www.swisscybersecurity.net/rss.xml: URLError; https://www.swisscybersecurity.net/news/rss: URLError"
   },
   {
    "id": "srf",
@@ -85,7 +85,7 @@
    "verified": true,
    "ok": true,
    "url": "https://www.srf.ch/news/bnf/rss/1646",
-   "entries": 83,
+   "entries": 80,
    "kept": 1,
    "error": null
   },
@@ -140,7 +140,7 @@
    "verified": true,
    "ok": true,
    "url": "https://www.swissinfo.ch/eng/sitemap-news.xml",
-   "entries": 17,
+   "entries": 18,
    "kept": 0,
    "error": null
   },
@@ -162,8 +162,8 @@
    "verified": true,
    "ok": true,
    "url": "https://www.blick.ch/fr/rss.xml",
-   "entries": 48,
-   "kept": 1,
+   "entries": 47,
+   "kept": 0,
    "error": null
   },
   {
@@ -186,6 +186,17 @@
    "url": "https://www.lfm.ch/feed/",
    "entries": 100,
    "kept": 3,
+   "error": null
+  },
+  {
+   "id": "lenouvelliste",
+   "name": "Le Nouvelliste",
+   "kind": "press",
+   "verified": true,
+   "ok": true,
+   "url": "https://api.lenouvelliste.ch/public-api/rss/all/?site=1&partner=false",
+   "entries": 36,
+   "kept": 0,
    "error": null
   },
   {
