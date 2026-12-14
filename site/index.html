@@ -4,11 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Swiss Cyber Watch</title>
-<meta name="description" content="Swiss cyber news, incidents and official publications, aggregated every two hours. Original titles, links to the sources.">
+<meta name="description" content="Swiss cyber news, reported incidents and official publications, collected every two hours. Original titles, linked to the source.">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="Swiss Cyber Watch">
-<meta property="og:description" content="Swiss cyber news, incidents and official publications in one place. Original titles, links to the sources.">
+<meta property="og:description" content="Swiss cyber news, reported incidents and official publications in one place. Original titles, linked to the source.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://watch.lucienpannatier.ch/">
+<meta property="og:image" content="https://watch.lucienpannatier.ch/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Swiss Cyber Watch: Swiss cyber news, reported incidents and official publications">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@Bluewall">
+<link rel="canonical" href="https://watch.lucienpannatier.ch/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/atom+xml" title="Swiss Cyber Watch" href="feed.xml">
 <link rel="preload" href="fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,11 +28,14 @@
 <header class="top">
   <div class="wrap topbar">
     <a class="brand" href="./"><span class="dot" aria-hidden="true"></span>swiss-cyber-watch</a>
-    <nav class="periods" aria-label="Period">
-      <button type="button" data-days="7">7d</button>
-      <button type="button" data-days="30" class="active">30d</button>
-      <button type="button" data-days="90">90d</button>
-    </nav>
+    <div class="topnav">
+      <nav class="periods" aria-label="Period">
+        <button type="button" data-days="7">7d</button>
+        <button type="button" data-days="30" class="active">30d</button>
+        <button type="button" data-days="90">90d</button>
+      </nav>
+      <a class="navlink" href="about.html">about</a>
+    </div>
   </div>
 </header>
 <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
@@ -59,7 +71,7 @@
       <div class="k-top"><span class="k-lbl">incidents</span><span class="k-win" data-win>30d</span></div>
       <p class="num" id="k-incidents">–</p>
       <div class="spark" id="s-incidents"></div>
-      <div class="k-meta"><span>attacks, leaks, outages</span><span class="s-crit">reported</span></div>
+      <div class="k-meta"><span>reported in the press</span><span class="s-crit">reported</span></div>
     </article>
     <article class="kpi">
       <div class="k-top"><span class="k-lbl">official</span><span class="k-win" data-win>30d</span></div>
@@ -93,8 +105,8 @@
     </section>
     <section class="panel" aria-labelledby="h-incidents">
       <div class="eyebrow"><span class="tag crit">CRIT</span><span class="prompt"><span class="u">$</span> grep -i incident feed.log</span></div>
-      <h2 id="h-incidents">Key incidents</h2>
-      <p class="lede">Incident stories naming Swiss targets, grouped when several outlets cover the same event.</p>
+      <h2 id="h-incidents">Reported incidents</h2>
+      <p class="lede">Incidents with Swiss targets as reported in the press, grouped when several outlets cover the same event. Reported, not verified by this site.</p>
       <div id="incidents" class="incidents"><p class="empty">Nothing yet.</p></div>
     </section>
   </div>
@@ -138,7 +150,7 @@
     <summary><span class="eyebrow"><span class="tag info">INFO</span><span class="prompt"><span class="u">$</span> cat README.md</span></span><h2>Sources and method</h2></summary>
     <div class="method">
       <p>Every two hours, a script reads the feeds below, keeps items whose title matches cyber keywords (FR, DE, EN), sorts them into incidents, law enforcement, advisories, policy or other, and groups near-identical headlines. "Swiss-related" means the title names Switzerland, a canton, a Swiss city or a Swiss institution, or the item comes from the federal administration.</p>
-      <p>Classification is keyword-based and will sometimes be wrong. The ransomware panel shows counts only: leak-site posts are extortion tools, often inaccurate, and naming victims here would only add pressure on them.</p>
+      <p>Classification is keyword-based and will sometimes be wrong; when in doubt an article is labelled "other". The ransomware panel shows counts only: leak-site posts are extortion tools, often inaccurate, and naming victims here would only add pressure on them. Full method, limits and how to report an error: <a href="about.html">about</a>.</p>
     </div>
     <table>
       <thead><tr><th>source</th><th>type</th><th>status</th><th>kept</th></tr></thead>
@@ -150,7 +162,7 @@
 <footer>
   <div class="wrap foot">
     <span><span class="st">●</span> built by <a href="https://lucienpannatier.ch" rel="noopener">Lucien Pannatier</a> · @Bluewall</span>
-    <span><a href="feed.xml">rss</a> · <a href="https://github.com/Bluewal/swiss-cyber-watch" rel="noopener noreferrer">source code</a> · no cookies, no tracking · titles belong to their publishers</span>
+    <span><a href="about.html">about</a> · <a href="about.html#corrections">report an error</a> · <a href="feed.xml">rss</a> · <a href="https://github.com/Bluewal/swiss-cyber-watch" rel="noopener noreferrer">source code</a> · no cookies, no analytics · titles belong to their publishers</span>
   </div>
 </footer>
 <noscript><p class="noscript">This dashboard needs JavaScript to render the data.</p></noscript>

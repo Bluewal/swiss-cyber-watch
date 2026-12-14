@@ -186,6 +186,19 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(collect.lead_item([it("de", 1), it("en", 5)])["lang"], "en")
         self.assertEqual(collect.lead_item([it("de", 1), it("de", 5)])["title"], "de")
 
+    def test_corrections(self):
+        items = [{"link": "https://e.ch/1", "category": "incident", "swiss": True},
+                 {"link": "https://e.ch/2", "category": "incident", "swiss": True},
+                 {"link": "https://e.ch/3", "category": "other", "swiss": False}]
+        fixes = {"items": {"https://e.ch/1": {"category": "other", "note": "opinion"},
+                           "https://e.ch/2": {"hide": True},
+                           "https://e.ch/3": {"swiss": True, "category": "nonsense"}}}
+        out = collect.apply_corrections(items, fixes)
+        self.assertEqual([i["link"] for i in out], ["https://e.ch/1", "https://e.ch/3"])
+        self.assertEqual(out[0]["category"], "other")
+        self.assertTrue(out[1]["swiss"])
+        self.assertEqual(out[1]["category"], "other", "unknown categories are ignored")
+
     def test_fallback_url(self):
         source = {"id": "t", "name": "Test", "kind": "press", "lang": "de", "scope": "security", "urls": ["bad", "good"]}
 

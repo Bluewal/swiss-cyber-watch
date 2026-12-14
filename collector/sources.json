@@ -16,16 +16,28 @@
     },
     {
       "id": "ictjournal",
-      "name": "ICTjournal",
+      "name": "ICTjournal (news)",
       "kind": "press",
       "lang": "fr",
       "scope": "general",
       "verified": true,
       "urls": [
-        "https://www.ictjournal.ch/rss.xml",
-        "https://www.ictjournal.ch/news/rss"
+        "https://www.ictjournal.ch/taxonomy/term/31/feed",
+        "https://www.ictjournal.ch/rss.xml"
       ],
       "local": true
+    },
+    {
+      "id": "ictjournal-articles",
+      "name": "ICTjournal (articles)",
+      "kind": "press",
+      "lang": "fr",
+      "scope": "general",
+      "verified": true,
+      "local": true,
+      "urls": [
+        "https://www.ictjournal.ch/taxonomy/term/404/feed"
+      ]
     },
     {
       "id": "rts",
@@ -222,6 +234,108 @@
       "local": false,
       "urls": [
         "https://feeds.thelocal.com/rss/ch"
+      ]
+    },
+    {
+      "id": "radiolac",
+      "name": "Radio Lac (ATS)",
+      "kind": "press",
+      "lang": "fr",
+      "scope": "general",
+      "verified": false,
+      "local": false,
+      "urls": [
+        "https://www.radiolac.ch/feed/"
+      ]
+    },
+    {
+      "id": "lematin",
+      "name": "Le Matin",
+      "kind": "press",
+      "lang": "fr",
+      "scope": "general",
+      "verified": false,
+      "local": false,
+      "urls": [
+        "https://partner-feeds.publishing.tamedia.ch/rss/lematin",
+        "https://www.lematin.ch/rss.html"
+      ]
+    },
+    {
+      "id": "tdg",
+      "name": "Tribune de Genève",
+      "kind": "press",
+      "lang": "fr",
+      "scope": "general",
+      "verified": false,
+      "local": false,
+      "urls": [
+        "https://partner-feeds.publishing.tamedia.ch/rss/tdg",
+        "https://www.tdg.ch/rss.html"
+      ]
+    },
+    {
+      "id": "blick-fr",
+      "name": "Blick Romandie",
+      "kind": "press",
+      "lang": "fr",
+      "scope": "general",
+      "verified": false,
+      "local": false,
+      "urls": [
+        "https://www.blick.ch/fr/rss.xml",
+        "https://www.blick.ch/fr/rss"
+      ]
+    },
+    {
+      "id": "rts-tech",
+      "name": "RTS Sciences-Tech",
+      "kind": "press",
+      "lang": "fr",
+      "scope": "general",
+      "verified": false,
+      "local": false,
+      "urls": [
+        "https://www.rts.ch/info/sciences-tech/?format=rss/news",
+        "https://www.rts.ch/info/sciences-tech/?format=rss/all"
+      ]
+    },
+    {
+      "id": "heidi",
+      "name": "Heidi.news",
+      "kind": "press",
+      "lang": "fr",
+      "scope": "general",
+      "verified": false,
+      "local": false,
+      "urls": [
+        "https://www.heidi.news/rss",
+        "https://www.heidi.news/feed"
+      ]
+    },
+    {
+      "id": "laliberte",
+      "name": "La Liberté",
+      "kind": "press",
+      "lang": "fr",
+      "scope": "general",
+      "verified": false,
+      "local": false,
+      "urls": [
+        "https://www.laliberte.ch/rss",
+        "https://www.laliberte.ch/feed"
+      ]
+    },
+    {
+      "id": "lfm",
+      "name": "LFM",
+      "kind": "press",
+      "lang": "fr",
+      "scope": "general",
+      "verified": false,
+      "local": false,
+      "urls": [
+        "https://www.lfm.ch/feed/"
       ]
     }
   ],
