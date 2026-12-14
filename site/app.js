@@ -1,6 +1,8 @@
 /* Swiss Cyber Watch — renders the static JSON written by the collector.
    All feed text goes through textContent: nothing from a feed is ever parsed as HTML. */
 "use strict";
+document.documentElement.classList.add("js");
+const C = { blue: "#5AA2FF", crit: "#F0563A", warn: "#D9A441" };
 
 const CATS = [
   ["all", "All"], ["incident", "Incidents"], ["law", "Law enforcement"],
@@ -100,22 +102,209 @@ function clusters(items) {
   });
 }
 
+
+/* ---------------------------------------------------------------- map */
+
+// Rough outline of Switzerland (lon, lat), enough for a dot-matrix map.
+const CH_OUTLINE = [
+  [5.96,46.20],[6.12,46.36],[6.07,46.47],[6.16,46.61],[6.43,46.76],[6.46,46.95],[6.70,47.04],[6.94,47.23],[6.96,47.29],
+  [7.04,47.37],[6.88,47.36],[6.99,47.50],[7.19,47.49],[7.42,47.44],[7.53,47.53],[7.59,47.58],[7.69,47.54],[7.94,47.55],
+  [8.22,47.62],[8.43,47.57],[8.48,47.64],[8.61,47.80],[8.73,47.70],[8.88,47.66],[9.18,47.66],[9.55,47.54],[9.67,47.38],
+  [9.53,47.27],[9.48,47.10],[9.60,47.06],[9.87,47.02],[10.10,46.85],[10.47,46.95],[10.47,46.55],[10.24,46.62],[10.05,46.54],
+  [10.13,46.23],[9.95,46.38],[9.72,46.30],[9.46,46.50],[9.26,46.45],[9.03,45.82],[8.85,45.91],[8.73,46.11],[8.44,46.24],
+  [8.46,46.46],[8.08,46.26],[7.86,45.92],[7.54,45.98],[7.04,45.93],[6.80,46.13],[6.79,46.43],[6.52,46.45],[6.24,46.31],[5.96,46.20],
+];
+
+// Places and the words that name them (lower case, no accents).
+const PLACES = [
+  ["Geneva", 6.14, 46.20, ["geneve", "genf", "ginevra", "geneva", "genevois"]],
+  ["Lausanne", 6.63, 46.52, ["lausanne", "lausannois", "vaud", "waadt", "vaudois"]],
+  ["Neuchâtel", 6.93, 46.99, ["neuchatel", "neuenburg"]],
+  ["Fribourg", 7.16, 46.80, ["fribourg", "freiburg", "fribourgeois"]],
+  ["Bern", 7.45, 46.95, ["bern", "berne", "bernois", "berner"]],
+  ["Biel", 7.25, 47.14, ["biel", "bienne"]],
+  ["Delémont", 7.34, 47.36, ["jura", "delemont", "jurassien"]],
+  ["Sion", 7.36, 46.23, ["sion", "sitten", "valais", "wallis", "valaisan", "walliser"]],
+  ["Brig", 7.99, 46.32, ["brig", "oberwallis", "haut-valais", "visp", "zermatt"]],
+  ["Basel", 7.59, 47.56, ["basel", "bale", "bâle", "basler", "baselland"]],
+  ["Aarau", 8.04, 47.39, ["aarau", "aargau", "argovie", "aargauer"]],
+  ["Lucerne", 8.31, 47.05, ["luzern", "lucerne", "luzerner"]],
+  ["Zug", 8.52, 47.17, ["zug", "zoug", "zuger"]],
+  ["Zurich", 8.54, 47.37, ["zurich", "zuercher", "zurcher", "zurichois"]],
+  ["Winterthur", 8.72, 47.50, ["winterthur"]],
+  ["Schaffhausen", 8.63, 47.70, ["schaffhausen", "schaffhouse"]],
+  ["St. Gallen", 9.37, 47.42, ["st. gallen", "st.gallen", "sankt gallen", "saint-gall", "thurgau", "thurgovie", "appenzell"]],
+  ["Chur", 9.53, 46.85, ["chur", "coire", "graubunden", "grisons", "bundner"]],
+  ["Lugano", 8.95, 46.00, ["lugano", "ticino", "tessin", "tessinois", "bellinzona", "locarno"]],
+  ["Martigny", 7.07, 46.10, ["martigny", "monthey", "chablais"]],
+];
+
+const fold = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const PLACE_RE = PLACES.map(([name, , , words]) =>
+  [name, new RegExp(`(^|[^a-z])(${words.map((w) => fold(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})([^a-z]|$)`)]);
+
+function placeCounts(period) {
+  const counts = new Map();
+  for (const c of clusters(period)) {
+    const text = fold(c.items.map((i) => i.title).join(" "));
+    for (const [name, re] of PLACE_RE) {
+      if (!re.test(text)) continue;
+      const row = counts.get(name) || { stories: 0, incidents: 0 };
+      row.stories++;
+      if (c.latest.category === "incident") row.incidents++;
+      counts.set(name, row);
+    }
+  }
+  return counts;
+}
+
+function inside(x, y, poly) {
+  let hit = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i], [xj, yj] = poly[j];
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) hit = !hit;
+  }
+  return hit;
+}
+
+let MAP_DOTS = null;
+function mapDots() {
+  if (MAP_DOTS) return MAP_DOTS;
+  const k = Math.cos((46.8 * Math.PI) / 180), step = 0.05;
+  const poly = CH_OUTLINE.map(([lon, lat]) => [lon * k, lat]);
+  const dots = [];
+  for (let lat = 47.84; lat >= 45.78; lat -= step) {
+    for (let x = 5.9 * k; x <= 10.55 * k; x += step) {
+      if (inside(x, lat, poly)) dots.push([x, lat]);
+    }
+  }
+  MAP_DOTS = { dots, k };
+  return MAP_DOTS;
+}
+
+function renderMap(period) {
+  const box = $("map");
+  const { dots, k } = mapDots();
+  const W = 640, H = 400, x0 = 5.9 * k, x1 = 10.55 * k, y0 = 47.86, y1 = 45.76;
+  const sx = (x) => ((x - x0) / (x1 - x0)) * W;
+  const sy = (y) => ((y0 - y) / (y0 - y1)) * H;
+  const r = Math.min(W / ((x1 - x0) / 0.05), H / ((y0 - y1) / 0.05)) * 0.36;
+  const root = svg("svg", { viewBox: `0 0 ${W} ${H}` });
+  dots.forEach(([x, y]) => {
+    const c = svg("circle", { cx: sx(x).toFixed(1), cy: sy(y).toFixed(1), r: r.toFixed(2), class: "px" });
+    c.style.animationDelay = `${Math.round(sx(x) * 1.2)}ms`;
+    root.append(c);
+  });
+
+  const counts = placeCounts(period);
+  const list = $("places");
+  list.replaceChildren();
+  const ranked = [...counts.entries()].sort((a, b) => b[1].stories - a[1].stories);
+  for (const [name, lon, lat] of PLACES) {
+    const row = counts.get(name);
+    if (!row) continue;
+    const cx = sx(lon * k), cy = sy(lat);
+    const g = svg("g", { class: "city-g" });
+    const size = 3 + Math.min(6, Math.sqrt(row.stories) * 2);
+    if (row.incidents) g.append(svg("circle", { cx, cy, r: size + 2, class: "ring" }));
+    g.append(svg("circle", { cx, cy, r: size, class: "city" + (row.incidents ? " inc" : "") }));
+    const label = svg("text", { x: cx + size + 4, y: cy + 3 });
+    label.textContent = name;
+    g.append(label);
+    const tip = svg("title");
+    tip.textContent = `${name}: ${row.stories} ${row.stories > 1 ? "stories" : "story"}, ${row.incidents} incident${row.incidents === 1 ? "" : "s"}`;
+    g.append(tip);
+    root.append(g);
+  }
+  for (const [name, row] of ranked.slice(0, 8)) {
+    list.append(el("li", { class: row.incidents ? "inc" : "" }, el("span", { text: name }), el("b", { text: String(row.stories) })));
+  }
+  if (!ranked.length) list.append(el("li", {}, el("span", { text: "No place named yet" })));
+  box.replaceChildren(root);
+}
+
+/* ---------------------------------------------------------------- ticker and sparklines */
+
+function renderTicker() {
+  const track = $("ticker");
+  track.replaceChildren();
+  const recent = clusters(ITEMS.filter((i) => i.swiss && i.category !== "other"))
+    .sort((a, b) => b.latest.published.localeCompare(a.latest.published)).slice(0, 12);
+  const cls = { incident: "", law: "", advisory: "adv", policy: "pol" };
+  for (const c of recent) {
+    track.append(el("span", { class: cls[c.latest.category] || "" },
+      el("b", { text: (TAG_LABEL[c.latest.category] || "").toUpperCase() }), c.latest.title));
+  }
+  track.style.animationDuration = `${Math.max(40, recent.length * 9)}s`;
+}
+
+function spark(id, values, color) {
+  const box = $(id);
+  if (!box) return;
+  box.replaceChildren();
+  if (!values.length || values.every((v) => !v)) return;
+  const W = 200, H = 28, max = Math.max(...values, 1);
+  const pts = values.map((v, i) => [(i / Math.max(1, values.length - 1)) * W, H - (v / max) * (H - 3) - 1.5]);
+  const d = pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("");
+  const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "none" });
+  root.append(svg("path", { d: `${d}L${W},${H}L0,${H}Z`, class: "area", fill: color }));
+  root.append(svg("path", { d, class: "line", stroke: color, "vector-effect": "non-scaling-stroke" }));
+  box.append(root);
+}
+
+function dailyCounts(period, pick) {
+  const days = state.days, out = new Array(days).fill(0), now = Date.now();
+  for (const c of clusters(period)) {
+    if (!pick(c)) continue;
+    const idx = days - 1 - Math.floor((now - Date.parse(c.latest.published)) / 86400e3);
+    if (idx >= 0 && idx < days) out[idx]++;
+  }
+  return out;
+}
+
+function renderSparks(period) {
+  spark("s-stories", dailyCounts(period.filter((i) => i.swiss), () => true), C.blue);
+  spark("s-incidents", dailyCounts(period.filter((i) => i.swiss), (c) => c.latest.category === "incident"), C.crit);
+  spark("s-official", dailyCounts(period.filter((i) => i.kind === "official"), () => true), C.blue);
+  if (STATS.ransomware) spark("s-rw", STATS.ransomware.weekly.map((w) => w.count), C.warn);
+}
+
 /* ---------------------------------------------------------------- render */
 
 function renderStatus() {
-  const box = $("status"), text = $("status-text");
-  if (!META.generated) { text.textContent = "Waiting for the first collection"; return; }
+  const lamp = $("p-status-lamp");
+  if (!META.generated) {
+    $("p-status").textContent = "waiting for first run";
+    lamp.className = "st warn";
+    return;
+  }
   const ok = (META.sources || []).filter((s) => s.ok).length;
   const total = (META.sources || []).length;
   const stale = Date.now() - Date.parse(META.generated) > 8 * 3600e3;
-  box.className = "status " + (stale ? "stale" : "live");
-  text.textContent = `Updated ${ago(META.generated)} · ${ok}/${total} sources`;
+  $("p-status").textContent = stale ? "stale" : ok === total ? "operational" : "degraded";
+  lamp.className = "st " + (stale || ok < total ? "warn" : "ok");
+  $("p-sources").textContent = `${ok}/${total} up`;
+  $("p-updated").textContent = ago(META.generated);
+}
+
+function boot() {
+  const typed = $("typed"), id = $("idblock"), bar = $("statusbar");
+  const done = () => { id.classList.add("show"); setTimeout(() => bar.classList.add("boot"), 250); };
+  if (REDUCED) { done(); return; }
+  const text = typed.textContent;
+  typed.textContent = "";
+  let i = 0;
+  const tick = () => {
+    typed.textContent = text.slice(0, ++i);
+    if (i < text.length) setTimeout(tick, 28 + Math.random() * 40);
+    else setTimeout(done, 180);
+  };
+  setTimeout(tick, 250);
 }
 
 function renderKpis(period) {
   const swissClusters = clusters(period.filter((i) => i.swiss));
   countUp($("k-stories"), swissClusters.length);
-  $("k-stories-sub").textContent = `last ${state.days} days, de-duplicated`;
   countUp($("k-incidents"), swissClusters.filter((c) => c.latest.category === "incident").length);
   countUp($("k-official"), period.filter((i) => i.kind === "official").length);
 
@@ -123,13 +312,14 @@ function renderKpis(period) {
   if (rw) {
     countUp($("k-rw30"), rw.last30);
     const d30 = pct(rw.last30, rw.last30_prev_year);
-    $("k-rw30-sub").textContent = d30 ? `${d30} vs same period last year` : "claimed on leak sites";
+    $("k-rw30-sub").textContent = d30 ? `${d30} vs last year` : "leak-site claims";
     countUp($("k-rwytd"), rw.ytd);
     const dy = pct(rw.ytd, rw.ytd_prev_year);
-    $("k-rwytd-sub").textContent = `vs ${rw.ytd_prev_year} same span last year${dy ? ` (${dy})` : ""}`;
+    $("k-rwytd-sub").textContent = `vs ${rw.ytd_prev_year} last year${dy ? ` (${dy})` : ""}`;
   } else {
     $("k-rw30").textContent = "–"; $("k-rwytd").textContent = "–";
     $("k-rw30-sub").textContent = "no data yet";
+    $("k-rwytd-sub").textContent = "no data yet";
   }
 }
 
@@ -139,7 +329,7 @@ function renderIncidents(period) {
     .sort((a, b) => b.sources.size - a.sources.size || b.latest.published.localeCompare(a.latest.published))
     .slice(0, 8);
   box.replaceChildren();
-  if (!list.length) { box.append(el("p", { class: "empty", text: "No Swiss incident story in this period." })); return; }
+  if (!list.length) { box.append(el("p", { class: "empty", text: "no Swiss incident story in this period" })); return; }
   for (const c of list) {
     const first = c.items[c.items.length - 1];
     const ul = el("ul");
@@ -148,7 +338,7 @@ function renderIncidents(period) {
         el("span", { class: "info", text: `· ${item.source_name} · ${ago(item.published)}` })));
     }
     const n = c.items.length, s = c.sources.size;
-    box.append(el("article", { class: "incident" },
+    box.append(el("article", { class: "inc-card" },
       el("div", { class: "meta" },
         el("span", { text: `${n} ${n > 1 ? "stories" : "story"} · ${s} ${s > 1 ? "sources" : "source"}` }),
         el("span", { text: `first ${shortDate(first.published)}` })),
@@ -160,7 +350,7 @@ function barChart(container, series, opts) {
   // series: [{label, values: [{key, value, color}]}] stacked
   container.replaceChildren();
   // Draw at the container's real width so axis text is never stretched.
-  const W = Math.max(280, Math.round(container.clientWidth || 600)), H = opts.height || 150, padL = 26, padB = 18, padT = 6;
+  const W = Math.max(280, Math.round(container.clientWidth || 600)), H = Math.round(container.clientHeight) || opts.height || 150, padL = 26, padB = 18, padT = 6;
   const max = Math.max(4, ...series.map((s) => s.values.reduce((a, v) => a + v.value, 0)));
   const nice = Math.ceil(max / 4) * 4;
   const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H });
@@ -212,8 +402,8 @@ function renderDaily(period) {
     series.push({
       label: shortDate(key), short: shortDate(key),
       values: [
-        { key: "other stories", value: row.other, color: "#3d8bfd" },
-        { key: "incidents", value: row.incident, color: "#e5484d" },
+        { key: "other stories", value: row.other, color: C.blue },
+        { key: "incidents", value: row.incident, color: C.crit },
       ],
     });
   }
@@ -226,7 +416,7 @@ function renderRansomware() {
   if (!rw) { chart.replaceChildren(el("p", { class: "empty", text: "No data yet." })); return; }
   barChart(chart, rw.weekly.map((w) => ({
     label: `Week of ${shortDate(w.week)}`, short: shortDate(w.week),
-    values: [{ key: "claims", value: w.count, color: "#f5a524" }],
+    values: [{ key: "claims", value: w.count, color: C.warn }],
   })), { height: 150, labels: 7 });
 
   const fill = (id, rows) => {
@@ -272,12 +462,12 @@ function renderFeed(period) {
   $("feed-count").textContent = `(${list.length})`;
   const feed = $("feed");
   feed.replaceChildren();
-  if (!list.length) feed.append(el("li", {}, el("span"), el("p", { class: "empty", text: "Nothing matches these filters." })));
+  if (!list.length) feed.append(el("li", {}, el("span"), el("p", { class: "empty", text: "nothing matches these filters" })));
   for (const c of list.slice(0, state.shown)) {
     const item = c.latest;
     const others = [...c.sources].filter((s) => s !== item.source_name);
     feed.append(el("li", {},
-      el("span", { class: `tag ${item.category}`, text: TAG_LABEL[item.category] || item.category }),
+      el("span", { class: `cat ${item.category}`, text: TAG_LABEL[item.category] || item.category }),
       el("div", {},
         el("div", { class: "title" }, link(item.link, item.title)),
         el("div", { class: "info" },
@@ -308,7 +498,10 @@ function renderSources() {
 function render() {
   const period = inPeriod(ITEMS);
   document.querySelectorAll(".periods button").forEach((b) => b.classList.toggle("active", Number(b.dataset.days) === state.days));
+  document.querySelectorAll("[data-win]").forEach((n) => { n.textContent = `${state.days}d`; });
   renderKpis(period);
+  renderSparks(period);
+  renderMap(period);
   renderIncidents(period);
   renderDaily(period);
   renderFeed(period);
@@ -331,6 +524,7 @@ function bind() {
 
 async function init() {
   bind();
+  boot();
   [ITEMS, STATS, META] = await Promise.all([
     getJSON("data/items.json", []), getJSON("data/stats.json", {}), getJSON("data/meta.json", {}),
   ]);
@@ -338,12 +532,18 @@ async function init() {
   renderStatus();
   renderSources();
   renderRansomware();
+  renderTicker();
   render();
   setInterval(renderStatus, 60e3);
-  let resize;
+  // Redraw charts only when the width really changes (mobile browsers fire resize while scrolling).
+  let resize, lastWidth = window.innerWidth;
   window.addEventListener("resize", () => {
     clearTimeout(resize);
-    resize = setTimeout(() => { renderRansomware(); renderDaily(inPeriod(ITEMS)); }, 200);
+    resize = setTimeout(() => {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      renderRansomware(); renderDaily(inPeriod(ITEMS));
+    }, 200);
   });
 }
 
