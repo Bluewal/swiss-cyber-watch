@@ -496,12 +496,12 @@
   }
  ],
  "ransomware": {
-  "last30": 35,
-  "ytd": 129,
+  "last30": 40,
+  "ytd": 134,
   "year": 2026,
   "top_group_30d": {
    "name": "ven0m",
-   "count": 13
+   "count": 18
   },
   "weekly": [
    {
@@ -554,7 +554,7 @@
    },
    {
     "week": "2026-12-14",
-    "count": 0
+    "count": 5
    }
   ],
   "daily90": {
@@ -586,12 +586,13 @@
    "2026-12-10": 10,
    "2026-12-11": 2,
    "2026-12-12": 1,
-   "2026-12-13": 4
+   "2026-12-13": 4,
+   "2026-12-14": 5
   },
   "top_groups_90d": [
    {
     "name": "ven0m",
-    "count": 13
+    "count": 18
    },
    {
     "name": "thegentlemen",
@@ -628,23 +629,23 @@
     "count": 8
    },
    {
-    "name": "Retail & E-Commerce",
+    "name": "Other",
     "count": 6
    },
    {
-    "name": "Other",
-    "count": 5
+    "name": "Retail & E-Commerce",
+    "count": 6
    },
    {
     "name": "Healthcare",
     "count": 5
    },
    {
-    "name": "Energy & Utilities",
+    "name": "Transportation",
     "count": 4
    },
    {
-    "name": "Agriculture and Food Production",
+    "name": "Energy & Utilities",
     "count": 4
    }
   ],

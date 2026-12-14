@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T21:02:11Z",
+ "generated": "2026-12-14T22:17:15Z",
  "sources": [
   {
    "id": "admin-ch",
@@ -61,11 +61,11 @@
    "name": "Swiss IT Magazine",
    "kind": "press",
    "verified": true,
-   "ok": true,
-   "url": "https://www.itmagazine.ch/rss/news.xml",
-   "entries": 25,
-   "kept": 4,
-   "error": null
+   "ok": false,
+   "url": null,
+   "entries": 0,
+   "kept": 0,
+   "error": "https://www.itmagazine.ch/rss/news.xml: HTTP 403"
   },
   {
    "id": "swisscybersecurity",
@@ -140,7 +140,7 @@
    "verified": true,
    "ok": true,
    "url": "https://www.swissinfo.ch/eng/sitemap-news.xml",
-   "entries": 20,
+   "entries": 18,
    "kept": 0,
    "error": null
   },
@@ -149,11 +149,11 @@
    "name": "The Local Switzerland",
    "kind": "press",
    "verified": true,
-   "ok": true,
-   "url": "https://feeds.thelocal.com/rss/ch",
-   "entries": 20,
-   "kept": 2,
-   "error": null
+   "ok": false,
+   "url": null,
+   "entries": 0,
+   "kept": 0,
+   "error": "https://feeds.thelocal.com/rss/ch: HTTP 403"
   },
   {
    "id": "blick-fr",
@@ -162,7 +162,7 @@
    "verified": true,
    "ok": true,
    "url": "https://www.blick.ch/fr/rss.xml",
-   "entries": 44,
+   "entries": 45,
    "kept": 0,
    "error": null
   },
@@ -193,11 +193,11 @@
    "name": "Le Nouvelliste",
    "kind": "press",
    "verified": true,
-   "ok": true,
-   "url": "https://api.lenouvelliste.ch/public-api/rss/all/?site=1&partner=false",
-   "entries": 43,
+   "ok": false,
+   "url": null,
+   "entries": 0,
    "kept": 0,
-   "error": null
+   "error": "https://api.lenouvelliste.ch/public-api/rss/all/?site=1&partner=false: URLError"
   },
   {
    "id": "ransomware-live",
@@ -206,7 +206,7 @@
    "verified": true,
    "ok": true,
    "url": "https://api.ransomware.live/v2/countryvictims/CH",
-   "entries": 129,
+   "entries": 134,
    "kept": 0,
    "error": null
   },
@@ -217,7 +217,7 @@
    "verified": true,
    "ok": true,
    "url": "https://radar.cloudflare.com/security/ch",
-   "entries": 90,
+   "entries": 2,
    "kept": 0,
    "error": null
   }
