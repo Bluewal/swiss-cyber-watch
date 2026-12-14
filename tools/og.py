@@ -1,0 +1,64 @@
+# Builds site/og.png (1200x630) in the site's style. Static content only: no figures that could go stale.
+from PIL import Image, ImageDraw, ImageFont
+W, H = 1200, 630
+BG, ELEV, BORDER = (10, 14, 23), (15, 21, 36), (35, 46, 66)
+FG, DIM, BLUE, OK, CRIT = (234, 241, 251), (124, 139, 166), (90, 162, 255), (63, 185, 80), (240, 86, 58)
+im = Image.new("RGB", (W, H), BG)
+d = ImageDraw.Draw(im)
+for x in range(0, W, 44):
+    d.line([(x, 0), (x, H)], fill=(16, 22, 34))
+for y in range(0, H, 44):
+    d.line([(0, y), (W, y)], fill=(16, 22, 34))
+# glow
+glow = Image.new("L", (W, H), 0)
+gd = ImageDraw.Draw(glow)
+for r in range(320, 0, -8):
+    gd.ellipse([W // 2 - r * 2, -r - 80, W // 2 + r * 2, r - 80], fill=int(40 * (1 - r / 320)))
+im.paste(Image.new("RGB", (W, H), (46, 107, 212)), (0, 0), glow)
+d = ImageDraw.Draw(im)
+f = lambda n, s: ImageFont.truetype(f"/tmp/{n}.ttf", s)
+# console window
+x0, y0, x1, y1 = 70, 80, W - 70, H - 90
+d.rounded_rectangle([x0, y0, x1, y1], 18, fill=ELEV, outline=BORDER, width=2)
+d.line([(x0, y0 + 52), (x1, y0 + 52)], fill=BORDER, width=2)
+for i, c in enumerate([(60, 71, 89), (60, 71, 89), BLUE]):
+    d.ellipse([x0 + 24 + i * 24, y0 + 19, x0 + 38 + i * 24, y0 + 33], fill=c)
+d.text((x0 + 108, y0 + 15), "~/watch · zsh", font=f("JetBrainsMono-Regular", 20), fill=DIM)
+# radar (same mark as the favicon)
+cx, cy, px = x0 + 50, y0 + 100, 10
+R = 50
+mx, my = cx + R, cy + R
+d.rounded_rectangle([cx, cy, cx + 2 * R, cy + 2 * R], 22, fill=(15, 21, 36), outline=BORDER, width=2)
+d.ellipse([mx - 34, my - 34, mx + 34, my + 34], outline=(52, 98, 158), width=5)
+d.ellipse([mx - 20, my - 20, mx + 20, my + 20], outline=(72, 132, 210), width=5)
+d.pieslice([mx - 34, my - 34, mx + 34, my + 34], 270, 325, fill=(38, 72, 120))
+d.ellipse([mx - 6, my - 6, mx + 6, my + 6], fill=BLUE)
+d.ellipse([mx + 14, my - 26, mx + 30, my - 10], fill=CRIT)
+mono = f("JetBrainsMono-Regular", 26)
+tx = cx + 10 * px + 34
+d.text((tx, cy + 4), "lucien", font=mono, fill=OK)
+w = d.textlength("lucien", font=mono)
+d.text((tx + w, cy + 4), "@", font=mono, fill=DIM)
+w2 = d.textlength("lucien@", font=mono)
+d.text((tx + w2, cy + 4), "blueteam", font=mono, fill=BLUE)
+w3 = d.textlength("lucien@blueteam", font=mono)
+d.text((tx + w3, cy + 4), ":~$ watch --country CH", font=mono, fill=FG)
+d.text((tx, cy + 44), "Swiss Cyber Watch", font=f("SpaceMono-Bold", 64), fill=FG)
+d.text((x0 + 50, cy + 150), "Swiss cyber news, reported incidents and official", font=f("JetBrainsMono-Regular", 28), fill=DIM)
+d.text((x0 + 50, cy + 190), "publications. Original titles, linked to the source.", font=f("JetBrainsMono-Regular", 28), fill=DIM)
+# status pills
+py = y1 - 78
+x = x0 + 50
+for lamp, label, value in [(OK, "sources", "FR · DE · EN"), (BLUE, "updated", "every 2 h"), (CRIT, "tracking", "none")]:
+    lf, vf = f("JetBrainsMono-Regular", 22), f("JetBrainsMono-Bold", 22)
+    wl, wv = d.textlength(label, font=lf), d.textlength(value, font=vf)
+    wbox = 44 + wl + 12 + wv + 20
+    d.rounded_rectangle([x, py, x + wbox, py + 46], 9, outline=BORDER, width=2)
+    d.ellipse([x + 18, py + 17, x + 30, py + 29], fill=lamp)
+    d.text((x + 44, py + 10), label, font=lf, fill=DIM)
+    d.text((x + 44 + wl + 12, py + 10), value, font=vf, fill=FG)
+    x += wbox + 14
+d.text((W - 70 - d.textlength("watch.lucienpannatier.ch", font=f("JetBrainsMono-Bold", 24)), H - 62), "watch.lucienpannatier.ch",
+       font=f("JetBrainsMono-Bold", 24), fill=BLUE)
+im.save("site/og.png")
+print("saved")
