@@ -43,9 +43,10 @@
   <section class="hero">
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="console">
-      <div class="console-top"><span class="lamp"></span><span class="lamp"></span><span class="lamp b"></span><span class="path">~/watch · zsh</span></div>
+      <div class="console-top"><span class="lamp"></span><span class="lamp"></span><span class="lamp b"></span>
+        <div class="cmdline"><span class="host"><span class="u">lucien</span>@<span class="p">blueteam</span>:~</span>$ <span id="typed">watch --country CH --topic cyber</span><span class="cursor" aria-hidden="true"></span></div>
+      </div>
       <div class="console-body">
-        <div class="cmdline"><span class="u">lucien</span>@<span class="p">blueteam</span>:~$ <span id="typed">watch --country CH --topic cyber</span><span class="cursor" aria-hidden="true"></span></div>
         <div class="idblock" id="idblock">
           <h1 class="name">Swiss Cyber Watch</h1>
           <p class="tagline">Swiss press, federal publications and the Swiss security community, de-duplicated. Original titles, every item links to its source.</p>
@@ -96,14 +97,12 @@
 
   <div class="grid">
     <section class="panel map-panel" aria-labelledby="h-map">
-      <div class="eyebrow"><span class="tag info">INFO</span><span class="prompt"><span class="u">$</span> geo --places</span></div>
       <h2 id="h-map">Where in Switzerland</h2>
       <p class="lede">Places named in cyber stories; a named organisation counts at its head office. Click a place to see its stories. <span class="lamp-inline crit"></span>with incidents <span class="lamp-inline on"></span>mentioned <span class="ping-inline"></span>new in the last 24 h</p>
       <div id="map" class="map" role="img" aria-label="Map of Switzerland: places named in cyber stories, or the head office of an organisation named"></div>
       <ol id="places" class="places"></ol>
     </section>
     <section class="panel" aria-labelledby="h-incidents">
-      <div class="eyebrow"><span class="tag crit">CRIT</span><span class="prompt"><span class="u">$</span> grep -i incident feed.log</span></div>
       <h2 id="h-incidents">Reported incidents</h2>
       <p class="lede">Incidents with Swiss targets as reported in the press, grouped when several outlets cover the same event. Reported, not verified by this site.</p>
       <div id="incidents" class="incidents"><p class="empty">Nothing yet.</p></div>
@@ -112,7 +111,6 @@
 
   <div class="grid even">
     <section class="panel" aria-labelledby="h-rw">
-      <div class="eyebrow"><span class="tag warn">WARN</span><span class="prompt"><span class="u">$</span> count --claims ransomware CH</span></div>
       <h2 id="h-rw">Ransomware in Switzerland</h2>
       <p class="lede">Claims posted on leak sites, per week. <strong>Claims by criminal groups, not confirmed incidents.</strong> No victim names on this site.</p>
       <div id="rw-chart" class="chart" role="img" aria-label="Weekly ransomware claims in Switzerland"></div>
@@ -123,7 +121,6 @@
       <p class="source-note">Source: <a id="rw-attr" href="https://ransomware.live/" rel="noopener noreferrer">Ransomware.live</a></p>
     </section>
     <section class="panel chart-panel" aria-labelledby="h-daily">
-      <div class="eyebrow"><span class="tag info">INFO</span><span class="prompt"><span class="u">$</span> histogram --per day</span></div>
       <h2 id="h-daily">Stories per day</h2>
       <p class="lede"><span class="lamp-inline crit"></span>incidents <span class="lamp-inline on"></span>other cyber stories</p>
       <div id="daily-chart" class="chart tall" role="img" aria-label="Cyber stories per day"></div>
@@ -131,7 +128,6 @@
   </div>
 
   <section class="panel" aria-labelledby="h-feed">
-    <div class="eyebrow"><span class="tag ok">OK</span><span class="prompt"><span class="u">$</span> tail -f feed.log</span></div>
     <div class="feed-head">
       <h2 id="h-feed">Feed <span id="feed-count" class="count"></span></h2>
       <div id="place-filter" class="place-filter"></div>
@@ -147,7 +143,7 @@
   </section>
 
   <details class="panel sources">
-    <summary><span class="eyebrow"><span class="tag info">INFO</span><span class="prompt"><span class="u">$</span> cat README.md</span></span><h2>Sources and method</h2></summary>
+    <summary><h2>Sources and method</h2></summary>
     <div class="method">
       <p>Every two hours, a script reads the feeds below, keeps items whose title matches cyber keywords (FR, DE, EN), sorts them into incidents, law enforcement, advisories, policy or other, and groups near-identical headlines. "Swiss-related" means the title names Switzerland, a canton, a Swiss city or a Swiss institution, or the item comes from the federal administration.</p>
       <p>Classification is keyword-based and will sometimes be wrong; when in doubt an article is labelled "other". The ransomware panel shows counts only: leak-site posts are extortion tools, often inaccurate, and naming victims here would only add pressure on them. Full method, limits and how to report an error: <a href="about.html">about</a>.</p>
