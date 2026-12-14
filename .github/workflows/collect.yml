@@ -88,3 +88,14 @@ jobs:
           grep -q "style.css?v=" /tmp/out/index.html
           npx --yes "wrangler@${WRANGLER_VERSION}" pages deploy /tmp/out \
             --project-name="$PAGES_PROJECT" --branch=main --commit-dirty=true
+
+      - name: Report to healthchecks.io
+        # Scheduled runs only: a missing ping means the collection stopped. Skipped if no URL is set.
+        if: always() && github.event_name == 'schedule'
+        env:
+          HC_URL: ${{ secrets.HEALTHCHECK_URL }}
+          OUTCOME: ${{ job.status }}
+        run: |
+          if [ -z "$HC_URL" ]; then echo "HEALTHCHECK_URL not set, skipping."; exit 0; fi
+          suffix=""; [ "$OUTCOME" = "success" ] || suffix="/fail"
+          curl -fsS -m 10 --retry 3 -o /dev/null "${HC_URL}${suffix}" || echo "::warning::healthchecks.io ping failed"
