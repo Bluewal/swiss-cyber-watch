@@ -455,6 +455,15 @@ function barChart(container, series, opts) {
     t.textContent = opts.unit ? `${+(step * i).toFixed(2)}${opts.unit}` : String(step * i);
     root.append(t);
   }
+  const overlay = [];
+  if (opts.baseline) {
+    // Reference level (e.g. the usual value), dashed across the chart over the bars, with a label.
+    const y = padT + (H - padT - padB) * (1 - Math.min(opts.baseline.value, nice) / nice);
+    overlay.push(svg("line", { x1: padL, x2: W, y1: y, y2: y, class: "baseline" }));
+    const t = svg("text", { x: W - 4, y: y - 5, "text-anchor": "end", class: "baseline-label" });
+    t.textContent = opts.baseline.label;
+    overlay.push(t);
+  }
   const slot = (W - padL) / series.length, bw = Math.max(1, slot * 0.72);
   if (opts.partial) {
     // Days before collection started: shaded and labelled, so nobody reads them as a trend.
@@ -493,7 +502,13 @@ function barChart(container, series, opts) {
       root.append(t);
     }
   });
+  overlay.forEach((n) => root.append(n));
   container.append(root);
+}
+
+function ordinal(n) {
+  const s = n % 100 >= 11 && n % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" })[n % 10] || "th";
+  return `${n}${s}`;
 }
 
 function niceStep(x) {
@@ -513,6 +528,11 @@ function renderRadar() {
     return;
   }
   const last = days[days.length - 1];
+  // Usual level: the median over the whole stored history (up to 90 days). A day above twice that
+  // level is marked as unusual.
+  const shares = days.map((d) => daily[d].share).sort((a, b) => a - b);
+  const typical = shares[Math.floor(shares.length / 2)];
+  const unusual = (v) => typical > 0 && v > 2 * typical;
   const series = [];
   for (let i = state.days - 1; i >= 0; i--) {
     const key = new Date(Date.parse(last) - i * 86400e3).toISOString().slice(0, 10);
@@ -520,24 +540,34 @@ function renderRadar() {
     const share = row ? row.share : 0;
     series.push({
       key, label: shortDate(key), short: shortDate(key),
-      values: [{ key: "share", value: share, color: C.blue,
-        tip: row ? `${shortDate(key)}: ${share.toFixed(2)} % of mitigated web attacks${row.rank ? ` · rank ${row.rank}` : " · not in the top 100"}`
+      values: [{ key: "share", value: share, color: unusual(share) ? C.crit : C.blue,
+        tip: row ? `${shortDate(key)}: ${row.rank ? `rank ${row.rank}` : "not in the top 100"} · ${share.toFixed(2)} % of mitigated web attacks`
+                   + (unusual(share) ? ` · unusual (over twice the typical ${typical.toFixed(2)} %)` : "")
                  : `${shortDate(key)}: no data` }],
     });
   }
-  barChart(box, series, { height: 190, labels: state.days === 7 ? 7 : 10, unit: " %", padL: 40 });
+  barChart(box, series, { height: 190, labels: state.days === 7 ? 7 : 10, unit: " %", padL: 40,
+    baseline: { value: typical, label: "typical level" } });
 
   // Average over the period, typical rank, and the period before when the history covers it.
   const avg = (keys) => keys.reduce((a, k) => a + daily[k].share, 0) / keys.length;
   const span = (from, n) => days.filter((d) => d <= from && Date.parse(from) - Date.parse(d) < n * 86400e3);
   const now = span(last, state.days);
   const before = span(new Date(Date.parse(last) - state.days * 86400e3).toISOString().slice(0, 10), state.days);
-  const ranks = now.map((k) => daily[k].rank).filter(Boolean).sort((a, b) => a - b);
-  const median = ranks.length ? ranks[Math.floor(ranks.length / 2)] : null;
-  let text = `Last ${state.days} days: ${avg(now).toFixed(2)} % on average`;
-  if (median) text += `, typical rank ${median}`;
-  if (before.length >= state.days * 0.8) text += ` (previous ${state.days} days: ${avg(before).toFixed(2)} %)`;
-  sum.textContent = text + ".";
+  // The rank reads better than a share: it leads, the share follows.
+  const rankOf = (keys) => {
+    const r = keys.map((k) => daily[k].rank).filter(Boolean).sort((a, b) => a - b);
+    return r.length ? r[Math.floor(r.length / 2)] : null;
+  };
+  const rank = rankOf(now), rankBefore = rankOf(before);
+  const odd = now.filter((k) => unusual(daily[k].share)).length;
+  let text = rank ? `Usually the ${ordinal(rank)} most targeted country over the last ${state.days} days`
+                  : `Outside the top 100 targeted countries over the last ${state.days} days`;
+  text += ` (${avg(now).toFixed(2)} % of mitigated web attacks worldwide`;
+  if (before.length >= state.days * 0.8) text += `; previous ${state.days} days: ${rankBefore ? `${ordinal(rankBefore)}, ` : ""}${avg(before).toFixed(2)} %`;
+  text += "). ";
+  text += odd ? `${odd} unusual ${odd > 1 ? "days" : "day"} in red.` : "No unusual day.";
+  sum.textContent = text;
 }
 
 function renderDaily(period) {
