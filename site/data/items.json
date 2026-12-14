@@ -294,20 +294,6 @@
   "cluster": "5d03a83ef47f3833"
  },
  {
-  "id": "a2932f8f058b246f",
-  "title": "Cyberattaques à l'IA: Trump donne 90 jours pour traquer les failles",
-  "link": "https://www.radiolac.ch/actualite/economie/cyberattaques-a-lia-trump-donne-90-jours-pour-traquer-les-failles/",
-  "source": "radiolac",
-  "source_name": "Radio Lac (ATS)",
-  "kind": "press",
-  "lang": "fr",
-  "published": "2026-12-11T23:51:11Z",
-  "category": "incident",
-  "swiss": false,
-  "first_seen": "2026-12-14T12:36:49Z",
-  "cluster": "2b72860c2cdbff90"
- },
- {
   "id": "2b72860c2cdbff90",
   "title": "Cyberattaques à l'IA: Trump donne 90 jours pour traquer les failles",
   "link": "https://www.lfm.ch/actualite/international/cyberattaques-a-lia-trump-donne-90-jours-pour-traquer-les-failles/",
@@ -334,20 +320,6 @@
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "37fdf2312734b68c"
- },
- {
-  "id": "1d04f38b9ee08a67",
-  "title": "Escroqueries par des coursiers: la police met en garde les jeunes",
-  "link": "https://www.radiolac.ch/actualite/geneve/escroqueries-par-des-coursiers-la-police-met-en-garde-les-jeunes/",
-  "source": "radiolac",
-  "source_name": "Radio Lac (ATS)",
-  "kind": "press",
-  "lang": "fr",
-  "published": "2026-12-11T16:28:49Z",
-  "category": "advisory",
-  "swiss": false,
-  "first_seen": "2026-12-14T12:36:49Z",
-  "cluster": "14046abfb50a005b"
  },
  {
   "id": "14046abfb50a005b",
@@ -457,9 +429,9 @@
   "lang": "fr",
   "published": "2026-12-11T11:21:31Z",
   "category": "incident",
-  "swiss": false,
+  "swiss": true,
   "first_seen": "2026-12-14T12:36:49Z",
-  "cluster": "855bf530dac6d303"
+  "cluster": "37fdf2312734b68c"
  },
  {
   "id": "37fdf2312734b68c",
@@ -932,7 +904,7 @@
   "kind": "press",
   "lang": "fr",
   "published": "2026-12-06T16:54:47Z",
-  "category": "incident",
+  "category": "other",
   "swiss": true,
   "first_seen": "2026-12-14T12:36:49Z",
   "cluster": "e88627da69a0d8a0"

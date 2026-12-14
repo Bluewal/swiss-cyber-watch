@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T12:36:49Z",
+ "generated": "2026-12-14T12:44:50Z",
  "sources": [
   {
    "id": "admin-ch",
@@ -32,28 +32,6 @@
    "url": "https://www.ictjournal.ch/taxonomy/term/404/feed",
    "entries": 20,
    "kept": 2,
-   "error": null
-  },
-  {
-   "id": "rts",
-   "name": "RTS Info",
-   "kind": "press",
-   "verified": true,
-   "ok": true,
-   "url": "https://www.rts.ch/info/?format=rss/news",
-   "entries": 25,
-   "kept": 0,
-   "error": null
-  },
-  {
-   "id": "letemps",
-   "name": "Le Temps",
-   "kind": "press",
-   "verified": true,
-   "ok": true,
-   "url": "https://www.letemps.ch/articles.rss",
-   "entries": 21,
-   "kept": 0,
    "error": null
   },
   {
@@ -123,17 +101,6 @@
    "error": null
   },
   {
-   "id": "abuse-ch",
-   "name": "abuse.ch",
-   "kind": "community",
-   "verified": true,
-   "ok": true,
-   "url": "https://abuse.ch/rss/",
-   "entries": 19,
-   "kept": 0,
-   "error": null
-  },
-  {
    "id": "20min-fr",
    "name": "20 minutes",
    "kind": "press",
@@ -142,17 +109,6 @@
    "url": "https://partner-feeds.20min.ch/rss/20minutes",
    "entries": 120,
    "kept": 4,
-   "error": null
-  },
-  {
-   "id": "24heures",
-   "name": "24 heures",
-   "kind": "press",
-   "verified": true,
-   "ok": true,
-   "url": "https://partner-feeds.publishing.tamedia.ch/rss/24heures",
-   "entries": 63,
-   "kept": 0,
    "error": null
   },
   {
@@ -174,7 +130,7 @@
    "ok": true,
    "url": "https://partner-feeds.20min.ch/rss/20minuten",
    "entries": 115,
-   "kept": 2,
+   "kept": 1,
    "error": null
   },
   {
@@ -184,18 +140,7 @@
    "verified": true,
    "ok": true,
    "url": "https://www.swissinfo.ch/eng/sitemap-news.xml",
-   "entries": 14,
-   "kept": 0,
-   "error": null
-  },
-  {
-   "id": "lenews",
-   "name": "Le News",
-   "kind": "press",
-   "verified": true,
-   "ok": true,
-   "url": "https://lenews.ch/feed/",
-   "entries": 10,
+   "entries": 15,
    "kept": 0,
    "error": null
   },
@@ -211,43 +156,10 @@
    "error": null
   },
   {
-   "id": "radiolac",
-   "name": "Radio Lac (ATS)",
-   "kind": "press",
-   "verified": false,
-   "ok": true,
-   "url": "https://www.radiolac.ch/feed/",
-   "entries": 100,
-   "kept": 2,
-   "error": null
-  },
-  {
-   "id": "lematin",
-   "name": "Le Matin",
-   "kind": "press",
-   "verified": false,
-   "ok": false,
-   "url": null,
-   "entries": 0,
-   "kept": 0,
-   "error": "https://partner-feeds.publishing.tamedia.ch/rss/lematin: not valid XML; https://www.lematin.ch/rss.html: HTTP 404"
-  },
-  {
-   "id": "tdg",
-   "name": "Tribune de Genève",
-   "kind": "press",
-   "verified": false,
-   "ok": true,
-   "url": "https://partner-feeds.publishing.tamedia.ch/rss/tdg",
-   "entries": 61,
-   "kept": 0,
-   "error": null
-  },
-  {
    "id": "blick-fr",
    "name": "Blick Romandie",
    "kind": "press",
-   "verified": false,
+   "verified": true,
    "ok": true,
    "url": "https://www.blick.ch/fr/rss.xml",
    "entries": 50,
@@ -258,7 +170,7 @@
    "id": "rts-tech",
    "name": "RTS Sciences-Tech",
    "kind": "press",
-   "verified": false,
+   "verified": true,
    "ok": true,
    "url": "https://www.rts.ch/info/sciences-tech/?format=rss/news",
    "entries": 25,
@@ -266,32 +178,10 @@
    "error": null
   },
   {
-   "id": "heidi",
-   "name": "Heidi.news",
-   "kind": "press",
-   "verified": false,
-   "ok": false,
-   "url": null,
-   "entries": 0,
-   "kept": 0,
-   "error": "https://www.heidi.news/rss: HTTP 404; https://www.heidi.news/feed: HTTP 404"
-  },
-  {
-   "id": "laliberte",
-   "name": "La Liberté",
-   "kind": "press",
-   "verified": false,
-   "ok": false,
-   "url": null,
-   "entries": 0,
-   "kept": 0,
-   "error": "https://www.laliberte.ch/rss: HTTP 403; https://www.laliberte.ch/feed: HTTP 403"
-  },
-  {
    "id": "lfm",
    "name": "LFM",
    "kind": "press",
-   "verified": false,
+   "verified": true,
    "ok": true,
    "url": "https://www.lfm.ch/feed/",
    "entries": 100,
