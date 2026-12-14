@@ -1,5 +1,33 @@
 [
  {
+  "id": "557bb1b9c59793c6",
+  "title": "Swica meldet Cybervorfall",
+  "link": "https://www.inside-it.ch/swica-meldet-cybervorfall-20261214",
+  "source": "inside-it",
+  "source_name": "Inside IT",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-14T14:57:03Z",
+  "category": "other",
+  "swiss": false,
+  "first_seen": "2026-12-14T15:17:00Z",
+  "cluster": "e049037578a11bf8"
+ },
+ {
+  "id": "6ef10db3266062e5",
+  "title": "Über 200 Schweizer Firmen angegriffen: Schlag gegen Akira-Hacker",
+  "link": "https://www.20min.ch/story/cyberkriminalitaet-ueber-200-schweizer-firmen-angegriffen-schlag-gegen-akira-hacker-103685378",
+  "source": "20min-de",
+  "source_name": "20 Minuten",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-14T14:56:04Z",
+  "category": "incident",
+  "swiss": true,
+  "first_seen": "2026-12-14T15:17:00Z",
+  "cluster": "6ef10db3266062e5"
+ },
+ {
   "id": "e049037578a11bf8",
   "title": "Swica à son tour victime d'une cyberattaque",
   "link": "https://www.lfm.ch/actualite/suisse/swica-a-son-tour-victime-dune-cyberattaque/",
@@ -25,7 +53,7 @@
   "category": "other",
   "swiss": true,
   "first_seen": "2026-12-14T12:22:24Z",
-  "cluster": "2f69a697cc412b1c"
+  "cluster": "e049037578a11bf8"
  },
  {
   "id": "1e638c77d688e7e3",
