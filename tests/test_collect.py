@@ -259,6 +259,20 @@ class PipelineTests(unittest.TestCase):
         self.assertFalse(health["ok"])
         self.assertEqual(radar["daily"][day]["share"], 0.4)
 
+    def test_health_problems(self):
+        def src(kind, ok):
+            return {"kind": kind, "ok": ok}
+        fresh = {"daily": {(NOW.date() - dt.timedelta(days=1)).isoformat(): {"share": 0.5, "rank": 18}}}
+        good = {"sources": [src("press", True), src("press", True), src("official", False), src("ransomware", False)]}
+        self.assertEqual(collect.health_problems(good, fresh, NOW), [])
+        bad = {"sources": [src("press", True), src("press", False), src("press", False), src("official", True)]}
+        self.assertEqual(collect.health_problems(bad, fresh, NOW), [], "half working is still fine")
+        bad["sources"].append(src("press", False))
+        self.assertIn("2/5 news sources", collect.health_problems(bad, fresh, NOW)[0])
+        old = {"daily": {(NOW.date() - dt.timedelta(days=4)).isoformat(): {"share": 0.5, "rank": 18}}}
+        self.assertIn("4 days old", collect.health_problems(good, old, NOW)[0])
+        self.assertEqual(collect.health_problems(good, None, NOW), [], "no Radar data yet is not an alarm")
+
     def test_corrections(self):
         items = [{"link": "https://e.ch/1", "category": "incident", "swiss": True},
                  {"link": "https://e.ch/2", "category": "incident", "swiss": True},

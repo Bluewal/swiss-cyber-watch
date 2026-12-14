@@ -105,4 +105,8 @@ jobs:
         run: |
           if [ -z "$HC_URL" ]; then echo "HEALTHCHECK_URL not set, skipping."; exit 0; fi
           suffix=""; [ "$OUTCOME" = "success" ] || suffix="/fail"
-          curl -fsS -m 10 --retry 3 -o /dev/null "${HC_URL}${suffix}" || echo "::warning::healthchecks.io ping failed"
+          # A successful run can still hide partial failures (most sources down, Radar stale):
+          # those also ping /fail, with the reason in the ping body.
+          report=$(python3 collector/collect.py --check) || suffix="/fail"
+          echo "$report"
+          curl -fsS -m 10 --retry 3 -o /dev/null --data-raw "$report" "${HC_URL}${suffix}" || echo "::warning::healthchecks.io ping failed"

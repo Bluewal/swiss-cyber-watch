@@ -869,9 +869,33 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA) ->
     return 0 if working else 1
 
 
+def health_problems(meta: dict, radar: dict | None, now: dt.datetime) -> list[str]:
+    """Partial failures that a successful run hides, for the healthchecks.io ping:
+    fewer than half of the news sources working, or Cloudflare Radar data older than 3 days
+    (about a day of failures, since the last 2 days are fetched again on every run)."""
+    problems = []
+    feeds = [s for s in meta.get("sources", []) if s.get("kind") in ("press", "official")]
+    working = sum(1 for s in feeds if s.get("ok"))
+    if feeds and working * 2 < len(feeds):
+        problems.append(f"only {working}/{len(feeds)} news sources working")
+    days = sorted((radar or {}).get("daily") or {})
+    if days:
+        age = (now.date() - dt.date.fromisoformat(days[-1])).days
+        if age > 3:
+            problems.append(f"Cloudflare Radar data is {age} days old")
+    return problems
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.parse_args()
+    parser.add_argument("--check", action="store_true",
+                        help="report partial failures of the last run (exit 1 if any), without collecting")
+    args = parser.parse_args()
+    if args.check:
+        problems = health_problems(load_json(DATA / "meta.json", {}), load_json(DATA / "radar.json", None),
+                                   dt.datetime.now(UTC))
+        print("; ".join(problems) or "all good")
+        return 1 if problems else 0
     return run()
 
 
