@@ -132,7 +132,7 @@ const PLACES = [
   ["Lausanne", 6.63, 46.52, ["lausanne", "lausannois", "vaud", "waadt", "vaudois", "alpiq"]],
   ["Neuchâtel", 6.93, 46.99, ["neuchatel", "neuenburg"]],
   ["Fribourg", 7.16, 46.80, ["fribourg", "freiburg", "fribourgeois"]],
-  ["Bern", 7.45, 46.95, ["bern", "berne", "bernois", "berner", "bedag", "mobiliar", "publica", "die post", "la poste suisse", "swiss post", "swisscom", "ruag", "bkw", "swissmedic", "visana"]],
+  ["Bern", 7.45, 46.95, ["bern", "berne", "bernois", "berner", "bedag", "mobiliar", "mobiliere", "cff", "sbb", "publica", "die post", "la poste suisse", "swiss post", "swisscom", "ruag", "bkw", "swissmedic", "visana"]],
   ["Biel", 7.25, 47.14, ["biel", "bienne"]],
   ["Delémont", 7.34, 47.36, ["jura", "delemont", "jurassien"]],
   ["Sion", 7.36, 46.23, ["sion", "sitten", "valais", "wallis", "valaisan", "walliser"]],
@@ -514,11 +514,14 @@ function renderSources() {
   const body = $("sources");
   body.replaceChildren();
   const select = $("f-source");
+  // Items kept over the last 30 days, per source: what each source actually brings.
+  const since = Date.now() - 30 * 86400e3, kept30 = {};
+  for (const i of ITEMS) if (Date.parse(i.published) >= since) kept30[i.source] = (kept30[i.source] || 0) + 1;
   for (const s of META.sources || []) {
     const status = s.ok ? el("span", { class: "ok", text: "working" }) : el("span", { class: "err", text: s.error === "disabled" ? "disabled" : "unreachable" });
     const name = s.url && s.kind !== "ransomware" ? link(s.url, s.name) : el("span", { text: s.name });
     body.append(el("tr", {}, el("td", {}, name), el("td", { text: s.kind }), el("td", {}, status),
-      el("td", { text: s.kind === "ransomware" ? "counts only" : String(s.kept) })));
+      el("td", { text: s.kind === "ransomware" ? "counts only" : String(kept30[s.id] || 0) })));
     if (s.kind !== "ransomware" && !select.querySelector(`option[value="${CSS.escape(s.id)}"]`)) {
       select.append(el("option", { value: s.id, text: s.name }));
     }

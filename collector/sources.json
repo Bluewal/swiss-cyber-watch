@@ -1,5 +1,5 @@
 {
-  "_comment": "Each source lists one or more candidate URLs; the first one that returns a valid feed wins (RSS, Atom or a Google News sitemap). 'verified' records whether the URL was confirmed by hand. 'scope': 'security' = every item is cyber-related, 'general' = items are kept only if they match the cyber keywords. 'local': true marks a Swiss IT trade outlet (general news outlets cover foreign events too); its incident and law-enforcement stories count as Swiss-related even when the title names no Swiss place.",
+  "_comment": "Each source lists one or more candidate URLs; the first one that returns a valid feed wins (RSS, Atom or a Google News sitemap). 'verified' records whether the URL was confirmed by hand. 'scope': 'security' = every item is cyber-related, 'general' = items are kept only if they match the cyber keywords. 'local': true marks a Swiss IT trade outlet (general news outlets cover foreign events too); its incident and law-enforcement stories count as Swiss-related even when the title names no Swiss place. Curated: a source stays only if it brings Swiss cyber stories that others do not (see the 30-day column on the dashboard).",
   "feeds": [
     {
       "id": "admin-ch",
@@ -38,30 +38,6 @@
       "urls": [
         "https://www.ictjournal.ch/taxonomy/term/404/feed"
       ]
-    },
-    {
-      "id": "rts",
-      "name": "RTS Info",
-      "kind": "press",
-      "lang": "fr",
-      "scope": "general",
-      "verified": true,
-      "urls": [
-        "https://www.rts.ch/info/?format=rss/news"
-      ],
-      "local": false
-    },
-    {
-      "id": "letemps",
-      "name": "Le Temps",
-      "kind": "press",
-      "lang": "fr",
-      "scope": "general",
-      "verified": true,
-      "urls": [
-        "https://www.letemps.ch/articles.rss"
-      ],
-      "local": false
     },
     {
       "id": "inside-it",
@@ -137,18 +113,6 @@
       "local": false
     },
     {
-      "id": "abuse-ch",
-      "name": "abuse.ch",
-      "kind": "community",
-      "lang": "en",
-      "scope": "security",
-      "verified": true,
-      "urls": [
-        "https://abuse.ch/rss/"
-      ],
-      "local": false
-    },
-    {
       "id": "20min-fr",
       "name": "20 minutes",
       "kind": "press",
@@ -159,19 +123,6 @@
       "urls": [
         "https://partner-feeds.20min.ch/rss/20minutes",
         "https://www.20min.ch/fr/rss"
-      ]
-    },
-    {
-      "id": "24heures",
-      "name": "24 heures",
-      "kind": "press",
-      "lang": "fr",
-      "scope": "general",
-      "verified": true,
-      "local": false,
-      "urls": [
-        "https://partner-feeds.publishing.tamedia.ch/rss/24heures",
-        "https://www.24heures.ch/rss.html"
       ]
     },
     {
@@ -213,18 +164,6 @@
       ]
     },
     {
-      "id": "lenews",
-      "name": "Le News",
-      "kind": "press",
-      "lang": "en",
-      "scope": "general",
-      "verified": true,
-      "local": false,
-      "urls": [
-        "https://lenews.ch/feed/"
-      ]
-    },
-    {
       "id": "thelocal",
       "name": "The Local Switzerland",
       "kind": "press",
@@ -237,50 +176,12 @@
       ]
     },
     {
-      "id": "radiolac",
-      "name": "Radio Lac (ATS)",
-      "kind": "press",
-      "lang": "fr",
-      "scope": "general",
-      "verified": false,
-      "local": false,
-      "urls": [
-        "https://www.radiolac.ch/feed/"
-      ]
-    },
-    {
-      "id": "lematin",
-      "name": "Le Matin",
-      "kind": "press",
-      "lang": "fr",
-      "scope": "general",
-      "verified": false,
-      "local": false,
-      "urls": [
-        "https://partner-feeds.publishing.tamedia.ch/rss/lematin",
-        "https://www.lematin.ch/rss.html"
-      ]
-    },
-    {
-      "id": "tdg",
-      "name": "Tribune de Genève",
-      "kind": "press",
-      "lang": "fr",
-      "scope": "general",
-      "verified": false,
-      "local": false,
-      "urls": [
-        "https://partner-feeds.publishing.tamedia.ch/rss/tdg",
-        "https://www.tdg.ch/rss.html"
-      ]
-    },
-    {
       "id": "blick-fr",
       "name": "Blick Romandie",
       "kind": "press",
       "lang": "fr",
       "scope": "general",
-      "verified": false,
+      "verified": true,
       "local": false,
       "urls": [
         "https://www.blick.ch/fr/rss.xml",
@@ -293,37 +194,11 @@
       "kind": "press",
       "lang": "fr",
       "scope": "general",
-      "verified": false,
+      "verified": true,
       "local": false,
       "urls": [
         "https://www.rts.ch/info/sciences-tech/?format=rss/news",
         "https://www.rts.ch/info/sciences-tech/?format=rss/all"
-      ]
-    },
-    {
-      "id": "heidi",
-      "name": "Heidi.news",
-      "kind": "press",
-      "lang": "fr",
-      "scope": "general",
-      "verified": false,
-      "local": false,
-      "urls": [
-        "https://www.heidi.news/rss",
-        "https://www.heidi.news/feed"
-      ]
-    },
-    {
-      "id": "laliberte",
-      "name": "La Liberté",
-      "kind": "press",
-      "lang": "fr",
-      "scope": "general",
-      "verified": false,
-      "local": false,
-      "urls": [
-        "https://www.laliberte.ch/rss",
-        "https://www.laliberte.ch/feed"
       ]
     },
     {
@@ -332,7 +207,7 @@
       "kind": "press",
       "lang": "fr",
       "scope": "general",
-      "verified": false,
+      "verified": true,
       "local": false,
       "urls": [
         "https://www.lfm.ch/feed/"

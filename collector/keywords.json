@@ -368,7 +368,19 @@
     "\\bofcs\\b",
     "\\bbacs\\b",
     "\\bncsc\\b",
-    "\\bfedpol\\b"
+    "\\bfedpol\\b",
+    "mobiliere",
+    "\\bcff\\b",
+    "\\bffs\\b",
+    "chemins de fer federaux",
+    "chemins de fer rhetiques",
+    "la poste\\b(?!.*france)",
+    "\\bpostfinance",
+    "\\bsuva\\b",
+    "swiss life",
+    "\\bbcv\\b",
+    "\\bbcge\\b",
+    "banque cantonale"
   ],
   "_comment_foreign": "A Swiss outlet's incident story is not counted as Swiss-related when its title names a foreign country or region and no Swiss one.",
   "foreign": [
@@ -475,6 +487,18 @@
     "\\bsurvey\\b",
     "\\breport\\b",
     "\\bbericht\\b",
-    "\\brapport\\b"
+    "\\brapport\\b",
+    "se multipli",
+    "en hausse",
+    "augment",
+    "explos",
+    "nehmen zu",
+    "zunahme",
+    "steigt",
+    "steigen",
+    "increase",
+    "rising",
+    "on the rise",
+    "\\bcas signales\\b"
   ]
 }
