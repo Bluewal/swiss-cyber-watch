@@ -67,8 +67,9 @@ jobs:
           exit 1
 
       - name: Deploy to Cloudflare Pages (Direct Upload)
-        # Scheduled runs deploy only when the data changed; manual runs and code pushes always deploy.
-        if: steps.commit.outputs.changed == 'true' || github.event_name != 'schedule'
+        # Timed runs (schedule, or dispatch from the Cloudflare cron) deploy only when the data changed;
+        # code pushes always deploy.
+        if: steps.commit.outputs.changed == 'true' || github.event_name == 'push'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
@@ -90,8 +91,9 @@ jobs:
             --project-name="$PAGES_PROJECT" --branch=main --commit-dirty=true
 
       - name: Report to healthchecks.io
-        # Scheduled runs only: a missing ping means the collection stopped. Skipped if no URL is set.
-        if: always() && github.event_name == 'schedule'
+        # Timed runs only (GitHub schedule or the Cloudflare cron's dispatch): a missing ping means
+        # the collection stopped. Skipped if no URL is set.
+        if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
         env:
           HC_URL: ${{ secrets.HEALTHCHECK_URL }}
           OUTCOME: ${{ job.status }}
