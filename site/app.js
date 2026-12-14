@@ -459,10 +459,11 @@ function barChart(container, series, opts) {
   if (opts.baseline) {
     // Reference level (e.g. the usual value), dashed across the chart over the bars, with a label.
     const y = padT + (H - padT - padB) * (1 - Math.min(opts.baseline.value, nice) / nice);
-    overlay.push(svg("line", { x1: padL, x2: W, y1: y, y2: y, class: "baseline" }));
-    const t = svg("text", { x: W - 4, y: y - 5, "text-anchor": "end", class: "baseline-label" });
-    t.textContent = opts.baseline.label;
-    overlay.push(t);
+    const line = svg("line", { x1: padL, x2: W, y1: y, y2: y, class: "baseline" });
+    const tip = svg("title");
+    tip.textContent = opts.baseline.label;
+    line.append(tip);
+    overlay.push(line);
   }
   const slot = (W - padL) / series.length, bw = Math.max(1, slot * 0.72);
   if (opts.partial) {
@@ -547,7 +548,7 @@ function renderRadar() {
     });
   }
   barChart(box, series, { height: 190, labels: state.days === 7 ? 7 : 10, unit: " %", padL: 40,
-    baseline: { value: typical, label: "typical level" } });
+    baseline: { value: typical, label: `typical level: ${typical.toFixed(2)} % (90-day median)` } });
 
   // Average over the period, typical rank, and the period before when the history covers it.
   const avg = (keys) => keys.reduce((a, k) => a + daily[k].share, 0) / keys.length;
