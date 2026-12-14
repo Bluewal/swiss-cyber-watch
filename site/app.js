@@ -1,6 +1,8 @@
 /* Swiss Cyber Watch — renders the static JSON written by the collector.
    All feed text goes through textContent: nothing from a feed is ever parsed as HTML. */
 "use strict";
+document.documentElement.classList.add("js");
+const C = { blue: "#5AA2FF", crit: "#F0563A", warn: "#D9A441" };
 
 const CATS = [
   ["all", "All"], ["incident", "Incidents"], ["law", "Law enforcement"],
@@ -261,28 +263,48 @@ function dailyCounts(period, pick) {
 }
 
 function renderSparks(period) {
-  spark("s-stories", dailyCounts(period.filter((i) => i.swiss), () => true), "#3d8bfd");
-  spark("s-incidents", dailyCounts(period.filter((i) => i.swiss), (c) => c.latest.category === "incident"), "#e5484d");
-  spark("s-official", dailyCounts(period.filter((i) => i.kind === "official"), () => true), "#3d8bfd");
-  if (STATS.ransomware) spark("s-rw", STATS.ransomware.weekly.map((w) => w.count), "#f5a524");
+  spark("s-stories", dailyCounts(period.filter((i) => i.swiss), () => true), C.blue);
+  spark("s-incidents", dailyCounts(period.filter((i) => i.swiss), (c) => c.latest.category === "incident"), C.crit);
+  spark("s-official", dailyCounts(period.filter((i) => i.kind === "official"), () => true), C.blue);
+  if (STATS.ransomware) spark("s-rw", STATS.ransomware.weekly.map((w) => w.count), C.warn);
 }
 
 /* ---------------------------------------------------------------- render */
 
 function renderStatus() {
-  const box = $("status"), text = $("status-text");
-  if (!META.generated) { text.textContent = "Waiting for the first collection"; return; }
+  const lamp = $("p-status-lamp");
+  if (!META.generated) {
+    $("p-status").textContent = "waiting for first run";
+    lamp.className = "st warn";
+    return;
+  }
   const ok = (META.sources || []).filter((s) => s.ok).length;
   const total = (META.sources || []).length;
   const stale = Date.now() - Date.parse(META.generated) > 8 * 3600e3;
-  box.className = "status " + (stale ? "stale" : "live");
-  text.textContent = `Updated ${ago(META.generated)} · ${ok}/${total} sources`;
+  $("p-status").textContent = stale ? "stale" : ok === total ? "operational" : "degraded";
+  lamp.className = "st " + (stale || ok < total ? "warn" : "ok");
+  $("p-sources").textContent = `${ok}/${total} up`;
+  $("p-updated").textContent = ago(META.generated);
+}
+
+function boot() {
+  const typed = $("typed"), id = $("idblock"), bar = $("statusbar");
+  const done = () => { id.classList.add("show"); setTimeout(() => bar.classList.add("boot"), 250); };
+  if (REDUCED) { done(); return; }
+  const text = typed.textContent;
+  typed.textContent = "";
+  let i = 0;
+  const tick = () => {
+    typed.textContent = text.slice(0, ++i);
+    if (i < text.length) setTimeout(tick, 28 + Math.random() * 40);
+    else setTimeout(done, 180);
+  };
+  setTimeout(tick, 250);
 }
 
 function renderKpis(period) {
   const swissClusters = clusters(period.filter((i) => i.swiss));
   countUp($("k-stories"), swissClusters.length);
-  $("k-stories-sub").textContent = `last ${state.days} days, de-duplicated`;
   countUp($("k-incidents"), swissClusters.filter((c) => c.latest.category === "incident").length);
   countUp($("k-official"), period.filter((i) => i.kind === "official").length);
 
@@ -290,13 +312,14 @@ function renderKpis(period) {
   if (rw) {
     countUp($("k-rw30"), rw.last30);
     const d30 = pct(rw.last30, rw.last30_prev_year);
-    $("k-rw30-sub").textContent = d30 ? `${d30} vs same period last year` : "claimed on leak sites";
+    $("k-rw30-sub").textContent = d30 ? `${d30} vs last year` : "leak-site claims";
     countUp($("k-rwytd"), rw.ytd);
     const dy = pct(rw.ytd, rw.ytd_prev_year);
-    $("k-rwytd-sub").textContent = `vs ${rw.ytd_prev_year} same span last year${dy ? ` (${dy})` : ""}`;
+    $("k-rwytd-sub").textContent = `vs ${rw.ytd_prev_year} last year${dy ? ` (${dy})` : ""}`;
   } else {
     $("k-rw30").textContent = "–"; $("k-rwytd").textContent = "–";
     $("k-rw30-sub").textContent = "no data yet";
+    $("k-rwytd-sub").textContent = "no data yet";
   }
 }
 
@@ -306,7 +329,7 @@ function renderIncidents(period) {
     .sort((a, b) => b.sources.size - a.sources.size || b.latest.published.localeCompare(a.latest.published))
     .slice(0, 8);
   box.replaceChildren();
-  if (!list.length) { box.append(el("p", { class: "empty", text: "No Swiss incident story in this period." })); return; }
+  if (!list.length) { box.append(el("p", { class: "empty", text: "no Swiss incident story in this period" })); return; }
   for (const c of list) {
     const first = c.items[c.items.length - 1];
     const ul = el("ul");
@@ -315,7 +338,7 @@ function renderIncidents(period) {
         el("span", { class: "info", text: `· ${item.source_name} · ${ago(item.published)}` })));
     }
     const n = c.items.length, s = c.sources.size;
-    box.append(el("article", { class: "incident" },
+    box.append(el("article", { class: "inc-card" },
       el("div", { class: "meta" },
         el("span", { text: `${n} ${n > 1 ? "stories" : "story"} · ${s} ${s > 1 ? "sources" : "source"}` }),
         el("span", { text: `first ${shortDate(first.published)}` })),
@@ -379,8 +402,8 @@ function renderDaily(period) {
     series.push({
       label: shortDate(key), short: shortDate(key),
       values: [
-        { key: "other stories", value: row.other, color: "#3d8bfd" },
-        { key: "incidents", value: row.incident, color: "#e5484d" },
+        { key: "other stories", value: row.other, color: C.blue },
+        { key: "incidents", value: row.incident, color: C.crit },
       ],
     });
   }
@@ -393,7 +416,7 @@ function renderRansomware() {
   if (!rw) { chart.replaceChildren(el("p", { class: "empty", text: "No data yet." })); return; }
   barChart(chart, rw.weekly.map((w) => ({
     label: `Week of ${shortDate(w.week)}`, short: shortDate(w.week),
-    values: [{ key: "claims", value: w.count, color: "#f5a524" }],
+    values: [{ key: "claims", value: w.count, color: C.warn }],
   })), { height: 150, labels: 7 });
 
   const fill = (id, rows) => {
@@ -439,12 +462,12 @@ function renderFeed(period) {
   $("feed-count").textContent = `(${list.length})`;
   const feed = $("feed");
   feed.replaceChildren();
-  if (!list.length) feed.append(el("li", {}, el("span"), el("p", { class: "empty", text: "Nothing matches these filters." })));
+  if (!list.length) feed.append(el("li", {}, el("span"), el("p", { class: "empty", text: "nothing matches these filters" })));
   for (const c of list.slice(0, state.shown)) {
     const item = c.latest;
     const others = [...c.sources].filter((s) => s !== item.source_name);
     feed.append(el("li", {},
-      el("span", { class: `tag ${item.category}`, text: TAG_LABEL[item.category] || item.category }),
+      el("span", { class: `cat ${item.category}`, text: TAG_LABEL[item.category] || item.category }),
       el("div", {},
         el("div", { class: "title" }, link(item.link, item.title)),
         el("div", { class: "info" },
@@ -475,6 +498,7 @@ function renderSources() {
 function render() {
   const period = inPeriod(ITEMS);
   document.querySelectorAll(".periods button").forEach((b) => b.classList.toggle("active", Number(b.dataset.days) === state.days));
+  document.querySelectorAll("[data-win]").forEach((n) => { n.textContent = `${state.days}d`; });
   renderKpis(period);
   renderSparks(period);
   renderMap(period);
@@ -500,6 +524,7 @@ function bind() {
 
 async function init() {
   bind();
+  boot();
   [ITEMS, STATS, META] = await Promise.all([
     getJSON("data/items.json", []), getJSON("data/stats.json", {}), getJSON("data/meta.json", {}),
   ]);

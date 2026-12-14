@@ -56,3 +56,5 @@ Add an entry to `collector/sources.json`. List several candidate URLs if unsure:
 ## Licence
 
 Code under the [MIT licence](LICENSE). Titles and linked articles belong to their publishers.
+
+Fonts in `site/fonts/` (same files as lucienpannatier.ch): [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) and [Space Mono](https://github.com/googlefonts/spacemono), both under the SIL Open Font License 1.1.

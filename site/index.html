@@ -10,102 +10,145 @@
 <meta property="og:title" content="Swiss Cyber Watch">
 <meta property="og:description" content="Swiss cyber news, incidents and official publications in one place. Original titles, links to the sources.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="./" aria-label="Swiss Cyber Watch home">
-    <svg class="logo" viewBox="0 0 10 10" aria-hidden="true" shape-rendering="crispEdges">
-      <rect width="10" height="10" fill="#d52b1e"/>
-      <rect x="4" y="2" width="2" height="6" fill="#fff"/>
-      <rect x="2" y="4" width="6" height="2" fill="#fff"/>
-      <rect class="logo-scan" x="0" y="0" width="10" height="1" fill="#fff" opacity=".18"/>
-    </svg>
-    <span class="brand-text"><strong>Swiss Cyber Watch</strong><small>by <span class="pixel">Bluewall</span></small></span>
-  </a>
-  <div class="status" id="status" aria-live="polite"><span class="dot"></span><span id="status-text">Loading…</span></div>
-  <nav class="periods" aria-label="Period">
-    <button type="button" data-days="7">7 days</button>
-    <button type="button" data-days="30" class="active">30 days</button>
-    <button type="button" data-days="90">90 days</button>
-  </nav>
+  <div class="wrap topbar">
+    <a class="brand" href="./"><span class="dot" aria-hidden="true"></span>swiss-cyber-watch</a>
+    <nav class="periods" aria-label="Period">
+      <button type="button" data-days="7">7d</button>
+      <button type="button" data-days="30" class="active">30d</button>
+      <button type="button" data-days="90">90d</button>
+    </nav>
+  </div>
 </header>
 <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
 
-<main>
+<main class="wrap">
   <section class="hero">
-    <h1>What's happening in <span class="grad">Swiss cyber</span></h1>
-    <p class="intro">Swiss press, federal publications and the Swiss security community, de-duplicated and sorted. Titles stay in their original language, every item links to its source.</p>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="console">
+      <div class="console-top"><span class="lamp"></span><span class="lamp"></span><span class="lamp b"></span><span class="path">~/watch · zsh</span></div>
+      <div class="console-body">
+        <div class="cmdline"><span class="u">lucien</span>@<span class="p">blueteam</span>:~$ <span id="typed">watch --country CH --topic cyber</span><span class="cursor" aria-hidden="true"></span></div>
+        <div class="idblock" id="idblock">
+          <h1 class="name">Swiss Cyber Watch</h1>
+          <p class="tagline">Cyber news from Switzerland: Swiss press, federal publications and the Swiss security community, de-duplicated and sorted. Titles stay in their original language, every item links to its source.</p>
+          <div class="statusbar" id="statusbar">
+            <div class="svc i0"><span class="st" id="p-status-lamp"></span><span class="lbl">status</span><span class="val" id="p-status">loading</span></div>
+            <div class="svc i1"><span class="st on"></span><span class="lbl">sources</span><span class="val" id="p-sources">–</span></div>
+            <div class="svc i2 now"><span class="st on"></span><span class="lbl">updated</span><span class="val" id="p-updated">–</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="kpis" aria-label="Key figures">
-    <article class="kpi"><h2>Swiss cyber stories</h2><p class="num" id="k-stories">–</p><p class="sub" id="k-stories-sub">&nbsp;</p><div class="spark" id="s-stories"></div></article>
-    <article class="kpi accent"><h2>Incident reports</h2><p class="num" id="k-incidents">–</p><p class="sub">stories about attacks and leaks</p><div class="spark" id="s-incidents"></div></article>
-    <article class="kpi"><h2>Official</h2><p class="num" id="k-official">–</p><p class="sub">federal publications on cyber</p><div class="spark" id="s-official"></div></article>
-    <article class="kpi warn"><h2>Ransomware claims, 30 days</h2><p class="num" id="k-rw30">–</p><p class="sub" id="k-rw30-sub">&nbsp;</p><div class="spark" id="s-rw"></div></article>
-    <article class="kpi warn"><h2>Ransomware claims, year to date</h2><p class="num" id="k-rwytd">–</p><p class="sub" id="k-rwytd-sub">&nbsp;</p></article>
+    <article class="kpi">
+      <div class="k-top"><span class="k-lbl">stories</span><span class="k-win" data-win>30d</span></div>
+      <p class="num" id="k-stories">–</p>
+      <div class="spark" id="s-stories"></div>
+      <div class="k-meta"><span id="k-stories-sub">swiss-related, de-duplicated</span><span class="s-on">tracked</span></div>
+    </article>
+    <article class="kpi crit">
+      <div class="k-top"><span class="k-lbl">incidents</span><span class="k-win" data-win>30d</span></div>
+      <p class="num" id="k-incidents">–</p>
+      <div class="spark" id="s-incidents"></div>
+      <div class="k-meta"><span>attacks, leaks, outages</span><span class="s-crit">reported</span></div>
+    </article>
+    <article class="kpi">
+      <div class="k-top"><span class="k-lbl">official</span><span class="k-win" data-win>30d</span></div>
+      <p class="num" id="k-official">–</p>
+      <div class="spark" id="s-official"></div>
+      <div class="k-meta"><span>federal publications</span><span class="s-ok">published</span></div>
+    </article>
+    <article class="kpi warn">
+      <div class="k-top"><span class="k-lbl">ransomware</span><span class="k-win">30d</span></div>
+      <p class="num" id="k-rw30">–</p>
+      <div class="spark" id="s-rw"></div>
+      <div class="k-meta"><span id="k-rw30-sub">leak-site claims</span><span class="s-warn">claimed</span></div>
+    </article>
+    <article class="kpi warn">
+      <div class="k-top"><span class="k-lbl">ransomware</span><span class="k-win">ytd</span></div>
+      <p class="num" id="k-rwytd">–</p>
+      <div class="spark empty-spark"></div>
+      <div class="k-meta"><span id="k-rwytd-sub">leak-site claims this year</span><span class="s-warn">claimed</span></div>
+    </article>
   </section>
 
   <div class="grid">
     <section class="panel map-panel" aria-labelledby="h-map">
-      <header><h2 id="h-map">Where in Switzerland</h2><p>Places named in cyber stories. <span class="swatch red"></span>with incidents <span class="swatch blue"></span>mentioned</p></header>
+      <div class="eyebrow"><span class="tag info">INFO</span><span class="prompt"><span class="u">$</span> geo --places</span></div>
+      <h2 id="h-map">Where in Switzerland</h2>
+      <p class="lede">Places named in cyber stories. <span class="lamp-inline crit"></span>with incidents <span class="lamp-inline on"></span>mentioned</p>
       <div id="map" class="map" role="img" aria-label="Map of Switzerland with places named in cyber stories"></div>
       <ol id="places" class="places"></ol>
     </section>
     <section class="panel" aria-labelledby="h-incidents">
-      <header><h2 id="h-incidents">Key incidents</h2><p>Incident stories naming Swiss targets, grouped when several outlets cover the same event.</p></header>
+      <div class="eyebrow"><span class="tag crit">CRIT</span><span class="prompt"><span class="u">$</span> grep -i incident feed.log</span></div>
+      <h2 id="h-incidents">Key incidents</h2>
+      <p class="lede">Incident stories naming Swiss targets, grouped when several outlets cover the same event.</p>
       <div id="incidents" class="incidents"><p class="empty">Nothing yet.</p></div>
     </section>
-
   </div>
 
   <div class="grid even">
     <section class="panel" aria-labelledby="h-rw">
-      <header><h2 id="h-rw">Ransomware in Switzerland</h2><p>Claims posted on leak sites, per week. <strong>Claims by criminal groups, not confirmed incidents.</strong> No victim names on this site.</p></header>
+      <div class="eyebrow"><span class="tag warn">WARN</span><span class="prompt"><span class="u">$</span> count --claims ransomware CH</span></div>
+      <h2 id="h-rw">Ransomware in Switzerland</h2>
+      <p class="lede">Claims posted on leak sites, per week. <strong>Claims by criminal groups, not confirmed incidents.</strong> No victim names on this site.</p>
       <div id="rw-chart" class="chart" role="img" aria-label="Weekly ransomware claims in Switzerland"></div>
       <div class="split">
-        <div><h3>Most active groups, 90 days</h3><ol id="rw-groups" class="bars"></ol></div>
-        <div><h3>Sectors, 90 days</h3><ol id="rw-sectors" class="bars"></ol></div>
+        <div><div class="subhead">groups · 90d</div><ol id="rw-groups" class="bars"></ol></div>
+        <div><div class="subhead">sectors · 90d</div><ol id="rw-sectors" class="bars"></ol></div>
       </div>
-      <p class="source-note">Data: <a id="rw-attr" href="https://www.ransomware.live" rel="noopener noreferrer">ransomware.live</a></p>
+      <p class="source-note">data: <a id="rw-attr" href="https://www.ransomware.live" rel="noopener noreferrer">ransomware.live</a></p>
     </section>
     <section class="panel" aria-labelledby="h-daily">
-    <header><h2 id="h-daily">Stories per day</h2><p><span class="swatch red"></span>Incidents <span class="swatch blue"></span>Other cyber stories</p></header>
-    <div id="daily-chart" class="chart tall" role="img" aria-label="Cyber stories per day"></div>
-  </section>
+      <div class="eyebrow"><span class="tag info">INFO</span><span class="prompt"><span class="u">$</span> histogram --per day</span></div>
+      <h2 id="h-daily">Stories per day</h2>
+      <p class="lede"><span class="lamp-inline crit"></span>incidents <span class="lamp-inline on"></span>other cyber stories</p>
+      <div id="daily-chart" class="chart tall" role="img" aria-label="Cyber stories per day"></div>
+    </section>
   </div>
 
   <section class="panel" aria-labelledby="h-feed">
-    <header class="feed-head">
-      <div><h2 id="h-feed">Feed <span id="feed-count" class="count"></span></h2><p>Newest first.</p></div>
+    <div class="eyebrow"><span class="tag ok">OK</span><span class="prompt"><span class="u">$</span> tail -f feed.log</span></div>
+    <div class="feed-head">
+      <h2 id="h-feed">Feed <span id="feed-count" class="count"></span></h2>
       <div class="filters">
-        <label class="check"><input type="checkbox" id="f-swiss" checked> Swiss-related only</label>
-        <select id="f-source" aria-label="Source"><option value="">All sources</option></select>
-        <input type="search" id="f-search" placeholder="Search titles…" aria-label="Search titles">
+        <label class="check"><input type="checkbox" id="f-swiss" checked> swiss-related only</label>
+        <select id="f-source" aria-label="Source"><option value="">all sources</option></select>
+        <input type="search" id="f-search" placeholder="grep titles…" aria-label="Search titles">
       </div>
-    </header>
+    </div>
     <div class="chips" id="chips" role="group" aria-label="Category"></div>
     <ol id="feed" class="feed"></ol>
-    <button type="button" id="more" class="more" hidden>Show more</button>
+    <button type="button" id="more" class="more" hidden>show more</button>
   </section>
 
   <details class="panel sources">
-    <summary><h2>Sources and method</h2></summary>
+    <summary><span class="eyebrow"><span class="tag info">INFO</span><span class="prompt"><span class="u">$</span> cat README.md</span></span><h2>Sources and method</h2></summary>
     <div class="method">
       <p>Every two hours, a script reads the feeds below, keeps items whose title matches cyber keywords (FR, DE, EN), sorts them into incidents, law enforcement, advisories, policy or other, and groups near-identical headlines. "Swiss-related" means the title names Switzerland, a canton, a Swiss city or a Swiss institution, or the item comes from the federal administration.</p>
       <p>Classification is keyword-based and will sometimes be wrong. The ransomware panel shows counts only: leak-site posts are extortion tools, often inaccurate, and naming victims here would only add pressure on them.</p>
     </div>
     <table>
-      <thead><tr><th>Source</th><th>Type</th><th>Status</th><th>Items kept</th></tr></thead>
+      <thead><tr><th>source</th><th>type</th><th>status</th><th>kept</th></tr></thead>
       <tbody id="sources"></tbody>
     </table>
   </details>
 </main>
 
-<footer class="foot">
-  <p>Made by <a href="https://lucienpannatier.ch" rel="noopener">Lucien Pannatier</a> · <span class="pixel">@Bluewall</span> · <a href="https://github.com/Bluewal/swiss-cyber-watch" rel="noopener noreferrer">Source code</a> · No cookies, no tracking.</p>
-  <p class="fine">Titles and articles belong to their publishers. This page only lists titles and links.</p>
+<footer>
+  <div class="wrap foot">
+    <span><span class="st">●</span> built by <a href="https://lucienpannatier.ch" rel="noopener">Lucien Pannatier</a> · @Bluewall</span>
+    <span><a href="https://github.com/Bluewal/swiss-cyber-watch" rel="noopener noreferrer">source code</a> · no cookies, no tracking · titles belong to their publishers</span>
+  </div>
 </footer>
 <noscript><p class="noscript">This dashboard needs JavaScript to render the data.</p></noscript>
 </body>
