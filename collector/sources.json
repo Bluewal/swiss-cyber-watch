@@ -9,8 +9,8 @@
       "scope": "general",
       "verified": false,
       "urls": [
-        "https://www.newsd.admin.ch/newsd/feeds/rss?lang=fr",
-        "https://www.admin.ch/gov/fr/accueil/documentation/communiques.rss"
+        "https://www.newsd.admin.ch/newsd/feeds/rss?lang=fr&org-nr=1&offer-nr=308",
+        "https://d-nsbc-p.admin.ch/NSBSubscriber/feeds/rss?lang=fr&org-nr=1&kind=M"
       ]
     },
     {
@@ -21,7 +21,8 @@
       "scope": "general",
       "verified": false,
       "urls": [
-        "https://www.newsd.admin.ch/newsd/feeds/rss?lang=de"
+        "https://www.newsd.admin.ch/newsd/feeds/rss?lang=de&org-nr=1&offer-nr=308",
+        "https://d-nsbc-p.admin.ch/NSBSubscriber/feeds/rss?lang=de&org-nr=1&kind=M"
       ]
     },
     {
@@ -123,17 +124,6 @@
       "verified": false,
       "urls": [
         "https://www.nzz.ch/technologie.rss"
-      ]
-    },
-    {
-      "id": "switch-security",
-      "name": "SWITCH Security Blog",
-      "kind": "community",
-      "lang": "en",
-      "scope": "security",
-      "verified": false,
-      "urls": [
-        "https://securityblog.switch.ch/feed/"
       ]
     },
     {
