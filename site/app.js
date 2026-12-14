@@ -381,17 +381,22 @@ function renderStatus() {
 
 function boot() {
   const typed = $("typed"), id = $("idblock"), bar = $("statusbar");
-  const done = () => { id.classList.add("show"); setTimeout(() => bar.classList.add("boot"), 250); };
-  if (REDUCED) { done(); return; }
+  // The title shows at once; only the command line types, quickly. The status pills follow it.
+  id.classList.add("show");
+  const done = () => setTimeout(() => bar.classList.add("boot"), 120);
+  // Typed once per visit: a reload or a return from the About page shows everything at once.
+  let seen = false;
+  try { seen = sessionStorage.getItem("scw-booted") === "1"; sessionStorage.setItem("scw-booted", "1"); } catch (e) { /* storage blocked */ }
+  if (REDUCED || seen) { bar.classList.add("boot"); return; }
   const text = typed.textContent;
   typed.textContent = "";
   let i = 0;
   const tick = () => {
     typed.textContent = text.slice(0, ++i);
-    if (i < text.length) setTimeout(tick, 28 + Math.random() * 40);
-    else setTimeout(done, 180);
+    if (i < text.length) setTimeout(tick, 10 + Math.random() * 14);
+    else done();
   };
-  setTimeout(tick, 250);
+  setTimeout(tick, 80);
 }
 
 function renderKpis(period) {
