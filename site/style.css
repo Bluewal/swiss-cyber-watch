@@ -180,9 +180,12 @@ main { padding-bottom: 40px; }
 /* Map */
 .map-panel { display: flex; flex-direction: column; }
 .map { width: 100%; aspect-ratio: 16 / 10; }
-/* Map and incidents keep their own height, whatever the number or length of stories: no panel is
-   stretched to match the other. The map stays in place (no sticky): a moving panel was distracting. */
-.grid.map-row { align-items: start; }
+/* Map and incidents panels end at the same height, whatever the number or length of stories. When the
+   incidents panel is taller, the spare height is shared above and below the map, the place list stays
+   at the bottom: no empty block under the list. */
+.map-panel .map { margin-block: auto; }
+/* Once the visitor opens the full incident list, the map panel keeps its own height instead of growing with it. */
+.grid.inc-open { align-items: start; }
 .map svg { width: 100%; height: 100%; }
 .map .px { fill: #1a2640; transform-box: fill-box; transform-origin: center; animation: pop .5s ease-out both; }
 @keyframes pop { from { opacity: 0; transform: scale(.2); } }

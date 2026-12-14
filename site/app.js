@@ -412,6 +412,8 @@ function renderIncidents(period) {
   const more = $("inc-more");
   more.hidden = list.length <= INC_FIRST;
   more.textContent = state.incOpen ? "show less" : `show ${list.length - INC_FIRST} more`;
+  // Opened on purpose, the list may run longer than the map beside it: the map panel then keeps its own height.
+  box.closest(".grid").classList.toggle("inc-open", state.incOpen && list.length > INC_FIRST);
   if (!list.length) { box.append(el("p", { class: "empty", text: "no Swiss incident story in this period" })); return; }
   for (const c of state.incOpen ? list : list.slice(0, INC_FIRST)) {
     const first = c.items[c.items.length - 1];
