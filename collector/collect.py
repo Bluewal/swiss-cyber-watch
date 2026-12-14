@@ -227,6 +227,19 @@ def parse_feed(data: bytes) -> list[dict]:
         raise FeedError("not valid XML") from None
 
     entries = []
+    # Google News sitemaps (<urlset><url><loc/><news:news><news:title/><news:publication_date/>)
+    # cover sites that offer no RSS feed.
+    if local(root.tag) == "urlset":
+        for url in root:
+            if local(url.tag) != "url":
+                continue
+            loc = child_text(url, "loc")
+            news = next((c for c in url if local(c.tag) == "news"), None)
+            if news is None:
+                continue
+            entries.append({"title": child_text(news, "title"), "link": loc,
+                            "date": child_text(news, "publication_date")})
+        return entries
     for node in root.iter():
         name = local(node.tag)
         if name not in ("item", "entry"):
@@ -237,7 +250,7 @@ def parse_feed(data: bytes) -> list[dict]:
             link = atom_link(node) or child_text(node, "guid")
         date = child_text(node, "pubdate", "date", "published", "updated", "issued")
         entries.append({"title": title, "link": link, "date": date})
-    if not entries and local(root.tag) not in ("rss", "feed", "rdf"):
+    if not entries and local(root.tag) not in ("rss", "feed", "rdf", "urlset"):
         raise FeedError("not a feed")
     return entries
 

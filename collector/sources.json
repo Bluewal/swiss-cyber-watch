@@ -1,5 +1,5 @@
 {
-  "_comment": "Each source lists one or more candidate URLs; the first one that returns a valid feed wins. 'verified' records whether the URL was confirmed by hand. 'scope': 'security' = every item is cyber-related, 'general' = items are kept only if they match the cyber keywords. 'local': true marks a Swiss outlet; its incident and law-enforcement stories count as Swiss-related even when the title names no Swiss place.",
+  "_comment": "Each source lists one or more candidate URLs; the first one that returns a valid feed wins (RSS, Atom or a Google News sitemap). 'verified' records whether the URL was confirmed by hand. 'scope': 'security' = every item is cyber-related, 'general' = items are kept only if they match the cyber keywords. 'local': true marks a Swiss outlet; its incident and law-enforcement stories count as Swiss-related even when the title names no Swiss place.",
   "feeds": [
     {
       "id": "admin-ch",
@@ -7,7 +7,7 @@
       "kind": "official",
       "lang": "fr",
       "scope": "general",
-      "verified": false,
+      "verified": true,
       "urls": [
         "https://www.newsd.admin.ch/newsd/feeds/rss?lang=fr&org-nr=1&offer-nr=308",
         "https://d-nsbc-p.admin.ch/NSBSubscriber/feeds/rss?lang=fr&org-nr=1&kind=M"
@@ -20,7 +20,7 @@
       "kind": "press",
       "lang": "fr",
       "scope": "general",
-      "verified": false,
+      "verified": true,
       "urls": [
         "https://www.ictjournal.ch/rss.xml",
         "https://www.ictjournal.ch/news/rss"
@@ -33,7 +33,7 @@
       "kind": "press",
       "lang": "fr",
       "scope": "general",
-      "verified": false,
+      "verified": true,
       "urls": [
         "https://www.rts.ch/info/?format=rss/news"
       ],
@@ -45,7 +45,7 @@
       "kind": "press",
       "lang": "fr",
       "scope": "general",
-      "verified": false,
+      "verified": true,
       "urls": [
         "https://www.letemps.ch/articles.rss"
       ],
@@ -93,7 +93,7 @@
       "kind": "press",
       "lang": "de",
       "scope": "general",
-      "verified": false,
+      "verified": true,
       "urls": [
         "https://www.swisscybersecurity.net/rss.xml",
         "https://www.swisscybersecurity.net/news/rss"
@@ -106,7 +106,7 @@
       "kind": "press",
       "lang": "de",
       "scope": "general",
-      "verified": false,
+      "verified": true,
       "urls": [
         "https://www.srf.ch/news/bnf/rss/1646"
       ],
@@ -118,7 +118,7 @@
       "kind": "press",
       "lang": "de",
       "scope": "general",
-      "verified": false,
+      "verified": true,
       "urls": [
         "https://www.nzz.ch/technologie.rss"
       ],
@@ -142,7 +142,7 @@
       "kind": "press",
       "lang": "fr",
       "scope": "general",
-      "verified": false,
+      "verified": true,
       "local": true,
       "urls": [
         "https://partner-feeds.20min.ch/rss/20minutes",
@@ -155,7 +155,7 @@
       "kind": "press",
       "lang": "fr",
       "scope": "general",
-      "verified": false,
+      "verified": true,
       "local": true,
       "urls": [
         "https://partner-feeds.publishing.tamedia.ch/rss/24heures",
@@ -168,11 +168,23 @@
       "kind": "press",
       "lang": "fr",
       "scope": "general",
-      "verified": false,
+      "verified": true,
       "local": true,
       "urls": [
         "https://www.watson.ch/fr/api/1.0/rss/index.xml",
         "https://www.watson.ch/fr/rss"
+      ]
+    },
+    {
+      "id": "20min-de",
+      "name": "20 Minuten",
+      "kind": "press",
+      "lang": "de",
+      "scope": "general",
+      "verified": true,
+      "local": true,
+      "urls": [
+        "https://partner-feeds.20min.ch/rss/20minuten"
       ]
     },
     {
@@ -184,8 +196,10 @@
       "verified": false,
       "local": true,
       "urls": [
-        "https://www.lenouvelliste.ch/rss",
-        "https://www.lenouvelliste.ch/rss.xml"
+        "https://www.lenouvelliste.ch/sitemap-news.xml",
+        "https://www.lenouvelliste.ch/sitemaps/news.xml",
+        "https://www.lenouvelliste.ch/feed",
+        "https://www.lenouvelliste.ch/rss/actualite.xml"
       ]
     },
     {
@@ -197,20 +211,32 @@
       "verified": false,
       "local": true,
       "urls": [
-        "https://www.swissinfo.ch/eng/rss",
-        "https://www.swissinfo.ch/eng/latest-news/rss"
+        "https://www.swissinfo.ch/eng/sitemap-news.xml",
+        "https://www.swissinfo.ch/eng/rss/top-news"
       ]
     },
     {
-      "id": "20min-de",
-      "name": "20 Minuten",
+      "id": "lenews",
+      "name": "Le News",
       "kind": "press",
-      "lang": "de",
+      "lang": "en",
       "scope": "general",
       "verified": false,
       "local": true,
       "urls": [
-        "https://partner-feeds.20min.ch/rss/20minuten"
+        "https://lenews.ch/feed/"
+      ]
+    },
+    {
+      "id": "thelocal",
+      "name": "The Local Switzerland",
+      "kind": "press",
+      "lang": "en",
+      "scope": "general",
+      "verified": false,
+      "local": true,
+      "urls": [
+        "https://feeds.thelocal.com/rss/ch"
       ]
     }
   ],
