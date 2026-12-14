@@ -468,7 +468,9 @@ function barChart(container, series, opts) {
       root.append(t);
     }
   }
-  const every = Math.ceil(series.length / (opts.labels || 8));
+  // No more date labels than the width can hold (about 56 px each), so they never overlap on a phone.
+  const fit = Math.max(2, Math.floor((W - padL) / 56));
+  const every = Math.ceil(series.length / Math.min(opts.labels || 8, fit));
   series.forEach((s, idx) => {
     let y = H - padB;
     const x = padL + idx * slot + (slot - bw) / 2;

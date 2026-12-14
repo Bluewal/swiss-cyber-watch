@@ -211,6 +211,16 @@ class PipelineTests(unittest.TestCase):
         self.assertGreater(len(s["map"]["dots"]), 300)
         self.assertEqual(s["ransomware_30d"], 7)
 
+    def test_summary_counts_like_the_dashboard(self):
+        # A story's category comes from its Swiss-related articles only, as on the dashboard.
+        cfg = json.loads((collect.ROOT / "site" / "data" / "places.json").read_text(encoding="utf-8"))
+        def it(i, lang, cat, swiss):
+            return {"id": f"c{i}", "title": f"t{i}", "link": f"https://e.ch/c{i}", "source": "t", "source_name": "S", "kind": "press",
+                    "lang": lang, "published": collect.iso(NOW - dt.timedelta(days=1)), "category": cat, "swiss": swiss, "cluster": "c"}
+        items = [it(1, "fr", "incident", False), it(2, "de", "other", True)]
+        s = collect.build_summary(items, {}, cfg, NOW)
+        self.assertEqual((s["counts"]["stories"], s["counts"]["incidents"]), (1, 0))
+
     def test_corrections(self):
         items = [{"link": "https://e.ch/1", "category": "incident", "swiss": True},
                  {"link": "https://e.ch/2", "category": "incident", "swiss": True},
