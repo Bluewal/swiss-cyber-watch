@@ -1,1 +1,159 @@
-{"generated": null, "sources": []}
+{
+ "generated": "2026-12-14T11:46:54Z",
+ "sources": [
+  {
+   "id": "admin-ch",
+   "name": "Swiss Federal Administration",
+   "kind": "official",
+   "verified": false,
+   "ok": false,
+   "url": null,
+   "entries": 0,
+   "kept": 0,
+   "error": "https://www.newsd.admin.ch/newsd/feeds/rss?lang=fr: HTTP 400; https://www.admin.ch/gov/fr/accueil/documentation/communiques.rss: HTTP 404"
+  },
+  {
+   "id": "admin-ch-de",
+   "name": "Bundesverwaltung",
+   "kind": "official",
+   "verified": false,
+   "ok": false,
+   "url": null,
+   "entries": 0,
+   "kept": 0,
+   "error": "https://www.newsd.admin.ch/newsd/feeds/rss?lang=de: HTTP 400"
+  },
+  {
+   "id": "ictjournal",
+   "name": "ICTjournal",
+   "kind": "press",
+   "verified": false,
+   "ok": true,
+   "url": "https://www.ictjournal.ch/rss.xml",
+   "entries": 20,
+   "kept": 5,
+   "error": null
+  },
+  {
+   "id": "rts",
+   "name": "RTS Info",
+   "kind": "press",
+   "verified": false,
+   "ok": true,
+   "url": "https://www.rts.ch/info/?format=rss/news",
+   "entries": 25,
+   "kept": 0,
+   "error": null
+  },
+  {
+   "id": "letemps",
+   "name": "Le Temps",
+   "kind": "press",
+   "verified": false,
+   "ok": true,
+   "url": "https://www.letemps.ch/articles.rss",
+   "entries": 21,
+   "kept": 0,
+   "error": null
+  },
+  {
+   "id": "inside-it",
+   "name": "Inside IT",
+   "kind": "press",
+   "verified": true,
+   "ok": true,
+   "url": "https://www.inside-it.ch/rss.xml",
+   "entries": 20,
+   "kept": 7,
+   "error": null
+  },
+  {
+   "id": "netzwoche",
+   "name": "Netzwoche",
+   "kind": "press",
+   "verified": true,
+   "ok": true,
+   "url": "https://www.netzwoche.ch/taxonomy/term/31/feed",
+   "entries": 20,
+   "kept": 7,
+   "error": null
+  },
+  {
+   "id": "itmagazine",
+   "name": "Swiss IT Magazine",
+   "kind": "press",
+   "verified": true,
+   "ok": true,
+   "url": "https://www.itmagazine.ch/rss/news.xml",
+   "entries": 25,
+   "kept": 5,
+   "error": null
+  },
+  {
+   "id": "swisscybersecurity",
+   "name": "Swisscybersecurity.net",
+   "kind": "press",
+   "verified": false,
+   "ok": true,
+   "url": "https://www.swisscybersecurity.net/rss.xml",
+   "entries": 20,
+   "kept": 20,
+   "error": null
+  },
+  {
+   "id": "srf",
+   "name": "SRF News",
+   "kind": "press",
+   "verified": false,
+   "ok": true,
+   "url": "https://www.srf.ch/news/bnf/rss/1646",
+   "entries": 82,
+   "kept": 0,
+   "error": null
+  },
+  {
+   "id": "nzz-tech",
+   "name": "NZZ Technologie",
+   "kind": "press",
+   "verified": false,
+   "ok": true,
+   "url": "https://www.nzz.ch/technologie.rss",
+   "entries": 50,
+   "kept": 4,
+   "error": null
+  },
+  {
+   "id": "switch-security",
+   "name": "SWITCH Security Blog",
+   "kind": "community",
+   "verified": false,
+   "ok": false,
+   "url": null,
+   "entries": 0,
+   "kept": 0,
+   "error": "https://securityblog.switch.ch/feed/: URLError"
+  },
+  {
+   "id": "abuse-ch",
+   "name": "abuse.ch",
+   "kind": "community",
+   "verified": true,
+   "ok": true,
+   "url": "https://abuse.ch/rss/",
+   "entries": 19,
+   "kept": 0,
+   "error": null
+  },
+  {
+   "id": "ransomware-live",
+   "name": "ransomware.live",
+   "kind": "ransomware",
+   "verified": true,
+   "ok": true,
+   "url": "https://api.ransomware.live/v2/countryvictims/CH",
+   "entries": 129,
+   "kept": 0,
+   "error": null
+  }
+ ]
+}

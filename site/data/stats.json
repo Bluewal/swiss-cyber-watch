@@ -1,1 +1,651 @@
-{"windows": {}, "daily": [], "ransomware": null}
+{
+ "windows": {
+  "7": {
+   "items": 45,
+   "stories": 38,
+   "swiss_stories": 7,
+   "incident_stories": 13,
+   "official": 0,
+   "by_category": {
+    "incident": 13,
+    "law": 0,
+    "advisory": 8,
+    "policy": 2,
+    "other": 15
+   }
+  },
+  "30": {
+   "items": 46,
+   "stories": 39,
+   "swiss_stories": 7,
+   "incident_stories": 13,
+   "official": 0,
+   "by_category": {
+    "incident": 13,
+    "law": 0,
+    "advisory": 8,
+    "policy": 2,
+    "other": 16
+   }
+  },
+  "90": {
+   "items": 48,
+   "stories": 41,
+   "swiss_stories": 7,
+   "incident_stories": 14,
+   "official": 0,
+   "by_category": {
+    "incident": 14,
+    "law": 0,
+    "advisory": 8,
+    "policy": 2,
+    "other": 17
+   }
+  }
+ },
+ "daily": [
+  {
+   "day": "2026-09-16",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-09-17",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-09-18",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-09-19",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-09-20",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-09-21",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-09-22",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-09-23",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-09-24",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-09-25",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-09-26",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-09-27",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-09-28",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-09-29",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-09-30",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-01",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-02",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-03",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-04",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-05",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-06",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-07",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-08",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-09",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-10",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-11",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-12",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-13",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-14",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-15",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-16",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-17",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-18",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-19",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-20",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-21",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-22",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-23",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-24",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-25",
+   "incident": 0,
+   "other": 1
+  },
+  {
+   "day": "2026-10-26",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-27",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-28",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-29",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-30",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-31",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-01",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-02",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-03",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-04",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-05",
+   "incident": 1,
+   "other": 0
+  },
+  {
+   "day": "2026-11-06",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-07",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-08",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-09",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-10",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-11",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-12",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-13",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-14",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-15",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-16",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-17",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-18",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-19",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-20",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-21",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-22",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-23",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-24",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-25",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-26",
+   "incident": 0,
+   "other": 1
+  },
+  {
+   "day": "2026-11-27",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-28",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-29",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-30",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-12-01",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-12-02",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-12-03",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-12-04",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-12-05",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-12-06",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-12-07",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-12-08",
+   "incident": 0,
+   "other": 1
+  },
+  {
+   "day": "2026-12-09",
+   "incident": 2,
+   "other": 6
+  },
+  {
+   "day": "2026-12-10",
+   "incident": 4,
+   "other": 7
+  },
+  {
+   "day": "2026-12-11",
+   "incident": 7,
+   "other": 4
+  },
+  {
+   "day": "2026-12-12",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-12-13",
+   "incident": 0,
+   "other": 1
+  },
+  {
+   "day": "2026-12-14",
+   "incident": 0,
+   "other": 6
+  }
+ ],
+ "ransomware": {
+  "last30": 35,
+  "last30_prev_year": 11,
+  "ytd": 129,
+  "ytd_prev_year": 65,
+  "weekly": [
+   {
+    "week": "2026-09-21",
+    "count": 0
+   },
+   {
+    "week": "2026-09-28",
+    "count": 3
+   },
+   {
+    "week": "2026-10-05",
+    "count": 5
+   },
+   {
+    "week": "2026-10-12",
+    "count": 2
+   },
+   {
+    "week": "2026-10-19",
+    "count": 3
+   },
+   {
+    "week": "2026-10-26",
+    "count": 1
+   },
+   {
+    "week": "2026-11-02",
+    "count": 5
+   },
+   {
+    "week": "2026-11-09",
+    "count": 2
+   },
+   {
+    "week": "2026-11-16",
+    "count": 1
+   },
+   {
+    "week": "2026-11-23",
+    "count": 3
+   },
+   {
+    "week": "2026-11-30",
+    "count": 9
+   },
+   {
+    "week": "2026-12-07",
+    "count": 21
+   },
+   {
+    "week": "2026-12-14",
+    "count": 0
+   }
+  ],
+  "daily90": {
+   "2026-09-15": 2,
+   "2026-09-20": 1,
+   "2026-09-28": 3,
+   "2026-10-05": 3,
+   "2026-10-08": 1,
+   "2026-10-09": 1,
+   "2026-10-16": 1,
+   "2026-10-18": 1,
+   "2026-10-23": 2,
+   "2026-10-25": 1,
+   "2026-10-31": 1,
+   "2026-11-04": 2,
+   "2026-11-05": 2,
+   "2026-11-07": 1,
+   "2026-11-12": 1,
+   "2026-11-15": 1,
+   "2026-11-20": 1,
+   "2026-11-24": 2,
+   "2026-11-27": 1,
+   "2026-12-01": 2,
+   "2026-12-02": 1,
+   "2026-12-03": 1,
+   "2026-12-04": 4,
+   "2026-12-06": 1,
+   "2026-12-07": 3,
+   "2026-12-09": 1,
+   "2026-12-10": 10,
+   "2026-12-11": 2,
+   "2026-12-12": 1,
+   "2026-12-13": 4
+  },
+  "top_groups_90d": [
+   {
+    "name": "ven0m",
+    "count": 13
+   },
+   {
+    "name": "safepay",
+    "count": 7
+   },
+   {
+    "name": "thegentlemen",
+    "count": 6
+   },
+   {
+    "name": "bravox",
+    "count": 3
+   },
+   {
+    "name": "incransom",
+    "count": 3
+   },
+   {
+    "name": "qilin",
+    "count": 3
+   },
+   {
+    "name": "Booba Project",
+    "count": 2
+   },
+   {
+    "name": "emperador",
+    "count": 2
+   }
+  ],
+  "top_sectors_90d": [
+   {
+    "name": "Manufacturing",
+    "count": 8
+   },
+   {
+    "name": "Retail & E-Commerce",
+    "count": 7
+   },
+   {
+    "name": "Other",
+    "count": 5
+   },
+   {
+    "name": "Healthcare",
+    "count": 5
+   },
+   {
+    "name": "Energy & Utilities",
+    "count": 4
+   },
+   {
+    "name": "Professional Services",
+    "count": 4
+   }
+  ],
+  "attribution": "https://www.ransomware.live"
+ }
+}

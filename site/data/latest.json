@@ -1,1 +1,21 @@
-{"items": [], "dashboard": "https://watch.lucienpannatier.ch"}
+{
+ "items": [
+  {
+   "title": "Faille critique chez Microsoft: Neuchâtel a suspendu ses services en ligne par précaution",
+   "link": "https://www.ictjournal.ch/news/2026-12-10/faille-critique-chez-microsoft-neuchatel-a-suspendu-ses-services-en-ligne-par",
+   "source_name": "ICTjournal",
+   "lang": "fr",
+   "published": "2026-12-10T16:39:19Z",
+   "category": "advisory"
+  },
+  {
+   "title": "Computerschule Bern erleidet Ransomware-Angriff",
+   "link": "https://www.inside-it.ch/computerschule-bern-erleidet-ransomware-angriff-20261209",
+   "source_name": "Inside IT",
+   "lang": "de",
+   "published": "2026-12-09T13:14:38Z",
+   "category": "incident"
+  }
+ ],
+ "dashboard": "https://watch.lucienpannatier.ch"
+}
