@@ -1,45 +1,45 @@
 {
  "windows": {
   "7": {
-   "items": 63,
-   "stories": 40,
-   "swiss_stories": 23,
+   "items": 64,
+   "stories": 41,
+   "swiss_stories": 24,
    "incident_stories": 14,
-   "official": 4,
+   "official": 5,
    "by_category": {
     "incident": 14,
     "law": 0,
     "advisory": 10,
     "policy": 5,
-    "other": 12
+    "other": 13
    }
   },
   "30": {
-   "items": 73,
-   "stories": 50,
-   "swiss_stories": 28,
+   "items": 74,
+   "stories": 51,
+   "swiss_stories": 29,
    "incident_stories": 17,
-   "official": 8,
+   "official": 9,
    "by_category": {
     "incident": 17,
     "law": 0,
     "advisory": 10,
     "policy": 7,
-    "other": 17
+    "other": 18
    }
   },
   "90": {
-   "items": 76,
-   "stories": 53,
-   "swiss_stories": 28,
+   "items": 77,
+   "stories": 54,
+   "swiss_stories": 29,
    "incident_stories": 17,
-   "official": 8,
+   "official": 9,
    "by_category": {
     "incident": 17,
     "law": 0,
     "advisory": 10,
     "policy": 7,
-    "other": 20
+    "other": 21
    }
   }
  },
@@ -492,7 +492,7 @@
   {
    "day": "2026-12-14",
    "incident": 2,
-   "other": 9
+   "other": 10
   }
  ],
  "ransomware": {
