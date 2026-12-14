@@ -9,7 +9,8 @@ const CATS = [
   ["advisory", "Threats & advisories"], ["policy", "Policy & government"], ["other", "Other"],
 ];
 const TAG_LABEL = { incident: "Incident", law: "Law", advisory: "Advisory", policy: "Policy", other: "Other" };
-const PAGE = 40;
+// Fewer feed items per page on a phone, where each one takes more height.
+const PAGE = window.matchMedia("(max-width: 600px)").matches ? 20 : 40;
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const state = { days: 30, cat: "all", swiss: true, source: "", q: "", shown: PAGE, place: null };

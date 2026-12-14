@@ -94,21 +94,21 @@ main { padding-bottom: 40px; }
 .console-top { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--border); background: rgba(255, 255, 255, .015); }
 .console-top .lamp { width: 11px; height: 11px; border-radius: 50%; background: var(--fg-faint); }
 .console-top .lamp.b { background: var(--blue); }
-.console-top .path { margin-left: 8px; color: var(--fg-dim); font-size: 12.5px; }
-.console-body { padding: 18px 24px 20px; }
-.cmdline { color: var(--fg-dim); font-size: 14px; margin-bottom: 6px; }
+/* The command line lives in the title bar: one line instead of two. */
+.console-top .cmdline { margin-left: 8px; min-width: 0; color: var(--fg-dim); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.console-body { padding: 14px 24px 16px; }
 .cmdline .u { color: var(--ok); }
 .cmdline .p { color: var(--blue); }
 #typed { color: var(--fg-strong); }
 .cursor { display: inline-block; width: 9px; height: 1.05em; background: var(--blue); vertical-align: text-bottom; margin-left: 2px; animation: blink 1.05s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
-.idblock { margin-top: 10px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 24px; align-items: end; }
+.idblock { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 24px; align-items: end; }
 .idblock .name, .idblock .tagline { grid-column: 1; }
 .idblock .statusbar { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; justify-content: flex-end; }
 @media (max-width: 860px) { .idblock { grid-template-columns: 1fr; } .idblock .statusbar { grid-column: 1; grid-row: auto; justify-content: flex-start; margin-top: 12px; } }
 .js .idblock { opacity: 0; transform: translateY(6px); transition: opacity .5s ease, transform .5s ease; }
 .js .idblock.show { opacity: 1; transform: none; }
-.name { font-family: var(--display); font-size: clamp(1.7rem, 4.2vw, 2.4rem); line-height: 1.02; color: var(--fg-strong); font-weight: 700; letter-spacing: -.02em; }
+.name { font-family: var(--display); font-size: clamp(1.45rem, 3.4vw, 2rem); line-height: 1.02; color: var(--fg-strong); font-weight: 700; letter-spacing: -.02em; }
 .tagline { margin: 6px 0 0; color: var(--fg-dim); max-width: 72ch; font-size: 13px; }
 .statusbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .svc { display: flex; align-items: center; gap: 9px; border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 12.5px; background: rgba(255, 255, 255, .012); max-width: 100%; }
@@ -152,14 +152,11 @@ main { padding-bottom: 40px; }
 .panel { border: 1px solid var(--border); border-radius: 10px; padding: 20px; background: var(--bg-elevated); min-width: 0; margin-bottom: 14px; transition: border-color .2s; }
 .grid .panel { margin-bottom: 0; }
 .panel:hover { border-color: rgba(90, 162, 255, .22); }
-.eyebrow { font-size: 12px; color: var(--fg-dim); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .tag { font-weight: 700; font-size: 10.5px; letter-spacing: .08em; padding: 1px 7px; border-radius: 4px; border: 1px solid currentColor; }
 .tag.info { color: var(--blue); }
 .tag.ok { color: var(--ok); }
 .tag.warn { color: var(--warn); }
 .tag.crit { color: var(--crit); }
-.prompt { color: var(--fg-dim); }
-.prompt .u { color: var(--ok); }
 .panel h2 { font-family: var(--display); font-size: 1.35rem; color: var(--fg-strong); font-weight: 700; letter-spacing: -.01em; line-height: 1.15; }
 .lede { color: var(--fg-dim); font-size: 13px; margin: 6px 0 16px; }
 .lede strong { color: var(--fg); font-weight: 500; }
@@ -290,7 +287,6 @@ main { padding-bottom: 40px; }
 /* Sources */
 .sources summary { cursor: pointer; list-style: none; }
 .sources summary::-webkit-details-marker { display: none; }
-.sources summary .eyebrow { display: flex; }
 .sources summary h2::after { content: " +"; color: var(--blue); }
 .sources[open] summary h2::after { content: " −"; }
 .method { color: var(--fg-dim); font-size: 13px; max-width: 90ch; margin-top: 12px; }
@@ -305,12 +301,53 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
 .foot .st { color: var(--ok); }
 .noscript { text-align: center; color: var(--warn); }
 
+/* Phone: same dashboard, less height. Header and key figures fit the first screen. */
 @media (max-width: 600px) {
-  .wrap { padding: 0 16px; }
-  .console-body { padding: 20px 18px 22px; }
-  .feed li { grid-template-columns: 1fr; gap: 4px; }
-  .periods { gap: 12px; }
+  .wrap { padding: 0 14px; }
+  .brand { font-size: 13px; white-space: nowrap; gap: 8px; }
+  .topnav { gap: 14px; }
+  .periods { gap: 10px; }
+  .periods button, .navlink { font-size: 12.5px; }
+
+  .hero { padding: 14px 0 12px; }
+  .console-top { padding: 10px 12px; gap: 6px; }
+  .console-top .lamp { width: 9px; height: 9px; }
+  .console-top .cmdline { font-size: 12px; margin-left: 6px; }
+  .cmdline .host { display: none; }
+  .console-body { padding: 12px 14px 14px; }
+  .tagline { font-size: 12px; line-height: 1.5; }
+  /* status pills become one quiet line */
+  .idblock .statusbar { margin-top: 10px; gap: 4px 16px; }
+  .svc { border: 0; padding: 0; background: none; gap: 6px; font-size: 12px; }
+
+  .kpis { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .kpi { padding: 11px 12px 10px; }
+  .kpi:last-child { grid-column: span 2; }
+  .k-lbl { font-size: 12px; }
+  .num { font-size: 1.75rem; margin: 4px 0 2px; }
+  .spark { height: 20px; margin: 0 0 4px; }
+  .k-meta { font-size: 11px; line-height: 1.35; }
+  .k-meta > span:last-child { display: none; }
+  .coverage-note { font-size: 11px; }
+
+  .grid, .grid.even { gap: 10px; margin-bottom: 10px; }
+  .panel { padding: 14px; margin-bottom: 10px; }
+  .panel h2 { font-size: 1.15rem; }
+  .lede { font-size: 12px; margin: 4px 0 12px; }
+  .incidents { max-height: 440px; }
+  .grid.even .chart-panel .chart.tall { min-height: 220px; }
+  .split { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .bars li { font-size: 11.5px; padding: 2px 6px; }
+
+  /* feed: the category tag sits in front of the title instead of on its own line */
+  .feed li { display: block; padding: 10px 2px; }
+  .feed .cat { float: left; margin: 3px 8px 0 0; }
+  .feed .title { font-size: 13px; line-height: 1.45; }
+  .filters { width: 100%; }
+  .filters input[type=search] { flex: 1 1 140px; min-width: 0; }
+  .filters select { flex: 1 1 120px; min-width: 0; }
 }
+@media (max-width: 360px) { .split { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .ticker { overflow-x: auto; }
