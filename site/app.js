@@ -306,7 +306,7 @@ function renderKpis(period) {
   const swissClusters = clusters(period.filter((i) => i.swiss));
   countUp($("k-stories"), swissClusters.length);
   countUp($("k-incidents"), swissClusters.filter((c) => c.latest.category === "incident").length);
-  countUp($("k-official"), period.filter((i) => i.kind === "official").length);
+  countUp($("k-official"), clusters(period.filter((i) => i.kind === "official")).length);
 
   const rw = STATS.ransomware;
   if (rw) {
