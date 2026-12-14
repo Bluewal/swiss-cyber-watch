@@ -1,0 +1,18 @@
+name: Probe (temporary)
+on: pull_request
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          url='https://api.lenouvelliste.ch/public-api/rss/all/?site=1&partner=false'
+          curl -sS -m 30 -A 'swiss-cyber-watch/1.0 (+https://watch.lucienpannatier.ch; RSS reader)' -D h.txt -o b.xml "$url" || true
+          echo "--- headers"; cat h.txt | grep -i -E '^HTTP|content-type|content-length|cache' || true
+          echo "--- size $(wc -c < b.xml)"; echo "--- channel"; grep -o -m3 '<title>[^<]*</title>' b.xml | head -3 || true
+          echo "--- items $(grep -c '<item' b.xml || true)"
+          echo "--- copyright"; grep -o -i -m2 '<copyright>[^<]*</copyright>\|<description>[^<]\{0,200\}' b.xml | head -2 || true
+          echo "--- dates"; grep -o '<pubDate>[^<]*</pubDate>' b.xml | sed -n '1p;$p' || true
+          echo "--- sample titles"; grep -o '<title>[^<]*</title>' b.xml | sed -n '2,13p' || true
+          echo "--- cyber"; grep -o -i '<title>[^<]*\(cyber\|pirat\|hacker\|rançon\|ransom\|phishing\|hameçon\)[^<]*</title>' b.xml | head || true
