@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T12:09:13Z",
+ "generated": "2026-12-14T12:22:24Z",
  "sources": [
   {
    "id": "admin-ch",
@@ -163,7 +163,7 @@
    "ok": true,
    "url": "https://partner-feeds.20min.ch/rss/20minuten",
    "entries": 115,
-   "kept": 3,
+   "kept": 2,
    "error": null
   },
   {
@@ -173,8 +173,8 @@
    "verified": true,
    "ok": true,
    "url": "https://www.swissinfo.ch/eng/sitemap-news.xml",
-   "entries": 12,
-   "kept": 2,
+   "entries": 14,
+   "kept": 0,
    "error": null
   },
   {
@@ -196,7 +196,7 @@
    "ok": true,
    "url": "https://feeds.thelocal.com/rss/ch",
    "entries": 20,
-   "kept": 1,
+   "kept": 2,
    "error": null
   },
   {

@@ -1,45 +1,45 @@
 {
  "windows": {
   "7": {
-   "items": 57,
-   "stories": 36,
-   "swiss_stories": 28,
-   "incident_stories": 14,
+   "items": 58,
+   "stories": 37,
+   "swiss_stories": 23,
+   "incident_stories": 13,
    "official": 4,
    "by_category": {
-    "incident": 14,
+    "incident": 13,
     "law": 0,
-    "advisory": 10,
+    "advisory": 9,
     "policy": 5,
-    "other": 8
+    "other": 11
    }
   },
   "30": {
-   "items": 64,
-   "stories": 43,
-   "swiss_stories": 34,
-   "incident_stories": 17,
+   "items": 65,
+   "stories": 44,
+   "swiss_stories": 27,
+   "incident_stories": 16,
    "official": 8,
    "by_category": {
-    "incident": 17,
+    "incident": 16,
     "law": 0,
-    "advisory": 10,
+    "advisory": 9,
     "policy": 7,
-    "other": 10
+    "other": 13
    }
   },
   "90": {
-   "items": 66,
-   "stories": 45,
-   "swiss_stories": 34,
-   "incident_stories": 18,
+   "items": 67,
+   "stories": 46,
+   "swiss_stories": 27,
+   "incident_stories": 16,
    "official": 8,
    "by_category": {
-    "incident": 18,
+    "incident": 16,
     "law": 0,
-    "advisory": 10,
+    "advisory": 9,
     "policy": 7,
-    "other": 11
+    "other": 15
    }
   }
  },
@@ -296,8 +296,8 @@
   },
   {
    "day": "2026-11-05",
-   "incident": 1,
-   "other": 0
+   "incident": 0,
+   "other": 1
   },
   {
    "day": "2026-11-06",
@@ -401,8 +401,8 @@
   },
   {
    "day": "2026-11-26",
-   "incident": 0,
-   "other": 1
+   "incident": 1,
+   "other": 0
   },
   {
    "day": "2026-11-27",
@@ -456,8 +456,8 @@
   },
   {
    "day": "2026-12-07",
-   "incident": 1,
-   "other": 0
+   "incident": 0,
+   "other": 1
   },
   {
    "day": "2026-12-08",
@@ -476,13 +476,13 @@
   },
   {
    "day": "2026-12-11",
-   "incident": 4,
-   "other": 5
+   "incident": 3,
+   "other": 6
   },
   {
    "day": "2026-12-12",
    "incident": 3,
-   "other": 1
+   "other": 2
   },
   {
    "day": "2026-12-13",
@@ -497,9 +497,12 @@
  ],
  "ransomware": {
   "last30": 35,
-  "last30_prev_year": 11,
   "ytd": 129,
-  "ytd_prev_year": 65,
+  "year": 2026,
+  "top_group_30d": {
+   "name": "ven0m",
+   "count": 13
+  },
   "weekly": [
    {
     "week": "2026-09-21",
@@ -647,5 +650,6 @@
    }
   ],
   "attribution": "https://www.ransomware.live"
- }
+ },
+ "collection_start": "2026-12-14T11:46:54Z"
 }

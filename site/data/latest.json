@@ -5,40 +5,40 @@
    "link": "https://www.swisscybersecurity.net/news/2026-12-14/bundesrat-will-datenschutzrecht-staerken",
    "source_name": "Swisscybersecurity.net",
    "lang": "de",
-   "published": "2026-12-14T11:55:14Z",
-   "category": "policy"
+   "category": "policy",
+   "published": "2026-12-14T11:55:14Z"
   },
   {
    "title": "Nidwalden revidiert sein Datenschutzgesetz",
    "link": "https://www.inside-it.ch/nidwalden-revidiert-sein-datenschutzgesetz-20261214",
    "source_name": "Inside IT",
    "lang": "de",
-   "published": "2026-12-14T10:54:32Z",
-   "category": "policy"
+   "category": "policy",
+   "published": "2026-12-14T10:54:32Z"
   },
   {
    "title": "Cyberkriminelle greifen Primarschule Wilen an",
    "link": "https://www.inside-it.ch/cyberkriminelle-greifen-primarschule-wilen-an-20261214",
    "source_name": "Inside IT",
    "lang": "de",
-   "published": "2026-12-14T09:38:02Z",
-   "category": "incident"
+   "category": "incident",
+   "published": "2026-12-14T09:38:02Z"
   },
   {
-   "title": "Schweizer Ärztin warnt vor Hype um koreanische Beautyprodukte",
-   "link": "https://www.20min.ch/story/k-beauty-welche-koreanischen-hautpflege-trends-der-haut-schaden-koennen-103682781",
-   "source_name": "20 Minuten",
+   "title": "Swiss Foreign Minister Cassis among alleged cyber-attack victims",
+   "link": "https://www.swissinfo.ch/eng/foreign-affairs/swiss-foreign-minister-cassis-among-alleged-cyberattack-victims/92531546",
+   "source_name": "Swissinfo",
+   "lang": "en",
+   "category": "incident",
+   "published": "2026-12-12T10:07:33Z"
+  },
+  {
+   "title": "Mobiliar sperrt Kundenportal und App nach Cyberangriff",
+   "link": "https://www.swisscybersecurity.net/news/2026-12-11/mobiliar-sperrt-kundenportal-und-app-nach-cyberangriff",
+   "source_name": "Swisscybersecurity.net",
    "lang": "de",
-   "published": "2026-12-14T09:01:22Z",
-   "category": "advisory"
-  },
-  {
-   "title": "Londres accuse Moscou d’une cyberattaque, une première",
-   "link": "https://www.20min.ch/fr/story/guerre-hybride-londres-accuse-moscou-d-une-cyberattaque-une-premiere-103685152",
-   "source_name": "20 minutes",
-   "lang": "fr",
-   "published": "2026-12-14T08:35:21Z",
-   "category": "incident"
+   "category": "incident",
+   "published": "2026-12-11T16:29:21Z"
   }
  ],
  "dashboard": "https://watch.lucienpannatier.ch"

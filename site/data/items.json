@@ -1,5 +1,19 @@
 [
  {
+  "id": "2f69a697cc412b1c",
+  "title": "Abacus-Systeme nach Cybervorfall stabilisiert",
+  "link": "https://www.inside-it.ch/abacus-systeme-nach-cybervorfall-stabilisiert-20261214",
+  "source": "inside-it",
+  "source_name": "Inside IT",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-14T12:06:59Z",
+  "category": "other",
+  "swiss": true,
+  "first_seen": "2026-12-14T12:22:24Z",
+  "cluster": "2f69a697cc412b1c"
+ },
+ {
   "id": "1e638c77d688e7e3",
   "title": "Bundesrat will Datenschutzrecht stärken",
   "link": "https://www.swisscybersecurity.net/news/2026-12-14/bundesrat-will-datenschutzrecht-staerken",
@@ -140,20 +154,6 @@
   "cluster": "0f5f1dfc2b1e0b64"
  },
  {
-  "id": "5d659ada887bd917",
-  "title": "Schweizer Ärztin warnt vor Hype um koreanische Beautyprodukte",
-  "link": "https://www.20min.ch/story/k-beauty-welche-koreanischen-hautpflege-trends-der-haut-schaden-koennen-103682781",
-  "source": "20min-de",
-  "source_name": "20 Minuten",
-  "kind": "press",
-  "lang": "de",
-  "published": "2026-12-14T09:01:22Z",
-  "category": "advisory",
-  "swiss": true,
-  "first_seen": "2026-12-14T12:01:19Z",
-  "cluster": "5d659ada887bd917"
- },
- {
   "id": "38accbcce61a5b31",
   "title": "Londres accuse Moscou d’une cyberattaque, une première",
   "link": "https://www.20min.ch/fr/story/guerre-hybride-londres-accuse-moscou-d-une-cyberattaque-une-premiere-103685152",
@@ -163,7 +163,7 @@
   "lang": "fr",
   "published": "2026-12-14T08:35:21Z",
   "category": "incident",
-  "swiss": true,
+  "swiss": false,
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "38accbcce61a5b31"
  },
@@ -205,7 +205,7 @@
   "lang": "fr",
   "published": "2026-12-12T20:41:57Z",
   "category": "incident",
-  "swiss": true,
+  "swiss": false,
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "86be1be3730b91e9"
  },
@@ -218,8 +218,8 @@
   "kind": "press",
   "lang": "de",
   "published": "2026-12-12T14:27:31Z",
-  "category": "incident",
-  "swiss": true,
+  "category": "other",
+  "swiss": false,
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "614b6cba1b8a91f7"
  },
@@ -246,10 +246,24 @@
   "kind": "press",
   "lang": "en",
   "published": "2026-12-12T10:07:33Z",
-  "category": "other",
+  "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T12:09:13Z",
   "cluster": "c65f00274c351e21"
+ },
+ {
+  "id": "6e9998b0d516b7a1",
+  "title": "Ryanair hit by data leak affecting 500,000 passengers",
+  "link": "https://www.thelocal.ch/20261212/ryanair-hit-by-data-leak-affecting-500000-passengers",
+  "source": "thelocal",
+  "source_name": "The Local Switzerland",
+  "kind": "press",
+  "lang": "en",
+  "published": "2026-12-12T09:12:15Z",
+  "category": "incident",
+  "swiss": false,
+  "first_seen": "2026-12-14T12:22:24Z",
+  "cluster": "6e9998b0d516b7a1"
  },
  {
   "id": "5d03a83ef47f3833",
@@ -260,8 +274,8 @@
   "kind": "press",
   "lang": "fr",
   "published": "2026-12-12T08:26:54Z",
-  "category": "incident",
-  "swiss": true,
+  "category": "other",
+  "swiss": false,
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "5d03a83ef47f3833"
  },
@@ -470,8 +484,8 @@
   "kind": "press",
   "lang": "de",
   "published": "2026-12-11T04:30:00Z",
-  "category": "incident",
-  "swiss": true,
+  "category": "other",
+  "swiss": false,
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "7f5e9a897dde7062"
  },
@@ -596,7 +610,7 @@
   "kind": "press",
   "lang": "en",
   "published": "2026-12-10T13:39:42Z",
-  "category": "other",
+  "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T12:05:46Z",
   "cluster": "a245b41b9055b89f"
@@ -806,8 +820,8 @@
   "kind": "press",
   "lang": "de",
   "published": "2026-12-07T07:31:57Z",
-  "category": "incident",
-  "swiss": true,
+  "category": "other",
+  "swiss": false,
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "3295b996f3dc98e1"
  },
@@ -835,7 +849,7 @@
   "lang": "fr",
   "published": "2026-12-03T22:09:48Z",
   "category": "incident",
-  "swiss": true,
+  "swiss": false,
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "797b1e244d400736"
  },
@@ -862,7 +876,7 @@
   "kind": "press",
   "lang": "de",
   "published": "2026-11-26T04:30:00Z",
-  "category": "other",
+  "category": "incident",
   "swiss": false,
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "152c4c41be970b71"
@@ -904,7 +918,7 @@
   "kind": "press",
   "lang": "de",
   "published": "2026-11-05T15:55:00Z",
-  "category": "incident",
+  "category": "other",
   "swiss": false,
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "88bedfe162d0b7ed"

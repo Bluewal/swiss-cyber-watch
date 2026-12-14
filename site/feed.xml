@@ -5,8 +5,16 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://watch.lucienpannatier.ch/"/>
   <link rel="self" href="https://watch.lucienpannatier.ch/feed.xml"/>
-  <updated>2026-12-14T11:55:14Z</updated>
+  <updated>2026-12-14T12:06:59Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:2f69a697cc412b1c</id>
+    <title>Abacus-Systeme nach Cybervorfall stabilisiert</title>
+    <link rel="alternate" href="https://www.inside-it.ch/abacus-systeme-nach-cybervorfall-stabilisiert-20261214"/>
+    <updated>2026-12-14T12:06:59Z</updated>
+    <category term="other"/>
+    <summary>Other · Inside IT</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:89d08ba6464dec0f</id>
     <title>Bundesrat will Datenschutzrecht stärken</title>
@@ -48,52 +56,12 @@
     <summary>Incident · Inside IT</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:5d659ada887bd917</id>
-    <title>Schweizer Ärztin warnt vor Hype um koreanische Beautyprodukte</title>
-    <link rel="alternate" href="https://www.20min.ch/story/k-beauty-welche-koreanischen-hautpflege-trends-der-haut-schaden-koennen-103682781"/>
-    <updated>2026-12-14T09:01:22Z</updated>
-    <category term="advisory"/>
-    <summary>Advisory · 20 Minuten</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:38accbcce61a5b31</id>
-    <title>Londres accuse Moscou d’une cyberattaque, une première</title>
-    <link rel="alternate" href="https://www.20min.ch/fr/story/guerre-hybride-londres-accuse-moscou-d-une-cyberattaque-une-premiere-103685152"/>
-    <updated>2026-12-14T08:35:21Z</updated>
-    <category term="incident"/>
-    <summary>Incident · 20 minutes</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:86be1be3730b91e9</id>
-    <title>Piratages en série à Bercy: après le fisc, la direction du Trésor</title>
-    <link rel="alternate" href="https://www.20min.ch/fr/story/france-piratages-en-serie-a-bercy-apres-le-fisc-la-direction-du-tresor-103684235"/>
-    <updated>2026-12-12T20:41:57Z</updated>
-    <category term="incident"/>
-    <summary>Incident · 20 minutes</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:614b6cba1b8a91f7</id>
-    <title>Post, Schoggi oder Tiefkühler: So greifen uns Hacker an</title>
-    <link rel="alternate" href="https://www.20min.ch/story/hackerangriffe-2026-in-der-schweiz-alle-faelle-im-ueberblick-103680965"/>
-    <updated>2026-12-12T14:27:31Z</updated>
-    <category term="incident"/>
-    <summary>Incident · 20 Minuten</summary>
-  </entry>
-  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:c65f00274c351e21</id>
     <title>Swiss energy firms join forces to tackle cyber threats</title>
     <link rel="alternate" href="https://www.swissinfo.ch/eng/energy-transition/swiss-energy-firms-join-forces-to-tackle-cyber-threats/92531752"/>
     <updated>2026-12-12T11:35:47Z</updated>
     <category term="other"/>
     <summary>Other · Swissinfo · 2 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:5d03a83ef47f3833</id>
-    <title>Hiver, cyberattaques, guerre: êtes-vous prêt en cas de crise?</title>
-    <link rel="alternate" href="https://www.20min.ch/fr/story/faites-le-test-hiver-cyberattaques-guerre-etes-vous-pret-en-cas-de-crise-103680738"/>
-    <updated>2026-12-12T08:26:54Z</updated>
-    <category term="incident"/>
-    <summary>Incident · 20 minutes</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:37fdf2312734b68c</id>
@@ -137,19 +105,11 @@
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:18894337c68c6cf5</id>
-    <title>Update: Abacus Research ringt weiter mit den Folgen eines Cyberangriffs</title>
-    <link rel="alternate" href="https://www.swisscybersecurity.net/news/2026-12-09/abacus-research-kaempft-gegen-ki-gestuetzten-cyberangriff"/>
+    <title>Abacus Research fait face à une cyberattaque assistée par l’IA</title>
+    <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-10/abacus-research-fait-face-a-une-cyberattaque-assistee-par-lia"/>
     <updated>2026-12-11T09:23:58Z</updated>
     <category term="incident"/>
     <summary>Incident · Swisscybersecurity.net, Netzwoche, Swiss IT Magazine, ICTjournal, Inside IT · 6 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:7f5e9a897dde7062</id>
-    <title>Die Welle der automatischen Cyberangriffe mit KI ist am Anrollen. Die Abwehr müsse schneller werden, sagt der Experte an der Front</title>
-    <link rel="alternate" href="https://www.nzz.ch/pro/die-welle-der-automatischen-cyberangriffe-mit-ki-ist-am-anrollen-die-abwehr-muss-schneller-werden-sagt-der-experte-an-der-front-ld.10082155"/>
-    <updated>2026-12-11T04:30:00Z</updated>
-    <category term="incident"/>
-    <summary>Incident · NZZ Technologie</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:e3bf8977bbca6719</id>
@@ -196,8 +156,8 @@
     <title>Nestle confirms cyberattack after hackers demand $80 million</title>
     <link rel="alternate" href="https://www.thelocal.ch/20261210/nestle-confirms-cyberattack-after-hackers-demand-80-million"/>
     <updated>2026-12-10T13:39:42Z</updated>
-    <category term="other"/>
-    <summary>Other · The Local Switzerland, Swisscybersecurity.net, Netzwoche · 3 articles</summary>
+    <category term="incident"/>
+    <summary>Incident · The Local Switzerland, Swisscybersecurity.net, Netzwoche · 3 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:ec516974462f87ec</id>
@@ -232,28 +192,12 @@
     <summary>Other · ICTjournal</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:3295b996f3dc98e1</id>
-    <title>Winter, Cyberangriffe, Krieg: Bist du für den Ernstfall gerüstet?</title>
-    <link rel="alternate" href="https://www.20min.ch/story/notvorrat-im-check-so-gut-bist-du-fuer-krisen-geruestet-103678286"/>
-    <updated>2026-12-07T07:31:57Z</updated>
-    <category term="incident"/>
-    <summary>Incident · 20 Minuten</summary>
-  </entry>
-  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:a79d11f6dc2c0a37</id>
     <title>Le Conseil fédéral a décidé de signer la Convention des Nations Unies contre la cybercriminalité</title>
     <link rel="alternate" href="https://www.admin.ch/fr/newnsb/bFYtSUh25rPp"/>
     <updated>2026-12-04T00:00:00Z</updated>
     <category term="policy"/>
     <summary>Policy · Swiss Federal Administration</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:797b1e244d400736</id>
-    <title>Londres accuse Moscou d'une cyberattaque sur le secteur énergétique</title>
-    <link rel="alternate" href="https://www.watson.ch/fr/international/en%20direct/270565819-guerre-ukraine-russie-en-direct"/>
-    <updated>2026-12-03T22:09:48Z</updated>
-    <category term="incident"/>
-    <summary>Incident · watson</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:a64d678cc8259c07</id>
