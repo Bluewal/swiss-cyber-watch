@@ -6,13 +6,24 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - run: |
-          url='https://api.lenouvelliste.ch/public-api/rss/all/?site=1&partner=false'
-          curl -sS -m 30 -A 'swiss-cyber-watch/1.0 (+https://watch.lucienpannatier.ch; RSS reader)' -D h.txt -o b.xml "$url" || true
-          echo "--- headers"; cat h.txt | grep -i -E '^HTTP|content-type|content-length|cache' || true
-          echo "--- size $(wc -c < b.xml)"; echo "--- channel"; grep -o -m3 '<title>[^<]*</title>' b.xml | head -3 || true
-          echo "--- items $(grep -c '<item' b.xml || true)"
-          echo "--- copyright"; grep -o -i -m2 '<copyright>[^<]*</copyright>\|<description>[^<]\{0,200\}' b.xml | head -2 || true
-          echo "--- dates"; grep -o '<pubDate>[^<]*</pubDate>' b.xml | sed -n '1p;$p' || true
-          echo "--- sample titles"; grep -o '<title>[^<]*</title>' b.xml | sed -n '2,13p' || true
-          echo "--- cyber"; grep -o -i '<title>[^<]*\(cyber\|pirat\|hacker\|rançon\|ransom\|phishing\|hameçon\)[^<]*</title>' b.xml | head || true
+          cd collector && python3 - <<'PY'
+          import json, datetime as dt, collect as c
+          url = "https://api.lenouvelliste.ch/public-api/rss/all/?site=1&partner=false"
+          data = c.fetch(url)
+          import re
+          m = re.search(rb"<copyright>(.*?)</copyright>", data, re.S); print("copyright:", m.group(1)[:200] if m else None)
+          m = re.search(rb"<channel>.*?<title>(.*?)</title>", data, re.S); print("channel:", m.group(1)[:120] if m else None)
+          entries = c.parse_feed(data)
+          print("entries:", len(entries))
+          dates = sorted(e.get("published") or "" for e in entries); print("range:", dates[0] if dates else None, "->", dates[-1] if dates else None)
+          for e in entries[:8]: print("  -", (e["title"] or "")[:100])
+          rules = c.Rules(c.load_json(c.COLLECTOR / "keywords.json", None))
+          src = {"id": "lenouvelliste", "name": "Le Nouvelliste", "kind": "press", "lang": "fr", "scope": "general", "urls": [url]}
+          items, health = c.collect_feed(src, rules, dt.datetime.now(dt.timezone.utc), fetcher=lambda u: data)
+          print("health:", json.dumps(health))
+          for i in items: print("KEPT", i.get("category"), i.get("swiss"), "|", i["title"][:110])
+          PY
