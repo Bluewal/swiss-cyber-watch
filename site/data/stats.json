@@ -1,7 +1,7 @@
 {
  "windows": {
   "7": {
-   "items": 67,
+   "items": 68,
    "stories": 42,
    "swiss_stories": 25,
    "incident_stories": 16,
@@ -11,11 +11,11 @@
     "law": 0,
     "advisory": 10,
     "policy": 5,
-    "other": 13
+    "other": 14
    }
   },
   "30": {
-   "items": 77,
+   "items": 78,
    "stories": 52,
    "swiss_stories": 30,
    "incident_stories": 19,
@@ -25,11 +25,11 @@
     "law": 0,
     "advisory": 10,
     "policy": 7,
-    "other": 18
+    "other": 19
    }
   },
   "90": {
-   "items": 80,
+   "items": 81,
    "stories": 55,
    "swiss_stories": 30,
    "incident_stories": 19,
@@ -39,7 +39,7 @@
     "law": 0,
     "advisory": 10,
     "policy": 7,
-    "other": 21
+    "other": 22
    }
   }
  },
