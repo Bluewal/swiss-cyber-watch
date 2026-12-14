@@ -13,7 +13,8 @@ const TAG_LABEL = { incident: "Incident", law: "Law", advisory: "Advisory", poli
 const PAGE = window.matchMedia("(max-width: 600px)").matches ? 20 : 40;
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const state = { days: 30, cat: "all", swiss: true, source: "", q: "", shown: PAGE, place: null };
+const INC_FIRST = 3;
+const state = { days: 30, cat: "all", swiss: true, source: "", q: "", shown: PAGE, place: null, incOpen: false };
 let ITEMS = [], STATS = {}, META = {};
 
 const $ = (id) => document.getElementById(id);
@@ -393,12 +394,11 @@ function renderKpis(period) {
     // Factual context only: say so when one group posted a large share of the month's claims.
     $("k-rw30-sub").textContent = top && rw.last30 >= 6 && top.count * 3 >= rw.last30
       ? `${top.count} of them by ${top.name}` : "posted on leak sites";
-    countUp($("k-rwytd"), rw.ytd);
-    $("k-rwytd-sub").textContent = `posted on leak sites in ${rw.year || new Date().getFullYear()}`;
+    // The year-to-date count shares the card: one ransomware figure, with the year as context.
+    $("k-rwytd").textContent = `${rw.ytd} in ${rw.year || new Date().getFullYear()}`;
   } else {
-    $("k-rw30").textContent = "–"; $("k-rwytd").textContent = "–";
+    $("k-rw30").textContent = "–"; $("k-rwytd").textContent = "";
     $("k-rw30-sub").textContent = "no data yet";
-    $("k-rwytd-sub").textContent = "no data yet";
   }
 }
 
@@ -408,8 +408,12 @@ function renderIncidents(period) {
     .sort((a, b) => b.sources.size - a.sources.size || b.newest.published.localeCompare(a.newest.published))
     .slice(0, 8);
   box.replaceChildren();
+  // The three biggest stories first; the rest behind a button, so the panel never scrolls inside the page.
+  const more = $("inc-more");
+  more.hidden = list.length <= INC_FIRST;
+  more.textContent = state.incOpen ? "show less" : `show ${list.length - INC_FIRST} more`;
   if (!list.length) { box.append(el("p", { class: "empty", text: "no Swiss incident story in this period" })); return; }
-  for (const c of list) {
+  for (const c of state.incOpen ? list : list.slice(0, INC_FIRST)) {
     const first = c.items[c.items.length - 1];
     const ul = el("ul");
     // The story's headline (French, then English, then German) comes first, then the other articles.
@@ -636,6 +640,7 @@ function bind() {
     clearTimeout(timer);
     timer = setTimeout(() => { state.q = e.target.value; state.shown = PAGE; renderFeed(inPeriod(ITEMS)); }, 150);
   });
+  $("inc-more").addEventListener("click", () => { state.incOpen = !state.incOpen; renderIncidents(inPeriod(ITEMS)); });
   $("more").addEventListener("click", () => { state.shown += PAGE; renderFeed(inPeriod(ITEMS)); });
 }
 

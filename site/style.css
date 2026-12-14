@@ -216,7 +216,7 @@ main { padding-bottom: 40px; }
 .feed-head h2 { display: inline; }
 
 /* Incidents */
-.incidents { display: flex; flex-direction: column; gap: 10px; max-height: 560px; overflow: auto; padding-right: 4px; }
+.incidents { display: flex; flex-direction: column; gap: 10px; }
 .inc-card { position: relative; border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px 12px 30px; background: rgba(255, 255, 255, .012); transition: border-color .2s; }
 .inc-card:hover { border-color: rgba(240, 86, 58, .4); }
 .inc-card::before { content: ""; position: absolute; left: 13px; top: 17px; width: 8px; height: 8px; border-radius: 50%; background: var(--crit); box-shadow: 0 0 8px var(--crit); }
@@ -322,7 +322,6 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
 
   .kpis { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
   .kpi { padding: 11px 12px 10px; }
-  .kpi:last-child { grid-column: span 2; }
   .k-lbl { font-size: 12px; }
   .num { font-size: 1.75rem; margin: 4px 0 2px; }
   .spark { height: 20px; margin: 0 0 4px; }
@@ -334,7 +333,8 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
   .panel { padding: 14px; margin-bottom: 10px; }
   .panel h2 { font-size: 1.15rem; }
   .lede { font-size: 12px; margin: 4px 0 12px; }
-  .incidents { max-height: 440px; }
+  .rw-meta { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .k-meta.rw-meta > span:last-child { display: inline; }
   .grid.even .chart-panel .chart.tall { min-height: 220px; }
   .split { grid-template-columns: 1fr 1fr; gap: 10px; }
   .bars li { font-size: 11.5px; padding: 2px 6px; }
