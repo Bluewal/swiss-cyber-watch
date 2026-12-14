@@ -9,8 +9,8 @@ const CATS = [
   ["advisory", "Threats & advisories"], ["policy", "Policy & government"], ["other", "Other"],
 ];
 const TAG_LABEL = { incident: "Incident", law: "Law", advisory: "Advisory", policy: "Policy", other: "Other" };
-// Fewer feed items per page on a phone, where each one takes more height.
-const PAGE = window.matchMedia("(max-width: 600px)").matches ? 20 : 40;
+// Feed items per page: enough to scan the latest, short enough to reach the sources and footer.
+const PAGE = window.matchMedia("(max-width: 600px)").matches ? 10 : 20;
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const INC_FIRST = 3, INC_ARTICLES = 2;
