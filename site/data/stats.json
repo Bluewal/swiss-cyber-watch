@@ -558,7 +558,6 @@
    }
   ],
   "daily90": {
-   "2026-09-15": 2,
    "2026-09-20": 1,
    "2026-09-28": 3,
    "2026-10-05": 3,
@@ -595,12 +594,12 @@
     "count": 13
    },
    {
-    "name": "safepay",
-    "count": 7
-   },
-   {
     "name": "thegentlemen",
     "count": 6
+   },
+   {
+    "name": "safepay",
+    "count": 5
    },
    {
     "name": "bravox",
@@ -630,7 +629,7 @@
    },
    {
     "name": "Retail & E-Commerce",
-    "count": 7
+    "count": 6
    },
    {
     "name": "Other",
@@ -645,7 +644,7 @@
     "count": 4
    },
    {
-    "name": "Professional Services",
+    "name": "Agriculture and Food Production",
     "count": 4
    }
   ],
