@@ -39,6 +39,7 @@
       <li>On the map, a named organisation counts at its head office.</li>
     </ol>
     <p>Ransomware figures come from <a href="https://ransomware.live/" rel="noopener noreferrer">Ransomware.live</a> (non-commercial use, under its terms) and are reduced to counts by week, group and sector before anything is stored.</p>
+    <p>The web attacks panel uses <a href="https://radar.cloudflare.com/security/ch" rel="noopener noreferrer">Cloudflare Radar</a> (CC BY-NC 4.0). Once a day, the script asks for the ranking of target countries of the web attacks Cloudflare mitigated the day before, and keeps Switzerland's share and rank. Radar's own time series filters by the attackers' location, not the target's, so the target view is built from these daily rankings.</p>
   </section>
 
   <section class="panel">
@@ -47,6 +48,7 @@
       <li><strong>No rewriting.</strong> Titles are shown as published. Nothing is summarised, translated or generated.</li>
       <li><strong>No ransomware victim names.</strong> Leak-site posts are claims made by criminal groups to put pressure on victims, and they are often wrong. Only counts are shown. An organisation appears by name only when the press or an official source reports the incident.</li>
       <li><strong>No year-over-year ransomware comparison</strong>, because the completeness of past years in the source cannot be verified.</li>
+      <li><strong>Web attacks are a share, not a count</strong>, and only cover sites behind Cloudflare whose account is billed in Switzerland. A rise can also mean fewer attacks elsewhere. Attackers' countries are not shown: attacks mostly come through compromised or rented machines, so the origin says little about who is behind them.</li>
       <li><strong>Keyword-based labels can be wrong.</strong> The rules favour precision: when in doubt, an article is labelled "other" rather than "incident".</li>
       <li><strong>Coverage depends on the sources.</strong> Some sites offer no feed or refuse automated access; they are not included. Collection started on 14 December 2026: figures before that date are incomplete, and the dashboard marks them as such.</li>
       <li>This is not an official source and not a threat-intelligence service. For official warnings, see the <a href="https://www.bacs.admin.ch" rel="noopener noreferrer">National Cyber Security Centre (NCSC / OFCS / BACS)</a>.</li>
@@ -67,7 +69,7 @@
     <h2>Privacy</h2>
     <p>No cookies, no analytics, no third-party scripts, fonts or images. The site is hosted on Cloudflare Pages, which keeps standard server logs. Links to articles are opened without sending a referrer.</p>
     <h2 class="h2-spaced">Credits</h2>
-    <p>Titles and articles belong to their publishers. Ransomware figures — Source: <a href="https://ransomware.live/" rel="noopener noreferrer">Ransomware.live</a>. Fonts: JetBrains Mono and Space Mono (SIL Open Font License 1.1). Code under the MIT licence.</p>
+    <p>Titles and articles belong to their publishers. Ransomware figures — Source: <a href="https://ransomware.live/" rel="noopener noreferrer">Ransomware.live</a>. Web attack shares — Source: <a href="https://radar.cloudflare.com/" rel="noopener noreferrer">Cloudflare Radar</a> (CC BY-NC 4.0). Fonts: JetBrains Mono and Space Mono (SIL Open Font License 1.1). Code under the MIT licence.</p>
   </section>
 </main>
 

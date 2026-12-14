@@ -245,7 +245,10 @@ main { padding-bottom: 40px; }
 .grid.even .chart.tall { height: 330px; }
 /* Next to the taller ransomware panel: the chart fills its panel instead of leaving a gap below. */
 .grid.even .chart-panel { display: flex; flex-direction: column; }
-.grid.even .chart-panel .chart.tall { flex: 1 1 auto; height: auto; min-height: 330px; }
+.grid.even .chart-panel .chart.tall { flex: 1 1 auto; height: auto; min-height: 220px; }
+/* The drawing never sets the panel's height: it is placed over the space the panel next to it leaves. */
+.grid.even .chart-panel .chart.tall { position: relative; }
+.grid.even .chart-panel .chart.tall svg { position: absolute; inset: 0; }
 .chart svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .chart .axis { fill: var(--fg-dim); font: 10px var(--mono); }
 .chart .gridline { stroke: var(--border); stroke-dasharray: 2 4; }
@@ -261,6 +264,8 @@ main { padding-bottom: 40px; }
 .bars li i { position: absolute; inset: 0 auto 0 0; background: rgba(217, 164, 65, .13); transform-origin: left; animation: widen .8s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes widen { from { transform: scaleX(0); } }
 .source-note { color: var(--fg-dim); font-size: 12px; margin: 14px 0 0; }
+.radar-sum { color: var(--fg); font-size: 12.5px; margin: 12px 0 0; }
+.radar-sum:empty { display: none; }
 
 /* Feed */
 .feed-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }

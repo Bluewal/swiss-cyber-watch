@@ -39,6 +39,10 @@ jobs:
 
       - name: Collect feeds and commit if the data changed
         id: commit
+        env:
+          # Read-only Cloudflare Radar token (Account > Radar > Read). Without it, the Radar panel
+          # keeps its last data and the source shows as not working.
+          RADAR_API_TOKEN: ${{ secrets.RADAR_API_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

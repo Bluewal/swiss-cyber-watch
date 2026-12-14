@@ -15,7 +15,7 @@ const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const INC_FIRST = 3, INC_ARTICLES = 2;
 const state = { days: 30, cat: "all", swiss: true, source: "", q: "", shown: PAGE, place: null, incOpen: false };
-let ITEMS = [], STATS = {}, META = {};
+let ITEMS = [], STATS = {}, META = {}, RADAR = null;
 
 const $ = (id) => document.getElementById(id);
 
@@ -442,15 +442,17 @@ function barChart(container, series, opts) {
   // series: [{label, values: [{key, value, color}]}] stacked
   container.replaceChildren();
   // Draw at the container's real width so axis text is never stretched.
-  const W = Math.max(280, Math.round(container.clientWidth || 600)), H = Math.round(container.clientHeight) || opts.height || 150, padL = 26, padB = 18, padT = 6;
-  const max = Math.max(4, ...series.map((s) => s.values.reduce((a, v) => a + v.value, 0)));
-  const nice = Math.ceil(max / 4) * 4;
+  const W = Math.max(280, Math.round(container.clientWidth || 600)), H = Math.round(container.clientHeight) || opts.height || 150, padL = opts.padL || 26, padB = 18, padT = 6;
+  const total = series.map((s) => s.values.reduce((a, v) => a + v.value, 0));
+  // Counts: whole steps, at least 4. Shares (opts.unit): a round step such as 0.25 or 0.5.
+  const step = opts.unit ? niceStep(Math.max(...total, 1e-6) / 4) : Math.ceil(Math.max(4, ...total) / 4);
+  const nice = step * 4;
   const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H });
   for (let i = 0; i <= 4; i++) {
     const y = padT + (H - padT - padB) * (1 - i / 4);
     root.append(svg("line", { x1: padL, x2: W, y1: y, y2: y, class: "gridline" }));
     const t = svg("text", { x: padL - 6, y: y + 3, "text-anchor": "end", class: "axis" });
-    t.textContent = String((nice / 4) * i);
+    t.textContent = opts.unit ? `${+(step * i).toFixed(2)}${opts.unit}` : String(step * i);
     root.append(t);
   }
   const slot = (W - padL) / series.length, bw = Math.max(1, slot * 0.72);
@@ -481,7 +483,7 @@ function barChart(container, series, opts) {
       const r = svg("rect", { x, y, width: bw, height: h, rx: 1.5, fill: v.color, class: "bar" });
       r.style.animationDelay = `${idx * 8}ms`;
       const tip = svg("title");
-      tip.textContent = `${s.label}: ${v.value} ${v.key}`;
+      tip.textContent = v.tip || `${s.label}: ${v.value} ${v.key}`;
       r.append(tip);
       root.append(r);
     }
@@ -492,6 +494,50 @@ function barChart(container, series, opts) {
     }
   });
   container.append(root);
+}
+
+function niceStep(x) {
+  const p = 10 ** Math.floor(Math.log10(x)), m = x / p;
+  return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p;
+}
+
+/* Cloudflare Radar: Switzerland's share of the web attacks Cloudflare mitigated worldwide, per day.
+   A share of a total, not a count; the target is the billing country of the site under attack. */
+function renderRadar() {
+  const box = $("radar-chart"), sum = $("radar-sum");
+  const daily = (RADAR && RADAR.daily) || {};
+  const days = Object.keys(daily).sort();
+  if (!days.length) {
+    box.replaceChildren(el("p", { class: "empty", text: "No data yet." }));
+    sum.textContent = "";
+    return;
+  }
+  const last = days[days.length - 1];
+  const series = [];
+  for (let i = state.days - 1; i >= 0; i--) {
+    const key = new Date(Date.parse(last) - i * 86400e3).toISOString().slice(0, 10);
+    const row = daily[key];
+    const share = row ? row.share : 0;
+    series.push({
+      key, label: shortDate(key), short: shortDate(key),
+      values: [{ key: "share", value: share, color: C.blue,
+        tip: row ? `${shortDate(key)}: ${share.toFixed(2)} % of mitigated web attacks${row.rank ? ` · rank ${row.rank}` : " · not in the top 100"}`
+                 : `${shortDate(key)}: no data` }],
+    });
+  }
+  barChart(box, series, { height: 190, labels: state.days === 7 ? 7 : 10, unit: " %", padL: 40 });
+
+  // Average over the period, typical rank, and the period before when the history covers it.
+  const avg = (keys) => keys.reduce((a, k) => a + daily[k].share, 0) / keys.length;
+  const span = (from, n) => days.filter((d) => d <= from && Date.parse(from) - Date.parse(d) < n * 86400e3);
+  const now = span(last, state.days);
+  const before = span(new Date(Date.parse(last) - state.days * 86400e3).toISOString().slice(0, 10), state.days);
+  const ranks = now.map((k) => daily[k].rank).filter(Boolean).sort((a, b) => a - b);
+  const median = ranks.length ? ranks[Math.floor(ranks.length / 2)] : null;
+  let text = `Last ${state.days} days: ${avg(now).toFixed(2)} % on average`;
+  if (median) text += `, typical rank ${median}`;
+  if (before.length >= state.days * 0.8) text += ` (previous ${state.days} days: ${avg(before).toFixed(2)} %)`;
+  sum.textContent = text + ".";
 }
 
 function renderDaily(period) {
@@ -611,7 +657,7 @@ function renderSources() {
     const status = s.ok ? el("span", { class: "ok", text: "working" }) : el("span", { class: "err", text: s.error === "disabled" ? "disabled" : "unreachable" });
     const name = s.url && s.kind !== "ransomware" ? link(s.url, s.name) : el("span", { text: s.name });
     body.append(el("tr", {}, el("td", {}, name), el("td", { text: s.kind }), el("td", {}, status),
-      el("td", { text: s.kind === "ransomware" ? "counts only" : String(kept30[s.id] || 0) })));
+      el("td", { text: s.kind === "ransomware" ? "counts only" : s.kind === "radar" ? "shares only" : String(kept30[s.id] || 0) })));
     if (s.kind !== "ransomware" && !select.querySelector(`option[value="${CSS.escape(s.id)}"]`)) {
       select.append(el("option", { value: s.id, text: s.name }));
     }
@@ -633,6 +679,7 @@ function render() {
   renderSparks(period);
   renderMap(period);
   renderIncidents(period);
+  renderRadar();
   renderDaily(period);
   renderFeed(period);
 }
@@ -657,8 +704,9 @@ async function init() {
   bind();
   boot();
   let placesData;
-  [ITEMS, STATS, META, placesData] = await Promise.all([
+  [ITEMS, STATS, META, placesData, RADAR] = await Promise.all([
     getJSON("data/items.json", []), getJSON("data/stats.json", {}), getJSON("data/meta.json", {}), getJSON("data/places.json", {}),
+    getJSON("data/radar.json", null),
   ]);
   setPlaces(placesData);
   state.place = placeFromHash();
@@ -678,7 +726,7 @@ async function init() {
     resize = setTimeout(() => {
       if (window.innerWidth === lastWidth) return;
       lastWidth = window.innerWidth;
-      renderRansomware(); renderDaily(inPeriod(ITEMS));
+      renderRansomware(); renderRadar(); renderDaily(inPeriod(ITEMS));
     }, 200);
   });
 }

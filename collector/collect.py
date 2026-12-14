@@ -22,6 +22,7 @@ import json
 import re
 import sys
 import unicodedata
+import os
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -486,6 +487,81 @@ def collect_ransomware(config: dict, now: dt.datetime, fetcher=fetch) -> tuple[d
 
 
 # ---------------------------------------------------------------------------
+# Cloudflare Radar: Switzerland's share of mitigated web attacks, by target (aggregates only)
+# ---------------------------------------------------------------------------
+
+RADAR_URL = ("https://api.cloudflare.com/client/v4/radar/attacks/layer7/top/locations/target"
+             "?dateStart={start}&dateEnd={end}&limit=100&format=json")
+RADAR_DAYS = 90        # history kept and back-filled
+RADAR_SETTLE_DAYS = 2  # the last days are fetched again: Radar may still revise them
+RADAR_MAX_CALLS = 100  # per run, so a first run back-fills 90 days and later runs make 2 or 3 calls
+
+
+def radar_fetch(url: str, token: str) -> bytes:
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json",
+                                                   "Authorization": f"Bearer {token}"})
+    try:
+        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+            data = response.read(MAX_BYTES + 1)
+    except urllib.error.HTTPError as exc:
+        raise FeedError(f"HTTP {exc.code}") from None
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        raise FeedError(type(exc).__name__) from None
+    if len(data) > MAX_BYTES:
+        raise FeedError("response too large")
+    return data
+
+
+def radar_day(payload) -> dict:
+    """Switzerland's row in one day's ranking of target countries: share in % and rank.
+    The location filter of Radar's time series applies to the attack's origin, not its target, so
+    the target view is built from the daily target ranking. Not in the top 100: share 0, no rank."""
+    if not isinstance(payload, dict) or not payload.get("success"):
+        raise FeedError("unexpected Radar payload")
+    rows = (payload.get("result") or {}).get("top_0")
+    if not isinstance(rows, list):
+        raise FeedError("unexpected Radar payload")
+    for row in rows:
+        if isinstance(row, dict) and row.get("targetCountryAlpha2") == "CH":
+            return {"share": round(float(row["value"]), 4), "rank": int(row["rank"])}
+    return {"share": 0.0, "rank": None}
+
+
+def collect_radar(previous: dict | None, now: dt.datetime, token: str | None,
+                  fetcher=radar_fetch) -> tuple[dict | None, dict]:
+    health = {"id": "cloudflare-radar", "name": "Cloudflare Radar", "kind": "radar", "verified": True,
+              "ok": False, "url": "https://radar.cloudflare.com/security/ch", "entries": 0, "kept": 0, "error": None}
+    daily = {}
+    for day, row in ((previous or {}).get("daily") or {}).items():
+        if isinstance(row, dict) and isinstance(row.get("share"), (int, float)):
+            daily[day] = {"share": float(row["share"]),
+                          "rank": row["rank"] if isinstance(row.get("rank"), int) else None}
+    today = now.date()
+    days = [today - dt.timedelta(days=n) for n in range(RADAR_DAYS, 0, -1)]
+    keep = {d.isoformat() for d in days}
+    daily = {d: v for d, v in daily.items() if d in keep}
+    if not token:
+        health["error"] = "no token"
+        return ({"daily": dict(sorted(daily.items()))} if daily else None), health
+    todo = [d for d in days if d.isoformat() not in daily or (today - d).days <= RADAR_SETTLE_DAYS]
+    calls = 0
+    try:
+        for d in todo[-RADAR_MAX_CALLS:]:
+            start = dt.datetime.combine(d, dt.time(), tzinfo=UTC)
+            url = RADAR_URL.format(start=iso(start), end=iso(start + dt.timedelta(days=1)))
+            daily[d.isoformat()] = radar_day(json.loads(fetcher(url, token).decode("utf-8")))
+            calls += 1
+    except (FeedError, ValueError, KeyError, TypeError, UnicodeDecodeError) as exc:
+        health["error"] = str(exc)[:300] or type(exc).__name__
+    health["ok"] = health["error"] is None
+    health["entries"] = calls
+    if not daily:
+        return None, health
+    return {"daily": dict(sorted(daily.items())),
+            "attribution": "https://radar.cloudflare.com/security/ch"}, health
+
+
+# ---------------------------------------------------------------------------
 # Outputs
 # ---------------------------------------------------------------------------
 
@@ -746,6 +822,11 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA) ->
         ransomware = {k: v for k, v in previous.items() if k in RANSOMWARE_FIELDS} or None
     assert_no_victim_names(ransomware)
 
+    radar_path = data_dir / "radar.json"
+    radar, status = collect_radar(load_json(radar_path, {}), now, os.environ.get("RADAR_API_TOKEN"))
+    health.append(status)
+    print(f"[{'ok ' if status['ok'] else 'ERR'}] radar: " + (status["error"] or f"{status['entries']} days fetched"), file=sys.stderr)
+
     # Drop stored items from sources that were removed from sources.json (and re-check old ones
     # against the current rules), so the counts always reflect the current configuration.
     known = {s["id"]: s for s in sources["feeds"]}
@@ -772,6 +853,8 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA) ->
 
     write_json(data_dir / "items.json", items)
     write_json(data_dir / "stats.json", stats)
+    if radar:
+        write_json(radar_path, radar)
     # No timestamp here on purpose: an unchanged file means no commit and no Pages build.
     places_cfg = load_json(data_dir / "places.json", {})
     write_json(data_dir / "latest.json", {"items": build_latest(items),
