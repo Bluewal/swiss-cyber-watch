@@ -182,6 +182,20 @@
   "cluster": "13a35ed774e3f7cc"
  },
  {
+  "id": "6ec875ef6d9a268b",
+  "title": "Les règles d'or du patron de la cybersécurité pour repousser les hackers",
+  "link": "https://www.blick.ch/fr/suisse/cyberattaques-comment-se-proteger-en-suisse/6kvnext",
+  "source": "blick-fr",
+  "source_name": "Blick Romandie",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-14T05:23:10Z",
+  "category": "other",
+  "swiss": false,
+  "first_seen": "2026-12-14T12:36:49Z",
+  "cluster": "6ec875ef6d9a268b"
+ },
+ {
   "id": "f0a2f522f4c7fbd4",
   "title": "A 19 ans, il crée une solution simple anti-cyberarnaques",
   "link": "https://www.20min.ch/fr/story/geneve-a-19-ans-il-cree-une-solution-simple-anti-cyberarnaques-103682803",
@@ -280,6 +294,34 @@
   "cluster": "5d03a83ef47f3833"
  },
  {
+  "id": "a2932f8f058b246f",
+  "title": "Cyberattaques à l'IA: Trump donne 90 jours pour traquer les failles",
+  "link": "https://www.radiolac.ch/actualite/economie/cyberattaques-a-lia-trump-donne-90-jours-pour-traquer-les-failles/",
+  "source": "radiolac",
+  "source_name": "Radio Lac (ATS)",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-11T23:51:11Z",
+  "category": "incident",
+  "swiss": false,
+  "first_seen": "2026-12-14T12:36:49Z",
+  "cluster": "2b72860c2cdbff90"
+ },
+ {
+  "id": "2b72860c2cdbff90",
+  "title": "Cyberattaques à l'IA: Trump donne 90 jours pour traquer les failles",
+  "link": "https://www.lfm.ch/actualite/international/cyberattaques-a-lia-trump-donne-90-jours-pour-traquer-les-failles/",
+  "source": "lfm",
+  "source_name": "LFM",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-11T23:51:11Z",
+  "category": "incident",
+  "swiss": false,
+  "first_seen": "2026-12-14T12:36:49Z",
+  "cluster": "2b72860c2cdbff90"
+ },
+ {
   "id": "3a968ed29c961295",
   "title": "Mobiliar sperrt Kundenportal und App nach Cyberangriff",
   "link": "https://www.swisscybersecurity.net/news/2026-12-11/mobiliar-sperrt-kundenportal-und-app-nach-cyberangriff",
@@ -292,6 +334,34 @@
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "37fdf2312734b68c"
+ },
+ {
+  "id": "1d04f38b9ee08a67",
+  "title": "Escroqueries par des coursiers: la police met en garde les jeunes",
+  "link": "https://www.radiolac.ch/actualite/geneve/escroqueries-par-des-coursiers-la-police-met-en-garde-les-jeunes/",
+  "source": "radiolac",
+  "source_name": "Radio Lac (ATS)",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-11T16:28:49Z",
+  "category": "advisory",
+  "swiss": false,
+  "first_seen": "2026-12-14T12:36:49Z",
+  "cluster": "14046abfb50a005b"
+ },
+ {
+  "id": "14046abfb50a005b",
+  "title": "Escroqueries par des coursiers: la police met en garde les jeunes",
+  "link": "https://www.lfm.ch/actualite/suisse/romandie/geneve/escroqueries-par-des-coursiers-la-police-met-en-garde-les-jeunes/",
+  "source": "lfm",
+  "source_name": "LFM",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-11T16:28:49Z",
+  "category": "advisory",
+  "swiss": false,
+  "first_seen": "2026-12-14T12:36:49Z",
+  "cluster": "14046abfb50a005b"
  },
  {
   "id": "c25c3394778a51ae",
@@ -376,6 +446,20 @@
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "aaacfde5be407f1a"
+ },
+ {
+  "id": "855bf530dac6d303",
+  "title": "La Mobilière limite ses services après une cyberattaque",
+  "link": "https://www.lfm.ch/actualite/suisse/la-mobiliere-limite-ses-services-apres-une-cyberattaque/",
+  "source": "lfm",
+  "source_name": "LFM",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-11T11:21:31Z",
+  "category": "incident",
+  "swiss": false,
+  "first_seen": "2026-12-14T12:36:49Z",
+  "cluster": "855bf530dac6d303"
  },
  {
   "id": "37fdf2312734b68c",
@@ -753,7 +837,7 @@
   "category": "advisory",
   "swiss": false,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "78a1d7e146acfb78"
+  "cluster": "34deeeb0206bf4ef"
  },
  {
   "id": "40d5cf8883ec7d2e",
@@ -812,6 +896,20 @@
   "cluster": "5ed5d788bd94f343"
  },
  {
+  "id": "34deeeb0206bf4ef",
+  "title": "Microsoft alerte sur une faille zero-day exploitée dans Exchange Server",
+  "link": "https://www.ictjournal.ch/news/2026-12-08/microsoft-alerte-sur-une-faille-zero-day-exploitee-dans-exchange-server",
+  "source": "ictjournal",
+  "source_name": "ICTjournal (news)",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-08T15:21:43Z",
+  "category": "advisory",
+  "swiss": false,
+  "first_seen": "2026-12-14T12:36:49Z",
+  "cluster": "34deeeb0206bf4ef"
+ },
+ {
   "id": "3295b996f3dc98e1",
   "title": "Winter, Cyberangriffe, Krieg: Bist du für den Ernstfall gerüstet?",
   "link": "https://www.20min.ch/story/notvorrat-im-check-so-gut-bist-du-fuer-krisen-geruestet-103678286",
@@ -824,6 +922,34 @@
   "swiss": false,
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "3295b996f3dc98e1"
+ },
+ {
+  "id": "e88627da69a0d8a0",
+  "title": "Les cyberattaques recourant à l'IA se multiplient en Suisse, 12 cas signalés",
+  "link": "https://www.rts.ch/info/sciences-tech/2026/article/cyberattaques-l-ia-impliquee-dans-12-cas-en-suisse-29438980.html?rts_source=rss_t",
+  "source": "rts-tech",
+  "source_name": "RTS Sciences-Tech",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-06T16:54:47Z",
+  "category": "incident",
+  "swiss": true,
+  "first_seen": "2026-12-14T12:36:49Z",
+  "cluster": "e88627da69a0d8a0"
+ },
+ {
+  "id": "9795dc90866e1f33",
+  "title": "Les appareils domestiques sont aussi des cibles potentielles pour les hackers",
+  "link": "https://www.rts.ch/info/sciences-tech/2026/article/objets-connectes-les-appareils-de-la-maison-aussi-pirates-29436605.html?rts_source=rss_t",
+  "source": "rts-tech",
+  "source_name": "RTS Sciences-Tech",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-05T17:31:22Z",
+  "category": "other",
+  "swiss": false,
+  "first_seen": "2026-12-14T12:36:49Z",
+  "cluster": "9795dc90866e1f33"
  },
  {
   "id": "a79d11f6dc2c0a37",
@@ -866,6 +992,20 @@
   "swiss": true,
   "first_seen": "2026-12-14T11:51:48Z",
   "cluster": "a64d678cc8259c07"
+ },
+ {
+  "id": "8dc6d2dabc26d799",
+  "title": "Apple et OpenAI s'accusent mutuellement d'espionnage industriel",
+  "link": "https://www.rts.ch/info/sciences-tech/2026/article/apple-et-openai-s-accusent-d-espionnage-industriel-29430789.html?rts_source=rss_t",
+  "source": "rts-tech",
+  "source_name": "RTS Sciences-Tech",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-11-28T03:11:36Z",
+  "category": "other",
+  "swiss": false,
+  "first_seen": "2026-12-14T12:36:49Z",
+  "cluster": "8dc6d2dabc26d799"
  },
  {
   "id": "152c4c41be970b71",
@@ -936,5 +1076,33 @@
   "swiss": false,
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "c14361698ba15caf"
+ },
+ {
+  "id": "03407ffedb61061d",
+  "title": "Q-Day: la cyberrésilience ne peut pas attendre l’ordinateur quantique",
+  "link": "https://www.ictjournal.ch/articles/2026-09-25/q-day-la-cyberresilience-ne-peut-pas-attendre-lordinateur-quantique",
+  "source": "ictjournal-articles",
+  "source_name": "ICTjournal (articles)",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-09-25T13:31:20Z",
+  "category": "other",
+  "swiss": false,
+  "first_seen": "2026-12-14T12:36:49Z",
+  "cluster": "03407ffedb61061d"
+ },
+ {
+  "id": "0a4d1c77e19cbc43",
+  "title": "Kyos, plus de vingt ans d’évolution portés par la cybersécurité et le collectif",
+  "link": "https://www.ictjournal.ch/articles/2026-09-08/kyos-plus-de-vingt-ans-devolution-portes-par-la-cybersecurite-et-le-collectif",
+  "source": "ictjournal-articles",
+  "source_name": "ICTjournal (articles)",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-09-08T14:27:58Z",
+  "category": "other",
+  "swiss": false,
+  "first_seen": "2026-12-14T12:36:49Z",
+  "cluster": "0a4d1c77e19cbc43"
  }
 ]
