@@ -444,11 +444,15 @@ function barChart(container, series, opts) {
   const slot = (W - padL) / series.length, bw = Math.max(1, slot * 0.72);
   if (opts.partial) {
     // Days before collection started: shaded and labelled, so nobody reads them as a trend.
+    // A shaded zone (no frame, which read as the chart's border) and a marker where collection starts.
     const pw = opts.partial * slot;
     root.append(svg("rect", { x: padL, y: padT, width: pw, height: H - padT - padB, class: "partial" }));
+    if (opts.partial < series.length) {
+      root.append(svg("line", { x1: padL + pw, x2: padL + pw, y1: padT, y2: H - padB, class: "partial-edge" }));
+    }
     if (pw > 90) {
-      const t = svg("text", { x: padL + pw / 2, y: padT + 14, "text-anchor": "middle", class: "partial-label" });
-      t.textContent = "incomplete (before collection)";
+      const t = svg("text", { x: padL + pw - 6, y: padT + 14, "text-anchor": "end", class: "partial-label" });
+      t.textContent = "incomplete · collection starts here →";
       root.append(t);
     }
   }
