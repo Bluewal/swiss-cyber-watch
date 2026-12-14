@@ -207,6 +207,11 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(len(latest["items"]), 1)
             self.assertNotIn("Secret Company", (out / "stats.json").read_text())
             self.assertTrue(any(s["ok"] for s in meta["sources"]))
+            feed = out.parent / "feed.xml"
+            root = collect.ET.fromstring(feed.read_bytes())
+            entries = [e for e in root if collect.local(e.tag) == "entry"]
+            self.assertEqual(len(entries), 1, "the two headlines on the same attack are one story")
+            self.assertNotIn("Secret Company", feed.read_text())
             # A second identical run must not change anything but meta.json.
             before = {p.name: p.read_text() for p in out.iterdir() if p.name != "meta.json"}
             collect.run(NOW, fetcher, out)

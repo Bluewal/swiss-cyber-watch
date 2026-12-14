@@ -535,6 +535,49 @@ def build_latest(items: list[dict]) -> list[dict]:
     return picked
 
 
+FEED_COUNT = 50
+SITE = "https://watch.lucienpannatier.ch"
+CATEGORY_LABEL = {"incident": "Incident", "law": "Law enforcement", "advisory": "Advisory",
+                  "policy": "Policy", "other": "Other"}
+
+
+def build_atom(items: list[dict]) -> str:
+    """Atom feed: one entry per story (Swiss-related), linking to the original article."""
+    from xml.sax.saxutils import escape, quoteattr
+    stories: dict[str, list[dict]] = {}
+    for item in items:  # newest first
+        if item["swiss"]:
+            stories.setdefault(item["cluster"], []).append(item)
+    entries = []
+    for cluster, group in list(stories.items())[:FEED_COUNT]:
+        lead = group[0]
+        sources = list(dict.fromkeys(i["source_name"] for i in group))
+        summary = f"{CATEGORY_LABEL.get(lead['category'], lead['category'])} · {', '.join(sources)}"
+        if len(group) > 1:
+            summary += f" · {len(group)} articles"
+        entries.append(
+            "  <entry>\n"
+            f"    <id>tag:watch.lucienpannatier.ch,2026:{escape(cluster)}</id>\n"
+            f"    <title>{escape(lead['title'])}</title>\n"
+            f"    <link rel=\"alternate\" href={quoteattr(lead['link'])}/>\n"
+            f"    <updated>{lead['published']}</updated>\n"
+            f"    <category term={quoteattr(lead['category'])}/>\n"
+            f"    <summary>{escape(summary)}</summary>\n"
+            "  </entry>")
+    # Feed date = newest story, not the run time, so an unchanged run leaves the file unchanged.
+    updated = items[0]["published"] if items else "2026-12-14T00:00:00Z"
+    return ("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n"
+            "<feed xmlns=\"http://www.w3.org/2005/Atom\" xml:lang=\"en\">\n"
+            "  <title>Swiss Cyber Watch</title>\n"
+            "  <subtitle>Swiss cyber news, incidents and official publications. Original titles, links to the sources.</subtitle>\n"
+            f"  <id>{SITE}/</id>\n"
+            f"  <link rel=\"alternate\" href=\"{SITE}/\"/>\n"
+            f"  <link rel=\"self\" href=\"{SITE}/feed.xml\"/>\n"
+            f"  <updated>{updated}</updated>\n"
+            "  <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>\n"
+            + "\n".join(entries) + "\n</feed>\n")
+
+
 def write_json(path: Path, data) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(data, ensure_ascii=False, indent=1, sort_keys=False) + "\n"
@@ -606,6 +649,8 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA) ->
     write_json(data_dir / "latest.json", {"items": build_latest(items),
                                           "dashboard": "https://watch.lucienpannatier.ch"})
     write_json(data_dir / "meta.json", {"generated": iso(now), "sources": health})
+    feed_path = data_dir.parent / "feed.xml"
+    feed_path.write_text(build_atom(items), encoding="utf-8")
 
     working = sum(1 for h in health if h["ok"])
     print(f"{len(items)} items stored, {working}/{len(health)} sources working", file=sys.stderr)
