@@ -176,7 +176,8 @@ main { padding-bottom: 40px; }
 /* Coverage */
 .coverage-note { color: var(--fg-dim); font-size: 12px; margin: -4px 0 14px; }
 .coverage-note[hidden] { display: none; }
-.chart rect.partial { fill: rgba(124, 139, 166, .06); stroke: var(--border); stroke-dasharray: 3 3; }
+.chart rect.partial { fill: rgba(124, 139, 166, .07); }
+.chart .partial-edge { stroke: var(--blue); stroke-width: 1; stroke-dasharray: 3 3; opacity: .7; }
 .chart .partial-label { fill: var(--fg-dim); font: 10.5px var(--mono); }
 
 /* Map */
