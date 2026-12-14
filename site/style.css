@@ -61,6 +61,19 @@ button, select, input { font: inherit; color: inherit; }
 .periods button.active::before { color: var(--blue); }
 .periods button.active::after, .periods button:hover::after { right: 0; }
 
+.topnav { display: flex; align-items: center; gap: 22px; }
+.navlink { color: var(--fg-dim); font-size: 13.5px; }
+.navlink::before { content: "/"; color: var(--fg-faint); margin-right: 2px; }
+.navlink:hover, .navlink.active { color: var(--fg-strong); }
+.navlink.active::before { color: var(--blue); }
+.prose-page { padding-top: 28px; max-width: 900px; }
+.prose-page p { margin: 10px 0; }
+.prose-page strong { color: var(--fg-strong); font-weight: 500; }
+.steps { margin: 10px 0; padding-left: 22px; }
+.steps li { margin: 6px 0; }
+.steps li::marker { color: var(--blue); }
+.h2-spaced { margin-top: 18px !important; }
+
 /* Ticker */
 .ticker { position: relative; z-index: 1; overflow: hidden; height: 32px; display: flex; align-items: center; border-bottom: 1px solid var(--border); background: rgba(15, 21, 36, .6); }
 .ticker-track { display: flex; gap: 40px; white-space: nowrap; padding-left: 100%; animation: ticker 90s linear infinite; font-size: 12px; color: var(--fg-dim); }

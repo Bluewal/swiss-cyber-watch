@@ -615,6 +615,29 @@ def assert_no_victim_names(ransomware: dict | None) -> None:
         raise SystemExit(f"refusing to write unexpected ransomware fields: {sorted(extra)}")
 
 
+CATEGORY_VALUES = {"incident", "law", "advisory", "policy", "other"}
+
+
+def apply_corrections(items: list[dict], corrections: dict) -> list[dict]:
+    """Manual corrections win over the automatic rules. Keyed by the article URL."""
+    fixes = corrections.get("items", {}) if isinstance(corrections, dict) else {}
+    out = []
+    for item in items:
+        fix = fixes.get(item["link"])
+        if not isinstance(fix, dict):
+            out.append(item)
+            continue
+        if fix.get("hide"):
+            continue
+        if fix.get("category") in CATEGORY_VALUES:
+            item["category"] = fix["category"]
+        if isinstance(fix.get("swiss"), bool):
+            item["swiss"] = fix["swiss"]
+        item["corrected"] = True
+        out.append(item)
+    return out
+
+
 def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA) -> int:
     now = now or dt.datetime.now(UTC)
     sources = load_json(COLLECTOR / "sources.json", None)
@@ -651,7 +674,8 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA) ->
                          or (source.get("local", False) and item["category"] in ("incident", "law")
                              and not rules.is_foreign(item["title"])))
         existing.append(item)
-    items = merge(existing, new_items, now)
+    corrections = load_json(COLLECTOR / "corrections.json", {})
+    items = merge(apply_corrections(existing, corrections), apply_corrections(new_items, corrections), now)
     stats = build_stats(items, now)
     stats["ransomware"] = ransomware
     # Feeds only list their latest items, so days before the first run are incomplete.
