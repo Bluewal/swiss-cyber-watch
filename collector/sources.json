@@ -212,6 +212,18 @@
       "urls": [
         "https://www.lfm.ch/feed/"
       ]
+    },
+    {
+      "id": "lenouvelliste",
+      "name": "Le Nouvelliste",
+      "kind": "press",
+      "lang": "fr",
+      "scope": "general",
+      "verified": true,
+      "local": false,
+      "urls": [
+        "https://api.lenouvelliste.ch/public-api/rss/all/?site=1&partner=false"
+      ]
     }
   ],
   "ransomware": {
