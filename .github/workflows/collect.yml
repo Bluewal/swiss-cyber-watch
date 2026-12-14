@@ -1,8 +1,8 @@
 name: Collect and deploy
 
 on:
-  schedule:
-    - cron: "17 */2 * * *"   # every two hours, off the full hour
+  # The clock is a Cloudflare Worker (tools/cron-worker) that calls workflow_dispatch every two
+  # hours: GitHub's own schedule is best-effort and never fired for this repository.
   workflow_dispatch:
   push:
     branches: [main]
@@ -67,7 +67,7 @@ jobs:
           exit 1
 
       - name: Deploy to Cloudflare Pages (Direct Upload)
-        # Timed runs (schedule, or dispatch from the Cloudflare cron) deploy only when the data changed;
+        # Timed runs (dispatch from the Cloudflare cron) deploy only when the data changed;
         # code pushes always deploy.
         if: steps.commit.outputs.changed == 'true' || github.event_name == 'push'
         env:
@@ -91,9 +91,9 @@ jobs:
             --project-name="$PAGES_PROJECT" --branch=main --commit-dirty=true
 
       - name: Report to healthchecks.io
-        # Timed runs only (GitHub schedule or the Cloudflare cron's dispatch): a missing ping means
+        # Timed runs only (the Cloudflare cron's dispatch, or a manual run): a missing ping means
         # the collection stopped. Skipped if no URL is set.
-        if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        if: always() && github.event_name == 'workflow_dispatch'
         env:
           HC_URL: ${{ secrets.HEALTHCHECK_URL }}
           OUTCOME: ${{ job.status }}
