@@ -53,7 +53,8 @@ jobs:
             git reset --quiet --hard origin/main
             python3 collector/collect.py
             # meta.json alone changes on every run; it is committed only with real data changes.
-            if git diff --quiet -- site/data site/feed.xml ':!site/data/meta.json' && [ -z "$(git status --porcelain -- site/feed.xml)" ]; then
+            # git status, not git diff: a new data file (radar.json on its first run) is untracked.
+            if [ -z "$(git status --porcelain -- site/data site/feed.xml ':!site/data/meta.json')" ]; then
               echo "No data change."
               echo "changed=false" >> "$GITHUB_OUTPUT"
               exit 0
