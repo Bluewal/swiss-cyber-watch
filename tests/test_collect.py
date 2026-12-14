@@ -50,6 +50,16 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(entries[0]["link"], "https://example.ch/atom1")
         self.assertEqual(collect.parse_date(entries[0]["date"]).day, 12)
 
+    def test_news_sitemap(self):
+        data = b"""<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+        <url><loc>https://e.ch/s1</loc><news:news><news:publication><news:name>X</news:name></news:publication>
+        <news:publication_date>2026-12-13T08:00:00+01:00</news:publication_date><news:title>Cyberattaque contre une PME</news:title></news:news></url>
+        <url><loc>https://e.ch/plain</loc></url></urlset>"""
+        entries = collect.parse_feed(data)
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0]["link"], "https://e.ch/s1")
+        self.assertEqual(collect.parse_date(entries[0]["date"]).day, 13)
+
     def test_entities_refused(self):
         with self.assertRaises(collect.FeedError):
             collect.parse_feed(EVIL)
