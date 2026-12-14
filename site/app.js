@@ -14,7 +14,7 @@ const PAGE = window.matchMedia("(max-width: 600px)").matches ? 10 : 20;
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const INC_FIRST = 3, INC_ARTICLES = 2;
-const state = { days: 30, cat: "all", swiss: true, source: "", q: "", shown: PAGE, place: null, incOpen: false };
+const state = { days: 30, cat: "all", swiss: true, source: "", q: "", shown: PAGE, place: null, incOpen: false, day: null };
 let ITEMS = [], STATS = {}, META = {}, RADAR = null;
 
 const $ = (id) => document.getElementById(id);
@@ -160,6 +160,19 @@ function clusterInPlace(c, name) {
 }
 
 // Click on a city (map or list): show its stories in the feed. Shareable as #place-<name>.
+// A day picked on the web attacks chart: the feed shows stories from the day before to the day after.
+function nearDay(published, day) {
+  const t = Date.parse(published), d = Date.parse(day);
+  return t >= d - 86400e3 && t < d + 2 * 86400e3;
+}
+
+function selectDay(day) {
+  state.day = day || null;
+  state.shown = PAGE;
+  renderFeed(inPeriod(ITEMS));
+  if (state.day) $("h-feed").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+}
+
 function selectPlace(name, scroll = true) {
   state.place = name || null;
   state.shown = PAGE;
@@ -504,6 +517,19 @@ function barChart(container, series, opts) {
     }
   });
   overlay.forEach((n) => root.append(n));
+  if (opts.onPick) {
+    // One invisible target per day, full height: easier to hit than a thin bar, and keyboard reachable.
+    series.forEach((s, idx) => {
+      const hit = svg("rect", { x: padL + idx * slot, y: padT, width: slot, height: H - padT - padB, class: "hit",
+        tabindex: "0", role: "button", "aria-label": s.pickLabel || s.label });
+      const tip = svg("title");
+      tip.textContent = s.pickLabel || s.label;
+      hit.append(tip);
+      hit.addEventListener("click", () => opts.onPick(s));
+      hit.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); opts.onPick(s); } });
+      root.append(hit);
+    });
+  }
   container.append(root);
 }
 
@@ -541,6 +567,8 @@ function renderRadar() {
     const share = row ? row.share : 0;
     series.push({
       key, label: shortDate(key), short: shortDate(key),
+      pickLabel: (row ? `${shortDate(key)}: ${row.rank ? `rank ${row.rank}` : "not in the top 100"} · ${share.toFixed(2)} %`
+                      + (unusual(share) ? " · unusual" : "") : `${shortDate(key)}: no data`) + " · click to see the news around this day",
       values: [{ key: "share", value: share, color: unusual(share) ? C.crit : C.blue,
         tip: row ? `${shortDate(key)}: ${row.rank ? `rank ${row.rank}` : "not in the top 100"} · ${share.toFixed(2)} % of mitigated web attacks`
                    + (unusual(share) ? ` · unusual (over twice the typical ${typical.toFixed(2)} %)` : "")
@@ -548,7 +576,8 @@ function renderRadar() {
     });
   }
   barChart(box, series, { height: 190, labels: state.days === 7 ? 7 : 10, unit: " %", padL: 40,
-    baseline: { value: typical, label: `typical level: ${typical.toFixed(2)} % (90-day median)` } });
+    baseline: { value: typical, label: `typical level: ${typical.toFixed(2)} % (90-day median)` },
+    onPick: (s) => selectDay(s.key) });
 
   // Average over the period, typical rank, and the period before when the history covers it.
   const avg = (keys) => keys.reduce((a, k) => a + daily[k].share, 0) / keys.length;
@@ -630,6 +659,7 @@ function feedClusters(period) {
     (!state.source || i.source === state.source) &&
     (!q || i.title.toLowerCase().includes(q))))
     .filter((c) => !state.place || clusterInPlace(c, state.place))
+    .filter((c) => !state.day || c.items.some((i) => nearDay(i.published, state.day)))
     .sort((a, b) => b.newest.published.localeCompare(a.newest.published));
 }
 
@@ -655,6 +685,12 @@ function renderFeed(period) {
     const clear = el("button", { type: "button", class: "chip active", "aria-label": `Remove the ${state.place} filter` },
       `place: ${state.place}`, el("b", { text: "✕" }));
     clear.addEventListener("click", () => selectPlace(null, false));
+    pf.append(clear);
+  }
+  if (state.day) {
+    const clear = el("button", { type: "button", class: "chip active", "aria-label": `Remove the ${shortDate(state.day)} filter` },
+      `around ${shortDate(state.day)}`, el("b", { text: "✕" }));
+    clear.addEventListener("click", () => selectDay(null));
     pf.append(clear);
   }
   const feed = $("feed");
