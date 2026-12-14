@@ -1,27 +1,27 @@
 {
- "generated": "2026-12-14T11:46:54Z",
+ "generated": "2026-12-14T11:51:48Z",
  "sources": [
   {
    "id": "admin-ch",
    "name": "Swiss Federal Administration",
    "kind": "official",
    "verified": false,
-   "ok": false,
-   "url": null,
-   "entries": 0,
-   "kept": 0,
-   "error": "https://www.newsd.admin.ch/newsd/feeds/rss?lang=fr: HTTP 400; https://www.admin.ch/gov/fr/accueil/documentation/communiques.rss: HTTP 404"
+   "ok": true,
+   "url": "https://www.newsd.admin.ch/newsd/feeds/rss?lang=fr&org-nr=1&offer-nr=308",
+   "entries": 499,
+   "kept": 6,
+   "error": null
   },
   {
    "id": "admin-ch-de",
    "name": "Bundesverwaltung",
    "kind": "official",
    "verified": false,
-   "ok": false,
-   "url": null,
-   "entries": 0,
-   "kept": 0,
-   "error": "https://www.newsd.admin.ch/newsd/feeds/rss?lang=de: HTTP 400"
+   "ok": true,
+   "url": "https://www.newsd.admin.ch/newsd/feeds/rss?lang=de&org-nr=1&offer-nr=308",
+   "entries": 499,
+   "kept": 6,
+   "error": null
   },
   {
    "id": "ictjournal",
@@ -121,17 +121,6 @@
    "entries": 50,
    "kept": 4,
    "error": null
-  },
-  {
-   "id": "switch-security",
-   "name": "SWITCH Security Blog",
-   "kind": "community",
-   "verified": false,
-   "ok": false,
-   "url": null,
-   "entries": 0,
-   "kept": 0,
-   "error": "https://securityblog.switch.ch/feed/: URLError"
   },
   {
    "id": "abuse-ch",

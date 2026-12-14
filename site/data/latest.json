@@ -1,6 +1,22 @@
 {
  "items": [
   {
+   "title": "Les bases légales existantes suffisent pour un appui de l’OFCS par l’armée en cas de cyberincident",
+   "link": "https://www.admin.ch/fr/newnsb/1oSN7wl8OxwR",
+   "source_name": "Swiss Federal Administration",
+   "lang": "fr",
+   "published": "2026-12-11T00:00:00Z",
+   "category": "policy"
+  },
+  {
+   "title": "Unterstützung des BACS durch die Armee bei Cybervorfällen: Bestehende Rechtsgrundlagen genügen",
+   "link": "https://www.admin.ch/de/newnsb/1oSN7wl8OxwR",
+   "source_name": "Bundesverwaltung",
+   "lang": "de",
+   "published": "2026-12-11T00:00:00Z",
+   "category": "policy"
+  },
+  {
    "title": "Faille critique chez Microsoft: Neuchâtel a suspendu ses services en ligne par précaution",
    "link": "https://www.ictjournal.ch/news/2026-12-10/faille-critique-chez-microsoft-neuchatel-a-suspendu-ses-services-en-ligne-par",
    "source_name": "ICTjournal",
@@ -15,6 +31,14 @@
    "lang": "de",
    "published": "2026-12-09T13:14:38Z",
    "category": "incident"
+  },
+  {
+   "title": "Le Conseil fédéral a décidé de signer la Convention des Nations Unies contre la cybercriminalité",
+   "link": "https://www.admin.ch/fr/newnsb/bFYtSUh25rPp",
+   "source_name": "Swiss Federal Administration",
+   "lang": "fr",
+   "published": "2026-12-04T00:00:00Z",
+   "category": "policy"
   }
  ],
  "dashboard": "https://watch.lucienpannatier.ch"
