@@ -77,10 +77,12 @@ button, select, input { font: inherit; color: inherit; }
 /* Ticker */
 .ticker { position: relative; z-index: 1; overflow: hidden; height: 32px; display: flex; align-items: center; border-bottom: 1px solid var(--border); background: rgba(15, 21, 36, .6); }
 .ticker-track { display: flex; gap: 40px; white-space: nowrap; padding-left: 100%; animation: ticker 90s linear infinite; font-size: 12px; color: var(--fg-dim); }
-.ticker:hover .ticker-track { animation-play-state: paused; }
-.ticker-track span b { font-weight: 700; font-size: 10.5px; letter-spacing: .08em; margin-right: 8px; color: var(--crit); }
-.ticker-track span.adv b { color: var(--warn); }
-.ticker-track span.pol b { color: var(--blue); }
+.ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
+.ticker-track a { color: var(--fg-dim); }
+.ticker-track a:hover, .ticker-track a:focus-visible { color: var(--fg-strong); }
+.ticker-track a b, .ticker-track span b { font-weight: 700; font-size: 10.5px; letter-spacing: .08em; margin-right: 8px; color: var(--crit); }
+.ticker-track .adv b { color: var(--warn); }
+.ticker-track .pol b { color: var(--blue); }
 @keyframes ticker { to { transform: translateX(-100%); } }
 
 main { padding-bottom: 40px; }
@@ -189,9 +191,17 @@ main { padding-bottom: 40px; }
 .map text { fill: var(--fg-dim); font: 10.5px var(--mono); }
 .map .city-g:hover text { fill: var(--fg-strong); }
 .places { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
-.places li { font-size: 12px; border: 1px solid var(--border); border-radius: 5px; padding: 3px 9px; background: rgba(255, 255, 255, .015); display: flex; gap: 8px; }
-.places li b { font-weight: 700; color: var(--blue); }
-.places li.inc b { color: var(--crit); }
+.places li { display: flex; }
+.place-btn { font-size: 12px; border: 1px solid var(--border); border-radius: 5px; padding: 3px 9px; background: rgba(255, 255, 255, .015); display: flex; gap: 8px; cursor: pointer; transition: border-color .2s; }
+.place-btn:hover { border-color: var(--border-bright); }
+.place-btn.active { border-color: var(--blue); background: rgba(90, 162, 255, .1); color: var(--fg-strong); }
+.place-btn b { font-weight: 700; color: var(--blue); }
+.places li.inc .place-btn b { color: var(--crit); }
+.map .city-g { cursor: pointer; outline: none; }
+.map .city-g:focus-visible circle.city, .map .city-g.active circle.city { stroke: var(--fg-strong); stroke-width: 2; }
+.map .city-g.active text { fill: var(--fg-strong); }
+.place-filter { display: inline-flex; margin-left: 10px; vertical-align: middle; }
+.feed-head h2 { display: inline; }
 
 /* Incidents */
 .incidents { display: flex; flex-direction: column; gap: 10px; max-height: 560px; overflow: auto; padding-right: 4px; }
@@ -285,5 +295,7 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .ticker { overflow-x: auto; }
+  .ticker-track { padding-left: 16px; }
   .js .idblock, .js .statusbar .svc { opacity: 1; transform: none; }
 }

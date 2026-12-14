@@ -12,7 +12,7 @@ const TAG_LABEL = { incident: "Incident", law: "Law", advisory: "Advisory", poli
 const PAGE = 40;
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const state = { days: 30, cat: "all", swiss: true, source: "", q: "", shown: PAGE };
+const state = { days: 30, cat: "all", swiss: true, source: "", q: "", shown: PAGE, place: null };
 let ITEMS = [], STATS = {}, META = {};
 
 const $ = (id) => document.getElementById(id);
@@ -146,6 +146,37 @@ function placeCounts(period) {
   return counts;
 }
 
+const placeSlug = (name) => fold(name).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+function clusterInPlace(c, name) {
+  const entry = PLACE_RE.find(([n]) => n === name);
+  return entry ? entry[1].test(fold(c.items.map((i) => i.title).join(" "))) : false;
+}
+
+// Click on a city (map or list): show its stories in the feed. Shareable as #place-<name>.
+function selectPlace(name, scroll = true) {
+  state.place = name || null;
+  state.shown = PAGE;
+  try {
+    history.replaceState(null, "", state.place ? `#place-${placeSlug(state.place)}` : location.pathname);
+  } catch (e) { /* sandboxed frames */ }
+  // Update highlights in place: re-drawing the map would replay its entrance animation.
+  document.querySelectorAll("[data-place]").forEach((n) => {
+    const on = n.dataset.place === state.place;
+    n.classList.toggle("active", on);
+    if (n.tagName === "BUTTON") n.setAttribute("aria-pressed", String(on));
+  });
+  renderFeed(inPeriod(ITEMS));
+  if (scroll && state.place) $("h-feed").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+}
+
+function placeFromHash() {
+  const m = /^#place-([a-z0-9-]+)$/.exec(location.hash || "");
+  if (!m) return null;
+  const hit = PLACES.find(([name]) => placeSlug(name) === m[1]);
+  return hit ? hit[0] : null;
+}
+
 function inside(x, y, poly) {
   let hit = false;
   for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
@@ -192,7 +223,10 @@ function renderMap(period) {
     const row = counts.get(name);
     if (!row) continue;
     const cx = sx(lon * k), cy = sy(lat);
-    const g = svg("g", { class: "city-g" });
+    const g = svg("g", { class: "city-g" + (state.place === name ? " active" : ""), role: "button", tabindex: "0",
+      "aria-label": `${name}: show its stories`, "data-place": name });
+    g.addEventListener("click", () => selectPlace(state.place === name ? null : name));
+    g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectPlace(state.place === name ? null : name); } });
     const size = 3 + Math.min(6, Math.sqrt(row.stories) * 2);
     if (row.incidents) g.append(svg("circle", { cx, cy, r: size + 2, class: "ring" }));
     g.append(svg("circle", { cx, cy, r: size, class: "city" + (row.incidents ? " inc" : "") }));
@@ -204,8 +238,11 @@ function renderMap(period) {
     g.append(tip);
     root.append(g);
   }
-  for (const [name, row] of ranked.slice(0, 8)) {
-    list.append(el("li", { class: row.incidents ? "inc" : "" }, el("span", { text: name }), el("b", { text: String(row.stories) })));
+  for (const [name, row] of ranked.slice(0, 10)) {
+    const btn = el("button", { type: "button", class: "place-btn" + (state.place === name ? " active" : ""), "aria-pressed": String(state.place === name), "data-place": name },
+      el("span", { text: name }), el("b", { text: String(row.stories) }));
+    btn.addEventListener("click", () => selectPlace(state.place === name ? null : name));
+    list.append(el("li", { class: row.incidents ? "inc" : "" }, btn));
   }
   if (!ranked.length) list.append(el("li", {}, el("span", { text: "No place named yet" })));
   box.replaceChildren(root);
@@ -220,8 +257,11 @@ function renderTicker() {
     .sort((a, b) => b.newest.published.localeCompare(a.newest.published)).slice(0, 12);
   const cls = { incident: "", law: "", advisory: "adv", policy: "pol" };
   for (const c of recent) {
-    track.append(el("span", { class: cls[c.latest.category] || "" },
-      el("b", { text: (TAG_LABEL[c.latest.category] || "").toUpperCase() }), c.latest.title));
+    const href = safeHref(c.latest.link);
+    const node = href ? el("a", { href, rel: "noopener noreferrer", class: cls[c.latest.category] || "" })
+                      : el("span", { class: cls[c.latest.category] || "" });
+    node.append(el("b", { text: (TAG_LABEL[c.latest.category] || "").toUpperCase() }), c.latest.title);
+    track.append(node);
   }
   track.style.animationDuration = `${Math.max(40, recent.length * 9)}s`;
 }
@@ -446,6 +486,7 @@ function feedClusters(period) {
     (!state.swiss || i.swiss) &&
     (!state.source || i.source === state.source) &&
     (!q || i.title.toLowerCase().includes(q))))
+    .filter((c) => !state.place || clusterInPlace(c, state.place))
     .sort((a, b) => b.newest.published.localeCompare(a.newest.published));
 }
 
@@ -465,6 +506,14 @@ function renderFeed(period) {
 
   const list = all.filter((c) => state.cat === "all" || c.latest.category === state.cat);
   $("feed-count").textContent = `(${list.length})`;
+  const pf = $("place-filter");
+  pf.replaceChildren();
+  if (state.place) {
+    const clear = el("button", { type: "button", class: "chip active", "aria-label": `Remove the ${state.place} filter` },
+      `place: ${state.place}`, el("b", { text: "✕" }));
+    clear.addEventListener("click", () => selectPlace(null, false));
+    pf.append(clear);
+  }
   const feed = $("feed");
   feed.replaceChildren();
   if (!list.length) feed.append(el("li", {}, el("span"), el("p", { class: "empty", text: "nothing matches these filters" })));
@@ -545,12 +594,15 @@ async function init() {
     getJSON("data/items.json", []), getJSON("data/stats.json", {}), getJSON("data/meta.json", {}), getJSON("data/places.json", {}),
   ]);
   setPlaces(placesData);
+  state.place = placeFromHash();
+  window.addEventListener("hashchange", () => selectPlace(placeFromHash(), true));
   if (!Array.isArray(ITEMS)) ITEMS = [];
   renderStatus();
   renderSources();
   renderRansomware();
   renderTicker();
   render();
+  if (state.place) $("h-feed").scrollIntoView({ block: "start" });
   setInterval(renderStatus, 60e3);
   // Redraw charts only when the width really changes (mobile browsers fire resize while scrolling).
   let resize, lastWidth = window.innerWidth;
