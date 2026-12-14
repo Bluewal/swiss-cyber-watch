@@ -144,6 +144,7 @@ class Rules:
         self.cyber = compile_all(raw["cyber"])
         self.swiss = compile_all(raw["swiss"])
         self.foreign = compile_all(raw.get("foreign", []))
+        self.not_incident = compile_all(raw.get("not_incident", []))
         # Order matters: the first category that matches wins.
         self.categories = [(name, compile_all(raw["categories"][name]))
                            for name in ("law", "incident", "advisory", "policy")]
@@ -165,6 +166,9 @@ class Rules:
         folded = fold(text)
         for name, patterns in self.categories:
             if self._any(patterns, folded):
+                # Precision over recall: an explainer or a question is not a reported incident.
+                if name == "incident" and self._any(self.not_incident, folded):
+                    return "other"
                 return name
         return "other"
 
@@ -520,21 +524,28 @@ def build_stats(items: list[dict], now: dt.datetime) -> dict:
 
 def build_latest(items: list[dict]) -> list[dict]:
     """A few recent, Swiss-related stories for the homepage widget. Never ransomware claims."""
-    picked, clusters = [], set()
-    for item in items:
-        if item["cluster"] in clusters:
-            continue
-        if not item["swiss"] or item["category"] == "other":
-            continue
-        clusters.add(item["cluster"])
-        picked.append({k: item[k] for k in ("title", "link", "source_name", "lang", "published", "category")})
-        if len(picked) == LATEST_COUNT:
-            break
+    stories: dict[str, list[dict]] = {}
+    for item in items:  # newest first
+        if item["swiss"] and item["category"] != "other":
+            stories.setdefault(item["cluster"], []).append(item)
+    picked = []
+    for group in list(stories.values())[:LATEST_COUNT]:
+        lead = lead_item(group)
+        picked.append({k: lead[k] for k in ("title", "link", "source_name", "lang", "category")}
+                      | {"published": group[0]["published"]})
     return picked
 
 
 FEED_COUNT = 50
 SITE = "https://watch.lucienpannatier.ch"
+LANG_RANK = {"fr": 0, "en": 1, "de": 2}  # headline shown for a story: French, then English, then German
+
+
+def lead_item(group: list[dict]) -> dict:
+    """The item whose title represents a story: preferred language first, then the newest."""
+    return min(group, key=lambda i: (LANG_RANK.get(i["lang"], 3), -parse_iso(i["published"]).timestamp()))
+
+
 CATEGORY_LABEL = {"incident": "Incident", "law": "Law enforcement", "advisory": "Advisory",
                   "policy": "Policy", "other": "Other"}
 
@@ -548,7 +559,7 @@ def build_atom(items: list[dict]) -> str:
             stories.setdefault(item["cluster"], []).append(item)
     entries = []
     for cluster, group in list(stories.items())[:FEED_COUNT]:
-        lead = group[0]
+        lead = lead_item(group)
         sources = list(dict.fromkeys(i["source_name"] for i in group))
         summary = f"{CATEGORY_LABEL.get(lead['category'], lead['category'])} · {', '.join(sources)}"
         if len(group) > 1:
@@ -558,7 +569,7 @@ def build_atom(items: list[dict]) -> str:
             f"    <id>tag:watch.lucienpannatier.ch,2026:{escape(cluster)}</id>\n"
             f"    <title>{escape(lead['title'])}</title>\n"
             f"    <link rel=\"alternate\" href={quoteattr(lead['link'])}/>\n"
-            f"    <updated>{lead['published']}</updated>\n"
+            f"    <updated>{group[0]['published']}</updated>\n"
             f"    <category term={quoteattr(lead['category'])}/>\n"
             f"    <summary>{escape(summary)}</summary>\n"
             "  </entry>")

@@ -91,6 +91,11 @@ class RuleTests(unittest.TestCase):
         self.assertNotEqual(RULES.category("La police enquête sur un nouveau processus"), "law")
         self.assertEqual(RULES.category("Nestle confirms cyberattack after hackers demand $80 million"), "incident")
         self.assertEqual(RULES.category("Swiss police arrested two suspects"), "law")
+        # Precision over recall: explainers and questions are not incidents
+        self.assertEqual(RULES.category("Hiver, cyberattaques, guerre: êtes-vous prêt en cas de crise?"), "other")
+        self.assertEqual(RULES.category("Post, Schoggi oder Tiefkühler: So greifen uns Hacker an"), "other")
+        self.assertEqual(RULES.category("Die Welle der automatischen Cyberangriffe mit KI ist am Anrollen"), "other")
+        self.assertEqual(RULES.category("Cyberangriff auf Bedag (Update)"), "incident")
 
     def test_swiss(self):
         self.assertTrue(RULES.is_swiss("Attaque contre une PME valaisanne à Sion"))
@@ -173,6 +178,13 @@ class PipelineTests(unittest.TestCase):
         items = [it(1, "Cyberangriff auf Bedag", 30), it(2, "En bref: Nestlé, Bedag, Helsana, Manor", 20), it(3, "Nestlé bestätigt Datenabfluss", 10)]
         by_id = {i["id"]: i["cluster"] for i in collect.merge([], items, NOW)}
         self.assertNotEqual(by_id["r1"], by_id["r3"])
+
+    def test_lead_prefers_french_then_english(self):
+        def it(lang, hours):
+            return {"title": lang, "lang": lang, "published": collect.iso(NOW - dt.timedelta(hours=hours))}
+        self.assertEqual(collect.lead_item([it("de", 1), it("fr", 5)])["lang"], "fr")
+        self.assertEqual(collect.lead_item([it("de", 1), it("en", 5)])["lang"], "en")
+        self.assertEqual(collect.lead_item([it("de", 1), it("de", 5)])["title"], "de")
 
     def test_fallback_url(self):
         source = {"id": "t", "name": "Test", "kind": "press", "lang": "de", "scope": "security", "urls": ["bad", "good"]}

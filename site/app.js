@@ -95,6 +95,9 @@ function inPeriod(items) {
   return items.filter((i) => Date.parse(i.published) >= since);
 }
 
+// Headline shown for a story: French, then English, then German; the newest within a language.
+const LANG_RANK = { fr: 0, en: 1, de: 2 };
+
 function clusters(items) {
   const map = new Map();
   for (const item of items) {
@@ -103,10 +106,12 @@ function clusters(items) {
   }
   return [...map.values()].map((list) => {
     list.sort((a, b) => b.published.localeCompare(a.published));
-    return { items: list, latest: list[0], sources: new Set(list.map((i) => i.source_name)) };
+    const lead = [...list].sort((a, b) =>
+      (LANG_RANK[a.lang] ?? 3) - (LANG_RANK[b.lang] ?? 3) || b.published.localeCompare(a.published))[0];
+    // latest = the headline to display; newest = the most recent article, for ordering and dates.
+    return { items: list, latest: lead, newest: list[0], sources: new Set(list.map((i) => i.source_name)) };
   });
 }
-
 
 /* ---------------------------------------------------------------- map */
 
@@ -237,7 +242,7 @@ function renderTicker() {
   const track = $("ticker");
   track.replaceChildren();
   const recent = clusters(ITEMS.filter((i) => i.swiss && i.category !== "other"))
-    .sort((a, b) => b.latest.published.localeCompare(a.latest.published)).slice(0, 12);
+    .sort((a, b) => b.newest.published.localeCompare(a.newest.published)).slice(0, 12);
   const cls = { incident: "", law: "", advisory: "adv", policy: "pol" };
   for (const c of recent) {
     track.append(el("span", { class: cls[c.latest.category] || "" },
@@ -267,7 +272,7 @@ function dailyCounts(period, pick) {
   const days = Math.max(0, covered), out = new Array(days).fill(0);
   for (const c of clusters(period)) {
     if (!pick(c)) continue;
-    const idx = days - 1 - Math.floor((now - Date.parse(c.latest.published)) / 86400e3);
+    const idx = days - 1 - Math.floor((now - Date.parse(c.newest.published)) / 86400e3);
     if (idx >= 0 && idx < days) out[idx]++;
   }
   return out;
@@ -338,7 +343,7 @@ function renderKpis(period) {
 function renderIncidents(period) {
   const box = $("incidents");
   const list = clusters(period.filter((i) => i.swiss && i.category === "incident"))
-    .sort((a, b) => b.sources.size - a.sources.size || b.latest.published.localeCompare(a.latest.published))
+    .sort((a, b) => b.sources.size - a.sources.size || b.newest.published.localeCompare(a.newest.published))
     .slice(0, 8);
   box.replaceChildren();
   if (!list.length) { box.append(el("p", { class: "empty", text: "no Swiss incident story in this period" })); return; }
@@ -466,7 +471,7 @@ function feedClusters(period) {
     (!state.swiss || i.swiss) &&
     (!state.source || i.source === state.source) &&
     (!q || i.title.toLowerCase().includes(q))))
-    .sort((a, b) => b.latest.published.localeCompare(a.latest.published));
+    .sort((a, b) => b.newest.published.localeCompare(a.newest.published));
 }
 
 function renderFeed(period) {
@@ -498,7 +503,7 @@ function renderFeed(period) {
         el("div", { class: "info" },
           el("span", { class: "lang", text: (item.lang || "").toUpperCase() }),
           el("span", { text: item.source_name }),
-          el("span", { text: ago(item.published) }),
+          el("span", { text: ago(c.newest.published) }),
           others.length ? el("span", { text: `also: ${others.join(", ")}` }) : null))));
   }
   const more = $("more");
