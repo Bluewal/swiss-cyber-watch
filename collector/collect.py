@@ -568,7 +568,13 @@ def build_summary(items: list[dict], stats: dict, places_cfg: dict, now: dt.date
     def lead_cat(group):
         return lead_item(group)["category"]
 
-    swiss = [g for g in clusters.values() if any(i["swiss"] for i in g)]
+    # Same counting as the dashboard: a story is grouped from its Swiss-related articles only, and its
+    # category is the one of their headline. Otherwise a foreign article in the group could change it.
+    swiss_groups: dict[str, list[dict]] = {}
+    for item in recent:
+        if item["swiss"]:
+            swiss_groups.setdefault(item["cluster"], []).append(item)
+    swiss = list(swiss_groups.values())
     counts = {"stories": len(swiss), "incidents": sum(1 for g in swiss if lead_cat(g) == "incident")}
 
     k = math.cos(math.radians(46.8))
