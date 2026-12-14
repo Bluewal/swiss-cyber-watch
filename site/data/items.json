@@ -235,7 +235,21 @@
   "category": "other",
   "swiss": true,
   "first_seen": "2026-12-14T12:05:46Z",
-  "cluster": "5eda45e681719b53"
+  "cluster": "c65f00274c351e21"
+ },
+ {
+  "id": "c65f00274c351e21",
+  "title": "Swiss Foreign Minister Cassis among alleged cyber-attack victims",
+  "link": "https://www.swissinfo.ch/eng/foreign-affairs/swiss-foreign-minister-cassis-among-alleged-cyberattack-victims/92531546",
+  "source": "swissinfo",
+  "source_name": "Swissinfo",
+  "kind": "press",
+  "lang": "en",
+  "published": "2026-12-12T10:07:33Z",
+  "category": "other",
+  "swiss": true,
+  "first_seen": "2026-12-14T12:09:13Z",
+  "cluster": "c65f00274c351e21"
  },
  {
   "id": "5d03a83ef47f3833",

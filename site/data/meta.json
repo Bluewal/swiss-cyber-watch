@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T12:05:46Z",
+ "generated": "2026-12-14T12:09:13Z",
  "sources": [
   {
    "id": "admin-ch",
@@ -167,32 +167,21 @@
    "error": null
   },
   {
-   "id": "nouvelliste",
-   "name": "Le Nouvelliste",
-   "kind": "press",
-   "verified": false,
-   "ok": false,
-   "url": null,
-   "entries": 0,
-   "kept": 0,
-   "error": "https://www.lenouvelliste.ch/sitemap-news.xml: HTTP 403; https://www.lenouvelliste.ch/sitemaps/news.xml: HTTP 403; https://www.lenouvelliste.ch/feed: HTTP 404; https://www.lenouvelliste.ch/rss/actualite.xml: HTTP 404"
-  },
-  {
    "id": "swissinfo",
    "name": "Swissinfo",
    "kind": "press",
-   "verified": false,
+   "verified": true,
    "ok": true,
    "url": "https://www.swissinfo.ch/eng/sitemap-news.xml",
-   "entries": 14,
-   "kept": 1,
+   "entries": 12,
+   "kept": 2,
    "error": null
   },
   {
    "id": "lenews",
    "name": "Le News",
    "kind": "press",
-   "verified": false,
+   "verified": true,
    "ok": true,
    "url": "https://lenews.ch/feed/",
    "entries": 10,
@@ -203,7 +192,7 @@
    "id": "thelocal",
    "name": "The Local Switzerland",
    "kind": "press",
-   "verified": false,
+   "verified": true,
    "ok": true,
    "url": "https://feeds.thelocal.com/rss/ch",
    "entries": 20,

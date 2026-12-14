@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>Swiss Cyber Watch</title>
+  <subtitle>Swiss cyber news, incidents and official publications. Original titles, links to the sources.</subtitle>
+  <id>https://watch.lucienpannatier.ch/</id>
+  <link rel="alternate" href="https://watch.lucienpannatier.ch/"/>
+  <link rel="self" href="https://watch.lucienpannatier.ch/feed.xml"/>
+  <updated>2026-12-14T11:55:14Z</updated>
+  <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:89d08ba6464dec0f</id>
+    <title>Bundesrat will Datenschutzrecht stärken</title>
+    <link rel="alternate" href="https://www.swisscybersecurity.net/news/2026-12-14/bundesrat-will-datenschutzrecht-staerken"/>
+    <updated>2026-12-14T11:55:14Z</updated>
+    <category term="policy"/>
+    <summary>Policy · Swisscybersecurity.net, Netzwoche · 2 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:204ff78bc597094e</id>
+    <title>Zurich-Chef wittert Wachstumspotenzial bei Cyberversicherungen</title>
+    <link rel="alternate" href="https://www.inside-it.ch/zurich-chef-wittert-wachstumspotenzial-bei-cyberversicherungen-20261214"/>
+    <updated>2026-12-14T11:40:19Z</updated>
+    <category term="other"/>
+    <summary>Other · Inside IT</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:87c5429624186df0</id>
+    <title>Schweizer Energieversorger schliessen sich gegen Cyberbedrohungen zusammen</title>
+    <link rel="alternate" href="https://www.swisscybersecurity.net/news/2026-12-14/schweizer-energieversorger-schliessen-sich-gegen-cyberbedrohungen-zusammen"/>
+    <updated>2026-12-14T11:05:33Z</updated>
+    <category term="other"/>
+    <summary>Other · Swisscybersecurity.net, Inside IT, Netzwoche · 3 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:1e74896ea6e4ebe9</id>
+    <title>Nidwalden revidiert sein Datenschutzgesetz</title>
+    <link rel="alternate" href="https://www.inside-it.ch/nidwalden-revidiert-sein-datenschutzgesetz-20261214"/>
+    <updated>2026-12-14T10:54:32Z</updated>
+    <category term="policy"/>
+    <summary>Policy · Inside IT</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:0f5f1dfc2b1e0b64</id>
+    <title>Cyberkriminelle greifen Primarschule Wilen an</title>
+    <link rel="alternate" href="https://www.inside-it.ch/cyberkriminelle-greifen-primarschule-wilen-an-20261214"/>
+    <updated>2026-12-14T09:38:02Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Inside IT</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:5d659ada887bd917</id>
+    <title>Schweizer Ärztin warnt vor Hype um koreanische Beautyprodukte</title>
+    <link rel="alternate" href="https://www.20min.ch/story/k-beauty-welche-koreanischen-hautpflege-trends-der-haut-schaden-koennen-103682781"/>
+    <updated>2026-12-14T09:01:22Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · 20 Minuten</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:38accbcce61a5b31</id>
+    <title>Londres accuse Moscou d’une cyberattaque, une première</title>
+    <link rel="alternate" href="https://www.20min.ch/fr/story/guerre-hybride-londres-accuse-moscou-d-une-cyberattaque-une-premiere-103685152"/>
+    <updated>2026-12-14T08:35:21Z</updated>
+    <category term="incident"/>
+    <summary>Incident · 20 minutes</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:86be1be3730b91e9</id>
+    <title>Piratages en série à Bercy: après le fisc, la direction du Trésor</title>
+    <link rel="alternate" href="https://www.20min.ch/fr/story/france-piratages-en-serie-a-bercy-apres-le-fisc-la-direction-du-tresor-103684235"/>
+    <updated>2026-12-12T20:41:57Z</updated>
+    <category term="incident"/>
+    <summary>Incident · 20 minutes</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:614b6cba1b8a91f7</id>
+    <title>Post, Schoggi oder Tiefkühler: So greifen uns Hacker an</title>
+    <link rel="alternate" href="https://www.20min.ch/story/hackerangriffe-2026-in-der-schweiz-alle-faelle-im-ueberblick-103680965"/>
+    <updated>2026-12-12T14:27:31Z</updated>
+    <category term="incident"/>
+    <summary>Incident · 20 Minuten</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:c65f00274c351e21</id>
+    <title>Swiss energy firms join forces to tackle cyber threats</title>
+    <link rel="alternate" href="https://www.swissinfo.ch/eng/energy-transition/swiss-energy-firms-join-forces-to-tackle-cyber-threats/92531752"/>
+    <updated>2026-12-12T11:35:47Z</updated>
+    <category term="other"/>
+    <summary>Other · Swissinfo · 2 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:5d03a83ef47f3833</id>
+    <title>Hiver, cyberattaques, guerre: êtes-vous prêt en cas de crise?</title>
+    <link rel="alternate" href="https://www.20min.ch/fr/story/faites-le-test-hiver-cyberattaques-guerre-etes-vous-pret-en-cas-de-crise-103680738"/>
+    <updated>2026-12-12T08:26:54Z</updated>
+    <category term="incident"/>
+    <summary>Incident · 20 minutes</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:37fdf2312734b68c</id>
+    <title>Mobiliar sperrt Kundenportal und App nach Cyberangriff</title>
+    <link rel="alternate" href="https://www.swisscybersecurity.net/news/2026-12-11/mobiliar-sperrt-kundenportal-und-app-nach-cyberangriff"/>
+    <updated>2026-12-11T16:29:21Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT · 3 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:c25c3394778a51ae</id>
+    <title>En bref: Nestlé, Bedag, Helsana, Manor… la Suisse face à une déferlante de cyberincidents</title>
+    <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-11/en-bref-nestle-bedag-helsana-manor-la-suisse-face-a-une-deferlante-de"/>
+    <updated>2026-12-11T15:38:31Z</updated>
+    <category term="other"/>
+    <summary>Other · ICTjournal</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:aaacfde5be407f1a</id>
+    <title>Cyberkriminelle greifen IT-Infrastruktur der Bedag an</title>
+    <link rel="alternate" href="https://www.swisscybersecurity.net/news/2026-12-11/cyberkriminelle-greifen-it-infrastruktur-der-bedag-an"/>
+    <updated>2026-12-11T14:40:33Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT, Swiss IT Magazine · 4 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:18906140e1a1a90b</id>
+    <title>Cyberkriminelle dringen in die Buchungsplattform der Rhätischen Bahn ein</title>
+    <link rel="alternate" href="https://www.swisscybersecurity.net/news/2026-12-11/cyberkriminelle-dringen-in-die-buchungsplattform-der-rhaetischen-bahn-ein"/>
+    <updated>2026-12-11T10:06:45Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swisscybersecurity.net, Netzwoche · 2 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:6354878cc46cfeb8</id>
+    <title>Chocolatier Läderach meldet Abfluss von Kundendaten</title>
+    <link rel="alternate" href="https://www.swisscybersecurity.net/news/2026-12-11/chocolatier-laederach-meldet-abfluss-von-kundendaten"/>
+    <updated>2026-12-11T09:36:43Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT · 3 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:18894337c68c6cf5</id>
+    <title>Update: Abacus Research ringt weiter mit den Folgen eines Cyberangriffs</title>
+    <link rel="alternate" href="https://www.swisscybersecurity.net/news/2026-12-09/abacus-research-kaempft-gegen-ki-gestuetzten-cyberangriff"/>
+    <updated>2026-12-11T09:23:58Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swisscybersecurity.net, Netzwoche, Swiss IT Magazine, ICTjournal, Inside IT · 6 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:7f5e9a897dde7062</id>
+    <title>Die Welle der automatischen Cyberangriffe mit KI ist am Anrollen. Die Abwehr müsse schneller werden, sagt der Experte an der Front</title>
+    <link rel="alternate" href="https://www.nzz.ch/pro/die-welle-der-automatischen-cyberangriffe-mit-ki-ist-am-anrollen-die-abwehr-muss-schneller-werden-sagt-der-experte-an-der-front-ld.10082155"/>
+    <updated>2026-12-11T04:30:00Z</updated>
+    <category term="incident"/>
+    <summary>Incident · NZZ Technologie</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:e3bf8977bbca6719</id>
+    <title>Les bases légales existantes suffisent pour un appui de l’OFCS par l’armée en cas de cyberincident</title>
+    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/1oSN7wl8OxwR"/>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="policy"/>
+    <summary>Policy · Swiss Federal Administration</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:9cab12876cb6282d</id>
+    <title>Ouverture d’une consultation DFJP: Loi fédérale sur la modification de lois fédérales dans le cadre de l’application de l’acquis de Schengen dans le domaine de la protection des données personnelles</title>
+    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/b3ri84ntMVIF"/>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="policy"/>
+    <summary>Policy · Swiss Federal Administration</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:4889d665b1a63a5f</id>
+    <title>Renforcer la protection des données et garantir la reconnaissance à l’étranger du niveau de protection suisse</title>
+    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/8FPsG5rqN371"/>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="other"/>
+    <summary>Other · Swiss Federal Administration</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:32abf5d39b92b8e1</id>
+    <title>Le secteur énergétique suisse crée un centre de cybersécurité</title>
+    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/E66TOLtw-BMI"/>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="other"/>
+    <summary>Other · Swiss Federal Administration</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:b17c1ac28b3b4847</id>
+    <title>Faille critique chez Microsoft: Neuchâtel a suspendu ses services en ligne par précaution</title>
+    <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-10/faille-critique-chez-microsoft-neuchatel-a-suspendu-ses-services-en-ligne-par"/>
+    <updated>2026-12-10T16:39:19Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · ICTjournal</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:a245b41b9055b89f</id>
+    <title>Nestle confirms cyberattack after hackers demand $80 million</title>
+    <link rel="alternate" href="https://www.thelocal.ch/20261210/nestle-confirms-cyberattack-after-hackers-demand-80-million"/>
+    <updated>2026-12-10T13:39:42Z</updated>
+    <category term="other"/>
+    <summary>Other · The Local Switzerland, Swisscybersecurity.net, Netzwoche · 3 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:ec516974462f87ec</id>
+    <title>Le Conseil fédéral va signer la Convention de l’ONU contre la cybercriminalité (update)</title>
+    <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-09/le-conseil-federal-va-signer-la-convention-de-lonu-contre-la-cybercriminalite"/>
+    <updated>2026-12-09T16:07:29Z</updated>
+    <category term="policy"/>
+    <summary>Policy · ICTjournal</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:60b5bb6d5b156684</id>
+    <title>Computerschule Bern erleidet Ransomware-Angriff</title>
+    <link rel="alternate" href="https://www.inside-it.ch/computerschule-bern-erleidet-ransomware-angriff-20261209"/>
+    <updated>2026-12-09T13:14:38Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Inside IT</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:7d79eb46e7c5af1c</id>
+    <title>Cyberangriff auf Backup-Server von Infomaniak</title>
+    <link rel="alternate" href="https://www.itmagazine.ch/artikel/88685/Cyberangriff_auf_Backup-Server_von_Infomaniak.html"/>
+    <updated>2026-12-09T10:19:34Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swiss IT Magazine</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:5ed5d788bd94f343</id>
+    <title>Entre essor de l’IA et dépendances IT, les cyberrisques s’accentuent pour la finance suisse</title>
+    <link rel="alternate" href="https://www.ictjournal.ch/etudes/2026-12-08/entre-essor-de-lia-et-dependances-it-les-cyberrisques-saccentuent-pour-la-finance"/>
+    <updated>2026-12-08T16:33:40Z</updated>
+    <category term="other"/>
+    <summary>Other · ICTjournal</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:3295b996f3dc98e1</id>
+    <title>Winter, Cyberangriffe, Krieg: Bist du für den Ernstfall gerüstet?</title>
+    <link rel="alternate" href="https://www.20min.ch/story/notvorrat-im-check-so-gut-bist-du-fuer-krisen-geruestet-103678286"/>
+    <updated>2026-12-07T07:31:57Z</updated>
+    <category term="incident"/>
+    <summary>Incident · 20 Minuten</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:a79d11f6dc2c0a37</id>
+    <title>Le Conseil fédéral a décidé de signer la Convention des Nations Unies contre la cybercriminalité</title>
+    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/bFYtSUh25rPp"/>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <category term="policy"/>
+    <summary>Policy · Swiss Federal Administration</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:797b1e244d400736</id>
+    <title>Londres accuse Moscou d'une cyberattaque sur le secteur énergétique</title>
+    <link rel="alternate" href="https://www.watson.ch/fr/international/en%20direct/270565819-guerre-ukraine-russie-en-direct"/>
+    <updated>2026-12-03T22:09:48Z</updated>
+    <category term="incident"/>
+    <summary>Incident · watson</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:a64d678cc8259c07</id>
+    <title>L’OFCS met à la disposition des organisations deux nouvelles méthodes pour renforcer la cyberrésilience</title>
+    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/cjWYnPBtLxvd"/>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <category term="other"/>
+    <summary>Other · Swiss Federal Administration</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:dc1456a880415221</id>
+    <title>Le commandement Cyber de l’Armée suisse reçoit un prix spécial</title>
+    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/xBkUgP5WF7RB"/>
+    <updated>2026-11-20T00:00:00Z</updated>
+    <category term="policy"/>
+    <summary>Policy · Swiss Federal Administration</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:f91d7aa831923c31</id>
+    <title>Cyberattaque contre un fournisseur de logiciel: Publica soumet sa gestion des données personnelles et ses contrôles de sécurité à un examen externe</title>
+    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/A40p0VPerHSv"/>
+    <updated>2026-11-19T00:00:00Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swiss Federal Administration</summary>
+  </entry>
+</feed>
