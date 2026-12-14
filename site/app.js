@@ -13,7 +13,7 @@ const TAG_LABEL = { incident: "Incident", law: "Law", advisory: "Advisory", poli
 const PAGE = window.matchMedia("(max-width: 600px)").matches ? 20 : 40;
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const INC_FIRST = 3;
+const INC_FIRST = 3, INC_ARTICLES = 2;
 const state = { days: 30, cat: "all", swiss: true, source: "", q: "", shown: PAGE, place: null, incOpen: false };
 let ITEMS = [], STATS = {}, META = {};
 
@@ -418,9 +418,14 @@ function renderIncidents(period) {
     const ul = el("ul");
     // The story's headline (French, then English, then German) comes first, then the other articles.
     const ordered = [c.latest, ...c.items.filter((i) => i !== c.latest)];
-    for (const item of ordered.slice(0, 4)) {
+    // Headline and one more article: the card stays short, the count says how many there are.
+    for (const item of ordered.slice(0, INC_ARTICLES)) {
       ul.append(el("li", {}, link(item.link, item.title), " ",
         el("span", { class: "info", text: `· ${item.source_name} · ${ago(item.published)}` })));
+    }
+    if (ordered.length > INC_ARTICLES) {
+      const rest = ordered.length - INC_ARTICLES;
+      ul.append(el("li", { class: "info", text: `+ ${rest} more ${rest > 1 ? "articles" : "article"}` }));
     }
     const n = c.items.length, s = c.sources.size;
     box.append(el("article", { class: "inc-card" },
