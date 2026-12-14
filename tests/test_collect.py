@@ -75,6 +75,8 @@ class RuleTests(unittest.TestCase):
         self.assertTrue(RULES.is_cyber("Faille critique dans Exchange"))
         self.assertFalse(RULES.is_cyber("Hackathon de l'EPFL ce week-end"))
         self.assertFalse(RULES.is_cyber("Le Conseil fédéral adopte le budget"))
+        self.assertFalse(RULES.is_cyber("Schweizer Ärztin warnt vor Hype um koreanische Beautyprodukte"))
+        self.assertEqual(RULES.category("Swiss Foreign Minister Cassis among alleged cyber-attack victims"), "incident")
 
     def test_categories(self):
         self.assertEqual(RULES.category("Cyberangriff auf Gemeinde im Aargau"), "incident")
@@ -87,12 +89,21 @@ class RuleTests(unittest.TestCase):
         self.assertEqual(RULES.category("Le Conseil fédéral va signer la Convention de l’ONU contre la cybercriminalité (update)"), "policy")
         self.assertEqual(RULES.category("Gefälschte Amavita-E-Mails locken mit Rabatt"), "advisory")
         self.assertNotEqual(RULES.category("La police enquête sur un nouveau processus"), "law")
+        self.assertEqual(RULES.category("Nestle confirms cyberattack after hackers demand $80 million"), "incident")
+        self.assertEqual(RULES.category("Swiss police arrested two suspects"), "law")
+        # Precision over recall: explainers and questions are not incidents
+        self.assertEqual(RULES.category("Hiver, cyberattaques, guerre: êtes-vous prêt en cas de crise?"), "other")
+        self.assertEqual(RULES.category("Post, Schoggi oder Tiefkühler: So greifen uns Hacker an"), "other")
+        self.assertEqual(RULES.category("Die Welle der automatischen Cyberangriffe mit KI ist am Anrollen"), "other")
+        self.assertEqual(RULES.category("Cyberangriff auf Bedag (Update)"), "incident")
 
     def test_swiss(self):
         self.assertTrue(RULES.is_swiss("Attaque contre une PME valaisanne à Sion"))
         self.assertTrue(RULES.is_swiss("Schweizer Firmen im Visier"))
         self.assertFalse(RULES.is_swiss("Microsoft patches Windows zero-day"))
         self.assertFalse(RULES.is_swiss("Nouvelle version du logiciel, décision globale"))  # 'sion', 'bale' inside words
+        self.assertTrue(RULES.is_foreign("Londres accuse Moscou d'une cyberattaque"))
+        self.assertTrue(RULES.is_foreign("Piratages en série à Bercy"))
         self.assertTrue(RULES.is_swiss("Mobiliar sperrt Kundenportal und App nach Cyberangriff"))
 
 
@@ -168,6 +179,13 @@ class PipelineTests(unittest.TestCase):
         by_id = {i["id"]: i["cluster"] for i in collect.merge([], items, NOW)}
         self.assertNotEqual(by_id["r1"], by_id["r3"])
 
+    def test_lead_prefers_french_then_english(self):
+        def it(lang, hours):
+            return {"title": lang, "lang": lang, "published": collect.iso(NOW - dt.timedelta(hours=hours))}
+        self.assertEqual(collect.lead_item([it("de", 1), it("fr", 5)])["lang"], "fr")
+        self.assertEqual(collect.lead_item([it("de", 1), it("en", 5)])["lang"], "en")
+        self.assertEqual(collect.lead_item([it("de", 1), it("de", 5)])["title"], "de")
+
     def test_fallback_url(self):
         source = {"id": "t", "name": "Test", "kind": "press", "lang": "de", "scope": "security", "urls": ["bad", "good"]}
 
@@ -187,7 +205,8 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(agg["last30"], 2)  # discovered date wins over attackdate
         self.assertEqual(agg["ytd"], 2)
         self.assertEqual(agg["top_groups_90d"][0]["count"], 1)
-        self.assertEqual(agg["last30_prev_year"], 1)
+        self.assertNotIn("last30_prev_year", agg)
+        self.assertEqual(agg["top_group_30d"]["count"], 1)
 
     def test_full_run(self):
         def fetcher(url):
@@ -204,6 +223,7 @@ class PipelineTests(unittest.TestCase):
             meta = json.loads((out / "meta.json").read_text())
             self.assertEqual(stats["windows"]["30"]["incident_stories"], 1)
             self.assertEqual(len(stats["daily"]), 90)
+            self.assertEqual(stats["collection_start"], collect.iso(NOW))
             self.assertEqual(len(latest["items"]), 1)
             self.assertNotIn("Secret Company", (out / "stats.json").read_text())
             self.assertTrue(any(s["ok"] for s in meta["sources"]))

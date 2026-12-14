@@ -1,5 +1,5 @@
 {
-  "_comment": "Each source lists one or more candidate URLs; the first one that returns a valid feed wins (RSS, Atom or a Google News sitemap). 'verified' records whether the URL was confirmed by hand. 'scope': 'security' = every item is cyber-related, 'general' = items are kept only if they match the cyber keywords. 'local': true marks a Swiss outlet; its incident and law-enforcement stories count as Swiss-related even when the title names no Swiss place.",
+  "_comment": "Each source lists one or more candidate URLs; the first one that returns a valid feed wins (RSS, Atom or a Google News sitemap). 'verified' records whether the URL was confirmed by hand. 'scope': 'security' = every item is cyber-related, 'general' = items are kept only if they match the cyber keywords. 'local': true marks a Swiss IT trade outlet (general news outlets cover foreign events too); its incident and law-enforcement stories count as Swiss-related even when the title names no Swiss place.",
   "feeds": [
     {
       "id": "admin-ch",
@@ -12,7 +12,7 @@
         "https://www.newsd.admin.ch/newsd/feeds/rss?lang=fr&org-nr=1&offer-nr=308",
         "https://d-nsbc-p.admin.ch/NSBSubscriber/feeds/rss?lang=fr&org-nr=1&kind=M"
       ],
-      "local": true
+      "local": false
     },
     {
       "id": "ictjournal",
@@ -37,7 +37,7 @@
       "urls": [
         "https://www.rts.ch/info/?format=rss/news"
       ],
-      "local": true
+      "local": false
     },
     {
       "id": "letemps",
@@ -49,7 +49,7 @@
       "urls": [
         "https://www.letemps.ch/articles.rss"
       ],
-      "local": true
+      "local": false
     },
     {
       "id": "inside-it",
@@ -110,7 +110,7 @@
       "urls": [
         "https://www.srf.ch/news/bnf/rss/1646"
       ],
-      "local": true
+      "local": false
     },
     {
       "id": "nzz-tech",
@@ -122,7 +122,7 @@
       "urls": [
         "https://www.nzz.ch/technologie.rss"
       ],
-      "local": true
+      "local": false
     },
     {
       "id": "abuse-ch",
@@ -143,7 +143,7 @@
       "lang": "fr",
       "scope": "general",
       "verified": true,
-      "local": true,
+      "local": false,
       "urls": [
         "https://partner-feeds.20min.ch/rss/20minutes",
         "https://www.20min.ch/fr/rss"
@@ -156,7 +156,7 @@
       "lang": "fr",
       "scope": "general",
       "verified": true,
-      "local": true,
+      "local": false,
       "urls": [
         "https://partner-feeds.publishing.tamedia.ch/rss/24heures",
         "https://www.24heures.ch/rss.html"
@@ -169,7 +169,7 @@
       "lang": "fr",
       "scope": "general",
       "verified": true,
-      "local": true,
+      "local": false,
       "urls": [
         "https://www.watson.ch/fr/api/1.0/rss/index.xml",
         "https://www.watson.ch/fr/rss"
@@ -182,7 +182,7 @@
       "lang": "de",
       "scope": "general",
       "verified": true,
-      "local": true,
+      "local": false,
       "urls": [
         "https://partner-feeds.20min.ch/rss/20minuten"
       ]
@@ -194,7 +194,7 @@
       "lang": "en",
       "scope": "general",
       "verified": true,
-      "local": true,
+      "local": false,
       "urls": [
         "https://www.swissinfo.ch/eng/sitemap-news.xml",
         "https://www.swissinfo.ch/eng/rss/top-news"
@@ -207,7 +207,7 @@
       "lang": "en",
       "scope": "general",
       "verified": true,
-      "local": true,
+      "local": false,
       "urls": [
         "https://lenews.ch/feed/"
       ]
@@ -219,7 +219,7 @@
       "lang": "en",
       "scope": "general",
       "verified": true,
-      "local": true,
+      "local": false,
       "urls": [
         "https://feeds.thelocal.com/rss/ch"
       ]
