@@ -408,7 +408,7 @@ def ransomware_aggregates(payload, now: dt.datetime) -> dict:
     if not isinstance(records, list):
         raise FeedError("unexpected ransomware payload")
 
-    dates, groups, sectors = [], Counter(), Counter()
+    dates, groups, sectors, groups30 = [], Counter(), Counter(), Counter()
     for record in records:
         if not isinstance(record, dict):
             continue
@@ -421,6 +421,9 @@ def ransomware_aggregates(payload, now: dt.datetime) -> dict:
         if not when or when > now + dt.timedelta(days=1):
             continue
         dates.append(when)
+        group_name = str(record.get("group") or record.get("group_name") or "unknown").strip()[:40] or "unknown"
+        if now - when <= dt.timedelta(days=30):
+            groups30[group_name] += 1
         if now - when <= dt.timedelta(days=90):
             group = str(record.get("group") or record.get("group_name") or "unknown").strip()[:40]
             sector = str(record.get("activity") or record.get("sector") or "").strip()[:40]
@@ -432,16 +435,11 @@ def ransomware_aggregates(payload, now: dt.datetime) -> dict:
         return sum(1 for d in dates if start <= d < end)
 
     last30 = between(now - dt.timedelta(days=30), now + dt.timedelta(days=1))
-    year_ago = now - dt.timedelta(days=365)
-    prev30 = between(year_ago - dt.timedelta(days=30), year_ago)
     jan1 = dt.datetime(now.year, 1, 1, tzinfo=UTC)
     ytd = between(jan1, now + dt.timedelta(days=1))
-    jan1_prev = dt.datetime(now.year - 1, 1, 1, tzinfo=UTC)
-    try:
-        same_day_prev = now.replace(year=now.year - 1)
-    except ValueError:  # 29 February
-        same_day_prev = now.replace(year=now.year - 1, day=28)
-    ytd_prev = between(jan1_prev, same_day_prev)
+    # No year-over-year figures: the completeness of past years in the source cannot be verified.
+    top30 = groups30.most_common(1)
+    top_group_30d = {"name": top30[0][0], "count": top30[0][1]} if top30 else None
 
     daily = Counter(d.date().isoformat() for d in dates if now - d <= dt.timedelta(days=90))
     weeks = []
@@ -451,9 +449,9 @@ def ransomware_aggregates(payload, now: dt.datetime) -> dict:
 
     return {
         "last30": last30,
-        "last30_prev_year": prev30,
         "ytd": ytd,
-        "ytd_prev_year": ytd_prev,
+        "year": now.year,
+        "top_group_30d": top_group_30d,
         "weekly": weeks,
         "daily90": dict(sorted(daily.items())),
         "top_groups_90d": [{"name": g, "count": c} for g, c in groups.most_common(8)],
@@ -593,13 +591,15 @@ def load_json(path: Path, default):
         return default
 
 
+RANSOMWARE_FIELDS = {"last30", "ytd", "year", "top_group_30d", "weekly", "daily90",
+                     "top_groups_90d", "top_sectors_90d", "attribution"}
+
+
 def assert_no_victim_names(ransomware: dict | None) -> None:
     """Belt and braces: the ransomware block may only hold counts and group/sector labels."""
     if not ransomware:
         return
-    allowed = {"last30", "last30_prev_year", "ytd", "ytd_prev_year", "weekly", "daily90",
-               "top_groups_90d", "top_sectors_90d", "attribution"}
-    extra = set(ransomware) - allowed
+    extra = set(ransomware) - RANSOMWARE_FIELDS
     if extra:
         raise SystemExit(f"refusing to write unexpected ransomware fields: {sorted(extra)}")
 
@@ -621,7 +621,8 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA) ->
     health.append(status)
     print(f"[{'ok ' if status['ok'] else 'ERR'}] ransomware: " + (status["error"] or "aggregates only"), file=sys.stderr)
     if ransomware is None:  # keep the last good aggregates rather than showing nothing
-        ransomware = load_json(data_dir / "stats.json", {}).get("ransomware")
+        previous = load_json(data_dir / "stats.json", {}).get("ransomware") or {}
+        ransomware = {k: v for k, v in previous.items() if k in RANSOMWARE_FIELDS} or None
     assert_no_victim_names(ransomware)
 
     # Drop stored items from sources that were removed from sources.json (and re-check old ones
@@ -642,6 +643,10 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA) ->
     items = merge(existing, new_items, now)
     stats = build_stats(items, now)
     stats["ransomware"] = ransomware
+    # Feeds only list their latest items, so days before the first run are incomplete.
+    previous_start = load_json(data_dir / "stats.json", {}).get("collection_start")
+    first_seen = min((i["first_seen"] for i in items if i.get("first_seen")), default=iso(now))
+    stats["collection_start"] = min(filter(None, [previous_start, first_seen]))
 
     write_json(data_dir / "items.json", items)
     write_json(data_dir / "stats.json", stats)

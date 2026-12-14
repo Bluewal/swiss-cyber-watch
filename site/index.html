@@ -37,7 +37,7 @@
         <div class="cmdline"><span class="u">lucien</span>@<span class="p">blueteam</span>:~$ <span id="typed">watch --country CH --topic cyber</span><span class="cursor" aria-hidden="true"></span></div>
         <div class="idblock" id="idblock">
           <h1 class="name">Swiss Cyber Watch</h1>
-          <p class="tagline">Cyber news from Switzerland: Swiss press, federal publications and the Swiss security community, de-duplicated and sorted. Titles stay in their original language, every item links to its source.</p>
+          <p class="tagline">Swiss press, federal publications and the Swiss security community, de-duplicated. Original titles, every item links to its source.</p>
           <div class="statusbar" id="statusbar">
             <div class="svc i0"><span class="st" id="p-status-lamp"></span><span class="lbl">status</span><span class="val" id="p-status">loading</span></div>
             <div class="svc i1"><span class="st on"></span><span class="lbl">sources</span><span class="val" id="p-sources">–</span></div>
@@ -81,11 +81,13 @@
     </article>
   </section>
 
+  <p class="coverage-note" id="coverage-note" hidden></p>
+
   <div class="grid">
     <section class="panel map-panel" aria-labelledby="h-map">
       <div class="eyebrow"><span class="tag info">INFO</span><span class="prompt"><span class="u">$</span> geo --places</span></div>
       <h2 id="h-map">Where in Switzerland</h2>
-      <p class="lede">Places named in cyber stories. <span class="lamp-inline crit"></span>with incidents <span class="lamp-inline on"></span>mentioned</p>
+      <p class="lede">Places named in cyber stories; a named organisation counts at its head office. <span class="lamp-inline crit"></span>with incidents <span class="lamp-inline on"></span>mentioned</p>
       <div id="map" class="map" role="img" aria-label="Map of Switzerland with places named in cyber stories"></div>
       <ol id="places" class="places"></ol>
     </section>

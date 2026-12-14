@@ -67,12 +67,6 @@ function countUp(node, value) {
   requestAnimationFrame(step);
 }
 
-function pct(now, before) {
-  if (!before) return null;
-  const v = Math.round(((now - before) / before) * 100);
-  return `${v >= 0 ? "+" : ""}${v}%`;
-}
-
 async function getJSON(path, fallback) {
   try {
     const res = await fetch(path, { cache: "no-cache" });
@@ -84,6 +78,17 @@ async function getJSON(path, fallback) {
 }
 
 /* ---------------------------------------------------------------- data */
+
+// Collection started on this date; before it, feeds only gave their latest items.
+function coverageStart() {
+  const t = Date.parse(STATS.collection_start || "");
+  return Number.isFinite(t) ? t : null;
+}
+
+function partialPeriod() {
+  const start = coverageStart();
+  return start !== null && start > Date.now() - state.days * 86400e3;
+}
 
 function inPeriod(items) {
   const since = Date.now() - state.days * 86400e3;
@@ -115,28 +120,31 @@ const CH_OUTLINE = [
   [8.46,46.46],[8.08,46.26],[7.86,45.92],[7.54,45.98],[7.04,45.93],[6.80,46.13],[6.79,46.43],[6.52,46.45],[6.24,46.31],[5.96,46.20],
 ];
 
-// Places and the words that name them (lower case, no accents).
+// Places and the words that name them (lower case, no accents). Organisations count at their
+// head office (Bedag -> Bern, Abacus -> St. Gallen...), which the page says in its legend.
 const PLACES = [
-  ["Geneva", 6.14, 46.20, ["geneve", "genf", "ginevra", "geneva", "genevois"]],
-  ["Lausanne", 6.63, 46.52, ["lausanne", "lausannois", "vaud", "waadt", "vaudois"]],
+  ["Geneva", 6.14, 46.20, ["geneve", "genf", "ginevra", "geneva", "genevois", "infomaniak"]],
+  ["Lausanne", 6.63, 46.52, ["lausanne", "lausannois", "vaud", "waadt", "vaudois", "alpiq"]],
   ["Neuchâtel", 6.93, 46.99, ["neuchatel", "neuenburg"]],
   ["Fribourg", 7.16, 46.80, ["fribourg", "freiburg", "fribourgeois"]],
-  ["Bern", 7.45, 46.95, ["bern", "berne", "bernois", "berner"]],
+  ["Bern", 7.45, 46.95, ["bern", "berne", "bernois", "berner", "bedag", "mobiliar", "publica", "die post", "la poste suisse", "swiss post", "swisscom", "ruag", "bkw", "swissmedic", "visana"]],
   ["Biel", 7.25, 47.14, ["biel", "bienne"]],
   ["Delémont", 7.34, 47.36, ["jura", "delemont", "jurassien"]],
   ["Sion", 7.36, 46.23, ["sion", "sitten", "valais", "wallis", "valaisan", "walliser"]],
   ["Brig", 7.99, 46.32, ["brig", "oberwallis", "haut-valais", "visp", "zermatt"]],
-  ["Basel", 7.59, 47.56, ["basel", "bale", "bâle", "basler", "baselland"]],
-  ["Aarau", 8.04, 47.39, ["aarau", "aargau", "argovie", "aargauer"]],
-  ["Lucerne", 8.31, 47.05, ["luzern", "lucerne", "luzerner"]],
+  ["Basel", 7.59, 47.56, ["basel", "bale", "bâle", "basler", "baselland", "novartis", "roche", "coop", "manor"]],
+  ["Aarau", 8.04, 47.39, ["aarau", "aargau", "argovie", "aargauer", "axpo"]],
+  ["Lucerne", 8.31, 47.05, ["luzern", "lucerne", "luzerner", "css", "suva"]],
   ["Zug", 8.52, 47.17, ["zug", "zoug", "zuger"]],
-  ["Zurich", 8.54, 47.37, ["zurich", "zuercher", "zurcher", "zurichois"]],
+  ["Zurich", 8.54, 47.37, ["zurich", "zuercher", "zurcher", "zurichois", "ubs", "swiss re", "migros", "helsana", "sanitas", "sunrise"]],
   ["Winterthur", 8.72, 47.50, ["winterthur"]],
   ["Schaffhausen", 8.63, 47.70, ["schaffhausen", "schaffhouse"]],
-  ["St. Gallen", 9.37, 47.42, ["st. gallen", "st.gallen", "sankt gallen", "saint-gall", "thurgau", "thurgovie", "appenzell"]],
-  ["Chur", 9.53, 46.85, ["chur", "coire", "graubunden", "grisons", "bundner"]],
+  ["St. Gallen", 9.37, 47.42, ["st. gallen", "st.gallen", "sankt gallen", "saint-gall", "thurgau", "thurgovie", "appenzell", "abacus", "helvetia", "raiffeisen", "wilen"]],
+  ["Chur", 9.53, 46.85, ["chur", "coire", "graubunden", "grisons", "bundner", "rhatische bahn", "rhb"]],
   ["Lugano", 8.95, 46.00, ["lugano", "ticino", "tessin", "tessinois", "bellinzona", "locarno"]],
   ["Martigny", 7.07, 46.10, ["martigny", "monthey", "chablais"]],
+  ["Vevey", 6.84, 46.46, ["vevey", "montreux", "riviera", "nestle"]],
+  ["Glarus", 9.07, 47.04, ["glarus", "glaris", "laderach"]],
 ];
 
 const fold = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -242,7 +250,7 @@ function spark(id, values, color) {
   const box = $(id);
   if (!box) return;
   box.replaceChildren();
-  if (!values.length || values.every((v) => !v)) return;
+  if (values.length < 7 || values.every((v) => !v)) return;  // too short to mean anything
   const W = 200, H = 28, max = Math.max(...values, 1);
   const pts = values.map((v, i) => [(i / Math.max(1, values.length - 1)) * W, H - (v / max) * (H - 3) - 1.5]);
   const d = pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("");
@@ -253,7 +261,10 @@ function spark(id, values, color) {
 }
 
 function dailyCounts(period, pick) {
-  const days = state.days, out = new Array(days).fill(0), now = Date.now();
+  const start = coverageStart(), now = Date.now();
+  // Only days fully covered by the collection: a sparkline must not show the start-up as a trend.
+  const covered = start === null ? state.days : Math.min(state.days, Math.floor((now - start) / 86400e3));
+  const days = Math.max(0, covered), out = new Array(days).fill(0);
   for (const c of clusters(period)) {
     if (!pick(c)) continue;
     const idx = days - 1 - Math.floor((now - Date.parse(c.latest.published)) / 86400e3);
@@ -311,11 +322,12 @@ function renderKpis(period) {
   const rw = STATS.ransomware;
   if (rw) {
     countUp($("k-rw30"), rw.last30);
-    const d30 = pct(rw.last30, rw.last30_prev_year);
-    $("k-rw30-sub").textContent = d30 ? `${d30} vs last year` : "leak-site claims";
+    const top = rw.top_group_30d;
+    // Factual context only: say so when one group posted a large share of the month's claims.
+    $("k-rw30-sub").textContent = top && rw.last30 >= 6 && top.count * 3 >= rw.last30
+      ? `${top.count} of them by ${top.name}` : "posted on leak sites";
     countUp($("k-rwytd"), rw.ytd);
-    const dy = pct(rw.ytd, rw.ytd_prev_year);
-    $("k-rwytd-sub").textContent = `vs ${rw.ytd_prev_year} last year${dy ? ` (${dy})` : ""}`;
+    $("k-rwytd-sub").textContent = `posted on leak sites in ${rw.year || new Date().getFullYear()}`;
   } else {
     $("k-rw30").textContent = "–"; $("k-rwytd").textContent = "–";
     $("k-rw30-sub").textContent = "no data yet";
@@ -362,6 +374,16 @@ function barChart(container, series, opts) {
     root.append(t);
   }
   const slot = (W - padL) / series.length, bw = Math.max(1, slot * 0.72);
+  if (opts.partial) {
+    // Days before collection started: shaded and labelled, so nobody reads them as a trend.
+    const pw = opts.partial * slot;
+    root.append(svg("rect", { x: padL, y: padT, width: pw, height: H - padT - padB, class: "partial" }));
+    if (pw > 90) {
+      const t = svg("text", { x: padL + pw / 2, y: padT + 14, "text-anchor": "middle", class: "partial-label" });
+      t.textContent = "incomplete (before collection)";
+      root.append(t);
+    }
+  }
   const every = Math.ceil(series.length / (opts.labels || 8));
   series.forEach((s, idx) => {
     let y = H - padB;
@@ -400,14 +422,17 @@ function renderDaily(period) {
     const key = d.toISOString().slice(0, 10);
     const row = byDay.get(key) || { incident: 0, other: 0 };
     series.push({
-      label: shortDate(key), short: shortDate(key),
+      key, label: shortDate(key), short: shortDate(key),
       values: [
         { key: "other stories", value: row.other, color: C.blue },
         { key: "incidents", value: row.incident, color: C.crit },
       ],
     });
   }
-  barChart($("daily-chart"), series, { height: 190, labels: state.days === 7 ? 7 : 10 });
+  const start = coverageStart();
+  const startDay = start === null ? "" : new Date(start).toISOString().slice(0, 10);
+  const partialDays = series.filter((s) => s.key < startDay).length;
+  barChart($("daily-chart"), series, { height: 190, labels: state.days === 7 ? 7 : 10, partial: partialDays });
 }
 
 function renderRansomware() {
@@ -498,7 +523,14 @@ function renderSources() {
 function render() {
   const period = inPeriod(ITEMS);
   document.querySelectorAll(".periods button").forEach((b) => b.classList.toggle("active", Number(b.dataset.days) === state.days));
-  document.querySelectorAll("[data-win]").forEach((n) => { n.textContent = `${state.days}d`; });
+  const partial = partialPeriod();
+  document.querySelectorAll("[data-win]").forEach((n) => { n.textContent = `${state.days}d${partial ? "*" : ""}`; });
+  const note = $("coverage-note");
+  if (partial) {
+    note.hidden = false;
+    note.textContent = `* Collection started on ${new Date(coverageStart()).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}. ` +
+      "Earlier days only include what the feeds still listed, so counts and trends before that date are incomplete.";
+  } else note.hidden = true;
   renderKpis(period);
   renderSparks(period);
   renderMap(period);
