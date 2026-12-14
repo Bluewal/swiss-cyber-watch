@@ -1,5 +1,33 @@
 [
  {
+  "id": "3ff003533a41b140",
+  "title": "Gros bug pour les hackers: leur chef de la maintenance arrêté",
+  "link": "https://www.20min.ch/fr/story/suisseroumanie-gros-bug-pour-les-hackers-leur-chef-de-la-maintenance-arrete-103685431",
+  "source": "20min-fr",
+  "source_name": "20 minutes",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-14T16:26:54Z",
+  "category": "other",
+  "swiss": false,
+  "first_seen": "2026-12-14T18:17:11Z",
+  "cluster": "3ff003533a41b140"
+ },
+ {
+  "id": "ab36906a346986a2",
+  "title": "Londres accuse Moscou de cyberattaque",
+  "link": "https://www.20min.ch/fr/story/energie-londres-accuse-moscou-de-cyberattaque-103685477",
+  "source": "20min-fr",
+  "source_name": "20 minutes",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-14T16:20:50Z",
+  "category": "incident",
+  "swiss": false,
+  "first_seen": "2026-12-14T18:17:11Z",
+  "cluster": "38accbcce61a5b31"
+ },
+ {
   "id": "3031296a465dd707",
   "title": "Cyberkriminalität – Internationaler Schlag gegen Akira-Hacker mit Schweizer Hilfe",
   "link": "https://www.srf.ch/news/international/cyberkriminalitaet-internationaler-schlag-gegen-akira-hacker-mit-schweizer-hilfe",
@@ -54,6 +82,20 @@
   "swiss": false,
   "first_seen": "2026-12-14T14:50:05Z",
   "cluster": "e049037578a11bf8"
+ },
+ {
+  "id": "eb7f099567829cc9",
+  "title": "Brack will 1000 Fr. von Rentner – er nennt sich «Betrugsopfer»",
+  "link": "https://www.20min.ch/story/online-bestellung-brack-will-1000-fr-von-rentner-er-nennt-sich-betrugsopfer-103685218",
+  "source": "20min-de",
+  "source_name": "20 Minuten",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-14T13:27:20Z",
+  "category": "advisory",
+  "swiss": false,
+  "first_seen": "2026-12-14T18:17:11Z",
+  "cluster": "13a35ed774e3f7cc"
  },
  {
   "id": "2f69a697cc412b1c",
