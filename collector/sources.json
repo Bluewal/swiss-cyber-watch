@@ -188,27 +188,12 @@
       ]
     },
     {
-      "id": "nouvelliste",
-      "name": "Le Nouvelliste",
-      "kind": "press",
-      "lang": "fr",
-      "scope": "general",
-      "verified": false,
-      "local": true,
-      "urls": [
-        "https://www.lenouvelliste.ch/sitemap-news.xml",
-        "https://www.lenouvelliste.ch/sitemaps/news.xml",
-        "https://www.lenouvelliste.ch/feed",
-        "https://www.lenouvelliste.ch/rss/actualite.xml"
-      ]
-    },
-    {
       "id": "swissinfo",
       "name": "Swissinfo",
       "kind": "press",
       "lang": "en",
       "scope": "general",
-      "verified": false,
+      "verified": true,
       "local": true,
       "urls": [
         "https://www.swissinfo.ch/eng/sitemap-news.xml",
@@ -221,7 +206,7 @@
       "kind": "press",
       "lang": "en",
       "scope": "general",
-      "verified": false,
+      "verified": true,
       "local": true,
       "urls": [
         "https://lenews.ch/feed/"
@@ -233,7 +218,7 @@
       "kind": "press",
       "lang": "en",
       "scope": "general",
-      "verified": false,
+      "verified": true,
       "local": true,
       "urls": [
         "https://feeds.thelocal.com/rss/ch"
