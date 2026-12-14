@@ -136,6 +136,28 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(by_id["i1"], by_id["i3"])
         self.assertNotEqual(by_id["i1"], by_id["i4"])
 
+    def test_same_story_in_two_languages(self):
+        def it(i, title, hours, cat, lang):
+            return {"id": f"x{i}", "title": title, "link": f"https://e.ch/x{i}", "source": "t", "source_name": f"S{i}",
+                    "kind": "press", "lang": lang, "published": collect.iso(NOW - dt.timedelta(hours=hours)),
+                    "category": cat, "swiss": True}
+        items = [it(1, "Abacus Research fait face à une cyberattaque assistée par l'IA", 20, "incident", "fr"),
+                 it(2, "Cyberangriff trifft Abacus (Update)", 15, "incident", "de"),
+                 it(3, "Microsoft warnt vor Zero-Day-Lücke in Exchange", 10, "advisory", "de"),
+                 it(4, "Microsoft corrige une faille dans Teams", 5, "advisory", "fr")]
+        by_id = {i["id"]: i["cluster"] for i in collect.merge([], items, NOW)}
+        self.assertEqual(by_id["x1"], by_id["x2"])
+        self.assertNotEqual(by_id["x3"], by_id["x4"], "a common vendor name must not merge different stories")
+
+    def test_roundup_does_not_bridge(self):
+        def it(i, title, hours):
+            return {"id": f"r{i}", "title": title, "link": f"https://e.ch/r{i}", "source": "t", "source_name": "S",
+                    "kind": "press", "lang": "de", "published": collect.iso(NOW - dt.timedelta(hours=hours)),
+                    "category": "incident", "swiss": True}
+        items = [it(1, "Cyberangriff auf Bedag", 30), it(2, "En bref: Nestlé, Bedag, Helsana, Manor", 20), it(3, "Nestlé bestätigt Datenabfluss", 10)]
+        by_id = {i["id"]: i["cluster"] for i in collect.merge([], items, NOW)}
+        self.assertNotEqual(by_id["r1"], by_id["r3"])
+
     def test_fallback_url(self):
         source = {"id": "t", "name": "Test", "kind": "press", "lang": "de", "scope": "security", "urls": ["bad", "good"]}
 

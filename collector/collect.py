@@ -40,10 +40,13 @@ MAX_ITEMS = 3000
 LATEST_COUNT = 5
 CLUSTER_WINDOW_DAYS = 4
 CLUSTER_THRESHOLD = 0.5
+ROUNDUP_RE = re.compile(r"(?:\b[A-ZÄÖÜÉ][\w-]+\s*,\s*){2,}|^(?:en bref|in kürze|kurz gemeldet|news)\b", re.I)
 RARE_WORD_MAX = 8  # a word in at most this many stored titles is treated as a name
 GENERIC_WORDS = set("""
 cyberangriff cyberangriffe cyberattaque cyberattaques hackerangriff ransomware angriff attaque update suisse schweiz schweizer
 daten donnees datenabfluss datenleck kundendaten cyberkriminelle hacker betroffen folgen dienste services systeme
+interview phishing malware schwachstelle schwachstellen faille sicherheitslucke cybersecurite cybersicherheit
+microsoft google apple windows linux android chatgpt bundesrat conseil federal federale confederation
 """.split())
 
 UTC = dt.timezone.utc
@@ -325,8 +328,9 @@ def assign_clusters(items: list[dict]) -> None:
     """Group stories about the same event (items sorted oldest first).
 
     1. Near-identical headlines published within a few days share a cluster.
-    2. Incident headlines that share a rare word (usually the victim's name: 'Bedag',
-       'Abacus') within the same window are merged too, since outlets word them differently.
+    2. Headlines that share a rare capitalised word (usually a name: 'Bedag', 'Abacus', 'Publica')
+       within the same window are merged too. Outlets word the same event differently, and in
+       French and German, but they keep the name.
     """
     window = dt.timedelta(days=CLUSTER_WINDOW_DAYS)
     heads: list[tuple[dt.datetime, set[str], str]] = []
@@ -346,7 +350,7 @@ def assign_clusters(items: list[dict]) -> None:
             item["cluster"] = item["id"]
             heads.append((when, words, item["id"]))
 
-    # Pass 2: rare shared words among incidents.
+    # Pass 2: rare shared names, any category, any language.
     df = Counter(w for item in items for w in tokens(item["title"]))
     parent: dict[str, str] = {}
 
@@ -361,16 +365,17 @@ def assign_clusters(items: list[dict]) -> None:
         found = {fold(w) for w in re.findall(r"\b[A-ZÄÖÜÉÈ][\wÀ-ÿ-]{3,}", title)}
         return {w for w in found if df[w] <= RARE_WORD_MAX and w not in GENERIC_WORDS}
 
-    incidents = [i for i in items if i["category"] == "incident"]
+    incidents = items  # all categories; the list is sorted oldest first
     for a_idx, a in enumerate(incidents):
         a_words = names(a["title"])
-        if not a_words:
+        # A roundup ("En bref: Nestlé, Bedag, Helsana…") names several events: it must not bridge them.
+        if not a_words or ROUNDUP_RE.search(a["title"]):
             continue
         a_when = parse_iso(a["published"])
         for b in incidents[a_idx + 1:]:
             if parse_iso(b["published"]) - a_when > window:
                 break
-            if a_words & names(b["title"]):
+            if not ROUNDUP_RE.search(b["title"]) and a_words & names(b["title"]):
                 ra, rb = find(a["cluster"]), find(b["cluster"])
                 if ra != rb:
                     parent[rb] = ra
