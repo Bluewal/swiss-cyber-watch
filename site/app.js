@@ -12,7 +12,7 @@ const TAG_LABEL = { incident: "Incident", law: "Law", advisory: "Advisory", poli
 const PAGE = 40;
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const state = { days: 30, cat: "all", swiss: true, source: "", q: "", shown: PAGE };
+const state = { days: 30, cat: "all", swiss: true, source: "", q: "", shown: PAGE, place: null };
 let ITEMS = [], STATS = {}, META = {};
 
 const $ = (id) => document.getElementById(id);
@@ -116,45 +116,20 @@ function clusters(items) {
 /* ---------------------------------------------------------------- map */
 
 // Rough outline of Switzerland (lon, lat), enough for a dot-matrix map.
-const CH_OUTLINE = [
-  [5.96,46.20],[6.12,46.36],[6.07,46.47],[6.16,46.61],[6.43,46.76],[6.46,46.95],[6.70,47.04],[6.94,47.23],[6.96,47.29],
-  [7.04,47.37],[6.88,47.36],[6.99,47.50],[7.19,47.49],[7.42,47.44],[7.53,47.53],[7.59,47.58],[7.69,47.54],[7.94,47.55],
-  [8.22,47.62],[8.43,47.57],[8.48,47.64],[8.61,47.80],[8.73,47.70],[8.88,47.66],[9.18,47.66],[9.55,47.54],[9.67,47.38],
-  [9.53,47.27],[9.48,47.10],[9.60,47.06],[9.87,47.02],[10.10,46.85],[10.47,46.95],[10.47,46.55],[10.24,46.62],[10.05,46.54],
-  [10.13,46.23],[9.95,46.38],[9.72,46.30],[9.46,46.50],[9.26,46.45],[9.03,45.82],[8.85,45.91],[8.73,46.11],[8.44,46.24],
-  [8.46,46.46],[8.08,46.26],[7.86,45.92],[7.54,45.98],[7.04,45.93],[6.80,46.13],[6.79,46.43],[6.52,46.45],[6.24,46.31],[5.96,46.20],
-];
+let CH_OUTLINE = [];
 
 // Places and the words that name them (lower case, no accents). Organisations count at their
 // head office (Bedag -> Bern, Abacus -> St. Gallen...), which the page says in its legend.
-const PLACES = [
-  ["Geneva", 6.14, 46.20, ["geneve", "genf", "ginevra", "geneva", "genevois", "infomaniak"]],
-  ["Lausanne", 6.63, 46.52, ["lausanne", "lausannois", "vaud", "waadt", "vaudois", "alpiq"]],
-  ["Neuchâtel", 6.93, 46.99, ["neuchatel", "neuenburg"]],
-  ["Fribourg", 7.16, 46.80, ["fribourg", "freiburg", "fribourgeois"]],
-  ["Bern", 7.45, 46.95, ["bern", "berne", "bernois", "berner", "bedag", "mobiliar", "mobiliere", "cff", "sbb", "publica", "die post", "la poste suisse", "swiss post", "swisscom", "ruag", "bkw", "swissmedic", "visana"]],
-  ["Biel", 7.25, 47.14, ["biel", "bienne"]],
-  ["Delémont", 7.34, 47.36, ["jura", "delemont", "jurassien"]],
-  ["Sion", 7.36, 46.23, ["sion", "sitten", "valais", "wallis", "valaisan", "walliser"]],
-  ["Brig", 7.99, 46.32, ["brig", "oberwallis", "haut-valais", "visp", "zermatt"]],
-  ["Basel", 7.59, 47.56, ["basel", "bale", "bâle", "basler", "baselland", "novartis", "roche", "coop", "manor"]],
-  ["Aarau", 8.04, 47.39, ["aarau", "aargau", "argovie", "aargauer", "axpo"]],
-  ["Lucerne", 8.31, 47.05, ["luzern", "lucerne", "luzerner", "css", "suva"]],
-  ["Zug", 8.52, 47.17, ["zug", "zoug", "zuger"]],
-  ["Zurich", 8.54, 47.37, ["zurich", "zuercher", "zurcher", "zurichois", "ubs", "swiss re", "migros", "helsana", "sanitas", "sunrise"]],
-  ["Winterthur", 8.72, 47.50, ["winterthur"]],
-  ["Schaffhausen", 8.63, 47.70, ["schaffhausen", "schaffhouse"]],
-  ["St. Gallen", 9.37, 47.42, ["st. gallen", "st.gallen", "sankt gallen", "saint-gall", "thurgau", "thurgovie", "appenzell", "abacus", "helvetia", "raiffeisen", "wilen"]],
-  ["Chur", 9.53, 46.85, ["chur", "coire", "graubunden", "grisons", "bundner", "rhatische bahn", "rhb"]],
-  ["Lugano", 8.95, 46.00, ["lugano", "ticino", "tessin", "tessinois", "bellinzona", "locarno"]],
-  ["Martigny", 7.07, 46.10, ["martigny", "monthey", "chablais"]],
-  ["Vevey", 6.84, 46.46, ["vevey", "montreux", "riviera", "nestle"]],
-  ["Glarus", 9.07, 47.04, ["glarus", "glaris", "laderach"]],
-];
+let PLACES = [];
 
 const fold = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-const PLACE_RE = PLACES.map(([name, , , words]) =>
-  [name, new RegExp(`(^|[^a-z])(${words.map((w) => fold(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})([^a-z]|$)`)]);
+let PLACE_RE = [];
+function setPlaces(data) {
+  CH_OUTLINE = (data && data.outline) || [];
+  PLACES = ((data && data.places) || []).map((p) => [p.name, p.lon, p.lat, p.words]);
+  PLACE_RE = PLACES.map(([name, , , words]) =>
+    [name, new RegExp(`(^|[^a-z])(${words.map((w) => fold(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})([^a-z]|$)`)]);
+}
 
 function placeCounts(period) {
   const counts = new Map();
@@ -169,6 +144,37 @@ function placeCounts(period) {
     }
   }
   return counts;
+}
+
+const placeSlug = (name) => fold(name).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+function clusterInPlace(c, name) {
+  const entry = PLACE_RE.find(([n]) => n === name);
+  return entry ? entry[1].test(fold(c.items.map((i) => i.title).join(" "))) : false;
+}
+
+// Click on a city (map or list): show its stories in the feed. Shareable as #place-<name>.
+function selectPlace(name, scroll = true) {
+  state.place = name || null;
+  state.shown = PAGE;
+  try {
+    history.replaceState(null, "", state.place ? `#place-${placeSlug(state.place)}` : location.pathname);
+  } catch (e) { /* sandboxed frames */ }
+  // Update highlights in place: re-drawing the map would replay its entrance animation.
+  document.querySelectorAll("[data-place]").forEach((n) => {
+    const on = n.dataset.place === state.place;
+    n.classList.toggle("active", on);
+    if (n.tagName === "BUTTON") n.setAttribute("aria-pressed", String(on));
+  });
+  renderFeed(inPeriod(ITEMS));
+  if (scroll && state.place) $("h-feed").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+}
+
+function placeFromHash() {
+  const m = /^#place-([a-z0-9-]+)$/.exec(location.hash || "");
+  if (!m) return null;
+  const hit = PLACES.find(([name]) => placeSlug(name) === m[1]);
+  return hit ? hit[0] : null;
 }
 
 function inside(x, y, poly) {
@@ -217,7 +223,10 @@ function renderMap(period) {
     const row = counts.get(name);
     if (!row) continue;
     const cx = sx(lon * k), cy = sy(lat);
-    const g = svg("g", { class: "city-g" });
+    const g = svg("g", { class: "city-g" + (state.place === name ? " active" : ""), role: "button", tabindex: "0",
+      "aria-label": `${name}: show its stories`, "data-place": name });
+    g.addEventListener("click", () => selectPlace(state.place === name ? null : name));
+    g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectPlace(state.place === name ? null : name); } });
     const size = 3 + Math.min(6, Math.sqrt(row.stories) * 2);
     if (row.incidents) g.append(svg("circle", { cx, cy, r: size + 2, class: "ring" }));
     g.append(svg("circle", { cx, cy, r: size, class: "city" + (row.incidents ? " inc" : "") }));
@@ -229,8 +238,11 @@ function renderMap(period) {
     g.append(tip);
     root.append(g);
   }
-  for (const [name, row] of ranked.slice(0, 8)) {
-    list.append(el("li", { class: row.incidents ? "inc" : "" }, el("span", { text: name }), el("b", { text: String(row.stories) })));
+  for (const [name, row] of ranked.slice(0, 10)) {
+    const btn = el("button", { type: "button", class: "place-btn" + (state.place === name ? " active" : ""), "aria-pressed": String(state.place === name), "data-place": name },
+      el("span", { text: name }), el("b", { text: String(row.stories) }));
+    btn.addEventListener("click", () => selectPlace(state.place === name ? null : name));
+    list.append(el("li", { class: row.incidents ? "inc" : "" }, btn));
   }
   if (!ranked.length) list.append(el("li", {}, el("span", { text: "No place named yet" })));
   box.replaceChildren(root);
@@ -245,8 +257,11 @@ function renderTicker() {
     .sort((a, b) => b.newest.published.localeCompare(a.newest.published)).slice(0, 12);
   const cls = { incident: "", law: "", advisory: "adv", policy: "pol" };
   for (const c of recent) {
-    track.append(el("span", { class: cls[c.latest.category] || "" },
-      el("b", { text: (TAG_LABEL[c.latest.category] || "").toUpperCase() }), c.latest.title));
+    const href = safeHref(c.latest.link);
+    const node = href ? el("a", { href, rel: "noopener noreferrer", class: cls[c.latest.category] || "" })
+                      : el("span", { class: cls[c.latest.category] || "" });
+    node.append(el("b", { text: (TAG_LABEL[c.latest.category] || "").toUpperCase() }), c.latest.title);
+    track.append(node);
   }
   track.style.animationDuration = `${Math.max(40, recent.length * 9)}s`;
 }
@@ -471,6 +486,7 @@ function feedClusters(period) {
     (!state.swiss || i.swiss) &&
     (!state.source || i.source === state.source) &&
     (!q || i.title.toLowerCase().includes(q))))
+    .filter((c) => !state.place || clusterInPlace(c, state.place))
     .sort((a, b) => b.newest.published.localeCompare(a.newest.published));
 }
 
@@ -490,6 +506,14 @@ function renderFeed(period) {
 
   const list = all.filter((c) => state.cat === "all" || c.latest.category === state.cat);
   $("feed-count").textContent = `(${list.length})`;
+  const pf = $("place-filter");
+  pf.replaceChildren();
+  if (state.place) {
+    const clear = el("button", { type: "button", class: "chip active", "aria-label": `Remove the ${state.place} filter` },
+      `place: ${state.place}`, el("b", { text: "✕" }));
+    clear.addEventListener("click", () => selectPlace(null, false));
+    pf.append(clear);
+  }
   const feed = $("feed");
   feed.replaceChildren();
   if (!list.length) feed.append(el("li", {}, el("span"), el("p", { class: "empty", text: "nothing matches these filters" })));
@@ -565,15 +589,20 @@ function bind() {
 async function init() {
   bind();
   boot();
-  [ITEMS, STATS, META] = await Promise.all([
-    getJSON("data/items.json", []), getJSON("data/stats.json", {}), getJSON("data/meta.json", {}),
+  let placesData;
+  [ITEMS, STATS, META, placesData] = await Promise.all([
+    getJSON("data/items.json", []), getJSON("data/stats.json", {}), getJSON("data/meta.json", {}), getJSON("data/places.json", {}),
   ]);
+  setPlaces(placesData);
+  state.place = placeFromHash();
+  window.addEventListener("hashchange", () => selectPlace(placeFromHash(), true));
   if (!Array.isArray(ITEMS)) ITEMS = [];
   renderStatus();
   renderSources();
   renderRansomware();
   renderTicker();
   render();
+  if (state.place) $("h-feed").scrollIntoView({ block: "start" });
   setInterval(renderStatus, 60e3);
   // Redraw charts only when the width really changes (mobile browsers fire resize while scrolling).
   let resize, lastWidth = window.innerWidth;

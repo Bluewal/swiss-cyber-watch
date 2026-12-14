@@ -38,7 +38,7 @@
     </div>
   </div>
 </header>
-<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+<div class="ticker" role="region" aria-label="Latest headlines"><div class="ticker-track" id="ticker"></div></div>
 
 <main class="wrap">
   <section class="hero">
@@ -99,7 +99,7 @@
     <section class="panel map-panel" aria-labelledby="h-map">
       <div class="eyebrow"><span class="tag info">INFO</span><span class="prompt"><span class="u">$</span> geo --places</span></div>
       <h2 id="h-map">Where in Switzerland</h2>
-      <p class="lede">Places named in cyber stories; a named organisation counts at its head office. <span class="lamp-inline crit"></span>with incidents <span class="lamp-inline on"></span>mentioned</p>
+      <p class="lede">Places named in cyber stories; a named organisation counts at its head office. Click a place to see its stories. <span class="lamp-inline crit"></span>with incidents <span class="lamp-inline on"></span>mentioned</p>
       <div id="map" class="map" role="img" aria-label="Map of Switzerland with places named in cyber stories"></div>
       <ol id="places" class="places"></ol>
     </section>
@@ -135,6 +135,7 @@
     <div class="eyebrow"><span class="tag ok">OK</span><span class="prompt"><span class="u">$</span> tail -f feed.log</span></div>
     <div class="feed-head">
       <h2 id="h-feed">Feed <span id="feed-count" class="count"></span></h2>
+      <div id="place-filter" class="place-filter"></div>
       <div class="filters">
         <label class="check"><input type="checkbox" id="f-swiss" checked> swiss-related only</label>
         <select id="f-source" aria-label="Source"><option value="">all sources</option></select>
