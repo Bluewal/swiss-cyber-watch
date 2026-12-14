@@ -7,7 +7,7 @@
       "kind": "official",
       "lang": "fr",
       "scope": "general",
-      "verified": false,
+      "verified": true,
       "urls": [
         "https://www.newsd.admin.ch/newsd/feeds/rss?lang=fr&org-nr=1&offer-nr=308",
         "https://d-nsbc-p.admin.ch/NSBSubscriber/feeds/rss?lang=fr&org-nr=1&kind=M"
@@ -20,7 +20,7 @@
       "kind": "press",
       "lang": "fr",
       "scope": "general",
-      "verified": false,
+      "verified": true,
       "urls": [
         "https://www.ictjournal.ch/rss.xml",
         "https://www.ictjournal.ch/news/rss"
@@ -33,7 +33,7 @@
       "kind": "press",
       "lang": "fr",
       "scope": "general",
-      "verified": false,
+      "verified": true,
       "urls": [
         "https://www.rts.ch/info/?format=rss/news"
       ],
@@ -45,7 +45,7 @@
       "kind": "press",
       "lang": "fr",
       "scope": "general",
-      "verified": false,
+      "verified": true,
       "urls": [
         "https://www.letemps.ch/articles.rss"
       ],
@@ -93,7 +93,7 @@
       "kind": "press",
       "lang": "de",
       "scope": "general",
-      "verified": false,
+      "verified": true,
       "urls": [
         "https://www.swisscybersecurity.net/rss.xml",
         "https://www.swisscybersecurity.net/news/rss"
@@ -106,7 +106,7 @@
       "kind": "press",
       "lang": "de",
       "scope": "general",
-      "verified": false,
+      "verified": true,
       "urls": [
         "https://www.srf.ch/news/bnf/rss/1646"
       ],
@@ -118,7 +118,7 @@
       "kind": "press",
       "lang": "de",
       "scope": "general",
-      "verified": false,
+      "verified": true,
       "urls": [
         "https://www.nzz.ch/technologie.rss"
       ],
@@ -142,7 +142,7 @@
       "kind": "press",
       "lang": "fr",
       "scope": "general",
-      "verified": false,
+      "verified": true,
       "local": true,
       "urls": [
         "https://partner-feeds.20min.ch/rss/20minutes",
@@ -155,7 +155,7 @@
       "kind": "press",
       "lang": "fr",
       "scope": "general",
-      "verified": false,
+      "verified": true,
       "local": true,
       "urls": [
         "https://partner-feeds.publishing.tamedia.ch/rss/24heures",
@@ -168,37 +168,11 @@
       "kind": "press",
       "lang": "fr",
       "scope": "general",
-      "verified": false,
+      "verified": true,
       "local": true,
       "urls": [
         "https://www.watson.ch/fr/api/1.0/rss/index.xml",
         "https://www.watson.ch/fr/rss"
-      ]
-    },
-    {
-      "id": "nouvelliste",
-      "name": "Le Nouvelliste",
-      "kind": "press",
-      "lang": "fr",
-      "scope": "general",
-      "verified": false,
-      "local": true,
-      "urls": [
-        "https://www.lenouvelliste.ch/rss",
-        "https://www.lenouvelliste.ch/rss.xml"
-      ]
-    },
-    {
-      "id": "swissinfo",
-      "name": "Swissinfo",
-      "kind": "press",
-      "lang": "en",
-      "scope": "general",
-      "verified": false,
-      "local": true,
-      "urls": [
-        "https://www.swissinfo.ch/eng/rss",
-        "https://www.swissinfo.ch/eng/latest-news/rss"
       ]
     },
     {
@@ -207,7 +181,7 @@
       "kind": "press",
       "lang": "de",
       "scope": "general",
-      "verified": false,
+      "verified": true,
       "local": true,
       "urls": [
         "https://partner-feeds.20min.ch/rss/20minuten"

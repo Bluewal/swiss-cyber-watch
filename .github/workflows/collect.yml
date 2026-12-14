@@ -31,28 +31,40 @@ jobs:
     steps:
       - name: Check out
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
 
       - name: Test
         run: python3 -m unittest discover -s tests
 
-      - name: Collect feeds
-        run: python3 collector/collect.py
-
-      - name: Commit if the data changed
+      - name: Collect feeds and commit if the data changed
         id: commit
         run: |
-          # meta.json alone changes on every run; it is committed only with real data changes.
-          if git diff --quiet -- site/data ':!site/data/meta.json'; then
-            echo "No data change."
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data
-          git commit -m "data: update $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push
-          echo "changed=true" >> "$GITHUB_OUTPUT"
+          # Another run (or a merge) may push to main meanwhile: start again from the latest main,
+          # re-collect and retry, rather than failing or forcing the push.
+          for attempt in 1 2 3; do
+            git fetch --quiet origin main
+            git reset --quiet --hard origin/main
+            python3 collector/collect.py
+            # meta.json alone changes on every run; it is committed only with real data changes.
+            if git diff --quiet -- site/data ':!site/data/meta.json'; then
+              echo "No data change."
+              echo "changed=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git add site/data
+            git commit --quiet -m "data: update $(date -u +%Y-%m-%dT%H:%MZ)"
+            if git push --quiet origin HEAD:main; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "Push rejected (attempt $attempt), retrying from the latest main."
+            sleep $((attempt * 10))
+          done
+          echo "::error::Could not push the data after 3 attempts."
+          exit 1
 
       - name: Deploy to Cloudflare Pages (Direct Upload)
         # Scheduled runs deploy only when the data changed; manual runs and code pushes always deploy.
