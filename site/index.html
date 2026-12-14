@@ -31,24 +31,36 @@
     <button type="button" data-days="90">90 days</button>
   </nav>
 </header>
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
 
 <main>
-  <p class="intro">Cyber news from Switzerland: Swiss press, federal publications and the Swiss security community, de-duplicated and sorted. Titles stay in their original language, every item links to its source.</p>
+  <section class="hero">
+    <h1>What's happening in <span class="grad">Swiss cyber</span></h1>
+    <p class="intro">Swiss press, federal publications and the Swiss security community, de-duplicated and sorted. Titles stay in their original language, every item links to its source.</p>
+  </section>
 
   <section class="kpis" aria-label="Key figures">
-    <article class="kpi"><h2>Swiss cyber stories</h2><p class="num" id="k-stories">–</p><p class="sub" id="k-stories-sub">&nbsp;</p></article>
-    <article class="kpi accent"><h2>Incident reports</h2><p class="num" id="k-incidents">–</p><p class="sub">stories about attacks and leaks</p></article>
-    <article class="kpi"><h2>Official</h2><p class="num" id="k-official">–</p><p class="sub">federal publications on cyber</p></article>
-    <article class="kpi warn"><h2>Ransomware claims, 30 days</h2><p class="num" id="k-rw30">–</p><p class="sub" id="k-rw30-sub">&nbsp;</p></article>
+    <article class="kpi"><h2>Swiss cyber stories</h2><p class="num" id="k-stories">–</p><p class="sub" id="k-stories-sub">&nbsp;</p><div class="spark" id="s-stories"></div></article>
+    <article class="kpi accent"><h2>Incident reports</h2><p class="num" id="k-incidents">–</p><p class="sub">stories about attacks and leaks</p><div class="spark" id="s-incidents"></div></article>
+    <article class="kpi"><h2>Official</h2><p class="num" id="k-official">–</p><p class="sub">federal publications on cyber</p><div class="spark" id="s-official"></div></article>
+    <article class="kpi warn"><h2>Ransomware claims, 30 days</h2><p class="num" id="k-rw30">–</p><p class="sub" id="k-rw30-sub">&nbsp;</p><div class="spark" id="s-rw"></div></article>
     <article class="kpi warn"><h2>Ransomware claims, year to date</h2><p class="num" id="k-rwytd">–</p><p class="sub" id="k-rwytd-sub">&nbsp;</p></article>
   </section>
 
   <div class="grid">
+    <section class="panel map-panel" aria-labelledby="h-map">
+      <header><h2 id="h-map">Where in Switzerland</h2><p>Places named in cyber stories. <span class="swatch red"></span>with incidents <span class="swatch blue"></span>mentioned</p></header>
+      <div id="map" class="map" role="img" aria-label="Map of Switzerland with places named in cyber stories"></div>
+      <ol id="places" class="places"></ol>
+    </section>
     <section class="panel" aria-labelledby="h-incidents">
       <header><h2 id="h-incidents">Key incidents</h2><p>Incident stories naming Swiss targets, grouped when several outlets cover the same event.</p></header>
       <div id="incidents" class="incidents"><p class="empty">Nothing yet.</p></div>
     </section>
 
+  </div>
+
+  <div class="grid even">
     <section class="panel" aria-labelledby="h-rw">
       <header><h2 id="h-rw">Ransomware in Switzerland</h2><p>Claims posted on leak sites, per week. <strong>Claims by criminal groups, not confirmed incidents.</strong> No victim names on this site.</p></header>
       <div id="rw-chart" class="chart" role="img" aria-label="Weekly ransomware claims in Switzerland"></div>
@@ -58,12 +70,11 @@
       </div>
       <p class="source-note">Data: <a id="rw-attr" href="https://www.ransomware.live" rel="noopener noreferrer">ransomware.live</a></p>
     </section>
-  </div>
-
-  <section class="panel" aria-labelledby="h-daily">
+    <section class="panel" aria-labelledby="h-daily">
     <header><h2 id="h-daily">Stories per day</h2><p><span class="swatch red"></span>Incidents <span class="swatch blue"></span>Other cyber stories</p></header>
     <div id="daily-chart" class="chart tall" role="img" aria-label="Cyber stories per day"></div>
   </section>
+  </div>
 
   <section class="panel" aria-labelledby="h-feed">
     <header class="feed-head">
