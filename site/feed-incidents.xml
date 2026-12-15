@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>Swiss Cyber Watch: incidents</title>
+  <subtitle>Cyber incidents involving Switzerland, as reported by the press. Original titles, links to the sources.</subtitle>
+  <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
+  <link rel="alternate" href="https://watch.lucienpannatier.ch/"/>
+  <link rel="self" href="https://watch.lucienpannatier.ch/feed-incidents.xml"/>
+  <updated>2026-12-15T09:20:49Z</updated>
+  <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:e049037578a11bf8</id>
+    <title>Swica à son tour victime d'une cyberattaque</title>
+    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/swica-a-son-tour-victime-dune-cyberattaque/"/>
+    <updated>2026-12-15T09:20:49Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT, LFM · 4 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:18894337c68c6cf5</id>
+    <title>Abacus Research fait face à une cyberattaque assistée par l’IA</title>
+    <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-10/abacus-research-fait-face-a-une-cyberattaque-assistee-par-lia"/>
+    <updated>2026-12-14T12:06:59Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Inside IT, Swisscybersecurity.net, Netzwoche, Swiss IT Magazine, ICTjournal · 7 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:0f5f1dfc2b1e0b64</id>
+    <title>Cyberkriminelle greifen Primarschule Wilen an</title>
+    <link rel="alternate" href="https://www.inside-it.ch/cyberkriminelle-greifen-primarschule-wilen-an-20261214"/>
+    <updated>2026-12-14T09:38:02Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Inside IT</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:c65f00274c351e21</id>
+    <title>Swiss Foreign Minister Cassis among alleged cyber-attack victims</title>
+    <link rel="alternate" href="https://www.swissinfo.ch/eng/foreign-affairs/swiss-foreign-minister-cassis-among-alleged-cyberattack-victims/92531546"/>
+    <updated>2026-12-12T10:07:33Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swissinfo</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:37fdf2312734b68c</id>
+    <title>La Mobilière limite ses services après une cyberattaque</title>
+    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/la-mobiliere-limite-ses-services-apres-une-cyberattaque/"/>
+    <updated>2026-12-11T16:29:21Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swisscybersecurity.net, Netzwoche, LFM, Inside IT · 4 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:aaacfde5be407f1a</id>
+    <title>Cyberkriminelle greifen IT-Infrastruktur der Bedag an</title>
+    <link rel="alternate" href="https://www.swisscybersecurity.net/news/2026-12-11/cyberkriminelle-greifen-it-infrastruktur-der-bedag-an"/>
+    <updated>2026-12-11T14:40:33Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT, Swiss IT Magazine · 4 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:18906140e1a1a90b</id>
+    <title>Cyberkriminelle dringen in die Buchungsplattform der Rhätischen Bahn ein</title>
+    <link rel="alternate" href="https://www.swisscybersecurity.net/news/2026-12-11/cyberkriminelle-dringen-in-die-buchungsplattform-der-rhaetischen-bahn-ein"/>
+    <updated>2026-12-11T10:06:45Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swisscybersecurity.net, Netzwoche · 2 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:6354878cc46cfeb8</id>
+    <title>Chocolatier Läderach meldet Abfluss von Kundendaten</title>
+    <link rel="alternate" href="https://www.swisscybersecurity.net/news/2026-12-11/chocolatier-laederach-meldet-abfluss-von-kundendaten"/>
+    <updated>2026-12-11T09:36:43Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT · 3 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:a245b41b9055b89f</id>
+    <title>Nestle confirms cyberattack after hackers demand $80 million</title>
+    <link rel="alternate" href="https://www.thelocal.ch/20261210/nestle-confirms-cyberattack-after-hackers-demand-80-million"/>
+    <updated>2026-12-10T13:39:42Z</updated>
+    <category term="incident"/>
+    <summary>Incident · The Local Switzerland, Swisscybersecurity.net, Netzwoche · 3 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:60b5bb6d5b156684</id>
+    <title>Computerschule Bern erleidet Ransomware-Angriff</title>
+    <link rel="alternate" href="https://www.inside-it.ch/computerschule-bern-erleidet-ransomware-angriff-20261209"/>
+    <updated>2026-12-09T13:14:38Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Inside IT</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:7d79eb46e7c5af1c</id>
+    <title>Cyberangriff auf Backup-Server von Infomaniak</title>
+    <link rel="alternate" href="https://www.itmagazine.ch/artikel/88685/Cyberangriff_auf_Backup-Server_von_Infomaniak.html"/>
+    <updated>2026-12-09T10:19:34Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swiss IT Magazine</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:f91d7aa831923c31</id>
+    <title>Cyberattaque contre un fournisseur de logiciel: Publica soumet sa gestion des données personnelles et ses contrôles de sécurité à un examen externe</title>
+    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/A40p0VPerHSv"/>
+    <updated>2026-11-19T00:00:00Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swiss Federal Administration</summary>
+  </entry>
+</feed>

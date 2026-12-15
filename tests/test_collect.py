@@ -400,6 +400,22 @@ class PipelineTests(unittest.TestCase):
         self.assertFalse(health["ok"])
         self.assertEqual(kept, kev, "the last data is kept when the source is down")
 
+    def test_incidents_feed_keeps_incident_stories_only(self):
+        import xml.etree.ElementTree as ET
+        base = {"source": "s", "source_name": "S", "kind": "press", "lang": "fr", "swiss": True, "first_seen": "2026-12-15T08:00:00Z"}
+        items = [
+            dict(base, id="1", title="Cyberangriff auf Gemeinde", link="https://a/1", published="2026-12-15T09:00:00Z", category="incident", cluster="c1"),
+            dict(base, id="2", title="Neue Cyberstrategie", link="https://a/2", published="2026-12-15T08:00:00Z", category="policy", cluster="c2"),
+            dict(base, id="3", title="Cyberattaque hors Suisse", link="https://a/3", published="2026-12-15T07:00:00Z", category="incident", cluster="c3", swiss=False),
+        ]
+        ns = {"a": "http://www.w3.org/2005/Atom"}
+        main = ET.fromstring(collect.build_atom(items, "feed.xml"))
+        inc = ET.fromstring(collect.build_atom(items, "feed-incidents.xml"))
+        self.assertEqual(len(main.findall("a:entry", ns)), 2)
+        titles = [e.find("a:title", ns).text for e in inc.findall("a:entry", ns)]
+        self.assertEqual(titles, ["Cyberangriff auf Gemeinde"])
+        self.assertTrue(inc.find("a:link[@rel='self']", ns).get("href").endswith("/feed-incidents.xml"))
+
     def test_offline_rebuild_makes_no_request(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)
