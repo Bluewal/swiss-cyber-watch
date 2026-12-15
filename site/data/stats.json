@@ -4,42 +4,42 @@
    "items": 83,
    "stories": 49,
    "swiss_stories": 28,
-   "incident_stories": 19,
+   "incident_stories": 18,
    "official": 5,
    "by_category": {
-    "incident": 19,
+    "incident": 18,
     "law": 1,
     "advisory": 11,
     "policy": 5,
-    "other": 15
+    "other": 16
    }
   },
   "30": {
    "items": 94,
    "stories": 59,
    "swiss_stories": 33,
-   "incident_stories": 22,
+   "incident_stories": 21,
    "official": 9,
    "by_category": {
-    "incident": 22,
+    "incident": 21,
     "law": 1,
     "advisory": 11,
     "policy": 7,
-    "other": 20
+    "other": 21
    }
   },
   "90": {
    "items": 97,
    "stories": 62,
    "swiss_stories": 33,
-   "incident_stories": 22,
+   "incident_stories": 21,
    "official": 9,
    "by_category": {
-    "incident": 22,
+    "incident": 21,
     "law": 1,
     "advisory": 11,
     "policy": 7,
-    "other": 23
+    "other": 24
    }
   }
  },
@@ -491,8 +491,8 @@
   },
   {
    "day": "2026-12-15",
-   "incident": 2,
-   "other": 1
+   "incident": 1,
+   "other": 2
   }
  ],
  "ransomware": {
@@ -656,7 +656,7 @@
   "generated": "2026-12-15T16:17:15Z",
   "7": {
    "stories": 28,
-   "incidents": 13,
+   "incidents": 12,
    "official": 5,
    "incident_stories": [
     "18894337c68c6cf5",
@@ -666,7 +666,6 @@
     "6354878cc46cfeb8",
     "a245b41b9055b89f",
     "18906140e1a1a90b",
-    "4ecc4ad31fa5579b",
     "b89b333e4f1f443e",
     "0f5f1dfc2b1e0b64",
     "c65f00274c351e21",
@@ -752,7 +751,7 @@
   },
   "30": {
    "stories": 33,
-   "incidents": 14,
+   "incidents": 13,
    "official": 9,
    "incident_stories": [
     "18894337c68c6cf5",
@@ -762,7 +761,6 @@
     "6354878cc46cfeb8",
     "a245b41b9055b89f",
     "18906140e1a1a90b",
-    "4ecc4ad31fa5579b",
     "b89b333e4f1f443e",
     "0f5f1dfc2b1e0b64",
     "c65f00274c351e21",
@@ -849,7 +847,7 @@
   },
   "90": {
    "stories": 33,
-   "incidents": 14,
+   "incidents": 13,
    "official": 9,
    "incident_stories": [
     "18894337c68c6cf5",
@@ -859,7 +857,6 @@
     "6354878cc46cfeb8",
     "a245b41b9055b89f",
     "18906140e1a1a90b",
-    "4ecc4ad31fa5579b",
     "b89b333e4f1f443e",
     "0f5f1dfc2b1e0b64",
     "c65f00274c351e21",

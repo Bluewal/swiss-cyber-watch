@@ -5,16 +5,8 @@
   <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed-incidents.xml"/>
-  <updated>2026-12-15T15:09:12Z</updated>
+  <updated>2026-12-15T14:35:47Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:4ecc4ad31fa5579b</id>
-    <title>Bacs verzeichnet Rekord bei Meldungen zu Cyberangriffen</title>
-    <link rel="alternate" href="https://www.inside-it.ch/bacs-verzeichnet-rekord-bei-meldungen-zu-cyberangriffen-20261215"/>
-    <updated>2026-12-15T15:09:12Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Inside IT</summary>
-  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:b89b333e4f1f443e</id>
     <title>Kantone nehmen nach Cyberangriff Fischerei- und Jagdverwaltung vom Netz</title>
