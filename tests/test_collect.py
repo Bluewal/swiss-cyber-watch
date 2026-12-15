@@ -1,6 +1,7 @@
 """Offline tests for the collector. Run with: python3 -m unittest discover -s tests"""
 import datetime as dt
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -426,6 +427,16 @@ class PipelineTests(unittest.TestCase):
                 del os.environ["UNPLACED_OUT"]
         self.assertEqual(len(created), 1)
         self.assertIn("<!-- ids: d4 -->", created[0][created[0].index("--body") + 1])
+
+    def test_security_txt_not_expiring(self):
+        # RFC 9116: a security.txt must not be used after its Expires date. This test fails a month
+        # before it, so the CI turns red in time to renew the date in site/.well-known/security.txt.
+        text = (collect.ROOT / "site" / ".well-known" / "security.txt").read_text(encoding="utf-8")
+        expires = re.search(r"^Expires: (\S+)$", text, re.M).group(1)
+        left = collect.parse_iso(expires) - dt.datetime.now(dt.timezone.utc)
+        self.assertGreater(left, dt.timedelta(days=30), "renew Expires in site/.well-known/security.txt")
+        self.assertLess(left, dt.timedelta(days=366), "RFC 9116: Expires at most a year ahead")
+        self.assertIn("Contact: mailto:", text)
 
     def test_place_matching(self):
         cfg = json.loads((collect.ROOT / "site" / "data" / "places.json").read_text(encoding="utf-8"))
