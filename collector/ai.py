@@ -25,7 +25,7 @@ TIMEOUT = 90
 RULES = """You label Swiss cybersecurity news headlines (French, German, English) for a public dashboard.
 For each headline give exactly one category:
 - incident: a specific organisation, authority or group of people was actually attacked, breached, hacked, extorted, had data stolen or leaked, or had systems taken offline because of an attack.
-- law: police or justice action: arrests, charges, convictions, takedowns, seizures, extraditions.
+- law: police or criminal-justice action against attackers or fraudsters: arrests, charges, convictions, takedowns, seizures, extraditions. Lawsuits, fines or claims against an organisation that was attacked are not law: label them other.
 - advisory: a warning or fix: vulnerability, patch, ongoing scam or phishing campaign to watch out for.
 - policy: laws, regulation, government strategy, official programmes, institutions and their decisions.
 - other: everything else: statistics and yearly figures (even record numbers of attacks), studies, surveys, explainers, interviews, opinion, business news, events.

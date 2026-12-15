@@ -1,4 +1,9 @@
 {
   "_comment": "Manual corrections, applied on every run after the automatic rules. Key: the article URL exactly as listed on the page. Fields (all optional): category (incident, law, advisory, policy, other), swiss (true/false), hide (true removes the article), note (why; kept in the public history of this file). Example: \"https://example.ch/article\": {\"category\": \"other\", \"note\": \"opinion piece, not a reported incident\"}",
-  "items": {}
+  "items": {
+    "https://www.letemps.ch/cyber/cybersecurite/le-piratage-de-nestle-prend-une-nouvelle-dimension-avec-les-premieres-actions-en-justice-aux-etats-unis": {
+      "category": "other",
+      "note": "civil lawsuits against Nestlé, not police or justice action against the attackers"
+    }
+  }
 }
