@@ -92,8 +92,15 @@ function partialPeriod() {
   return start !== null && start > Date.now() - state.days * 86400e3;
 }
 
+// Periods are counted from the time the data was collected, like the figures the collector computes.
+const dataTime = () => Date.parse((STATS.periods || {}).generated || META.generated || "") || Date.now();
+// The figures of the selected period, counted once by the collector (stats.json, periods).
+const figures = () => (STATS.periods || {})[String(state.days)] || null;
+// Swiss-related stories of a period, by cluster id: what the collector's figures refer to.
+const swissStories = (period) => new Map(clusters(period.filter((i) => i.swiss)).map((c) => [c.items[0].cluster, c]));
+
 function inPeriod(items) {
-  const since = Date.now() - state.days * 86400e3;
+  const since = dataTime() - state.days * 86400e3;
   return items.filter((i) => Date.parse(i.published) >= since);
 }
 
@@ -134,6 +141,18 @@ function setPlaces(data) {
 }
 
 function placeCounts(period) {
+  const F = figures();
+  if (F) {
+    const byId = swissStories(period), counts = new Map();
+    for (const r of F.places) {
+      const last = byId.get(r.last);
+      if (!last) continue;
+      counts.set(r.name, { stories: r.stories, incidents: r.incidents, last,
+        fresh: Date.now() - Date.parse(r.newest) < 86400e3 });
+    }
+    return counts;
+  }
+  // Older data without the collector's figures: count here, the same way.
   const counts = new Map();
   // Swiss-related stories only, grouped from their Swiss-related articles: the same counting as the key figures.
   for (const c of clusters(period.filter((i) => i.swiss))) {
@@ -401,10 +420,17 @@ function boot() {
 }
 
 function renderKpis(period) {
-  const swissClusters = clusters(period.filter((i) => i.swiss));
-  countUp($("k-stories"), swissClusters.length);
-  countUp($("k-incidents"), swissClusters.filter((c) => c.latest.category === "incident").length);
-  countUp($("k-official"), clusters(period.filter((i) => i.kind === "official")).length);
+  const F = figures();
+  if (F) {
+    countUp($("k-stories"), F.stories);
+    countUp($("k-incidents"), F.incidents);
+    countUp($("k-official"), F.official);
+  } else {
+    const swissClusters = clusters(period.filter((i) => i.swiss));
+    countUp($("k-stories"), swissClusters.length);
+    countUp($("k-incidents"), swissClusters.filter((c) => c.latest.category === "incident").length);
+    countUp($("k-official"), clusters(period.filter((i) => i.kind === "official")).length);
+  }
 
   const rw = STATS.ransomware;
   if (rw) {
@@ -425,9 +451,10 @@ function renderIncidents(period) {
   const box = $("incidents");
   // Same definition as the "incidents" key figure: Swiss-related stories whose headline reports an
   // incident. All of them, the biggest first, so the list and the figure always agree.
-  const list = clusters(period.filter((i) => i.swiss))
-    .filter((c) => c.latest.category === "incident")
-    .sort((a, b) => b.sources.size - a.sources.size || b.newest.published.localeCompare(a.newest.published));
+  const F = figures(), byId = swissStories(period);
+  const list = F ? F.incident_stories.map((id) => byId.get(id)).filter(Boolean)
+    : [...byId.values()].filter((c) => c.latest.category === "incident")
+        .sort((a, b) => b.sources.size - a.sources.size || b.newest.published.localeCompare(a.newest.published));
   box.replaceChildren();
   // The three biggest stories first; the rest behind a button, so the panel never scrolls inside the page.
   const more = $("inc-more");

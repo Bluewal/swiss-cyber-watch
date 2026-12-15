@@ -726,27 +726,69 @@ def build_history(previous: dict | None, items: list[dict], stats: dict, radar: 
                     "organisations; radar: Switzerland's share of web attacks mitigated by Cloudflare."}
 
 
-def build_summary(items: list[dict], stats: dict, places_cfg: dict, now: dt.datetime) -> dict:
-    """Compact, factual summary for the section on lucienpannatier.ch: 30-day counts,
-    places named in stories (same rules as the dashboard map) and a dot-matrix map."""
-    import math
-    since = now - dt.timedelta(days=30)
+PERIODS = (7, 30, 90)
+
+
+def place_patterns(places_cfg: dict) -> list[tuple[dict, re.Pattern]]:
+    patterns = []
+    for place in places_cfg.get("places", []):
+        words = "|".join(re.escape(fold(w)) for w in place["words"])
+        patterns.append((place, re.compile(f"(^|[^a-z])({words})([^a-z]|$)")))
+    return patterns
+
+
+def period_figures(items: list[dict], patterns, now: dt.datetime, days: int) -> dict:
+    """Every figure the dashboard shows for a period, counted once, here.
+
+    A story is grouped from its Swiss-related articles only, and labelled by their headline
+    (lead_item). The page and the lucienpannatier.ch section only display these numbers."""
+    since = now - dt.timedelta(days=days)
     recent = [i for i in items if parse_iso(i["published"]) >= since]
-    clusters: dict[str, list[dict]] = {}
-    for item in recent:
-        clusters.setdefault(item["cluster"], []).append(item)
-
-    def lead_cat(group):
-        return lead_item(group)["category"]
-
-    # Same counting as the dashboard: a story is grouped from its Swiss-related articles only, and its
-    # category is the one of their headline. Otherwise a foreign article in the group could change it.
-    swiss_groups: dict[str, list[dict]] = {}
+    groups: dict[str, list[dict]] = {}
     for item in recent:
         if item["swiss"]:
-            swiss_groups.setdefault(item["cluster"], []).append(item)
-    swiss = list(swiss_groups.values())
-    counts = {"stories": len(swiss), "incidents": sum(1 for g in swiss if lead_cat(g) == "incident")}
+            groups.setdefault(item["cluster"], []).append(item)
+
+    def newest(group):
+        return max(i["published"] for i in group)
+
+    # Incident stories, biggest first (most outlets), then the most recent first.
+    incidents = sorted((cid for cid, g in groups.items() if lead_item(g)["category"] == "incident"),
+                       key=lambda cid: (-len({i["source_name"] for i in groups[cid]}),
+                                        -parse_iso(newest(groups[cid])).timestamp()))
+    places = {}
+    for cid, group in groups.items():
+        text = fold(" ".join(i["title"] for i in group))
+        for place, rx in patterns:
+            if not rx.search(text):
+                continue
+            row = places.setdefault(place["name"], {"name": place["name"], "stories": 0, "incidents": 0,
+                                                    "last": cid, "newest": newest(group)})
+            row["stories"] += 1
+            if lead_item(group)["category"] == "incident":
+                row["incidents"] += 1
+            if newest(group) > row["newest"]:
+                row["last"], row["newest"] = cid, newest(group)
+    return {
+        "stories": len(groups),
+        "incidents": len(incidents),
+        "official": len({i["cluster"] for i in recent if i["kind"] == "official"}),
+        "incident_stories": incidents,
+        "places": sorted(places.values(), key=lambda r: (-r["stories"], r["name"])),
+    }
+
+
+def build_periods(items: list[dict], places_cfg: dict, now: dt.datetime) -> dict:
+    patterns = place_patterns(places_cfg)
+    return {"generated": iso(now), **{str(d): period_figures(items, patterns, now, d) for d in PERIODS}}
+
+
+def build_summary(items: list[dict], stats: dict, places_cfg: dict, now: dt.datetime) -> dict:
+    """Compact, factual summary for the section on lucienpannatier.ch: the dashboard's 30-day figures
+    (counted once, in period_figures) and a dot-matrix map."""
+    import math
+    figures = (stats.get("periods") or {}).get("30") or period_figures(items, place_patterns(places_cfg), now, 30)
+    counts = {"stories": figures["stories"], "incidents": figures["incidents"]}
 
     k = math.cos(math.radians(46.8))
     x0, x1, y0, y1 = 5.9 * k, 10.55 * k, 47.86, 45.76
@@ -764,20 +806,10 @@ def build_summary(items: list[dict], stats: dict, places_cfg: dict, now: dt.date
                 x += MAP_STEP
             lat -= MAP_STEP
 
-    patterns = []
-    for place in places_cfg.get("places", []):
-        words = "|".join(re.escape(fold(w)) for w in place["words"])
-        patterns.append((place, re.compile(f"(^|[^a-z])({words})([^a-z]|$)")))
-    marks = {}
-    for group in swiss:  # Swiss-related stories only, like the dashboard map
-        text = fold(" ".join(i["title"] for i in group))
-        for place, rx in patterns:
-            if rx.search(text):
-                row = marks.setdefault(place["name"], {"name": place["name"], "x": sx(place["lon"] * k), "y": sy(place["lat"]),
-                                                      "stories": 0, "incidents": 0})
-                row["stories"] += 1
-                if lead_cat(group) == "incident":
-                    row["incidents"] += 1
+    where = {p["name"]: p for p in places_cfg.get("places", [])}
+    marks = {r["name"]: {"name": r["name"], "x": sx(where[r["name"]]["lon"] * k), "y": sy(where[r["name"]]["lat"]),
+                         "stories": r["stories"], "incidents": r["incidents"]}
+             for r in figures["places"] if r["name"] in where}
 
     rw = stats.get("ransomware") or {}
     return {
@@ -945,6 +977,8 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA) ->
     previous_start = load_json(data_dir / "stats.json", {}).get("collection_start")
     first_seen = min((i["first_seen"] for i in items if i.get("first_seen")), default=iso(now))
     stats["collection_start"] = min(filter(None, [previous_start, first_seen]))
+    # Every period figure is counted here once; the page and the homepage section only display them.
+    stats["periods"] = build_periods(items, load_json(data_dir / "places.json", {}), now)
 
     write_json(data_dir / "items.json", items)
     write_json(data_dir / "stats.json", stats)
