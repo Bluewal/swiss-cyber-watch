@@ -1,5 +1,5 @@
 {
- "_comment": "Shared by the dashboard map and the collector's summary for lucienpannatier.ch. Words are lower case without accents and match whole words; a word ending in * also matches longer forms (rhatisch* bahn: Rhätische or Rhätischen Bahn). An organisation counts at its head office. The collector does all the matching and stores the places on each item.",
+ "_comment": "Shared by the dashboard map and the collector's summary for lucienpannatier.ch. Words are lower case without accents and match whole words; a word ending in * also matches longer forms (rhatisch* bahn: Rhätische or Rhätischen Bahn). An organisation counts at its head office. The collector does all the matching and stores the places on each item. Head offices are taken from Wikidata (P159, or P131 where no head office is given) and counted at the nearest place within 15 km.",
  "outline": [
   [
    5.96,
@@ -233,7 +233,25 @@
     "ginevra",
     "geneva",
     "genevois",
-    "infomaniak"
+    "infomaniak",
+    "hopitaux universitaires de geneve",
+    "bcge",
+    "banque cantonale de geneve",
+    "pictet",
+    "lombard odier",
+    "services industriels de geneve",
+    "transports publics genevois",
+    "skyguide",
+    "rolex",
+    "richemont",
+    "givaudan",
+    "unige",
+    "cicr",
+    "icrc",
+    "ikrk",
+    "wef",
+    "world economic forum",
+    "cern"
    ]
   },
   {
@@ -246,7 +264,18 @@
     "vaud",
     "waadt",
     "vaudois",
-    "alpiq"
+    "alpiq",
+    "chuv",
+    "assura",
+    "vaudoise assurances",
+    "bcv",
+    "banque cantonale vaudoise",
+    "elca",
+    "salt mobile",
+    "romande energie",
+    "logitech",
+    "epfl",
+    "unil"
    ]
   },
   {
@@ -290,7 +319,20 @@
     "ruag",
     "bkw",
     "swissmedic",
-    "visana"
+    "visana",
+    "inselspital",
+    "insel gruppe",
+    "kpt",
+    "atupri",
+    "postfinance",
+    "bekb",
+    "berner kantonalbank",
+    "srg ssr",
+    "srg",
+    "bls",
+    "postauto",
+    "carpostal",
+    "fenaco"
    ]
   },
   {
@@ -299,7 +341,8 @@
    "lat": 47.14,
    "words": [
     "biel",
-    "bienne"
+    "bienne",
+    "swatch"
    ]
   },
   {
@@ -309,7 +352,8 @@
    "words": [
     "jura",
     "delemont",
-    "jurassien"
+    "jurassien",
+    "hes-so"
    ]
   },
   {
@@ -322,7 +366,10 @@
     "valais",
     "wallis",
     "valaisan",
-    "walliser"
+    "walliser",
+    "bcvs",
+    "banque cantonale du valais",
+    "walliser kantonalbank"
    ]
   },
   {
@@ -350,7 +397,15 @@
     "novartis",
     "roche",
     "coop",
-    "manor"
+    "manor",
+    "universitatsspital basel",
+    "sympany",
+    "baloise",
+    "iwb",
+    "lonza",
+    "sandoz",
+    "syngenta",
+    "straumann"
    ]
   },
   {
@@ -362,7 +417,9 @@
     "aargau",
     "argovie",
     "aargauer",
-    "axpo"
+    "axpo",
+    "ch media",
+    "swissgrid"
    ]
   },
   {
@@ -374,7 +431,15 @@
     "lucerne",
     "luzerner",
     "css",
-    "suva"
+    "suva",
+    "lukb",
+    "luzerner kantonalbank",
+    "ckw",
+    "emmi",
+    "schindler",
+    "pilatus aircraft",
+    "pilatus flugzeugwerke",
+    "hslu"
    ]
   },
   {
@@ -384,7 +449,11 @@
    "words": [
     "zug",
     "zoug",
-    "zuger"
+    "zuger",
+    "sika",
+    "holcim",
+    "glencore",
+    "landis+gyr"
    ]
   },
   {
@@ -401,7 +470,26 @@
     "migros",
     "helsana",
     "sanitas",
-    "sunrise"
+    "sunrise",
+    "hirslanden",
+    "swiss life",
+    "zkb",
+    "julius bar",
+    "julius baer",
+    "cembra",
+    "galaxus",
+    "digitec",
+    "nzz",
+    "ewz",
+    "ekz",
+    "swiss international air lines",
+    "swissport",
+    "denner",
+    "lindt",
+    "abb",
+    "implenia",
+    "uzh",
+    "fifa"
    ]
   },
   {
@@ -437,7 +525,10 @@
     "abacus",
     "helvetia",
     "raiffeisen",
-    "wilen"
+    "wilen",
+    "sgkb",
+    "st. galler kantonalbank",
+    "abraxas"
    ]
   },
   {
@@ -474,7 +565,8 @@
    "words": [
     "martigny",
     "monthey",
-    "chablais"
+    "chablais",
+    "groupe mutuel"
    ]
   },
   {
@@ -496,6 +588,70 @@
     "glarus",
     "glaris",
     "laderach"
+   ]
+  },
+  {
+   "name": "Nyon",
+   "lon": 6.239,
+   "lat": 46.382,
+   "words": [
+    "nyon",
+    "swiss medical network",
+    "swissquote",
+    "uefa"
+   ]
+  },
+  {
+   "name": "Rapperswil-Jona",
+   "lon": 8.832,
+   "lat": 47.229,
+   "words": [
+    "rapperswil",
+    "geberit",
+    "kuhne+nagel",
+    "kuehne+nagel",
+    "kuhne + nagel",
+    "kuehne + nagel",
+    "sonova"
+   ]
+  },
+  {
+   "name": "Thun",
+   "lon": 7.63,
+   "lat": 46.759,
+   "words": [
+    "thun",
+    "thoune",
+    "meyer burger"
+   ]
+  },
+  {
+   "name": "Burgdorf",
+   "lon": 7.626,
+   "lat": 47.057,
+   "words": [
+    "burgdorf",
+    "berthoud",
+    "ypsomed"
+   ]
+  },
+  {
+   "name": "Schwyz",
+   "lon": 8.654,
+   "lat": 47.02,
+   "words": [
+    "schwyz",
+    "schwytz",
+    "victorinox"
+   ]
+  },
+  {
+   "name": "Bussnang",
+   "lon": 9.084,
+   "lat": 47.558,
+   "words": [
+    "bussnang",
+    "stadler rail"
    ]
   }
  ]
