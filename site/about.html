@@ -33,7 +33,7 @@
     <ol class="steps">
       <li>Every two hours, a script reads public RSS feeds and news sitemaps from the sources listed on the dashboard.</li>
       <li>It keeps an article only if its title matches cyber keywords (FR, DE, EN).</li>
-      <li>It labels each article: reported incident, law enforcement, advisory, policy or other. Explainers, interviews, questions and studies are never labelled as incidents.</li>
+      <li>It labels each article: reported incident, law enforcement, advisory, policy or other. The label is chosen by an AI model, <a href="https://developers.cloudflare.com/workers-ai/models/gpt-oss-120b/" rel="noopener noreferrer">gpt-oss-120b</a> (OpenAI's open-weight model, run by Cloudflare Workers AI), which receives only the article's public title, once, and answers with one of the five labels. It is told that statistics, studies, explainers and interviews are not incidents, and to prefer another label when in doubt. When the model is unavailable, keyword rules label the article instead. Manual corrections always win. The model was chosen after a test on known titles, published with the <a href="https://github.com/Bluewal/swiss-cyber-watch/blob/main/tools/ai_eval.py" rel="noopener noreferrer">code</a>.</li>
       <li>It marks an article as Swiss-related when the title names Switzerland, a canton, a Swiss city or a Swiss organisation, when it comes from the federal administration, or when a Swiss IT trade outlet reports an incident or a law-enforcement case without naming a foreign country.</li>
       <li>It groups articles on the same event: near-identical titles, or titles sharing a rare name (such as the organisation concerned) within four days. The headline shown is French where available, then English, then German.</li>
       <li>On the map, a named organisation counts at its head office.</li>
@@ -47,11 +47,11 @@
   <section class="panel">
     <h2>What it does not do, and its limits</h2>
     <ul class="steps">
-      <li><strong>No rewriting.</strong> Titles are shown as published. Nothing is summarised, translated or generated.</li>
+      <li><strong>No rewriting.</strong> Titles are shown as published. Nothing is summarised, translated or generated: the AI model only picks a label, it never writes anything shown on the page. No reader data is ever sent to it.</li>
       <li><strong>No ransomware victim names.</strong> Leak-site posts are claims made by criminal groups to put pressure on victims, and they are often wrong. Only counts are shown. An organisation appears by name only when the press or an official source reports the incident.</li>
       <li><strong>No year-over-year ransomware comparison</strong>, because the completeness of past years in the source cannot be verified.</li>
       <li><strong>Web attacks are a share, not a count</strong>, and only cover sites behind Cloudflare whose account is billed in Switzerland. A rise can also mean fewer attacks elsewhere. Attackers' countries are not shown: attacks mostly come through compromised or rented machines, so the origin says little about who is behind them.</li>
-      <li><strong>Keyword-based labels can be wrong.</strong> The rules favour precision: when in doubt, an article is labelled "other" rather than "incident".</li>
+      <li><strong>Labels can be wrong</strong>, whether from the AI model or the keyword rules. Both favour precision: when in doubt, an article is labelled "other" rather than "incident". Report an error below and it is corrected by hand.</li>
       <li><strong>Coverage depends on the sources.</strong> Some sites offer no feed or refuse automated access; they are not included. Collection started on 14 December 2026: figures before that date are incomplete, and the dashboard marks them as such.</li>
       <li>This is not an official source and not a threat-intelligence service. For official warnings, see the <a href="https://www.bacs.admin.ch" rel="noopener noreferrer">National Cyber Security Centre (NCSC / OFCS / BACS)</a>.</li>
     </ul>

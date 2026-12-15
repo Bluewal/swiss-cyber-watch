@@ -1,10 +1,12 @@
 """Offline tests for the collector. Run with: python3 -m unittest discover -s tests"""
 import datetime as dt
 import json
+import os
 import re
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "collector"))
@@ -547,6 +549,77 @@ class PipelineTests(unittest.TestCase):
             collect.run(NOW, fetcher, out)
             after = {p.name: p.read_text() for p in out.iterdir() if p.name != "meta.json"}
             self.assertEqual(before, after)
+
+
+def fake_model(category="other", fail_from=None):
+    """A stand-in for Workers AI: labels every headline with `category`; fails from call number fail_from."""
+    calls = []
+    def poster(url, token, payload):
+        calls.append(payload)
+        if fail_from is not None and len(calls) >= fail_from:
+            raise collect.ai.AIError("HTTP 429")
+        count = len(payload["messages"][1]["content"].splitlines())
+        labels = [{"i": n, "category": category} for n in range(count)]
+        return {"choices": [{"message": {"content": "```json\n" + json.dumps({"labels": labels}) + "\n```"}}]}
+    poster.calls = calls
+    return poster
+
+
+class AITests(unittest.TestCase):
+    ENV = {"CLOUDFLARE_ACCOUNT_ID": "acc", "CF_AI_TOKEN": "tok"}
+
+    def test_parse_keeps_only_valid_entries(self):
+        text = 'sure: {"labels": [{"i": 0, "category": "incident"}, {"i": 1, "category": "hacked"}, ' \
+               '{"i": 9, "category": "law"}, {"i": true, "category": "law"}, {"i": 2, "category": "law"}]}'
+        self.assertEqual(collect.ai.parse(text, 3), {0: "incident", 2: "law"})
+        self.assertEqual(collect.ai.parse("no json here", 3), {})
+
+    def test_not_configured_makes_no_call(self):
+        poster = fake_model()
+        with mock.patch.dict(os.environ, {}, clear=True):
+            status = collect.ai.label([{"title": "x", "published": "2026-12-15T00:00:00Z"}], poster)
+        self.assertIsNone(status["ok"])
+        self.assertEqual(poster.calls, [])
+
+    def test_failure_keeps_answered_batches(self):
+        items = [{"title": f"t{n}", "published": f"2026-12-{10 + n % 5:02d}T00:00:00Z"} for n in range(25)]
+        with mock.patch.dict(os.environ, self.ENV):
+            status = collect.ai.label(items, fake_model("law", fail_from=2))
+        self.assertFalse(status["ok"])
+        self.assertEqual(status["labelled"], 20)
+        self.assertEqual(sum(1 for i in items if i.get("ai_category") == "law"), 20)
+
+    def test_run_labels_once_and_falls_back(self):
+        def fetcher(url):
+            if "inside-it" in url:
+                return RSS
+            raise collect.FeedError("offline")
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, self.ENV):
+            out = Path(tmp)
+            model = fake_model("other")
+            with mock.patch.object(collect.ai, "post", model):
+                collect.run(NOW, fetcher, out)
+            items = json.loads((out / "items.json").read_text())
+            self.assertTrue(items and all(i["ai_category"] == "other" and i["category"] == "other" for i in items),
+                            "the model's label wins over the keyword rules")
+            self.assertEqual(json.loads((out / "meta.json").read_text())["ai"]["ok"], True)
+            calls = len(model.calls)
+            def forbidden(url, token, payload):
+                raise AssertionError("an article was labelled twice")
+            with mock.patch.object(collect.ai, "post", forbidden):
+                collect.run(NOW, fetcher, out)                  # same articles: no call
+                collect.run(fetcher=fetcher, data_dir=out, offline=True)  # rebuild: no call
+            self.assertGreater(calls, 0)
+            self.assertEqual(json.loads((out / "items.json").read_text()), items)
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, self.ENV):
+            out = Path(tmp)
+            with mock.patch.object(collect.ai, "post", fake_model(fail_from=1)):
+                collect.run(NOW, fetcher, out)
+            items = json.loads((out / "items.json").read_text())
+            self.assertTrue(all("ai_category" not in i for i in items))
+            self.assertIn("incident", {i["category"] for i in items}, "keyword rules when the model fails")
+            meta = json.loads((out / "meta.json").read_text())
+            self.assertIn("AI labels failed", " ".join(collect.health_problems(meta, None, NOW)))
 
 
 if __name__ == "__main__":

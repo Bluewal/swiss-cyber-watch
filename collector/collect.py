@@ -29,6 +29,8 @@ import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import ai
+
 ROOT = Path(__file__).resolve().parent.parent
 COLLECTOR = ROOT / "collector"
 DATA = ROOT / "site" / "data"
@@ -331,6 +333,17 @@ def collect_feed(source: dict, rules: Rules, now: dt.datetime, fetcher=fetch) ->
         })
     health["kept"] = len(items)
     return items, health
+
+
+def set_labels(item: dict, source: dict, rules: "Rules") -> None:
+    """Category (the AI model's when it gave one, else the keyword rules) and Swiss flag.
+    Swiss outlets report foreign incidents too, but rarely: their incident and law-enforcement
+    stories count as Swiss-related even when the title names only the company."""
+    title = item["title"]
+    item["category"] = item.get("ai_category") or rules.category(title)
+    item["swiss"] = (source["kind"] == "official" or rules.is_swiss(title)
+                     or (source.get("local", False) and item["category"] in ("incident", "law")
+                         and not rules.is_foreign(title)))
 
 
 def merge(existing: list[dict], new: list[dict], now: dt.datetime) -> list[dict]:
@@ -1072,11 +1085,25 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
             continue
         if source["scope"] != "security" and not rules.is_cyber(item["title"]):
             continue
-        item["category"] = rules.category(item["title"])
-        item["swiss"] = (source["kind"] == "official" or rules.is_swiss(item["title"])
-                         or (source.get("local", False) and item["category"] in ("incident", "law")
-                             and not rules.is_foreign(item["title"])))
         existing.append(item)
+    # Categories: each article is labelled once by the AI model (collector/ai.py), timed runs only;
+    # the keyword rules for everything it has not labelled. A rebuild never calls the model.
+    stored = {i["id"]: i for i in existing}
+    fresh = []
+    for item in new_items:
+        if stored.get(item["id"], {}).get("ai_category"):
+            item["ai_category"] = stored[item["id"]]["ai_category"]
+        elif item["id"] not in stored:
+            fresh.append(item)
+    if offline:
+        ai_status = previous_meta.get("ai")
+    else:
+        ai_status = ai.label(fresh + existing)
+        print(f"[{'ok ' if ai_status['ok'] is not False else 'ERR'}] ai {ai_status['model']}: "
+              f"{ai_status['labelled']} labelled" + (f" - {ai_status['error']}" if ai_status["error"] else ""),
+              file=sys.stderr)
+    for item in existing + new_items:
+        set_labels(item, known[item["source"]], rules)
     corrections = load_json(COLLECTOR / "corrections.json", {})
     items = merge(apply_corrections(existing, corrections), apply_corrections(new_items, corrections), now)
     places_cfg = load_json(data_dir / "places.json", {})
@@ -1124,7 +1151,10 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
                                           "dashboard": SITE}, compact=True)
     if offline:  # the source statuses are those of the last real collection
         health = previous_meta.get("sources") or health
-    write_json(data_dir / "meta.json", {"generated": iso(now), "sources": health})
+    meta = {"generated": iso(now), "sources": health}
+    if ai_status:
+        meta["ai"] = ai_status
+    write_json(data_dir / "meta.json", meta)
     for name in FEEDS:
         (data_dir.parent / name).write_text(build_atom(items, name), encoding="utf-8")
 
@@ -1135,13 +1165,17 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
 
 def health_problems(meta: dict, radar: dict | None, now: dt.datetime) -> list[str]:
     """Partial failures that a successful run hides, for the healthchecks.io ping:
-    fewer than half of the news sources working, or Cloudflare Radar data older than 3 days
+    fewer than half of the news sources working, the AI labels failing (keywords used instead),
+    or Cloudflare Radar data older than 3 days
     (about a day of failures, since the last 2 days are fetched again on every run)."""
     problems = []
     feeds = [s for s in meta.get("sources", []) if s.get("kind") in ("press", "official")]
     working = sum(1 for s in feeds if s.get("ok"))
     if feeds and working * 2 < len(feeds):
         problems.append(f"only {working}/{len(feeds)} news sources working")
+    model = meta.get("ai") or {}
+    if model.get("ok") is False:
+        problems.append(f"AI labels failed ({model.get('error')}): keyword rules used instead")
     days = sorted((radar or {}).get("daily") or {})
     if days:
         age = (now.date() - dt.date.fromisoformat(days[-1])).days

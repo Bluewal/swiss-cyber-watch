@@ -8,7 +8,7 @@ Live at **https://swisscyberwat.ch** · made by [Lucien Pannatier](https://lucie
 
 - Reads RSS/Atom feeds from Swiss press, the federal administration and the Swiss security community ([`collector/sources.json`](collector/sources.json)).
 - Keeps items whose title matches cyber keywords in French, German or English ([`collector/keywords.json`](collector/keywords.json)).
-- Sorts them into incidents, law enforcement, advisories, policy and other, flags Swiss-related items, and groups near-identical headlines into one story.
+- Sorts them into incidents, law enforcement, advisories, policy and other with an AI model (see below), flags Swiss-related items, and groups near-identical headlines into one story.
 - Adds aggregate ransomware figures for Switzerland from [ransomware.live](https://www.ransomware.live).
 - Writes static JSON to `site/data/`, which a plain HTML page renders.
 
@@ -18,6 +18,16 @@ Live at **https://swisscyberwat.ch** · made by [Lucien Pannatier](https://lucie
 - **No ransomware victim names.** Leak-site posts are extortion tools and often wrong. The collector reduces them to counts by week, group and sector before writing anything, and refuses to write any other field. Named incidents appear only when the press or an official source reports them.
 - **No tracking.** No cookies, no analytics, no third-party scripts, fonts or images. A strict Content-Security-Policy is set in [`site/_headers`](site/_headers).
 - **Small attack surface.** Static site, Python standard library only, GitHub Actions pinned by commit SHA with minimal permissions.
+
+## Labels: AI model, keyword rules as fallback
+
+Each new article's **title** is labelled once by `gpt-oss-120b` on Cloudflare Workers AI ([`collector/ai.py`](collector/ai.py)): one call per collection, at most 60 titles, newest first. The answer is stored with the article (`ai_category` in `items.json`), so rebuilds never call the model and labels do not drift. Only public titles are sent; the model writes nothing that is shown.
+
+- **Fallback:** no token, quota reached, model retired or odd answer → the keyword rules ([`collector/keywords.json`](collector/keywords.json)) label the article, the run carries on, and the healthchecks.io ping reports the failure.
+- **Corrections:** [`collector/corrections.json`](collector/corrections.json) always wins.
+- **Cost:** within the Workers AI free allocation (10,000 Neurons a day); a few dozen titles a day use a small fraction of it.
+- **Choosing or changing the model:** run the manual workflow *AI shadow test* ([`tools/ai_eval.py`](tools/ai_eval.py)) with candidate models; it scores them on the reference titles of `tests/titles.json` and lists every disagreement with the keyword rules, changing nothing. On 2026-12-15, gpt-oss-120b made no false incident; Llama 4 Scout and GLM-4.7-Flash did. Then change `MODEL` in `collector/ai.py`.
+- **Secrets:** `CF_AI_TOKEN` (Cloudflare API token, *Workers AI* template) in the `cloudflare` environment; the account id is the `CLOUDFLARE_ACCOUNT_ID` variable.
 
 ## How it runs
 
