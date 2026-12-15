@@ -224,6 +224,18 @@
       "urls": [
         "https://api.lenouvelliste.ch/public-api/rss/all/?site=1&partner=false"
       ]
+    },
+    {
+      "id": "letemps-cyber",
+      "name": "Le Temps (Cyber)",
+      "kind": "press",
+      "lang": "fr",
+      "scope": "general",
+      "verified": true,
+      "local": false,
+      "urls": [
+        "https://www.letemps.ch/cyber.rss"
+      ]
     }
   ],
   "ransomware": {
