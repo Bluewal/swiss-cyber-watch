@@ -1,8 +1,8 @@
 {
  "windows": {
   "7": {
-   "items": 73,
-   "stories": 45,
+   "items": 74,
+   "stories": 46,
    "swiss_stories": 25,
    "incident_stories": 16,
    "official": 5,
@@ -11,12 +11,12 @@
     "law": 1,
     "advisory": 11,
     "policy": 5,
-    "other": 15
+    "other": 16
    }
   },
   "30": {
-   "items": 83,
-   "stories": 55,
+   "items": 84,
+   "stories": 56,
    "swiss_stories": 30,
    "incident_stories": 19,
    "official": 9,
@@ -25,12 +25,12 @@
     "law": 1,
     "advisory": 11,
     "policy": 7,
-    "other": 20
+    "other": 21
    }
   },
   "90": {
-   "items": 86,
-   "stories": 58,
+   "items": 87,
+   "stories": 59,
    "swiss_stories": 30,
    "incident_stories": 19,
    "official": 9,
@@ -39,7 +39,7 @@
     "law": 1,
     "advisory": 11,
     "policy": 7,
-    "other": 23
+    "other": 24
    }
   }
  },
@@ -492,7 +492,7 @@
   {
    "day": "2026-12-15",
    "incident": 0,
-   "other": 0
+   "other": 1
   }
  ],
  "ransomware": {
