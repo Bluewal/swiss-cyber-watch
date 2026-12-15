@@ -108,6 +108,21 @@ class RuleTests(unittest.TestCase):
         self.assertTrue(RULES.is_swiss("Mobiliar sperrt Kundenportal und App nach Cyberangriff"))
 
 
+class TitleCorpusTests(unittest.TestCase):
+    """tests/titles.json: real titles and the decision expected from the rules. A rule change that
+    brings back a known mistake fails here, with every wrong title listed."""
+
+    def test_titles(self):
+        corpus = json.loads((Path(__file__).parent / "titles.json").read_text(encoding="utf-8"))["titles"]
+        checks = {"cyber": RULES.is_cyber, "swiss": RULES.is_swiss, "foreign": RULES.is_foreign, "category": RULES.category}
+        wrong = []
+        for case in corpus:
+            for field, rule in checks.items():
+                if field in case and rule(case["title"]) != case[field]:
+                    wrong.append(f"{field}: expected {case[field]!r}, got {rule(case['title'])!r} for {case['title']!r}")
+        self.assertEqual(wrong, [], "\n" + "\n".join(wrong))
+
+
 class PipelineTests(unittest.TestCase):
     def test_feed_and_clusters(self):
         source = {"id": "t", "name": "Test", "kind": "press", "lang": "fr", "scope": "general", "urls": ["u"]}
