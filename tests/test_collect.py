@@ -387,6 +387,9 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual([k["cve"] for k in kev["items"]], ["CVE-2026-1111", "CVE-2026-2222"],
                          "last 90 days only, newest first; no future date, no malformed id")
         self.assertTrue(kev["items"][0]["ransomware"])
+        same_day = collect.kev_entries({"vulnerabilities": [row("CVE-2026-9999", "2026-12-14"),
+                                                            row("CVE-2026-1000", "2026-12-14", "Known")]}, now)
+        self.assertEqual([k["cve"] for k in same_day], ["CVE-2026-1000", "CVE-2026-9999"], "ransomware first on the same day")
         self.assertNotIn("notes", kev["items"][0])
         p = collect.build_periods([], {}, now, kev)
         self.assertEqual(p["7"]["kev"], {"added": 1, "ransomware": 1})

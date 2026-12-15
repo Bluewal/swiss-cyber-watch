@@ -528,7 +528,8 @@ def kev_entries(payload, now: dt.datetime) -> list[dict]:
         kept.append({"cve": cve, "added": added, "vendor": clip(row.get("vendorProject")),
                      "product": clip(row.get("product")), "name": clip(row.get("vulnerabilityName")),
                      "ransomware": str(row.get("knownRansomwareCampaignUse", "")).strip().lower() == "known"})
-    kept.sort(key=lambda r: (r["added"], r["cve"]), reverse=True)
+    # Newest first; on the same day, the ones CISA links to ransomware campaigns first.
+    kept.sort(key=lambda r: (r["added"], r["ransomware"], r["cve"]), reverse=True)
     return kept
 
 
