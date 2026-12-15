@@ -42,7 +42,7 @@ d.text((tx + w, cy + 4), "@", font=mono, fill=DIM)
 w2 = d.textlength("lucien@", font=mono)
 d.text((tx + w2, cy + 4), "blueteam", font=mono, fill=BLUE)
 w3 = d.textlength("lucien@blueteam", font=mono)
-d.text((tx + w3, cy + 4), ":~$ watch --country CH", font=mono, fill=FG)
+d.text((tx + w3, cy + 4), ":~$ watch -n 7200 cyber --country CH", font=mono, fill=FG)
 d.text((tx, cy + 44), "Swiss Cyber Watch", font=f("SpaceMono-Bold", 64), fill=FG)
 d.text((x0 + 50, cy + 150), "Swiss cyber news, reported incidents and official", font=f("JetBrainsMono-Regular", 28), fill=DIM)
 d.text((x0 + 50, cy + 190), "publications. Original titles, linked to the source.", font=f("JetBrainsMono-Regular", 28), fill=DIM)
@@ -58,7 +58,7 @@ for lamp, label, value in [(OK, "sources", "FR · DE · EN"), (BLUE, "updated", 
     d.text((x + 44, py + 10), label, font=lf, fill=DIM)
     d.text((x + 44 + wl + 12, py + 10), value, font=vf, fill=FG)
     x += wbox + 14
-d.text((W - 70 - d.textlength("watch.lucienpannatier.ch", font=f("JetBrainsMono-Bold", 24)), H - 62), "watch.lucienpannatier.ch",
+d.text((W - 70 - d.textlength("swisscyberwat.ch", font=f("JetBrainsMono-Bold", 24)), H - 62), "swisscyberwat.ch",
        font=f("JetBrainsMono-Bold", 24), fill=BLUE)
 im.save("site/og.png")
 print("saved")

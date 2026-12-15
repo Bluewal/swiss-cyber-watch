@@ -2,7 +2,7 @@
 
 Swiss cyber news, incidents and official publications, collected every two hours. Original titles, links to the sources.
 
-Live at **https://watch.lucienpannatier.ch** · made by [Lucien Pannatier](https://lucienpannatier.ch)
+Live at **https://swisscyberwat.ch** · made by [Lucien Pannatier](https://lucienpannatier.ch)
 
 ## What it does
 
@@ -30,7 +30,7 @@ GitHub Actions (every 2 h) ──► collector/collect.py ──► site/data/*.
 
 The Cloudflare Pages project is **not** connected to this repository: the workflow uploads the `site` folder itself, and only when the data changed (or on a manual run, or when the page code changes). So data commits trigger no Git build, and the account's monthly build quota stays free for other sites.
 
-`site/feed.xml` is an Atom feed of the latest 50 Swiss-related stories (one entry per story, linking to the original article), at https://watch.lucienpannatier.ch/feed.xml.
+`site/feed.xml` is an Atom feed of the latest 50 Swiss-related stories (one entry per story, linking to the original article), at https://swisscyberwat.ch/feed.xml.
 
 `site/data/latest.json` holds the five most recent Swiss stories for the widget on [lucienpannatier.ch](https://lucienpannatier.ch). It is the only file served with a CORS header, for that origin only.
 
@@ -47,7 +47,7 @@ python3 -m http.server -d site 8000     # open http://localhost:8000
 1. **Cloudflare API token**: My Profile → API Tokens → Create Token → Custom token, with the single permission *Account → Cloudflare Pages → Edit*, limited to your account. Optionally restrict it to GitHub's IP ranges and give it an expiry date.
 2. **GitHub environment**: Settings → Environments → New environment `cloudflare`. Deployment branches: `main` only. Add the secret `CLOUDFLARE_API_TOKEN` and the variable `CLOUDFLARE_ACCOUNT_ID`.
 3. **First deploy**: Actions → *Collect and deploy* → Run workflow. It creates the Pages project `swiss-cyber-watch` if needed.
-4. **Domain**: in Cloudflare, Workers & Pages → `swiss-cyber-watch` → Custom domains → `watch.lucienpannatier.ch`.
+4. **Domain**: in Cloudflare, Workers & Pages → `swiss-cyber-watch` → Custom domains → `swisscyberwat.ch`. The former address, `watch.lucienpannatier.ch`, redirects to it (a Cloudflare redirect rule on the lucienpannatier.ch zone).
 
 Wrangler is pinned in the workflow (`WRANGLER_VERSION`); the checkout action is pinned by commit SHA.
 

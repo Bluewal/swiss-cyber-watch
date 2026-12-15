@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 COLLECTOR = ROOT / "collector"
 DATA = ROOT / "site" / "data"
 
-USER_AGENT = "swiss-cyber-watch/1.0 (+https://watch.lucienpannatier.ch; RSS reader)"
+USER_AGENT = "swiss-cyber-watch/1.0 (+https://swisscyberwat.ch; RSS reader)"
 TIMEOUT = 20
 MAX_BYTES = 5 * 1024 * 1024
 KEEP_DAYS = 120
@@ -900,7 +900,8 @@ def build_summary(items: list[dict], stats: dict, places_cfg: dict, now: dt.date
 
 
 FEED_COUNT = 50
-SITE = "https://watch.lucienpannatier.ch"
+SITE = "https://swisscyberwat.ch"
+FEED_ID_BASE = "https://watch.lucienpannatier.ch"  # never change: identifies the feeds to readers
 LANG_RANK = {"fr": 0, "en": 1, "de": 2}  # headline shown for a story: French, then English, then German
 
 
@@ -942,6 +943,8 @@ def build_atom(items: list[dict], name: str = "feed.xml") -> str:
             summary += f" · {len(group)} articles"
         entries.append(
             "  <entry>\n"
+            # Entry ids keep the first domain on purpose: a feed reader that saw an entry must
+            # recognise it, so changing them would show every story again.
             f"    <id>tag:watch.lucienpannatier.ch,2026:{escape(cluster)}</id>\n"
             f"    <title>{escape(lead['title'])}</title>\n"
             f"    <link rel=\"alternate\" href={quoteattr(lead['link'])}/>\n"
@@ -952,7 +955,8 @@ def build_atom(items: list[dict], name: str = "feed.xml") -> str:
     # Feed date = newest story in it, not the run time, so an unchanged run leaves the file unchanged.
     newest = [g[0]["published"] for g in list(stories.values())[:FEED_COUNT]]
     updated = max(newest) if newest else "2026-12-14T00:00:00Z"
-    feed_id = f"{SITE}/" if name == "feed.xml" else f"{SITE}/{name}"
+    # Feed ids keep the first domain, like the entry ids: feed readers must see the same feed.
+    feed_id = f"{FEED_ID_BASE}/" if name == "feed.xml" else f"{FEED_ID_BASE}/{name}"
     return ("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n"
             "<feed xmlns=\"http://www.w3.org/2005/Atom\" xml:lang=\"en\">\n"
             f"  <title>{escape(title)}</title>\n"
@@ -1117,7 +1121,7 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     # No timestamp here on purpose: an unchanged file means no commit and no Pages build.
     write_json(data_dir / "latest.json", {"items": build_latest(items),
                                           "summary": build_summary(items, stats, places_cfg, now),
-                                          "dashboard": "https://watch.lucienpannatier.ch"}, compact=True)
+                                          "dashboard": SITE}, compact=True)
     if offline:  # the source statuses are those of the last real collection
         health = previous_meta.get("sources") or health
     write_json(data_dir / "meta.json", {"generated": iso(now), "sources": health})
