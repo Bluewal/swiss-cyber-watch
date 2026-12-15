@@ -786,11 +786,22 @@ PERIODS = (7, 30, 90)
 
 
 def place_patterns(places_cfg: dict) -> list[tuple[dict, re.Pattern]]:
+    """One pattern per place, matched on whole words of the folded title. A word is matched exactly,
+    except where places.json ends it with "*", which allows any letters after it: "rhatisch* bahn"
+    matches "Rhätische Bahn" and "Rhätischen Bahn". Opt-in, word by word, because a general rule
+    would be wrong: "zug" must not match "im Zuge"."""
     patterns = []
     for place in places_cfg.get("places", []):
-        words = "|".join(re.escape(fold(w)) for w in place["words"])
+        words = "|".join(re.escape(fold(w)).replace(r"\*", "[a-z]*") for w in place["words"])
         patterns.append((place, re.compile(f"(^|[^a-z])({words})([^a-z]|$)")))
     return patterns
+
+
+def places_in(title: str, patterns) -> list[str]:
+    """The places a title names, in places.json order. The only place matcher: the collector stores
+    the result on each item, and the page only reads it."""
+    text = fold(title)
+    return [place["name"] for place, rx in patterns if rx.search(text)]
 
 
 def period_figures(items: list[dict], patterns, now: dt.datetime, days: int) -> dict:
@@ -814,9 +825,10 @@ def period_figures(items: list[dict], patterns, now: dt.datetime, days: int) -> 
                                         -parse_iso(newest(groups[cid])).timestamp()))
     places = {}
     for cid, group in groups.items():
-        text = fold(" ".join(i["title"] for i in group))
-        for place, rx in patterns:
-            if not rx.search(text):
+        # A story is in every place one of its articles names.
+        named = {p for i in group for p in (i["places"] if "places" in i else places_in(i["title"], patterns))}
+        for place, _ in patterns:
+            if place["name"] not in named:
                 continue
             row = places.setdefault(place["name"], {"name": place["name"], "stories": 0, "incidents": 0,
                                                     "last": cid, "newest": newest(group)})
@@ -1063,6 +1075,10 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
         existing.append(item)
     corrections = load_json(COLLECTOR / "corrections.json", {})
     items = merge(apply_corrections(existing, corrections), apply_corrections(new_items, corrections), now)
+    places_cfg = load_json(data_dir / "places.json", {})
+    patterns = place_patterns(places_cfg)
+    for item in items:  # recomputed on every run, so a change to places.json applies to stored items too
+        item["places"] = places_in(item["title"], patterns)
     stats = build_stats(items, now)
     stats["ransomware"] = ransomware
     # Feeds only list their latest items, so days before the first run are incomplete.
@@ -1070,7 +1086,17 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     first_seen = min((i["first_seen"] for i in items if i.get("first_seen")), default=iso(now))
     stats["collection_start"] = min(filter(None, [previous_start, first_seen]))
     # Every period figure is counted here once; the page and the homepage section only display them.
-    stats["periods"] = build_periods(items, load_json(data_dir / "places.json", {}), now, kev)
+    stats["periods"] = build_periods(items, places_cfg, now, kev)
+    # Incidents of the last 30 days that no place name or head office matched: candidates for
+    # places.json. In the run log only; the dashboard simply leaves them off the map.
+    by_cluster: dict[str, list[dict]] = {}
+    for item in items:
+        if item["swiss"]:
+            by_cluster.setdefault(item["cluster"], []).append(item)
+    for cid in stats["periods"]["30"]["incident_stories"]:
+        group = by_cluster.get(cid, [])
+        if group and not any(i["places"] for i in group):
+            print(f"[info] incident with no place: {lead_item(group)['title']}", file=sys.stderr)
 
     write_json(data_dir / "items.json", items)
     write_json(data_dir / "stats.json", stats)
@@ -1082,7 +1108,6 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     if radar:
         write_json(radar_path, radar)
     # No timestamp here on purpose: an unchanged file means no commit and no Pages build.
-    places_cfg = load_json(data_dir / "places.json", {})
     write_json(data_dir / "latest.json", {"items": build_latest(items),
                                           "summary": build_summary(items, stats, places_cfg, now),
                                           "dashboard": "https://watch.lucienpannatier.ch"}, compact=True)

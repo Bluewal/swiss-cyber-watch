@@ -163,18 +163,19 @@ function clusters(items) {
 // Rough outline of Switzerland (lon, lat), enough for a dot-matrix map.
 let CH_OUTLINE = [];
 
-// Places and the words that name them (lower case, no accents). Organisations count at their
+// Places on the map (name, position). Which stories are in which place is decided by the collector; organisations count at their
 // head office (Bedag -> Bern, Abacus -> St. Gallen...), which the page says in its legend.
 let PLACES = [];
 
 const fold = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-let PLACE_RE = [];
 function setPlaces(data) {
   CH_OUTLINE = (data && data.outline) || [];
-  PLACES = ((data && data.places) || []).map((p) => [p.name, p.lon, p.lat, p.words]);
-  PLACE_RE = PLACES.map(([name, , , words]) =>
-    [name, new RegExp(`(^|[^a-z])(${words.map((w) => fold(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})([^a-z]|$)`)]);
+  PLACES = ((data && data.places) || []).map((p) => [p.name, p.lon, p.lat]);
 }
+
+// The places a story is in: those its articles name. The collector matches them (one matcher, in
+// collect.py) and stores them on each item; the page never matches titles itself.
+const storyPlaces = (c) => new Set(c.items.flatMap((i) => i.places || []));
 
 function placeCounts(period) {
   const F = figures();
@@ -192,9 +193,7 @@ function placeCounts(period) {
   const counts = new Map();
   // Swiss-related stories only, grouped from their Swiss-related articles: the same counting as the key figures.
   for (const c of clusters(period.filter((i) => i.swiss))) {
-    const text = fold(c.items.map((i) => i.title).join(" "));
-    for (const [name, re] of PLACE_RE) {
-      if (!re.test(text)) continue;
+    for (const name of storyPlaces(c)) {
       const row = counts.get(name) || { stories: 0, incidents: 0, last: null };
       row.stories++;
       if (c.latest.category === "incident") row.incidents++;
@@ -211,8 +210,7 @@ function placeCounts(period) {
 const placeSlug = (name) => fold(name).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 function clusterInPlace(c, name) {
-  const entry = PLACE_RE.find(([n]) => n === name);
-  return entry ? entry[1].test(fold(c.items.map((i) => i.title).join(" "))) : false;
+  return storyPlaces(c).has(name);
 }
 
 // Click on a city (map or list): show its stories in the feed. Shareable as #place-<name>.

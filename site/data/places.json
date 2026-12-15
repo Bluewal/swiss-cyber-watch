@@ -1,5 +1,5 @@
 {
- "_comment": "Shared by the dashboard map and the collector's summary for lucienpannatier.ch. Words are lower case without accents; an organisation counts at its head office.",
+ "_comment": "Shared by the dashboard map and the collector's summary for lucienpannatier.ch. Words are lower case without accents and match whole words; a word ending in * also matches longer forms (rhatisch* bahn: Rhätische or Rhätischen Bahn). An organisation counts at its head office. The collector does all the matching and stores the places on each item.",
  "outline": [
   [
    5.96,
@@ -450,7 +450,7 @@
     "graubunden",
     "grisons",
     "bundner",
-    "rhatische bahn",
+    "rhatisch* bahn",
     "rhb"
    ]
   },
