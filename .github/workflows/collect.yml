@@ -9,6 +9,8 @@ on:
     paths:
       - "site/**"
       - "!site/data/**"
+      # A change to the collector (counting, grouping, keywords) rebuilds the data offline at once.
+      - "collector/**"
 
 permissions: {}
 
