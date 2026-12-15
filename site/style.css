@@ -298,6 +298,10 @@ main { padding-bottom: 40px; }
 .feed { list-style: none; margin: 0; padding: 0; }
 .feed li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; padding: 11px 4px; border-top: 1px solid var(--border); animation: fadein .35s ease both; }
 @keyframes fadein { from { opacity: 0; transform: translateY(4px); } }
+.feed li.old { animation: none; }
+/* After the first render (body.calm), updates do not replay the opening animations. */
+.calm .map .px, .calm .chart rect.bar, .calm .bars li i { animation: none; }
+.calm .spark path.line { animation: none; stroke-dashoffset: 0; }
 .feed li:first-child { border-top: 0; }
 .feed .title a { color: var(--fg-strong); }
 .feed .title a:hover { color: var(--blue); }
