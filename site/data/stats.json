@@ -1,7 +1,7 @@
 {
  "windows": {
   "7": {
-   "items": 74,
+   "items": 76,
    "stories": 45,
    "swiss_stories": 25,
    "incident_stories": 16,
@@ -11,11 +11,11 @@
     "law": 1,
     "advisory": 11,
     "policy": 5,
-    "other": 13
+    "other": 14
    }
   },
   "30": {
-   "items": 84,
+   "items": 86,
    "stories": 55,
    "swiss_stories": 30,
    "incident_stories": 19,
@@ -25,11 +25,11 @@
     "law": 1,
     "advisory": 11,
     "policy": 7,
-    "other": 18
+    "other": 19
    }
   },
   "90": {
-   "items": 87,
+   "items": 89,
    "stories": 58,
    "swiss_stories": 30,
    "incident_stories": 19,
@@ -39,7 +39,7 @@
     "law": 1,
     "advisory": 11,
     "policy": 7,
-    "other": 21
+    "other": 22
    }
   }
  },
@@ -496,7 +496,7 @@
   }
  ],
  "ransomware": {
-  "last30": 40,
+  "last30": 39,
   "ytd": 134,
   "year": 2026,
   "top_group_30d": {
@@ -653,18 +653,18 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-15T08:17:09Z",
+  "generated": "2026-12-15T10:17:10Z",
   "7": {
    "stories": 25,
    "incidents": 11,
    "official": 5,
    "incident_stories": [
     "18894337c68c6cf5",
+    "e049037578a11bf8",
     "37fdf2312734b68c",
     "aaacfde5be407f1a",
     "6354878cc46cfeb8",
     "a245b41b9055b89f",
-    "e049037578a11bf8",
     "18906140e1a1a90b",
     "0f5f1dfc2b1e0b64",
     "c65f00274c351e21",
@@ -740,11 +740,11 @@
    "official": 9,
    "incident_stories": [
     "18894337c68c6cf5",
+    "e049037578a11bf8",
     "37fdf2312734b68c",
     "aaacfde5be407f1a",
     "6354878cc46cfeb8",
     "a245b41b9055b89f",
-    "e049037578a11bf8",
     "18906140e1a1a90b",
     "0f5f1dfc2b1e0b64",
     "c65f00274c351e21",
@@ -821,11 +821,11 @@
    "official": 9,
    "incident_stories": [
     "18894337c68c6cf5",
+    "e049037578a11bf8",
     "37fdf2312734b68c",
     "aaacfde5be407f1a",
     "6354878cc46cfeb8",
     "a245b41b9055b89f",
-    "e049037578a11bf8",
     "18906140e1a1a90b",
     "0f5f1dfc2b1e0b64",
     "c65f00274c351e21",

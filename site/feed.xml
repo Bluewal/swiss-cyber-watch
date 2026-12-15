@@ -5,8 +5,16 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://watch.lucienpannatier.ch/"/>
   <link rel="self" href="https://watch.lucienpannatier.ch/feed.xml"/>
-  <updated>2026-12-14T19:09:10Z</updated>
+  <updated>2026-12-15T09:20:49Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:e049037578a11bf8</id>
+    <title>Swica à son tour victime d'une cyberattaque</title>
+    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/swica-a-son-tour-victime-dune-cyberattaque/"/>
+    <updated>2026-12-15T09:20:49Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT, LFM · 4 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:2ebd07458067264b</id>
     <title>Cybercriminalité : opération internationale contre le groupe « AKIRA » avec une participation déterminante de la Suisse</title>
@@ -14,14 +22,6 @@
     <updated>2026-12-14T15:59:13Z</updated>
     <category term="other"/>
     <summary>Other · SRF News, 20 Minuten, Swiss Federal Administration · 3 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:e049037578a11bf8</id>
-    <title>Swica à son tour victime d'une cyberattaque</title>
-    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/swica-a-son-tour-victime-dune-cyberattaque/"/>
-    <updated>2026-12-14T14:57:03Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Inside IT, LFM · 2 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:87c5429624186df0</id>

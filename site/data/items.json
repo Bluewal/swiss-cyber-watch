@@ -1,5 +1,33 @@
 [
  {
+  "id": "82ddc87ab96e1242",
+  "title": "Swica meldet IT-Sicherheitsvorfall",
+  "link": "https://www.swisscybersecurity.net/news/2026-12-15/swica-meldet-it-sicherheitsvorfall",
+  "source": "swisscybersecurity",
+  "source_name": "Swisscybersecurity.net",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-15T09:20:49Z",
+  "category": "other",
+  "swiss": true,
+  "first_seen": "2026-12-15T10:17:10Z",
+  "cluster": "e049037578a11bf8"
+ },
+ {
+  "id": "d5df788ca5c45140",
+  "title": "Swica meldet IT-Sicherheitsvorfall",
+  "link": "https://www.netzwoche.ch/news/2026-12-15/swica-meldet-it-sicherheitsvorfall",
+  "source": "netzwoche",
+  "source_name": "Netzwoche",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-15T08:42:37Z",
+  "category": "other",
+  "swiss": true,
+  "first_seen": "2026-12-15T10:17:10Z",
+  "cluster": "e049037578a11bf8"
+ },
+ {
   "id": "87d3f507058a0dd6",
   "title": "Explosion in Munitionsfabrik – Rüstungsexperte: «Es zeigt die Vulnerabilität unserer Versorgung»",
   "link": "https://www.srf.ch/news/international/explosion-in-munitionsfabrik-ruestungsexperte-es-zeigt-die-vulnerabilitaet-unserer-versorgung",
@@ -841,7 +869,7 @@
  },
  {
   "id": "a9b58d90e4d94b7a",
-  "title": "Update: Nestlé bestätigt Datenabfluss",
+  "title": "Update: Ransomware-Gruppe veröffentlicht mutmassliche Nestlé-Daten",
   "link": "https://www.swisscybersecurity.net/news/2026-12-08/cyberkriminelle-nehmen-nestle-ins-visier",
   "source": "swisscybersecurity",
   "source_name": "Swisscybersecurity.net",
@@ -869,7 +897,7 @@
  },
  {
   "id": "a245b41b9055b89f",
-  "title": "Update: Nestlé bestätigt Datenabfluss",
+  "title": "Update: Ransomware-Gruppe veröffentlicht mutmassliche Nestlé-Daten",
   "link": "https://www.netzwoche.ch/news/2026-12-08/cyberkriminelle-nehmen-nestle-ins-visier",
   "source": "netzwoche",
   "source_name": "Netzwoche",
