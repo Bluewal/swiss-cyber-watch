@@ -1,45 +1,45 @@
 {
  "windows": {
   "7": {
-   "items": 85,
-   "stories": 49,
-   "swiss_stories": 28,
+   "items": 86,
+   "stories": 50,
+   "swiss_stories": 29,
    "incident_stories": 16,
    "official": 5,
    "by_category": {
     "incident": 16,
-    "law": 3,
-    "advisory": 12,
-    "policy": 7,
-    "other": 14
+    "law": 4,
+    "advisory": 13,
+    "policy": 8,
+    "other": 12
    }
   },
   "30": {
-   "items": 99,
-   "stories": 60,
-   "swiss_stories": 34,
-   "incident_stories": 19,
+   "items": 100,
+   "stories": 61,
+   "swiss_stories": 35,
+   "incident_stories": 18,
    "official": 9,
    "by_category": {
-    "incident": 19,
-    "law": 3,
-    "advisory": 12,
+    "incident": 18,
+    "law": 4,
+    "advisory": 15,
     "policy": 9,
-    "other": 21
+    "other": 19
    }
   },
   "90": {
-   "items": 102,
-   "stories": 63,
-   "swiss_stories": 34,
-   "incident_stories": 19,
+   "items": 103,
+   "stories": 64,
+   "swiss_stories": 35,
+   "incident_stories": 18,
    "official": 9,
    "by_category": {
-    "incident": 19,
-    "law": 3,
-    "advisory": 12,
+    "incident": 18,
+    "law": 4,
+    "advisory": 15,
     "policy": 9,
-    "other": 24
+    "other": 22
    }
   }
  },
@@ -492,7 +492,7 @@
   {
    "day": "2026-12-15",
    "incident": 1,
-   "other": 2
+   "other": 3
   }
  ],
  "ransomware": {
@@ -653,9 +653,9 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-15T19:49:25Z",
+  "generated": "2026-12-15T20:17:11Z",
   "7": {
-   "stories": 28,
+   "stories": 29,
    "incidents": 12,
    "official": 5,
    "incident_stories": [
@@ -681,18 +681,18 @@
      "newest": "2026-12-11T16:29:21Z"
     },
     {
+     "name": "Vevey",
+     "stories": 3,
+     "incidents": 1,
+     "last": "603a1f9d11f4cabf",
+     "newest": "2026-12-15T19:57:00Z"
+    },
+    {
      "name": "St. Gallen",
      "stories": 2,
      "incidents": 2,
      "last": "18894337c68c6cf5",
      "newest": "2026-12-14T12:06:59Z"
-    },
-    {
-     "name": "Vevey",
-     "stories": 2,
-     "incidents": 1,
-     "last": "c25c3394778a51ae",
-     "newest": "2026-12-11T15:38:31Z"
     },
     {
      "name": "Zurich",
@@ -750,7 +750,7 @@
    }
   },
   "30": {
-   "stories": 34,
+   "stories": 35,
    "incidents": 12,
    "official": 9,
    "incident_stories": [
@@ -776,18 +776,18 @@
      "newest": "2026-12-11T16:29:21Z"
     },
     {
+     "name": "Vevey",
+     "stories": 3,
+     "incidents": 0,
+     "last": "603a1f9d11f4cabf",
+     "newest": "2026-12-15T19:57:00Z"
+    },
+    {
      "name": "St. Gallen",
      "stories": 2,
      "incidents": 2,
      "last": "18894337c68c6cf5",
      "newest": "2026-12-14T12:06:59Z"
-    },
-    {
-     "name": "Vevey",
-     "stories": 2,
-     "incidents": 0,
-     "last": "c25c3394778a51ae",
-     "newest": "2026-12-11T15:38:31Z"
     },
     {
      "name": "Zurich",
@@ -845,7 +845,7 @@
    }
   },
   "90": {
-   "stories": 34,
+   "stories": 35,
    "incidents": 12,
    "official": 9,
    "incident_stories": [
@@ -871,18 +871,18 @@
      "newest": "2026-12-11T16:29:21Z"
     },
     {
+     "name": "Vevey",
+     "stories": 3,
+     "incidents": 0,
+     "last": "603a1f9d11f4cabf",
+     "newest": "2026-12-15T19:57:00Z"
+    },
+    {
      "name": "St. Gallen",
      "stories": 2,
      "incidents": 2,
      "last": "18894337c68c6cf5",
      "newest": "2026-12-14T12:06:59Z"
-    },
-    {
-     "name": "Vevey",
-     "stories": 2,
-     "incidents": 0,
-     "last": "c25c3394778a51ae",
-     "newest": "2026-12-11T15:38:31Z"
     },
     {
      "name": "Zurich",

@@ -5,8 +5,16 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-15T17:44:25Z</updated>
+  <updated>2026-12-15T19:57:00Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:603a1f9d11f4cabf</id>
+    <title>Le piratage de Nestlé prend une nouvelle dimension avec les premières actions en justice aux Etats-Unis</title>
+    <link rel="alternate" href="https://www.letemps.ch/cyber/cybersecurite/le-piratage-de-nestle-prend-une-nouvelle-dimension-avec-les-premieres-actions-en-justice-aux-etats-unis"/>
+    <updated>2026-12-15T19:57:00Z</updated>
+    <category term="law"/>
+    <summary>Law enforcement · Le Temps (Cyber)</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:4ecc4ad31fa5579b</id>
     <title>Zunehmender Einsatz von KI – Bund verzeichnet im November Rekord bei den Cyberangriffen</title>
@@ -180,8 +188,8 @@
     <title>Renforcer la protection des données et garantir la reconnaissance à l’étranger du niveau de protection suisse</title>
     <link rel="alternate" href="https://www.admin.ch/fr/newnsb/8FPsG5rqN371"/>
     <updated>2026-12-11T00:00:00Z</updated>
-    <category term="other"/>
-    <summary>Other · Swiss Federal Administration</summary>
+    <category term="policy"/>
+    <summary>Policy · Swiss Federal Administration</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:32abf5d39b92b8e1</id>
@@ -260,16 +268,16 @@
     <title>L’OFCS met à la disposition des organisations deux nouvelles méthodes pour renforcer la cyberrésilience</title>
     <link rel="alternate" href="https://www.admin.ch/fr/newnsb/cjWYnPBtLxvd"/>
     <updated>2026-12-03T00:00:00Z</updated>
-    <category term="other"/>
-    <summary>Other · Swiss Federal Administration</summary>
+    <category term="advisory"/>
+    <summary>Advisory · Swiss Federal Administration</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:dc1456a880415221</id>
     <title>Le commandement Cyber de l’Armée suisse reçoit un prix spécial</title>
     <link rel="alternate" href="https://www.admin.ch/fr/newnsb/xBkUgP5WF7RB"/>
     <updated>2026-11-20T00:00:00Z</updated>
-    <category term="policy"/>
-    <summary>Policy · Swiss Federal Administration</summary>
+    <category term="other"/>
+    <summary>Other · Swiss Federal Administration</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:f91d7aa831923c31</id>
