@@ -34,14 +34,18 @@ d.ellipse([mx - 20, my - 20, mx + 20, my + 20], outline=(72, 132, 210), width=5)
 d.pieslice([mx - 34, my - 34, mx + 34, my + 34], 270, 325, fill=(38, 72, 120))
 d.ellipse([mx - 6, my - 6, mx + 6, my + 6], fill=BLUE)
 d.ellipse([mx + 14, my - 26, mx + 30, my - 10], fill=CRIT)
-mono = f("JetBrainsMono-Regular", 26)
 tx = cx + 10 * px + 34
-d.text((tx, cy + 4), "lucien", font=mono, fill=OK)
-w = d.textlength("lucien", font=mono)
+# The prompt line shrinks to fit inside the window.
+size = 26
+while size > 14 and ImageDraw.Draw(im).textlength("blueteam@swisscyberwat.ch:~$ watch -n 7200 cyber --country CH", font=f("JetBrainsMono-Regular", size)) > x1 - 40 - tx:
+    size -= 1
+mono = f("JetBrainsMono-Regular", size)
+d.text((tx, cy + 4), "blueteam", font=mono, fill=OK)
+w = d.textlength("blueteam", font=mono)
 d.text((tx + w, cy + 4), "@", font=mono, fill=DIM)
-w2 = d.textlength("lucien@", font=mono)
-d.text((tx + w2, cy + 4), "blueteam", font=mono, fill=BLUE)
-w3 = d.textlength("lucien@blueteam", font=mono)
+w2 = d.textlength("blueteam@", font=mono)
+d.text((tx + w2, cy + 4), "swisscyberwat.ch", font=mono, fill=BLUE)
+w3 = d.textlength("blueteam@swisscyberwat.ch", font=mono)
 d.text((tx + w3, cy + 4), ":~$ watch -n 7200 cyber --country CH", font=mono, fill=FG)
 d.text((tx, cy + 44), "Swiss Cyber Watch", font=f("SpaceMono-Bold", 64), fill=FG)
 d.text((x0 + 50, cy + 150), "Swiss cyber news, reported incidents and official", font=f("JetBrainsMono-Regular", 28), fill=DIM)
