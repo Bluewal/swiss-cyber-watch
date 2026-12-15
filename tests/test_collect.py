@@ -108,6 +108,31 @@ class RuleTests(unittest.TestCase):
         self.assertTrue(RULES.is_swiss("Mobiliar sperrt Kundenportal und App nach Cyberangriff"))
 
 
+class ClusterTests(unittest.TestCase):
+    def test_generic_noun_does_not_merge_two_events(self):
+        # Seen 14.12.2026: 'Cybervorfall' linked Swica and Abacus into one story.
+        def it(i, title, hour):
+            return {"id": f"g{i}", "title": title, "published": f"2026-12-14T{hour:02d}:00:00Z"}
+        items = [it(1, "Abacus-Systeme nach Cybervorfall stabilisiert", 12), it(2, "Swica meldet Cybervorfall", 14),
+                 it(3, "Swica à son tour victime d'une cyberattaque", 15)]
+        collect.assign_clusters(items)
+        self.assertNotEqual(items[0]["cluster"], items[1]["cluster"])
+        self.assertEqual(items[1]["cluster"], items[2]["cluster"], "same name, same event")
+
+    def test_swiss_is_not_a_name(self):
+        # Seen 15.12.2026: two unrelated English headlines starting with 'Swiss' became one story.
+        items = [{"id": "s1", "title": "Swiss energy firms join forces to tackle cyber threats", "published": "2026-12-12T10:00:00Z"},
+                 {"id": "s2", "title": "Swiss Foreign Minister Cassis among alleged cyber-attack victims", "published": "2026-12-13T10:00:00Z"}]
+        collect.assign_clusters(items)
+        self.assertNotEqual(items[0]["cluster"], items[1]["cluster"])
+
+    def test_hyphenated_name_joins_its_story(self):
+        items = [{"id": "a1", "title": "Cyberangriff trifft Abacus (Update)", "published": "2026-12-10T10:00:00Z"},
+                 {"id": "a2", "title": "Abacus-Systeme nach Cybervorfall stabilisiert", "published": "2026-12-12T12:00:00Z"}]
+        collect.assign_clusters(items)
+        self.assertEqual(items[0]["cluster"], items[1]["cluster"])
+
+
 class TitleCorpusTests(unittest.TestCase):
     """tests/titles.json: real titles and the decision expected from the rules. A rule change that
     brings back a known mistake fails here, with every wrong title listed."""
