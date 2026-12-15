@@ -4,42 +4,42 @@
    "items": 83,
    "stories": 48,
    "swiss_stories": 27,
-   "incident_stories": 18,
+   "incident_stories": 16,
    "official": 5,
    "by_category": {
-    "incident": 18,
-    "law": 1,
-    "advisory": 11,
-    "policy": 5,
-    "other": 15
+    "incident": 16,
+    "law": 3,
+    "advisory": 9,
+    "policy": 6,
+    "other": 18
    }
   },
   "30": {
    "items": 95,
    "stories": 59,
    "swiss_stories": 33,
-   "incident_stories": 21,
+   "incident_stories": 19,
    "official": 9,
    "by_category": {
-    "incident": 21,
-    "law": 1,
-    "advisory": 11,
-    "policy": 7,
-    "other": 21
+    "incident": 19,
+    "law": 3,
+    "advisory": 9,
+    "policy": 8,
+    "other": 24
    }
   },
   "90": {
    "items": 98,
    "stories": 62,
    "swiss_stories": 33,
-   "incident_stories": 21,
+   "incident_stories": 19,
    "official": 9,
    "by_category": {
-    "incident": 21,
-    "law": 1,
-    "advisory": 11,
-    "policy": 7,
-    "other": 24
+    "incident": 19,
+    "law": 3,
+    "advisory": 9,
+    "policy": 8,
+    "other": 27
    }
   }
  },
@@ -653,7 +653,7 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-15T18:17:09Z",
+  "generated": "2026-12-15T18:40:21Z",
   "7": {
    "stories": 27,
    "incidents": 12,
@@ -745,7 +745,7 @@
     }
    ],
    "kev": {
-    "added": 11,
+    "added": 13,
     "ransomware": 1
    }
   },
@@ -841,7 +841,7 @@
     }
    ],
    "kev": {
-    "added": 45,
+    "added": 47,
     "ransomware": 2
    }
   },
@@ -937,7 +937,7 @@
     }
    ],
    "kev": {
-    "added": 113,
+    "added": 115,
     "ransomware": 2
    }
   }

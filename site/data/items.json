@@ -12,7 +12,8 @@
   "swiss": true,
   "first_seen": "2026-12-15T18:17:09Z",
   "cluster": "4ecc4ad31fa5579b",
-  "places": []
+  "places": [],
+  "ai_category": "other"
  },
  {
   "id": "4ecc4ad31fa5579b",
@@ -27,7 +28,8 @@
   "swiss": true,
   "first_seen": "2026-12-15T16:17:15Z",
   "cluster": "4ecc4ad31fa5579b",
-  "places": []
+  "places": [],
+  "ai_category": "other"
  },
  {
   "id": "b89b333e4f1f443e",
@@ -42,7 +44,8 @@
   "swiss": true,
   "first_seen": "2026-12-15T16:17:15Z",
   "cluster": "b89b333e4f1f443e",
-  "places": []
+  "places": [],
+  "ai_category": "incident"
  },
  {
   "id": "61ab1cf4e8b4a10e",
@@ -57,7 +60,8 @@
   "swiss": true,
   "first_seen": "2026-12-15T16:17:15Z",
   "cluster": "2ebd07458067264b",
-  "places": []
+  "places": [],
+  "ai_category": "law"
  },
  {
   "id": "25011d0ac55f4f66",
@@ -72,7 +76,8 @@
   "swiss": false,
   "first_seen": "2026-12-15T16:17:15Z",
   "cluster": "2ebd07458067264b",
-  "places": []
+  "places": [],
+  "ai_category": "other"
  },
  {
   "id": "14657b25d502c6fc",
@@ -87,7 +92,8 @@
   "swiss": true,
   "first_seen": "2026-12-15T12:17:12Z",
   "cluster": "2ebd07458067264b",
-  "places": []
+  "places": [],
+  "ai_category": "law"
  },
  {
   "id": "c5dc4713eac9af38",
@@ -102,7 +108,8 @@
   "swiss": true,
   "first_seen": "2026-12-15T12:17:12Z",
   "cluster": "2ebd07458067264b",
-  "places": []
+  "places": [],
+  "ai_category": "law"
  },
  {
   "id": "634bae013d6902b9",
@@ -117,7 +124,8 @@
   "swiss": false,
   "first_seen": "2026-12-15T12:17:12Z",
   "cluster": "634bae013d6902b9",
-  "places": []
+  "places": [],
+  "ai_category": "incident"
  },
  {
   "id": "552ba42371c39142",
@@ -132,7 +140,8 @@
   "swiss": true,
   "first_seen": "2026-12-15T16:17:15Z",
   "cluster": "552ba42371c39142",
-  "places": []
+  "places": [],
+  "ai_category": "advisory"
  },
  {
   "id": "82ddc87ab96e1242",
@@ -149,7 +158,8 @@
   "cluster": "e049037578a11bf8",
   "places": [
    "Winterthur"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "d5df788ca5c45140",
@@ -166,7 +176,8 @@
   "cluster": "e049037578a11bf8",
   "places": [
    "Winterthur"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "87d3f507058a0dd6",
@@ -177,11 +188,12 @@
   "kind": "press",
   "lang": "de",
   "published": "2026-12-14T19:09:10Z",
-  "category": "advisory",
+  "category": "other",
   "swiss": false,
   "first_seen": "2026-12-14T19:29:20Z",
   "cluster": "87d3f507058a0dd6",
-  "places": []
+  "places": [],
+  "ai_category": "other"
  },
  {
   "id": "c15918ffd7f2d2af",
@@ -196,7 +208,8 @@
   "swiss": false,
   "first_seen": "2026-12-14T19:29:20Z",
   "cluster": "c15918ffd7f2d2af",
-  "places": []
+  "places": [],
+  "ai_category": "law"
  },
  {
   "id": "3ff003533a41b140",
@@ -207,11 +220,12 @@
   "kind": "press",
   "lang": "fr",
   "published": "2026-12-14T16:26:54Z",
-  "category": "other",
+  "category": "law",
   "swiss": false,
   "first_seen": "2026-12-14T18:17:11Z",
   "cluster": "3ff003533a41b140",
-  "places": []
+  "places": [],
+  "ai_category": "law"
  },
  {
   "id": "ab36906a346986a2",
@@ -222,11 +236,12 @@
   "kind": "press",
   "lang": "fr",
   "published": "2026-12-14T16:20:50Z",
-  "category": "incident",
+  "category": "other",
   "swiss": false,
   "first_seen": "2026-12-14T18:17:11Z",
   "cluster": "38accbcce61a5b31",
-  "places": []
+  "places": [],
+  "ai_category": "other"
  },
  {
   "id": "3031296a465dd707",
@@ -237,11 +252,12 @@
   "kind": "press",
   "lang": "de",
   "published": "2026-12-14T15:59:13Z",
-  "category": "other",
+  "category": "law",
   "swiss": true,
   "first_seen": "2026-12-14T16:17:12Z",
   "cluster": "2ebd07458067264b",
-  "places": []
+  "places": [],
+  "ai_category": "law"
  },
  {
   "id": "557bb1b9c59793c6",
@@ -258,7 +274,8 @@
   "cluster": "e049037578a11bf8",
   "places": [
    "Winterthur"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "6ef10db3266062e5",
@@ -269,11 +286,12 @@
   "kind": "press",
   "lang": "de",
   "published": "2026-12-14T14:56:04Z",
-  "category": "incident",
+  "category": "law",
   "swiss": true,
   "first_seen": "2026-12-14T15:17:00Z",
   "cluster": "2ebd07458067264b",
-  "places": []
+  "places": [],
+  "ai_category": "law"
  },
  {
   "id": "e049037578a11bf8",
@@ -290,7 +308,8 @@
   "cluster": "e049037578a11bf8",
   "places": [
    "Winterthur"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "eb7f099567829cc9",
@@ -301,11 +320,12 @@
   "kind": "press",
   "lang": "de",
   "published": "2026-12-14T13:27:20Z",
-  "category": "advisory",
+  "category": "other",
   "swiss": false,
   "first_seen": "2026-12-14T18:17:11Z",
   "cluster": "13a35ed774e3f7cc",
-  "places": []
+  "places": [],
+  "ai_category": "other"
  },
  {
   "id": "70391ebf5c019097",
@@ -320,7 +340,8 @@
   "swiss": true,
   "first_seen": "2026-12-15T07:01:26Z",
   "cluster": "87c5429624186df0",
-  "places": []
+  "places": [],
+  "ai_category": "policy"
  },
  {
   "id": "2f69a697cc412b1c",
@@ -337,7 +358,8 @@
   "cluster": "18894337c68c6cf5",
   "places": [
    "St. Gallen"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "1e638c77d688e7e3",
@@ -352,7 +374,8 @@
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "89d08ba6464dec0f",
-  "places": []
+  "places": [],
+  "ai_category": "policy"
  },
  {
   "id": "204ff78bc597094e",
@@ -369,7 +392,8 @@
   "cluster": "204ff78bc597094e",
   "places": [
    "Zurich"
-  ]
+  ],
+  "ai_category": "other"
  },
  {
   "id": "07a8a38f32b9be81",
@@ -384,7 +408,8 @@
   "swiss": false,
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "212f8ad9019b87ff",
-  "places": []
+  "places": [],
+  "ai_category": "advisory"
  },
  {
   "id": "16fa0fe17f7a1c07",
@@ -399,7 +424,8 @@
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "87c5429624186df0",
-  "places": []
+  "places": [],
+  "ai_category": "policy"
  },
  {
   "id": "89d08ba6464dec0f",
@@ -414,7 +440,8 @@
   "swiss": true,
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "89d08ba6464dec0f",
-  "places": []
+  "places": [],
+  "ai_category": "policy"
  },
  {
   "id": "1e74896ea6e4ebe9",
@@ -429,7 +456,8 @@
   "swiss": true,
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "1e74896ea6e4ebe9",
-  "places": []
+  "places": [],
+  "ai_category": "policy"
  },
  {
   "id": "aead28d53b7b312f",
@@ -444,7 +472,8 @@
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "87c5429624186df0",
-  "places": []
+  "places": [],
+  "ai_category": "policy"
  },
  {
   "id": "212f8ad9019b87ff",
@@ -459,7 +488,8 @@
   "swiss": false,
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "212f8ad9019b87ff",
-  "places": []
+  "places": [],
+  "ai_category": "advisory"
  },
  {
   "id": "87c5429624186df0",
@@ -474,7 +504,8 @@
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "87c5429624186df0",
-  "places": []
+  "places": [],
+  "ai_category": "policy"
  },
  {
   "id": "0f5f1dfc2b1e0b64",
@@ -491,7 +522,8 @@
   "cluster": "0f5f1dfc2b1e0b64",
   "places": [
    "St. Gallen"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "38accbcce61a5b31",
@@ -506,7 +538,8 @@
   "swiss": false,
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "38accbcce61a5b31",
-  "places": []
+  "places": [],
+  "ai_category": "incident"
  },
  {
   "id": "13a35ed774e3f7cc",
@@ -521,7 +554,8 @@
   "swiss": false,
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "13a35ed774e3f7cc",
-  "places": []
+  "places": [],
+  "ai_category": "advisory"
  },
  {
   "id": "6ec875ef6d9a268b",
@@ -536,7 +570,8 @@
   "swiss": false,
   "first_seen": "2026-12-14T12:36:49Z",
   "cluster": "6ec875ef6d9a268b",
-  "places": []
+  "places": [],
+  "ai_category": "other"
  },
  {
   "id": "f0a2f522f4c7fbd4",
@@ -547,11 +582,12 @@
   "kind": "press",
   "lang": "fr",
   "published": "2026-12-14T05:02:57Z",
-  "category": "advisory",
+  "category": "other",
   "swiss": false,
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "f0a2f522f4c7fbd4",
-  "places": []
+  "places": [],
+  "ai_category": "other"
  },
  {
   "id": "2ebd07458067264b",
@@ -566,7 +602,8 @@
   "swiss": true,
   "first_seen": "2026-12-14T14:10:36Z",
   "cluster": "2ebd07458067264b",
-  "places": []
+  "places": [],
+  "ai_category": "law"
  },
  {
   "id": "86be1be3730b91e9",
@@ -581,7 +618,8 @@
   "swiss": false,
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "86be1be3730b91e9",
-  "places": []
+  "places": [],
+  "ai_category": "incident"
  },
  {
   "id": "614b6cba1b8a91f7",
@@ -596,7 +634,8 @@
   "swiss": false,
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "614b6cba1b8a91f7",
-  "places": []
+  "places": [],
+  "ai_category": "other"
  },
  {
   "id": "5eda45e681719b53",
@@ -607,11 +646,12 @@
   "kind": "press",
   "lang": "en",
   "published": "2026-12-12T11:35:47Z",
-  "category": "other",
+  "category": "policy",
   "swiss": true,
   "first_seen": "2026-12-14T12:05:46Z",
   "cluster": "5eda45e681719b53",
-  "places": []
+  "places": [],
+  "ai_category": "policy"
  },
  {
   "id": "c65f00274c351e21",
@@ -626,7 +666,8 @@
   "swiss": true,
   "first_seen": "2026-12-14T12:09:13Z",
   "cluster": "c65f00274c351e21",
-  "places": []
+  "places": [],
+  "ai_category": "incident"
  },
  {
   "id": "6e9998b0d516b7a1",
@@ -641,7 +682,8 @@
   "swiss": false,
   "first_seen": "2026-12-14T12:22:24Z",
   "cluster": "6e9998b0d516b7a1",
-  "places": []
+  "places": [],
+  "ai_category": "incident"
  },
  {
   "id": "5d03a83ef47f3833",
@@ -656,7 +698,8 @@
   "swiss": false,
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "5d03a83ef47f3833",
-  "places": []
+  "places": [],
+  "ai_category": "advisory"
  },
  {
   "id": "2b72860c2cdbff90",
@@ -667,11 +710,12 @@
   "kind": "press",
   "lang": "fr",
   "published": "2026-12-11T23:51:11Z",
-  "category": "incident",
+  "category": "other",
   "swiss": false,
   "first_seen": "2026-12-14T12:36:49Z",
   "cluster": "2b72860c2cdbff90",
-  "places": []
+  "places": [],
+  "ai_category": "other"
  },
  {
   "id": "3a968ed29c961295",
@@ -688,7 +732,8 @@
   "cluster": "37fdf2312734b68c",
   "places": [
    "Bern"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "14046abfb50a005b",
@@ -703,7 +748,8 @@
   "swiss": false,
   "first_seen": "2026-12-14T12:36:49Z",
   "cluster": "14046abfb50a005b",
-  "places": []
+  "places": [],
+  "ai_category": "advisory"
  },
  {
   "id": "c25c3394778a51ae",
@@ -723,7 +769,8 @@
    "Basel",
    "Zurich",
    "Vevey"
-  ]
+  ],
+  "ai_category": "other"
  },
  {
   "id": "ea6f196ecc340e7b",
@@ -740,7 +787,8 @@
   "cluster": "37fdf2312734b68c",
   "places": [
    "Bern"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "d05a184bbf09de05",
@@ -757,7 +805,8 @@
   "cluster": "aaacfde5be407f1a",
   "places": [
    "Bern"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "c38a56b6c4f3d2c9",
@@ -774,7 +823,8 @@
   "cluster": "aaacfde5be407f1a",
   "places": [
    "Bern"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "ac411abcb766970f",
@@ -791,7 +841,8 @@
   "cluster": "aaacfde5be407f1a",
   "places": [
    "Bern"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "aaacfde5be407f1a",
@@ -808,7 +859,8 @@
   "cluster": "aaacfde5be407f1a",
   "places": [
    "Bern"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "855bf530dac6d303",
@@ -825,7 +877,8 @@
   "cluster": "37fdf2312734b68c",
   "places": [
    "Bern"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "37fdf2312734b68c",
@@ -842,7 +895,8 @@
   "cluster": "37fdf2312734b68c",
   "places": [
    "Bern"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "a388be8750fc5b35",
@@ -859,7 +913,8 @@
   "cluster": "18906140e1a1a90b",
   "places": [
    "Chur"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "6fd38ef8d620430f",
@@ -876,7 +931,8 @@
   "cluster": "6354878cc46cfeb8",
   "places": [
    "Glarus"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "c88f338d8994a08b",
@@ -893,7 +949,8 @@
   "cluster": "18894337c68c6cf5",
   "places": [
    "St. Gallen"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "18906140e1a1a90b",
@@ -910,7 +967,8 @@
   "cluster": "18906140e1a1a90b",
   "places": [
    "Chur"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "25d530fcf2bd7cfc",
@@ -927,7 +985,8 @@
   "cluster": "6354878cc46cfeb8",
   "places": [
    "Glarus"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "29d0b3b98917bfca",
@@ -944,7 +1003,8 @@
   "cluster": "18894337c68c6cf5",
   "places": [
    "St. Gallen"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "7f5e9a897dde7062",

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T18:17:09Z",
+ "generated": "2026-12-15T18:40:21Z",
  "sources": [
   {
    "id": "admin-ch",
@@ -217,8 +217,8 @@
    "verified": true,
    "ok": true,
    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-   "entries": 1826,
-   "kept": 116,
+   "entries": 1828,
+   "kept": 118,
    "error": null
   },
   {
@@ -232,5 +232,11 @@
    "kept": 0,
    "error": null
   }
- ]
+ ],
+ "ai": {
+  "model": "@cf/openai/gpt-oss-120b",
+  "ok": true,
+  "error": null,
+  "labelled": 60
+ }
 }

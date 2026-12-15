@@ -1,6 +1,22 @@
 {
  "items": [
   {
+   "cve": "CVE-2026-142119",
+   "added": "2026-12-15",
+   "vendor": "ONLYOFFICE",
+   "product": "Workspace",
+   "name": "ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability",
+   "ransomware": false
+  },
+  {
+   "cve": "CVE-2026-123903",
+   "added": "2026-12-15",
+   "vendor": "Broadcom",
+   "product": "VMware vCenter Server",
+   "name": "Broadcom VMware vCenter Server Improper Authentication Vulnerability",
+   "ransomware": false
+  },
+  {
    "cve": "CVE-2026-140097",
    "added": "2026-12-11",
    "vendor": "Vite",
