@@ -215,6 +215,25 @@
    "title": "Abacus-Systeme nach Cybervorfall stabilisiert",
    "cyber": true,
    "swiss": true
+  },
+  {
+   "title": "Bacs verzeichnet Rekord bei Meldungen zu Cyberangriffen",
+   "cyber": true,
+   "category": "other"
+  },
+  {
+   "title": "L'OFCS enregistre un nombre record de signalements de cyberattaques",
+   "cyber": true,
+   "category": "other"
+  },
+  {
+   "title": "Kantone nehmen nach Cyberangriff Fischerei- und Jagdverwaltung vom Netz",
+   "cyber": true,
+   "category": "incident"
+  },
+  {
+   "title": "Record ransomware attack hits Swiss hospital",
+   "category": "incident"
   }
  ]
 }
