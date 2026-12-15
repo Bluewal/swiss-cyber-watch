@@ -1093,10 +1093,17 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     for item in items:
         if item["swiss"]:
             by_cluster.setdefault(item["cluster"], []).append(item)
+    unplaced = []
     for cid in stats["periods"]["30"]["incident_stories"]:
         group = by_cluster.get(cid, [])
         if group and not any(i["places"] for i in group):
-            print(f"[info] incident with no place: {lead_item(group)['title']}", file=sys.stderr)
+            lead = lead_item(group)
+            print(f"[info] incident with no place: {lead['title']}", file=sys.stderr)
+            unplaced.append({"ids": sorted(i["id"] for i in group), "title": lead["title"],
+                             "link": lead["link"], "source": lead["source_name"]})
+    # The workflow turns them into GitHub issues (tools/unplaced_issues.py); not a site file.
+    if os.environ.get("UNPLACED_OUT"):
+        Path(os.environ["UNPLACED_OUT"]).write_text(json.dumps(unplaced, ensure_ascii=False), encoding="utf-8")
 
     write_json(data_dir / "items.json", items)
     write_json(data_dir / "stats.json", stats)

@@ -400,6 +400,33 @@ class PipelineTests(unittest.TestCase):
         self.assertFalse(health["ok"])
         self.assertEqual(kept, kev, "the last data is kept when the source is down")
 
+    def test_unplaced_issues_open_once(self):
+        import importlib.util, os
+        spec = importlib.util.spec_from_file_location("unplaced", collect.ROOT / "tools" / "unplaced_issues.py")
+        mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+        created, existing = [], [{"body": "old\n<!-- ids: a1 b2 -->\n"}]
+        def fake_gh(*args):
+            if args[:2] == ("issue", "list"):
+                return json.dumps(existing)
+            if args[:2] == ("issue", "create"):
+                created.append(args)
+            return "ok"
+        mod.gh = fake_gh
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "u.json"
+            path.write_text(json.dumps([
+                {"ids": ["b2", "c3"], "title": "Already reported", "link": "https://x/1", "source": "S"},
+                {"ids": ["d4"], "title": "New one", "link": "https://x/2", "source": "S"},
+                {"ids": ["d4"], "title": "New one again", "link": "https://x/2", "source": "S"},
+            ]), encoding="utf-8")
+            os.environ["UNPLACED_OUT"] = str(path)
+            try:
+                mod.main()
+            finally:
+                del os.environ["UNPLACED_OUT"]
+        self.assertEqual(len(created), 1)
+        self.assertIn("<!-- ids: d4 -->", created[0][created[0].index("--body") + 1])
+
     def test_place_matching(self):
         cfg = json.loads((collect.ROOT / "site" / "data" / "places.json").read_text(encoding="utf-8"))
         patterns = collect.place_patterns(cfg)
