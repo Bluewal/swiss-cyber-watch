@@ -1,0 +1,40 @@
+name: AI shadow test
+
+# Manual only. Labels the stored articles with AI models and compares with the keyword rules.
+# Changes nothing: no commit, no deploy. The report is in the run summary and as an artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: Workers AI models, comma-separated
+        default: "@cf/openai/gpt-oss-120b,@cf/zai-org/glm-4.7-flash,@cf/qwen/qwen3-30b-a3b-fp8"
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: cloudflare
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Label with each model and compare
+        env:
+          CF_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+          MODELS: ${{ inputs.models }}
+          REPORT_MD: ${{ runner.temp }}/report.md
+          REPORT_JSON: ${{ runner.temp }}/answers.json
+        run: |
+          if [ -z "$CF_AI_TOKEN" ] || [ -z "$CF_ACCOUNT_ID" ]; then
+            echo "::error::CF_AI_TOKEN secret or CLOUDFLARE_ACCOUNT_ID variable missing."; exit 1
+          fi
+          python3 tools/ai_eval.py
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: ai-eval
+          path: ${{ runner.temp }}/*.json
+          if-no-files-found: ignore
