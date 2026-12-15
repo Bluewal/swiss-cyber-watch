@@ -5,15 +5,39 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-15T11:53:34Z</updated>
+  <updated>2026-12-15T15:09:12Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:4ecc4ad31fa5579b</id>
+    <title>Bacs verzeichnet Rekord bei Meldungen zu Cyberangriffen</title>
+    <link rel="alternate" href="https://www.inside-it.ch/bacs-verzeichnet-rekord-bei-meldungen-zu-cyberangriffen-20261215"/>
+    <updated>2026-12-15T15:09:12Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Inside IT</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:b89b333e4f1f443e</id>
+    <title>Kantone nehmen nach Cyberangriff Fischerei- und Jagdverwaltung vom Netz</title>
+    <link rel="alternate" href="https://www.inside-it.ch/kantone-nehmen-nach-cyberangriff-fischerei-und-jagdverwaltung-vom-netz-20261215"/>
+    <updated>2026-12-15T14:35:47Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Inside IT</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:2ebd07458067264b</id>
     <title>Cybercriminalité : opération internationale contre le groupe « AKIRA » avec une participation déterminante de la Suisse</title>
     <link rel="alternate" href="https://www.admin.ch/fr/newnsb/vnIhx6VzSTtZ"/>
-    <updated>2026-12-15T11:53:34Z</updated>
+    <updated>2026-12-15T14:25:53Z</updated>
     <category term="other"/>
-    <summary>Other · Swisscybersecurity.net, Netzwoche, SRF News, 20 Minuten, Swiss Federal Administration · 5 articles</summary>
+    <summary>Other · NZZ Technologie, Swisscybersecurity.net, Netzwoche, SRF News, 20 Minuten, Swiss Federal Administration · 6 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:552ba42371c39142</id>
+    <title>Les fournisseurs d'énergie suisses unissent leurs forces contre les cybermenaces</title>
+    <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-15/les-fournisseurs-denergie-suisses-unissent-leurs-forces-contre-les-cybermenaces"/>
+    <updated>2026-12-15T10:26:25Z</updated>
+    <category term="other"/>
+    <summary>Other · ICTjournal (news)</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:e049037578a11bf8</id>

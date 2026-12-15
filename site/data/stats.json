@@ -1,45 +1,45 @@
 {
  "windows": {
   "7": {
-   "items": 79,
-   "stories": 46,
-   "swiss_stories": 25,
-   "incident_stories": 17,
+   "items": 83,
+   "stories": 49,
+   "swiss_stories": 28,
+   "incident_stories": 19,
    "official": 5,
    "by_category": {
-    "incident": 17,
+    "incident": 19,
     "law": 1,
     "advisory": 11,
     "policy": 5,
-    "other": 14
+    "other": 15
    }
   },
   "30": {
-   "items": 89,
-   "stories": 56,
-   "swiss_stories": 30,
-   "incident_stories": 20,
+   "items": 94,
+   "stories": 59,
+   "swiss_stories": 33,
+   "incident_stories": 22,
    "official": 9,
    "by_category": {
-    "incident": 20,
+    "incident": 22,
     "law": 1,
     "advisory": 11,
     "policy": 7,
-    "other": 19
+    "other": 20
    }
   },
   "90": {
-   "items": 92,
-   "stories": 59,
-   "swiss_stories": 30,
-   "incident_stories": 20,
+   "items": 97,
+   "stories": 62,
+   "swiss_stories": 33,
+   "incident_stories": 22,
    "official": 9,
    "by_category": {
-    "incident": 20,
+    "incident": 22,
     "law": 1,
     "advisory": 11,
     "policy": 7,
-    "other": 22
+    "other": 23
    }
   }
  },
@@ -491,8 +491,8 @@
   },
   {
    "day": "2026-12-15",
-   "incident": 0,
-   "other": 0
+   "incident": 2,
+   "other": 1
   }
  ],
  "ransomware": {
@@ -653,10 +653,10 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-15T14:17:09Z",
+  "generated": "2026-12-15T16:17:15Z",
   "7": {
-   "stories": 25,
-   "incidents": 11,
+   "stories": 28,
+   "incidents": 13,
    "official": 5,
    "incident_stories": [
     "18894337c68c6cf5",
@@ -666,6 +666,8 @@
     "6354878cc46cfeb8",
     "a245b41b9055b89f",
     "18906140e1a1a90b",
+    "4ecc4ad31fa5579b",
+    "b89b333e4f1f443e",
     "0f5f1dfc2b1e0b64",
     "c65f00274c351e21",
     "60b5bb6d5b156684",
@@ -749,8 +751,8 @@
    }
   },
   "30": {
-   "stories": 30,
-   "incidents": 12,
+   "stories": 33,
+   "incidents": 14,
    "official": 9,
    "incident_stories": [
     "18894337c68c6cf5",
@@ -760,6 +762,8 @@
     "6354878cc46cfeb8",
     "a245b41b9055b89f",
     "18906140e1a1a90b",
+    "4ecc4ad31fa5579b",
+    "b89b333e4f1f443e",
     "0f5f1dfc2b1e0b64",
     "c65f00274c351e21",
     "60b5bb6d5b156684",
@@ -844,8 +848,8 @@
    }
   },
   "90": {
-   "stories": 30,
-   "incidents": 12,
+   "stories": 33,
+   "incidents": 14,
    "official": 9,
    "incident_stories": [
     "18894337c68c6cf5",
@@ -855,6 +859,8 @@
     "6354878cc46cfeb8",
     "a245b41b9055b89f",
     "18906140e1a1a90b",
+    "4ecc4ad31fa5579b",
+    "b89b333e4f1f443e",
     "0f5f1dfc2b1e0b64",
     "c65f00274c351e21",
     "60b5bb6d5b156684",
