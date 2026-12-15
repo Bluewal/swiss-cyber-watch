@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T07:16:36Z",
+ "generated": "2026-12-15T07:31:30Z",
  "sources": [
   {
    "id": "admin-ch",
@@ -140,7 +140,7 @@
    "verified": true,
    "ok": true,
    "url": "https://www.swissinfo.ch/eng/sitemap-news.xml",
-   "entries": 22,
+   "entries": 23,
    "kept": 0,
    "error": null
   },

@@ -651,5 +651,238 @@
   ],
   "attribution": "https://ransomware.live/"
  },
- "collection_start": "2026-12-14T11:46:54Z"
+ "collection_start": "2026-12-14T11:46:54Z",
+ "periods": {
+  "generated": "2026-12-15T07:31:30Z",
+  "7": {
+   "stories": 25,
+   "incidents": 11,
+   "official": 5,
+   "incident_stories": [
+    "18894337c68c6cf5",
+    "37fdf2312734b68c",
+    "aaacfde5be407f1a",
+    "6354878cc46cfeb8",
+    "a245b41b9055b89f",
+    "e049037578a11bf8",
+    "18906140e1a1a90b",
+    "0f5f1dfc2b1e0b64",
+    "c65f00274c351e21",
+    "60b5bb6d5b156684",
+    "7d79eb46e7c5af1c"
+   ],
+   "places": [
+    {
+     "name": "Bern",
+     "stories": 4,
+     "incidents": 3,
+     "last": "37fdf2312734b68c",
+     "newest": "2026-12-11T16:29:21Z"
+    },
+    {
+     "name": "St. Gallen",
+     "stories": 2,
+     "incidents": 2,
+     "last": "18894337c68c6cf5",
+     "newest": "2026-12-14T12:06:59Z"
+    },
+    {
+     "name": "Vevey",
+     "stories": 2,
+     "incidents": 1,
+     "last": "c25c3394778a51ae",
+     "newest": "2026-12-11T15:38:31Z"
+    },
+    {
+     "name": "Zurich",
+     "stories": 2,
+     "incidents": 0,
+     "last": "204ff78bc597094e",
+     "newest": "2026-12-14T11:40:19Z"
+    },
+    {
+     "name": "Basel",
+     "stories": 1,
+     "incidents": 0,
+     "last": "c25c3394778a51ae",
+     "newest": "2026-12-11T15:38:31Z"
+    },
+    {
+     "name": "Geneva",
+     "stories": 1,
+     "incidents": 1,
+     "last": "7d79eb46e7c5af1c",
+     "newest": "2026-12-09T10:19:34Z"
+    },
+    {
+     "name": "Glarus",
+     "stories": 1,
+     "incidents": 1,
+     "last": "6354878cc46cfeb8",
+     "newest": "2026-12-11T09:36:43Z"
+    },
+    {
+     "name": "Neuchâtel",
+     "stories": 1,
+     "incidents": 0,
+     "last": "b17c1ac28b3b4847",
+     "newest": "2026-12-10T16:39:19Z"
+    }
+   ]
+  },
+  "30": {
+   "stories": 30,
+   "incidents": 12,
+   "official": 9,
+   "incident_stories": [
+    "18894337c68c6cf5",
+    "37fdf2312734b68c",
+    "aaacfde5be407f1a",
+    "6354878cc46cfeb8",
+    "a245b41b9055b89f",
+    "e049037578a11bf8",
+    "18906140e1a1a90b",
+    "0f5f1dfc2b1e0b64",
+    "c65f00274c351e21",
+    "60b5bb6d5b156684",
+    "7d79eb46e7c5af1c",
+    "f91d7aa831923c31"
+   ],
+   "places": [
+    {
+     "name": "Bern",
+     "stories": 5,
+     "incidents": 4,
+     "last": "37fdf2312734b68c",
+     "newest": "2026-12-11T16:29:21Z"
+    },
+    {
+     "name": "St. Gallen",
+     "stories": 2,
+     "incidents": 2,
+     "last": "18894337c68c6cf5",
+     "newest": "2026-12-14T12:06:59Z"
+    },
+    {
+     "name": "Vevey",
+     "stories": 2,
+     "incidents": 1,
+     "last": "c25c3394778a51ae",
+     "newest": "2026-12-11T15:38:31Z"
+    },
+    {
+     "name": "Zurich",
+     "stories": 2,
+     "incidents": 0,
+     "last": "204ff78bc597094e",
+     "newest": "2026-12-14T11:40:19Z"
+    },
+    {
+     "name": "Basel",
+     "stories": 1,
+     "incidents": 0,
+     "last": "c25c3394778a51ae",
+     "newest": "2026-12-11T15:38:31Z"
+    },
+    {
+     "name": "Geneva",
+     "stories": 1,
+     "incidents": 1,
+     "last": "7d79eb46e7c5af1c",
+     "newest": "2026-12-09T10:19:34Z"
+    },
+    {
+     "name": "Glarus",
+     "stories": 1,
+     "incidents": 1,
+     "last": "6354878cc46cfeb8",
+     "newest": "2026-12-11T09:36:43Z"
+    },
+    {
+     "name": "Neuchâtel",
+     "stories": 1,
+     "incidents": 0,
+     "last": "b17c1ac28b3b4847",
+     "newest": "2026-12-10T16:39:19Z"
+    }
+   ]
+  },
+  "90": {
+   "stories": 30,
+   "incidents": 12,
+   "official": 9,
+   "incident_stories": [
+    "18894337c68c6cf5",
+    "37fdf2312734b68c",
+    "aaacfde5be407f1a",
+    "6354878cc46cfeb8",
+    "a245b41b9055b89f",
+    "e049037578a11bf8",
+    "18906140e1a1a90b",
+    "0f5f1dfc2b1e0b64",
+    "c65f00274c351e21",
+    "60b5bb6d5b156684",
+    "7d79eb46e7c5af1c",
+    "f91d7aa831923c31"
+   ],
+   "places": [
+    {
+     "name": "Bern",
+     "stories": 5,
+     "incidents": 4,
+     "last": "37fdf2312734b68c",
+     "newest": "2026-12-11T16:29:21Z"
+    },
+    {
+     "name": "St. Gallen",
+     "stories": 2,
+     "incidents": 2,
+     "last": "18894337c68c6cf5",
+     "newest": "2026-12-14T12:06:59Z"
+    },
+    {
+     "name": "Vevey",
+     "stories": 2,
+     "incidents": 1,
+     "last": "c25c3394778a51ae",
+     "newest": "2026-12-11T15:38:31Z"
+    },
+    {
+     "name": "Zurich",
+     "stories": 2,
+     "incidents": 0,
+     "last": "204ff78bc597094e",
+     "newest": "2026-12-14T11:40:19Z"
+    },
+    {
+     "name": "Basel",
+     "stories": 1,
+     "incidents": 0,
+     "last": "c25c3394778a51ae",
+     "newest": "2026-12-11T15:38:31Z"
+    },
+    {
+     "name": "Geneva",
+     "stories": 1,
+     "incidents": 1,
+     "last": "7d79eb46e7c5af1c",
+     "newest": "2026-12-09T10:19:34Z"
+    },
+    {
+     "name": "Glarus",
+     "stories": 1,
+     "incidents": 1,
+     "last": "6354878cc46cfeb8",
+     "newest": "2026-12-11T09:36:43Z"
+    },
+    {
+     "name": "Neuchâtel",
+     "stories": 1,
+     "incidents": 0,
+     "last": "b17c1ac28b3b4847",
+     "newest": "2026-12-10T16:39:19Z"
+    }
+   ]
+  }
+ }
 }
