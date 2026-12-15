@@ -146,6 +146,8 @@ class Rules:
             return [re.compile(p) for p in patterns]
 
         self.cyber = compile_all(raw["cyber"])
+        exclude = raw.get("cyber_exclude", [])
+        self.cyber_exclude = re.compile("|".join(f"(?:{p})" for p in exclude)) if exclude else None
         self.swiss = compile_all(raw["swiss"])
         self.foreign = compile_all(raw.get("foreign", []))
         self.not_incident = compile_all(raw.get("not_incident", []))
@@ -158,7 +160,11 @@ class Rules:
         return any(p.search(text) for p in patterns)
 
     def is_cyber(self, text: str) -> bool:
-        return self._any(self.cyber, fold(text))
+        folded = fold(text)
+        if self.cyber_exclude:
+            # 'Tesla Cybercab' is not cyber; 'Cyberangriff auf Tesla, Cybercab-Daten gestohlen' still is.
+            folded = self.cyber_exclude.sub(" ", folded)
+        return self._any(self.cyber, folded)
 
     def is_swiss(self, text: str) -> bool:
         return self._any(self.swiss, fold(text))
