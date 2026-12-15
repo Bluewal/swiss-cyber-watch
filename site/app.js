@@ -59,6 +59,32 @@ function ago(iso) {
   return d === 1 ? "yesterday" : `${d} days ago`;
 }
 
+// The collection schedule: the clock Worker (swiss-cyber-watch-cron) starts a run at minute 17 of every
+// even UTC hour ("17 */2 * * *"), and the site is live about 3 minutes later. If that cron changes, change
+// these too.
+const RUN_EVERY_H = 2, RUN_MINUTE = 17, DEPLOY_MIN = 3;
+
+// When the next collection should be on the site: the first scheduled run after the last one, plus the
+// deploy time. Null once that time is well past (a run was skipped or failed): then the page announces
+// nothing, and the stale status takes over if it lasts.
+function nextUpdate(generatedIso, now = Date.now()) {
+  const gen = Date.parse(generatedIso);
+  const slot = new Date(gen);
+  slot.setUTCHours(slot.getUTCHours() - (slot.getUTCHours() % RUN_EVERY_H), RUN_MINUTE, 0, 0);
+  while (slot.getTime() <= gen) slot.setUTCHours(slot.getUTCHours() + RUN_EVERY_H);
+  const due = slot.getTime() + DEPLOY_MIN * 60e3;
+  if (now - due > 20 * 60e3) return null;
+  return due;
+}
+
+function nextLabel(due, now = Date.now()) {
+  if (due === null) return "";
+  const min = Math.ceil((due - now) / 60e3);
+  if (min <= 0) return " · next: any minute";
+  if (min < 60) return ` · next in ${min} min`;
+  return ` · next in ${Math.floor(min / 60)} h ${String(min % 60).padStart(2, "0")}`;
+}
+
 function shortDate(iso) {
   return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 }
@@ -407,6 +433,7 @@ function renderStatus() {
   lamp.className = "st " + (stale || ok < total ? "warn" : "ok");
   $("p-sources").textContent = `${ok}/${total} up`;
   $("p-updated").textContent = ago(META.generated);
+  $("p-next").textContent = nextLabel(nextUpdate(META.generated));
 }
 
 function boot() {

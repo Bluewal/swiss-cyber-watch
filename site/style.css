@@ -118,6 +118,7 @@ main { padding-bottom: 40px; }
 .svc .st.warn { background: var(--warn); box-shadow: 0 0 8px var(--warn); }
 .svc .lbl { color: var(--fg-dim); }
 .svc .val { color: var(--fg-strong); }
+.svc .val .next { color: var(--fg-dim); }
 .js .statusbar .svc { opacity: 0; transform: translateY(4px); transition: opacity .35s ease, transform .35s ease; }
 .js .statusbar.boot .svc { opacity: 1; transform: none; }
 .js .statusbar .svc.i1 { transition-delay: 180ms; }
