@@ -67,7 +67,7 @@
   "category": "other",
   "swiss": true,
   "first_seen": "2026-12-14T16:17:12Z",
-  "cluster": "6ef10db3266062e5"
+  "cluster": "2ebd07458067264b"
  },
  {
   "id": "557bb1b9c59793c6",
@@ -78,8 +78,8 @@
   "kind": "press",
   "lang": "de",
   "published": "2026-12-14T14:57:03Z",
-  "category": "other",
-  "swiss": false,
+  "category": "incident",
+  "swiss": true,
   "first_seen": "2026-12-14T15:17:00Z",
   "cluster": "e049037578a11bf8"
  },
@@ -95,7 +95,7 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T15:17:00Z",
-  "cluster": "6ef10db3266062e5"
+  "cluster": "2ebd07458067264b"
  },
  {
   "id": "e049037578a11bf8",
@@ -107,7 +107,7 @@
   "lang": "fr",
   "published": "2026-12-14T14:50:46Z",
   "category": "incident",
-  "swiss": false,
+  "swiss": true,
   "first_seen": "2026-12-14T14:50:05Z",
   "cluster": "e049037578a11bf8"
  },
@@ -148,10 +148,10 @@
   "kind": "press",
   "lang": "de",
   "published": "2026-12-14T12:06:59Z",
-  "category": "other",
+  "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T12:22:24Z",
-  "cluster": "e049037578a11bf8"
+  "cluster": "18894337c68c6cf5"
  },
  {
   "id": "1e638c77d688e7e3",
@@ -403,7 +403,7 @@
   "category": "other",
   "swiss": true,
   "first_seen": "2026-12-14T12:05:46Z",
-  "cluster": "c65f00274c351e21"
+  "cluster": "5eda45e681719b53"
  },
  {
   "id": "c65f00274c351e21",

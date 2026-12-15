@@ -8,12 +8,20 @@
   <updated>2026-12-14T19:09:10Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:6ef10db3266062e5</id>
-    <title>Cyberkriminalität – Internationaler Schlag gegen Akira-Hacker mit Schweizer Hilfe</title>
-    <link rel="alternate" href="https://www.srf.ch/news/international/cyberkriminalitaet-internationaler-schlag-gegen-akira-hacker-mit-schweizer-hilfe"/>
+    <id>tag:watch.lucienpannatier.ch,2026:2ebd07458067264b</id>
+    <title>Cybercriminalité : opération internationale contre le groupe « AKIRA » avec une participation déterminante de la Suisse</title>
+    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/vnIhx6VzSTtZ"/>
     <updated>2026-12-14T15:59:13Z</updated>
     <category term="other"/>
-    <summary>Other · SRF News, 20 Minuten · 2 articles</summary>
+    <summary>Other · SRF News, 20 Minuten, Swiss Federal Administration · 3 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:e049037578a11bf8</id>
+    <title>Swica à son tour victime d'une cyberattaque</title>
+    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/swica-a-son-tour-victime-dune-cyberattaque/"/>
+    <updated>2026-12-14T14:57:03Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Inside IT, LFM · 2 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:87c5429624186df0</id>
@@ -24,12 +32,12 @@
     <summary>Other · Swiss IT Magazine, Swisscybersecurity.net, Inside IT, Netzwoche · 4 articles</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:e049037578a11bf8</id>
-    <title>Abacus-Systeme nach Cybervorfall stabilisiert</title>
-    <link rel="alternate" href="https://www.inside-it.ch/abacus-systeme-nach-cybervorfall-stabilisiert-20261214"/>
+    <id>tag:watch.lucienpannatier.ch,2026:18894337c68c6cf5</id>
+    <title>Abacus Research fait face à une cyberattaque assistée par l’IA</title>
+    <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-10/abacus-research-fait-face-a-une-cyberattaque-assistee-par-lia"/>
     <updated>2026-12-14T12:06:59Z</updated>
-    <category term="other"/>
-    <summary>Other · Inside IT</summary>
+    <category term="incident"/>
+    <summary>Incident · Inside IT, Swisscybersecurity.net, Netzwoche, Swiss IT Magazine, ICTjournal · 7 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:89d08ba6464dec0f</id>
@@ -64,20 +72,20 @@
     <summary>Incident · Inside IT</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:2ebd07458067264b</id>
-    <title>Cybercriminalité : opération internationale contre le groupe « AKIRA » avec une participation déterminante de la Suisse</title>
-    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/vnIhx6VzSTtZ"/>
-    <updated>2026-12-14T00:00:00Z</updated>
-    <category term="other"/>
-    <summary>Other · Swiss Federal Administration</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:c65f00274c351e21</id>
+    <id>tag:watch.lucienpannatier.ch,2026:5eda45e681719b53</id>
     <title>Swiss energy firms join forces to tackle cyber threats</title>
     <link rel="alternate" href="https://www.swissinfo.ch/eng/energy-transition/swiss-energy-firms-join-forces-to-tackle-cyber-threats/92531752"/>
     <updated>2026-12-12T11:35:47Z</updated>
     <category term="other"/>
-    <summary>Other · Swissinfo · 2 articles</summary>
+    <summary>Other · Swissinfo</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:c65f00274c351e21</id>
+    <title>Swiss Foreign Minister Cassis among alleged cyber-attack victims</title>
+    <link rel="alternate" href="https://www.swissinfo.ch/eng/foreign-affairs/swiss-foreign-minister-cassis-among-alleged-cyberattack-victims/92531546"/>
+    <updated>2026-12-12T10:07:33Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swissinfo</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:37fdf2312734b68c</id>
@@ -118,14 +126,6 @@
     <updated>2026-12-11T09:36:43Z</updated>
     <category term="incident"/>
     <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT · 3 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:18894337c68c6cf5</id>
-    <title>Abacus Research fait face à une cyberattaque assistée par l’IA</title>
-    <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-10/abacus-research-fait-face-a-une-cyberattaque-assistee-par-lia"/>
-    <updated>2026-12-11T09:23:58Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Swisscybersecurity.net, Netzwoche, Swiss IT Magazine, ICTjournal, Inside IT · 6 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:e3bf8977bbca6719</id>

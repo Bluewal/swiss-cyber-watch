@@ -23,11 +23,11 @@
    "press": {
     "stories": 28,
     "by_category": {
-     "incident": 9,
+     "incident": 11,
      "law": 0,
      "advisory": 1,
      "policy": 6,
-     "other": 12
+     "other": 10
     },
     "official": 7,
     "partial": true

@@ -11,7 +11,7 @@
     "law": 1,
     "advisory": 11,
     "policy": 5,
-    "other": 15
+    "other": 13
    }
   },
   "30": {
@@ -25,7 +25,7 @@
     "law": 1,
     "advisory": 11,
     "policy": 7,
-    "other": 20
+    "other": 18
    }
   },
   "90": {
@@ -39,7 +39,7 @@
     "law": 1,
     "advisory": 11,
     "policy": 7,
-    "other": 23
+    "other": 21
    }
   }
  },
@@ -87,7 +87,7 @@
   {
    "day": "2026-09-25",
    "incident": 0,
-   "other": 1
+   "other": 0
   },
   {
    "day": "2026-09-26",
@@ -237,7 +237,7 @@
   {
    "day": "2026-10-25",
    "incident": 0,
-   "other": 1
+   "other": 0
   },
   {
    "day": "2026-10-26",
@@ -292,7 +292,7 @@
   {
    "day": "2026-11-05",
    "incident": 0,
-   "other": 1
+   "other": 0
   },
   {
    "day": "2026-11-06",
@@ -396,7 +396,7 @@
   },
   {
    "day": "2026-11-26",
-   "incident": 1,
+   "incident": 0,
    "other": 0
   },
   {
@@ -407,7 +407,7 @@
   {
    "day": "2026-11-28",
    "incident": 0,
-   "other": 1
+   "other": 0
   },
   {
    "day": "2026-11-29",
@@ -431,7 +431,7 @@
   },
   {
    "day": "2026-12-03",
-   "incident": 1,
+   "incident": 0,
    "other": 1
   },
   {
@@ -442,7 +442,7 @@
   {
    "day": "2026-12-05",
    "incident": 0,
-   "other": 1
+   "other": 0
   },
   {
    "day": "2026-12-06",
@@ -452,32 +452,32 @@
   {
    "day": "2026-12-07",
    "incident": 0,
-   "other": 1
+   "other": 0
   },
   {
    "day": "2026-12-08",
    "incident": 0,
-   "other": 2
+   "other": 1
   },
   {
    "day": "2026-12-09",
    "incident": 2,
-   "other": 2
+   "other": 1
   },
   {
    "day": "2026-12-10",
    "incident": 3,
-   "other": 4
+   "other": 1
   },
   {
    "day": "2026-12-11",
-   "incident": 4,
-   "other": 7
+   "incident": 3,
+   "other": 5
   },
   {
    "day": "2026-12-12",
-   "incident": 3,
-   "other": 2
+   "incident": 1,
+   "other": 1
   },
   {
    "day": "2026-12-13",
@@ -486,8 +486,8 @@
   },
   {
    "day": "2026-12-14",
-   "incident": 3,
-   "other": 13
+   "incident": 2,
+   "other": 5
   },
   {
    "day": "2026-12-15",
