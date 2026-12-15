@@ -1,13 +1,13 @@
 {
  "windows": {
   "7": {
-   "items": 76,
-   "stories": 45,
+   "items": 79,
+   "stories": 46,
    "swiss_stories": 25,
-   "incident_stories": 16,
+   "incident_stories": 17,
    "official": 5,
    "by_category": {
-    "incident": 16,
+    "incident": 17,
     "law": 1,
     "advisory": 11,
     "policy": 5,
@@ -15,13 +15,13 @@
    }
   },
   "30": {
-   "items": 86,
-   "stories": 55,
+   "items": 89,
+   "stories": 56,
    "swiss_stories": 30,
-   "incident_stories": 19,
+   "incident_stories": 20,
    "official": 9,
    "by_category": {
-    "incident": 19,
+    "incident": 20,
     "law": 1,
     "advisory": 11,
     "policy": 7,
@@ -29,13 +29,13 @@
    }
   },
   "90": {
-   "items": 89,
-   "stories": 58,
+   "items": 92,
+   "stories": 59,
    "swiss_stories": 30,
-   "incident_stories": 19,
+   "incident_stories": 20,
    "official": 9,
    "by_category": {
-    "incident": 19,
+    "incident": 20,
     "law": 1,
     "advisory": 11,
     "policy": 7,
@@ -653,7 +653,7 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-15T10:17:10Z",
+  "generated": "2026-12-15T12:17:12Z",
   "7": {
    "stories": 25,
    "incidents": 11,

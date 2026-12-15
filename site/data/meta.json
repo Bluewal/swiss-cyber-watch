@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T10:17:10Z",
+ "generated": "2026-12-15T12:17:12Z",
  "sources": [
   {
    "id": "admin-ch",
@@ -42,7 +42,7 @@
    "ok": true,
    "url": "https://www.inside-it.ch/rss.xml",
    "entries": 20,
-   "kept": 10,
+   "kept": 9,
    "error": null
   },
   {
@@ -53,7 +53,7 @@
    "ok": true,
    "url": "https://www.netzwoche.ch/taxonomy/term/31/feed",
    "entries": 20,
-   "kept": 9,
+   "kept": 8,
    "error": null
   },
   {
@@ -64,7 +64,7 @@
    "ok": true,
    "url": "https://www.itmagazine.ch/rss/news.xml",
    "entries": 25,
-   "kept": 5,
+   "kept": 4,
    "error": null
   },
   {
@@ -85,7 +85,7 @@
    "verified": true,
    "ok": true,
    "url": "https://www.srf.ch/news/bnf/rss/1646",
-   "entries": 84,
+   "entries": 85,
    "kept": 1,
    "error": null
   },
@@ -108,7 +108,7 @@
    "ok": true,
    "url": "https://partner-feeds.20min.ch/rss/20minutes",
    "entries": 119,
-   "kept": 3,
+   "kept": 2,
    "error": null
   },
   {
@@ -130,7 +130,7 @@
    "ok": true,
    "url": "https://partner-feeds.20min.ch/rss/20minuten",
    "entries": 115,
-   "kept": 2,
+   "kept": 3,
    "error": null
   },
   {
@@ -140,7 +140,7 @@
    "verified": true,
    "ok": true,
    "url": "https://www.swissinfo.ch/eng/sitemap-news.xml",
-   "entries": 27,
+   "entries": 25,
    "kept": 0,
    "error": null
   },
@@ -162,7 +162,7 @@
    "verified": true,
    "ok": true,
    "url": "https://www.blick.ch/fr/rss.xml",
-   "entries": 45,
+   "entries": 46,
    "kept": 0,
    "error": null
   },
@@ -195,7 +195,7 @@
    "verified": true,
    "ok": true,
    "url": "https://api.lenouvelliste.ch/public-api/rss/all/?site=1&partner=false",
-   "entries": 28,
+   "entries": 31,
    "kept": 0,
    "error": null
   },

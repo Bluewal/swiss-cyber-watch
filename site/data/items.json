@@ -1,5 +1,47 @@
 [
  {
+  "id": "14657b25d502c6fc",
+  "title": "Schweizer Behörden beteiligen sich an internationalem Schlag gegen Hackergruppe Akira",
+  "link": "https://www.swisscybersecurity.net/news/2026-12-15/schweizer-behoerden-beteiligen-sich-an-internationalem-schlag-gegen-hackergruppe",
+  "source": "swisscybersecurity",
+  "source_name": "Swisscybersecurity.net",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-15T11:53:34Z",
+  "category": "other",
+  "swiss": true,
+  "first_seen": "2026-12-15T12:17:12Z",
+  "cluster": "2ebd07458067264b"
+ },
+ {
+  "id": "c5dc4713eac9af38",
+  "title": "Schweizer Behörden beteiligen sich an internationalem Schlag gegen Hackergruppe Akira",
+  "link": "https://www.netzwoche.ch/news/2026-12-15/schweizer-behoerden-beteiligen-sich-an-internationalem-schlag-gegen-hackergruppe",
+  "source": "netzwoche",
+  "source_name": "Netzwoche",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-15T10:54:50Z",
+  "category": "other",
+  "swiss": true,
+  "first_seen": "2026-12-15T12:17:12Z",
+  "cluster": "2ebd07458067264b"
+ },
+ {
+  "id": "634bae013d6902b9",
+  "title": "Nach Cyberangriff: Fischer und Jäger müssen wieder Papier zücken",
+  "link": "https://www.20min.ch/story/system-abgeschaltet-nach-cyberangriff-fischer-und-jaeger-muessen-wieder-papier-zuecken-103685807",
+  "source": "20min-de",
+  "source_name": "20 Minuten",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-15T10:37:46Z",
+  "category": "incident",
+  "swiss": false,
+  "first_seen": "2026-12-15T12:17:12Z",
+  "cluster": "634bae013d6902b9"
+ },
+ {
   "id": "82ddc87ab96e1242",
   "title": "Swica meldet IT-Sicherheitsvorfall",
   "link": "https://www.swisscybersecurity.net/news/2026-12-15/swica-meldet-it-sicherheitsvorfall",
