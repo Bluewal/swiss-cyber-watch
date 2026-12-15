@@ -288,6 +288,34 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("4 days old", collect.health_problems(good, old, NOW)[0])
         self.assertEqual(collect.health_problems(good, None, NOW), [], "no Radar data yet is not an alarm")
 
+    def test_history_months(self):
+        now = dt.datetime(2026, 12, 15, 8, tzinfo=dt.timezone.utc)
+        def it(i, day, cat, swiss=True):
+            return {"id": f"h{i}", "title": f"Titel {i}", "link": f"https://e.ch/{i}", "source": "t", "source_name": "S",
+                    "kind": "press", "lang": "de", "published": f"{day}T10:00:00Z", "category": cat, "swiss": swiss,
+                    "cluster": f"c{i}"}
+        items = [it(1, "2026-12-14", "incident"), it(2, "2026-12-15", "policy"), it(3, "2026-12-15", "incident", False)]
+        stats = {"collection_start": "2026-12-14T11:00:00Z",
+                 "ransomware": {"daily90": {"2026-10-03": 2, "2026-11-20": 5, "2026-12-02": 4, "2026-09-25": 9}}}
+        radar = {"daily": {"2026-11-01": {"share": 0.5, "rank": 18}, "2026-11-02": {"share": 0.7, "rank": 16}}}
+        h = collect.build_history({}, items, stats, radar, now)["months"]
+        self.assertEqual(set(h), {"2026-10", "2026-11", "2026-12"}, "September is only partly in the 90-day series")
+        self.assertEqual(h["2026-12"]["press"]["stories"], 2)
+        self.assertEqual(h["2026-12"]["press"]["by_category"]["incident"], 1, "non-Swiss stories are not counted")
+        self.assertTrue(h["2026-12"]["press"]["partial"])
+        self.assertNotIn("press", h["2026-11"], "no press counts before the first collection")
+        self.assertEqual((h["2026-10"]["ransomware_claims"], h["2026-11"]["ransomware_claims"]), (2, 5))
+        self.assertEqual(h["2026-11"]["radar"], {"share_avg": 0.6, "rank_median": 18, "days": 2})
+        self.assertTrue(h["2026-11"]["complete"])
+        self.assertFalse(h["2026-12"]["complete"])
+        self.assertNotIn("Titel", json.dumps(h), "counts only, never titles")
+        # Months the series no longer cover keep their stored values.
+        later = dt.datetime(2027, 6, 1, tzinfo=dt.timezone.utc)
+        kept = collect.build_history({"months": h}, [], {"collection_start": "2026-12-14T11:00:00Z", "ransomware": {"daily90": {}}},
+                                     {"daily": {}}, later)["months"]
+        self.assertEqual(kept["2026-11"], h["2026-11"])
+        self.assertEqual(kept["2026-12"]["press"]["stories"], 2)
+
     def test_corrections(self):
         items = [{"link": "https://e.ch/1", "category": "incident", "swiss": True},
                  {"link": "https://e.ch/2", "category": "incident", "swiss": True},

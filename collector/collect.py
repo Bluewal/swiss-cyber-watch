@@ -637,6 +637,89 @@ def _inside(x: float, y: float, poly: list) -> bool:
     return hit
 
 
+def month_start(day: dt.date) -> dt.date:
+    return day.replace(day=1)
+
+
+def next_month(day: dt.date) -> dt.date:
+    return (day.replace(day=28) + dt.timedelta(days=4)).replace(day=1)
+
+
+def build_history(previous: dict | None, items: list[dict], stats: dict, radar: dict | None,
+                  now: dt.datetime) -> dict:
+    """Monthly totals kept for good: counts and averages only, never titles or names.
+
+    Articles are deleted after KEEP_DAYS and the ransomware and Radar series cover 90 days, so a
+    month is (re)computed from a series only while that series still covers the whole month; after
+    that its stored value is kept as it is. Press counts are left out for months before the first
+    collection (feeds only listed their latest items then) and flagged partial for the month of the
+    first collection."""
+    months = {m: dict(v) for m, v in ((previous or {}).get("months") or {}).items() if isinstance(v, dict)}
+    today = now.date()
+    start = parse_iso(stats.get("collection_start") or iso(now)).date()
+
+    def covered(first: dt.date, days: int) -> bool:
+        return first >= today - dt.timedelta(days=days)
+
+    def touch(m: dt.date) -> dict:
+        row = months.setdefault(m.strftime("%Y-%m"), {})
+        row["complete"] = next_month(m) <= today
+        return row
+
+    # Press: Swiss stories, grouped from their Swiss-related articles only (as on the dashboard),
+    # counted in the month of their first Swiss article.
+    groups: dict[str, list[dict]] = {}
+    for item in items:
+        if item["swiss"]:
+            groups.setdefault(item["cluster"], []).append(item)
+    first_month: dict[str, list[list[dict]]] = {}
+    for group in groups.values():
+        first = min(parse_iso(i["published"]) for i in group).date()
+        first_month.setdefault(month_start(first).isoformat(), []).append(group)
+    m = month_start(start)
+    while m <= today:
+        if covered(m, KEEP_DAYS - 5):
+            stories = first_month.get(m.isoformat(), [])
+            row = touch(m)
+            row["press"] = {
+                "stories": len(stories),
+                "by_category": {c: sum(1 for g in stories if lead_item(g)["category"] == c) for c in CATEGORIES},
+                "official": sum(1 for g in stories if any(i["kind"] == "official" for i in g)),
+                "partial": m < month_start(start) or (m == month_start(start) and start.day > 1),
+            }
+        m = next_month(m)
+
+    def series_months(daily: dict, days: int):
+        """Months fully covered by a daily series of `days` days, with that month's (day, value) pairs."""
+        out = {}
+        for key, value in daily.items():
+            out.setdefault(month_start(dt.date.fromisoformat(key)), []).append((key, value))
+        return {m: rows for m, rows in out.items() if covered(m, days - 2)}
+
+    # Ransomware: claims per month, from the 90-day daily counts (days without claims are absent).
+    rw_daily = ((stats.get("ransomware") or {}).get("daily90")) or {}
+    oldest = today - dt.timedelta(days=88)
+    m = month_start(oldest) if month_start(oldest) >= oldest else next_month(oldest)
+    while m <= today:
+        rows = [v for k, v in rw_daily.items() if month_start(dt.date.fromisoformat(k)) == m]
+        if stats.get("ransomware"):
+            touch(m)["ransomware_claims"] = sum(rows)
+        m = next_month(m)
+
+    # Cloudflare Radar: average share and median rank of the days stored for the month.
+    for m, rows in series_months((radar or {}).get("daily") or {}, 90).items():
+        shares = [v["share"] for _, v in rows]
+        ranks = sorted(v["rank"] for _, v in rows if v.get("rank"))
+        touch(m)["radar"] = {"share_avg": round(sum(shares) / len(shares), 4),
+                             "rank_median": ranks[len(ranks) // 2] if ranks else None,
+                             "days": len(rows)}
+
+    return {"months": dict(sorted(months.items())),
+            "note": "Monthly totals only. press: Swiss stories by first month (partial = collection started "
+                    "during that month); ransomware_claims: Ransomware.live claims against Swiss "
+                    "organisations; radar: Switzerland's share of web attacks mitigated by Cloudflare."}
+
+
 def build_summary(items: list[dict], stats: dict, places_cfg: dict, now: dt.datetime) -> dict:
     """Compact, factual summary for the section on lucienpannatier.ch: 30-day counts,
     places named in stories (same rules as the dashboard map) and a dot-matrix map."""
@@ -859,6 +942,9 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA) ->
 
     write_json(data_dir / "items.json", items)
     write_json(data_dir / "stats.json", stats)
+    history_path = data_dir / "history.json"
+    write_json(history_path, build_history(load_json(history_path, {}), items, stats,
+                                           radar or load_json(radar_path, None), now))
     if radar:
         write_json(radar_path, radar)
     # No timestamp here on purpose: an unchanged file means no commit and no Pages build.
