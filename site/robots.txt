@@ -1,0 +1,3 @@
+# Swiss Cyber Watch: a public dashboard of Swiss cyber news. Everything here may be crawled.
+User-agent: *
+Allow: /

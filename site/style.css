@@ -39,6 +39,9 @@ body::before {
 }
 a { color: var(--blue); text-decoration: none; }
 a:hover { color: var(--fg-strong); }
+/* Links inside running text are underlined, not told apart by colour alone (accessibility). */
+p a, .prose-page li a, .foot a { text-decoration: underline; text-decoration-color: rgba(90, 162, 255, .45); text-underline-offset: 3px; }
+p a:hover, .prose-page li a:hover, .foot a:hover { text-decoration-color: currentColor; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
 ::selection { background: var(--blue-deep); color: var(--fg-strong); }
 h1, h2, h3 { margin: 0; }
@@ -119,6 +122,11 @@ main { padding-bottom: 40px; }
 .svc .lbl { color: var(--fg-dim); }
 .svc .val { color: var(--fg-strong); }
 .svc .val .next { color: var(--fg-dim); }
+/* Room for the final text from the first paint, so nothing below moves when the data arrives
+   (Lighthouse measured the status bar pushing the page down). Monospace: ch is exact. */
+#p-status { display: inline-block; min-width: 11ch; }
+#p-sources { display: inline-block; min-width: 8ch; }
+.svc.i2 .val { display: inline-block; min-width: 27ch; }
 .js .statusbar .svc { opacity: 0; transform: translateY(4px); transition: opacity .35s ease, transform .35s ease; }
 .js .statusbar.boot .svc { opacity: 1; transform: none; }
 .js .statusbar .svc.i1 { transition-delay: 180ms; }
