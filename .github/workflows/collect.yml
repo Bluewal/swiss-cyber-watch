@@ -60,12 +60,12 @@ jobs:
             python3 collector/collect.py $MODE
             # meta.json alone changes on every run; it is committed only with real data changes.
             # git status, not git diff: a new data file (radar.json on its first run) is untracked.
-            if [ -z "$(git status --porcelain -- site/data site/feed.xml ':!site/data/meta.json')" ]; then
+            if [ -z "$(git status --porcelain -- site/data site/feed.xml site/feed-incidents.xml ':!site/data/meta.json')" ]; then
               echo "No data change."
               echo "changed=false" >> "$GITHUB_OUTPUT"
               exit 0
             fi
-            git add site/data site/feed.xml
+            git add site/data site/feed.xml site/feed-incidents.xml
             git commit --quiet -m "data: update $(date -u +%Y-%m-%dT%H:%MZ)"
             if git push --quiet origin HEAD:main; then
               echo "changed=true" >> "$GITHUB_OUTPUT"
