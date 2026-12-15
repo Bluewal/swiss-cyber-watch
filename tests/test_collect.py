@@ -400,6 +400,17 @@ class PipelineTests(unittest.TestCase):
         self.assertFalse(health["ok"])
         self.assertEqual(kept, kev, "the last data is kept when the source is down")
 
+    def test_offline_rebuild_makes_no_request(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            meta = {"generated": "2026-12-15T08:00:00Z", "sources": [{"id": "x", "kind": "press", "ok": True}]}
+            (out / "meta.json").write_text(json.dumps(meta), encoding="utf-8")
+            def forbidden(url):
+                raise AssertionError(f"request during a rebuild: {url}")
+            collect.run(fetcher=forbidden, data_dir=out, offline=True)
+            rebuilt = json.loads((out / "meta.json").read_text(encoding="utf-8"))
+            self.assertEqual(rebuilt, meta, "same time and same source statuses as the last collection")
+
     def test_corrections(self):
         items = [{"link": "https://e.ch/1", "category": "incident", "swiss": True},
                  {"link": "https://e.ch/2", "category": "incident", "swiss": True},
