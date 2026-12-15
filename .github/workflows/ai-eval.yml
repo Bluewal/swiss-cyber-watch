@@ -7,7 +7,7 @@ on:
     inputs:
       models:
         description: Workers AI models, comma-separated
-        default: "@cf/openai/gpt-oss-120b,@cf/zai-org/glm-4.7-flash,@cf/qwen/qwen3-30b-a3b-fp8"
+        default: "@cf/openai/gpt-oss-120b,@cf/zai-org/glm-4.7-flash,@cf/meta/llama-4-scout-17b-16e-instruct"
 
 permissions:
   contents: read
@@ -15,7 +15,7 @@ permissions:
 jobs:
   eval:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     environment: cloudflare
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
