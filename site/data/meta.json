@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T00:17:10Z",
+ "generated": "2026-12-15T02:17:10Z",
  "sources": [
   {
    "id": "admin-ch",
@@ -185,7 +185,7 @@
    "ok": true,
    "url": "https://www.lfm.ch/feed/",
    "entries": 100,
-   "kept": 2,
+   "kept": 1,
    "error": null
   },
   {
