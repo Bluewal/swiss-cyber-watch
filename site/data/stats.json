@@ -45,11 +45,6 @@
  },
  "daily": [
   {
-   "day": "2026-09-16",
-   "incident": 0,
-   "other": 0
-  },
-  {
    "day": "2026-09-17",
    "incident": 0,
    "other": 0
@@ -493,6 +488,11 @@
    "day": "2026-12-14",
    "incident": 3,
    "other": 13
+  },
+  {
+   "day": "2026-12-15",
+   "incident": 0,
+   "other": 0
   }
  ],
  "ransomware": {
