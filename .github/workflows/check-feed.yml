@@ -1,0 +1,24 @@
+name: Check a feed
+
+# Manual only. Reads a candidate feed exactly as the collector would, from a GitHub runner, and
+# reports what the dashboard would keep. Changes nothing: no commit, no deploy, no secret used.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Feed address (https://…)
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Read the feed
+        env:
+          FEED_URL: ${{ inputs.url }}
+        run: python3 tools/check_feed.py
