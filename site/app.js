@@ -54,8 +54,8 @@ function link(url, text) {
 function ago(iso) {
   const s = Math.max(0, (Date.now() - Date.parse(iso)) / 1000);
   if (s < 3600) return `${Math.max(1, Math.round(s / 60))} min ago`;
-  if (s < 86400) return `${Math.round(s / 3600)} h ago`;
-  const d = Math.round(s / 86400);
+  if (s < 86400) return `${Math.floor(s / 3600)} h ago`;
+  const d = Math.floor(s / 86400);
   return d === 1 ? "yesterday" : `${d} days ago`;
 }
 
@@ -75,6 +75,15 @@ function nextUpdate(generatedIso, now = Date.now()) {
   const due = slot.getTime() + DEPLOY_MIN * 60e3;
   if (now - due > 20 * 60e3) return null;
   return due;
+}
+
+function updatedLabel(iso, now = Date.now()) {
+  // Exact under a day ("1 h 34 min ago"): a rounded "2 h ago" next to "next in 27 min" reads as a missed run.
+  const min = Math.max(0, Math.floor((now - Date.parse(iso)) / 60e3));
+  if (min < 1) return "just now";
+  if (min < 60) return `${min} min ago`;
+  if (min < 1440) return `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, "0")} min ago`;
+  return ago(iso);
 }
 
 function nextLabel(due, now = Date.now()) {
@@ -430,7 +439,7 @@ function renderStatus() {
   $("p-status").textContent = stale ? "stale" : ok === total ? "operational" : "degraded";
   lamp.className = "st " + (stale || ok < total ? "warn" : "ok");
   $("p-sources").textContent = `${ok}/${total} up`;
-  $("p-updated").textContent = ago(META.generated);
+  $("p-updated").textContent = updatedLabel(META.generated);
   $("p-next").textContent = nextLabel(nextUpdate(META.generated));
 }
 
