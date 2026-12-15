@@ -9,9 +9,9 @@
    "by_category": {
     "incident": 16,
     "law": 3,
-    "advisory": 9,
-    "policy": 6,
-    "other": 18
+    "advisory": 11,
+    "policy": 7,
+    "other": 14
    }
   },
   "30": {
@@ -23,9 +23,9 @@
    "by_category": {
     "incident": 19,
     "law": 3,
-    "advisory": 9,
-    "policy": 8,
-    "other": 24
+    "advisory": 11,
+    "policy": 9,
+    "other": 20
    }
   },
   "90": {
@@ -37,9 +37,9 @@
    "by_category": {
     "incident": 19,
     "law": 3,
-    "advisory": 9,
-    "policy": 8,
-    "other": 27
+    "advisory": 11,
+    "policy": 9,
+    "other": 23
    }
   }
  },
