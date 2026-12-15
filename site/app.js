@@ -676,23 +676,37 @@ function renderDaily(period) {
     row[c.latest.category === "incident" ? "incident" : "other"]++;
     byDay.set(day, row);
   }
+  // 7 and 30 days: one bar per day. 90 days: one bar per week (blocks of 7 days ending today), since 90
+  // bars of a few pixels on counts of 0 to 15 only make a nervous comb.
+  const span = state.days >= 90 ? 7 : 1;
+  const weekly = span > 1;
+  $("h-daily").textContent = weekly ? "Stories per week" : "Stories per day";
+  $("daily-unit").textContent = weekly ? "by week of their first article (7-day blocks ending today)." : "on the day of their first article.";
+  $("daily-chart").setAttribute("aria-label", weekly ? "Cyber stories per week" : "Cyber stories per day");
+  const start = coverageStart();
+  const startDay = start === null ? "" : new Date(start).toISOString().slice(0, 10);
   const series = [];
-  for (let i = state.days - 1; i >= 0; i--) {
-    const d = new Date(Date.now() - i * 86400e3);
-    const key = d.toISOString().slice(0, 10);
-    const row = byDay.get(key) || { incident: 0, other: 0 };
-    series.push({
-      key, label: shortDate(key), short: shortDate(key),
+  let partial = 0;
+  for (let end = 0; end < state.days; end += span) {  // offsets in days back from today, newest block first
+    const first = Math.min(state.days - 1, end + span - 1);  // the oldest block may be shorter
+    const days = [];
+    for (let i = first; i >= end; i--) days.push(new Date(Date.now() - i * 86400e3).toISOString().slice(0, 10));
+    const row = { incident: 0, other: 0 };
+    for (const key of days) { const r = byDay.get(key); if (r) { row.incident += r.incident; row.other += r.other; } }
+    const from = days[0], to = days[days.length - 1];
+    // Shaded part: whole blocks before the collection start, plus the share of the block it starts in.
+    partial += days.filter((k) => k < startDay).length / days.length;
+    series.unshift({
+      key: to,
+      label: weekly ? `${shortDate(from)} – ${shortDate(to)}` : shortDate(to),
+      short: shortDate(weekly ? from : to),
       values: [
         { key: "other stories", value: row.other, color: C.blue },
         { key: "incidents", value: row.incident, color: C.crit },
       ],
     });
   }
-  const start = coverageStart();
-  const startDay = start === null ? "" : new Date(start).toISOString().slice(0, 10);
-  const partialDays = series.filter((s) => s.key < startDay).length;
-  barChart($("daily-chart"), series, { height: 190, labels: state.days === 7 ? 7 : 10, partial: partialDays });
+  barChart($("daily-chart"), series, { height: 190, labels: state.days === 7 ? 7 : weekly ? 7 : 10, partial });
 }
 
 function renderRansomware() {
