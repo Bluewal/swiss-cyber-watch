@@ -341,6 +341,32 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(kept["2026-11"], h["2026-11"])
         self.assertEqual(kept["2026-12"]["press"]["stories"], 2)
 
+    def test_period_figures_single_count(self):
+        now = dt.datetime(2026, 12, 15, 8, tzinfo=dt.timezone.utc)
+        def it(i, cluster, title, cat, swiss=True, kind="press", lang="de", src="S", hours=1):
+            return {"id": f"p{i}", "title": title, "link": f"https://e.ch/{i}", "source": src, "source_name": src,
+                    "kind": kind, "lang": lang, "published": collect.iso(now - dt.timedelta(hours=hours)),
+                    "category": cat, "swiss": swiss, "cluster": cluster}
+        items = [it(1, "a", "Cyberangriff auf Bedag", "incident", src="A"),
+                 it(2, "a", "Cyberattaque contre Bedag à Berne", "incident", lang="fr", src="B"),
+                 it(3, "b", "Datenleck in Genf", "incident", hours=30),
+                 it(4, "c", "Hackers hit firm abroad", "incident", swiss=False),
+                 it(5, "d", "Le Conseil fédéral adopte une ordonnance", "policy", kind="official"),
+                 it(6, "e", "Alte Geschichte in Bern", "incident", hours=24 * 20)]
+        places = {"places": [{"name": "Bern", "lon": 7.4, "lat": 46.9, "words": ["bern", "berne"]},
+                             {"name": "Geneva", "lon": 6.1, "lat": 46.2, "words": ["genf", "geneve"]}]}
+        p = collect.build_periods(items, places, now)
+        self.assertEqual((p["7"]["stories"], p["7"]["incidents"], p["7"]["official"]), (3, 2, 1))
+        self.assertEqual(p["7"]["incident_stories"], ["a", "b"], "most outlets first")
+        self.assertEqual(p["30"]["incidents"], 3)
+        self.assertEqual(len(p["30"]["incident_stories"]), p["30"]["incidents"], "list and figure agree")
+        bern = next(r for r in p["30"]["places"] if r["name"] == "Bern")
+        self.assertEqual((bern["stories"], bern["incidents"], bern["last"]), (2, 2, "a"))
+        # The homepage section shows the same 30-day figures.
+        summary = collect.build_summary(items, {"periods": p}, places, now)
+        self.assertEqual(summary["counts"], {"stories": p["30"]["stories"], "incidents": p["30"]["incidents"]})
+        self.assertEqual({m["name"]: m["stories"] for m in summary["map"]["places"]}, {"Bern": 2, "Geneva": 1})
+
     def test_corrections(self):
         items = [{"link": "https://e.ch/1", "category": "incident", "swiss": True},
                  {"link": "https://e.ch/2", "category": "incident", "swiss": True},
