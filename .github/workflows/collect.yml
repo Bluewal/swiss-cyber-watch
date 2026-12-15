@@ -50,6 +50,10 @@ jobs:
           # Read-only Cloudflare Radar token (Account > Radar > Read). Without it, the Radar panel
           # keeps its last data and the source shows as not working.
           RADAR_API_TOKEN: ${{ secrets.RADAR_API_TOKEN }}
+          # Workers AI token (collector/ai.py): labels each new article once. Without it, or when
+          # the model fails, the keyword rules label the articles. Never used by a code push.
+          CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           UNPLACED_OUT: ${{ runner.temp }}/unplaced.json
         run: |
           git config user.name "github-actions[bot]"
