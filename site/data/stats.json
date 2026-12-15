@@ -8,10 +8,10 @@
    "official": 5,
    "by_category": {
     "incident": 16,
-    "law": 4,
+    "law": 3,
     "advisory": 13,
     "policy": 8,
-    "other": 12
+    "other": 13
    }
   },
   "30": {
@@ -22,10 +22,10 @@
    "official": 9,
    "by_category": {
     "incident": 18,
-    "law": 4,
+    "law": 3,
     "advisory": 15,
     "policy": 9,
-    "other": 19
+    "other": 20
    }
   },
   "90": {
@@ -36,10 +36,10 @@
    "official": 9,
    "by_category": {
     "incident": 18,
-    "law": 4,
+    "law": 3,
     "advisory": 15,
     "policy": 9,
-    "other": 22
+    "other": 23
    }
   }
  },

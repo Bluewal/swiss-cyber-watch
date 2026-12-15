@@ -8,14 +8,15 @@
   "kind": "press",
   "lang": "fr",
   "published": "2026-12-15T19:57:00Z",
-  "category": "law",
+  "category": "other",
   "swiss": true,
   "ai_category": "law",
   "first_seen": "2026-12-15T20:17:11Z",
   "cluster": "603a1f9d11f4cabf",
   "places": [
    "Vevey"
-  ]
+  ],
+  "corrected": true
  },
  {
   "id": "46d4facfbc3398a4",
