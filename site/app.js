@@ -16,6 +16,11 @@ const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const INC_FIRST = 3, INC_ARTICLES = 2;
 const state = { days: 30, cat: "all", swiss: true, source: "", q: "", shown: PAGE, place: null, incOpen: false, day: null };
 let ITEMS = [], STATS = {}, META = {}, RADAR = null, KEV = null;
+// The opening animations (map, bars, sparklines, counters) play once, on the first render. After that,
+// a period switch, a filter or a resize updates the page calmly instead of replaying them.
+let RENDERED = false;
+function settle() { document.body.classList.add("calm"); }
+const FEED_SEEN = new Set();  // feed lines already shown: only new lines fade in
 
 const $ = (id) => document.getElementById(id);
 
@@ -59,11 +64,16 @@ function shortDate(iso) {
 }
 
 function countUp(node, value) {
-  if (REDUCED || !Number.isFinite(value) || value === 0) { node.textContent = String(value); return; }
-  const start = performance.now(), dur = 700;
+  // From the value shown to the new one (12 -> 25, not 0 -> 25); a newer call takes over a running one.
+  const from = Number(node.dataset.v) || 0;
+  node.dataset.v = String(value);
+  const run = (node._run = (node._run || 0) + 1);
+  if (REDUCED || !Number.isFinite(value) || value === from) { node.textContent = String(value); return; }
+  const start = performance.now(), dur = RENDERED ? 350 : 700;
   const step = (t) => {
+    if (node._run !== run) return;
     const p = Math.min(1, (t - start) / dur);
-    node.textContent = String(Math.round(value * (1 - Math.pow(1 - p, 3))));
+    node.textContent = String(Math.round(from + (value - from) * (1 - Math.pow(1 - p, 3))));
     if (p < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
@@ -757,7 +767,9 @@ function renderFeed(period) {
   for (const c of list.slice(0, state.shown)) {
     const item = c.latest;
     const others = [...c.sources].filter((s) => s !== item.source_name);
-    feed.append(el("li", {},
+    const seen = FEED_SEEN.has(item.link);
+    FEED_SEEN.add(item.link);
+    feed.append(el("li", seen ? { class: "old" } : {},
       el("span", { class: `cat ${item.category}`, text: TAG_LABEL[item.category] || item.category }),
       el("div", {},
         el("div", { class: "title" }, link(item.link, item.title)),
@@ -790,6 +802,7 @@ function renderSources() {
 }
 
 function render() {
+  if (RENDERED) settle();
   const period = inPeriod(ITEMS);
   document.querySelectorAll(".periods button").forEach((b) => b.classList.toggle("active", Number(b.dataset.days) === state.days));
   const partial = partialPeriod();
@@ -808,6 +821,7 @@ function render() {
   renderKev();
   renderDaily(period);
   renderFeed(period);
+  RENDERED = true;
 }
 
 /* ---------------------------------------------------------------- init */
@@ -853,6 +867,7 @@ async function init() {
     resize = setTimeout(() => {
       if (window.innerWidth === lastWidth) return;
       lastWidth = window.innerWidth;
+      settle();
       renderRansomware(); renderRadar(); renderKev(); renderDaily(inPeriod(ITEMS));
     }, 200);
   });
