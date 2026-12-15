@@ -30,6 +30,7 @@ jobs:
     environment: cloudflare
     permissions:
       contents: write
+      issues: write   # tools/unplaced_issues.py
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -49,6 +50,7 @@ jobs:
           # Read-only Cloudflare Radar token (Account > Radar > Read). Without it, the Radar panel
           # keeps its last data and the source shows as not working.
           RADAR_API_TOKEN: ${{ secrets.RADAR_API_TOKEN }}
+          UNPLACED_OUT: ${{ runner.temp }}/unplaced.json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -76,6 +78,16 @@ jobs:
           done
           echo "::error::Could not push the data after 3 attempts."
           exit 1
+
+      - name: Open an issue for each recent incident with no place on the map
+        # Timed runs only; never blocks the deploy or the health ping.
+        if: github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UNPLACED_OUT: ${{ runner.temp }}/unplaced.json
+          ASSIGNEE: ${{ github.repository_owner }}
+        run: python3 tools/unplaced_issues.py
 
       - name: Deploy to Cloudflare Pages (Direct Upload)
         # Timed runs (dispatch from the Cloudflare cron) deploy only when the data changed;
