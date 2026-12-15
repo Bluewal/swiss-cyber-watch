@@ -400,6 +400,22 @@ class PipelineTests(unittest.TestCase):
         self.assertFalse(health["ok"])
         self.assertEqual(kept, kev, "the last data is kept when the source is down")
 
+    def test_place_matching(self):
+        cfg = json.loads((collect.ROOT / "site" / "data" / "places.json").read_text(encoding="utf-8"))
+        patterns = collect.place_patterns(cfg)
+        cases = {
+            "Cyberkriminelle dringen in die Buchungsplattform der Rhätischen Bahn ein": ["Chur"],
+            "Die Rhätische Bahn meldet einen Cyberangriff": ["Chur"],
+            "Swica à son tour victime d'une cyberattaque": ["Winterthur"],
+            "Berner Gemeinde von Hackern angegriffen": ["Bern"],
+            "Im Zuge der Ermittlungen wurden Server beschlagnahmt": [],  # not Zug
+            "Bernese Oberland: phishing wave": [],  # exact words unless a * says otherwise
+        }
+        for title, expected in cases.items():
+            self.assertEqual(collect.places_in(title, patterns), expected, title)
+        star = collect.place_patterns({"places": [{"name": "X", "words": ["rhatisch* bahn"]}]})
+        self.assertEqual(collect.places_in("Rhätischer Bahnhof", star), [])  # the * covers one word only
+
     def test_incidents_feed_keeps_incident_stories_only(self):
         import xml.etree.ElementTree as ET
         base = {"source": "s", "source_name": "S", "kind": "press", "lang": "fr", "swiss": True, "first_seen": "2026-12-15T08:00:00Z"}

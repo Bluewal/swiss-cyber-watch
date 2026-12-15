@@ -708,6 +708,13 @@
      "newest": "2026-12-11T15:38:31Z"
     },
     {
+     "name": "Chur",
+     "stories": 1,
+     "incidents": 1,
+     "last": "18906140e1a1a90b",
+     "newest": "2026-12-11T10:06:45Z"
+    },
+    {
      "name": "Geneva",
      "stories": 1,
      "incidents": 1,
@@ -796,6 +803,13 @@
      "newest": "2026-12-11T15:38:31Z"
     },
     {
+     "name": "Chur",
+     "stories": 1,
+     "incidents": 1,
+     "last": "18906140e1a1a90b",
+     "newest": "2026-12-11T10:06:45Z"
+    },
+    {
      "name": "Geneva",
      "stories": 1,
      "incidents": 1,
@@ -882,6 +896,13 @@
      "incidents": 0,
      "last": "c25c3394778a51ae",
      "newest": "2026-12-11T15:38:31Z"
+    },
+    {
+     "name": "Chur",
+     "stories": 1,
+     "incidents": 1,
+     "last": "18906140e1a1a90b",
+     "newest": "2026-12-11T10:06:45Z"
     },
     {
      "name": "Geneva",

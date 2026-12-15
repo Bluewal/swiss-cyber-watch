@@ -11,7 +11,8 @@
   "category": "other",
   "swiss": true,
   "first_seen": "2026-12-15T12:17:12Z",
-  "cluster": "2ebd07458067264b"
+  "cluster": "2ebd07458067264b",
+  "places": []
  },
  {
   "id": "c5dc4713eac9af38",
@@ -25,7 +26,8 @@
   "category": "other",
   "swiss": true,
   "first_seen": "2026-12-15T12:17:12Z",
-  "cluster": "2ebd07458067264b"
+  "cluster": "2ebd07458067264b",
+  "places": []
  },
  {
   "id": "634bae013d6902b9",
@@ -39,7 +41,8 @@
   "category": "incident",
   "swiss": false,
   "first_seen": "2026-12-15T12:17:12Z",
-  "cluster": "634bae013d6902b9"
+  "cluster": "634bae013d6902b9",
+  "places": []
  },
  {
   "id": "82ddc87ab96e1242",
@@ -53,7 +56,10 @@
   "category": "other",
   "swiss": true,
   "first_seen": "2026-12-15T10:17:10Z",
-  "cluster": "e049037578a11bf8"
+  "cluster": "e049037578a11bf8",
+  "places": [
+   "Winterthur"
+  ]
  },
  {
   "id": "d5df788ca5c45140",
@@ -67,7 +73,10 @@
   "category": "other",
   "swiss": true,
   "first_seen": "2026-12-15T10:17:10Z",
-  "cluster": "e049037578a11bf8"
+  "cluster": "e049037578a11bf8",
+  "places": [
+   "Winterthur"
+  ]
  },
  {
   "id": "87d3f507058a0dd6",
@@ -81,7 +90,8 @@
   "category": "advisory",
   "swiss": false,
   "first_seen": "2026-12-14T19:29:20Z",
-  "cluster": "87d3f507058a0dd6"
+  "cluster": "87d3f507058a0dd6",
+  "places": []
  },
  {
   "id": "c15918ffd7f2d2af",
@@ -95,7 +105,8 @@
   "category": "law",
   "swiss": false,
   "first_seen": "2026-12-14T19:29:20Z",
-  "cluster": "c15918ffd7f2d2af"
+  "cluster": "c15918ffd7f2d2af",
+  "places": []
  },
  {
   "id": "3ff003533a41b140",
@@ -109,7 +120,8 @@
   "category": "other",
   "swiss": false,
   "first_seen": "2026-12-14T18:17:11Z",
-  "cluster": "3ff003533a41b140"
+  "cluster": "3ff003533a41b140",
+  "places": []
  },
  {
   "id": "ab36906a346986a2",
@@ -123,7 +135,8 @@
   "category": "incident",
   "swiss": false,
   "first_seen": "2026-12-14T18:17:11Z",
-  "cluster": "38accbcce61a5b31"
+  "cluster": "38accbcce61a5b31",
+  "places": []
  },
  {
   "id": "3031296a465dd707",
@@ -137,7 +150,8 @@
   "category": "other",
   "swiss": true,
   "first_seen": "2026-12-14T16:17:12Z",
-  "cluster": "2ebd07458067264b"
+  "cluster": "2ebd07458067264b",
+  "places": []
  },
  {
   "id": "557bb1b9c59793c6",
@@ -151,7 +165,10 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T15:17:00Z",
-  "cluster": "e049037578a11bf8"
+  "cluster": "e049037578a11bf8",
+  "places": [
+   "Winterthur"
+  ]
  },
  {
   "id": "6ef10db3266062e5",
@@ -165,7 +182,8 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T15:17:00Z",
-  "cluster": "2ebd07458067264b"
+  "cluster": "2ebd07458067264b",
+  "places": []
  },
  {
   "id": "e049037578a11bf8",
@@ -179,7 +197,10 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T14:50:05Z",
-  "cluster": "e049037578a11bf8"
+  "cluster": "e049037578a11bf8",
+  "places": [
+   "Winterthur"
+  ]
  },
  {
   "id": "eb7f099567829cc9",
@@ -193,7 +214,8 @@
   "category": "advisory",
   "swiss": false,
   "first_seen": "2026-12-14T18:17:11Z",
-  "cluster": "13a35ed774e3f7cc"
+  "cluster": "13a35ed774e3f7cc",
+  "places": []
  },
  {
   "id": "70391ebf5c019097",
@@ -207,7 +229,8 @@
   "category": "other",
   "swiss": true,
   "first_seen": "2026-12-15T07:01:26Z",
-  "cluster": "87c5429624186df0"
+  "cluster": "87c5429624186df0",
+  "places": []
  },
  {
   "id": "2f69a697cc412b1c",
@@ -221,7 +244,10 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T12:22:24Z",
-  "cluster": "18894337c68c6cf5"
+  "cluster": "18894337c68c6cf5",
+  "places": [
+   "St. Gallen"
+  ]
  },
  {
   "id": "1e638c77d688e7e3",
@@ -235,7 +261,8 @@
   "category": "policy",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "89d08ba6464dec0f"
+  "cluster": "89d08ba6464dec0f",
+  "places": []
  },
  {
   "id": "204ff78bc597094e",
@@ -249,7 +276,10 @@
   "category": "other",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "204ff78bc597094e"
+  "cluster": "204ff78bc597094e",
+  "places": [
+   "Zurich"
+  ]
  },
  {
   "id": "07a8a38f32b9be81",
@@ -263,7 +293,8 @@
   "category": "advisory",
   "swiss": false,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "212f8ad9019b87ff"
+  "cluster": "212f8ad9019b87ff",
+  "places": []
  },
  {
   "id": "16fa0fe17f7a1c07",
@@ -277,7 +308,8 @@
   "category": "other",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "87c5429624186df0"
+  "cluster": "87c5429624186df0",
+  "places": []
  },
  {
   "id": "89d08ba6464dec0f",
@@ -291,7 +323,8 @@
   "category": "policy",
   "swiss": true,
   "first_seen": "2026-12-14T12:01:19Z",
-  "cluster": "89d08ba6464dec0f"
+  "cluster": "89d08ba6464dec0f",
+  "places": []
  },
  {
   "id": "1e74896ea6e4ebe9",
@@ -305,7 +338,8 @@
   "category": "policy",
   "swiss": true,
   "first_seen": "2026-12-14T12:01:19Z",
-  "cluster": "1e74896ea6e4ebe9"
+  "cluster": "1e74896ea6e4ebe9",
+  "places": []
  },
  {
   "id": "aead28d53b7b312f",
@@ -319,7 +353,8 @@
   "category": "other",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "87c5429624186df0"
+  "cluster": "87c5429624186df0",
+  "places": []
  },
  {
   "id": "212f8ad9019b87ff",
@@ -333,7 +368,8 @@
   "category": "advisory",
   "swiss": false,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "212f8ad9019b87ff"
+  "cluster": "212f8ad9019b87ff",
+  "places": []
  },
  {
   "id": "87c5429624186df0",
@@ -347,7 +383,8 @@
   "category": "other",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "87c5429624186df0"
+  "cluster": "87c5429624186df0",
+  "places": []
  },
  {
   "id": "0f5f1dfc2b1e0b64",
@@ -361,7 +398,10 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "0f5f1dfc2b1e0b64"
+  "cluster": "0f5f1dfc2b1e0b64",
+  "places": [
+   "St. Gallen"
+  ]
  },
  {
   "id": "38accbcce61a5b31",
@@ -375,7 +415,8 @@
   "category": "incident",
   "swiss": false,
   "first_seen": "2026-12-14T12:01:19Z",
-  "cluster": "38accbcce61a5b31"
+  "cluster": "38accbcce61a5b31",
+  "places": []
  },
  {
   "id": "13a35ed774e3f7cc",
@@ -389,7 +430,8 @@
   "category": "advisory",
   "swiss": false,
   "first_seen": "2026-12-14T12:01:19Z",
-  "cluster": "13a35ed774e3f7cc"
+  "cluster": "13a35ed774e3f7cc",
+  "places": []
  },
  {
   "id": "6ec875ef6d9a268b",
@@ -403,7 +445,8 @@
   "category": "other",
   "swiss": false,
   "first_seen": "2026-12-14T12:36:49Z",
-  "cluster": "6ec875ef6d9a268b"
+  "cluster": "6ec875ef6d9a268b",
+  "places": []
  },
  {
   "id": "f0a2f522f4c7fbd4",
@@ -417,7 +460,8 @@
   "category": "advisory",
   "swiss": false,
   "first_seen": "2026-12-14T12:01:19Z",
-  "cluster": "f0a2f522f4c7fbd4"
+  "cluster": "f0a2f522f4c7fbd4",
+  "places": []
  },
  {
   "id": "2ebd07458067264b",
@@ -431,7 +475,8 @@
   "category": "other",
   "swiss": true,
   "first_seen": "2026-12-14T14:10:36Z",
-  "cluster": "2ebd07458067264b"
+  "cluster": "2ebd07458067264b",
+  "places": []
  },
  {
   "id": "86be1be3730b91e9",
@@ -445,7 +490,8 @@
   "category": "incident",
   "swiss": false,
   "first_seen": "2026-12-14T12:01:19Z",
-  "cluster": "86be1be3730b91e9"
+  "cluster": "86be1be3730b91e9",
+  "places": []
  },
  {
   "id": "614b6cba1b8a91f7",
@@ -459,7 +505,8 @@
   "category": "other",
   "swiss": false,
   "first_seen": "2026-12-14T12:01:19Z",
-  "cluster": "614b6cba1b8a91f7"
+  "cluster": "614b6cba1b8a91f7",
+  "places": []
  },
  {
   "id": "5eda45e681719b53",
@@ -473,7 +520,8 @@
   "category": "other",
   "swiss": true,
   "first_seen": "2026-12-14T12:05:46Z",
-  "cluster": "5eda45e681719b53"
+  "cluster": "5eda45e681719b53",
+  "places": []
  },
  {
   "id": "c65f00274c351e21",
@@ -487,7 +535,8 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T12:09:13Z",
-  "cluster": "c65f00274c351e21"
+  "cluster": "c65f00274c351e21",
+  "places": []
  },
  {
   "id": "6e9998b0d516b7a1",
@@ -501,7 +550,8 @@
   "category": "incident",
   "swiss": false,
   "first_seen": "2026-12-14T12:22:24Z",
-  "cluster": "6e9998b0d516b7a1"
+  "cluster": "6e9998b0d516b7a1",
+  "places": []
  },
  {
   "id": "5d03a83ef47f3833",
@@ -515,7 +565,8 @@
   "category": "other",
   "swiss": false,
   "first_seen": "2026-12-14T12:01:19Z",
-  "cluster": "5d03a83ef47f3833"
+  "cluster": "5d03a83ef47f3833",
+  "places": []
  },
  {
   "id": "2b72860c2cdbff90",
@@ -529,7 +580,8 @@
   "category": "incident",
   "swiss": false,
   "first_seen": "2026-12-14T12:36:49Z",
-  "cluster": "2b72860c2cdbff90"
+  "cluster": "2b72860c2cdbff90",
+  "places": []
  },
  {
   "id": "3a968ed29c961295",
@@ -543,7 +595,10 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "37fdf2312734b68c"
+  "cluster": "37fdf2312734b68c",
+  "places": [
+   "Bern"
+  ]
  },
  {
   "id": "14046abfb50a005b",
@@ -557,7 +612,8 @@
   "category": "advisory",
   "swiss": false,
   "first_seen": "2026-12-14T12:36:49Z",
-  "cluster": "14046abfb50a005b"
+  "cluster": "14046abfb50a005b",
+  "places": []
  },
  {
   "id": "c25c3394778a51ae",
@@ -571,7 +627,13 @@
   "category": "other",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "c25c3394778a51ae"
+  "cluster": "c25c3394778a51ae",
+  "places": [
+   "Bern",
+   "Basel",
+   "Zurich",
+   "Vevey"
+  ]
  },
  {
   "id": "ea6f196ecc340e7b",
@@ -585,7 +647,10 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "37fdf2312734b68c"
+  "cluster": "37fdf2312734b68c",
+  "places": [
+   "Bern"
+  ]
  },
  {
   "id": "d05a184bbf09de05",
@@ -599,7 +664,10 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "aaacfde5be407f1a"
+  "cluster": "aaacfde5be407f1a",
+  "places": [
+   "Bern"
+  ]
  },
  {
   "id": "c38a56b6c4f3d2c9",
@@ -613,7 +681,10 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "aaacfde5be407f1a"
+  "cluster": "aaacfde5be407f1a",
+  "places": [
+   "Bern"
+  ]
  },
  {
   "id": "ac411abcb766970f",
@@ -627,7 +698,10 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "aaacfde5be407f1a"
+  "cluster": "aaacfde5be407f1a",
+  "places": [
+   "Bern"
+  ]
  },
  {
   "id": "aaacfde5be407f1a",
@@ -641,7 +715,10 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "aaacfde5be407f1a"
+  "cluster": "aaacfde5be407f1a",
+  "places": [
+   "Bern"
+  ]
  },
  {
   "id": "855bf530dac6d303",
@@ -655,7 +732,10 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T12:36:49Z",
-  "cluster": "37fdf2312734b68c"
+  "cluster": "37fdf2312734b68c",
+  "places": [
+   "Bern"
+  ]
  },
  {
   "id": "37fdf2312734b68c",
@@ -669,7 +749,10 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "37fdf2312734b68c"
+  "cluster": "37fdf2312734b68c",
+  "places": [
+   "Bern"
+  ]
  },
  {
   "id": "a388be8750fc5b35",
@@ -683,7 +766,10 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "18906140e1a1a90b"
+  "cluster": "18906140e1a1a90b",
+  "places": [
+   "Chur"
+  ]
  },
  {
   "id": "6fd38ef8d620430f",
@@ -697,7 +783,10 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "6354878cc46cfeb8"
+  "cluster": "6354878cc46cfeb8",
+  "places": [
+   "Glarus"
+  ]
  },
  {
   "id": "c88f338d8994a08b",
@@ -711,7 +800,10 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "18894337c68c6cf5"
+  "cluster": "18894337c68c6cf5",
+  "places": [
+   "St. Gallen"
+  ]
  },
  {
   "id": "18906140e1a1a90b",
@@ -725,7 +817,10 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "18906140e1a1a90b"
+  "cluster": "18906140e1a1a90b",
+  "places": [
+   "Chur"
+  ]
  },
  {
   "id": "25d530fcf2bd7cfc",
@@ -739,7 +834,10 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T12:01:19Z",
-  "cluster": "6354878cc46cfeb8"
+  "cluster": "6354878cc46cfeb8",
+  "places": [
+   "Glarus"
+  ]
  },
  {
   "id": "29d0b3b98917bfca",
@@ -753,7 +851,10 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "18894337c68c6cf5"
+  "cluster": "18894337c68c6cf5",
+  "places": [
+   "St. Gallen"
+  ]
  },
  {
   "id": "7f5e9a897dde7062",
@@ -767,7 +868,8 @@
   "category": "other",
   "swiss": false,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "7f5e9a897dde7062"
+  "cluster": "7f5e9a897dde7062",
+  "places": []
  },
  {
   "id": "82ed095dd2be965d",
@@ -781,7 +883,10 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "18894337c68c6cf5"
+  "cluster": "18894337c68c6cf5",
+  "places": [
+   "St. Gallen"
+  ]
  },
  {
   "id": "e3bf8977bbca6719",
@@ -795,7 +900,8 @@
   "category": "policy",
   "swiss": true,
   "first_seen": "2026-12-14T11:51:48Z",
-  "cluster": "e3bf8977bbca6719"
+  "cluster": "e3bf8977bbca6719",
+  "places": []
  },
  {
   "id": "9cab12876cb6282d",
@@ -809,7 +915,8 @@
   "category": "policy",
   "swiss": true,
   "first_seen": "2026-12-14T12:01:19Z",
-  "cluster": "9cab12876cb6282d"
+  "cluster": "9cab12876cb6282d",
+  "places": []
  },
  {
   "id": "4889d665b1a63a5f",
@@ -823,7 +930,8 @@
   "category": "other",
   "swiss": true,
   "first_seen": "2026-12-14T12:01:19Z",
-  "cluster": "4889d665b1a63a5f"
+  "cluster": "4889d665b1a63a5f",
+  "places": []
  },
  {
   "id": "32abf5d39b92b8e1",
@@ -837,7 +945,8 @@
   "category": "other",
   "swiss": true,
   "first_seen": "2026-12-14T11:51:48Z",
-  "cluster": "32abf5d39b92b8e1"
+  "cluster": "32abf5d39b92b8e1",
+  "places": []
  },
  {
   "id": "b17c1ac28b3b4847",
@@ -851,7 +960,10 @@
   "category": "advisory",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "b17c1ac28b3b4847"
+  "cluster": "b17c1ac28b3b4847",
+  "places": [
+   "Neuchâtel"
+  ]
  },
  {
   "id": "22f0e99da66eb979",
@@ -865,7 +977,8 @@
   "category": "advisory",
   "swiss": false,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "6dc0bc54d8af8a19"
+  "cluster": "6dc0bc54d8af8a19",
+  "places": []
  },
  {
   "id": "6dc0bc54d8af8a19",
@@ -879,7 +992,8 @@
   "category": "advisory",
   "swiss": false,
   "first_seen": "2026-12-14T12:01:19Z",
-  "cluster": "6dc0bc54d8af8a19"
+  "cluster": "6dc0bc54d8af8a19",
+  "places": []
  },
  {
   "id": "6fa76b776ee1d873",
@@ -893,7 +1007,10 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T12:05:46Z",
-  "cluster": "a245b41b9055b89f"
+  "cluster": "a245b41b9055b89f",
+  "places": [
+   "Vevey"
+  ]
  },
  {
   "id": "6354878cc46cfeb8",
@@ -907,7 +1024,10 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T12:01:19Z",
-  "cluster": "6354878cc46cfeb8"
+  "cluster": "6354878cc46cfeb8",
+  "places": [
+   "Glarus"
+  ]
  },
  {
   "id": "a9b58d90e4d94b7a",
@@ -921,7 +1041,10 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "a245b41b9055b89f"
+  "cluster": "a245b41b9055b89f",
+  "places": [
+   "Vevey"
+  ]
  },
  {
   "id": "9553fb5d57148e80",
@@ -935,7 +1058,10 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "18894337c68c6cf5"
+  "cluster": "18894337c68c6cf5",
+  "places": [
+   "St. Gallen"
+  ]
  },
  {
   "id": "a245b41b9055b89f",
@@ -949,7 +1075,10 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "a245b41b9055b89f"
+  "cluster": "a245b41b9055b89f",
+  "places": [
+   "Vevey"
+  ]
  },
  {
   "id": "436a882118222f6c",
@@ -963,7 +1092,8 @@
   "category": "advisory",
   "swiss": false,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "436a882118222f6c"
+  "cluster": "436a882118222f6c",
+  "places": []
  },
  {
   "id": "61a8f1e24c4a0dea",
@@ -977,7 +1107,10 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "18894337c68c6cf5"
+  "cluster": "18894337c68c6cf5",
+  "places": [
+   "St. Gallen"
+  ]
  },
  {
   "id": "349a241963432b65",
@@ -991,7 +1124,8 @@
   "category": "advisory",
   "swiss": false,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "349a241963432b65"
+  "cluster": "349a241963432b65",
+  "places": []
  },
  {
   "id": "18894337c68c6cf5",
@@ -1005,7 +1139,10 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "18894337c68c6cf5"
+  "cluster": "18894337c68c6cf5",
+  "places": [
+   "St. Gallen"
+  ]
  },
  {
   "id": "ec516974462f87ec",
@@ -1019,7 +1156,8 @@
   "category": "policy",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "ec516974462f87ec"
+  "cluster": "ec516974462f87ec",
+  "places": []
  },
  {
   "id": "78a1d7e146acfb78",
@@ -1033,7 +1171,8 @@
   "category": "advisory",
   "swiss": false,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "34deeeb0206bf4ef"
+  "cluster": "34deeeb0206bf4ef",
+  "places": []
  },
  {
   "id": "40d5cf8883ec7d2e",
@@ -1047,7 +1186,8 @@
   "category": "advisory",
   "swiss": false,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "40d5cf8883ec7d2e"
+  "cluster": "40d5cf8883ec7d2e",
+  "places": []
  },
  {
   "id": "60b5bb6d5b156684",
@@ -1061,7 +1201,10 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "60b5bb6d5b156684"
+  "cluster": "60b5bb6d5b156684",
+  "places": [
+   "Bern"
+  ]
  },
  {
   "id": "7d79eb46e7c5af1c",
@@ -1075,7 +1218,10 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "7d79eb46e7c5af1c"
+  "cluster": "7d79eb46e7c5af1c",
+  "places": [
+   "Geneva"
+  ]
  },
  {
   "id": "5ed5d788bd94f343",
@@ -1089,7 +1235,8 @@
   "category": "other",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "5ed5d788bd94f343"
+  "cluster": "5ed5d788bd94f343",
+  "places": []
  },
  {
   "id": "34deeeb0206bf4ef",
@@ -1103,7 +1250,8 @@
   "category": "advisory",
   "swiss": false,
   "first_seen": "2026-12-14T12:36:49Z",
-  "cluster": "34deeeb0206bf4ef"
+  "cluster": "34deeeb0206bf4ef",
+  "places": []
  },
  {
   "id": "3295b996f3dc98e1",
@@ -1117,7 +1265,8 @@
   "category": "other",
   "swiss": false,
   "first_seen": "2026-12-14T12:01:19Z",
-  "cluster": "3295b996f3dc98e1"
+  "cluster": "3295b996f3dc98e1",
+  "places": []
  },
  {
   "id": "e88627da69a0d8a0",
@@ -1131,7 +1280,8 @@
   "category": "other",
   "swiss": true,
   "first_seen": "2026-12-14T12:36:49Z",
-  "cluster": "e88627da69a0d8a0"
+  "cluster": "e88627da69a0d8a0",
+  "places": []
  },
  {
   "id": "9795dc90866e1f33",
@@ -1145,7 +1295,8 @@
   "category": "other",
   "swiss": false,
   "first_seen": "2026-12-14T12:36:49Z",
-  "cluster": "9795dc90866e1f33"
+  "cluster": "9795dc90866e1f33",
+  "places": []
  },
  {
   "id": "a79d11f6dc2c0a37",
@@ -1159,7 +1310,8 @@
   "category": "policy",
   "swiss": true,
   "first_seen": "2026-12-14T11:51:48Z",
-  "cluster": "a79d11f6dc2c0a37"
+  "cluster": "a79d11f6dc2c0a37",
+  "places": []
  },
  {
   "id": "797b1e244d400736",
@@ -1173,7 +1325,8 @@
   "category": "incident",
   "swiss": false,
   "first_seen": "2026-12-14T12:01:19Z",
-  "cluster": "797b1e244d400736"
+  "cluster": "797b1e244d400736",
+  "places": []
  },
  {
   "id": "a64d678cc8259c07",
@@ -1187,7 +1340,8 @@
   "category": "other",
   "swiss": true,
   "first_seen": "2026-12-14T11:51:48Z",
-  "cluster": "a64d678cc8259c07"
+  "cluster": "a64d678cc8259c07",
+  "places": []
  },
  {
   "id": "8dc6d2dabc26d799",
@@ -1201,7 +1355,8 @@
   "category": "other",
   "swiss": false,
   "first_seen": "2026-12-14T12:36:49Z",
-  "cluster": "8dc6d2dabc26d799"
+  "cluster": "8dc6d2dabc26d799",
+  "places": []
  },
  {
   "id": "152c4c41be970b71",
@@ -1215,7 +1370,8 @@
   "category": "incident",
   "swiss": false,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "152c4c41be970b71"
+  "cluster": "152c4c41be970b71",
+  "places": []
  },
  {
   "id": "dc1456a880415221",
@@ -1229,7 +1385,8 @@
   "category": "policy",
   "swiss": true,
   "first_seen": "2026-12-14T11:51:48Z",
-  "cluster": "dc1456a880415221"
+  "cluster": "dc1456a880415221",
+  "places": []
  },
  {
   "id": "f91d7aa831923c31",
@@ -1243,7 +1400,10 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:51:48Z",
-  "cluster": "f91d7aa831923c31"
+  "cluster": "f91d7aa831923c31",
+  "places": [
+   "Bern"
+  ]
  },
  {
   "id": "88bedfe162d0b7ed",
@@ -1257,7 +1417,8 @@
   "category": "other",
   "swiss": false,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "88bedfe162d0b7ed"
+  "cluster": "88bedfe162d0b7ed",
+  "places": []
  },
  {
   "id": "c14361698ba15caf",
@@ -1271,7 +1432,8 @@
   "category": "other",
   "swiss": false,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "c14361698ba15caf"
+  "cluster": "c14361698ba15caf",
+  "places": []
  },
  {
   "id": "03407ffedb61061d",
@@ -1285,7 +1447,8 @@
   "category": "other",
   "swiss": false,
   "first_seen": "2026-12-14T12:36:49Z",
-  "cluster": "03407ffedb61061d"
+  "cluster": "03407ffedb61061d",
+  "places": []
  },
  {
   "id": "0a4d1c77e19cbc43",
@@ -1299,6 +1462,7 @@
   "category": "other",
   "swiss": false,
   "first_seen": "2026-12-14T12:36:49Z",
-  "cluster": "0a4d1c77e19cbc43"
+  "cluster": "0a4d1c77e19cbc43",
+  "places": []
  }
 ]
