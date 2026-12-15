@@ -3,8 +3,8 @@
   <title>Swiss Cyber Watch: incidents</title>
   <subtitle>Cyber incidents involving Switzerland, as reported by the press. Original titles, links to the sources.</subtitle>
   <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
-  <link rel="alternate" href="https://watch.lucienpannatier.ch/"/>
-  <link rel="self" href="https://watch.lucienpannatier.ch/feed-incidents.xml"/>
+  <link rel="alternate" href="https://swisscyberwat.ch/"/>
+  <link rel="self" href="https://swisscyberwat.ch/feed-incidents.xml"/>
   <updated>2026-12-15T09:20:49Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
   <entry>
