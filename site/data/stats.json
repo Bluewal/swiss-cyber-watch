@@ -2,8 +2,8 @@
  "windows": {
   "7": {
    "items": 83,
-   "stories": 49,
-   "swiss_stories": 28,
+   "stories": 48,
+   "swiss_stories": 27,
    "incident_stories": 18,
    "official": 5,
    "by_category": {
@@ -11,11 +11,11 @@
     "law": 1,
     "advisory": 11,
     "policy": 5,
-    "other": 16
+    "other": 15
    }
   },
   "30": {
-   "items": 94,
+   "items": 95,
    "stories": 59,
    "swiss_stories": 33,
    "incident_stories": 21,
@@ -29,7 +29,7 @@
    }
   },
   "90": {
-   "items": 97,
+   "items": 98,
    "stories": 62,
    "swiss_stories": 33,
    "incident_stories": 21,
@@ -653,9 +653,9 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-15T16:17:15Z",
+  "generated": "2026-12-15T18:17:09Z",
   "7": {
-   "stories": 28,
+   "stories": 27,
    "incidents": 12,
    "official": 5,
    "incident_stories": [
