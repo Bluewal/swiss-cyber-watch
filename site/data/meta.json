@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T07:31:30Z",
+ "generated": "2026-12-15T07:59:18Z",
  "sources": [
   {
    "id": "admin-ch",
@@ -162,7 +162,7 @@
    "verified": true,
    "ok": true,
    "url": "https://www.blick.ch/fr/rss.xml",
-   "entries": 45,
+   "entries": 46,
    "kept": 0,
    "error": null
   },
@@ -208,6 +208,17 @@
    "url": "https://api.ransomware.live/v2/countryvictims/CH",
    "entries": 134,
    "kept": 0,
+   "error": null
+  },
+  {
+   "id": "cisa-kev",
+   "name": "CISA KEV catalog",
+   "kind": "kev",
+   "verified": true,
+   "ok": true,
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+   "entries": 1826,
+   "kept": 116,
    "error": null
   },
   {
