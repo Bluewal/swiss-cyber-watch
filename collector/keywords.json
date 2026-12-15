@@ -509,6 +509,10 @@
     "increase",
     "rising",
     "on the rise",
-    "\\bcas signales\\b"
+    "\\bcas signales\\b",
+    "\\brekord",
+    "\\bnombre record\\b",
+    "\\bmeldungen\\b",
+    "\\bsignalements\\b"
   ]
 }
