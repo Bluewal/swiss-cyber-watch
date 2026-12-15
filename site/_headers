@@ -27,6 +27,10 @@
 /404.html
   Cache-Control: no-cache
 
+/.well-known/security.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=86400
+
 /feed.xml
   Cache-Control: public, max-age=900
 
