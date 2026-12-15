@@ -497,6 +497,61 @@ def collect_ransomware(config: dict, now: dt.datetime, fetcher=fetch) -> tuple[d
 
 
 # ---------------------------------------------------------------------------
+# CISA Known Exploited Vulnerabilities (KEV): vulnerabilities confirmed as exploited, worldwide
+# ---------------------------------------------------------------------------
+
+KEV_URLS = ("https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            # Official mirror, used when cisa.gov refuses or does not answer.
+            "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json")
+KEV_DAYS = 90
+CVE_RE = re.compile(r"^CVE-\d{4}-\d{4,7}$")
+
+
+def kev_entries(payload, now: dt.datetime) -> list[dict]:
+    """Entries added to the catalogue in the last KEV_DAYS days, with the displayed fields only."""
+    rows = payload.get("vulnerabilities") if isinstance(payload, dict) else None
+    if not isinstance(rows, list):
+        raise FeedError("unexpected KEV payload")
+    since = (now - dt.timedelta(days=KEV_DAYS)).date()
+    kept = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        cve, added = str(row.get("cveID", "")).strip(), str(row.get("dateAdded", ""))[:10]
+        try:
+            day = dt.date.fromisoformat(added)
+        except ValueError:
+            continue
+        if not CVE_RE.match(cve) or day < since or day > now.date():
+            continue
+        clip = lambda v: SPACE_RE.sub(" ", str(v or "")).strip()[:160]
+        kept.append({"cve": cve, "added": added, "vendor": clip(row.get("vendorProject")),
+                     "product": clip(row.get("product")), "name": clip(row.get("vulnerabilityName")),
+                     "ransomware": str(row.get("knownRansomwareCampaignUse", "")).strip().lower() == "known"})
+    # Newest first; on the same day, the ones CISA links to ransomware campaigns first.
+    kept.sort(key=lambda r: (r["added"], r["ransomware"], r["cve"]), reverse=True)
+    return kept
+
+
+def collect_kev(previous: dict | None, now: dt.datetime, fetcher=fetch) -> tuple[dict | None, dict]:
+    health = {"id": "cisa-kev", "name": "CISA KEV catalog", "kind": "kev", "verified": True, "ok": False,
+              "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog", "entries": 0, "kept": 0, "error": None}
+    errors = []
+    for url in KEV_URLS:
+        try:
+            payload = json.loads(fetcher(url).decode("utf-8"))
+            entries = kev_entries(payload, now)
+        except (FeedError, ValueError, UnicodeDecodeError) as exc:
+            errors.append(f"{url}: {str(exc)[:120] or type(exc).__name__}")
+            continue
+        health.update(ok=True, entries=len(payload["vulnerabilities"]), kept=len(entries))
+        return {"items": entries, "catalog_version": str(payload.get("catalogVersion", ""))[:20],
+                "attribution": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"}, health
+    health["error"] = "; ".join(errors)[:300]
+    return previous or None, health
+
+
+# ---------------------------------------------------------------------------
 # Cloudflare Radar: Switzerland's share of mitigated web attacks, by target (aggregates only)
 # ---------------------------------------------------------------------------
 
@@ -778,9 +833,17 @@ def period_figures(items: list[dict], patterns, now: dt.datetime, days: int) -> 
     }
 
 
-def build_periods(items: list[dict], places_cfg: dict, now: dt.datetime) -> dict:
+def build_periods(items: list[dict], places_cfg: dict, now: dt.datetime, kev: dict | None = None) -> dict:
     patterns = place_patterns(places_cfg)
-    return {"generated": iso(now), **{str(d): period_figures(items, patterns, now, d) for d in PERIODS}}
+    periods = {"generated": iso(now)}
+    for d in PERIODS:
+        figures = period_figures(items, patterns, now, d)
+        if kev:
+            since = (now - dt.timedelta(days=d)).date().isoformat()
+            added = [k for k in kev.get("items", []) if k["added"] > since]
+            figures["kev"] = {"added": len(added), "ransomware": sum(1 for k in added if k["ransomware"])}
+        periods[str(d)] = figures
+    return periods
 
 
 def build_summary(items: list[dict], stats: dict, places_cfg: dict, now: dt.datetime) -> dict:
@@ -949,6 +1012,11 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA) ->
         ransomware = {k: v for k, v in previous.items() if k in RANSOMWARE_FIELDS} or None
     assert_no_victim_names(ransomware)
 
+    kev_path = data_dir / "kev.json"
+    kev, status = collect_kev(load_json(kev_path, None), now, fetcher)
+    health.append(status)
+    print(f"[{'ok ' if status['ok'] else 'ERR'}] cisa-kev: " + (status["error"] or f"{status['kept']} entries in {KEV_DAYS} days"), file=sys.stderr)
+
     radar_path = data_dir / "radar.json"
     radar, status = collect_radar(load_json(radar_path, {}), now, os.environ.get("RADAR_API_TOKEN"))
     health.append(status)
@@ -978,10 +1046,12 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA) ->
     first_seen = min((i["first_seen"] for i in items if i.get("first_seen")), default=iso(now))
     stats["collection_start"] = min(filter(None, [previous_start, first_seen]))
     # Every period figure is counted here once; the page and the homepage section only display them.
-    stats["periods"] = build_periods(items, load_json(data_dir / "places.json", {}), now)
+    stats["periods"] = build_periods(items, load_json(data_dir / "places.json", {}), now, kev)
 
     write_json(data_dir / "items.json", items)
     write_json(data_dir / "stats.json", stats)
+    if kev:
+        write_json(kev_path, kev)
     history_path = data_dir / "history.json"
     write_json(history_path, build_history(load_json(history_path, {}), items, stats,
                                            radar or load_json(radar_path, None), now))
