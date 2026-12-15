@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T07:01:26Z",
+ "generated": "2026-12-15T07:10:30Z",
  "sources": [
   {
    "id": "admin-ch",
@@ -85,7 +85,7 @@
    "verified": true,
    "ok": true,
    "url": "https://www.srf.ch/news/bnf/rss/1646",
-   "entries": 83,
+   "entries": 84,
    "kept": 2,
    "error": null
   },
@@ -140,7 +140,7 @@
    "verified": true,
    "ok": true,
    "url": "https://www.swissinfo.ch/eng/sitemap-news.xml",
-   "entries": 22,
+   "entries": 21,
    "kept": 0,
    "error": null
   },
