@@ -177,7 +177,8 @@
       "\\bhit by\\b",
       "\\btargeted\\b",
       "\\bclaims? (?:responsibility|attack)",
-      "cyber-attack"
+      "cyber-attack",
+      "cybervorfall\\b"
     ],
     "advisory": [
       "vulnerabilit",
@@ -366,6 +367,7 @@
     "swissmedic",
     "\\bsuva\\b",
     "\\bcss\\b",
+    "swica",
     "sanitas",
     "visana",
     "\\bbkw\\b",

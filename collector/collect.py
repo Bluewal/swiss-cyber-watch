@@ -50,6 +50,8 @@ GENERIC_WORDS = set("""
 cyberangriff cyberangriffe cyberattaque cyberattaques hackerangriff ransomware angriff attaque update suisse schweiz schweizer
 daten donnees datenabfluss datenleck kundendaten cyberkriminelle hacker betroffen folgen dienste services systeme
 interview phishing malware schwachstelle schwachstellen faille sicherheitslucke cybersecurite cybersicherheit
+cybervorfall cybervorfalle cyberincident cyberincidents sicherheitsvorfall vorfall incident incidents
+swiss cyber security cyber-attack cyberattack
 microsoft google apple windows linux android chatgpt bundesrat conseil federal federale confederation
 """.split())
 
@@ -390,6 +392,8 @@ def assign_clusters(items: list[dict]) -> None:
         # Capitalised words only: names are, verbs ('greifen') are not. German nouns are capitalised
         # too, but two different incidents rarely share a rare noun within a few days.
         found = {fold(w) for w in re.findall(r"\b[A-ZÄÖÜÉÈ][\wÀ-ÿ-]{3,}", title)}
+        # 'Abacus-Systeme' names Abacus too: the part before a hyphen counts as a name of its own.
+        found |= {w.split("-")[0] for w in found if "-" in w and len(w.split("-")[0]) >= 4}
         rare = {w for w in found if df[w] <= RARE_WORD_MAX and w not in GENERIC_WORDS}
         return {NAME_ALIASES.get(w, w) for w in rare}
 
@@ -592,14 +596,16 @@ def build_stats(items: list[dict], now: dt.datetime) -> dict:
             "by_category": {c: len({i["cluster"] for i in subset if i["category"] == c}) for c in CATEGORIES},
         }
 
+    # Stories per day, counted like the dashboard's key figures: Swiss-related stories, grouped from
+    # their Swiss-related articles, on the day of the first one, labelled by their headline.
     daily = defaultdict(lambda: {"incident": 0, "other": 0})
-    seen = set()
-    for item in sorted(window(90), key=lambda i: i["published"]):
-        if item["cluster"] in seen:
-            continue
-        seen.add(item["cluster"])
-        day = item["published"][:10]
-        daily[day]["incident" if item["category"] == "incident" else "other"] += 1
+    groups: dict[str, list[dict]] = {}
+    for item in window(90):
+        if item["swiss"]:
+            groups.setdefault(item["cluster"], []).append(item)
+    for group in groups.values():
+        day = min(i["published"] for i in group)[:10]
+        daily[day]["incident" if lead_item(group)["category"] == "incident" else "other"] += 1
     days = []
     for offset in range(89, -1, -1):
         day = (now - dt.timedelta(days=offset)).date().isoformat()
@@ -763,7 +769,7 @@ def build_summary(items: list[dict], stats: dict, places_cfg: dict, now: dt.date
         words = "|".join(re.escape(fold(w)) for w in place["words"])
         patterns.append((place, re.compile(f"(^|[^a-z])({words})([^a-z]|$)")))
     marks = {}
-    for group in clusters.values():
+    for group in swiss:  # Swiss-related stories only, like the dashboard map
         text = fold(" ".join(i["title"] for i in group))
         for place, rx in patterns:
             if rx.search(text):

@@ -1,52 +1,220 @@
 {
-  "_comment": "Real or realistic titles with the expected decision of the keyword rules. Each field is optional: only what is listed is checked. 'cyber' = passes the cyber filter (sources that are not security outlets), 'swiss' = names Switzerland, 'foreign' = names another country, 'category' = law | incident | advisory | policy | other. When a title is misclassified on the site, add it here with the right answer, then fix collector/keywords.json until the tests pass.",
-  "titles": [
-    {"title": "«Katze hält mich als Geisel»: Tesla Cybercab kommt nicht weiter", "cyber": false, "note": "product name, seen 15.12.2026"},
-    {"title": "Tesla ruft den Cybertruck zurück", "cyber": false},
-    {"title": "Cyberpunk 2077 bekommt ein letztes Update", "cyber": false},
-    {"title": "Cyber Monday: les meilleures offres de l'année", "cyber": false},
-    {"title": "Black Friday und Cyberweek: so viel kaufen Schweizer online", "cyber": false},
-    {"title": "Cyberangriff auf Tesla: Daten von Cybertruck-Besitzern gestohlen", "cyber": true, "category": "incident"},
-    {"title": "Hackathon de l'EPFL ce week-end", "cyber": false},
-    {"title": "Le Conseil fédéral adopte le budget", "cyber": false},
-    {"title": "Schweizer Ärztin warnt vor Hype um koreanische Beautyprodukte", "cyber": false},
-    {"title": "Datenleck bei Zürcher Spital", "cyber": true},
-    {"title": "Faille critique dans Exchange", "cyber": true},
-
-    {"title": "Cyberkriminelle greifen IT-Infrastruktur der Bedag an", "cyber": true, "category": "incident"},
-    {"title": "Cyberangriff auf Bedag (Update)", "cyber": true, "category": "incident"},
-    {"title": "Chocolatier Läderach meldet Abfluss von Kundendaten", "category": "incident", "swiss": true},
-    {"title": "Mobiliar sperrt Kundenportal und App nach Cyberangriff", "cyber": true, "swiss": true, "category": "incident"},
-    {"title": "La Mobilière limite ses services après une cyberattaque", "cyber": true, "category": "incident"},
-    {"title": "Nestle confirms cyberattack after hackers demand $80 million", "cyber": true, "category": "incident"},
-    {"title": "Swiss Foreign Minister Cassis among alleged cyber-attack victims", "cyber": true, "swiss": true, "category": "incident"},
-    {"title": "Computerschule Bern erleidet Ransomware-Angriff", "cyber": true, "swiss": true, "category": "incident"},
-    {"title": "Cyberangriff auf Gemeinde im Aargau", "cyber": true, "category": "incident"},
-
-    {"title": "Hacker in Genf verhaftet", "cyber": true, "category": "law"},
-    {"title": "Swiss police arrested two suspects", "category": "law"},
-    {"title": "La police enquête sur un nouveau processus", "cyber": false},
-
-    {"title": "L'OFCS met en garde contre un phishing", "cyber": true, "category": "advisory"},
-    {"title": "Gefälschte Amavita-E-Mails locken mit Rabatt auf Erste-Hilfe-Sets", "category": "advisory"},
-    {"title": "Microsoft alerte sur une faille zero-day exploitée dans Exchange Server", "cyber": true, "swiss": false, "category": "advisory"},
-
-    {"title": "Bundesrat verabschiedet Cybersicherheitsverordnung", "cyber": true, "category": "policy"},
-    {"title": "Le Conseil fédéral va signer la Convention de l’ONU contre la cybercriminalité (update)", "cyber": true, "category": "policy"},
-    {"title": "Bundesrat will Datenschutzrecht stärken", "swiss": true, "category": "policy"},
-
-    {"title": "Hiver, cyberattaques, guerre: êtes-vous prêt en cas de crise?", "cyber": true, "category": "other", "note": "a question is not an incident"},
-    {"title": "Post, Schoggi oder Tiefkühler: So greifen uns Hacker an", "cyber": true, "category": "other"},
-    {"title": "Die Welle der automatischen Cyberangriffe mit KI ist am Anrollen", "cyber": true, "category": "other"},
-    {"title": "Les cyberattaques recourant à l'IA se multiplient en Suisse, 12 cas signalés", "cyber": true, "swiss": true, "category": "other"},
-
-    {"title": "Attaque contre une PME valaisanne à Sion", "swiss": true},
-    {"title": "Schweizer Firmen im Visier", "swiss": true},
-    {"title": "Über 200 Schweizer Firmen angegriffen: Schlag gegen Akira-Hacker", "cyber": true, "swiss": true},
-    {"title": "Microsoft patches Windows zero-day", "cyber": true, "swiss": false},
-    {"title": "Nouvelle version du logiciel, décision globale", "swiss": false, "note": "'sion' and 'bale' inside other words"},
-    {"title": "Londres accuse Moscou d'une cyberattaque", "cyber": true, "foreign": true},
-    {"title": "Piratages en série à Bercy", "cyber": true, "foreign": true},
-    {"title": "Russische Gruppen bekennen sich zum Cyberangriff auf Firmen in Europa", "cyber": true, "foreign": true}
-  ]
+ "_comment": "Real or realistic titles with the expected decision of the keyword rules. Each field is optional: only what is listed is checked. 'cyber' = passes the cyber filter (sources that are not security outlets), 'swiss' = names Switzerland, 'foreign' = names another country, 'category' = law | incident | advisory | policy | other. When a title is misclassified on the site, add it here with the right answer, then fix collector/keywords.json until the tests pass.",
+ "titles": [
+  {
+   "title": "«Katze hält mich als Geisel»: Tesla Cybercab kommt nicht weiter",
+   "cyber": false,
+   "note": "product name, seen 15.12.2026"
+  },
+  {
+   "title": "Tesla ruft den Cybertruck zurück",
+   "cyber": false
+  },
+  {
+   "title": "Cyberpunk 2077 bekommt ein letztes Update",
+   "cyber": false
+  },
+  {
+   "title": "Cyber Monday: les meilleures offres de l'année",
+   "cyber": false
+  },
+  {
+   "title": "Black Friday und Cyberweek: so viel kaufen Schweizer online",
+   "cyber": false
+  },
+  {
+   "title": "Cyberangriff auf Tesla: Daten von Cybertruck-Besitzern gestohlen",
+   "cyber": true,
+   "category": "incident"
+  },
+  {
+   "title": "Hackathon de l'EPFL ce week-end",
+   "cyber": false
+  },
+  {
+   "title": "Le Conseil fédéral adopte le budget",
+   "cyber": false
+  },
+  {
+   "title": "Schweizer Ärztin warnt vor Hype um koreanische Beautyprodukte",
+   "cyber": false
+  },
+  {
+   "title": "Datenleck bei Zürcher Spital",
+   "cyber": true
+  },
+  {
+   "title": "Faille critique dans Exchange",
+   "cyber": true
+  },
+  {
+   "title": "Cyberkriminelle greifen IT-Infrastruktur der Bedag an",
+   "cyber": true,
+   "category": "incident"
+  },
+  {
+   "title": "Cyberangriff auf Bedag (Update)",
+   "cyber": true,
+   "category": "incident"
+  },
+  {
+   "title": "Chocolatier Läderach meldet Abfluss von Kundendaten",
+   "category": "incident",
+   "swiss": true
+  },
+  {
+   "title": "Mobiliar sperrt Kundenportal und App nach Cyberangriff",
+   "cyber": true,
+   "swiss": true,
+   "category": "incident"
+  },
+  {
+   "title": "La Mobilière limite ses services après une cyberattaque",
+   "cyber": true,
+   "category": "incident"
+  },
+  {
+   "title": "Nestle confirms cyberattack after hackers demand $80 million",
+   "cyber": true,
+   "category": "incident"
+  },
+  {
+   "title": "Swiss Foreign Minister Cassis among alleged cyber-attack victims",
+   "cyber": true,
+   "swiss": true,
+   "category": "incident"
+  },
+  {
+   "title": "Computerschule Bern erleidet Ransomware-Angriff",
+   "cyber": true,
+   "swiss": true,
+   "category": "incident"
+  },
+  {
+   "title": "Cyberangriff auf Gemeinde im Aargau",
+   "cyber": true,
+   "category": "incident"
+  },
+  {
+   "title": "Hacker in Genf verhaftet",
+   "cyber": true,
+   "category": "law"
+  },
+  {
+   "title": "Swiss police arrested two suspects",
+   "category": "law"
+  },
+  {
+   "title": "La police enquête sur un nouveau processus",
+   "cyber": false
+  },
+  {
+   "title": "L'OFCS met en garde contre un phishing",
+   "cyber": true,
+   "category": "advisory"
+  },
+  {
+   "title": "Gefälschte Amavita-E-Mails locken mit Rabatt auf Erste-Hilfe-Sets",
+   "category": "advisory"
+  },
+  {
+   "title": "Microsoft alerte sur une faille zero-day exploitée dans Exchange Server",
+   "cyber": true,
+   "swiss": false,
+   "category": "advisory"
+  },
+  {
+   "title": "Bundesrat verabschiedet Cybersicherheitsverordnung",
+   "cyber": true,
+   "category": "policy"
+  },
+  {
+   "title": "Le Conseil fédéral va signer la Convention de l’ONU contre la cybercriminalité (update)",
+   "cyber": true,
+   "category": "policy"
+  },
+  {
+   "title": "Bundesrat will Datenschutzrecht stärken",
+   "swiss": true,
+   "category": "policy"
+  },
+  {
+   "title": "Hiver, cyberattaques, guerre: êtes-vous prêt en cas de crise?",
+   "cyber": true,
+   "category": "other",
+   "note": "a question is not an incident"
+  },
+  {
+   "title": "Post, Schoggi oder Tiefkühler: So greifen uns Hacker an",
+   "cyber": true,
+   "category": "other"
+  },
+  {
+   "title": "Die Welle der automatischen Cyberangriffe mit KI ist am Anrollen",
+   "cyber": true,
+   "category": "other"
+  },
+  {
+   "title": "Les cyberattaques recourant à l'IA se multiplient en Suisse, 12 cas signalés",
+   "cyber": true,
+   "swiss": true,
+   "category": "other"
+  },
+  {
+   "title": "Attaque contre une PME valaisanne à Sion",
+   "swiss": true
+  },
+  {
+   "title": "Schweizer Firmen im Visier",
+   "swiss": true
+  },
+  {
+   "title": "Über 200 Schweizer Firmen angegriffen: Schlag gegen Akira-Hacker",
+   "cyber": true,
+   "swiss": true
+  },
+  {
+   "title": "Microsoft patches Windows zero-day",
+   "cyber": true,
+   "swiss": false
+  },
+  {
+   "title": "Nouvelle version du logiciel, décision globale",
+   "swiss": false,
+   "note": "'sion' and 'bale' inside other words"
+  },
+  {
+   "title": "Londres accuse Moscou d'une cyberattaque",
+   "cyber": true,
+   "foreign": true
+  },
+  {
+   "title": "Piratages en série à Bercy",
+   "cyber": true,
+   "foreign": true
+  },
+  {
+   "title": "Russische Gruppen bekennen sich zum Cyberangriff auf Firmen in Europa",
+   "cyber": true,
+   "foreign": true
+  },
+  {
+   "title": "Swica à son tour victime d'une cyberattaque",
+   "cyber": true,
+   "swiss": true,
+   "category": "incident",
+   "note": "Swiss insurer, seen 14.12.2026"
+  },
+  {
+   "title": "Swica meldet Cybervorfall",
+   "cyber": true,
+   "swiss": true,
+   "category": "incident"
+  },
+  {
+   "title": "Abacus-Systeme nach Cybervorfall stabilisiert",
+   "cyber": true,
+   "swiss": true
+  }
+ ]
 }

@@ -135,7 +135,8 @@ function setPlaces(data) {
 
 function placeCounts(period) {
   const counts = new Map();
-  for (const c of clusters(period)) {
+  // Swiss-related stories only, grouped from their Swiss-related articles: the same counting as the key figures.
+  for (const c of clusters(period.filter((i) => i.swiss))) {
     const text = fold(c.items.map((i) => i.title).join(" "));
     for (const [name, re] of PLACE_RE) {
       if (!re.test(text)) continue;
@@ -422,9 +423,11 @@ function renderKpis(period) {
 
 function renderIncidents(period) {
   const box = $("incidents");
-  const list = clusters(period.filter((i) => i.swiss && i.category === "incident"))
-    .sort((a, b) => b.sources.size - a.sources.size || b.newest.published.localeCompare(a.newest.published))
-    .slice(0, 8);
+  // Same definition as the "incidents" key figure: Swiss-related stories whose headline reports an
+  // incident. All of them, the biggest first, so the list and the figure always agree.
+  const list = clusters(period.filter((i) => i.swiss))
+    .filter((c) => c.latest.category === "incident")
+    .sort((a, b) => b.sources.size - a.sources.size || b.newest.published.localeCompare(a.newest.published));
   box.replaceChildren();
   // The three biggest stories first; the rest behind a button, so the panel never scrolls inside the page.
   const more = $("inc-more");
