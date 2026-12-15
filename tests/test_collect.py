@@ -367,6 +367,36 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(summary["counts"], {"stories": p["30"]["stories"], "incidents": p["30"]["incidents"]})
         self.assertEqual({m["name"]: m["stories"] for m in summary["map"]["places"]}, {"Bern": 2, "Geneva": 1})
 
+    def test_kev(self):
+        now = dt.datetime(2026, 12, 15, 8, tzinfo=dt.timezone.utc)
+        def row(cve, added, ransomware="Unknown", vendor="Fortinet"):
+            return {"cveID": cve, "vendorProject": vendor, "product": "FortiOS", "vulnerabilityName": "Fortinet FortiOS Heap Overflow",
+                    "dateAdded": added, "knownRansomwareCampaignUse": ransomware, "notes": "long text not kept"}
+        payload = {"catalogVersion": "2026.12.14", "vulnerabilities": [
+            row("CVE-2026-1111", "2026-12-14", "Known"), row("CVE-2026-2222", "2026-12-01"),
+            row("CVE-2020-0001", "2026-08-01"), row("not-a-cve", "2026-12-10"), row("CVE-2026-3333", "2026-12-20")]}
+        calls = []
+        def fetcher(url):
+            calls.append(url)
+            if "cisa.gov" in url:
+                raise collect.FeedError("HTTP 403")
+            return json.dumps(payload).encode()
+        kev, health = collect.collect_kev(None, now, fetcher)
+        self.assertTrue(health["ok"])
+        self.assertEqual(len(calls), 2, "falls back to the GitHub mirror")
+        self.assertEqual([k["cve"] for k in kev["items"]], ["CVE-2026-1111", "CVE-2026-2222"],
+                         "last 90 days only, newest first; no future date, no malformed id")
+        self.assertTrue(kev["items"][0]["ransomware"])
+        self.assertNotIn("notes", kev["items"][0])
+        p = collect.build_periods([], {}, now, kev)
+        self.assertEqual(p["7"]["kev"], {"added": 1, "ransomware": 1})
+        self.assertEqual(p["30"]["kev"], {"added": 2, "ransomware": 1})
+        def down(url):
+            raise collect.FeedError("offline")
+        kept, health = collect.collect_kev(kev, now, down)
+        self.assertFalse(health["ok"])
+        self.assertEqual(kept, kev, "the last data is kept when the source is down")
+
     def test_corrections(self):
         items = [{"link": "https://e.ch/1", "category": "incident", "swiss": True},
                  {"link": "https://e.ch/2", "category": "incident", "swiss": True},
