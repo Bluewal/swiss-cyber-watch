@@ -1,12 +1,17 @@
 name: AI shadow test
 
-# Manual only. Labels the stored articles with AI models and compares with the keyword rules.
+# Manual only. Tests AI models on the stored articles: categories (labels) or story grouping (groups).
 # Changes nothing: no commit, no deploy. The report is in the run summary and as an artifact.
 on:
   workflow_dispatch:
     inputs:
+      test:
+        description: "labels: compare models on the categories; groups: would the model merge stories the rules keep apart?"
+        type: choice
+        options: [labels, groups]
+        default: labels
       models:
-        description: Workers AI models, comma-separated
+        description: Workers AI models, comma-separated (labels test only)
         default: "@cf/openai/gpt-oss-120b,@cf/zai-org/glm-4.7-flash,@cf/meta/llama-4-scout-17b-16e-instruct"
 
 permissions:
@@ -19,18 +24,19 @@ jobs:
     environment: cloudflare
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Label with each model and compare
+      - name: Run the test
         env:
           CF_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
           MODELS: ${{ inputs.models }}
+          TEST: ${{ inputs.test }}
           REPORT_MD: ${{ runner.temp }}/report.md
           REPORT_JSON: ${{ runner.temp }}/answers.json
         run: |
           if [ -z "$CF_AI_TOKEN" ] || [ -z "$CF_ACCOUNT_ID" ]; then
             echo "::error::CF_AI_TOKEN secret or CLOUDFLARE_ACCOUNT_ID variable missing."; exit 1
           fi
-          python3 tools/ai_eval.py
+          if [ "$TEST" = "groups" ]; then python3 tools/ai_group_eval.py; else python3 tools/ai_eval.py; fi
           cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
