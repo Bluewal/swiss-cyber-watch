@@ -260,6 +260,22 @@
   "ai_category": "law"
  },
  {
+  "id": "1efa2f8b41ace299",
+  "title": "Des centaines de serveurs du groupe de cybercriminels Akira ont été saisis lors d'une opération internationale suite à un mandat suisse",
+  "link": "https://www.letemps.ch/cyber/des-centaines-de-serveurs-du-groupe-de-cybercriminels-akira-ont-ete-saisis-lors-d-une-operation-internationale-suite-a-un-mandat-suisse",
+  "source": "letemps-cyber",
+  "source_name": "Le Temps (Cyber)",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-14T15:25:32Z",
+  "category": "law",
+  "swiss": true,
+  "ai_category": "law",
+  "first_seen": "2026-12-15T19:49:25Z",
+  "cluster": "2ebd07458067264b",
+  "places": []
+ },
+ {
   "id": "557bb1b9c59793c6",
   "title": "Swica meldet Cybervorfall",
   "link": "https://www.inside-it.ch/swica-meldet-cybervorfall-20261214",
@@ -702,6 +718,22 @@
   "ai_category": "advisory"
  },
  {
+  "id": "674956b82ae4dfce",
+  "title": "«Déconnectez tout ce qui est possible d’internet»: menace majeure en cybersécurité, l’IA crée un vent de panique qui touche la Suisse",
+  "link": "https://www.letemps.ch/cyber/cybersecurite/deconnectez-tout-ce-qui-est-possible-d-internet-menace-majeure-en-cybersecurite-l-ia-cree-un-vent-de-panique-qui-touche-la-suisse",
+  "source": "letemps-cyber",
+  "source_name": "Le Temps (Cyber)",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-12T04:30:09Z",
+  "category": "advisory",
+  "swiss": true,
+  "ai_category": "advisory",
+  "first_seen": "2026-12-15T19:49:25Z",
+  "cluster": "674956b82ae4dfce",
+  "places": []
+ },
+ {
   "id": "2b72860c2cdbff90",
   "title": "Cyberattaques à l'IA: Trump donne 90 jours pour traquer les failles",
   "link": "https://www.lfm.ch/actualite/international/cyberattaques-a-lia-trump-donne-90-jours-pour-traquer-les-failles/",
@@ -1019,7 +1051,8 @@
   "swiss": false,
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "7f5e9a897dde7062",
-  "places": []
+  "places": [],
+  "ai_category": "advisory"
  },
  {
   "id": "82ed095dd2be965d",
@@ -1036,7 +1069,8 @@
   "cluster": "18894337c68c6cf5",
   "places": [
    "St. Gallen"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "e3bf8977bbca6719",
@@ -1051,7 +1085,8 @@
   "swiss": true,
   "first_seen": "2026-12-14T11:51:48Z",
   "cluster": "e3bf8977bbca6719",
-  "places": []
+  "places": [],
+  "ai_category": "policy"
  },
  {
   "id": "9cab12876cb6282d",
@@ -1066,7 +1101,8 @@
   "swiss": true,
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "9cab12876cb6282d",
-  "places": []
+  "places": [],
+  "ai_category": "policy"
  },
  {
   "id": "4889d665b1a63a5f",
@@ -1081,7 +1117,8 @@
   "swiss": true,
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "4889d665b1a63a5f",
-  "places": []
+  "places": [],
+  "ai_category": "policy"
  },
  {
   "id": "32abf5d39b92b8e1",
@@ -1096,7 +1133,8 @@
   "swiss": true,
   "first_seen": "2026-12-14T11:51:48Z",
   "cluster": "32abf5d39b92b8e1",
-  "places": []
+  "places": [],
+  "ai_category": "other"
  },
  {
   "id": "b17c1ac28b3b4847",
@@ -1113,7 +1151,8 @@
   "cluster": "b17c1ac28b3b4847",
   "places": [
    "Neuchâtel"
-  ]
+  ],
+  "ai_category": "advisory"
  },
  {
   "id": "22f0e99da66eb979",
@@ -1128,7 +1167,8 @@
   "swiss": false,
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "6dc0bc54d8af8a19",
-  "places": []
+  "places": [],
+  "ai_category": "advisory"
  },
  {
   "id": "6dc0bc54d8af8a19",
@@ -1143,7 +1183,8 @@
   "swiss": false,
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "6dc0bc54d8af8a19",
-  "places": []
+  "places": [],
+  "ai_category": "advisory"
  },
  {
   "id": "6fa76b776ee1d873",
@@ -1157,10 +1198,11 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T12:05:46Z",
-  "cluster": "a245b41b9055b89f",
+  "cluster": "eef7ac5e27b895bf",
   "places": [
    "Vevey"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "6354878cc46cfeb8",
@@ -1177,7 +1219,8 @@
   "cluster": "6354878cc46cfeb8",
   "places": [
    "Glarus"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "a9b58d90e4d94b7a",
@@ -1191,10 +1234,11 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "a245b41b9055b89f",
+  "cluster": "eef7ac5e27b895bf",
   "places": [
    "Vevey"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "9553fb5d57148e80",
@@ -1211,7 +1255,8 @@
   "cluster": "18894337c68c6cf5",
   "places": [
    "St. Gallen"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "a245b41b9055b89f",
@@ -1225,10 +1270,11 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "a245b41b9055b89f",
+  "cluster": "eef7ac5e27b895bf",
   "places": [
    "Vevey"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "436a882118222f6c",
@@ -1243,7 +1289,8 @@
   "swiss": false,
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "436a882118222f6c",
-  "places": []
+  "places": [],
+  "ai_category": "advisory"
  },
  {
   "id": "61a8f1e24c4a0dea",
@@ -1260,7 +1307,8 @@
   "cluster": "18894337c68c6cf5",
   "places": [
    "St. Gallen"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "349a241963432b65",
@@ -1275,7 +1323,8 @@
   "swiss": false,
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "349a241963432b65",
-  "places": []
+  "places": [],
+  "ai_category": "advisory"
  },
  {
   "id": "18894337c68c6cf5",
@@ -1292,7 +1341,8 @@
   "cluster": "18894337c68c6cf5",
   "places": [
    "St. Gallen"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "ec516974462f87ec",
@@ -1307,7 +1357,8 @@
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "ec516974462f87ec",
-  "places": []
+  "places": [],
+  "ai_category": "policy"
  },
  {
   "id": "78a1d7e146acfb78",
@@ -1322,7 +1373,8 @@
   "swiss": false,
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "34deeeb0206bf4ef",
-  "places": []
+  "places": [],
+  "ai_category": "advisory"
  },
  {
   "id": "40d5cf8883ec7d2e",
@@ -1337,7 +1389,8 @@
   "swiss": false,
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "40d5cf8883ec7d2e",
-  "places": []
+  "places": [],
+  "ai_category": "advisory"
  },
  {
   "id": "60b5bb6d5b156684",
@@ -1354,7 +1407,8 @@
   "cluster": "60b5bb6d5b156684",
   "places": [
    "Bern"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "7d79eb46e7c5af1c",
@@ -1371,6 +1425,25 @@
   "cluster": "7d79eb46e7c5af1c",
   "places": [
    "Geneva"
+  ],
+  "ai_category": "incident"
+ },
+ {
+  "id": "f904a8a6396996cc",
+  "title": "«L’attaque a l’air très crédible»: Nestlé face au spectre d’un piratage informatique massif",
+  "link": "https://www.letemps.ch/cyber/cybersecurite/l-attaque-a-l-air-tres-credible-nestle-face-au-spectre-d-un-piratage-informatique-massif",
+  "source": "letemps-cyber",
+  "source_name": "Le Temps (Cyber)",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-08T17:19:37Z",
+  "category": "other",
+  "swiss": true,
+  "ai_category": "other",
+  "first_seen": "2026-12-15T19:49:25Z",
+  "cluster": "eef7ac5e27b895bf",
+  "places": [
+   "Vevey"
   ]
  },
  {
@@ -1386,7 +1459,8 @@
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "5ed5d788bd94f343",
-  "places": []
+  "places": [],
+  "ai_category": "other"
  },
  {
   "id": "34deeeb0206bf4ef",
@@ -1401,7 +1475,26 @@
   "swiss": false,
   "first_seen": "2026-12-14T12:36:49Z",
   "cluster": "34deeeb0206bf4ef",
-  "places": []
+  "places": [],
+  "ai_category": "advisory"
+ },
+ {
+  "id": "eef7ac5e27b895bf",
+  "title": "Nestlé enquête sur une possible cyberattaque: des pirates réclament 80 millions de dollars de rançon",
+  "link": "https://www.letemps.ch/cyber/cybersecurite/cyberattaque-nestle-serait-victime-d-une-tentative-d-extorsion-de-80-millions-de-dollars",
+  "source": "letemps-cyber",
+  "source_name": "Le Temps (Cyber)",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-07T19:21:33Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_category": "incident",
+  "first_seen": "2026-12-15T19:49:25Z",
+  "cluster": "eef7ac5e27b895bf",
+  "places": [
+   "Vevey"
+  ]
  },
  {
   "id": "3295b996f3dc98e1",
@@ -1416,7 +1509,8 @@
   "swiss": false,
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "3295b996f3dc98e1",
-  "places": []
+  "places": [],
+  "ai_category": "other"
  },
  {
   "id": "e88627da69a0d8a0",
@@ -1431,7 +1525,8 @@
   "swiss": true,
   "first_seen": "2026-12-14T12:36:49Z",
   "cluster": "e88627da69a0d8a0",
-  "places": []
+  "places": [],
+  "ai_category": "other"
  },
  {
   "id": "9795dc90866e1f33",
@@ -1446,7 +1541,8 @@
   "swiss": false,
   "first_seen": "2026-12-14T12:36:49Z",
   "cluster": "9795dc90866e1f33",
-  "places": []
+  "places": [],
+  "ai_category": "advisory"
  },
  {
   "id": "a79d11f6dc2c0a37",
@@ -1461,7 +1557,8 @@
   "swiss": true,
   "first_seen": "2026-12-14T11:51:48Z",
   "cluster": "a79d11f6dc2c0a37",
-  "places": []
+  "places": [],
+  "ai_category": "policy"
  },
  {
   "id": "797b1e244d400736",
@@ -1476,7 +1573,8 @@
   "swiss": false,
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "797b1e244d400736",
-  "places": []
+  "places": [],
+  "ai_category": "incident"
  },
  {
   "id": "a64d678cc8259c07",
@@ -1491,7 +1589,8 @@
   "swiss": true,
   "first_seen": "2026-12-14T11:51:48Z",
   "cluster": "a64d678cc8259c07",
-  "places": []
+  "places": [],
+  "ai_category": "advisory"
  },
  {
   "id": "8dc6d2dabc26d799",
@@ -1506,7 +1605,8 @@
   "swiss": false,
   "first_seen": "2026-12-14T12:36:49Z",
   "cluster": "8dc6d2dabc26d799",
-  "places": []
+  "places": [],
+  "ai_category": "other"
  },
  {
   "id": "152c4c41be970b71",
@@ -1521,7 +1621,8 @@
   "swiss": false,
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "152c4c41be970b71",
-  "places": []
+  "places": [],
+  "ai_category": "other"
  },
  {
   "id": "dc1456a880415221",
@@ -1536,7 +1637,8 @@
   "swiss": true,
   "first_seen": "2026-12-14T11:51:48Z",
   "cluster": "dc1456a880415221",
-  "places": []
+  "places": [],
+  "ai_category": "other"
  },
  {
   "id": "f91d7aa831923c31",
@@ -1553,7 +1655,8 @@
   "cluster": "f91d7aa831923c31",
   "places": [
    "Bern"
-  ]
+  ],
+  "ai_category": "incident"
  },
  {
   "id": "88bedfe162d0b7ed",
@@ -1568,7 +1671,8 @@
   "swiss": false,
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "88bedfe162d0b7ed",
-  "places": []
+  "places": [],
+  "ai_category": "other"
  },
  {
   "id": "c14361698ba15caf",
@@ -1583,7 +1687,8 @@
   "swiss": false,
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "c14361698ba15caf",
-  "places": []
+  "places": [],
+  "ai_category": "other"
  },
  {
   "id": "03407ffedb61061d",
@@ -1598,7 +1703,8 @@
   "swiss": false,
   "first_seen": "2026-12-14T12:36:49Z",
   "cluster": "03407ffedb61061d",
-  "places": []
+  "places": [],
+  "ai_category": "other"
  },
  {
   "id": "0a4d1c77e19cbc43",
@@ -1613,6 +1719,7 @@
   "swiss": false,
   "first_seen": "2026-12-14T12:36:49Z",
   "cluster": "0a4d1c77e19cbc43",
-  "places": []
+  "places": [],
+  "ai_category": "other"
  }
 ]

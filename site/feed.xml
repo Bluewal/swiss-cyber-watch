@@ -25,11 +25,11 @@
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:2ebd07458067264b</id>
-    <title>Cybercriminalité : opération internationale contre le groupe « AKIRA » avec une participation déterminante de la Suisse</title>
-    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/vnIhx6VzSTtZ"/>
+    <title>Des centaines de serveurs du groupe de cybercriminels Akira ont été saisis lors d'une opération internationale suite à un mandat suisse</title>
+    <link rel="alternate" href="https://www.letemps.ch/cyber/des-centaines-de-serveurs-du-groupe-de-cybercriminels-akira-ont-ete-saisis-lors-d-une-operation-internationale-suite-a-un-mandat-suisse"/>
     <updated>2026-12-15T14:25:53Z</updated>
     <category term="law"/>
-    <summary>Law enforcement · NZZ Technologie, Swisscybersecurity.net, Netzwoche, SRF News, 20 Minuten, Swiss Federal Administration · 6 articles</summary>
+    <summary>Law enforcement · NZZ Technologie, Swisscybersecurity.net, Netzwoche, SRF News, Le Temps (Cyber), 20 Minuten, Swiss Federal Administration · 7 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:552ba42371c39142</id>
@@ -112,6 +112,14 @@
     <summary>Incident · Swissinfo</summary>
   </entry>
   <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:674956b82ae4dfce</id>
+    <title>«Déconnectez tout ce qui est possible d’internet»: menace majeure en cybersécurité, l’IA crée un vent de panique qui touche la Suisse</title>
+    <link rel="alternate" href="https://www.letemps.ch/cyber/cybersecurite/deconnectez-tout-ce-qui-est-possible-d-internet-menace-majeure-en-cybersecurite-l-ia-cree-un-vent-de-panique-qui-touche-la-suisse"/>
+    <updated>2026-12-12T04:30:09Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · Le Temps (Cyber)</summary>
+  </entry>
+  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:37fdf2312734b68c</id>
     <title>La Mobilière limite ses services après une cyberattaque</title>
     <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/la-mobiliere-limite-ses-services-apres-une-cyberattaque/"/>
@@ -192,12 +200,12 @@
     <summary>Advisory · ICTjournal</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:a245b41b9055b89f</id>
-    <title>Nestle confirms cyberattack after hackers demand $80 million</title>
-    <link rel="alternate" href="https://www.thelocal.ch/20261210/nestle-confirms-cyberattack-after-hackers-demand-80-million"/>
+    <id>tag:watch.lucienpannatier.ch,2026:eef7ac5e27b895bf</id>
+    <title>«L’attaque a l’air très crédible»: Nestlé face au spectre d’un piratage informatique massif</title>
+    <link rel="alternate" href="https://www.letemps.ch/cyber/cybersecurite/l-attaque-a-l-air-tres-credible-nestle-face-au-spectre-d-un-piratage-informatique-massif"/>
     <updated>2026-12-10T13:39:42Z</updated>
-    <category term="incident"/>
-    <summary>Incident · The Local Switzerland, Swisscybersecurity.net, Netzwoche · 3 articles</summary>
+    <category term="other"/>
+    <summary>Other · The Local Switzerland, Swisscybersecurity.net, Netzwoche, Le Temps (Cyber) · 5 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:ec516974462f87ec</id>

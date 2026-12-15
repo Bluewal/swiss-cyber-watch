@@ -1,45 +1,45 @@
 {
  "windows": {
   "7": {
-   "items": 83,
-   "stories": 48,
-   "swiss_stories": 27,
+   "items": 85,
+   "stories": 49,
+   "swiss_stories": 28,
    "incident_stories": 16,
    "official": 5,
    "by_category": {
     "incident": 16,
     "law": 3,
-    "advisory": 11,
+    "advisory": 12,
     "policy": 7,
     "other": 14
    }
   },
   "30": {
-   "items": 95,
-   "stories": 59,
-   "swiss_stories": 33,
+   "items": 99,
+   "stories": 60,
+   "swiss_stories": 34,
    "incident_stories": 19,
    "official": 9,
    "by_category": {
     "incident": 19,
     "law": 3,
-    "advisory": 11,
+    "advisory": 12,
     "policy": 9,
-    "other": 20
+    "other": 21
    }
   },
   "90": {
-   "items": 98,
-   "stories": 62,
-   "swiss_stories": 33,
+   "items": 102,
+   "stories": 63,
+   "swiss_stories": 34,
    "incident_stories": 19,
    "official": 9,
    "by_category": {
     "incident": 19,
     "law": 3,
-    "advisory": 11,
+    "advisory": 12,
     "policy": 9,
-    "other": 23
+    "other": 24
    }
   }
  },
@@ -452,7 +452,7 @@
   {
    "day": "2026-12-07",
    "incident": 0,
-   "other": 0
+   "other": 1
   },
   {
    "day": "2026-12-08",
@@ -466,7 +466,7 @@
   },
   {
    "day": "2026-12-10",
-   "incident": 3,
+   "incident": 2,
    "other": 1
   },
   {
@@ -477,7 +477,7 @@
   {
    "day": "2026-12-12",
    "incident": 1,
-   "other": 1
+   "other": 2
   },
   {
    "day": "2026-12-13",
@@ -653,9 +653,9 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-15T18:40:21Z",
+  "generated": "2026-12-15T19:49:25Z",
   "7": {
-   "stories": 27,
+   "stories": 28,
    "incidents": 12,
    "official": 5,
    "incident_stories": [
@@ -664,7 +664,7 @@
     "37fdf2312734b68c",
     "aaacfde5be407f1a",
     "6354878cc46cfeb8",
-    "a245b41b9055b89f",
+    "eef7ac5e27b895bf",
     "18906140e1a1a90b",
     "b89b333e4f1f443e",
     "0f5f1dfc2b1e0b64",
@@ -750,8 +750,8 @@
    }
   },
   "30": {
-   "stories": 33,
-   "incidents": 13,
+   "stories": 34,
+   "incidents": 12,
    "official": 9,
    "incident_stories": [
     "18894337c68c6cf5",
@@ -759,7 +759,6 @@
     "37fdf2312734b68c",
     "aaacfde5be407f1a",
     "6354878cc46cfeb8",
-    "a245b41b9055b89f",
     "18906140e1a1a90b",
     "b89b333e4f1f443e",
     "0f5f1dfc2b1e0b64",
@@ -786,7 +785,7 @@
     {
      "name": "Vevey",
      "stories": 2,
-     "incidents": 1,
+     "incidents": 0,
      "last": "c25c3394778a51ae",
      "newest": "2026-12-11T15:38:31Z"
     },
@@ -846,8 +845,8 @@
    }
   },
   "90": {
-   "stories": 33,
-   "incidents": 13,
+   "stories": 34,
+   "incidents": 12,
    "official": 9,
    "incident_stories": [
     "18894337c68c6cf5",
@@ -855,7 +854,6 @@
     "37fdf2312734b68c",
     "aaacfde5be407f1a",
     "6354878cc46cfeb8",
-    "a245b41b9055b89f",
     "18906140e1a1a90b",
     "b89b333e4f1f443e",
     "0f5f1dfc2b1e0b64",
@@ -882,7 +880,7 @@
     {
      "name": "Vevey",
      "stories": 2,
-     "incidents": 1,
+     "incidents": 0,
      "last": "c25c3394778a51ae",
      "newest": "2026-12-11T15:38:31Z"
     },
