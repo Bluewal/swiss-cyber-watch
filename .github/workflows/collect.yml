@@ -37,9 +37,13 @@ jobs:
       - name: Test
         run: python3 -m unittest discover -s tests
 
-      - name: Collect feeds and commit if the data changed
+      - name: Collect feeds (timed runs) or rebuild the data (code pushes), commit if it changed
         id: commit
         env:
+          # A code push only rebuilds the data files from the stored data with the new code: no request
+          # to any source. The sources are asked only by the timed runs, every two hours, however many
+          # changes are merged (several collections in a row got some outlets to refuse us).
+          MODE: ${{ github.event_name == 'push' && '--rebuild' || '' }}
           # Read-only Cloudflare Radar token (Account > Radar > Read). Without it, the Radar panel
           # keeps its last data and the source shows as not working.
           RADAR_API_TOKEN: ${{ secrets.RADAR_API_TOKEN }}
@@ -51,7 +55,7 @@ jobs:
           for attempt in 1 2 3; do
             git fetch --quiet origin main
             git reset --quiet --hard origin/main
-            python3 collector/collect.py
+            python3 collector/collect.py $MODE
             # meta.json alone changes on every run; it is committed only with real data changes.
             # git status, not git diff: a new data file (radar.json on its first run) is untracked.
             if [ -z "$(git status --porcelain -- site/data site/feed.xml ':!site/data/meta.json')" ]; then

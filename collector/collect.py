@@ -607,7 +607,8 @@ def collect_radar(previous: dict | None, now: dt.datetime, token: str | None,
     daily = {d: v for d, v in daily.items() if d in keep}
     if not token:
         health["error"] = "no token"
-        return ({"daily": dict(sorted(daily.items()))} if daily else None), health
+        return ({"daily": dict(sorted(daily.items())), "attribution": "https://radar.cloudflare.com/security/ch"}
+                if daily else None), health
     todo = [d for d in days if d.isoformat() not in daily or (today - d).days <= RADAR_SETTLE_DAYS]
     calls = 0
     try:
@@ -991,13 +992,21 @@ def apply_corrections(items: list[dict], corrections: dict) -> list[dict]:
     return out
 
 
-def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA) -> int:
+def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, offline: bool = False) -> int:
+    """Collect, then rebuild every data file. offline=True (after a code change) rebuilds them from
+    the stored data with the current code, without a single request: as if the last collection had
+    run with this code, at the same time and with the same source statuses."""
+    previous_meta = load_json(data_dir / "meta.json", {})
+    if offline:
+        now = parse_iso(previous_meta.get("generated") or iso(now or dt.datetime.now(UTC)))
+        def fetcher(url):  # never called for feeds; anything else keeps its last data
+            raise FeedError("offline rebuild")
     now = now or dt.datetime.now(UTC)
     sources = load_json(COLLECTOR / "sources.json", None)
     rules = Rules(load_json(COLLECTOR / "keywords.json", None))
 
     new_items, health = [], []
-    for source in sources["feeds"]:
+    for source in ([] if offline else sources["feeds"]):
         items, status = collect_feed(source, rules, now, fetcher)
         new_items.extend(items)
         health.append(status)
@@ -1018,7 +1027,7 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA) ->
     print(f"[{'ok ' if status['ok'] else 'ERR'}] cisa-kev: " + (status["error"] or f"{status['kept']} entries in {KEV_DAYS} days"), file=sys.stderr)
 
     radar_path = data_dir / "radar.json"
-    radar, status = collect_radar(load_json(radar_path, {}), now, os.environ.get("RADAR_API_TOKEN"))
+    radar, status = collect_radar(load_json(radar_path, {}), now, None if offline else os.environ.get("RADAR_API_TOKEN"))
     health.append(status)
     print(f"[{'ok ' if status['ok'] else 'ERR'}] radar: " + (status["error"] or f"{status['entries']} days fetched"), file=sys.stderr)
 
@@ -1062,6 +1071,8 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA) ->
     write_json(data_dir / "latest.json", {"items": build_latest(items),
                                           "summary": build_summary(items, stats, places_cfg, now),
                                           "dashboard": "https://watch.lucienpannatier.ch"}, compact=True)
+    if offline:  # the source statuses are those of the last real collection
+        health = previous_meta.get("sources") or health
     write_json(data_dir / "meta.json", {"generated": iso(now), "sources": health})
     feed_path = data_dir.parent / "feed.xml"
     feed_path.write_text(build_atom(items), encoding="utf-8")
@@ -1090,6 +1101,8 @@ def health_problems(meta: dict, radar: dict | None, now: dt.datetime) -> list[st
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--rebuild", action="store_true",
+                        help="rebuild the data files from the stored data with the current code, without any request")
     parser.add_argument("--check", action="store_true",
                         help="report partial failures of the last run (exit 1 if any), without collecting")
     args = parser.parse_args()
@@ -1098,7 +1111,7 @@ def main() -> int:
                                    dt.datetime.now(UTC))
         print("; ".join(problems) or "all good")
         return 1 if problems else 0
-    return run()
+    return run(offline=args.rebuild)
 
 
 if __name__ == "__main__":
