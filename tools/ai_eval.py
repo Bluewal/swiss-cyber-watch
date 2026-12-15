@@ -24,6 +24,11 @@ import collect  # noqa: E402
 
 CATEGORIES = collect.CATEGORIES
 BATCH = 20
+DEBUG = {}
+
+
+class Gone(RuntimeError):
+    """The model refuses every request (deprecated, unknown, no access): stop asking it."""
 
 PROMPT = """You label Swiss cybersecurity news headlines (French, German, English) for a public dashboard.
 For each headline give exactly one category:
@@ -44,7 +49,8 @@ def call(model: str, titles: list[str]) -> tuple[dict, dict]:
     body = json.dumps({
         "model": model,
         "temperature": 0,
-        "max_tokens": 4000,
+        "max_tokens": 8000,
+        "reasoning_effort": "low",  # reasoning models (gpt-oss, GLM): think briefly, keep tokens for the answer
         "messages": [{"role": "system", "content": PROMPT}, {"role": "user", "content": lines}],
     }).encode()
     request = urllib.request.Request(url, data=body, method="POST", headers={
@@ -57,12 +63,19 @@ def call(model: str, titles: list[str]) -> tuple[dict, dict]:
             break
         except urllib.error.HTTPError as exc:
             last = f"HTTP {exc.code}: {exc.read()[:300].decode(errors='replace')}"
+            if exc.code in (400, 401, 403, 404, 410):
+                raise Gone(last) from None
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
             last = type(exc).__name__
         time.sleep(5 * (attempt + 1))
     else:
         raise RuntimeError(last)
-    text = data["choices"][0]["message"].get("content") or ""
+    message = data["choices"][0]["message"]
+    text = message.get("content") or ""
+    if DEBUG.setdefault(model, True):  # first answer of each model, to see its shape in the log
+        DEBUG[model] = False
+        print(f"  {model}: first answer, finish={data['choices'][0].get('finish_reason')}, keys={sorted(message)}, "
+              f"content={text[:300]!r}")
     found = re.search(r"\{.*\}", text, re.S)
     labels = {}
     if found:
@@ -83,6 +96,10 @@ def label_all(model: str, titles: list[str]) -> tuple[list, dict]:
         chunk = titles[start:start + BATCH]
         try:
             labels, used = call(model, chunk)
+        except Gone as exc:
+            print(f"  {model}: stopped: {exc}")
+            failed += 1
+            break
         except RuntimeError as exc:
             print(f"  {model}: batch {start} failed: {exc}")
             failed += 1
@@ -133,6 +150,7 @@ def main() -> int:
         md.append("")
 
     Path(os.environ["REPORT_MD"]).write_text("\n".join(md) + "\n", encoding="utf-8")
+    print("\n".join(md))
     Path(os.environ["REPORT_JSON"]).write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0
 
