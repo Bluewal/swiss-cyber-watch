@@ -1,7 +1,7 @@
 {
  "windows": {
   "7": {
-   "items": 73,
+   "items": 74,
    "stories": 45,
    "swiss_stories": 25,
    "incident_stories": 16,
@@ -15,7 +15,7 @@
    }
   },
   "30": {
-   "items": 83,
+   "items": 84,
    "stories": 55,
    "swiss_stories": 30,
    "incident_stories": 19,
@@ -29,7 +29,7 @@
    }
   },
   "90": {
-   "items": 86,
+   "items": 87,
    "stories": 58,
    "swiss_stories": 30,
    "incident_stories": 19,
