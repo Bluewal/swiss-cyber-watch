@@ -108,15 +108,16 @@ main { padding-bottom: 40px; }
 #typed { color: var(--fg-strong); }
 .cursor { display: inline-block; width: 9px; height: 1.05em; background: var(--blue); vertical-align: text-bottom; margin-left: 2px; animation: blink 1.05s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
-/* The app icon in its tile, left of the title, as on the social preview image. */
-.idblock { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 22px; align-items: end; }
-.idblock .mark { grid-column: 1; grid-row: 1 / span 2; align-self: center; width: 64px; height: 64px; }
-.idblock .name, .idblock .tagline { grid-column: 2; }
-.idblock .statusbar { grid-column: 3; grid-row: 1 / span 2; margin-top: 0; justify-content: flex-end; }
+/* The mark (site/mark.svg) marks the title: about the height of its capitals, the tagline below it,
+   the same layout on every width. */
+.idblock { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; }
+.idblock .mark { grid-column: 1; grid-row: 1; width: 48px; height: 48px; }
+.idblock .name { grid-column: 2; grid-row: 1; }
+.idblock .tagline { grid-column: 1 / 3; grid-row: 2; }
+.idblock .statusbar { grid-column: 3; grid-row: 1 / span 2; align-self: end; margin-top: 0; justify-content: flex-end; }
 @media (max-width: 860px) {
-  .idblock { grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; align-items: center; }
-  .idblock .mark { grid-row: 1; width: 36px; height: 36px; }  /* about the title height: no extra line */
-  .idblock .tagline { grid-column: 1 / -1; }
+  .idblock { grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; }
+  .idblock .mark { width: 36px; height: 36px; }
   .idblock .statusbar { grid-column: 1 / -1; grid-row: auto; justify-content: flex-start; margin-top: 12px; }
 }
 .js .idblock { opacity: 0; transform: translateY(6px); transition: opacity .5s ease, transform .5s ease; }
