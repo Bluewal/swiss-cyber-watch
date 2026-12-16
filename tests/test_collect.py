@@ -708,6 +708,85 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class GroupTests(unittest.TestCase):
+    NOW = dt.datetime(2026, 12, 16, 12, 0, tzinfo=dt.timezone.utc)
+
+    def item(self, id_, title, hours_ago, places=(), category="incident"):
+        when = collect.iso(self.NOW - dt.timedelta(hours=hours_ago))
+        return {"id": id_, "title": title, "link": f"https://e.ch/{id_}", "published": when, "cluster": id_,
+                "category": category, "swiss": True, "places": list(places), "source_name": "S"}
+
+    def model(self, same):
+        calls = []
+        def poster(url, token, payload):
+            calls.append(payload["messages"][1]["content"])
+            return {"choices": [{"message": {"content": json.dumps({"same": same})}}]}
+        poster.calls = calls
+        return poster
+
+    def run_group(self, items, poster):
+        with mock.patch.dict(os.environ, {"CLOUDFLARE_ACCOUNT_ID": "a", "CF_AI_TOKEN": "t"}):
+            status = collect.ai_group(items, self.NOW, poster)
+        collect.apply_groups(items)
+        return status
+
+    def test_same_incident_is_merged_once(self):
+        old = self.item("a", "Lausanne: une cyberattaque perturbe l'informatique des tl", 3, ["Lausanne"])
+        new = self.item("b", "Les transports publics lausannois victimes d'une cyberattaque", 2, ["Lausanne"])
+        poster = self.model(0)
+        status = self.run_group([new, old], poster)
+        self.assertEqual((status["asked"], status["merged"]), (1, 1))
+        self.assertEqual(new["cluster"], "a", "the older story keeps its id")
+        self.assertEqual(new["ai_group"], "a")
+        # Next run: nothing asked again, the merge still applies (also in a rebuild).
+        new["cluster"], old["cluster"] = "b", "a"
+        self.assertEqual(self.run_group([new, old], poster)["asked"], 0)
+        self.assertEqual(new["cluster"], "a")
+        self.assertEqual(len(poster.calls), 1)
+
+    def test_different_places_never_asked_nor_merged(self):
+        a = self.item("a", "Cyberangriff auf Gemeinde Thun", 5, ["Thun"])
+        b = self.item("b", "Cyberangriff auf Gemeinde Chur", 1, ["Chur"])
+        poster = self.model(0)
+        self.run_group([b, a], poster)
+        self.assertEqual(poster.calls, [], "no candidate: nothing to ask")
+        self.assertNotEqual(a["cluster"], b["cluster"])
+
+    def test_only_incidents_and_null_keeps_apart(self):
+        a = self.item("a", "Phishing: BACS warnt", 5, category="advisory")
+        b = self.item("b", "Galliker gehackt", 2)
+        c = self.item("c", "Titlisbahnen melden Cyberangriff", 1)
+        poster = self.model(None)
+        status = self.run_group([c, b, a], poster)
+        self.assertEqual(status["asked"], 1, "c asked about b only; a is not an incident; b has nothing before it")
+        self.assertNotIn("Phishing", poster.calls[0], "an advisory is never a candidate")
+        self.assertEqual(len({a["cluster"], b["cluster"], c["cluster"]}), 3)
+        self.assertEqual(c["ai_group"], "")
+
+    def test_corrections_separate_and_same_as(self):
+        a = self.item("a", "Galliker gehackt", 3)
+        b = self.item("b", "Logistiker aus Altishofen angegriffen", 2)
+        b["ai_group"] = "a"
+        fixes = {"items": {"https://e.ch/b": {"separate": True}}}
+        items = collect.apply_corrections([b, a], fixes)
+        collect.apply_groups(items)
+        self.assertNotEqual(a["cluster"], b["cluster"])
+        c = self.item("c", "Thun: Datenleck", 1, ["Thun"])
+        a["places"] = ["Altishofen"]
+        items = collect.apply_corrections([c, a], {"items": {"https://e.ch/c": {"same_as": "https://e.ch/a"}}})
+        collect.apply_groups(items)
+        self.assertEqual(c["cluster"], "a", "a merge by hand wins over the place rule")
+
+    def test_model_error_is_reported_and_nothing_stored(self):
+        a = self.item("a", "Galliker gehackt", 3)
+        b = self.item("b", "Logistiker angegriffen", 2)
+        def poster(url, token, payload):
+            raise collect.ai.AIError("HTTP 429")
+        status = self.run_group([b, a], poster)
+        self.assertFalse(status["ok"])
+        self.assertNotIn("ai_group", b, "asked again next run")
+
+
 class KVSyncTests(unittest.TestCase):
     def fake(self, stored=None):
         store = dict(stored or {})
