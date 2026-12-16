@@ -47,6 +47,9 @@ def main() -> None:
                                ("apple-touch-icon.png", 180, svg())):
         cairosvg.svg2png(bytestring=source.encode(), write_to=str(SITE / name), output_width=size, output_height=size)
         print("wrote", name)
+    # The mark on the page, beside the title: the large icon without its tile, on transparent.
+    (SITE / "mark.svg").write_text(svg().replace(f'<rect width="160" height="160" fill="{BG}"/>', ""), encoding="utf-8")
+    print("wrote mark.svg")
     radar = (SITE / "favicon.svg").read_bytes()
     for size in SMALL:
         cairosvg.svg2png(bytestring=radar, write_to=str(SITE / f"icon-{size}.png"), output_width=size, output_height=size)
