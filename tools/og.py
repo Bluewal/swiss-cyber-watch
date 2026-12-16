@@ -24,16 +24,19 @@ d.line([(x0, y0 + 52), (x1, y0 + 52)], fill=BORDER, width=2)
 for i, c in enumerate([(60, 71, 89), (60, 71, 89), BLUE]):
     d.ellipse([x0 + 24 + i * 24, y0 + 19, x0 + 38 + i * 24, y0 + 33], fill=c)
 d.text((x0 + 108, y0 + 15), "~/watch · zsh", font=f("JetBrainsMono-Regular", 20), fill=DIM)
-# radar (same mark as the favicon)
+# the app icon (radar over an Alpine ridge, drawn by tools/icons.py), in a rounded tile
+import io, sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cairosvg, icons
 cx, cy, px = x0 + 50, y0 + 100, 10
 R = 50
-mx, my = cx + R, cy + R
-d.rounded_rectangle([cx, cy, cx + 2 * R, cy + 2 * R], 22, fill=(15, 21, 36), outline=BORDER, width=2)
-d.ellipse([mx - 34, my - 34, mx + 34, my + 34], outline=(52, 98, 158), width=5)
-d.ellipse([mx - 20, my - 20, mx + 20, my + 20], outline=(72, 132, 210), width=5)
-d.pieslice([mx - 34, my - 34, mx + 34, my + 34], 270, 325, fill=(38, 72, 120))
-d.ellipse([mx - 6, my - 6, mx + 6, my + 6], fill=BLUE)
-d.ellipse([mx + 14, my - 26, mx + 30, my - 10], fill=CRIT)
+tile = Image.open(io.BytesIO(cairosvg.svg2png(bytestring=icons.svg().encode(), output_width=2 * R, output_height=2 * R))).convert("RGB")
+mask = Image.new("L", (2 * R, 2 * R), 0)
+ImageDraw.Draw(mask).rounded_rectangle([0, 0, 2 * R - 1, 2 * R - 1], 22, fill=255)
+im.paste(tile, (cx, cy), mask)
+d = ImageDraw.Draw(im)
+d.rounded_rectangle([cx, cy, cx + 2 * R, cy + 2 * R], 22, outline=BORDER, width=2)
 tx = cx + 10 * px + 34
 # The prompt line shrinks to fit inside the window.
 size = 26
