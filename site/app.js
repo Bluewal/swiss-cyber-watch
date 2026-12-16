@@ -532,7 +532,8 @@ function renderKpis(period) {
 // date), most recent first. A line opens to show every article of the story. Shown at first: every story
 // of today, at least INC_MIN lines and at most INC_MAX (fewer on a phone); the rest behind a button that
 // says how many of today's stories it hides. The red dot marks a story with an article in the last 24 h.
-const INC_MIN = 5, INC_MAX = window.matchMedia("(max-width: 860px)").matches ? 6 : 9;
+const NARROW = window.matchMedia("(max-width: 860px)").matches;
+const INC_MIN = 5, INC_MAX = NARROW ? 6 : 9;
 
 function dayKey(t) {
   const d = new Date(t);
@@ -582,17 +583,21 @@ function renderIncidents(period) {
   box.replaceChildren();
   const today = list.filter((c) => dayKey(Date.parse(c.newest.published)) === dayKey(Date.now())).length;
   const first = Math.min(list.length, Math.max(INC_MIN, Math.min(today, INC_MAX)));
-  const hiddenToday = Math.max(0, today - first);
   const more = $("inc-more");
-  more.hidden = list.length <= first;
-  more.textContent = state.incOpen ? "show less"
-    : `show ${list.length - first} older` + (hiddenToday ? ` · ${hiddenToday} from today` : "");
-  more.classList.toggle("alert", !state.incOpen && hiddenToday > 0);
+  const grid = box.closest(".grid");
   // Opened on purpose, the list may run longer than the map beside it: the map panel then keeps its own height.
-  box.closest(".grid").classList.toggle("inc-open", state.incOpen && list.length > first);
-  if (!list.length) { box.append(el("p", { class: "empty", text: "no Swiss incident story in this period" })); return; }
+  grid.classList.toggle("inc-open", state.incOpen && list.length > first);
+  if (!list.length) {
+    more.hidden = true;
+    box.append(el("p", { class: "empty", text: "no Swiss incident story in this period" }));
+    return;
+  }
+  // Beside the map (wide screens), older stories fill the room left under today's, up to INC_MAX lines,
+  // as long as the list stays within the map's own height.
+  const fill = !state.incOpen && !NARROW;
   let day = null, group = null;
-  for (const c of state.incOpen ? list : list.slice(0, first)) {
+  const rows = [];
+  for (const c of state.incOpen ? list : list.slice(0, fill ? Math.max(first, Math.min(list.length, INC_MAX)) : first)) {
     const t = Date.parse(c.newest.published), key = dayKey(t);
     if (key !== day) {
       day = key;
@@ -602,8 +607,26 @@ function renderIncidents(period) {
       group = el("div", { class: "inc-group" });
       box.append(group);
     }
-    group.append(incidentLine(c));
+    const row = incidentLine(c);
+    group.append(row);
+    rows.push(row);
   }
+  if (fill && rows.length > first) {
+    grid.classList.add("inc-measure");
+    const room = grid.querySelector(".map-panel").offsetHeight, panel = box.closest(".inc-panel");
+    while (rows.length > first && panel.offsetHeight > room) {
+      const row = rows.pop(), g = row.parentElement;
+      row.remove();
+      if (!g.children.length) { g.previousElementSibling.remove(); g.remove(); }
+    }
+    grid.classList.remove("inc-measure");
+  }
+  const shown = state.incOpen ? list.length : rows.length;
+  const hiddenToday = state.incOpen ? 0 : Math.max(0, today - shown);
+  more.hidden = state.incOpen ? list.length <= first : list.length <= shown;
+  more.textContent = state.incOpen ? "show less"
+    : `show ${list.length - shown} older` + (hiddenToday ? ` · ${hiddenToday} from today` : "");
+  more.classList.toggle("alert", !state.incOpen && hiddenToday > 0);
 }
 
 function barChart(container, series, opts) {
@@ -1071,6 +1094,8 @@ async function init() {
   if (state.place) $("h-feed").scrollIntoView({ block: "start" });
   setInterval(renderStatus, 60e3);
   watchForUpdates();
+  // The incident list is fitted to the map's height: measured again once the web fonts are in.
+  if (document.fonts) document.fonts.ready.then(() => renderIncidents(inPeriod(ITEMS)));
   // Redraw charts only when the width really changes (mobile browsers fire resize while scrolling).
   let resize, lastWidth = window.innerWidth;
   window.addEventListener("resize", () => {
@@ -1079,7 +1104,7 @@ async function init() {
       if (window.innerWidth === lastWidth) return;
       lastWidth = window.innerWidth;
       settle();
-      renderRansomware(); renderRadar(); renderKev(); renderDaily(inPeriod(ITEMS));
+      renderRansomware(); renderRadar(); renderKev(); renderDaily(inPeriod(ITEMS)); renderIncidents(inPeriod(ITEMS));
     }, 200);
   });
 }
