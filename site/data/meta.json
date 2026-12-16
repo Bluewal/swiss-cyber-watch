@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T08:17:10Z",
+ "generated": "2026-12-16T10:17:10Z",
  "sources": [
   {
    "id": "admin-ch",
@@ -9,7 +9,7 @@
    "ok": true,
    "url": "https://www.newsd.admin.ch/newsd/feeds/rss?lang=fr&org-nr=1&offer-nr=308",
    "entries": 499,
-   "kept": 9,
+   "kept": 10,
    "error": null
   },
   {
@@ -53,7 +53,7 @@
    "ok": true,
    "url": "https://www.netzwoche.ch/taxonomy/term/31/feed",
    "entries": 20,
-   "kept": 8,
+   "kept": 7,
    "error": null
   },
   {
@@ -107,7 +107,7 @@
    "verified": true,
    "ok": true,
    "url": "https://partner-feeds.20min.ch/rss/20minutes",
-   "entries": 120,
+   "entries": 121,
    "kept": 2,
    "error": null
   },
@@ -140,7 +140,7 @@
    "verified": true,
    "ok": true,
    "url": "https://www.swissinfo.ch/eng/sitemap-news.xml",
-   "entries": 32,
+   "entries": 33,
    "kept": 0,
    "error": null
   },
@@ -152,7 +152,7 @@
    "ok": true,
    "url": "https://feeds.thelocal.com/rss/ch",
    "entries": 20,
-   "kept": 2,
+   "kept": 1,
    "error": null
   },
   {
@@ -162,7 +162,7 @@
    "verified": true,
    "ok": true,
    "url": "https://www.blick.ch/fr/rss.xml",
-   "entries": 48,
+   "entries": 49,
    "kept": 0,
    "error": null
   },
@@ -185,7 +185,7 @@
    "ok": true,
    "url": "https://www.lfm.ch/feed/",
    "entries": 100,
-   "kept": 1,
+   "kept": 2,
    "error": null
   },
   {
@@ -195,7 +195,7 @@
    "verified": true,
    "ok": true,
    "url": "https://api.lenouvelliste.ch/public-api/rss/all/?site=1&partner=false",
-   "entries": 29,
+   "entries": 34,
    "kept": 0,
    "error": null
   },
@@ -207,7 +207,7 @@
    "ok": true,
    "url": "https://www.letemps.ch/cyber.rss",
    "entries": 21,
-   "kept": 4,
+   "kept": 5,
    "error": null
   },
   {
@@ -248,13 +248,14 @@
   "model": "@cf/openai/gpt-oss-120b",
   "ok": true,
   "error": null,
-  "labelled": 0
+  "labelled": 3,
+  "fallback": false
  },
  "ai_swiss": {
   "model": "@cf/openai/gpt-oss-120b",
   "ok": true,
   "error": null,
-  "asked": 36,
-  "swiss": 5
+  "asked": 0,
+  "swiss": 0
  }
 }

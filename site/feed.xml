@@ -5,8 +5,24 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-16T05:48:21Z</updated>
+  <updated>2026-12-16T10:17:08Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:7d713a1e9bf58e6b</id>
+    <title>La Suisse lance une alerte rouge face à la multiplication des cyberattaques menées avec l’IA contre ses infrastructures critiques</title>
+    <link rel="alternate" href="https://www.letemps.ch/cyber/cybersecurite/la-suisse-lance-une-alerte-rouge-face-a-la-multiplication-des-cyberattaques-menees-avec-l-ia-contre-ses-infrastructures-critiques"/>
+    <updated>2026-12-16T10:17:08Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · Le Temps (Cyber)</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:31bf3f09d5094f9d</id>
+    <title>Lausanne: une cyberattaque perturbe l'informatique des tl</title>
+    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/romandie/vaud/lausanne/lausanne-une-cyberattaque-perturbe-linformatique-des-tl/"/>
+    <updated>2026-12-16T10:03:42Z</updated>
+    <category term="incident"/>
+    <summary>Incident · LFM</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:1c194a70cdcf98fe</id>
     <title>Hacker greifen Kinderhilfswerk Terre des hommes an</title>
@@ -14,6 +30,14 @@
     <updated>2026-12-16T05:48:21Z</updated>
     <category term="incident"/>
     <summary>Incident · 20 Minuten</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:f272edee63a2b053</id>
+    <title>Les cybermenaces bouleversées par les agents IA: l’OFCS enjoint aux entreprises d’agir vite</title>
+    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/e49tO-t4z6Nk"/>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · Swiss Federal Administration</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:603a1f9d11f4cabf</id>

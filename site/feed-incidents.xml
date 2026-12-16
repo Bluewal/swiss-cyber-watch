@@ -5,8 +5,16 @@
   <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed-incidents.xml"/>
-  <updated>2026-12-16T05:48:21Z</updated>
+  <updated>2026-12-16T10:03:42Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:31bf3f09d5094f9d</id>
+    <title>Lausanne: une cyberattaque perturbe l'informatique des tl</title>
+    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/romandie/vaud/lausanne/lausanne-une-cyberattaque-perturbe-linformatique-des-tl/"/>
+    <updated>2026-12-16T10:03:42Z</updated>
+    <category term="incident"/>
+    <summary>Incident · LFM</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:1c194a70cdcf98fe</id>
     <title>Hacker greifen Kinderhilfswerk Terre des hommes an</title>

@@ -1,43 +1,43 @@
 {
  "windows": {
   "7": {
-   "items": 87,
-   "stories": 51,
-   "swiss_stories": 33,
-   "incident_stories": 17,
-   "official": 5,
+   "items": 90,
+   "stories": 54,
+   "swiss_stories": 36,
+   "incident_stories": 18,
+   "official": 6,
    "by_category": {
-    "incident": 17,
+    "incident": 18,
     "law": 3,
-    "advisory": 13,
+    "advisory": 15,
     "policy": 8,
     "other": 13
    }
   },
   "30": {
-   "items": 101,
-   "stories": 62,
-   "swiss_stories": 39,
-   "incident_stories": 19,
-   "official": 9,
+   "items": 104,
+   "stories": 65,
+   "swiss_stories": 42,
+   "incident_stories": 20,
+   "official": 10,
    "by_category": {
-    "incident": 19,
+    "incident": 20,
     "law": 3,
-    "advisory": 15,
+    "advisory": 17,
     "policy": 9,
     "other": 20
    }
   },
   "90": {
-   "items": 104,
-   "stories": 65,
-   "swiss_stories": 39,
-   "incident_stories": 19,
-   "official": 9,
+   "items": 107,
+   "stories": 68,
+   "swiss_stories": 42,
+   "incident_stories": 20,
+   "official": 10,
    "by_category": {
-    "incident": 19,
+    "incident": 20,
     "law": 3,
-    "advisory": 15,
+    "advisory": 17,
     "policy": 9,
     "other": 23
    }
@@ -491,8 +491,8 @@
   },
   {
    "day": "2026-12-16",
-   "incident": 1,
-   "other": 0
+   "incident": 2,
+   "other": 2
   }
  ],
  "ransomware": {
@@ -653,12 +653,13 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-16T08:17:10Z",
+  "generated": "2026-12-16T10:17:10Z",
   "7": {
-   "stories": 33,
-   "incidents": 13,
-   "official": 5,
+   "stories": 36,
+   "incidents": 14,
+   "official": 6,
    "incident_stories": [
+    "31bf3f09d5094f9d",
     "1c194a70cdcf98fe",
     "b89b333e4f1f443e",
     "e049037578a11bf8",
@@ -689,6 +690,13 @@
      "newest": "2026-12-15T19:57:00Z"
     },
     {
+     "name": "Lausanne",
+     "stories": 2,
+     "incidents": 2,
+     "last": "31bf3f09d5094f9d",
+     "newest": "2026-12-16T10:03:42Z"
+    },
+    {
      "name": "St. Gallen",
      "stories": 2,
      "incidents": 2,
@@ -729,13 +737,6 @@
      "incidents": 1,
      "last": "6354878cc46cfeb8",
      "newest": "2026-12-11T09:36:43Z"
-    },
-    {
-     "name": "Lausanne",
-     "stories": 1,
-     "incidents": 1,
-     "last": "1c194a70cdcf98fe",
-     "newest": "2026-12-16T05:48:21Z"
     },
     {
      "name": "Neuchâtel",
@@ -758,10 +759,11 @@
    }
   },
   "30": {
-   "stories": 39,
-   "incidents": 13,
-   "official": 9,
+   "stories": 42,
+   "incidents": 14,
+   "official": 10,
    "incident_stories": [
+    "31bf3f09d5094f9d",
     "1c194a70cdcf98fe",
     "b89b333e4f1f443e",
     "e049037578a11bf8",
@@ -790,6 +792,13 @@
      "incidents": 0,
      "last": "603a1f9d11f4cabf",
      "newest": "2026-12-15T19:57:00Z"
+    },
+    {
+     "name": "Lausanne",
+     "stories": 2,
+     "incidents": 2,
+     "last": "31bf3f09d5094f9d",
+     "newest": "2026-12-16T10:03:42Z"
     },
     {
      "name": "St. Gallen",
@@ -832,13 +841,6 @@
      "incidents": 1,
      "last": "6354878cc46cfeb8",
      "newest": "2026-12-11T09:36:43Z"
-    },
-    {
-     "name": "Lausanne",
-     "stories": 1,
-     "incidents": 1,
-     "last": "1c194a70cdcf98fe",
-     "newest": "2026-12-16T05:48:21Z"
     },
     {
      "name": "Neuchâtel",
@@ -861,10 +863,11 @@
    }
   },
   "90": {
-   "stories": 39,
-   "incidents": 13,
-   "official": 9,
+   "stories": 42,
+   "incidents": 14,
+   "official": 10,
    "incident_stories": [
+    "31bf3f09d5094f9d",
     "1c194a70cdcf98fe",
     "b89b333e4f1f443e",
     "e049037578a11bf8",
@@ -893,6 +896,13 @@
      "incidents": 0,
      "last": "603a1f9d11f4cabf",
      "newest": "2026-12-15T19:57:00Z"
+    },
+    {
+     "name": "Lausanne",
+     "stories": 2,
+     "incidents": 2,
+     "last": "31bf3f09d5094f9d",
+     "newest": "2026-12-16T10:03:42Z"
     },
     {
      "name": "St. Gallen",
@@ -935,13 +945,6 @@
      "incidents": 1,
      "last": "6354878cc46cfeb8",
      "newest": "2026-12-11T09:36:43Z"
-    },
-    {
-     "name": "Lausanne",
-     "stories": 1,
-     "incidents": 1,
-     "last": "1c194a70cdcf98fe",
-     "newest": "2026-12-16T05:48:21Z"
     },
     {
      "name": "Neuchâtel",

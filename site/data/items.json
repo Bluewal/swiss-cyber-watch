@@ -1,5 +1,39 @@
 [
  {
+  "id": "7d713a1e9bf58e6b",
+  "title": "La Suisse lance une alerte rouge face à la multiplication des cyberattaques menées avec l’IA contre ses infrastructures critiques",
+  "link": "https://www.letemps.ch/cyber/cybersecurite/la-suisse-lance-une-alerte-rouge-face-a-la-multiplication-des-cyberattaques-menees-avec-l-ia-contre-ses-infrastructures-critiques",
+  "source": "letemps-cyber",
+  "source_name": "Le Temps (Cyber)",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-16T10:17:08Z",
+  "category": "advisory",
+  "swiss": true,
+  "ai_category": "advisory",
+  "first_seen": "2026-12-16T10:17:10Z",
+  "cluster": "7d713a1e9bf58e6b",
+  "places": []
+ },
+ {
+  "id": "31bf3f09d5094f9d",
+  "title": "Lausanne: une cyberattaque perturbe l'informatique des tl",
+  "link": "https://www.lfm.ch/actualite/suisse/romandie/vaud/lausanne/lausanne-une-cyberattaque-perturbe-linformatique-des-tl/",
+  "source": "lfm",
+  "source_name": "LFM",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-16T10:03:42Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_category": "incident",
+  "first_seen": "2026-12-16T10:17:10Z",
+  "cluster": "31bf3f09d5094f9d",
+  "places": [
+   "Lausanne"
+  ]
+ },
+ {
   "id": "1c194a70cdcf98fe",
   "title": "Hacker greifen Kinderhilfswerk Terre des hommes an",
   "link": "https://www.20min.ch/story/daten-von-spendern-hacker-greifen-kinderhilfswerk-terre-des-hommes-an-103686161",
@@ -16,6 +50,22 @@
   "places": [
    "Lausanne"
   ]
+ },
+ {
+  "id": "f272edee63a2b053",
+  "title": "Les cybermenaces bouleversées par les agents IA: l’OFCS enjoint aux entreprises d’agir vite",
+  "link": "https://www.admin.ch/fr/newnsb/e49tO-t4z6Nk",
+  "source": "admin-ch",
+  "source_name": "Swiss Federal Administration",
+  "kind": "official",
+  "lang": "fr",
+  "published": "2026-12-16T00:00:00Z",
+  "category": "advisory",
+  "swiss": true,
+  "ai_category": "advisory",
+  "first_seen": "2026-12-16T10:17:10Z",
+  "cluster": "f272edee63a2b053",
+  "places": []
  },
  {
   "id": "603a1f9d11f4cabf",
@@ -1024,7 +1074,7 @@
  },
  {
   "id": "c88f338d8994a08b",
-  "title": "Update: Abacus Research ringt weiter mit den Folgen eines Cyberangriffs",
+  "title": "Update: Abacus kehrt nach Cyberangriff schrittweise zum Normalbetrieb zurück",
   "link": "https://www.swisscybersecurity.net/news/2026-12-09/abacus-research-kaempft-gegen-ki-gestuetzten-cyberangriff",
   "source": "swisscybersecurity",
   "source_name": "Swisscybersecurity.net",
@@ -1078,7 +1128,7 @@
  },
  {
   "id": "29d0b3b98917bfca",
-  "title": "Update: Abacus Research ringt weiter mit den Folgen eines Cyberangriffs",
+  "title": "Update: Abacus kehrt nach Cyberangriff schrittweise zum Normalbetrieb zurück",
   "link": "https://www.netzwoche.ch/news/2026-12-09/abacus-research-kaempft-gegen-ki-gestuetzten-cyberangriff",
   "source": "netzwoche",
   "source_name": "Netzwoche",
