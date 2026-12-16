@@ -59,21 +59,22 @@ function ago(iso) {
   return d === 1 ? "yesterday" : `${d} days ago`;
 }
 
-// The collection schedule: the clock Worker (swiss-cyber-watch-cron) starts a run at minute 17 of every
-// even UTC hour ("17 */2 * * *"), and the site is live about 3 minutes later. If that cron changes, change
-// these too.
-const RUN_EVERY_H = 2, RUN_MINUTE = 17, DEPLOY_MIN = 3;
+// The collection schedule: the clock Worker (swiss-cyber-watch-cron) starts a run at minutes 17 and 47 of
+// every hour ("17,47 * * * *"), and its data is on the site about 3 minutes later (Workers KV). If that
+// cron changes, change these too.
+const RUN_EVERY_MIN = 30, RUN_MINUTE = 17, PUBLISH_MIN = 3;
+// No run for this long: the status shows "stale" (four runs missed in a row).
+const STALE_MS = 3 * 3600e3;
 
 // When the next collection should be on the site: the first scheduled run after the last one, plus the
-// deploy time. Null once that time is well past (a run was skipped or failed): then the page announces
+// publishing time. Null once that time is well past (a run was skipped or failed): then the page announces
 // nothing, and the stale status takes over if it lasts.
 function nextUpdate(generatedIso, now = Date.now()) {
-  const gen = Date.parse(generatedIso);
-  const slot = new Date(gen);
-  slot.setUTCHours(slot.getUTCHours() - (slot.getUTCHours() % RUN_EVERY_H), RUN_MINUTE, 0, 0);
-  while (slot.getTime() <= gen) slot.setUTCHours(slot.getUTCHours() + RUN_EVERY_H);
-  const due = slot.getTime() + DEPLOY_MIN * 60e3;
-  if (now - due > 20 * 60e3) return null;
+  const gen = Date.parse(generatedIso), step = RUN_EVERY_MIN * 60e3, offset = RUN_MINUTE * 60e3;
+  let slot = Math.floor((gen - offset) / step) * step + offset;
+  while (slot <= gen) slot += step;
+  const due = slot + PUBLISH_MIN * 60e3;
+  if (now - due > 10 * 60e3) return null;
   return due;
 }
 
@@ -405,6 +406,10 @@ function renderTicker() {
   track.replaceChildren();
   const recent = clusters(ITEMS.filter((i) => i.swiss && i.category !== "other"))
     .sort((a, b) => b.newest.published.localeCompare(a.newest.published)).slice(0, 12);
+  // Unchanged after a live update: left running, so the scrolling text does not jump back to the start.
+  const sig = recent.map((c) => c.latest.link + c.latest.title).join("|");
+  if (track.dataset.sig === sig) return;
+  track.dataset.sig = sig;
   const cls = { incident: "", law: "", advisory: "adv", policy: "pol" };
   for (const c of recent) {
     const href = safeHref(c.latest.link);
@@ -461,7 +466,7 @@ function renderStatus() {
   }
   const ok = (META.sources || []).filter((s) => s.ok).length;
   const total = (META.sources || []).length;
-  const stale = Date.now() - Date.parse(META.generated) > 8 * 3600e3;
+  const stale = Date.now() - Date.parse(META.generated) > STALE_MS;
   $("p-status").textContent = stale ? "stale" : ok === total ? "operational" : "degraded";
   lamp.className = "st " + (stale || ok < total ? "warn" : "ok");
   $("p-sources").textContent = `${ok}/${total} up`;
@@ -918,6 +923,76 @@ function bind() {
   $("more").addEventListener("click", () => { state.shown += PAGE; renderFeed(inPeriod(ITEMS)); });
 }
 
+/* ---------------------------------------------------------------- live updates */
+
+// The data is published after every collection (every 30 minutes). An open page checks for a newer run
+// every few minutes while it is visible, and at once when it becomes visible again, then redraws itself
+// with the new data. Not under the reader's eyes: it waits until the page is scrolled to the top, has
+// been left alone for a minute, or is in a background tab. A page open for more than a day reloads
+// instead, to pick up a new version of the site too.
+// SETTLE_MS: a run's files reach every Cloudflare location within a few minutes of each other (KV is
+// eventually consistent); a new run is applied only once its files have settled, so the page never mixes
+// the new meta.json with the previous items.
+const CHECK_MS = 5 * 60e3, IDLE_MS = 60e3, SETTLE_MS = 6 * 60e3, RELOAD_AFTER_MS = 24 * 3600e3, LOADED_AT = Date.now();
+let pendingMeta = null, checking = false, lastActivity = Date.now();
+
+function quietMoment() {
+  return document.hidden || window.scrollY < 200 || Date.now() - lastActivity > IDLE_MS;
+}
+
+async function checkForUpdate() {
+  if (document.hidden || checking) return;
+  checking = true;
+  try {
+    const meta = await getJSON("data/meta.json", null);
+    const shown = Date.parse(META.generated || "");
+    if (meta && Date.parse(meta.generated) > (Number.isFinite(shown) ? shown : 0)) {
+      const age = Date.now() - Date.parse(meta.generated);
+      if (age < SETTLE_MS) {
+        setTimeout(checkForUpdate, SETTLE_MS - age + 5e3);
+        return;
+      }
+      pendingMeta = meta;
+      await applyUpdate();
+    }
+  } finally {
+    checking = false;
+  }
+}
+
+async function applyUpdate() {
+  if (!pendingMeta || !quietMoment()) return;
+  if (Date.now() - LOADED_AT > RELOAD_AFTER_MS) { location.reload(); return; }
+  const meta = pendingMeta;
+  pendingMeta = null;
+  const [items, stats, radar, kev] = await Promise.all([
+    getJSON("data/items.json", null), getJSON("data/stats.json", null), getJSON("data/radar.json", RADAR), getJSON("data/kev.json", KEV),
+  ]);
+  if (!Array.isArray(items) || !stats) return;  // keep what is shown; the next check tries again
+  ITEMS = items; STATS = stats; META = meta; RADAR = radar; KEV = kev;
+  renderStatus();
+  renderSources();
+  renderRansomware();
+  renderTicker();
+  render();
+}
+
+function watchForUpdates() {
+  for (const type of ["scroll", "pointerdown", "keydown"]) {
+    window.addEventListener(type, () => {
+      lastActivity = Date.now();
+      if (pendingMeta && window.scrollY < 200) applyUpdate();
+    }, { passive: true });
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) applyUpdate();
+    else checkForUpdate();
+  });
+  setInterval(() => (pendingMeta ? applyUpdate() : checkForUpdate()), CHECK_MS);
+  // An update waiting for a quiet moment: retried as soon as the page has been left alone long enough.
+  setInterval(() => { if (pendingMeta) applyUpdate(); }, IDLE_MS / 2);
+}
+
 async function init() {
   bind();
   boot();
@@ -937,6 +1012,7 @@ async function init() {
   render();
   if (state.place) $("h-feed").scrollIntoView({ block: "start" });
   setInterval(renderStatus, 60e3);
+  watchForUpdates();
   // Redraw charts only when the width really changes (mobile browsers fire resize while scrolling).
   let resize, lastWidth = window.innerWidth;
   window.addEventListener("resize", () => {

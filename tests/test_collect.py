@@ -11,6 +11,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "collector"))
 import collect  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import kv_sync  # noqa: E402
 
 NOW = dt.datetime(2026, 12, 14, 10, 0, tzinfo=dt.timezone.utc)
 RULES = collect.Rules(json.loads((collect.COLLECTOR / "keywords.json").read_text(encoding="utf-8")))
@@ -518,6 +520,46 @@ class PipelineTests(unittest.TestCase):
         self.assertNotIn("last30_prev_year", agg)
         self.assertEqual(agg["top_group_30d"]["count"], 1)
 
+    def test_due_by_slot(self):
+        at = lambda h, m: dt.datetime(2026, 12, 14, h, m, tzinfo=dt.timezone.utc)
+        # Runs start at minute 17 and 47; a few minutes late stays in the same slot.
+        self.assertTrue(all(collect.due(30, at(h, m)) for h in range(24) for m in (17, 29, 47, 59)))
+        two_hourly = [(h, m) for h in range(24) for m in (17, 47) if collect.due(120, at(h, m))]
+        self.assertEqual(two_hourly, [(h, 17) for h in range(0, 24, 2)], "same times as the old schedule")
+        self.assertTrue(collect.due(120, at(10, 25)), "a late run stays in its slot")
+        self.assertTrue(collect.due(None, at(9, 47)))
+
+    def test_source_not_due_keeps_last_status(self):
+        calls = []
+        def fetcher(url):
+            calls.append(url)
+            if "ransomware" in url:
+                return json.dumps(RANSOM).encode()
+            if "inside-it" in url:
+                return RSS
+            raise collect.FeedError("offline")
+        odd = dt.datetime(2026, 12, 14, 11, 17, tzinfo=dt.timezone.utc)
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            # No earlier status: every source is read, whatever its rhythm.
+            collect.run(odd, fetcher, out)
+            self.assertTrue(any("ictjournal" in u for u in calls))
+            first = {s["id"]: s for s in json.loads((out / "meta.json").read_text())["sources"]}
+            self.assertEqual(first["ictjournal"]["checked"], collect.iso(odd))
+            # Next run, half an hour later: the two-hourly sources keep their status and are not asked.
+            calls.clear()
+            later = odd + dt.timedelta(minutes=30)
+            collect.run(later, fetcher, out)
+            self.assertFalse(any("ictjournal" in u or "ransomware" in u or "known_exploited" in u for u in calls))
+            self.assertTrue(any("inside-it" in u for u in calls), "the others are read on every run")
+            meta = {s["id"]: s for s in json.loads((out / "meta.json").read_text())["sources"]}
+            self.assertEqual(meta["ictjournal"], first["ictjournal"])
+            self.assertEqual(meta["inside-it"]["checked"], collect.iso(later))
+            self.assertEqual(meta["ransomware-live"], first["ransomware-live"])
+            stats = json.loads((out / "stats.json").read_text())
+            self.assertIsNotNone(stats["ransomware"], "the last ransomware counts are kept")
+            self.assertEqual(len(meta), len(first), "every source still listed once")
+
     def test_full_run(self):
         def fetcher(url):
             if "ransomware" in url:
@@ -664,3 +706,60 @@ class AITests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class KVSyncTests(unittest.TestCase):
+    def fake(self, stored=None):
+        store = dict(stored or {})
+        log = []
+        def send(method, url, token, body=None):
+            log.append((method, url.rsplit("/", 1)[-1]))
+            if method == "GET":
+                value = store.get("manifest")
+                return value.encode() if value else None
+            for pair in json.loads(body):
+                store[pair["key"]] = pair["value"]
+            return b'{"success": true}'
+        return send, store, log
+
+    def test_writes_only_changed_files_with_their_manifest(self):
+        files = {"data/meta.json": b'{"generated": "a"}', "data/items.json": b"[]"}
+        send, store, log = self.fake()
+        self.assertEqual(sorted(kv_sync.sync(files, "t", "acc", "ns", send=send)), ["data/items.json", "data/meta.json"])
+        # Same content: nothing written, one read.
+        log.clear()
+        self.assertEqual(kv_sync.sync(files, "t", "acc", "ns", send=send), [])
+        self.assertEqual(log, [("GET", "manifest")])
+        files["data/meta.json"] = b'{"generated": "b"}'
+        self.assertEqual(kv_sync.sync(files, "t", "acc", "ns", send=send), ["data/meta.json"])
+        self.assertEqual(store["data/meta.json"], '{"generated": "b"}')
+        self.assertEqual(json.loads(store["manifest"])["data/meta.json"], kv_sync.digest(files["data/meta.json"]))
+        self.assertEqual(len(kv_sync.sync(files, "t", "acc", "ns", everything=True, send=send)), 2)
+
+    def test_skipped_key_keeps_its_stored_version(self):
+        files = {"data/meta.json": b'{"generated": "new"}', "data/items.json": b"[]"}
+        send, store, log = self.fake()
+        kv_sync.sync(files, "t", "acc", "ns", send=send)
+        older = {"data/meta.json": b'{"generated": "old"}', "data/items.json": b"[1]"}
+        self.assertEqual(kv_sync.sync(older, "t", "acc", "ns", everything=True, send=send, skip=("data/meta.json",)),
+                         ["data/items.json"])
+        self.assertEqual(store["data/meta.json"], '{"generated": "new"}')
+        self.assertEqual(json.loads(store["manifest"])["data/meta.json"], kv_sync.digest(files["data/meta.json"]))
+
+    def test_refused_write_is_an_error(self):
+        def send(method, url, token, body=None):
+            return None if method == "GET" else b'{"success": false}'
+        with self.assertRaises(kv_sync.SyncError):
+            kv_sync.sync({"feed.xml": b"<feed/>"}, "t", "a", "n", send=send)
+
+    def test_served_files_match_the_function_routes(self):
+        files = kv_sync.served_files()
+        self.assertIn("data/items.json", files)
+        self.assertIn("feed.xml", files)
+        routes = json.loads((kv_sync.SITE / "_routes.json").read_text())["include"]
+        function = (kv_sync.SITE.parent / "functions" / "[[path]].js").read_text()
+        pattern = re.search(r"const KEY = /(.+)/;", function).group(1).replace("\\/", "/")
+        for key in files:
+            self.assertTrue(re.fullmatch(pattern, key), f"{key} is not served by the Function")
+            self.assertTrue(any(key == r[1:] or (r.endswith("/*") and key.startswith(r[1:-1])) for r in routes),
+                            f"{key} is not routed to the Function")

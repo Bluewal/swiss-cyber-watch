@@ -1,5 +1,5 @@
 {
-  "_comment": "Each source lists one or more candidate URLs; the first one that returns a valid feed wins (RSS, Atom or a Google News sitemap). 'verified' records whether the URL was confirmed by hand. 'scope': 'security' = every item is cyber-related, 'general' = items are kept only if they match the cyber keywords. 'local': true marks a Swiss IT trade outlet (general news outlets cover foreign events too); its incident and law-enforcement stories count as Swiss-related even when the title names no Swiss place. Curated: a source stays only if it brings Swiss cyber stories that others do not (see the 30-day column on the dashboard).",
+  "_comment": "Each source lists one or more candidate URLs; the first one that returns a valid feed wins (RSS, Atom or a Google News sitemap). 'verified' records whether the URL was confirmed by hand. 'scope': 'security' = every item is cyber-related, 'general' = items are kept only if they match the cyber keywords. 'local': true marks a Swiss IT trade outlet (general news outlets cover foreign events too); its incident and law-enforcement stories count as Swiss-related even when the title names no Swiss place. 'every' (minutes, a multiple of 30, default 30): how often the source is read; 120 for the outlets that often refuse automated readers, so they are asked no more than before. Curated: a source stays only if it brings Swiss cyber stories that others do not (see the 30-day column on the dashboard).",
   "feeds": [
     {
       "id": "admin-ch",
@@ -16,6 +16,7 @@
     },
     {
       "id": "ictjournal",
+      "every": 120,
       "name": "ICTjournal (news)",
       "kind": "press",
       "lang": "fr",
@@ -29,6 +30,7 @@
     },
     {
       "id": "ictjournal-articles",
+      "every": 120,
       "name": "ICTjournal (articles)",
       "kind": "press",
       "lang": "fr",
@@ -53,6 +55,7 @@
     },
     {
       "id": "netzwoche",
+      "every": 120,
       "name": "Netzwoche",
       "kind": "press",
       "lang": "de",
@@ -65,6 +68,7 @@
     },
     {
       "id": "itmagazine",
+      "every": 120,
       "name": "Swiss IT Magazine",
       "kind": "press",
       "lang": "de",
@@ -77,6 +81,7 @@
     },
     {
       "id": "swisscybersecurity",
+      "every": 120,
       "name": "Swisscybersecurity.net",
       "kind": "press",
       "lang": "de",
@@ -165,6 +170,7 @@
     },
     {
       "id": "thelocal",
+      "every": 120,
       "name": "The Local Switzerland",
       "kind": "press",
       "lang": "en",

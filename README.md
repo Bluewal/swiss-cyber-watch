@@ -1,6 +1,6 @@
 # Swiss Cyber Watch
 
-Swiss cyber news, incidents and official publications, collected every two hours. Original titles, links to the sources.
+Swiss cyber news, incidents and official publications, collected every 30 minutes. Original titles, links to the sources.
 
 Live at **https://swisscyberwat.ch** · made by [Lucien Pannatier](https://lucienpannatier.ch)
 
@@ -33,14 +33,28 @@ Each new article's **title** is labelled once by `gpt-oss-120b` on Cloudflare Wo
 
 ## How it runs
 
+The site and its data are separate: the page code is deployed when it changes, the data is published after every collection, without a deploy.
+
 ```
-GitHub Actions (every 2 h) ──► collector/collect.py ──► site/data/*.json
-                                                           │ changed?
-                                                           ├─► commit to the repo (history)
-                                                           └─► wrangler pages deploy (Direct Upload)
+Cloudflare cron Worker (17,47 * * * *) ──► GitHub Actions "Collect and deploy"
+                                             │
+                                             ▼
+                              collector/collect.py ──► site/data/*.json, site/feed*.xml
+                                                        ├─► commit to the repo, when the data changed (history, source of truth)
+                                                        └─► tools/kv_sync.py ──► Workers KV (changed files only)
+
+Visitor ──► swisscyberwat.ch ──► Cloudflare Pages: HTML, CSS, JS (deployed on code changes, and once a day)
+                                └─► /data/*, /feed*.xml ──► Pages Function functions/[[path]].js ──► Workers KV
+                                                             (falls back on the copy in the last deploy)
 ```
 
-The Cloudflare Pages project is **not** connected to this repository: the workflow uploads the `site` folder itself, and only when the data changed (or on a manual run, or when the page code changes). So data commits trigger no Git build, and the account's monthly build quota stays free for other sites.
+- **Rhythm.** The clock starts a run every 30 minutes. Each source is read at its own rhythm, `every` in [`collector/sources.json`](collector/sources.json) (default 30 minutes): the outlets that often refuse automated readers (the Netzmedien group, IT Magazine, The Local) are read every two hours, as before; Ransomware.live, CISA KEV and Cloudflare Radar too. The rule is stateless (`due()` in `collect.py`: runs are numbered by 30-minute slots), so a missed run only delays a source to its next slot. A source that is not due keeps its last status.
+- **Data in KV.** After every run, [`tools/kv_sync.py`](tools/kv_sync.py) writes the changed files to the KV namespace (a `manifest` key holds their hashes; every file once a day and after a code push). The Pages Function serves them at the same URLs, with an ETag (a 304 when unchanged), `no-cache` for the data and five minutes for the feeds, the site's security headers, and the CORS header of `latest.json`. It answers only those paths (`site/_routes.json`): every other file is static.
+- **Fallbacks.** No KV binding, missing key, KV down or the daily Functions limit reached (Pages fails open): the copy of the data in the last deploy is served, at most a day old (the 03:17 UTC run deploys every day). `X-Data-Source: kv` or `deploy` says which. A KV write failure turns the healthchecks.io ping red. Without the `KV_NAMESPACE_ID` variable, the workflow works as before KV: it deploys when the data changed.
+- **Live page.** An open page checks `data/meta.json` every 5 minutes while visible, and on return to the tab, and redraws with the new data at a quiet moment (scrolled to the top, left alone for a minute, or in a background tab); after a day open, it reloads.
+- **Free plan.** About 48 runs a day: GitHub Actions is free for public repositories; KV writes stay far below 1,000 a day (meta.json plus the changed files); the Function counts towards the 100,000 Workers requests a day only for data requests, not for pages. Pages deploys: about one a day plus code changes.
+
+The Cloudflare Pages project is **not** connected to this repository: the workflow uploads the `site` folder and the `functions` folder itself (Direct Upload). So data commits trigger no Git build.
 
 `site/feed.xml` is an Atom feed of the latest 50 Swiss-related stories (one entry per story, linking to the original article), at https://swisscyberwat.ch/feed.xml.
 
@@ -59,7 +73,9 @@ python3 -m http.server -d site 8000     # open http://localhost:8000
 1. **Cloudflare API token**: My Profile → API Tokens → Create Token → Custom token, with the single permission *Account → Cloudflare Pages → Edit*, limited to your account. Optionally restrict it to GitHub's IP ranges and give it an expiry date.
 2. **GitHub environment**: Settings → Environments → New environment `cloudflare`. Deployment branches: `main` only. Add the secret `CLOUDFLARE_API_TOKEN` and the variable `CLOUDFLARE_ACCOUNT_ID`.
 3. **First deploy**: Actions → *Collect and deploy* → Run workflow. It creates the Pages project `swiss-cyber-watch` if needed.
-4. **Domain**: in Cloudflare, Workers & Pages → `swiss-cyber-watch` → Custom domains → `swisscyberwat.ch`. The former address, `watch.lucienpannatier.ch`, redirects to it (a Cloudflare redirect rule on the lucienpannatier.ch zone).
+4. **Live data (Workers KV)**: Workers & Pages → KV → Create namespace `swiss-cyber-watch-data`, copy its id. In GitHub, environment `cloudflare`: add the variable `KV_NAMESPACE_ID`. Give the `CLOUDFLARE_API_TOKEN` token a second permission, *Account → Workers KV Storage → Edit*. In the Pages project: Settings → Bindings → Add → KV namespace, variable name `DATA`, namespace `swiss-cyber-watch-data`, for Production. Then run *Collect and deploy* once by hand. Check: `curl -sI https://swisscyberwat.ch/data/meta.json` shows `X-Data-Source: kv`.
+5. **Clock**: Workers & Pages → `swiss-cyber-watch-cron` → Settings → Triggers → Cron: `17,47 * * * *`. Code: [`tools/cron-worker/worker.js`](tools/cron-worker/worker.js).
+6. **Domain**: in Cloudflare, Workers & Pages → `swiss-cyber-watch` → Custom domains → `swisscyberwat.ch`. The former address, `watch.lucienpannatier.ch`, redirects to it (a Cloudflare redirect rule on the lucienpannatier.ch zone).
 
 Wrangler is pinned in the workflow (`WRANGLER_VERSION`); the checkout action is pinned by commit SHA.
 

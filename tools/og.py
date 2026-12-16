@@ -40,7 +40,7 @@ d.rounded_rectangle([cx, cy, cx + 2 * R, cy + 2 * R], 22, outline=BORDER, width=
 tx = cx + 10 * px + 34
 # The prompt line shrinks to fit inside the window.
 size = 26
-while size > 14 and ImageDraw.Draw(im).textlength("blueteam@swisscyberwat.ch:~$ watch -n 7200 cyber --country CH", font=f("JetBrainsMono-Regular", size)) > x1 - 40 - tx:
+while size > 14 and ImageDraw.Draw(im).textlength("blueteam@swisscyberwat.ch:~$ watch -n 1800 cyber --country CH", font=f("JetBrainsMono-Regular", size)) > x1 - 40 - tx:
     size -= 1
 mono = f("JetBrainsMono-Regular", size)
 d.text((tx, cy + 4), "blueteam", font=mono, fill=OK)
@@ -49,14 +49,14 @@ d.text((tx + w, cy + 4), "@", font=mono, fill=DIM)
 w2 = d.textlength("blueteam@", font=mono)
 d.text((tx + w2, cy + 4), "swisscyberwat.ch", font=mono, fill=BLUE)
 w3 = d.textlength("blueteam@swisscyberwat.ch", font=mono)
-d.text((tx + w3, cy + 4), ":~$ watch -n 7200 cyber --country CH", font=mono, fill=FG)
+d.text((tx + w3, cy + 4), ":~$ watch -n 1800 cyber --country CH", font=mono, fill=FG)
 d.text((tx, cy + 44), "Swiss Cyber Watch", font=f("SpaceMono-Bold", 64), fill=FG)
 d.text((x0 + 50, cy + 150), "Swiss cyber news, reported incidents and official", font=f("JetBrainsMono-Regular", 28), fill=DIM)
 d.text((x0 + 50, cy + 190), "publications. Original titles, linked to the source.", font=f("JetBrainsMono-Regular", 28), fill=DIM)
 # status pills
 py = y1 - 78
 x = x0 + 50
-for lamp, label, value in [(OK, "sources", "FR · DE · EN"), (BLUE, "updated", "every 2 h"), (CRIT, "tracking", "none")]:
+for lamp, label, value in [(OK, "sources", "FR · DE · EN"), (BLUE, "updated", "every 30 min"), (CRIT, "tracking", "none")]:
     lf, vf = f("JetBrainsMono-Regular", 22), f("JetBrainsMono-Bold", 22)
     wl, wv = d.textlength(label, font=lf), d.textlength(value, font=vf)
     wbox = 44 + wl + 12 + wv + 20

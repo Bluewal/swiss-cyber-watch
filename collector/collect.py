@@ -39,6 +39,12 @@ USER_AGENT = "swiss-cyber-watch/1.0 (+https://swisscyberwat.ch; RSS reader)"
 TIMEOUT = 20
 MAX_BYTES = 5 * 1024 * 1024
 KEEP_DAYS = 120
+# Collection schedule: the clock (tools/cron-worker) starts a run every SLOT_MIN minutes. A source is read
+# on every run unless sources.json gives it a longer "every" (a multiple of SLOT_MIN): outlets that refuse
+# automated readers too often are asked less often. Ransomware.live, CISA KEV and Cloudflare Radar change
+# a few times a day at most: every SIDE_EVERY_MIN minutes.
+SLOT_MIN = 30
+SIDE_EVERY_MIN = 120
 MAX_ITEMS = 3000
 LATEST_COUNT = 5
 CLUSTER_WINDOW_DAYS = 4
@@ -276,6 +282,16 @@ def parse_feed(data: bytes) -> list[dict]:
 # ---------------------------------------------------------------------------
 # Collection
 # ---------------------------------------------------------------------------
+
+def due(every_min, now: dt.datetime) -> bool:
+    """Whether a source read every `every_min` minutes is due in the run of `now`. Stateless: runs are
+    numbered by SLOT_MIN-minute slots since the epoch, and a source is read in every nth slot (n =
+    every_min / SLOT_MIN). A run that starts a few minutes late stays in its slot; a missed run only
+    delays the source to its next slot."""
+    step = max(1, round((every_min or SLOT_MIN) / SLOT_MIN))
+    slot = int(now.timestamp() // 60) // SLOT_MIN
+    return slot % step == 0
+
 
 def item_id(link: str) -> str:
     return hashlib.sha1(link.encode("utf-8")).hexdigest()[:16]
@@ -1052,31 +1068,64 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     sources = load_json(COLLECTOR / "sources.json", None)
     rules = Rules(load_json(COLLECTOR / "keywords.json", None))
 
+    # A source that is not due in this run (see due()) keeps the status of its last reading; one that
+    # has none yet is read at once.
+    last = {s.get("id"): s for s in previous_meta.get("sources") or [] if isinstance(s, dict)}
+
+    def skip(source_id: str, every) -> dict | None:
+        if offline or source_id not in last or due(every, now):
+            return None
+        print(f"[ -- ] {source_id}: not due (every {every} min), last status kept", file=sys.stderr)
+        return last[source_id]
+
+    def read(status: dict) -> dict:
+        status["checked"] = iso(now)
+        return status
+
     new_items, health = [], []
     for source in ([] if offline else sources["feeds"]):
+        kept = skip(source["id"], source.get("every", SLOT_MIN))
+        if kept:
+            health.append(kept)
+            continue
         items, status = collect_feed(source, rules, now, fetcher)
         new_items.extend(items)
-        health.append(status)
+        health.append(read(status))
         print(f"[{'ok ' if status['ok'] else 'ERR'}] {source['id']}: {status['kept']}/{status['entries']} kept"
               + (f" - {status['error']}" if status["error"] else ""), file=sys.stderr)
 
-    ransomware, status = collect_ransomware(sources["ransomware"], now, fetcher)
+    kept = skip(sources["ransomware"]["id"], SIDE_EVERY_MIN)
+    if kept:
+        ransomware, status = None, kept
+    else:
+        ransomware, status = collect_ransomware(sources["ransomware"], now, fetcher)
+        read(status)
+        print(f"[{'ok ' if status['ok'] else 'ERR'}] ransomware: " + (status["error"] or "aggregates only"), file=sys.stderr)
     health.append(status)
-    print(f"[{'ok ' if status['ok'] else 'ERR'}] ransomware: " + (status["error"] or "aggregates only"), file=sys.stderr)
     if ransomware is None:  # keep the last good aggregates rather than showing nothing
         previous = load_json(data_dir / "stats.json", {}).get("ransomware") or {}
         ransomware = {k: v for k, v in previous.items() if k in RANSOMWARE_FIELDS} or None
     assert_no_victim_names(ransomware)
 
     kev_path = data_dir / "kev.json"
-    kev, status = collect_kev(load_json(kev_path, None), now, fetcher)
+    kept = skip("cisa-kev", SIDE_EVERY_MIN)
+    if kept:
+        kev, status = load_json(kev_path, None), kept
+    else:
+        kev, status = collect_kev(load_json(kev_path, None), now, fetcher)
+        read(status)
+        print(f"[{'ok ' if status['ok'] else 'ERR'}] cisa-kev: " + (status["error"] or f"{status['kept']} entries in {KEV_DAYS} days"), file=sys.stderr)
     health.append(status)
-    print(f"[{'ok ' if status['ok'] else 'ERR'}] cisa-kev: " + (status["error"] or f"{status['kept']} entries in {KEV_DAYS} days"), file=sys.stderr)
 
     radar_path = data_dir / "radar.json"
-    radar, status = collect_radar(load_json(radar_path, {}), now, None if offline else os.environ.get("RADAR_API_TOKEN"))
+    kept = skip("cloudflare-radar", SIDE_EVERY_MIN)
+    if kept:
+        radar, status = load_json(radar_path, None), kept
+    else:
+        radar, status = collect_radar(load_json(radar_path, {}), now, None if offline else os.environ.get("RADAR_API_TOKEN"))
+        read(status)
+        print(f"[{'ok ' if status['ok'] else 'ERR'}] radar: " + (status["error"] or f"{status['entries']} days fetched"), file=sys.stderr)
     health.append(status)
-    print(f"[{'ok ' if status['ok'] else 'ERR'}] radar: " + (status["error"] or f"{status['entries']} days fetched"), file=sys.stderr)
 
     # Drop stored items from sources that were removed from sources.json (and re-check old ones
     # against the current rules), so the counts always reflect the current configuration.

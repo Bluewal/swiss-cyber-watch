@@ -38,7 +38,7 @@ def main() -> int:
               f"{len(swiss)} of them name Switzerland or a Swiss place/organisation in the title.\n")
     if dates:
         days = max(1, (dates[-1] - dates[0]).total_seconds() / 86400)
-        md.append(f"About {len(entries) / days:.0f} entries a day; the collector reads every 2 hours.\n")
+        md.append(f"About {len(entries) / days:.0f} entries a day; the collector reads every 30 minutes, or at the source's 'every' in sources.json.\n")
     md.append("Cyber-related titles (what the dashboard would keep, before the AI labels them):\n")
     for e in cyber[:40]:
         flag = "CH " if e in swiss else ""

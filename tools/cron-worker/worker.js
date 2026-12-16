@@ -1,5 +1,8 @@
 // Cloudflare Worker with a Cron Trigger that starts the "Collect and deploy" workflow.
 // GitHub's own schedule is best-effort (runs can be delayed or dropped), so this is the clock.
+// Cron Trigger (set in the dashboard: Workers & Pages > swiss-cyber-watch-cron > Settings > Triggers):
+// "17,47 * * * *", every 30 minutes. site/app.js (RUN_EVERY_MIN, RUN_MINUTE) and collector/collect.py
+// (SLOT_MIN) assume this schedule.
 // Secret GH_TOKEN: fine-grained token, this repository only, permission "Actions: Read and write".
 const DISPATCH = "https://api.github.com/repos/Bluewal/swiss-cyber-watch/actions/workflows/collect.yml/dispatches";
 
