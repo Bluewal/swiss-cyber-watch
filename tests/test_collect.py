@@ -858,6 +858,20 @@ class FollowUpTests(unittest.TestCase):
         self.assertEqual(b["cluster"], "b")
 
 
+class ConsistencyTests(unittest.TestCase):
+    def test_periods_agree(self):
+        def period(started, n):
+            return {"incident_started": started, "incidents": n}
+        gen = "2026-12-16T12:00:00Z"
+        good = {"generated": gen, "7": period({"a": "2026-12-15T00:00:00Z"}, 1),
+                "30": period({"a": "2026-12-15T00:00:00Z", "b": "2026-12-01T00:00:00Z"}, 2),
+                "90": period({"a": "2026-12-15T00:00:00Z", "b": "2026-12-01T00:00:00Z"}, 2)}
+        self.assertEqual(collect.check_periods(good), [])
+        bad = {**good, "30": period({"b": "2026-12-01T00:00:00Z"}, 1)}
+        self.assertTrue(any("7 days but not in 30" in p for p in collect.check_periods(bad)))
+        self.assertIn("Figures inconsistent", " ".join(collect.health_problems({"consistency": ["x"]}, None, NOW)))
+
+
 class AIPlaceTests(unittest.TestCase):
     CFG = {"places": [{"name": "Lucerne", "lon": 8.31, "lat": 47.05, "words": ["luzern", "lucerne"]},
                       {"name": "Lausanne", "lon": 6.63, "lat": 46.52, "words": ["lausanne", "vaud"]}]}
