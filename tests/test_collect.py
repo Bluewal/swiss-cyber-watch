@@ -858,7 +858,8 @@ class AIPlaceTests(unittest.TestCase):
                       {"name": "Lausanne", "lon": 6.63, "lat": 46.52, "words": ["lausanne", "vaud"]}]}
     COMMUNES = {"communes": [["Altishofen", "LU", 7.947, 47.189], ["Kriens", "LU", 8.27, 47.03],
                              ["Buchs", "AG", 8.08, 47.39], ["Buchs", "SG", 9.47, 47.17],
-                             ["Chapelle (Glâne)", "FR", 6.838, 46.588]]}
+                             ["Chapelle (Glâne)", "FR", 6.838, 46.588]],
+                 "cantons": [["NW", "Stans", 8.363, 46.959, ["Nidwalden", "Nidwald"]]]}
 
     def test_place_from_the_answer(self):
         items = [{"title": t, "places": [], "ai_place": p} for t, p in [
@@ -867,11 +868,12 @@ class AIPlaceTests(unittest.TestCase):
             ("Hôpital touché", "canton de Vaud"),          # a map place's word
             ("Firma gehackt", "Buchs"),                    # two municipalities: none
             ("Commune touchée", "Chapelle"),
-            ("Cyberangriff in Luzern", "Altishofen")]]     # the headline's own place wins
+            ("Cyberangriff in Luzern", "Altishofen"),      # the headline's own place wins
+            ("Datenschutzgesetz revidiert", "Kanton Nidwalden")]]  # a canton: at its capital
         items[5]["places"] = ["Lucerne"]
         extra = collect.ai_places(items, self.CFG, collect.place_patterns(self.CFG), self.COMMUNES)
         self.assertEqual([i["places"] for i in items],
-                         [["Altishofen"], ["Lucerne"], ["Lausanne"], [], ["Chapelle"], ["Lucerne"]])
+                         [["Altishofen"], ["Lucerne"], ["Lausanne"], [], ["Chapelle"], ["Lucerne"], ["Lucerne"]])
         self.assertEqual([p["name"] for p in extra], ["Altishofen", "Chapelle"])
         patterns = collect.place_patterns({"places": self.CFG["places"] + extra})
         self.assertEqual(collect.places_in("Altishofen", patterns), [], "an added place never matches a title")

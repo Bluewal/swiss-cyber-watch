@@ -833,7 +833,7 @@ COMMUNE_KM = 15  # a municipality this close to a map place counts at that place
 
 def commune_index(communes: dict) -> dict[str, tuple[str, float, float]]:
     """Folded name -> (name, lon, lat) of the municipalities whose name is unique ("Buchs" is not);
-    "Chapelle (Glâne)" is also found as "Chapelle" when that is unique."""
+    "Chapelle (Glâne)" is also found as "Chapelle" when that is unique. Cantons are found at their capital."""
     rows = communes.get("communes", []) if isinstance(communes, dict) else []
     seen: dict[str, list] = {}
     for name, _canton, lon, lat in rows:
@@ -842,7 +842,15 @@ def commune_index(communes: dict) -> dict[str, tuple[str, float, float]]:
             keys.add(fold(name.split("(")[0]).strip())
         for key in keys:
             seen.setdefault(key, []).append((name.split(" (")[0], lon, lat))
-    return {k: v[0] for k, v in seen.items() if len(v) == 1}
+    index = {k: v[0] for k, v in seen.items() if len(v) == 1}
+    # A canton counts at its capital ("Nidwalden" -> Stans), by any of its names.
+    for _code, capital, lon, lat, names in communes.get("cantons", []) if isinstance(communes, dict) else []:
+        for name in names:
+            index[fold(name)] = (capital, lon, lat)
+    return index
+
+
+CANTON_PREFIX = re.compile(r"^(le |la |im |in |dans le |au )?(kanton|canton|cantone)( de| du| d'| of| di| del)? ?")
 
 
 def km(lon1: float, lat1: float, lon2: float, lat2: float) -> float:
@@ -863,7 +871,8 @@ def ai_places(items: list[dict], places_cfg: dict, patterns, communes: dict) -> 
             continue
         named = places_in(item["ai_place"], patterns)
         if not named:
-            commune = index.get(SPACE_RE.sub(" ", fold(item["ai_place"])).strip())
+            key = SPACE_RE.sub(" ", fold(item["ai_place"])).strip()
+            commune = index.get(key) or index.get(CANTON_PREFIX.sub("", key))
             if commune:
                 name, lon, lat = commune
                 near = min(base, key=lambda p: km(lon, lat, p["lon"], p["lat"]), default=None)
