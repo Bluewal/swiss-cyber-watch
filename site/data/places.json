@@ -406,7 +406,8 @@
     "lonza",
     "sandoz",
     "syngenta",
-    "straumann"
+    "straumann",
+    "swiss international air lines"
    ]
   },
   {
@@ -418,7 +419,6 @@
     "aargau",
     "argovie",
     "aargauer",
-    "axpo",
     "ch media",
     "swissgrid"
    ]
@@ -483,7 +483,6 @@
     "nzz",
     "ewz",
     "ekz",
-    "swiss international air lines",
     "swissport",
     "denner",
     "lindt",
@@ -520,8 +519,6 @@
     "st.gallen",
     "sankt gallen",
     "saint-gall",
-    "thurgau",
-    "thurgovie",
     "appenzell",
     "abacus",
     "helvetia",
@@ -680,6 +677,27 @@
    "words": [
     "engelberg",
     "titlis*"
+   ]
+  },
+  {
+   "name": "Baden",
+   "lon": 8.309,
+   "lat": 47.476,
+   "words": [
+    "axpo",
+    "stadt baden",
+    "baden ag"
+   ]
+  },
+  {
+   "name": "Frauenfeld",
+   "lon": 8.898,
+   "lat": 47.557,
+   "words": [
+    "frauenfeld",
+    "thurgau",
+    "thurgovie",
+    "thurgauer"
    ]
   }
  ]
