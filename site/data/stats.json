@@ -3,7 +3,7 @@
   "7": {
    "items": 87,
    "stories": 51,
-   "swiss_stories": 29,
+   "swiss_stories": 30,
    "incident_stories": 17,
    "official": 5,
    "by_category": {
@@ -17,7 +17,7 @@
   "30": {
    "items": 101,
    "stories": 62,
-   "swiss_stories": 35,
+   "swiss_stories": 36,
    "incident_stories": 19,
    "official": 9,
    "by_category": {
@@ -31,7 +31,7 @@
   "90": {
    "items": 104,
    "stories": 65,
-   "swiss_stories": 35,
+   "swiss_stories": 36,
    "incident_stories": 19,
    "official": 9,
    "by_category": {
@@ -491,7 +491,7 @@
   },
   {
    "day": "2026-12-16",
-   "incident": 0,
+   "incident": 1,
    "other": 0
   }
  ],
@@ -655,8 +655,8 @@
  "periods": {
   "generated": "2026-12-16T06:17:09Z",
   "7": {
-   "stories": 29,
-   "incidents": 12,
+   "stories": 30,
+   "incidents": 13,
    "official": 5,
    "incident_stories": [
     "18894337c68c6cf5",
@@ -666,6 +666,7 @@
     "6354878cc46cfeb8",
     "eef7ac5e27b895bf",
     "18906140e1a1a90b",
+    "1c194a70cdcf98fe",
     "b89b333e4f1f443e",
     "0f5f1dfc2b1e0b64",
     "c65f00274c351e21",
@@ -730,6 +731,13 @@
      "newest": "2026-12-11T09:36:43Z"
     },
     {
+     "name": "Lausanne",
+     "stories": 1,
+     "incidents": 1,
+     "last": "1c194a70cdcf98fe",
+     "newest": "2026-12-16T05:48:21Z"
+    },
+    {
      "name": "Neuchâtel",
      "stories": 1,
      "incidents": 0,
@@ -750,8 +758,8 @@
    }
   },
   "30": {
-   "stories": 35,
-   "incidents": 12,
+   "stories": 36,
+   "incidents": 13,
    "official": 9,
    "incident_stories": [
     "18894337c68c6cf5",
@@ -760,6 +768,7 @@
     "aaacfde5be407f1a",
     "6354878cc46cfeb8",
     "18906140e1a1a90b",
+    "1c194a70cdcf98fe",
     "b89b333e4f1f443e",
     "0f5f1dfc2b1e0b64",
     "c65f00274c351e21",
@@ -823,6 +832,13 @@
      "incidents": 1,
      "last": "6354878cc46cfeb8",
      "newest": "2026-12-11T09:36:43Z"
+    },
+    {
+     "name": "Lausanne",
+     "stories": 1,
+     "incidents": 1,
+     "last": "1c194a70cdcf98fe",
+     "newest": "2026-12-16T05:48:21Z"
     },
     {
      "name": "Neuchâtel",
@@ -845,8 +861,8 @@
    }
   },
   "90": {
-   "stories": 35,
-   "incidents": 12,
+   "stories": 36,
+   "incidents": 13,
    "official": 9,
    "incident_stories": [
     "18894337c68c6cf5",
@@ -855,6 +871,7 @@
     "aaacfde5be407f1a",
     "6354878cc46cfeb8",
     "18906140e1a1a90b",
+    "1c194a70cdcf98fe",
     "b89b333e4f1f443e",
     "0f5f1dfc2b1e0b64",
     "c65f00274c351e21",
@@ -918,6 +935,13 @@
      "incidents": 1,
      "last": "6354878cc46cfeb8",
      "newest": "2026-12-11T09:36:43Z"
+    },
+    {
+     "name": "Lausanne",
+     "stories": 1,
+     "incidents": 1,
+     "last": "1c194a70cdcf98fe",
+     "newest": "2026-12-16T05:48:21Z"
     },
     {
      "name": "Neuchâtel",

@@ -9,11 +9,13 @@
   "lang": "de",
   "published": "2026-12-16T05:48:21Z",
   "category": "incident",
-  "swiss": false,
+  "swiss": true,
   "ai_category": "incident",
   "first_seen": "2026-12-16T06:17:09Z",
   "cluster": "1c194a70cdcf98fe",
-  "places": []
+  "places": [
+   "Lausanne"
+  ]
  },
  {
   "id": "603a1f9d11f4cabf",
