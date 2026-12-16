@@ -593,18 +593,18 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(before, after)
 
 
-def fake_model(category="other", fail_from=None, swiss="no"):
-    """A stand-in for Workers AI: labels every headline with `category`; fails from call number fail_from."""
+def fake_model(category="other", fail_from=None, swiss="no", orgs=None):
+    """A stand-in for the AI Gateway: answers the unified question with `category` and `swiss` for every
+    entry (org from `orgs`, keyed by a word of the headline); fails from call number fail_from."""
     calls = []
     def poster(url, token, payload):
         calls.append(payload)
         if fail_from is not None and len(calls) >= fail_from:
             raise collect.ai.AIError("HTTP 429")
-        count = len(payload["messages"][1]["content"].splitlines())
-        if payload["messages"][0]["content"] == collect.ai.SWISS_PROMPT:
-            answer = {"answers": [{"i": n, "swiss": swiss} for n in range(count)]}
-        else:
-            answer = {"labels": [{"i": n, "category": category} for n in range(count)]}
+        lines = payload["messages"][1]["content"].splitlines()
+        answer = {"items": [{"i": n, "category": category, "swiss": swiss, "place": None,
+                             "org": next((v for k, v in (orgs or {}).items() if k in line), None)}
+                            for n, line in enumerate(lines)]}
         return {"choices": [{"message": {"content": "```json\n" + json.dumps(answer) + "\n```"}}]}
     poster.calls = calls
     return poster
@@ -613,63 +613,88 @@ def fake_model(category="other", fail_from=None, swiss="no"):
 class AITests(unittest.TestCase):
     ENV = {"CLOUDFLARE_ACCOUNT_ID": "acc", "CF_AI_TOKEN": "tok"}
 
-    def test_parse_keeps_only_valid_entries(self):
-        text = 'sure: {"labels": [{"i": 0, "category": "incident"}, {"i": 1, "category": "hacked"}, ' \
-               '{"i": 9, "category": "law"}, {"i": true, "category": "law"}, {"i": 2, "category": "law"}]}'
-        self.assertEqual(collect.ai.parse(text, 3), {0: "incident", 2: "law"})
-        self.assertEqual(collect.ai.parse("no json here", 3), {})
+    @staticmethod
+    def items(n, **extra):
+        return [{"title": f"t{k}", "published": f"2026-12-{10 + k % 5:02d}T00:00:00Z", **extra} for k in range(n)]
+
+    def test_entries_of_keeps_only_numbered_entries(self):
+        text = 'sure: {"items": [{"i": 0, "category": "incident"}, {"i": 9}, {"i": true}, "x", {"i": 2}]}'
+        self.assertEqual(sorted(collect.ai.entries_of(text, 3)), [0, 2])
+        self.assertEqual(collect.ai.entries_of("no json here", 3), {})
 
     def test_not_configured_makes_no_call(self):
         poster = fake_model()
         with mock.patch.dict(os.environ, {}, clear=True):
-            status = collect.ai.label([{"title": "x", "published": "2026-12-15T00:00:00Z"}], poster)
+            status = collect.ai.unified(self.items(1), collect.in_title, poster)
         self.assertIsNone(status["ok"])
         self.assertEqual(poster.calls, [])
 
-    def test_failure_keeps_answered_batches(self):
-        items = [{"title": f"t{n}", "published": f"2026-12-{10 + n % 5:02d}T00:00:00Z"} for n in range(25)]
+    def test_one_question_gives_category_swiss_and_organisation(self):
+        items = [{"title": "Cyberangriff auf Logistiker", "teaser": "Die Galliker Transport AG in Altishofen ...",
+                  "published": "2026-12-16T05:00:00Z"},
+                 {"title": "Lausanne: les tl touchés", "published": "2026-12-16T04:00:00Z"}]
+        model = fake_model("incident", swiss="yes", orgs={"Logistiker": "Galliker", "tl": "Transports publics lausannois"})
         with mock.patch.dict(os.environ, self.ENV):
-            status = collect.ai.label(items, fake_model("law", fail_from=2))
+            status = collect.ai.unified(items, collect.in_title, model)
+        self.assertEqual(len(model.calls), 1, "one call for both questions")
+        self.assertIn("Galliker Transport AG", model.calls[0]["messages"][1]["content"], "the teaser is sent")
+        self.assertEqual((status["ok"], status["labelled"], status["fallback"]), (True, 2, False))
+        self.assertEqual(items[0]["ai_target"], "Galliker", "a name written in the teaser is kept")
+        self.assertEqual(items[1]["ai_target"], "", "a name written nowhere is dropped")
+        self.assertTrue(all(i["ai_category"] == "incident" and i["ai_swiss"] == "yes" for i in items))
+        with mock.patch.dict(os.environ, self.ENV):
+            self.assertEqual(collect.ai.unified(items, collect.in_title, model)["labelled"], 0, "asked once")
+
+    def test_failure_keeps_answered_batches(self):
+        items = self.items(25)
+        with mock.patch.dict(os.environ, self.ENV):
+            status = collect.ai.unified(items, collect.in_title, fake_model("law", fail_from=2))
         self.assertFalse(status["ok"])
         self.assertEqual(status["labelled"], 20)
         self.assertEqual(sum(1 for i in items if i.get("ai_category") == "law"), 20)
 
-    def test_retired_model_hands_over_to_fallback(self):
+    def test_any_failure_of_the_main_model_hands_over(self):
         seen = []
         labels = fake_model("law")
         def poster(url, token, payload):
             seen.append(payload["model"])
-            if payload["model"] == collect.ai.MODELS[0]:
-                raise collect.ai.ModelGone("HTTP 410")
+            if payload["model"] == collect.ai.UNIFIED_MODELS[0]:
+                raise collect.ai.AIError("HTTP 429")  # e.g. gateway credits used up
             return labels(url, token, payload)
-        items = [{"title": f"t{n}", "published": "2026-12-16T00:00:00Z"} for n in range(25)]
+        items = self.items(25)
         with mock.patch.dict(os.environ, self.ENV):
-            status = collect.ai.label(items, poster)
-            swiss = collect.ai.swiss([{"title": "x", "published": "2026-12-16T00:00:00Z", "kind": "press"}], poster)
+            status = collect.ai.unified(items, collect.in_title, poster)
         self.assertEqual((status["ok"], status["labelled"], status["fallback"]), (True, 25, True))
-        self.assertEqual(status["model"], collect.ai.MODELS[1])
-        self.assertTrue(all(i["ai_category"] == "law" for i in items))
-        self.assertFalse(swiss["ok"], "the Swiss question never uses the fallback")
+        self.assertEqual(status["model"], collect.ai.UNIFIED_MODELS[1])
+        self.assertEqual(seen.count(collect.ai.UNIFIED_MODELS[0]), 1, "not asked again in the same run")
         self.assertIn("fallback", " ".join(collect.health_problems({"ai": status}, None, NOW)))
 
+    def test_calls_go_through_the_gateway_within_a_budget(self):
+        sent = []
+        class Answer:
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def read(self): return b"{}"
+        def urlopen(request, timeout):
+            sent.append(request.headers)
+            return Answer()
+        with mock.patch.object(collect.ai.urllib.request, "urlopen", urlopen), \
+                mock.patch.object(collect.ai, "calls", 0), mock.patch.dict(os.environ, {}, clear=True):
+            for _ in range(collect.ai.CALL_BUDGET):
+                collect.ai.post("https://x", "tok", {})
+            with self.assertRaises(collect.ai.AIError):
+                collect.ai.post("https://x", "tok", {})
+        self.assertEqual(len(sent), collect.ai.CALL_BUDGET)
+        self.assertTrue(all(h.get("Cf-aig-gateway-id") == "default" for h in sent))
+
     def test_swiss_can_only_add(self):
-        rules = RULES
         press = {"kind": "press", "local": False}
-        foreign = {"title": "Hacker greifen Kinderhilfswerk Beispiel an", "published": "2026-12-16T05:00:00Z",
-                   "kind": "press", "swiss": False}
-        named = {"title": "Cyberangriff auf die Stadt Bern", "published": "2026-12-16T04:00:00Z",
-                 "kind": "press", "swiss": True}
-        official = {"title": "Communiqué", "published": "2026-12-16T03:00:00Z", "kind": "official", "swiss": False}
-        model = fake_model(swiss="yes")
-        with mock.patch.dict(os.environ, self.ENV):
-            status = collect.ai.swiss([foreign, named, official], model)
-        self.assertEqual((status["asked"], status["swiss"]), (1, 1), "only press articles the rules left out")
-        self.assertNotIn("ai_swiss", named)
-        collect.set_labels(foreign, press, rules)
+        foreign = {"title": "Hacker greifen Kinderhilfswerk Beispiel an", "ai_swiss": "yes"}
+        named = {"title": "Cyberangriff auf die Stadt Bern", "ai_swiss": "no"}
+        collect.set_labels(foreign, press, RULES)
+        collect.set_labels(named, press, RULES)
         self.assertTrue(foreign["swiss"])
-        named["ai_swiss"] = "no"       # never asked in practice, and a "no" must not remove anything
-        collect.set_labels(named, press, rules)
-        self.assertTrue(named["swiss"])
+        self.assertTrue(named["swiss"], "a no never removes an article the rules mark as Swiss")
 
     def test_run_labels_once_and_falls_back(self):
         def fetcher(url):
@@ -685,6 +710,7 @@ class AITests(unittest.TestCase):
             self.assertTrue(items and all(i["ai_category"] == "other" and i["category"] == "other" for i in items),
                             "the model's label wins over the keyword rules")
             self.assertEqual(json.loads((out / "meta.json").read_text())["ai"]["ok"], True)
+            self.assertFalse(any("teaser" in i for i in items), "the teaser is never stored")
             calls = len(model.calls)
             def forbidden(url, token, payload):
                 raise AssertionError("an article was labelled twice")
@@ -788,40 +814,8 @@ class GroupTests(unittest.TestCase):
 
 
 class TargetTests(unittest.TestCase):
-    def item(self, id_, title, category="incident", swiss=True):
-        return {"id": id_, "title": title, "link": f"https://e.ch/{id_}", "published": "2026-12-16T10:00:00Z",
-                "category": category, "swiss": swiss}
-
-    def test_name_kept_only_if_in_the_headline(self):
-        items = [self.item("a", "Hacker erbeuten Daten von 4850 Feldschlösschen-Geschäftskunden"),
-                 self.item("b", "Lausanne: une cyberattaque perturbe l'informatique des tl"),
-                 self.item("c", "Kantone nehmen Fischerei- und Jagdverwaltung vom Netz"),
-                 self.item("d", "BACS warnt vor Phishing", category="advisory")]
-        sent = []
-        def poster(url, token, payload):
-            lines = payload["messages"][1]["content"].splitlines()
-            sent.extend(lines)
-            answers = {"Feldschl": "Feldschlösschen", "tl": "Transports publics lausannois", "Kantone": None}
-            out = [{"i": n, "org": next((v for k, v in answers.items() if k in line), None)} for n, line in enumerate(lines)]
-            return {"choices": [{"message": {"content": json.dumps({"targets": out})}}]}
-        with mock.patch.dict(os.environ, {"CLOUDFLARE_ACCOUNT_ID": "a", "CF_AI_TOKEN": "t"}):
-            status = collect.ai_targets(items, poster)
-        self.assertEqual(items[0]["ai_target"], "Feldschlösschen")
-        self.assertEqual(items[1]["ai_target"], "", "a name not written in the headline is dropped")
-        self.assertEqual(items[2]["ai_target"], "")
-        self.assertNotIn("ai_target", items[3], "incidents only")
-        self.assertEqual((status["asked"], status["named"]), (3, 1))
-        self.assertEqual(len(sent), 3)
-        with mock.patch.dict(os.environ, {"CLOUDFLARE_ACCOUNT_ID": "a", "CF_AI_TOKEN": "t"}):
-            self.assertEqual(collect.ai_targets(items, poster)["asked"], 0, "asked once")
-
-    def test_failure_asks_again_and_correction_wins(self):
-        item = self.item("a", "Cyberangriff trifft Galliker")
-        def poster(url, token, payload):
-            raise collect.ai.AIError("HTTP 429")
-        with mock.patch.dict(os.environ, {"CLOUDFLARE_ACCOUNT_ID": "a", "CF_AI_TOKEN": "t"}):
-            self.assertFalse(collect.ai_targets([item], poster)["ok"])
-        self.assertNotIn("ai_target", item)
+    def test_correction_wins(self):
+        item = {"id": "a", "title": "Cyberangriff trifft Galliker", "link": "https://e.ch/a", "ai_target": ""}
         fixed = collect.apply_corrections([item], {"items": {"https://e.ch/a": {"organisation": "Galliker Transport"}}})
         self.assertEqual(fixed[0]["ai_target"], "Galliker Transport")
 
