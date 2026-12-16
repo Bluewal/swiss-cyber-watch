@@ -148,6 +148,10 @@ main { padding-bottom: 40px; }
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 14px; margin-bottom: 14px; }
 .kpi { border: 1px solid var(--border); border-radius: 10px; padding: 16px 16px 14px; background: var(--bg-elevated); display: flex; flex-direction: column; transition: border-color .2s, transform .2s, box-shadow .25s; }
 .kpi:hover { border-color: var(--border-bright); transform: translateY(-2px); box-shadow: 0 10px 28px -22px rgba(46, 107, 212, .3); }
+.kpi[data-go] { cursor: pointer; }
+.kpi[data-go]:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+/* A panel reached from a key figure or a place stops below the sticky top bar, not under it. */
+section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .k-top { display: flex; justify-content: space-between; align-items: baseline; }
 .k-lbl { color: var(--blue); font-weight: 700; font-size: 13px; letter-spacing: .04em; }
 .kpi.crit .k-lbl { color: var(--crit); }
