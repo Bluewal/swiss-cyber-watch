@@ -1,14 +1,16 @@
 name: Collect and deploy
 
 on:
-  # The clock is a Cloudflare Worker (tools/cron-worker) that calls workflow_dispatch every two
-  # hours: GitHub's own schedule is best-effort and never fired for this repository.
+  # The clock is a Cloudflare Worker (tools/cron-worker) that calls workflow_dispatch every 30
+  # minutes (cron "17,47 * * * *"): GitHub's own schedule is best-effort and never fired for this
+  # repository.
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - "site/**"
       - "!site/data/**"
+      - "functions/**"
       # A change to the collector (counting, grouping, keywords) rebuilds the data offline at once.
       - "collector/**"
 
@@ -44,8 +46,8 @@ jobs:
         id: commit
         env:
           # A code push only rebuilds the data files from the stored data with the new code: no request
-          # to any source. The sources are asked only by the timed runs, every two hours, however many
-          # changes are merged (several collections in a row got some outlets to refuse us).
+          # to any source. The sources are asked only by the timed runs, each at its own rhythm
+          # (collector/sources.json), however many changes are merged.
           MODE: ${{ github.event_name == 'push' && '--rebuild' || '' }}
           # Read-only Cloudflare Radar token (Account > Radar > Read). Without it, the Radar panel
           # keeps its last data and the source shows as not working.
@@ -93,10 +95,40 @@ jobs:
           ASSIGNEE: ${{ github.repository_owner }}
         run: python3 tools/unplaced_issues.py
 
+      - name: Daily slot
+        id: daily
+        run: |
+          if [ "$(date -u +%H)" = "03" ] && [ "$(date -u +%M)" -lt 30 ]; then echo "daily=true" >> "$GITHUB_OUTPUT"; else echo "daily=false" >> "$GITHUB_OUTPUT"; fi
+
+      # Live data: with a KV namespace set (variable KV_NAMESPACE_ID), the data files go to Workers KV
+      # after every run and the Pages Function (functions/) serves them: no deploy needed for new data.
+      # A failure does not stop a code deploy; it is reported to healthchecks.io below.
+      - name: Publish the data to Workers KV
+        id: kv
+        if: vars.KV_NAMESPACE_ID != ''
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          KV_NAMESPACE_ID: ${{ vars.KV_NAMESPACE_ID }}
+        run: |
+          # Every file once a day and after a code push (repairs a key lost or edited by hand);
+          # otherwise only the changed ones.
+          # After a code push, meta.json (time and source statuses of the last committed run) is older
+          # than the one in KV: it is left as it is.
+          args=""
+          if [ "${{ github.event_name }}" = "push" ]; then args="--all --skip data/meta.json"; fi
+          if [ "${{ steps.daily.outputs.daily }}" = "true" ]; then args="--all"; fi
+          python3 tools/kv_sync.py $args
+
       - name: Deploy to Cloudflare Pages (Direct Upload)
-        # Timed runs (dispatch from the Cloudflare cron) deploy only when the data changed;
-        # code pushes always deploy.
-        if: steps.commit.outputs.changed == 'true' || github.event_name == 'push'
+        # Code pushes always deploy. Timed runs: with live data in KV, once a day (the 03:17 UTC run),
+        # to refresh the copy of the data the site falls back on if KV cannot answer; without KV, when
+        # the data changed (as before KV).
+        if: >-
+          github.event_name == 'push' ||
+          (vars.KV_NAMESPACE_ID == '' && steps.commit.outputs.changed == 'true') ||
+          (vars.KV_NAMESPACE_ID != '' && steps.daily.outputs.daily == 'true')
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
@@ -129,11 +161,15 @@ jobs:
         env:
           HC_URL: ${{ secrets.HEALTHCHECK_URL }}
           OUTCOME: ${{ job.status }}
+          KV_OUTCOME: ${{ steps.kv.outcome }}
         run: |
           if [ -z "$HC_URL" ]; then echo "HEALTHCHECK_URL not set, skipping."; exit 0; fi
           suffix=""; [ "$OUTCOME" = "success" ] || suffix="/fail"
-          # A successful run can still hide partial failures (most sources down, Radar stale):
-          # those also ping /fail, with the reason in the ping body.
+          # A successful run can still hide partial failures (most sources down, Radar stale, the
+          # data not published to KV): those also ping /fail, with the reason in the ping body.
           report=$(python3 collector/collect.py --check) || suffix="/fail"
+          if [ "$KV_OUTCOME" = "failure" ]; then
+            suffix="/fail"; report="$(printf '%s\nKV: the data could not be published, the site shows the previous run' "$report")"
+          fi
           echo "$report"
           curl -fsS -m 10 --retry 3 -o /dev/null --data-raw "$report" "${HC_URL}${suffix}" || echo "::warning::healthchecks.io ping failed"
