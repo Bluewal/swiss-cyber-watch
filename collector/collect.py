@@ -670,19 +670,6 @@ def build_stats(items: list[dict], now: dt.datetime) -> dict:
         start = now - dt.timedelta(days=days)
         return [i for i in items if parse_iso(i["published"]) >= start]
 
-    windows = {}
-    for days in (7, 30, 90):
-        subset = window(days)
-        stories = {i["cluster"] for i in subset}
-        windows[str(days)] = {
-            "items": len(subset),
-            "stories": len(stories),
-            "swiss_stories": len({i["cluster"] for i in subset if i["swiss"]}),
-            "incident_stories": len({i["cluster"] for i in subset if i["category"] == "incident"}),
-            "official": sum(1 for i in subset if i["kind"] == "official"),
-            "by_category": {c: len({i["cluster"] for i in subset if i["category"] == c}) for c in CATEGORIES},
-        }
-
     # Stories per day, counted like the dashboard's key figures: Swiss-related stories, grouped from
     # their Swiss-related articles, on the day of the first one, labelled by their headline.
     daily = defaultdict(lambda: {"incident": 0, "other": 0})
@@ -698,7 +685,7 @@ def build_stats(items: list[dict], now: dt.datetime) -> dict:
         day = (now - dt.timedelta(days=offset)).date().isoformat()
         days.append({"day": day, **daily.get(day, {"incident": 0, "other": 0})})
 
-    return {"windows": windows, "daily": days}
+    return {"daily": days}
 
 
 def build_latest(items: list[dict]) -> list[dict]:

@@ -553,14 +553,15 @@ function incidentLine(c, started) {
   // A follow-up of an incident first reported on an earlier day: said, so it does not read as a new attack.
   const since = started && dayKey(Date.parse(started)) !== dayKey(Date.parse(c.newest.published))
     ? new Date(started).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : null;
-  const rest = [places[0], s > 1 ? `${s} sources` : c.latest.source_name, since ? `since ${since}` : null, ago(c.newest.published)].filter(Boolean).join(" · ");
+  const rest = [places[0], s > 1 ? `${s} sources` : c.latest.source_name, ago(c.newest.published)].filter(Boolean).join(" · ");
   // The organisation hit, as written in a headline of the story (collector: ai_target), in bold first:
   // who was hit, readable whatever the headline's language.
   const org = [c.latest, ...c.items].map((i) => i.ai_target).find(Boolean);
   const row = el("details", { class: "inc-row" + (recent ? " recent" : "") + (since ? " update" : "") },
     el("summary", {},
       el("span", { class: "dot", "aria-hidden": "true" }),
-      el("span", { class: "t" }, since ? el("span", { class: "upd", text: "update" }) : null, link(c.latest.link, c.latest.title)),
+      // The fact only (first reported on an earlier day), not a claim that the new article brings news.
+      el("span", { class: "t" }, since ? el("span", { class: "upd", text: `since ${since}` }) : null, link(c.latest.link, c.latest.title)),
       el("span", { class: "m" }, org ? el("strong", { class: "org", text: org }) : null, org ? ` ${rest}` : rest)));
   const ul = el("ul");
   for (const item of ordered) {
