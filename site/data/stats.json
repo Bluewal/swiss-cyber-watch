@@ -1,21 +1,21 @@
 {
  "windows": {
   "7": {
-   "items": 98,
-   "stories": 58,
-   "swiss_stories": 39,
+   "items": 100,
+   "stories": 57,
+   "swiss_stories": 38,
    "incident_stories": 20,
    "official": 6,
    "by_category": {
     "incident": 20,
     "law": 3,
     "advisory": 14,
-    "policy": 8,
+    "policy": 7,
     "other": 16
    }
   },
   "30": {
-   "items": 116,
+   "items": 119,
    "stories": 73,
    "swiss_stories": 47,
    "incident_stories": 24,
@@ -29,7 +29,7 @@
    }
   },
   "90": {
-   "items": 119,
+   "items": 122,
    "stories": 76,
    "swiss_stories": 47,
    "incident_stories": 24,
@@ -653,21 +653,21 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-16T15:47:49Z",
+  "generated": "2026-12-16T16:17:45Z",
   "7": {
-   "stories": 39,
+   "stories": 38,
    "incidents": 16,
    "official": 6,
    "incident_stories": [
+    "6f4fce817f17fab4",
     "e4f3cae6e599bde7",
+    "18894337c68c6cf5",
     "20a8bc8a94faab04",
     "6f7d0aa246f68747",
     "68d27dc18d18d51e",
     "1c194a70cdcf98fe",
-    "6f4fce817f17fab4",
     "b89b333e4f1f443e",
     "e049037578a11bf8",
-    "18894337c68c6cf5",
     "0f5f1dfc2b1e0b64",
     "c65f00274c351e21",
     "37fdf2312734b68c",
@@ -695,15 +695,15 @@
      "name": "Lausanne",
      "stories": 2,
      "incidents": 2,
-     "last": "1c194a70cdcf98fe",
-     "newest": "2026-12-16T10:22:52Z"
+     "last": "6f4fce817f17fab4",
+     "newest": "2026-12-16T16:06:25Z"
     },
     {
      "name": "St. Gallen",
      "stories": 2,
      "incidents": 2,
      "last": "18894337c68c6cf5",
-     "newest": "2026-12-14T12:06:59Z"
+     "newest": "2026-12-16T12:40:08Z"
     },
     {
      "name": "Zurich",
@@ -724,7 +724,7 @@
      "stories": 1,
      "incidents": 1,
      "last": "e4f3cae6e599bde7",
-     "newest": "2026-12-16T15:37:46Z"
+     "newest": "2026-12-16T15:58:40Z"
     },
     {
      "name": "Basel",
@@ -786,15 +786,15 @@
    "incidents": 18,
    "official": 10,
    "incident_stories": [
+    "6f4fce817f17fab4",
     "e4f3cae6e599bde7",
+    "18894337c68c6cf5",
     "20a8bc8a94faab04",
     "6f7d0aa246f68747",
     "68d27dc18d18d51e",
     "1c194a70cdcf98fe",
-    "6f4fce817f17fab4",
     "b89b333e4f1f443e",
     "e049037578a11bf8",
-    "18894337c68c6cf5",
     "0f5f1dfc2b1e0b64",
     "c65f00274c351e21",
     "37fdf2312734b68c",
@@ -824,15 +824,15 @@
      "name": "Lausanne",
      "stories": 2,
      "incidents": 2,
-     "last": "1c194a70cdcf98fe",
-     "newest": "2026-12-16T10:22:52Z"
+     "last": "6f4fce817f17fab4",
+     "newest": "2026-12-16T16:06:25Z"
     },
     {
      "name": "St. Gallen",
      "stories": 2,
      "incidents": 2,
      "last": "18894337c68c6cf5",
-     "newest": "2026-12-14T12:06:59Z"
+     "newest": "2026-12-16T12:40:08Z"
     },
     {
      "name": "Zurich",
@@ -853,7 +853,7 @@
      "stories": 1,
      "incidents": 1,
      "last": "e4f3cae6e599bde7",
-     "newest": "2026-12-16T15:37:46Z"
+     "newest": "2026-12-16T15:58:40Z"
     },
     {
      "name": "Basel",
@@ -922,15 +922,15 @@
    "incidents": 18,
    "official": 10,
    "incident_stories": [
+    "6f4fce817f17fab4",
     "e4f3cae6e599bde7",
+    "18894337c68c6cf5",
     "20a8bc8a94faab04",
     "6f7d0aa246f68747",
     "68d27dc18d18d51e",
     "1c194a70cdcf98fe",
-    "6f4fce817f17fab4",
     "b89b333e4f1f443e",
     "e049037578a11bf8",
-    "18894337c68c6cf5",
     "0f5f1dfc2b1e0b64",
     "c65f00274c351e21",
     "37fdf2312734b68c",
@@ -960,15 +960,15 @@
      "name": "Lausanne",
      "stories": 2,
      "incidents": 2,
-     "last": "1c194a70cdcf98fe",
-     "newest": "2026-12-16T10:22:52Z"
+     "last": "6f4fce817f17fab4",
+     "newest": "2026-12-16T16:06:25Z"
     },
     {
      "name": "St. Gallen",
      "stories": 2,
      "incidents": 2,
      "last": "18894337c68c6cf5",
-     "newest": "2026-12-14T12:06:59Z"
+     "newest": "2026-12-16T12:40:08Z"
     },
     {
      "name": "Zurich",
@@ -989,7 +989,7 @@
      "stories": 1,
      "incidents": 1,
      "last": "e4f3cae6e599bde7",
-     "newest": "2026-12-16T15:37:46Z"
+     "newest": "2026-12-16T15:58:40Z"
     },
     {
      "name": "Basel",

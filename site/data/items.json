@@ -1,5 +1,45 @@
 [
  {
+  "id": "97b949192af1f0a2",
+  "title": "Les transports publics lausannois à leur tour victimes d’une cyberattaque",
+  "link": "https://www.ictjournal.ch/news/2026-12-16/les-transports-publics-lausannois-a-leur-tour-victimes-dune-cyberattaque",
+  "source": "ictjournal",
+  "source_name": "ICTjournal (news)",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-16T16:06:25Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_category": "incident",
+  "first_seen": "2026-12-16T16:17:45Z",
+  "cluster": "6f4fce817f17fab4",
+  "places": [
+   "Lausanne"
+  ],
+  "ai_target": "Les transports publics lausannois",
+  "ai_group": ""
+ },
+ {
+  "id": "09d26fd1b769fdaf",
+  "title": "Axpo victime d’une cyberattaque",
+  "link": "https://www.lenouvelliste.ch/suisse/suisse-le-plus-grand-producteur-delectricite-du-pays-axpo-victime-dune-cyberattaque-1525818",
+  "source": "lenouvelliste",
+  "source_name": "Le Nouvelliste",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-16T15:58:40Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_category": "incident",
+  "first_seen": "2026-12-16T16:17:45Z",
+  "cluster": "e4f3cae6e599bde7",
+  "places": [
+   "Baden"
+  ],
+  "ai_target": "Axpo",
+  "ai_group": "e4f3cae6e599bde7"
+ },
+ {
   "id": "4309c9ec547cef9f",
   "title": "Axpo victime d'une cyberattaque",
   "link": "https://www.lfm.ch/actualite/suisse/axpo-victime-dune-cyberattaque/",
@@ -52,6 +92,26 @@
   "cluster": "e4f3cae6e599bde7",
   "places": [],
   "ai_target": "",
+  "ai_group": ""
+ },
+ {
+  "id": "70a28e0b8c765060",
+  "title": "Kein Lösegeld bezahlt: Abacus schliesst Untersuchung zum Cyberangriff",
+  "link": "https://www.itmagazine.ch/artikel/88733/Kein_Loesegeld_bezahlt_Abacus_schliesst_Untersuchung_zum_Cyberangriff.html",
+  "source": "itmagazine",
+  "source_name": "Swiss IT Magazine",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-16T12:40:08Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_category": "incident",
+  "first_seen": "2026-12-16T16:17:45Z",
+  "cluster": "18894337c68c6cf5",
+  "places": [
+   "St. Gallen"
+  ],
+  "ai_target": "Abacus",
   "ai_group": ""
  },
  {

@@ -5,15 +5,31 @@
   <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed-incidents.xml"/>
-  <updated>2026-12-16T15:37:46Z</updated>
+  <updated>2026-12-16T16:06:25Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:e4f3cae6e599bde7</id>
-    <title>Axpo victime d'une cyberattaque</title>
-    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/axpo-victime-dune-cyberattaque/"/>
-    <updated>2026-12-16T15:37:46Z</updated>
+    <id>tag:watch.lucienpannatier.ch,2026:6f4fce817f17fab4</id>
+    <title>Les transports publics lausannois à leur tour victimes d’une cyberattaque</title>
+    <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-16/les-transports-publics-lausannois-a-leur-tour-victimes-dune-cyberattaque"/>
+    <updated>2026-12-16T16:06:25Z</updated>
     <category term="incident"/>
-    <summary>Incident · LFM, 20 Minuten · 2 articles</summary>
+    <summary>Incident · ICTjournal (news), LFM, Blick Romandie · 3 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:e4f3cae6e599bde7</id>
+    <title>Axpo victime d’une cyberattaque</title>
+    <link rel="alternate" href="https://www.lenouvelliste.ch/suisse/suisse-le-plus-grand-producteur-delectricite-du-pays-axpo-victime-dune-cyberattaque-1525818"/>
+    <updated>2026-12-16T15:58:40Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Le Nouvelliste, LFM, 20 Minuten · 3 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:18894337c68c6cf5</id>
+    <title>Abacus Research fait face à une cyberattaque assistée par l’IA</title>
+    <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-10/abacus-research-fait-face-a-une-cyberattaque-assistee-par-lia"/>
+    <updated>2026-12-16T12:40:08Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swiss IT Magazine, Inside IT, Swisscybersecurity.net, Netzwoche, ICTjournal · 8 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:20a8bc8a94faab04</id>
@@ -48,14 +64,6 @@
     <summary>Incident · Inside IT, 20 Minuten · 2 articles</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:6f4fce817f17fab4</id>
-    <title>Lausanne: une cyberattaque perturbe l'informatique des tl</title>
-    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/romandie/vaud/lausanne/lausanne-une-cyberattaque-perturbe-linformatique-des-tl/"/>
-    <updated>2026-12-16T10:03:42Z</updated>
-    <category term="incident"/>
-    <summary>Incident · LFM, Blick Romandie · 2 articles</summary>
-  </entry>
-  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:b89b333e4f1f443e</id>
     <title>Kantone nehmen nach Cyberangriff Fischerei- und Jagdverwaltung vom Netz</title>
     <link rel="alternate" href="https://www.inside-it.ch/kantone-nehmen-nach-cyberangriff-fischerei-und-jagdverwaltung-vom-netz-20261215"/>
@@ -70,14 +78,6 @@
     <updated>2026-12-15T09:20:49Z</updated>
     <category term="incident"/>
     <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT, LFM · 4 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:18894337c68c6cf5</id>
-    <title>Abacus Research fait face à une cyberattaque assistée par l’IA</title>
-    <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-10/abacus-research-fait-face-a-une-cyberattaque-assistee-par-lia"/>
-    <updated>2026-12-14T12:06:59Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Inside IT, Swisscybersecurity.net, Netzwoche, Swiss IT Magazine, ICTjournal · 7 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:0f5f1dfc2b1e0b64</id>
