@@ -115,7 +115,7 @@ main { padding-bottom: 40px; }
 .idblock .statusbar { grid-column: 3; grid-row: 1 / span 2; margin-top: 0; justify-content: flex-end; }
 @media (max-width: 860px) {
   .idblock { grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; align-items: center; }
-  .idblock .mark { grid-row: 1; width: 44px; height: 44px; border-radius: 11px; }
+  .idblock .mark { grid-row: 1; width: 32px; height: 32px; border-radius: 8px; }  /* title height: no extra line */
   .idblock .tagline { grid-column: 1 / -1; }
   .idblock .statusbar { grid-column: 1 / -1; grid-row: auto; justify-content: flex-start; margin-top: 12px; }
 }
