@@ -25,7 +25,9 @@ def call(url: str, headers: dict, model: str) -> str:
     body = {"model": model, "max_tokens": 200, "reasoning_effort": "low",
             "messages": [{"role": "user", "content": 'Answer with JSON only: {"ok": true}'}]}
     request = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
-                                     headers={"Content-Type": "application/json", **headers})
+                                     headers={"Content-Type": "application/json",
+                                              # Python's default User-Agent is refused (Cloudflare error 1010)
+                                              "User-Agent": "swiss-cyber-watch-collector", **headers})
     try:
         with urllib.request.urlopen(request, timeout=60) as response:
             data = json.loads(response.read())
