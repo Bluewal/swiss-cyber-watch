@@ -114,7 +114,8 @@
   "first_seen": "2026-12-15T16:17:15Z",
   "cluster": "2ebd07458067264b",
   "places": [],
-  "ai_category": "other"
+  "ai_category": "other",
+  "ai_swiss": "no"
  },
  {
   "id": "14657b25d502c6fc",
@@ -162,7 +163,8 @@
   "first_seen": "2026-12-15T12:17:12Z",
   "cluster": "634bae013d6902b9",
   "places": [],
-  "ai_category": "incident"
+  "ai_category": "incident",
+  "ai_swiss": "unsure"
  },
  {
   "id": "552ba42371c39142",
@@ -230,7 +232,8 @@
   "first_seen": "2026-12-14T19:29:20Z",
   "cluster": "87d3f507058a0dd6",
   "places": [],
-  "ai_category": "other"
+  "ai_category": "other",
+  "ai_swiss": "unsure"
  },
  {
   "id": "c15918ffd7f2d2af",
@@ -246,7 +249,8 @@
   "first_seen": "2026-12-14T19:29:20Z",
   "cluster": "c15918ffd7f2d2af",
   "places": [],
-  "ai_category": "law"
+  "ai_category": "law",
+  "ai_swiss": "unsure"
  },
  {
   "id": "3ff003533a41b140",
@@ -262,7 +266,8 @@
   "first_seen": "2026-12-14T18:17:11Z",
   "cluster": "3ff003533a41b140",
   "places": [],
-  "ai_category": "law"
+  "ai_category": "law",
+  "ai_swiss": "unsure"
  },
  {
   "id": "ab36906a346986a2",
@@ -278,7 +283,8 @@
   "first_seen": "2026-12-14T18:17:11Z",
   "cluster": "38accbcce61a5b31",
   "places": [],
-  "ai_category": "other"
+  "ai_category": "other",
+  "ai_swiss": "no"
  },
  {
   "id": "3031296a465dd707",
@@ -374,11 +380,12 @@
   "lang": "de",
   "published": "2026-12-14T13:27:20Z",
   "category": "other",
-  "swiss": false,
+  "swiss": true,
   "first_seen": "2026-12-14T18:17:11Z",
   "cluster": "13a35ed774e3f7cc",
   "places": [],
-  "ai_category": "other"
+  "ai_category": "other",
+  "ai_swiss": "yes"
  },
  {
   "id": "70391ebf5c019097",
@@ -462,7 +469,8 @@
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "212f8ad9019b87ff",
   "places": [],
-  "ai_category": "advisory"
+  "ai_category": "advisory",
+  "ai_swiss": "unsure"
  },
  {
   "id": "16fa0fe17f7a1c07",
@@ -542,7 +550,8 @@
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "212f8ad9019b87ff",
   "places": [],
-  "ai_category": "advisory"
+  "ai_category": "advisory",
+  "ai_swiss": "unsure"
  },
  {
   "id": "87c5429624186df0",
@@ -592,7 +601,8 @@
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "38accbcce61a5b31",
   "places": [],
-  "ai_category": "incident"
+  "ai_category": "incident",
+  "ai_swiss": "no"
  },
  {
   "id": "13a35ed774e3f7cc",
@@ -608,7 +618,8 @@
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "13a35ed774e3f7cc",
   "places": [],
-  "ai_category": "advisory"
+  "ai_category": "advisory",
+  "ai_swiss": "yes"
  },
  {
   "id": "6ec875ef6d9a268b",
@@ -624,7 +635,8 @@
   "first_seen": "2026-12-14T12:36:49Z",
   "cluster": "6ec875ef6d9a268b",
   "places": [],
-  "ai_category": "other"
+  "ai_category": "other",
+  "ai_swiss": "unsure"
  },
  {
   "id": "f0a2f522f4c7fbd4",
@@ -640,7 +652,8 @@
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "f0a2f522f4c7fbd4",
   "places": [],
-  "ai_category": "other"
+  "ai_category": "other",
+  "ai_swiss": "unsure"
  },
  {
   "id": "2ebd07458067264b",
@@ -672,7 +685,8 @@
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "86be1be3730b91e9",
   "places": [],
-  "ai_category": "incident"
+  "ai_category": "incident",
+  "ai_swiss": "no"
  },
  {
   "id": "614b6cba1b8a91f7",
@@ -688,7 +702,8 @@
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "614b6cba1b8a91f7",
   "places": [],
-  "ai_category": "other"
+  "ai_category": "other",
+  "ai_swiss": "yes"
  },
  {
   "id": "5eda45e681719b53",
@@ -736,7 +751,8 @@
   "first_seen": "2026-12-14T12:22:24Z",
   "cluster": "6e9998b0d516b7a1",
   "places": [],
-  "ai_category": "incident"
+  "ai_category": "incident",
+  "ai_swiss": "no"
  },
  {
   "id": "5d03a83ef47f3833",
@@ -752,7 +768,8 @@
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "5d03a83ef47f3833",
   "places": [],
-  "ai_category": "advisory"
+  "ai_category": "advisory",
+  "ai_swiss": "unsure"
  },
  {
   "id": "674956b82ae4dfce",
@@ -784,7 +801,8 @@
   "first_seen": "2026-12-14T12:36:49Z",
   "cluster": "2b72860c2cdbff90",
   "places": [],
-  "ai_category": "other"
+  "ai_category": "other",
+  "ai_swiss": "no"
  },
  {
   "id": "3a968ed29c961295",
@@ -818,7 +836,8 @@
   "first_seen": "2026-12-14T12:36:49Z",
   "cluster": "14046abfb50a005b",
   "places": [],
-  "ai_category": "advisory"
+  "ai_category": "advisory",
+  "ai_swiss": "unsure"
  },
  {
   "id": "c25c3394778a51ae",
@@ -1089,7 +1108,8 @@
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "7f5e9a897dde7062",
   "places": [],
-  "ai_category": "advisory"
+  "ai_category": "advisory",
+  "ai_swiss": "unsure"
  },
  {
   "id": "82ed095dd2be965d",
@@ -1205,7 +1225,8 @@
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "6dc0bc54d8af8a19",
   "places": [],
-  "ai_category": "advisory"
+  "ai_category": "advisory",
+  "ai_swiss": "yes"
  },
  {
   "id": "6dc0bc54d8af8a19",
@@ -1217,11 +1238,12 @@
   "lang": "de",
   "published": "2026-12-10T14:49:07Z",
   "category": "advisory",
-  "swiss": false,
+  "swiss": true,
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "6dc0bc54d8af8a19",
   "places": [],
-  "ai_category": "advisory"
+  "ai_category": "advisory",
+  "ai_swiss": "yes"
  },
  {
   "id": "6fa76b776ee1d873",
@@ -1327,7 +1349,8 @@
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "436a882118222f6c",
   "places": [],
-  "ai_category": "advisory"
+  "ai_category": "advisory",
+  "ai_swiss": "no"
  },
  {
   "id": "61a8f1e24c4a0dea",
@@ -1361,7 +1384,8 @@
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "349a241963432b65",
   "places": [],
-  "ai_category": "advisory"
+  "ai_category": "advisory",
+  "ai_swiss": "no"
  },
  {
   "id": "18894337c68c6cf5",
@@ -1411,7 +1435,8 @@
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "34deeeb0206bf4ef",
   "places": [],
-  "ai_category": "advisory"
+  "ai_category": "advisory",
+  "ai_swiss": "no"
  },
  {
   "id": "40d5cf8883ec7d2e",
@@ -1427,7 +1452,8 @@
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "40d5cf8883ec7d2e",
   "places": [],
-  "ai_category": "advisory"
+  "ai_category": "advisory",
+  "ai_swiss": "no"
  },
  {
   "id": "60b5bb6d5b156684",
@@ -1513,7 +1539,8 @@
   "first_seen": "2026-12-14T12:36:49Z",
   "cluster": "34deeeb0206bf4ef",
   "places": [],
-  "ai_category": "advisory"
+  "ai_category": "advisory",
+  "ai_swiss": "no"
  },
  {
   "id": "eef7ac5e27b895bf",
@@ -1547,7 +1574,8 @@
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "3295b996f3dc98e1",
   "places": [],
-  "ai_category": "other"
+  "ai_category": "other",
+  "ai_swiss": "no"
  },
  {
   "id": "e88627da69a0d8a0",
@@ -1579,7 +1607,8 @@
   "first_seen": "2026-12-14T12:36:49Z",
   "cluster": "9795dc90866e1f33",
   "places": [],
-  "ai_category": "advisory"
+  "ai_category": "advisory",
+  "ai_swiss": "no"
  },
  {
   "id": "a79d11f6dc2c0a37",
@@ -1611,7 +1640,8 @@
   "first_seen": "2026-12-14T12:01:19Z",
   "cluster": "797b1e244d400736",
   "places": [],
-  "ai_category": "incident"
+  "ai_category": "incident",
+  "ai_swiss": "no"
  },
  {
   "id": "a64d678cc8259c07",
@@ -1643,7 +1673,8 @@
   "first_seen": "2026-12-14T12:36:49Z",
   "cluster": "8dc6d2dabc26d799",
   "places": [],
-  "ai_category": "other"
+  "ai_category": "other",
+  "ai_swiss": "no"
  },
  {
   "id": "152c4c41be970b71",
@@ -1659,7 +1690,8 @@
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "152c4c41be970b71",
   "places": [],
-  "ai_category": "other"
+  "ai_category": "other",
+  "ai_swiss": "no"
  },
  {
   "id": "dc1456a880415221",
@@ -1709,7 +1741,8 @@
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "88bedfe162d0b7ed",
   "places": [],
-  "ai_category": "other"
+  "ai_category": "other",
+  "ai_swiss": "no"
  },
  {
   "id": "c14361698ba15caf",
@@ -1725,7 +1758,8 @@
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "c14361698ba15caf",
   "places": [],
-  "ai_category": "other"
+  "ai_category": "other",
+  "ai_swiss": "no"
  },
  {
   "id": "03407ffedb61061d",
@@ -1741,7 +1775,8 @@
   "first_seen": "2026-12-14T12:36:49Z",
   "cluster": "03407ffedb61061d",
   "places": [],
-  "ai_category": "other"
+  "ai_category": "other",
+  "ai_swiss": "no"
  },
  {
   "id": "0a4d1c77e19cbc43",
@@ -1757,6 +1792,7 @@
   "first_seen": "2026-12-14T12:36:49Z",
   "cluster": "0a4d1c77e19cbc43",
   "places": [],
-  "ai_category": "other"
+  "ai_category": "other",
+  "ai_swiss": "no"
  }
 ]

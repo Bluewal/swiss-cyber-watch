@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T06:17:09Z",
+ "generated": "2026-12-16T08:17:10Z",
  "sources": [
   {
    "id": "admin-ch",
@@ -85,7 +85,7 @@
    "verified": true,
    "ok": true,
    "url": "https://www.srf.ch/news/bnf/rss/1646",
-   "entries": 85,
+   "entries": 87,
    "kept": 3,
    "error": null
   },
@@ -140,7 +140,7 @@
    "verified": true,
    "ok": true,
    "url": "https://www.swissinfo.ch/eng/sitemap-news.xml",
-   "entries": 33,
+   "entries": 32,
    "kept": 0,
    "error": null
   },
@@ -195,7 +195,7 @@
    "verified": true,
    "ok": true,
    "url": "https://api.lenouvelliste.ch/public-api/rss/all/?site=1&partner=false",
-   "entries": 28,
+   "entries": 29,
    "kept": 0,
    "error": null
   },
@@ -248,6 +248,13 @@
   "model": "@cf/openai/gpt-oss-120b",
   "ok": true,
   "error": null,
-  "labelled": 1
+  "labelled": 0
+ },
+ "ai_swiss": {
+  "model": "@cf/openai/gpt-oss-120b",
+  "ok": true,
+  "error": null,
+  "asked": 36,
+  "swiss": 5
  }
 }
