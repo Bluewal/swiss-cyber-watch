@@ -64,6 +64,23 @@ The Cloudflare Pages project is **not** connected to this repository: the workfl
 
 `site/data/latest.json` holds the five most recent Swiss stories for the widget on [lucienpannatier.ch](https://lucienpannatier.ch). It is the only file served with a CORS header, for that origin only.
 
+## When something breaks
+
+Every failure has a fallback, so the site keeps working; this table says where to look and what to do.
+
+| Symptom | Where to look | What to do |
+|---|---|---|
+| healthchecks.io: *AI main model failed, fallback … used* | the run log of *Collect and deploy* (the `ai` line) | `HTTP 429` or `402`: the AI Gateway credits or its monthly policy are used up; add credits (AI Gateway → `default`). `HTTP 400/404/410`: Cloudflare retired the model; run *AI shadow test* (test *unified*, models to compare) and change `UNIFIED_MODELS` in `collector/ai.py`. |
+| healthchecks.io: *AI labels failed … keyword rules used instead* | same | Both models fail: same as above. `HTTP 401/403`: the `CF_AIG_TOKEN` token was deleted or lost its permission; check with *AI shadow test*, test *gateway-auth*. Articles not answered are asked again on the next run. |
+| healthchecks.io: *only N/M news sources working* | the "Sources and method" table on the page | Several outlets failing at once is usually GitHub's network or a short outage: wait a run. If one outlet stays red for a day, test its feed with *Check a feed* and fix its URL in `collector/sources.json`. |
+| Badge stays *degraded* | same table | Under 90 % of sources working, or the federal administration's feed down: as above. |
+| healthchecks.io: *Cloudflare Radar data is N days old* | the `cloudflare-radar` line of the run log | `RADAR_API_TOKEN` expired or lacks *Account → Radar → Read*. |
+| healthchecks.io: no ping at all, or the data stops moving | Actions → *Collect and deploy*; Workers & Pages → `swiss-cyber-watch-cron` | A failed run: read its log, then *Run workflow* by hand. No run at all: the clock Worker (its cron trigger, or its `GH_TOKEN` secret, a fine-grained GitHub token with *Actions: Read and write*, which may have expired). |
+| The page shows old data | `curl -sI https://swisscyberwat.ch/data/meta.json` | `X-Data-Source: deploy` means KV is not read: check the `DATA` binding of the Pages project and the `KV_NAMESPACE_ID` variable. |
+| Cloudflare budget alert or spend-limit email | Billing → Billable usage | See which product grew. Requests on `/data/*`: a flood (add a WAF rate limiting rule). Workers AI or KV with no reason: a token may have leaked; delete it at once (My Profile → API Tokens), then create a new one and update the GitHub secret. A Workers spend limit, once reached, blocks the data function until the next billing period. |
+| A wrong label, Swiss flag, organisation, place or grouping | the article on the page | Add a line to [`collector/corrections.json`](collector/corrections.json) (`category`, `swiss`, `organisation`, `separate`, `same_as`, `hide`). |
+| GitHub issue *unplaced* | the issue | The incident names no known place: add the place or the organisation to `site/data/places.json`, or close the issue as *not planned* if no place is right. |
+
 ## Run locally
 
 ```sh
