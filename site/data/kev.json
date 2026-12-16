@@ -33,6 +33,14 @@
    "ransomware": false
   },
   {
+   "cve": "CVE-2026-145705",
+   "added": "2026-12-16",
+   "vendor": "Microsoft",
+   "product": "Windows",
+   "name": "Microsoft Windows Out-of-bounds Read Vulnerability",
+   "ransomware": false
+  },
+  {
    "cve": "CVE-2026-142383",
    "added": "2026-12-16",
    "vendor": "Fortinet",

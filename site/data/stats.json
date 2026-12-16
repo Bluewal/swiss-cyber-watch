@@ -452,8 +452,8 @@
   }
  ],
  "ransomware": {
-  "last30": 38,
-  "ytd": 133,
+  "last30": 40,
+  "ytd": 135,
   "year": 2026,
   "top_group_30d": {
    "name": "ven0m",
@@ -510,7 +510,7 @@
    },
    {
     "week": "2026-12-14",
-    "count": 5
+    "count": 7
    }
   ],
   "daily90": {
@@ -543,7 +543,8 @@
    "2026-12-11": 2,
    "2026-12-12": 1,
    "2026-12-13": 4,
-   "2026-12-14": 5
+   "2026-12-14": 5,
+   "2026-12-16": 2
   },
   "top_groups_90d": [
    {
@@ -571,11 +572,11 @@
     "count": 3
    },
    {
-    "name": "Booba Project",
+    "name": "2027 Dataleaks",
     "count": 2
    },
    {
-    "name": "emperador",
+    "name": "Booba Project",
     "count": 2
    }
   ],
@@ -597,11 +598,11 @@
     "count": 5
    },
    {
-    "name": "Transportation",
+    "name": "Professional Services",
     "count": 4
    },
    {
-    "name": "Energy & Utilities",
+    "name": "Transportation",
     "count": 4
    }
   ],
@@ -609,7 +610,7 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-16T21:47:46Z",
+  "generated": "2026-12-16T22:17:51Z",
   "7": {
    "stories": 40,
    "incidents": 15,
@@ -751,7 +752,7 @@
     }
    ],
    "kev": {
-    "added": 28,
+    "added": 29,
     "ransomware": 0
    }
   },
@@ -909,7 +910,7 @@
     }
    ],
    "kev": {
-    "added": 68,
+    "added": 69,
     "ransomware": 2
    }
   },
@@ -1067,7 +1068,7 @@
     }
    ],
    "kev": {
-    "added": 136,
+    "added": 137,
     "ransomware": 2
    }
   }
