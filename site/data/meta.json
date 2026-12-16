@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T00:17:09Z",
+ "generated": "2026-12-16T02:17:10Z",
  "sources": [
   {
    "id": "admin-ch",
@@ -140,7 +140,7 @@
    "verified": true,
    "ok": true,
    "url": "https://www.swissinfo.ch/eng/sitemap-news.xml",
-   "entries": 33,
+   "entries": 34,
    "kept": 0,
    "error": null
   },
@@ -207,7 +207,7 @@
    "ok": true,
    "url": "https://www.letemps.ch/cyber.rss",
    "entries": 21,
-   "kept": 5,
+   "kept": 4,
    "error": null
   },
   {
@@ -217,7 +217,7 @@
    "verified": true,
    "ok": true,
    "url": "https://api.ransomware.live/v2/countryvictims/CH",
-   "entries": 134,
+   "entries": 133,
    "kept": 0,
    "error": null
   },

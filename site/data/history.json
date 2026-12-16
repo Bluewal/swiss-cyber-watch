@@ -32,9 +32,9 @@
     "official": 7,
     "partial": true
    },
-   "ransomware_claims": 35,
+   "ransomware_claims": 34,
    "radar": {
-    "share_avg": 0.5546,
+    "share_avg": 0.5548,
     "rank_median": 18,
     "days": 15
    }
