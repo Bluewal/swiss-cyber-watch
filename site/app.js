@@ -13,7 +13,6 @@ const TAG_LABEL = { incident: "Incident", law: "Law", advisory: "Advisory", poli
 const PAGE = window.matchMedia("(max-width: 600px)").matches ? 10 : 20;
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const INC_FIRST = 3, INC_ARTICLES = 2;
 const state = { days: 30, cat: "all", swiss: true, source: "", q: "", shown: PAGE, place: null, incOpen: false, day: null };
 let ITEMS = [], STATS = {}, META = {}, RADAR = null, KEV = null;
 // The opening animations (map, bars, sparklines, counters) play once, on the first render. After that,
@@ -522,6 +521,42 @@ function renderKpis(period) {
   }
 }
 
+// The incident log: one line per story, grouped by the day of its latest article (today, yesterday, a
+// date), most recent first. A line opens to show every article of the story. Shown at first: every story
+// of today, at least INC_MIN lines and at most INC_MAX (fewer on a phone); the rest behind a button that
+// says how many of today's stories it hides. The red dot marks a story with an article in the last 24 h.
+const INC_MIN = 5, INC_MAX = window.matchMedia("(max-width: 860px)").matches ? 6 : 9;
+
+function dayKey(t) {
+  const d = new Date(t);
+  return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+}
+
+function dayLabel(t, now = Date.now()) {
+  if (dayKey(t) === dayKey(now)) return "today";
+  if (dayKey(t) === dayKey(now - 86400e3)) return "yesterday";
+  return new Date(t).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+}
+
+function incidentLine(c) {
+  const ordered = [c.latest, ...c.items.filter((i) => i !== c.latest)];
+  const places = [...new Set(c.items.flatMap((i) => i.places || []))];
+  const s = c.sources.size, recent = Date.now() - Date.parse(c.newest.published) < 86400e3;
+  const meta = [places[0], s > 1 ? `${s} sources` : c.latest.source_name, ago(c.newest.published)].filter(Boolean).join(" · ");
+  const row = el("details", { class: "inc-row" + (recent ? " recent" : "") },
+    el("summary", {},
+      el("span", { class: "dot", "aria-hidden": "true" }),
+      el("span", { class: "t" }, link(c.latest.link, c.latest.title)),
+      el("span", { class: "m", text: meta })));
+  const ul = el("ul");
+  for (const item of ordered) {
+    ul.append(el("li", {}, link(item.link, item.title), " ",
+      el("span", { class: "info", text: `· ${item.source_name} · ${ago(item.published)}` })));
+  }
+  row.append(ul);
+  return row;
+}
+
 function renderIncidents(period) {
   const box = $("incidents");
   // Same definition as the "incidents" key figure: Swiss-related stories whose headline reports an
@@ -531,36 +566,29 @@ function renderIncidents(period) {
     : [...byId.values()].filter((c) => c.latest.category === "incident")
         .sort((a, b) => b.newest.published.localeCompare(a.newest.published) || b.sources.size - a.sources.size);
   box.replaceChildren();
-  // The three latest stories first; the rest behind a button, so the panel never scrolls inside the page.
+  const today = list.filter((c) => dayKey(Date.parse(c.newest.published)) === dayKey(Date.now())).length;
+  const first = Math.min(list.length, Math.max(INC_MIN, Math.min(today, INC_MAX)));
+  const hiddenToday = Math.max(0, today - first);
   const more = $("inc-more");
-  more.hidden = list.length <= INC_FIRST;
-  more.textContent = state.incOpen ? "show less" : `show ${list.length - INC_FIRST} more`;
+  more.hidden = list.length <= first;
+  more.textContent = state.incOpen ? "show less"
+    : `show ${list.length - first} older` + (hiddenToday ? ` · ${hiddenToday} from today` : "");
+  more.classList.toggle("alert", !state.incOpen && hiddenToday > 0);
   // Opened on purpose, the list may run longer than the map beside it: the map panel then keeps its own height.
-  box.closest(".grid").classList.toggle("inc-open", state.incOpen && list.length > INC_FIRST);
+  box.closest(".grid").classList.toggle("inc-open", state.incOpen && list.length > first);
   if (!list.length) { box.append(el("p", { class: "empty", text: "no Swiss incident story in this period" })); return; }
-  for (const c of state.incOpen ? list : list.slice(0, INC_FIRST)) {
-    const first = c.items[c.items.length - 1];
-    const ul = el("ul");
-    // The story's headline (French, then English, then German) comes first, then the other articles.
-    const ordered = [c.latest, ...c.items.filter((i) => i !== c.latest)];
-    // Headline and one more article: the card stays short, the count says how many there are.
-    for (const item of ordered.slice(0, INC_ARTICLES)) {
-      ul.append(el("li", {}, link(item.link, item.title), " ",
-        el("span", { class: "info", text: `· ${item.source_name} · ${ago(item.published)}` })));
+  let day = null, group = null;
+  for (const c of state.incOpen ? list : list.slice(0, first)) {
+    const t = Date.parse(c.newest.published), key = dayKey(t);
+    if (key !== day) {
+      day = key;
+      const n = list.filter((x) => dayKey(Date.parse(x.newest.published)) === key).length;
+      box.append(el("div", { class: "inc-day" }, el("span", { text: dayLabel(t) }),
+        el("span", { text: `${n} ${n > 1 ? "stories" : "story"}` })));
+      group = el("div", { class: "inc-group" });
+      box.append(group);
     }
-    if (ordered.length > INC_ARTICLES) {
-      const rest = ordered.length - INC_ARTICLES;
-      ul.append(el("li", { class: "info", text: `+ ${rest} more ${rest > 1 ? "articles" : "article"}` }));
-    }
-    const n = c.items.length, s = c.sources.size;
-    box.append(el("article", { class: "inc-card" },
-      el("div", { class: "meta" },
-        el("span", { text: `${n} ${n > 1 ? "articles" : "article"} · ${s} ${s > 1 ? "sources" : "source"}` }),
-        // Within 24 hours: "new" when the story itself is, "updated" when only a later article is.
-        el("span", {}, Date.now() - Date.parse(first.published) < 86400e3 ? el("span", { class: "inc-new", text: "new" })
-          : Date.now() - Date.parse(c.newest.published) < 86400e3 ? el("span", { class: "inc-new", text: "updated" }) : null,
-          `first ${shortDate(first.published)}`)),
-      ul));
+    group.append(incidentLine(c));
   }
 }
 
