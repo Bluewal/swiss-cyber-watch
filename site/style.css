@@ -268,6 +268,7 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .inc-row .t a { color: var(--fg-strong); padding-block: 3px; }  /* a touch target of 24 px or more */
 .inc-row .t a:hover { color: var(--blue); }
 .inc-row .m { color: var(--fg-dim); font-size: 11.5px; margin-top: 2px; }
+.inc-row .m .org { color: var(--fg-strong); font-weight: 700; }
 .inc-row summary:hover .dot { opacity: 1; }
 .inc-row[open] .t { -webkit-line-clamp: unset; display: block; }
 .inc-row ul { list-style: none; margin: 0 0 8px 18px; padding: 0 0 0 10px; border-left: 1px solid var(--border); }

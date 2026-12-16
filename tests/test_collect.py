@@ -787,6 +787,50 @@ class GroupTests(unittest.TestCase):
         self.assertNotIn("ai_group", b, "asked again next run")
 
 
+class TargetTests(unittest.TestCase):
+    def item(self, id_, title, category="incident", swiss=True):
+        return {"id": id_, "title": title, "link": f"https://e.ch/{id_}", "published": "2026-12-16T10:00:00Z",
+                "category": category, "swiss": swiss}
+
+    def test_name_kept_only_if_in_the_headline(self):
+        items = [self.item("a", "Hacker erbeuten Daten von 4850 Feldschlösschen-Geschäftskunden"),
+                 self.item("b", "Lausanne: une cyberattaque perturbe l'informatique des tl"),
+                 self.item("c", "Kantone nehmen Fischerei- und Jagdverwaltung vom Netz"),
+                 self.item("d", "BACS warnt vor Phishing", category="advisory")]
+        sent = []
+        def poster(url, token, payload):
+            lines = payload["messages"][1]["content"].splitlines()
+            sent.extend(lines)
+            answers = {"Feldschl": "Feldschlösschen", "tl": "Transports publics lausannois", "Kantone": None}
+            out = [{"i": n, "org": next((v for k, v in answers.items() if k in line), None)} for n, line in enumerate(lines)]
+            return {"choices": [{"message": {"content": json.dumps({"targets": out})}}]}
+        with mock.patch.dict(os.environ, {"CLOUDFLARE_ACCOUNT_ID": "a", "CF_AI_TOKEN": "t"}):
+            status = collect.ai_targets(items, poster)
+        self.assertEqual(items[0]["ai_target"], "Feldschlösschen")
+        self.assertEqual(items[1]["ai_target"], "", "a name not written in the headline is dropped")
+        self.assertEqual(items[2]["ai_target"], "")
+        self.assertNotIn("ai_target", items[3], "incidents only")
+        self.assertEqual((status["asked"], status["named"]), (3, 1))
+        self.assertEqual(len(sent), 3)
+        with mock.patch.dict(os.environ, {"CLOUDFLARE_ACCOUNT_ID": "a", "CF_AI_TOKEN": "t"}):
+            self.assertEqual(collect.ai_targets(items, poster)["asked"], 0, "asked once")
+
+    def test_failure_asks_again_and_correction_wins(self):
+        item = self.item("a", "Cyberangriff trifft Galliker")
+        def poster(url, token, payload):
+            raise collect.ai.AIError("HTTP 429")
+        with mock.patch.dict(os.environ, {"CLOUDFLARE_ACCOUNT_ID": "a", "CF_AI_TOKEN": "t"}):
+            self.assertFalse(collect.ai_targets([item], poster)["ok"])
+        self.assertNotIn("ai_target", item)
+        fixed = collect.apply_corrections([item], {"items": {"https://e.ch/a": {"organisation": "Galliker Transport"}}})
+        self.assertEqual(fixed[0]["ai_target"], "Galliker Transport")
+
+    def test_in_title(self):
+        self.assertTrue(collect.in_title("feldschlösschen", "Daten von Feldschlösschen-Kunden"))
+        self.assertTrue(collect.in_title("Terre des hommes", "Hilfswerk Terre des  hommes erleidet Datenabfluss"))
+        self.assertFalse(collect.in_title("Swisscom", "Cyberangriff trifft Galliker"))
+
+
 class KVSyncTests(unittest.TestCase):
     def fake(self, stored=None):
         store = dict(stored or {})

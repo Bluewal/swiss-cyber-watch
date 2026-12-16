@@ -549,12 +549,15 @@ function incidentLine(c) {
   const ordered = [c.latest, ...c.items.filter((i) => i !== c.latest)];
   const places = [...new Set(c.items.flatMap((i) => i.places || []))];
   const s = c.sources.size, recent = Date.now() - Date.parse(c.newest.published) < 86400e3;
-  const meta = [places[0], s > 1 ? `${s} sources` : c.latest.source_name, ago(c.newest.published)].filter(Boolean).join(" · ");
+  const rest = [places[0], s > 1 ? `${s} sources` : c.latest.source_name, ago(c.newest.published)].filter(Boolean).join(" · ");
+  // The organisation hit, as written in a headline of the story (collector: ai_target), in bold first:
+  // who was hit, readable whatever the headline's language.
+  const org = [c.latest, ...c.items].map((i) => i.ai_target).find(Boolean);
   const row = el("details", { class: "inc-row" + (recent ? " recent" : "") },
     el("summary", {},
       el("span", { class: "dot", "aria-hidden": "true" }),
       el("span", { class: "t" }, link(c.latest.link, c.latest.title)),
-      el("span", { class: "m", text: meta })));
+      el("span", { class: "m" }, org ? el("strong", { class: "org", text: org }) : null, org ? ` · ${rest}` : rest)));
   const ul = el("ul");
   for (const item of ordered) {
     ul.append(el("li", {}, link(item.link, item.title), " ",

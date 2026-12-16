@@ -1052,6 +1052,9 @@ def apply_corrections(items: list[dict], corrections: dict) -> list[dict]:
             item["swiss"] = fix["swiss"]
         # Incident grouping by hand: "separate" undoes (and prevents) the AI model's merge of this
         # article's story; "same_as" (another article's URL) merges the two stories.
+        # The organisation shown in bold in the incident log ("" shows none).
+        if isinstance(fix.get("organisation"), str):
+            item["ai_target"] = fix["organisation"].strip()
         if fix.get("separate") is True:
             item["ai_group"] = ""
         if isinstance(fix.get("same_as"), str) and fix["same_as"] != item["link"]:
@@ -1067,6 +1070,39 @@ def apply_corrections(items: list[dict], corrections: dict) -> list[dict]:
 
 AI_GROUP_DAYS = 4       # same window as the keyword grouping
 AI_GROUP_MAX_ASKS = 10  # questions per run, newest stories first; the rest waits for the next run
+
+
+AI_TARGET_MAX = 40  # headlines per run, newest first
+
+
+def in_title(name: str, title: str) -> bool:
+    """The name appears in the headline as written (accents and case aside), e.g. "Feldschlösschen" in
+    "Feldschlösschen-Geschäftskunden": the model may pick a name, never invent or translate one."""
+    name = SPACE_RE.sub(" ", fold(name)).strip()
+    return len(name) >= 2 and name in SPACE_RE.sub(" ", fold(title))
+
+
+def ai_targets(items: list[dict], poster=None) -> dict:
+    """Ask once, for each Swiss incident article, which organisation its headline names as hit; store it as
+    ai_target ("" when none, or when the answer is not in the headline). Returns the status for meta.json."""
+    account, token = os.environ.get("CLOUDFLARE_ACCOUNT_ID"), os.environ.get("CF_AI_TOKEN")
+    status = {"model": ai.MODEL, "ok": None, "error": "not configured", "asked": 0, "named": 0}
+    if not account or not token:
+        return status
+    pending = sorted((i for i in items if i["swiss"] and i["category"] == "incident" and "ai_target" not in i),
+                     key=lambda i: i["published"], reverse=True)[:AI_TARGET_MAX]
+    status.update(ok=True, error=None)
+    if not pending:
+        return status
+    answers, error = ai.targets([i["title"] for i in pending], account, token, poster or ai.post)
+    for item, org in zip(pending, answers):
+        if org is None and error:
+            continue  # no usable answer: asked again next run
+        item["ai_target"] = org if org and in_title(org, item["title"]) else ""
+        status["asked"] += 1
+        status["named"] += bool(item["ai_target"])
+    status.update(ok=error is None, error=error)
+    return status
 
 
 def stories_by_cluster(items: list[dict]) -> dict[str, list[dict]]:
@@ -1283,6 +1319,12 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     patterns = place_patterns(places_cfg)
     for item in items:  # recomputed on every run, so a change to places.json applies to stored items too
         item["places"] = places_in(item["title"], patterns)
+    # The organisation each incident headline names (timed runs only, once per article).
+    target_status = previous_meta.get("ai_target") if offline else ai_targets(items)
+    if not offline and target_status:
+        print(f"[{'ok ' if target_status['ok'] is not False else 'ERR'}] ai target: {target_status['asked']} asked, "
+              f"{target_status['named']} named" + (f" - {target_status['error']}" if target_status["error"] else ""),
+              file=sys.stderr)
     # Incident stories the keyword grouping missed: asked once (timed runs only), applied on every run.
     group_status = previous_meta.get("ai_group") if offline else ai_group(items, now)
     if not offline and group_status:
@@ -1338,6 +1380,8 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
         meta["ai_swiss"] = swiss_status
     if group_status:
         meta["ai_group"] = group_status
+    if target_status:
+        meta["ai_target"] = target_status
     write_json(data_dir / "meta.json", meta)
     for name in FEEDS:
         (data_dir.parent / name).write_text(build_atom(items, name), encoding="utf-8")
@@ -1366,6 +1410,9 @@ def health_problems(meta: dict, radar: dict | None, now: dt.datetime) -> list[st
     model = meta.get("ai_swiss") or {}
     if model.get("ok") is False:
         problems.append(f"AI Swiss check failed ({model.get('error')}): rules only")
+    model = meta.get("ai_target") or {}
+    if model.get("ok") is False:
+        problems.append(f"AI organisation names failed ({model.get('error')}): incident log without names")
     model = meta.get("ai_group") or {}
     if model.get("ok") is False:
         problems.append(f"AI incident grouping failed ({model.get('error')}): keyword grouping only")
