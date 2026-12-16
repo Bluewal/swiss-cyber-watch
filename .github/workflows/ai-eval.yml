@@ -11,7 +11,7 @@ on:
         options: [labels, groups, swiss]
         default: labels
       models:
-        description: Workers AI models, comma-separated (labels test only)
+        description: Workers AI models, comma-separated (labels and swiss tests)
         default: "@cf/openai/gpt-oss-120b,@cf/zai-org/glm-4.7-flash,@cf/meta/llama-4-scout-17b-16e-instruct"
 
 permissions:
