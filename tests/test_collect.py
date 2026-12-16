@@ -551,7 +551,7 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(before, after)
 
 
-def fake_model(category="other", fail_from=None):
+def fake_model(category="other", fail_from=None, swiss="no"):
     """A stand-in for Workers AI: labels every headline with `category`; fails from call number fail_from."""
     calls = []
     def poster(url, token, payload):
@@ -559,8 +559,11 @@ def fake_model(category="other", fail_from=None):
         if fail_from is not None and len(calls) >= fail_from:
             raise collect.ai.AIError("HTTP 429")
         count = len(payload["messages"][1]["content"].splitlines())
-        labels = [{"i": n, "category": category} for n in range(count)]
-        return {"choices": [{"message": {"content": "```json\n" + json.dumps({"labels": labels}) + "\n```"}}]}
+        if payload["messages"][0]["content"] == collect.ai.SWISS_PROMPT:
+            answer = {"answers": [{"i": n, "swiss": swiss} for n in range(count)]}
+        else:
+            answer = {"labels": [{"i": n, "category": category} for n in range(count)]}
+        return {"choices": [{"message": {"content": "```json\n" + json.dumps(answer) + "\n```"}}]}
     poster.calls = calls
     return poster
 
@@ -588,6 +591,25 @@ class AITests(unittest.TestCase):
         self.assertFalse(status["ok"])
         self.assertEqual(status["labelled"], 20)
         self.assertEqual(sum(1 for i in items if i.get("ai_category") == "law"), 20)
+
+    def test_swiss_can_only_add(self):
+        rules = RULES
+        press = {"kind": "press", "local": False}
+        foreign = {"title": "Hacker greifen Kinderhilfswerk Beispiel an", "published": "2026-12-16T05:00:00Z",
+                   "kind": "press", "swiss": False}
+        named = {"title": "Cyberangriff auf die Stadt Bern", "published": "2026-12-16T04:00:00Z",
+                 "kind": "press", "swiss": True}
+        official = {"title": "Communiqué", "published": "2026-12-16T03:00:00Z", "kind": "official", "swiss": False}
+        model = fake_model(swiss="yes")
+        with mock.patch.dict(os.environ, self.ENV):
+            status = collect.ai.swiss([foreign, named, official], model)
+        self.assertEqual((status["asked"], status["swiss"]), (1, 1), "only press articles the rules left out")
+        self.assertNotIn("ai_swiss", named)
+        collect.set_labels(foreign, press, rules)
+        self.assertTrue(foreign["swiss"])
+        named["ai_swiss"] = "no"       # never asked in practice, and a "no" must not remove anything
+        collect.set_labels(named, press, rules)
+        self.assertTrue(named["swiss"])
 
     def test_run_labels_once_and_falls_back(self):
         def fetcher(url):
