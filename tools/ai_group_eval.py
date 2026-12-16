@@ -21,6 +21,8 @@ sys.path.insert(0, str(ROOT / "collector"))
 import ai  # noqa: E402
 import collect  # noqa: E402
 
+ai.CALL_BUDGET = 10**6  # a manual test, not a collector run
+
 MAX_CANDIDATES = 25
 
 PROMPT = """You group Swiss cybersecurity news headlines (French, German, English) into stories for a public dashboard.

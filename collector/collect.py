@@ -349,6 +349,8 @@ def collect_feed(source: dict, rules: Rules, now: dt.datetime, fetcher=fetch) ->
             "category": category,
             "swiss": swiss,
         })
+        if entry.get("summary"):  # the outlet's teaser: read by the AI model in this run, never stored
+            items[-1]["teaser"] = entry["summary"]
     health["kept"] = len(items)
     return items, health
 
@@ -1076,37 +1078,11 @@ AI_GROUP_DAYS = 4       # same window as the keyword grouping
 AI_GROUP_MAX_ASKS = 10  # questions per run, newest stories first; the rest waits for the next run
 
 
-AI_TARGET_MAX = 40  # headlines per run, newest first
-
-
 def in_title(name: str, title: str) -> bool:
     """The name appears in the headline as written (accents and case aside), e.g. "Feldschlösschen" in
     "Feldschlösschen-Geschäftskunden": the model may pick a name, never invent or translate one."""
     name = SPACE_RE.sub(" ", fold(name)).strip()
     return len(name) >= 2 and name in SPACE_RE.sub(" ", fold(title))
-
-
-def ai_targets(items: list[dict], poster=None) -> dict:
-    """Ask once, for each Swiss incident article, which organisation its headline names as hit; store it as
-    ai_target ("" when none, or when the answer is not in the headline). Returns the status for meta.json."""
-    account, token = os.environ.get("CLOUDFLARE_ACCOUNT_ID"), os.environ.get("CF_AI_TOKEN")
-    status = {"model": ai.MODEL, "ok": None, "error": "not configured", "asked": 0, "named": 0}
-    if not account or not token:
-        return status
-    pending = sorted((i for i in items if i["swiss"] and i["category"] == "incident" and "ai_target" not in i),
-                     key=lambda i: i["published"], reverse=True)[:AI_TARGET_MAX]
-    status.update(ok=True, error=None)
-    if not pending:
-        return status
-    answers, error = ai.targets([i["title"] for i in pending], account, token, poster or ai.post)
-    for item, org in zip(pending, answers):
-        if org is None and error:
-            continue  # no usable answer: asked again next run
-        item["ai_target"] = org if org and in_title(org, item["title"]) else ""
-        status["asked"] += 1
-        status["named"] += bool(item["ai_target"])
-    status.update(ok=error is None, error=error)
-    return status
 
 
 def stories_by_cluster(items: list[dict]) -> dict[str, list[dict]]:
@@ -1345,8 +1321,9 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
         if source["scope"] != "security" and not rules.is_cyber(item["title"]):
             continue
         existing.append(item)
-    # Categories: each article is labelled once by the AI model (collector/ai.py), timed runs only;
-    # the keyword rules for everything it has not labelled. A rebuild never calls the model.
+    # One AI question per article (collector/ai.py), asked once, timed runs only: category, Swiss (add
+    # only) and, for incidents, the organisation hit. The keyword rules for everything it has not answered.
+    # A rebuild never calls the model.
     stored = {i["id"]: i for i in existing}
     fresh = []
     for item in new_items:
@@ -1357,34 +1334,22 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
         else:
             fresh.append(item)
     if offline:
-        ai_status, swiss_status = previous_meta.get("ai"), previous_meta.get("ai_swiss")
+        ai_status = previous_meta.get("ai")
     else:
-        ai_status = ai.label(fresh + existing)
+        ai_status = ai.unified(fresh + existing, in_title)
         print(f"[{'ok ' if ai_status['ok'] is not False else 'ERR'}] ai {ai_status['model']}: "
-              f"{ai_status['labelled']} labelled" + (f" - {ai_status['error']}" if ai_status["error"] else ""),
-              file=sys.stderr)
+              f"{ai_status['labelled']} labelled" + (f" - {ai_status['error']}" if ai_status["error"] else "")
+              + (f" (handover: {ai_status['handover']})" if ai_status.get("handover") else ""), file=sys.stderr)
+    for item in new_items:
+        item.pop("teaser", None)  # never stored
     for item in existing + new_items:
         set_labels(item, known[item["source"]], rules)
-    if not offline:
-        # Then the Swiss question, only for what the rules did not mark as Swiss (add only).
-        swiss_status = ai.swiss(fresh + existing)
-        print(f"[{'ok ' if swiss_status['ok'] is not False else 'ERR'}] ai swiss: {swiss_status['asked']} asked, "
-              f"{swiss_status['swiss']} added" + (f" - {swiss_status['error']}" if swiss_status["error"] else ""),
-              file=sys.stderr)
-        for item in existing + new_items:
-            set_labels(item, known[item["source"]], rules)
     corrections = load_json(COLLECTOR / "corrections.json", {})
     items = merge(apply_corrections(existing, corrections), apply_corrections(new_items, corrections), now)
     places_cfg = load_json(data_dir / "places.json", {})
     patterns = place_patterns(places_cfg)
     for item in items:  # recomputed on every run, so a change to places.json applies to stored items too
         item["places"] = places_in(item["title"], patterns)
-    # The organisation each incident headline names (timed runs only, once per article).
-    target_status = previous_meta.get("ai_target") if offline else ai_targets(items)
-    if not offline and target_status:
-        print(f"[{'ok ' if target_status['ok'] is not False else 'ERR'}] ai target: {target_status['asked']} asked, "
-              f"{target_status['named']} named" + (f" - {target_status['error']}" if target_status["error"] else ""),
-              file=sys.stderr)
     # Incident stories the keyword grouping missed: asked once (timed runs only), applied on every run.
     group_status = previous_meta.get("ai_group") if offline else ai_group(items, now)
     if not offline and group_status:
@@ -1437,12 +1402,8 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     meta = {"generated": iso(now), "sources": health}
     if ai_status:
         meta["ai"] = ai_status
-    if swiss_status:
-        meta["ai_swiss"] = swiss_status
     if group_status:
         meta["ai_group"] = group_status
-    if target_status:
-        meta["ai_target"] = target_status
     write_json(data_dir / "meta.json", meta)
     for name in FEEDS:
         (data_dir.parent / name).write_text(build_atom(items, name), encoding="utf-8")
@@ -1466,14 +1427,8 @@ def health_problems(meta: dict, radar: dict | None, now: dt.datetime) -> list[st
     if model.get("ok") is False:
         problems.append(f"AI labels failed ({model.get('error')}): keyword rules used instead")
     if model.get("fallback"):
-        problems.append(f"AI main model unavailable, fallback {model.get('model')} used: choose a new main "
-                        "model with the AI shadow test")
-    model = meta.get("ai_swiss") or {}
-    if model.get("ok") is False:
-        problems.append(f"AI Swiss check failed ({model.get('error')}): rules only")
-    model = meta.get("ai_target") or {}
-    if model.get("ok") is False:
-        problems.append(f"AI organisation names failed ({model.get('error')}): incident log without names")
+        problems.append(f"AI main model failed ({model.get('handover')}), fallback {model.get('model')} used: "
+                        "check the AI Gateway credits, or choose a new main model with the AI shadow test")
     model = meta.get("ai_group") or {}
     if model.get("ok") is False:
         problems.append(f"AI incident grouping failed ({model.get('error')}): keyword grouping only")

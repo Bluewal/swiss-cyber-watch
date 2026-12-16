@@ -21,6 +21,8 @@ sys.path.insert(0, str(ROOT / "collector"))
 import ai  # noqa: E402
 import collect  # noqa: E402
 
+ai.CALL_BUDGET = 10**6  # a manual test, not a collector run
+
 BATCH = 15
 # Neurons per million tokens (input, output), Workers AI pricing page, 2026-12-16.
 PRICES = {"@cf/openai/gpt-oss-120b": (31818, 68182), "@cf/openai/gpt-oss-20b": (18182, 27273),
@@ -107,7 +109,7 @@ def main() -> int:
     entries = [{**i, "teaser": found.get(i["link"], "")} for i in items]
     reference = [t for t in json.loads((ROOT / "tests" / "titles.json").read_text(encoding="utf-8"))["titles"]
                  if t.get("category") in ai.CATEGORIES]
-    models = [m.strip() for m in os.environ.get("MODELS", ai.MODEL).split(",") if m.strip()]
+    models = [m.strip() for m in os.environ.get("MODELS") or ",".join(ai.UNIFIED_MODELS).split(",") if m.strip()]
     with_teaser = sum(1 for e in entries if e["teaser"])
     md = [f"# Unified question: shadow test\n\n{len(entries)} stored articles, {with_teaser} with a teaser from "
           f"their feed today; {len(reference)} reference titles with a known category.\n"]

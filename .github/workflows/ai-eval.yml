@@ -1,18 +1,18 @@
 name: AI shadow test
 
-# Manual only. Tests AI models on the stored articles: categories (labels) or story grouping (groups).
+# Manual only. Tests AI models on the stored articles: the unified question (unified) or story grouping (groups).
 # Changes nothing: no commit, no deploy. The report is in the run summary and as an artifact.
 on:
   workflow_dispatch:
     inputs:
       test:
-        description: "labels: compare models on the categories; groups: would the model merge stories the rules keep apart? swiss: would it find Swiss articles the rules miss? unified: one question per article (category, Swiss, organisation, place, with the feed teaser) against the site"
+        description: "unified: the question asked of each article (category, Swiss, organisation, with the feed teaser) against the site; groups: would the model merge stories the rules keep apart?"
         type: choice
-        options: [labels, groups, swiss, unified]
-        default: labels
+        options: [unified, groups]
+        default: unified
       models:
-        description: Workers AI models, comma-separated (labels and swiss tests)
-        default: "@cf/openai/gpt-oss-120b,@cf/zai-org/glm-4.7-flash,@cf/meta/llama-4-scout-17b-16e-instruct"
+        description: Workers AI models, comma-separated (unified test; empty = the collector's main and fallback models)
+        default: ""
 
 permissions:
   contents: read
@@ -40,9 +40,7 @@ jobs:
           fi
           case "$TEST" in
             groups) python3 tools/ai_group_eval.py ;;
-            swiss) python3 tools/ai_swiss_eval.py ;;
-            unified) python3 tools/ai_unified_eval.py ;;
-            *) python3 tools/ai_eval.py ;;
+            *) python3 tools/ai_unified_eval.py ;;
           esac
           cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
