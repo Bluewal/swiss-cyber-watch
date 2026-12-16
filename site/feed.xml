@@ -5,8 +5,16 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-16T16:06:25Z</updated>
+  <updated>2026-12-16T16:38:57Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:e4f3cae6e599bde7</id>
+    <title>Axpo victime d’une cyberattaque</title>
+    <link rel="alternate" href="https://www.lenouvelliste.ch/suisse/suisse-le-plus-grand-producteur-delectricite-du-pays-axpo-victime-dune-cyberattaque-1525818"/>
+    <updated>2026-12-16T16:38:57Z</updated>
+    <category term="incident"/>
+    <summary>Incident · SRF News, Le Nouvelliste, LFM, 20 Minuten · 4 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:6f4fce817f17fab4</id>
     <title>Les transports publics lausannois à leur tour victimes d’une cyberattaque</title>
@@ -14,14 +22,6 @@
     <updated>2026-12-16T16:06:25Z</updated>
     <category term="incident"/>
     <summary>Incident · ICTjournal (news), LFM, Blick Romandie · 3 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:e4f3cae6e599bde7</id>
-    <title>Axpo victime d’une cyberattaque</title>
-    <link rel="alternate" href="https://www.lenouvelliste.ch/suisse/suisse-le-plus-grand-producteur-delectricite-du-pays-axpo-victime-dune-cyberattaque-1525818"/>
-    <updated>2026-12-16T15:58:40Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Le Nouvelliste, LFM, 20 Minuten · 3 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:18894337c68c6cf5</id>

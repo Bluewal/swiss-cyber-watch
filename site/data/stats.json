@@ -1,7 +1,7 @@
 {
  "windows": {
   "7": {
-   "items": 100,
+   "items": 101,
    "stories": 57,
    "swiss_stories": 38,
    "incident_stories": 20,
@@ -15,7 +15,7 @@
    }
   },
   "30": {
-   "items": 119,
+   "items": 120,
    "stories": 73,
    "swiss_stories": 47,
    "incident_stories": 24,
@@ -29,7 +29,7 @@
    }
   },
   "90": {
-   "items": 122,
+   "items": 123,
    "stories": 76,
    "swiss_stories": 47,
    "incident_stories": 24,
@@ -653,14 +653,14 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-16T16:17:45Z",
+  "generated": "2026-12-16T16:47:45Z",
   "7": {
    "stories": 38,
    "incidents": 16,
    "official": 6,
    "incident_stories": [
-    "6f4fce817f17fab4",
     "e4f3cae6e599bde7",
+    "6f4fce817f17fab4",
     "18894337c68c6cf5",
     "20a8bc8a94faab04",
     "6f7d0aa246f68747",
@@ -724,7 +724,7 @@
      "stories": 1,
      "incidents": 1,
      "last": "e4f3cae6e599bde7",
-     "newest": "2026-12-16T15:58:40Z"
+     "newest": "2026-12-16T16:38:57Z"
     },
     {
      "name": "Basel",
@@ -786,8 +786,8 @@
    "incidents": 18,
    "official": 10,
    "incident_stories": [
-    "6f4fce817f17fab4",
     "e4f3cae6e599bde7",
+    "6f4fce817f17fab4",
     "18894337c68c6cf5",
     "20a8bc8a94faab04",
     "6f7d0aa246f68747",
@@ -853,7 +853,7 @@
      "stories": 1,
      "incidents": 1,
      "last": "e4f3cae6e599bde7",
-     "newest": "2026-12-16T15:58:40Z"
+     "newest": "2026-12-16T16:38:57Z"
     },
     {
      "name": "Basel",
@@ -922,8 +922,8 @@
    "incidents": 18,
    "official": 10,
    "incident_stories": [
-    "6f4fce817f17fab4",
     "e4f3cae6e599bde7",
+    "6f4fce817f17fab4",
     "18894337c68c6cf5",
     "20a8bc8a94faab04",
     "6f7d0aa246f68747",
@@ -989,7 +989,7 @@
      "stories": 1,
      "incidents": 1,
      "last": "e4f3cae6e599bde7",
-     "newest": "2026-12-16T15:58:40Z"
+     "newest": "2026-12-16T16:38:57Z"
     },
     {
      "name": "Basel",

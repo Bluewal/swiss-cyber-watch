@@ -1,5 +1,25 @@
 [
  {
+  "id": "d1b65af682b97617",
+  "title": "Massnahmen eingeleitet – Axpo von Cyberangriff betroffen – Stromversorgung läuft normal",
+  "link": "https://www.srf.ch/news/schweiz/massnahmen-eingeleitet-axpo-von-cyberangriff-betroffen-stromversorgung-laeuft-normal",
+  "source": "srf",
+  "source_name": "SRF News",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-16T16:38:57Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_category": "incident",
+  "first_seen": "2026-12-16T16:47:45Z",
+  "cluster": "e4f3cae6e599bde7",
+  "places": [
+   "Baden"
+  ],
+  "ai_target": "Axpo",
+  "ai_group": "e4f3cae6e599bde7"
+ },
+ {
   "id": "97b949192af1f0a2",
   "title": "Les transports publics lausannois à leur tour victimes d’une cyberattaque",
   "link": "https://www.ictjournal.ch/news/2026-12-16/les-transports-publics-lausannois-a-leur-tour-victimes-dune-cyberattaque",
