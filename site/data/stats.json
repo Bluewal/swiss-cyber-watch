@@ -1,45 +1,45 @@
 {
  "windows": {
   "7": {
-   "items": 96,
-   "stories": 57,
-   "swiss_stories": 38,
-   "incident_stories": 19,
+   "items": 98,
+   "stories": 58,
+   "swiss_stories": 39,
+   "incident_stories": 20,
    "official": 6,
    "by_category": {
-    "incident": 19,
+    "incident": 20,
     "law": 3,
-    "advisory": 15,
+    "advisory": 14,
     "policy": 8,
-    "other": 15
+    "other": 16
    }
   },
   "30": {
-   "items": 113,
-   "stories": 71,
-   "swiss_stories": 46,
-   "incident_stories": 23,
+   "items": 116,
+   "stories": 73,
+   "swiss_stories": 47,
+   "incident_stories": 24,
    "official": 10,
    "by_category": {
-    "incident": 23,
+    "incident": 24,
     "law": 3,
     "advisory": 18,
     "policy": 9,
-    "other": 22
+    "other": 23
    }
   },
   "90": {
-   "items": 116,
-   "stories": 74,
-   "swiss_stories": 46,
-   "incident_stories": 23,
+   "items": 119,
+   "stories": 76,
+   "swiss_stories": 47,
+   "incident_stories": 24,
    "official": 10,
    "by_category": {
-    "incident": 23,
+    "incident": 24,
     "law": 3,
     "advisory": 18,
     "policy": 9,
-    "other": 25
+    "other": 26
    }
   }
  },
@@ -491,7 +491,7 @@
   },
   {
    "day": "2026-12-16",
-   "incident": 5,
+   "incident": 6,
    "other": 3
   }
  ],
@@ -653,12 +653,13 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-16T15:17:45Z",
+  "generated": "2026-12-16T15:47:49Z",
   "7": {
-   "stories": 38,
-   "incidents": 15,
+   "stories": 39,
+   "incidents": 16,
    "official": 6,
    "incident_stories": [
+    "e4f3cae6e599bde7",
     "20a8bc8a94faab04",
     "6f7d0aa246f68747",
     "68d27dc18d18d51e",
@@ -710,6 +711,13 @@
      "incidents": 0,
      "last": "204ff78bc597094e",
      "newest": "2026-12-14T11:40:19Z"
+    },
+    {
+     "name": "Aarau",
+     "stories": 1,
+     "incidents": 1,
+     "last": "e4f3cae6e599bde7",
+     "newest": "2026-12-16T15:37:46Z"
     },
     {
      "name": "Altishofen",
@@ -774,10 +782,11 @@
    }
   },
   "30": {
-   "stories": 46,
-   "incidents": 17,
+   "stories": 47,
+   "incidents": 18,
    "official": 10,
    "incident_stories": [
+    "e4f3cae6e599bde7",
     "20a8bc8a94faab04",
     "6f7d0aa246f68747",
     "68d27dc18d18d51e",
@@ -831,6 +840,13 @@
      "incidents": 0,
      "last": "204ff78bc597094e",
      "newest": "2026-12-14T11:40:19Z"
+    },
+    {
+     "name": "Aarau",
+     "stories": 1,
+     "incidents": 1,
+     "last": "e4f3cae6e599bde7",
+     "newest": "2026-12-16T15:37:46Z"
     },
     {
      "name": "Altishofen",
@@ -902,10 +918,11 @@
    }
   },
   "90": {
-   "stories": 46,
-   "incidents": 17,
+   "stories": 47,
+   "incidents": 18,
    "official": 10,
    "incident_stories": [
+    "e4f3cae6e599bde7",
     "20a8bc8a94faab04",
     "6f7d0aa246f68747",
     "68d27dc18d18d51e",
@@ -959,6 +976,13 @@
      "incidents": 0,
      "last": "204ff78bc597094e",
      "newest": "2026-12-14T11:40:19Z"
+    },
+    {
+     "name": "Aarau",
+     "stories": 1,
+     "incidents": 1,
+     "last": "e4f3cae6e599bde7",
+     "newest": "2026-12-16T15:37:46Z"
     },
     {
      "name": "Altishofen",
