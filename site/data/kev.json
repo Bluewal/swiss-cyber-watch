@@ -1,6 +1,174 @@
 {
  "items": [
   {
+   "cve": "CVE-2026-86934",
+   "added": "2026-12-16",
+   "vendor": "Claris",
+   "product": "FileMaker Server",
+   "name": "Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability",
+   "ransomware": false
+  },
+  {
+   "cve": "CVE-2026-58073",
+   "added": "2026-12-16",
+   "vendor": "Veeam",
+   "product": "Service Provider Console",
+   "name": "Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+   "ransomware": false
+  },
+  {
+   "cve": "CVE-2026-58072",
+   "added": "2026-12-16",
+   "vendor": "Veeam",
+   "product": "Service Provider Console",
+   "name": "Veeam Service Provider Console Path Traversal Vulnerability",
+   "ransomware": false
+  },
+  {
+   "cve": "CVE-2026-41225",
+   "added": "2026-12-16",
+   "vendor": "F5",
+   "product": "BIG-IP",
+   "name": "F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability",
+   "ransomware": false
+  },
+  {
+   "cve": "CVE-2026-142383",
+   "added": "2026-12-16",
+   "vendor": "Fortinet",
+   "product": "FortiWeb",
+   "name": "Fortinet FortiWeb Path Traversal Vulnerability",
+   "ransomware": false
+  },
+  {
+   "cve": "CVE-2026-131524",
+   "added": "2026-12-16",
+   "vendor": "Cisco",
+   "product": "Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software",
+   "name": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability",
+   "ransomware": false
+  },
+  {
+   "cve": "CVE-2026-120017",
+   "added": "2026-12-16",
+   "vendor": "SAP",
+   "product": "NetWeaver AS ABAP and ABAP Platform",
+   "name": "SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability",
+   "ransomware": false
+  },
+  {
+   "cve": "CVE-2025-54249",
+   "added": "2026-12-16",
+   "vendor": "Adobe",
+   "product": "Experience Manager",
+   "name": "Adobe Experience Manager Server-Side Request Forgery Vulnerability",
+   "ransomware": false
+  },
+  {
+   "cve": "CVE-2025-46337",
+   "added": "2026-12-16",
+   "vendor": "ADOdb",
+   "product": "ADOdb",
+   "name": "ADOdb SQL Injection Vulnerability",
+   "ransomware": false
+  },
+  {
+   "cve": "CVE-2025-4576",
+   "added": "2026-12-16",
+   "vendor": "Liferay",
+   "product": "Portal and DXP",
+   "name": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
+   "ransomware": false
+  },
+  {
+   "cve": "CVE-2025-4388",
+   "added": "2026-12-16",
+   "vendor": "Liferay",
+   "product": "Portal and DXP",
+   "name": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
+   "ransomware": false
+  },
+  {
+   "cve": "CVE-2025-4123",
+   "added": "2026-12-16",
+   "vendor": "Grafana",
+   "product": "Grafana",
+   "name": "Grafana Cross-Site Scripting and Open Redirect Vulnerability",
+   "ransomware": false
+  },
+  {
+   "cve": "CVE-2025-29927",
+   "added": "2026-12-16",
+   "vendor": "Vercel",
+   "product": "Next.js",
+   "name": "Vercel Next.js Improper Authorization Vulnerability",
+   "ransomware": false
+  },
+  {
+   "cve": "CVE-2024-38474",
+   "added": "2026-12-16",
+   "vendor": "Apache",
+   "product": "HTTP Server",
+   "name": "Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability",
+   "ransomware": false
+  },
+  {
+   "cve": "CVE-2024-37152",
+   "added": "2026-12-16",
+   "vendor": "Argo Project",
+   "product": "Argo CD",
+   "name": "Argo Project Argo CD Improper Authentication Vulnerability",
+   "ransomware": false
+  },
+  {
+   "cve": "CVE-2024-3157",
+   "added": "2026-12-16",
+   "vendor": "Google",
+   "product": "Chromium",
+   "name": "Google Chromium Out-of-Bounds Write Vulnerability",
+   "ransomware": false
+  },
+  {
+   "cve": "CVE-2024-25608",
+   "added": "2026-12-16",
+   "vendor": "Liferay",
+   "product": "Portal and DXP",
+   "name": "Liferay Portal and DXP Open Redirect Vulnerability",
+   "ransomware": false
+  },
+  {
+   "cve": "CVE-2023-45648",
+   "added": "2026-12-16",
+   "vendor": "Apache",
+   "product": "Tomcat",
+   "name": "Apache Tomcat Improper Input Validation Vulnerability",
+   "ransomware": false
+  },
+  {
+   "cve": "CVE-2022-32793",
+   "added": "2026-12-16",
+   "vendor": "Apple",
+   "product": "Multiple Products",
+   "name": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
+   "ransomware": false
+  },
+  {
+   "cve": "CVE-2022-26771",
+   "added": "2026-12-16",
+   "vendor": "Apple",
+   "product": "Multiple Products",
+   "name": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
+   "ransomware": false
+  },
+  {
+   "cve": "CVE-2022-0342",
+   "added": "2026-12-16",
+   "vendor": "Zyxel",
+   "product": "Multiple Firewalls",
+   "name": "Zyxel Multiple Firewalls Improper Authentication Vulnerability",
+   "ransomware": false
+  },
+  {
    "cve": "CVE-2026-142119",
    "added": "2026-12-15",
    "vendor": "ONLYOFFICE",
@@ -921,6 +1089,6 @@
    "ransomware": false
   }
  ],
- "catalog_version": "2026.12.15",
+ "catalog_version": "2026.12.16",
  "attribution": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
 }
