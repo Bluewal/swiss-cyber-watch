@@ -161,8 +161,11 @@ function clusters(items) {
   }
   return [...map.values()].map((list) => {
     list.sort((a, b) => b.published.localeCompare(a.published));
+    // An incident report first (a story with one is an incident), then French, English, German, then
+    // the newest: same rule as lead_item() in collector/collect.py.
     const lead = [...list].sort((a, b) =>
-      (LANG_RANK[a.lang] ?? 3) - (LANG_RANK[b.lang] ?? 3) || b.published.localeCompare(a.published))[0];
+      (a.category !== "incident") - (b.category !== "incident")
+      || (LANG_RANK[a.lang] ?? 3) - (LANG_RANK[b.lang] ?? 3) || b.published.localeCompare(a.published))[0];
     // latest = the headline to display; newest = the most recent article, for ordering and dates.
     return { items: list, latest: lead, newest: list[0], sources: new Set(list.map((i) => i.source_name)) };
   });
