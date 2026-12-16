@@ -13,7 +13,9 @@
   "ai_category": "incident",
   "first_seen": "2026-12-16T12:17:45Z",
   "cluster": "20a8bc8a94faab04",
-  "places": []
+  "places": [
+   "Rheinfelden"
+  ]
  },
  {
   "id": "ae3fa81624c33830",
@@ -47,7 +49,9 @@
   "ai_category": "incident",
   "first_seen": "2026-12-16T12:17:45Z",
   "cluster": "20a8bc8a94faab04",
-  "places": []
+  "places": [
+   "Rheinfelden"
+  ]
  },
  {
   "id": "454e3d4b59f95725",
@@ -80,7 +84,9 @@
   "ai_category": "incident",
   "first_seen": "2026-12-16T12:17:45Z",
   "cluster": "6f7d0aa246f68747",
-  "places": []
+  "places": [
+   "Altishofen"
+  ]
  },
  {
   "id": "68d27dc18d18d51e",
@@ -96,7 +102,9 @@
   "ai_category": "incident",
   "first_seen": "2026-12-16T12:17:45Z",
   "cluster": "68d27dc18d18d51e",
-  "places": []
+  "places": [
+   "Engelberg"
+  ]
  },
  {
   "id": "63073fa4dc895284",

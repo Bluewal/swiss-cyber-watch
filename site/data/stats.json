@@ -714,6 +714,13 @@
      "newest": "2026-12-14T11:40:19Z"
     },
     {
+     "name": "Altishofen",
+     "stories": 1,
+     "incidents": 1,
+     "last": "6f7d0aa246f68747",
+     "newest": "2026-12-16T10:49:39Z"
+    },
+    {
      "name": "Basel",
      "stories": 1,
      "incidents": 0,
@@ -728,6 +735,13 @@
      "newest": "2026-12-11T10:06:45Z"
     },
     {
+     "name": "Engelberg",
+     "stories": 1,
+     "incidents": 1,
+     "last": "68d27dc18d18d51e",
+     "newest": "2026-12-16T10:47:54Z"
+    },
+    {
      "name": "Glarus",
      "stories": 1,
      "incidents": 1,
@@ -740,6 +754,13 @@
      "incidents": 0,
      "last": "b17c1ac28b3b4847",
      "newest": "2026-12-10T16:39:19Z"
+    },
+    {
+     "name": "Rheinfelden",
+     "stories": 1,
+     "incidents": 1,
+     "last": "20a8bc8a94faab04",
+     "newest": "2026-12-16T12:02:34Z"
     },
     {
      "name": "Winterthur",
@@ -815,6 +836,13 @@
      "newest": "2026-12-14T11:40:19Z"
     },
     {
+     "name": "Altishofen",
+     "stories": 1,
+     "incidents": 1,
+     "last": "6f7d0aa246f68747",
+     "newest": "2026-12-16T10:49:39Z"
+    },
+    {
      "name": "Basel",
      "stories": 1,
      "incidents": 0,
@@ -827,6 +855,13 @@
      "incidents": 1,
      "last": "18906140e1a1a90b",
      "newest": "2026-12-11T10:06:45Z"
+    },
+    {
+     "name": "Engelberg",
+     "stories": 1,
+     "incidents": 1,
+     "last": "68d27dc18d18d51e",
+     "newest": "2026-12-16T10:47:54Z"
     },
     {
      "name": "Geneva",
@@ -848,6 +883,13 @@
      "incidents": 0,
      "last": "b17c1ac28b3b4847",
      "newest": "2026-12-10T16:39:19Z"
+    },
+    {
+     "name": "Rheinfelden",
+     "stories": 1,
+     "incidents": 1,
+     "last": "20a8bc8a94faab04",
+     "newest": "2026-12-16T12:02:34Z"
     },
     {
      "name": "Winterthur",
@@ -923,6 +965,13 @@
      "newest": "2026-12-14T11:40:19Z"
     },
     {
+     "name": "Altishofen",
+     "stories": 1,
+     "incidents": 1,
+     "last": "6f7d0aa246f68747",
+     "newest": "2026-12-16T10:49:39Z"
+    },
+    {
      "name": "Basel",
      "stories": 1,
      "incidents": 0,
@@ -935,6 +984,13 @@
      "incidents": 1,
      "last": "18906140e1a1a90b",
      "newest": "2026-12-11T10:06:45Z"
+    },
+    {
+     "name": "Engelberg",
+     "stories": 1,
+     "incidents": 1,
+     "last": "68d27dc18d18d51e",
+     "newest": "2026-12-16T10:47:54Z"
     },
     {
      "name": "Geneva",
@@ -956,6 +1012,13 @@
      "incidents": 0,
      "last": "b17c1ac28b3b4847",
      "newest": "2026-12-10T16:39:19Z"
+    },
+    {
+     "name": "Rheinfelden",
+     "stories": 1,
+     "incidents": 1,
+     "last": "20a8bc8a94faab04",
+     "newest": "2026-12-16T12:02:34Z"
     },
     {
      "name": "Winterthur",
