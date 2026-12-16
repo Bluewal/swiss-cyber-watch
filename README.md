@@ -65,7 +65,7 @@ Wrangler is pinned in the workflow (`WRANGLER_VERSION`); the checkout action is 
 
 ## Home screen icon
 
-`site/manifest.webmanifest` lets phones add the dashboard to the home screen (no service worker: no offline mode, no background code). The icons are drawn by [`tools/icons.py`](tools/icons.py) from the map outline (`pip install cairosvg`, then `python3 tools/icons.py`); small sizes (32, 48, 64 px: taskbar, shortcuts) and the browser-tab favicon use the radar of `site/favicon.svg`, which stays sharp where the dots blur.
+`site/manifest.webmanifest` lets phones add the dashboard to the home screen (no service worker: no offline mode, no background code). The icons are the radar of the browser-tab favicon (`site/favicon.svg`), drawn by [`tools/icons.py`](tools/icons.py) (`pip install cairosvg`, then `python3 tools/icons.py`): the favicon as is for small sizes, with a reticle, a sweep and a ping ring for large ones. A Swiss map in dots was tried and dropped: it blurs at taskbar size.
 
 ## Changelog
 
