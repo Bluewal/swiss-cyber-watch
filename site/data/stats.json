@@ -1,15 +1,15 @@
 {
  "windows": {
   "7": {
-   "items": 97,
-   "stories": 58,
+   "items": 96,
+   "stories": 57,
    "swiss_stories": 38,
    "incident_stories": 19,
    "official": 6,
    "by_category": {
     "incident": 19,
     "law": 3,
-    "advisory": 16,
+    "advisory": 15,
     "policy": 8,
     "other": 15
    }
@@ -653,7 +653,7 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-16T14:47:46Z",
+  "generated": "2026-12-16T15:17:45Z",
   "7": {
    "stories": 38,
    "incidents": 15,

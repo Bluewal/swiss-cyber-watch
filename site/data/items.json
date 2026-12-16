@@ -1831,7 +1831,8 @@
   "cluster": "eef7ac5e27b895bf",
   "places": [
    "Vevey"
-  ]
+  ],
+  "ai_target": "Nestlé"
  },
  {
   "id": "3295b996f3dc98e1",
@@ -1998,7 +1999,8 @@
   "places": [
    "Bern"
   ],
-  "ai_category": "incident"
+  "ai_category": "incident",
+  "ai_target": "Publica"
  },
  {
   "id": "88bedfe162d0b7ed",
