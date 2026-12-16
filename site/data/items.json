@@ -1,5 +1,22 @@
 [
  {
+  "id": "725ad18c5bfd8826",
+  "title": "cyberattaque ia",
+  "link": "https://www.lenouvelliste.ch/suisse/les-agents-dia-aggravent-la-cybermenace-en-suisse-1525830",
+  "source": "lenouvelliste",
+  "source_name": "Le Nouvelliste",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-16T17:00:37Z",
+  "category": "incident",
+  "swiss": false,
+  "ai_category": "incident",
+  "ai_swiss": "no",
+  "first_seen": "2026-12-16T17:17:47Z",
+  "cluster": "725ad18c5bfd8826",
+  "places": []
+ },
+ {
   "id": "d1b65af682b97617",
   "title": "Massnahmen eingeleitet – Axpo von Cyberangriff betroffen – Stromversorgung läuft normal",
   "link": "https://www.srf.ch/news/schweiz/massnahmen-eingeleitet-axpo-von-cyberangriff-betroffen-stromversorgung-laeuft-normal",
@@ -305,7 +322,7 @@
  },
  {
   "id": "31bf3f09d5094f9d",
-  "title": "Lausanne: une cyberattaque perturbe l'informatique des tl",
+  "title": "Une cyberattaque perturbe l'informatique des tl",
   "link": "https://www.lfm.ch/actualite/suisse/romandie/vaud/lausanne/lausanne-une-cyberattaque-perturbe-linformatique-des-tl/",
   "source": "lfm",
   "source_name": "LFM",
@@ -313,13 +330,11 @@
   "lang": "fr",
   "published": "2026-12-16T10:03:42Z",
   "category": "incident",
-  "swiss": true,
+  "swiss": false,
   "ai_category": "incident",
   "first_seen": "2026-12-16T10:17:10Z",
   "cluster": "6f4fce817f17fab4",
-  "places": [
-   "Lausanne"
-  ],
+  "places": [],
   "ai_group": "6f4fce817f17fab4",
   "ai_target": "tl"
  },
