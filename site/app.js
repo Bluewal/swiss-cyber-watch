@@ -953,6 +953,22 @@ function bind() {
   $("inc-more").addEventListener("click", () => { state.incOpen = !state.incOpen; renderIncidents(inPeriod(ITEMS)); });
   $("kev-more").addEventListener("click", () => { state.kevOpen = !state.kevOpen; renderKev(); });
   $("more").addEventListener("click", () => { state.shown += PAGE; renderFeed(inPeriod(ITEMS)); });
+  // Each key figure leads to its panel (on a phone, the panels are far below the figures). "official"
+  // opens the feed on the federal publications.
+  document.querySelectorAll(".kpi[data-go]").forEach((card) => {
+    card.setAttribute("role", "link");
+    card.tabIndex = 0;
+    const go = () => {
+      if (card.dataset.source) {
+        state.source = card.dataset.source; state.cat = "all"; state.shown = PAGE;
+        $("f-source").value = state.source;
+        renderFeed(inPeriod(ITEMS));
+      }
+      $(card.dataset.go).closest("section").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+    };
+    card.addEventListener("click", go);
+    card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  });
 }
 
 /* ---------------------------------------------------------------- live updates */
