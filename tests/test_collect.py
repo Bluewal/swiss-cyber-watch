@@ -611,7 +611,7 @@ def fake_model(category="other", fail_from=None, swiss="no", orgs=None):
 
 
 class AITests(unittest.TestCase):
-    ENV = {"CLOUDFLARE_ACCOUNT_ID": "acc", "CF_AI_TOKEN": "tok"}
+    ENV = {"CLOUDFLARE_ACCOUNT_ID": "acc", "CF_AIG_TOKEN": "tok"}
 
     @staticmethod
     def items(n, **extra):
@@ -700,7 +700,8 @@ class AITests(unittest.TestCase):
             with self.assertRaises(collect.ai.AIError):
                 collect.ai.post("https://x", "tok", {})
         self.assertEqual(len(sent), collect.ai.CALL_BUDGET)
-        self.assertTrue(all(h.get("Cf-aig-gateway-id") == "default" for h in sent))
+        self.assertTrue(all(h.get("Cf-aig-authorization") == "Bearer tok" and "Authorization" not in h for h in sent),
+                        "the gateway token, never a Cloudflare API token")
 
     def test_swiss_can_only_add(self):
         press = {"kind": "press", "local": False}

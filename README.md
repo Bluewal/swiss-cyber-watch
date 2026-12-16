@@ -32,7 +32,7 @@ Each new article is asked **one question**, once, by DeepSeek V4.1 Flash on Clou
 - **Corrections:** [`collector/corrections.json`](collector/corrections.json) always wins.
 - **Cost, capped:** every call goes through the Cloudflare **AI Gateway** `default` with *Unified Billing*: requests are paid from prepaid credits, with no automatic top-up, so the AI can never cost more than the credits left; a gateway spend policy caps it per month, and `CALL_BUDGET` caps the calls of one run (a bug cannot loop). There is no direct path to Workers AI. About 26 Neurons per article: a few dozen cents a month.
 - **Choosing or changing the model:** run the manual workflow *AI shadow test*, which changes nothing. Test *unified* ([`tools/ai_unified_eval.py`](tools/ai_unified_eval.py)) asks each model the collector's question on every stored article (oldest first, with the incidents the site had before) and on the reference titles of `tests/titles.json`, and lists every difference with the site: categories, Swiss, organisations, places, same organisation. On 2026-12-16, DeepSeek V4.1 Flash got 28 of 28 reference titles right with no false incident; gpt-oss-120b 26, also with none. Then change `UNIFIED_MODELS` in `collector/ai.py`.
-- **Secrets:** `CF_AI_TOKEN` (Cloudflare API token with *Workers AI* and *AI Gateway Run*) in the `cloudflare` environment; the account id is the `CLOUDFLARE_ACCOUNT_ID` variable.
+- **Secrets:** `CF_AIG_TOKEN` (Cloudflare API token with *AI Gateway Run* only, sent to the gateway's own endpoint: it cannot call Workers AI directly, whose standard billing has no cap) in the `cloudflare` environment; the account id is the `CLOUDFLARE_ACCOUNT_ID` variable.
 
 ## How it runs
 
