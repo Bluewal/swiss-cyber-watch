@@ -28,7 +28,7 @@ Each new article's **title** is labelled once by `gpt-oss-120b` on Cloudflare Wo
 - **Fallback:** no token, quota reached, model retired or odd answer → the keyword rules ([`collector/keywords.json`](collector/keywords.json)) label the article, the run carries on, and the healthchecks.io ping reports the failure.
 - **Corrections:** [`collector/corrections.json`](collector/corrections.json) always wins.
 - **Cost:** within the Workers AI free allocation (10,000 Neurons a day); a few dozen titles a day use a small fraction of it.
-- **Choosing or changing the model:** run the manual workflow *AI shadow test* ([`tools/ai_eval.py`](tools/ai_eval.py)) with candidate models; it scores them on the reference titles of `tests/titles.json` and lists every disagreement with the keyword rules, changing nothing. On 2026-12-15, gpt-oss-120b made no false incident; Llama 4 Scout and GLM-4.7-Flash did. Then change `MODEL` in `collector/ai.py`.
+- **Choosing or changing the model:** run the manual workflow *AI shadow test*, which changes nothing. Test *labels* ([`tools/ai_eval.py`](tools/ai_eval.py)) scores candidate models on the reference titles of `tests/titles.json` and lists every disagreement with the keyword rules; test *swiss* ([`tools/ai_swiss_eval.py`](tools/ai_swiss_eval.py)) lists the articles each model would add to Swiss-related; test *groups* ([`tools/ai_group_eval.py`](tools/ai_group_eval.py)) lists the stories the model would merge (not in use yet). On 2026-12-15, gpt-oss-120b made no false incident; Llama 4 Scout and GLM-4.7-Flash did. On 2026-12-16, Kimi K2.6 and Nemotron 3 were retired (and the large recent models need the paid Workers plan). Then change `MODELS` in `collector/ai.py`.
 - **Secrets:** `CF_AI_TOKEN` (Cloudflare API token, *Workers AI* template) in the `cloudflare` environment; the account id is the `CLOUDFLARE_ACCOUNT_ID` variable.
 
 ## How it runs
@@ -65,7 +65,7 @@ Wrangler is pinned in the workflow (`WRANGLER_VERSION`); the checkout action is 
 
 ## Adding or fixing a source
 
-Add an entry to `collector/sources.json`. List several candidate URLs if unsure: the first that returns a valid feed is used. The "Sources and method" panel on the page shows which sources work.
+First check the feed with the manual workflow *Check a feed* ([`tools/check_feed.py`](tools/check_feed.py)): it reads the URL exactly as the collector would, from a GitHub runner, and reports whether it is readable, how many entries pass the cyber filter and how many are Swiss. Then add an entry to `collector/sources.json`. List several candidate URLs if unsure: the first that returns a valid feed is used. The "Sources and method" panel on the page shows which sources work.
 
 ## Licence
 
