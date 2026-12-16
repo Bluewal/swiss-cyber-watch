@@ -27,17 +27,14 @@ jobs:
       - name: Run the test
         env:
           CF_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-          CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
           CF_AIG_TOKEN: ${{ secrets.CF_AIG_TOKEN }}
           MODELS: ${{ inputs.models }}
-          # Through the AI Gateway "default" (created on the first request; its spending limit applies).
-          CF_AIG_GATEWAY: default
           TEST: ${{ inputs.test }}
           REPORT_MD: ${{ runner.temp }}/report.md
           REPORT_JSON: ${{ runner.temp }}/answers.json
         run: |
-          if [ -z "$CF_AI_TOKEN" ] || [ -z "$CF_ACCOUNT_ID" ]; then
-            echo "::error::CF_AI_TOKEN secret or CLOUDFLARE_ACCOUNT_ID variable missing."; exit 1
+          if [ -z "$CF_AIG_TOKEN" ] || [ -z "$CF_ACCOUNT_ID" ]; then
+            echo "::error::CF_AIG_TOKEN secret or CLOUDFLARE_ACCOUNT_ID variable missing."; exit 1
           fi
           case "$TEST" in
             gateway-auth) python3 tools/ai_gateway_probe.py ;;

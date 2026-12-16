@@ -8,7 +8,7 @@ earlier incidents (articles are asked oldest first, each batch with the incident
 An org or place not written in the headline or the teaser is dropped, as the collector would. The report compares with the current answers (separate questions and
 keyword rules) and lists every difference to check by eye, plus the reference titles of tests/titles.json.
 
-Env: CF_ACCOUNT_ID, CF_AI_TOKEN, MODELS (comma-separated), REPORT_MD, REPORT_JSON.
+Env: CF_ACCOUNT_ID, CF_AIG_TOKEN, MODELS (comma-separated), REPORT_MD, REPORT_JSON.
 """
 import json
 import os
@@ -56,8 +56,8 @@ def ask(model: str, entries: list[dict], known: list[str]) -> tuple[dict[int, di
                             {"role": "user", "content": ai.user_message(entries, known)}]}
     if "gpt-oss" in model or "qwen3" in model or "deepseek" in model:  # reasoning: low is enough, far cheaper
         payload["reasoning_effort"] = "low"
-    data = ai.post(f"https://api.cloudflare.com/client/v4/accounts/{os.environ['CF_ACCOUNT_ID']}/ai/v1/chat/completions",
-                   os.environ["CF_AI_TOKEN"], payload)
+    data = ai.post(ai.URL.format(account=os.environ["CF_ACCOUNT_ID"], gateway=ai.GATEWAY),
+                   os.environ["CF_AIG_TOKEN"], payload)
     text = data["choices"][0]["message"].get("content") or ""
     found = re.search(r"\{.*\}", text, re.S)
     out = {}

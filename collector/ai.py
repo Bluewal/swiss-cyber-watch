@@ -34,7 +34,9 @@ MAX_PER_RUN = 60    # articles per run, newest first; the rest waits for the nex
 CALL_BUDGET = 25    # model calls per run, all questions together: a bug can never loop on the paid models
 GATEWAY = "default"
 TIMEOUT = 90
-URL = "https://api.cloudflare.com/client/v4/accounts/{account}/ai/v1/chat/completions"
+# The gateway's own Workers AI endpoint, authenticated by a token with "AI Gateway Run" only: that token
+# cannot call Workers AI directly (uncapped standard billing), only through the gateway (prepaid credits).
+URL = "https://gateway.ai.cloudflare.com/v1/{account}/{gateway}/workers-ai/v1/chat/completions"
 
 RULES = """You label Swiss cybersecurity news headlines (French, German, English) for a public dashboard.
 For each headline give exactly one category:
@@ -77,14 +79,15 @@ calls = 0  # model calls made by this process (one collector run)
 
 
 def post(url: str, token: str, payload: dict) -> dict:
-    """One call through the AI Gateway (CF_AIG_GATEWAY, "default" when unset): there is no direct path,
-    so every call is paid from the gateway's prepaid credits and capped by them."""
+    """One call through the AI Gateway: there is no direct path, so every call is paid from the gateway's
+    prepaid credits and capped by them."""
     global calls
     if calls >= CALL_BUDGET:
         raise AIError("call budget of the run used up")
     calls += 1
-    headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json",
-               "cf-aig-gateway-id": os.environ.get("CF_AIG_GATEWAY") or GATEWAY}
+    headers = {"cf-aig-authorization": f"Bearer {token}", "Content-Type": "application/json",
+               # Python's default User-Agent is refused by gateway.ai.cloudflare.com (error 1010).
+               "User-Agent": "swiss-cyber-watch-collector"}
     request = urllib.request.Request(url, data=json.dumps(payload).encode(), method="POST", headers=headers)
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
@@ -144,7 +147,7 @@ def ask_unified(entries: list[dict], account: str, token: str, poster=post,
                    "messages": [{"role": "system", "content": UNIFIED_PROMPT},
                                 {"role": "user", "content": user_message(chunk, known or [])}]}
         try:
-            data = poster(URL.format(account=account), token, payload)
+            data = poster(URL.format(account=account, gateway=os.environ.get("CF_AIG_GATEWAY") or GATEWAY), token, payload)
             text = data["choices"][0]["message"].get("content") or ""
             got = entries_of(text, len(chunk))
             if not got:
@@ -168,7 +171,7 @@ def unified(items: list[dict], name_in, poster=None, known: list[tuple[str, str]
     headline or the teaser; "" otherwise) and, for incidents, ai_target (the organisation, same check) and
     ai_same (the id given in `known`, a list of (organisation, id) of earlier incidents, for the one on
     the same organisation; "" for none). Returns the status for meta.json."""
-    account, token = os.environ.get("CLOUDFLARE_ACCOUNT_ID"), os.environ.get("CF_AI_TOKEN")
+    account, token = os.environ.get("CLOUDFLARE_ACCOUNT_ID"), os.environ.get("CF_AIG_TOKEN")
     status = {"model": UNIFIED_MODELS[0], "ok": None, "error": "not configured", "labelled": 0, "fallback": False}
     if not account or not token:
         return status
