@@ -1,6 +1,6 @@
 # Security contact for Swiss Cyber Watch (RFC 9116).
 # For a wrong label, place or grouping on the dashboard, see the Policy page.
-Contact: mailto:contact@lucienpannatier.ch
+Contact: mailto:security@lucienpannatier.ch
 Expires: 2027-12-01T00:00:00.000Z
 Preferred-Languages: en, fr, de
 Canonical: https://swisscyberwat.ch/.well-known/security.txt

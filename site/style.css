@@ -213,6 +213,8 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .map-panel .map { margin-block: auto; }
 /* Once the visitor opens the full incident list, the map panel keeps its own height instead of growing with it. */
 .grid.inc-open { align-items: start; }
+/* Measured for an instant (app.js renderIncidents): the map panel at its own height, not stretched. */
+.grid.inc-measure { align-items: start; }
 /* The other way round (few incidents, panel shorter than the map): the list fills the panel and an
    empty-period message sits in its middle instead of at the top of a blank box. */
 .inc-panel { display: flex; flex-direction: column; }
