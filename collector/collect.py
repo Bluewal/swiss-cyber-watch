@@ -242,7 +242,8 @@ def atom_link(node: ET.Element) -> str | None:
 
 
 def parse_feed(data: bytes) -> list[dict]:
-    """Return raw entries {title, link, date} from RSS 2.0, RSS 1.0 or Atom."""
+    """Return raw entries {title, link, date, summary} from RSS 2.0, RSS 1.0 or Atom (summary: the
+    outlet's teaser, read by the AI model only, never stored or shown; empty in news sitemaps)."""
     if b"<!ENTITY" in data[:4096].upper() or b"<!ENTITY" in data.upper():
         raise FeedError("entity declarations refused")
     try:
@@ -262,7 +263,7 @@ def parse_feed(data: bytes) -> list[dict]:
             if news is None:
                 continue
             entries.append({"title": child_text(news, "title"), "link": loc,
-                            "date": child_text(news, "publication_date")})
+                            "date": child_text(news, "publication_date"), "summary": ""})
         return entries
     for node in root.iter():
         name = local(node.tag)
@@ -273,7 +274,8 @@ def parse_feed(data: bytes) -> list[dict]:
         if name == "item" and not link:
             link = atom_link(node) or child_text(node, "guid")
         date = child_text(node, "pubdate", "date", "published", "updated", "issued")
-        entries.append({"title": title, "link": link, "date": date})
+        summary = clean_text(child_text(node, "description", "summary") or child_text(node, "encoded"), 400)
+        entries.append({"title": title, "link": link, "date": date, "summary": summary})
     if not entries and local(root.tag) not in ("rss", "feed", "rdf", "urlset"):
         raise FeedError("not a feed")
     return entries
