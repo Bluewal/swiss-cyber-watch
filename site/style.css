@@ -265,7 +265,7 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .inc-row.recent .dot { background: var(--crit); opacity: 1; box-shadow: 0 0 6px var(--crit); }
 /* At most two lines of title: the full title is in the open line and on the article. */
 .inc-row .t { font-size: 13.5px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.inc-row .t a { color: var(--fg-strong); }
+.inc-row .t a { color: var(--fg-strong); padding-block: 3px; }  /* a touch target of 24 px or more */
 .inc-row .t a:hover { color: var(--blue); }
 .inc-row .m { color: var(--fg-dim); font-size: 11.5px; margin-top: 2px; }
 .inc-row summary:hover .dot { opacity: 1; }
