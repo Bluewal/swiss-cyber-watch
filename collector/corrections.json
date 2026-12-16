@@ -4,6 +4,10 @@
     "https://www.letemps.ch/cyber/cybersecurite/le-piratage-de-nestle-prend-une-nouvelle-dimension-avec-les-premieres-actions-en-justice-aux-etats-unis": {
       "category": "other",
       "note": "civil lawsuits against Nestlé, not police or justice action against the attackers"
+    },
+    "https://www.inside-it.ch/hilfswerk-terre-des-hommes-erleidet-datenabfluss-20261216": {
+      "organisation": "Terre des hommes",
+      "note": "name without the descriptive word Hilfswerk"
     }
   }
 }
