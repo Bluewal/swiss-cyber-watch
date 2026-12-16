@@ -5,8 +5,48 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-16T10:17:08Z</updated>
+  <updated>2026-12-16T12:02:34Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:20a8bc8a94faab04</id>
+    <title>Hacker erbeuten Daten von 4850 Feldschlösschen-Geschäftskunden</title>
+    <link rel="alternate" href="https://www.swisscybersecurity.net/news/2026-12-16/hacker-erbeuten-daten-von-4850-feldschloesschen-geschaeftskunden"/>
+    <updated>2026-12-16T12:02:34Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swisscybersecurity.net, Netzwoche · 2 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:ae3fa81624c33830</id>
+    <title>Cyberattaques boostées à l'IA: Berne tire la sonnette d'alarme</title>
+    <link rel="alternate" href="https://www.20min.ch/fr/story/entreprises-piratees-cyberattaques-boostees-a-l-ia-berne-tire-la-sonnette-d-alarme-103686345"/>
+    <updated>2026-12-16T11:12:43Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · 20 minutes</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:6f7d0aa246f68747</id>
+    <title>Cyberangriff trifft Galliker</title>
+    <link rel="alternate" href="https://www.inside-it.ch/cyberangriff-trifft-galliker-20261216"/>
+    <updated>2026-12-16T10:49:39Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Inside IT</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:68d27dc18d18d51e</id>
+    <title>Titlisbahnen melden Cyberangriff</title>
+    <link rel="alternate" href="https://www.inside-it.ch/titlisbahnen-melden-cyberangriff-20261216"/>
+    <updated>2026-12-16T10:47:54Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Inside IT</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:1c194a70cdcf98fe</id>
+    <title>Hilfswerk Terre des hommes erleidet Datenabfluss</title>
+    <link rel="alternate" href="https://www.inside-it.ch/hilfswerk-terre-des-hommes-erleidet-datenabfluss-20261216"/>
+    <updated>2026-12-16T10:22:52Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Inside IT, 20 Minuten · 2 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:7d713a1e9bf58e6b</id>
     <title>La Suisse lance une alerte rouge face à la multiplication des cyberattaques menées avec l’IA contre ses infrastructures critiques</title>
@@ -24,12 +64,12 @@
     <summary>Incident · LFM</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:1c194a70cdcf98fe</id>
-    <title>Hacker greifen Kinderhilfswerk Terre des hommes an</title>
-    <link rel="alternate" href="https://www.20min.ch/story/daten-von-spendern-hacker-greifen-kinderhilfswerk-terre-des-hommes-an-103686161"/>
-    <updated>2026-12-16T05:48:21Z</updated>
+    <id>tag:watch.lucienpannatier.ch,2026:6f4fce817f17fab4</id>
+    <title>Les transports publics lausannois victimes d’une cyberattaque</title>
+    <link rel="alternate" href="https://www.blick.ch/fr/suisse/romande/lausanne-une-panne-informatique-perturbe-les-tl/tsfvj1j"/>
+    <updated>2026-12-16T09:42:52Z</updated>
     <category term="incident"/>
-    <summary>Incident · 20 Minuten</summary>
+    <summary>Incident · Blick Romandie</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:f272edee63a2b053</id>

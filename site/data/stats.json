@@ -1,45 +1,45 @@
 {
  "windows": {
   "7": {
-   "items": 90,
-   "stories": 54,
-   "swiss_stories": 36,
-   "incident_stories": 18,
+   "items": 98,
+   "stories": 60,
+   "swiss_stories": 40,
+   "incident_stories": 21,
    "official": 6,
    "by_category": {
-    "incident": 18,
+    "incident": 21,
     "law": 3,
-    "advisory": 15,
+    "advisory": 16,
     "policy": 8,
-    "other": 13
+    "other": 15
    }
   },
   "30": {
-   "items": 104,
-   "stories": 65,
-   "swiss_stories": 42,
-   "incident_stories": 20,
+   "items": 113,
+   "stories": 72,
+   "swiss_stories": 47,
+   "incident_stories": 24,
    "official": 10,
    "by_category": {
-    "incident": 20,
+    "incident": 24,
     "law": 3,
-    "advisory": 17,
+    "advisory": 18,
     "policy": 9,
-    "other": 20
+    "other": 22
    }
   },
   "90": {
-   "items": 107,
-   "stories": 68,
-   "swiss_stories": 42,
-   "incident_stories": 20,
+   "items": 116,
+   "stories": 75,
+   "swiss_stories": 47,
+   "incident_stories": 24,
    "official": 10,
    "by_category": {
-    "incident": 20,
+    "incident": 24,
     "law": 3,
-    "advisory": 17,
+    "advisory": 18,
     "policy": 9,
-    "other": 23
+    "other": 25
    }
   }
  },
@@ -491,8 +491,8 @@
   },
   {
    "day": "2026-12-16",
-   "incident": 2,
-   "other": 2
+   "incident": 6,
+   "other": 3
   }
  ],
  "ransomware": {
@@ -653,14 +653,18 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-16T10:17:10Z",
+  "generated": "2026-12-16T12:17:45Z",
   "7": {
-   "stories": 36,
-   "incidents": 14,
+   "stories": 40,
+   "incidents": 17,
    "official": 6,
    "incident_stories": [
-    "31bf3f09d5094f9d",
+    "20a8bc8a94faab04",
+    "6f7d0aa246f68747",
+    "68d27dc18d18d51e",
     "1c194a70cdcf98fe",
+    "31bf3f09d5094f9d",
+    "6f4fce817f17fab4",
     "b89b333e4f1f443e",
     "e049037578a11bf8",
     "18894337c68c6cf5",
@@ -671,16 +675,22 @@
     "18906140e1a1a90b",
     "6354878cc46cfeb8",
     "eef7ac5e27b895bf",
-    "60b5bb6d5b156684",
-    "7d79eb46e7c5af1c"
+    "60b5bb6d5b156684"
    ],
    "places": [
     {
      "name": "Bern",
-     "stories": 4,
+     "stories": 5,
      "incidents": 3,
-     "last": "37fdf2312734b68c",
-     "newest": "2026-12-11T16:29:21Z"
+     "last": "ae3fa81624c33830",
+     "newest": "2026-12-16T11:12:43Z"
+    },
+    {
+     "name": "Lausanne",
+     "stories": 3,
+     "incidents": 3,
+     "last": "1c194a70cdcf98fe",
+     "newest": "2026-12-16T10:22:52Z"
     },
     {
      "name": "Vevey",
@@ -688,13 +698,6 @@
      "incidents": 1,
      "last": "603a1f9d11f4cabf",
      "newest": "2026-12-15T19:57:00Z"
-    },
-    {
-     "name": "Lausanne",
-     "stories": 2,
-     "incidents": 2,
-     "last": "31bf3f09d5094f9d",
-     "newest": "2026-12-16T10:03:42Z"
     },
     {
      "name": "St. Gallen",
@@ -725,13 +728,6 @@
      "newest": "2026-12-11T10:06:45Z"
     },
     {
-     "name": "Geneva",
-     "stories": 1,
-     "incidents": 1,
-     "last": "7d79eb46e7c5af1c",
-     "newest": "2026-12-09T10:19:34Z"
-    },
-    {
      "name": "Glarus",
      "stories": 1,
      "incidents": 1,
@@ -759,12 +755,16 @@
    }
   },
   "30": {
-   "stories": 42,
-   "incidents": 14,
+   "stories": 47,
+   "incidents": 18,
    "official": 10,
    "incident_stories": [
-    "31bf3f09d5094f9d",
+    "20a8bc8a94faab04",
+    "6f7d0aa246f68747",
+    "68d27dc18d18d51e",
     "1c194a70cdcf98fe",
+    "31bf3f09d5094f9d",
+    "6f4fce817f17fab4",
     "b89b333e4f1f443e",
     "e049037578a11bf8",
     "18894337c68c6cf5",
@@ -781,10 +781,17 @@
    "places": [
     {
      "name": "Bern",
-     "stories": 5,
+     "stories": 6,
      "incidents": 4,
-     "last": "37fdf2312734b68c",
-     "newest": "2026-12-11T16:29:21Z"
+     "last": "ae3fa81624c33830",
+     "newest": "2026-12-16T11:12:43Z"
+    },
+    {
+     "name": "Lausanne",
+     "stories": 3,
+     "incidents": 3,
+     "last": "1c194a70cdcf98fe",
+     "newest": "2026-12-16T10:22:52Z"
     },
     {
      "name": "Vevey",
@@ -792,13 +799,6 @@
      "incidents": 0,
      "last": "603a1f9d11f4cabf",
      "newest": "2026-12-15T19:57:00Z"
-    },
-    {
-     "name": "Lausanne",
-     "stories": 2,
-     "incidents": 2,
-     "last": "31bf3f09d5094f9d",
-     "newest": "2026-12-16T10:03:42Z"
     },
     {
      "name": "St. Gallen",
@@ -863,12 +863,16 @@
    }
   },
   "90": {
-   "stories": 42,
-   "incidents": 14,
+   "stories": 47,
+   "incidents": 18,
    "official": 10,
    "incident_stories": [
-    "31bf3f09d5094f9d",
+    "20a8bc8a94faab04",
+    "6f7d0aa246f68747",
+    "68d27dc18d18d51e",
     "1c194a70cdcf98fe",
+    "31bf3f09d5094f9d",
+    "6f4fce817f17fab4",
     "b89b333e4f1f443e",
     "e049037578a11bf8",
     "18894337c68c6cf5",
@@ -885,10 +889,17 @@
    "places": [
     {
      "name": "Bern",
-     "stories": 5,
+     "stories": 6,
      "incidents": 4,
-     "last": "37fdf2312734b68c",
-     "newest": "2026-12-11T16:29:21Z"
+     "last": "ae3fa81624c33830",
+     "newest": "2026-12-16T11:12:43Z"
+    },
+    {
+     "name": "Lausanne",
+     "stories": 3,
+     "incidents": 3,
+     "last": "1c194a70cdcf98fe",
+     "newest": "2026-12-16T10:22:52Z"
     },
     {
      "name": "Vevey",
@@ -896,13 +907,6 @@
      "incidents": 0,
      "last": "603a1f9d11f4cabf",
      "newest": "2026-12-15T19:57:00Z"
-    },
-    {
-     "name": "Lausanne",
-     "stories": 2,
-     "incidents": 2,
-     "last": "31bf3f09d5094f9d",
-     "newest": "2026-12-16T10:03:42Z"
     },
     {
      "name": "St. Gallen",
