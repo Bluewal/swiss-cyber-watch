@@ -494,13 +494,13 @@ function renderKpis(period) {
 function renderIncidents(period) {
   const box = $("incidents");
   // Same definition as the "incidents" key figure: Swiss-related stories whose headline reports an
-  // incident. All of them, the biggest first, so the list and the figure always agree.
+  // incident. All of them, the most recently reported first, so the list and the figure always agree.
   const F = figures(), byId = swissStories(period);
   const list = F ? F.incident_stories.map((id) => byId.get(id)).filter(Boolean)
     : [...byId.values()].filter((c) => c.latest.category === "incident")
-        .sort((a, b) => b.sources.size - a.sources.size || b.newest.published.localeCompare(a.newest.published));
+        .sort((a, b) => b.newest.published.localeCompare(a.newest.published) || b.sources.size - a.sources.size);
   box.replaceChildren();
-  // The three biggest stories first; the rest behind a button, so the panel never scrolls inside the page.
+  // The three latest stories first; the rest behind a button, so the panel never scrolls inside the page.
   const more = $("inc-more");
   more.hidden = list.length <= INC_FIRST;
   more.textContent = state.incOpen ? "show less" : `show ${list.length - INC_FIRST} more`;
@@ -524,8 +524,11 @@ function renderIncidents(period) {
     const n = c.items.length, s = c.sources.size;
     box.append(el("article", { class: "inc-card" },
       el("div", { class: "meta" },
-        el("span", { text: `${n} ${n > 1 ? "stories" : "story"} · ${s} ${s > 1 ? "sources" : "source"}` }),
-        el("span", { text: `first ${shortDate(first.published)}` })),
+        el("span", { text: `${n} ${n > 1 ? "articles" : "article"} · ${s} ${s > 1 ? "sources" : "source"}` }),
+        // Within 24 hours: "new" when the story itself is, "updated" when only a later article is.
+        el("span", {}, Date.now() - Date.parse(first.published) < 86400e3 ? el("span", { class: "inc-new", text: "new" })
+          : Date.now() - Date.parse(c.newest.published) < 86400e3 ? el("span", { class: "inc-new", text: "updated" }) : null,
+          `first ${shortDate(first.published)}`)),
       ul));
   }
 }
