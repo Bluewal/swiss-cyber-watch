@@ -4,7 +4,8 @@ Run after changing the design or the outline in site/data/places.json:
     python3 tools/icons.py        (needs: pip install cairosvg)
 Writes site/icon-192.png, site/icon-512.png,
 site/icon-maskable-512.png (Android: content inside the safe circle) and site/apple-touch-icon.png.
-The browser-tab favicon (site/favicon.svg, a radar) is not drawn here: dots are a blur at 16 px.
+Small sizes (icon-32/48/64.png, for the taskbar and shortcuts) are the radar of site/favicon.svg,
+which stays sharp where the dots blur; the favicon itself is not drawn here.
 """
 import json
 import math
@@ -15,6 +16,7 @@ SITE = ROOT / "site"
 
 BG, BLUE, RED = "#0A0E17", "#5AA2FF", "#F0563A"
 BERN = (7.45, 46.95)   # where the ping sits
+SMALL = (32, 48, 64)   # drawn from the radar favicon
 
 
 def dots(step: float, radius: float, width: float = 124, size: float = 160) -> tuple[str, tuple[float, float]]:
@@ -69,6 +71,11 @@ def main() -> None:
                                ("apple-touch-icon.png", 180, square)):
         cairosvg.svg2png(bytestring=source.encode(), write_to=str(SITE / name), output_width=size, output_height=size)
         print("wrote", name)
+    # Small sizes (taskbar, shortcuts): the radar of the favicon, which stays sharp where dots blur.
+    radar = (SITE / "favicon.svg").read_bytes()
+    for size in SMALL:
+        cairosvg.svg2png(bytestring=radar, write_to=str(SITE / f"icon-{size}.png"), output_width=size, output_height=size)
+        print(f"wrote icon-{size}.png")
 
 
 if __name__ == "__main__":
