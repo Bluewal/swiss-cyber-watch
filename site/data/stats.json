@@ -1,13 +1,13 @@
 {
  "windows": {
   "7": {
-   "items": 98,
-   "stories": 59,
-   "swiss_stories": 39,
-   "incident_stories": 20,
+   "items": 97,
+   "stories": 58,
+   "swiss_stories": 38,
+   "incident_stories": 19,
    "official": 6,
    "by_category": {
-    "incident": 20,
+    "incident": 19,
     "law": 3,
     "advisory": 16,
     "policy": 8,
@@ -653,10 +653,10 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-16T12:47:45Z",
+  "generated": "2026-12-16T13:17:46Z",
   "7": {
-   "stories": 39,
-   "incidents": 16,
+   "stories": 38,
+   "incidents": 15,
    "official": 6,
    "incident_stories": [
     "20a8bc8a94faab04",
@@ -673,14 +673,13 @@
     "aaacfde5be407f1a",
     "18906140e1a1a90b",
     "6354878cc46cfeb8",
-    "eef7ac5e27b895bf",
-    "60b5bb6d5b156684"
+    "eef7ac5e27b895bf"
    ],
    "places": [
     {
      "name": "Bern",
-     "stories": 5,
-     "incidents": 3,
+     "stories": 4,
+     "incidents": 2,
      "last": "ae3fa81624c33830",
      "newest": "2026-12-16T11:12:43Z"
     },
