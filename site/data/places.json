@@ -654,6 +654,33 @@
     "bussnang",
     "stadler rail"
    ]
+  },
+  {
+   "name": "Rheinfelden",
+   "lon": 7.794,
+   "lat": 47.554,
+   "words": [
+    "rheinfelden",
+    "feldschlosschen"
+   ]
+  },
+  {
+   "name": "Altishofen",
+   "lon": 7.969,
+   "lat": 47.199,
+   "words": [
+    "altishofen",
+    "galliker"
+   ]
+  },
+  {
+   "name": "Engelberg",
+   "lon": 8.407,
+   "lat": 46.821,
+   "words": [
+    "engelberg",
+    "titlis*"
+   ]
   }
  ]
 }
