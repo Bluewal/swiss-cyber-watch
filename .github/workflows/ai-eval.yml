@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       test:
-        description: "labels: compare models on the categories; groups: would the model merge stories the rules keep apart?"
+        description: "labels: compare models on the categories; groups: would the model merge stories the rules keep apart? swiss: would it find Swiss articles the rules miss?"
         type: choice
-        options: [labels, groups]
+        options: [labels, groups, swiss]
         default: labels
       models:
         description: Workers AI models, comma-separated (labels test only)
@@ -36,7 +36,11 @@ jobs:
           if [ -z "$CF_AI_TOKEN" ] || [ -z "$CF_ACCOUNT_ID" ]; then
             echo "::error::CF_AI_TOKEN secret or CLOUDFLARE_ACCOUNT_ID variable missing."; exit 1
           fi
-          if [ "$TEST" = "groups" ]; then python3 tools/ai_group_eval.py; else python3 tools/ai_eval.py; fi
+          case "$TEST" in
+            groups) python3 tools/ai_group_eval.py ;;
+            swiss) python3 tools/ai_swiss_eval.py ;;
+            *) python3 tools/ai_eval.py ;;
+          esac
           cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
