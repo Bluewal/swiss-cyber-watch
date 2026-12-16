@@ -682,8 +682,9 @@ def build_stats(items: list[dict], now: dt.datetime) -> dict:
     for item in window(90):
         if item["swiss"]:
             groups.setdefault(item["cluster"], []).append(item)
-    for group in groups.values():
-        day = min(i["published"] for i in group)[:10]
+    starts = story_starts(items)  # a story that began before the 90 days is not counted again
+    for cid, group in groups.items():
+        day = starts[cid][:10]
         daily[day]["incident" if lead_item(group)["category"] == "incident" else "other"] += 1
     days = []
     for offset in range(89, -1, -1):
@@ -940,6 +941,21 @@ def period_figures(items: list[dict], patterns, now: dt.datetime, days: int) -> 
         "incident_stories": incidents,
         "places": sorted(places.values(), key=lambda r: (-r["stories"], r["name"])),
     }
+
+
+def check_periods(periods: dict) -> list[str]:
+    """The figures must agree across periods: an incident first reported in the last 7 days is also one in
+    30 and 90 days, and every listed incident story has an incident start. Anything else is a bug."""
+    problems = []
+    new = {d: {c for c, t in periods[str(d)]["incident_started"].items()
+               if parse_iso(t) >= parse_iso(periods["generated"]) - dt.timedelta(days=d)} for d in PERIODS}
+    for short, long in zip(PERIODS, PERIODS[1:]):
+        if not new[short] <= new[long]:
+            problems.append(f"{len(new[short] - new[long])} incident(s) counted in {short} days but not in {long}")
+    for d in PERIODS:
+        if len(new[d]) != periods[str(d)]["incidents"]:
+            problems.append(f"{d}-day incidents figure does not match its list")
+    return problems
 
 
 def build_periods(items: list[dict], places_cfg: dict, now: dt.datetime, kev: dict | None = None) -> dict:
@@ -1437,6 +1453,10 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     meta = {"generated": iso(now), "sources": health}
     if ai_status:
         meta["ai"] = ai_status
+    consistency = check_periods(stats["periods"])
+    if consistency:
+        meta["consistency"] = consistency
+        print("[ERR] figures: " + "; ".join(consistency), file=sys.stderr)
     write_json(data_dir / "meta.json", meta)
     for name in FEEDS:
         (data_dir.parent / name).write_text(build_atom(items, name), encoding="utf-8")
@@ -1462,6 +1482,8 @@ def health_problems(meta: dict, radar: dict | None, now: dt.datetime) -> list[st
     if model.get("fallback"):
         problems.append(f"AI main model failed ({model.get('handover')}), fallback {model.get('model')} used: "
                         "check the AI Gateway credits, or choose a new main model with the AI shadow test")
+    for problem in meta.get("consistency") or []:
+        problems.append(f"Figures inconsistent: {problem}")
     days = sorted((radar or {}).get("daily") or {})
     if days:
         age = (now.date() - dt.date.fromisoformat(days[-1])).days

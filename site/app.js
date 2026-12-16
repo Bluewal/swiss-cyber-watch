@@ -445,23 +445,39 @@ function spark(id, values, color) {
   box.append(root);
 }
 
-function dailyCounts(period, pick) {
+// When each story began: its first article among those that `keep` accepts, over all stored articles
+// (a story that began before the period is a continuing one). Same rule as story_starts() in collect.py.
+function storyStarts(keep) {
+  const out = new Map();
+  for (const i of ITEMS) {
+    if (!keep(i)) continue;
+    const t = Date.parse(i.published);
+    if (!out.has(i.cluster) || t < out.get(i.cluster)) out.set(i.cluster, t);
+  }
+  return out;
+}
+
+// Stories counted on the day they began, only those that began in the period: the incidents line then
+// adds up to the incidents figure (follow-ups of earlier incidents are not new incidents).
+function dailyCounts(keep, pick) {
   const start = coverageStart(), now = Date.now();
   // Only days fully covered by the collection: a sparkline must not show the start-up as a trend.
   const covered = start === null ? state.days : Math.min(state.days, Math.floor((now - start) / 86400e3));
   const days = Math.max(0, covered), out = new Array(days).fill(0);
-  for (const c of clusters(period)) {
+  const starts = storyStarts(keep);
+  for (const c of clusters(inPeriod(ITEMS).filter(keep))) {
     if (!pick(c)) continue;
-    const idx = days - 1 - Math.floor((now - Date.parse(c.newest.published)) / 86400e3);
+    const idx = days - 1 - Math.floor((now - starts.get(c.items[0].cluster)) / 86400e3);
     if (idx >= 0 && idx < days) out[idx]++;
   }
   return out;
 }
 
 function renderSparks(period) {
-  spark("s-stories", dailyCounts(period.filter((i) => i.swiss), () => true), C.blue);
-  spark("s-incidents", dailyCounts(period.filter((i) => i.swiss), (c) => c.latest.category === "incident"), C.crit);
-  spark("s-official", dailyCounts(period.filter((i) => i.kind === "official"), () => true), C.blue);
+  const swiss = (i) => i.swiss;
+  spark("s-stories", dailyCounts(swiss, () => true), C.blue);
+  spark("s-incidents", dailyCounts(swiss, (c) => c.latest.category === "incident"), C.crit);
+  spark("s-official", dailyCounts((i) => i.kind === "official", () => true), C.blue);
   if (STATS.ransomware) spark("s-rw", STATS.ransomware.weekly.map((w) => w.count), C.warn);
 }
 
@@ -816,9 +832,14 @@ function renderRadar() {
 }
 
 function renderDaily(period) {
+  // Swiss-related stories that began in the period, on the day of their first article (as the figures).
   const byDay = new Map();
-  for (const c of clusters(period)) {
-    const day = c.items[c.items.length - 1].published.slice(0, 10);
+  const starts = storyStarts((i) => i.swiss);
+  const since = dataTime() - state.days * 86400e3;
+  for (const c of clusters(period.filter((i) => i.swiss))) {
+    const begun = starts.get(c.items[0].cluster);
+    if (begun < since) continue;  // a continuing story: counted on the day it began, before the period
+    const day = new Date(begun).toISOString().slice(0, 10);
     const row = byDay.get(day) || { incident: 0, other: 0 };
     row[c.latest.category === "incident" ? "incident" : "other"]++;
     byDay.set(day, row);
