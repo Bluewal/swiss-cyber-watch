@@ -63,6 +63,10 @@ python3 -m http.server -d site 8000     # open http://localhost:8000
 
 Wrangler is pinned in the workflow (`WRANGLER_VERSION`); the checkout action is pinned by commit SHA.
 
+## Home screen icon
+
+`site/manifest.webmanifest` lets phones add the dashboard to the home screen (no service worker: no offline mode, no background code). The icons are drawn by [`tools/icons.py`](tools/icons.py) from the map outline (`pip install cairosvg`, then `python3 tools/icons.py`); the browser-tab favicon stays the radar in `site/favicon.svg`, which reads better at 16 px.
+
 ## Changelog
 
 [`site/changelog.html`](site/changelog.html) lists, newest first, every change that affects what readers see or how the figures are counted (method, sources, labels, panels). Add an entry with such a change, in the same pull request. Technical changes stay in the git history only.

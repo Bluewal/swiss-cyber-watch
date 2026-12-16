@@ -11,6 +11,10 @@
 <meta property="og:description" content="Changes to the method, sources and figures of Swiss Cyber Watch.">
 <meta property="og:image" content="https://swisscyberwat.ch/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0A0E17">
+<meta name="apple-mobile-web-app-title" content="Cyber Watch CH">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -33,6 +37,7 @@
       <li><span class="tag ok">NEW</span> <strong>Swiss-related, with AI help.</strong> When a press title names nothing Swiss (a Swiss company or foundation named only by its name, for instance), the AI model is asked whether the subject is Swiss. Its "yes" can add an article to the Swiss-related ones, never remove one. Swiss counts can rise slightly.</li>
       <li><span class="tag ok">NEW</span> <strong>Fallback model.</strong> If Cloudflare retires the main AI model, a second one (Llama 4 Scout) labels the articles; keyword rules remain the last resort.</li>
       <li><span class="tag ok">NEW</span> This changelog.</li>
+      <li><span class="tag ok">NEW</span> The dashboard can be added to a phone's home screen, where it opens like an app (icon: Switzerland in dots with a red ping, as on the map). Nothing is installed in the background and nothing works offline: it is the same page.</li>
       <li><span class="tag warn">CHANGED</span> <strong>Reported incidents, latest first</strong> (they were ordered by the number of outlets), marked "new" or "updated" within 24 hours.</li>
       <li><span class="tag warn">CHANGED</span> Clearer map legend: the 24-hour marker pulses as it does on the map. Shorter explanation of the web attacks chart, same facts.</li>
       <li><span class="tag info">FIXED</span> Incident cards said "stories" where they counted articles; the number was right.</li>
