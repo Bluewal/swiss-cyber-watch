@@ -64,6 +64,7 @@ function ago(iso) {
 const RUN_EVERY_MIN = 30, RUN_MINUTE = 17, PUBLISH_MIN = 3;
 // No run for this long: the status shows "stale" (four runs missed in a row).
 const STALE_MS = 3 * 3600e3;
+const OPERATIONAL_SHARE = 0.9;
 
 // When the next collection should be on the site: the first scheduled run after the last one, plus the
 // publishing time. Null once that time is well past (a run was skipped or failed): then the page announces
@@ -463,11 +464,17 @@ function renderStatus() {
     lamp.className = "st warn";
     return;
   }
-  const ok = (META.sources || []).filter((s) => s.ok).length;
-  const total = (META.sources || []).length;
+  const sources = META.sources || [];
+  const ok = sources.filter((s) => s.ok).length;
+  const total = sources.length;
   const stale = Date.now() - Date.parse(META.generated) > STALE_MS;
-  $("p-status").textContent = stale ? "stale" : ok === total ? "operational" : "degraded";
-  lamp.className = "st " + (stale || ok < total ? "warn" : "ok");
+  // One source down for one run happens all the time (a timeout, a refusal): "operational" as long as
+  // OPERATIONAL_SHARE of the sources work, the federal administration included. The source count beside
+  // it and the sources table still show every failure.
+  const official = sources.filter((s) => s.kind === "official");
+  const degraded = ok < total * OPERATIONAL_SHARE || official.some((s) => !s.ok);
+  $("p-status").textContent = stale ? "stale" : degraded ? "degraded" : "operational";
+  lamp.className = "st " + (stale || degraded ? "warn" : "ok");
   $("p-sources").textContent = `${ok}/${total} up`;
   $("p-updated").textContent = updatedLabel(META.generated);
   $("p-next").textContent = nextLabel(nextUpdate(META.generated));
