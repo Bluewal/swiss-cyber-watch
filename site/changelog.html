@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog · Swiss Cyber Watch</title>
+<meta name="description" content="Changes to Swiss Cyber Watch that affect what you see or how its figures are counted.">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Changelog · Swiss Cyber Watch">
+<meta property="og:description" content="Changes to the method, sources and figures of Swiss Cyber Watch.">
+<meta property="og:image" content="https://swisscyberwat.ch/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap topbar">
+    <a class="brand" href="./"><span class="dot" aria-hidden="true"></span>swiss-cyber-watch</a>
+    <nav class="periods" aria-label="Pages"><a class="navlink" href="./">dashboard</a><a class="navlink" href="about.html">about</a></nav>
+  </div>
+</header>
+
+<main class="wrap prose-page">
+  <section class="panel">
+    <h2>Changelog</h2>
+    <p>Changes that affect what you see or how the figures are counted, newest first. A change of method can move the figures: compare periods with that in mind. Every change, including technical ones, is in the <a href="https://github.com/Bluewal/swiss-cyber-watch/commits/main" rel="noopener noreferrer">public history of the code</a>.</p>
+  </section>
+
+  <section class="panel">
+    <h2>16 December 2026</h2>
+    <ul class="steps">
+      <li><strong>Swiss-related, with AI help.</strong> When a press title names nothing Swiss (a Swiss company or foundation named only by its name, for instance), the AI model is asked whether the subject is Swiss. Its "yes" can add an article to the Swiss-related ones, never remove one. Swiss counts can rise slightly.</li>
+      <li><strong>Fallback model.</strong> If Cloudflare retires the main AI model, a second one (Llama 4 Scout) labels the articles; keyword rules remain the last resort.</li>
+      <li><strong>Reported incidents, latest first</strong> (they were ordered by the number of outlets). Cards are marked "new" or "updated" within 24 hours, and say "articles" where they wrongly said "stories" (the number was right).</li>
+      <li>Terre des hommes is counted as a Swiss organisation, at its head office in Lausanne.</li>
+      <li>Clearer map legend: the 24-hour marker pulses as it does on the map. Shorter explanation of the web attacks chart, same facts.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>15 December 2026</h2>
+    <ul class="steps">
+      <li><strong>Labels chosen by an AI model.</strong> Incident, law enforcement, advisory, policy or other are now chosen by gpt-oss-120b on Cloudflare Workers AI, from the title alone, after a test on known titles; keyword rules are the fallback. Articles already collected were labelled again: some moved, for example statistics no longer counted as incidents and police operations counted as law enforcement.</li>
+      <li>"Law enforcement" means action against attackers or fraudsters; lawsuits or fines against an organisation that was attacked are "other". A record number of reports is a statistic, not an incident.</li>
+      <li>New source: <em>Le Temps</em>, Cyber section.</li>
+      <li>New address: swisscyberwat.ch. The former address redirects here; feed entries keep their identifiers.</li>
+      <li>New panel: vulnerabilities confirmed as exploited (CISA KEV catalog).</li>
+      <li>New feed with incidents only: <a href="feed-incidents.xml">feed-incidents.xml</a>.</li>
+      <li>Map: 86 Swiss organisations count at their head office; one matching rule for places across the page.</li>
+      <li>One definition of a story and of an incident everywhere on the page; every figure is counted once, by the collector. Monthly totals are kept for good (counts and averages only), to compare years.</li>
+      <li>The status bar shows when the next update is due; the 90-day view counts stories per week.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>14 December 2026</h2>
+    <ul class="steps">
+      <li><strong>Launch.</strong> Cyber news from Swiss press, federal publications and the Swiss security community, collected every two hours, grouped across outlets and languages, original titles linked to their source. Map of Switzerland, ransomware counts (Ransomware.live), Switzerland's share of web attacks (Cloudflare Radar), Atom feed, about page and public corrections file. Figures before this date are incomplete: feeds only list their latest items.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span><span class="st">●</span> built by <a href="https://lucienpannatier.ch" rel="noopener">Lucien Pannatier</a></span>
+    <span><a href="./">dashboard</a> · <a href="about.html">about</a> · <a href="feed.xml">rss</a> (<a href="feed-incidents.xml">incidents only</a>) · <a href="https://github.com/Bluewal/swiss-cyber-watch" rel="noopener noreferrer">source code</a></span>
+  </div>
+</footer>
+</body>
+</html>

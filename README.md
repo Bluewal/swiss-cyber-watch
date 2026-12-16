@@ -63,6 +63,10 @@ python3 -m http.server -d site 8000     # open http://localhost:8000
 
 Wrangler is pinned in the workflow (`WRANGLER_VERSION`); the checkout action is pinned by commit SHA.
 
+## Changelog
+
+[`site/changelog.html`](site/changelog.html) lists, newest first, every change that affects what readers see or how the figures are counted (method, sources, labels, panels). Add an entry with such a change, in the same pull request. Technical changes stay in the git history only.
+
 ## Adding or fixing a source
 
 First check the feed with the manual workflow *Check a feed* ([`tools/check_feed.py`](tools/check_feed.py)): it reads the URL exactly as the collector would, from a GitHub runner, and reports whether it is readable, how many entries pass the cyber filter and how many are Swiss. Then add an entry to `collector/sources.json`. List several candidate URLs if unsure: the first that returns a valid feed is used. The "Sources and method" panel on the page shows which sources work.
