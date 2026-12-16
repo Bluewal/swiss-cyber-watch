@@ -75,6 +75,9 @@ button, select, input { font: inherit; color: inherit; }
 .steps { margin: 10px 0; padding-left: 22px; }
 .steps li { margin: 6px 0; }
 .steps li::marker { color: var(--blue); }
+/* Changelog: the NEW / CHANGED / FIXED tag stands in for the bullet. */
+.steps.changes { list-style: none; padding-left: 0; }
+.steps.changes .tag { display: inline-block; min-width: 8.5ch; text-align: center; margin-right: 6px; }
 .h2-spaced { margin-top: 18px !important; }
 
 /* Ticker */
