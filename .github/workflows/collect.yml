@@ -112,10 +112,11 @@ jobs:
           rm -rf /tmp/out && cp -r site /tmp/out
           css=$(sha256sum site/style.css | cut -c1-10)
           js=$(sha256sum site/app.js | cut -c1-10)
-          sed -i "s#href=\"style.css\"#href=\"style.css?v=${css}\"#; s#href=\"/style.css\"#href=\"/style.css?v=${css}\"#; s#src=\"app.js\"#src=\"app.js?v=${js}\"#" /tmp/out/index.html /tmp/out/about.html /tmp/out/404.html
+          # Every page of the site, so a new page cannot be forgotten.
+          sed -i "s#href=\"style.css\"#href=\"style.css?v=${css}\"#; s#href=\"/style.css\"#href=\"/style.css?v=${css}\"#; s#src=\"app.js\"#src=\"app.js?v=${js}\"#" /tmp/out/*.html
           # app.js and style.css are cached for good (_headers): every page must link them with the hash.
-          for page in index.html about.html 404.html; do
-            grep -q "style.css?v=${css}" "/tmp/out/$page" || { echo "::error::$page links style.css without its hash"; exit 1; }
+          for page in /tmp/out/*.html; do
+            grep -q "style.css?v=${css}" "$page" || { echo "::error::$page links style.css without its hash"; exit 1; }
           done
           grep -q "app.js?v=${js}" /tmp/out/index.html || { echo "::error::index.html links app.js without its hash"; exit 1; }
           npx --yes "wrangler@${WRANGLER_VERSION}" pages deploy /tmp/out \
