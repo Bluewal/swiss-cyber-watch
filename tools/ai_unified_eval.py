@@ -25,7 +25,8 @@ BATCH = 15
 # Neurons per million tokens (input, output), Workers AI pricing page, 2026-12-16.
 PRICES = {"@cf/openai/gpt-oss-120b": (31818, 68182), "@cf/openai/gpt-oss-20b": (18182, 27273),
           "@cf/mistralai/mistral-small-3.1-24b-instruct": (31876, 50488),
-          "@cf/meta/llama-3.3-70b-instruct-fp8-fast": (26668, 204805), "@cf/qwen/qwen3.8-27b": (40909, 290909)}
+          "@cf/meta/llama-3.3-70b-instruct-fp8-fast": (26668, 204805), "@cf/qwen/qwen3.8-27b": (40909, 290909),
+          "@cf/deepseek-ai/deepseek-v4.1-flash-1214": (27273, 109091)}
 # apertus-v1.5-8b (@cf/swiss-ai): price not published on 2026-12-16; the tokens are reported.
 STOP = ("HTTP 400", "HTTP 401", "HTTP 402", "HTTP 403", "HTTP 404", "HTTP 410")
 
@@ -52,7 +53,7 @@ def ask(model: str, entries: list[dict]) -> tuple[dict[int, dict], dict]:
                             {"role": "user", "content": "\n".join(
                                 f"{n}. " + json.dumps({"headline": e["title"], "teaser": e.get("teaser") or None}, ensure_ascii=False)
                                 for n, e in enumerate(entries))}]}
-    if "gpt-oss" in model or "qwen3" in model:  # reasoning models: low effort is enough and far cheaper
+    if "gpt-oss" in model or "qwen3" in model or "deepseek" in model:  # reasoning: low is enough, far cheaper
         payload["reasoning_effort"] = "low"
     data = ai.post(f"https://api.cloudflare.com/client/v4/accounts/{os.environ['CF_ACCOUNT_ID']}/ai/v1/chat/completions",
                    os.environ["CF_AI_TOKEN"], payload)
