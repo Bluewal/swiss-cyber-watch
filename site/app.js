@@ -553,6 +553,10 @@ function incidentLine(c) {
     ul.append(el("li", {}, link(item.link, item.title), " ",
       el("span", { class: "info", text: `· ${item.source_name} · ${ago(item.published)}` })));
   }
+  // Said openly when the AI model joined articles the keyword grouping had kept apart.
+  if (c.items.some((i) => i.ai_group && c.items.some((o) => o.id === i.ai_group))) {
+    ul.append(el("li", { class: "info", text: "grouped by the AI model, from the titles" }));
+  }
   row.append(ul);
   return row;
 }

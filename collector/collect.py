@@ -1050,9 +1050,120 @@ def apply_corrections(items: list[dict], corrections: dict) -> list[dict]:
             item["category"] = fix["category"]
         if isinstance(fix.get("swiss"), bool):
             item["swiss"] = fix["swiss"]
+        # Incident grouping by hand: "separate" undoes (and prevents) the AI model's merge of this
+        # article's story; "same_as" (another article's URL) merges the two stories.
+        if fix.get("separate") is True:
+            item["ai_group"] = ""
+        if isinstance(fix.get("same_as"), str) and fix["same_as"] != item["link"]:
+            item["same_as"] = fix["same_as"]
         item["corrected"] = True
         out.append(item)
     return out
+
+
+# ---------------------------------------------------------------------------
+# Incident stories the keyword grouping missed (AI model, collector/ai.py)
+# ---------------------------------------------------------------------------
+
+AI_GROUP_DAYS = 4       # same window as the keyword grouping
+AI_GROUP_MAX_ASKS = 10  # questions per run, newest stories first; the rest waits for the next run
+
+
+def stories_by_cluster(items: list[dict]) -> dict[str, list[dict]]:
+    out: dict[str, list[dict]] = {}
+    for item in items:
+        out.setdefault(item["cluster"], []).append(item)
+    return out
+
+
+def story_places(story: list[dict]) -> set[str]:
+    return {p for i in story for p in i.get("places") or []}
+
+
+def places_differ(a: list[dict], b: list[dict]) -> bool:
+    """Both stories name places and none in common: never the same incident."""
+    pa, pb = story_places(a), story_places(b)
+    return bool(pa and pb and not pa & pb)
+
+
+def story_lines(story: list[dict], n: int = 2) -> str:
+    titles = list(dict.fromkeys(i["title"] for i in sorted(story, key=lambda i: i["published"], reverse=True)))
+    return " / ".join(titles[:n])
+
+
+def ai_group(items: list[dict], now: dt.datetime, poster=None) -> dict:
+    """Ask the AI model, once per Swiss incident story, whether it is the same incident as one of the
+    incident stories of the AI_GROUP_DAYS before it. The answer is stored on each article of the story
+    (ai_group: the id of an article of the other story, or "" for none) and applied by apply_groups()
+    on every run, rebuilds included. Returns the status for meta.json."""
+    account, token = os.environ.get("CLOUDFLARE_ACCOUNT_ID"), os.environ.get("CF_AI_TOKEN")
+    status = {"model": ai.MODEL, "ok": None, "error": "not configured", "asked": 0, "merged": 0}
+    if not account or not token:
+        return status
+    status.update(ok=True, error=None)
+    window = dt.timedelta(days=AI_GROUP_DAYS)
+    stories = [s for s in stories_by_cluster(items).values()
+               if any(i["swiss"] and i["category"] == "incident" for i in s)
+               and now - max(parse_iso(i["published"]) for i in s) <= window]
+    stories.sort(key=lambda s: min(i["published"] for i in s), reverse=True)
+    for story in stories:
+        if all("ai_group" in i for i in story):
+            continue
+        if status["asked"] >= AI_GROUP_MAX_ASKS:
+            break
+        start = min(parse_iso(i["published"]) for i in story)
+        # Earlier incident stories only (each pair is asked once, from its newer story), within the window.
+        candidates = [o for o in stories if o is not story
+                      and min(parse_iso(i["published"]) for i in o) <= start
+                      and start - max(parse_iso(i["published"]) for i in o) <= window
+                      and not places_differ(story, o)]
+        target = None
+        if candidates:
+            index, error = ai.same_incident(story_lines(story, 1), [story_lines(o) for o in candidates],
+                                            account, token, poster or ai.post)
+            if error:
+                status.update(ok=False, error=error)
+                break
+            status["asked"] += 1
+            if index is not None:
+                target = candidates[index]
+                status["merged"] += 1
+                # In the run log, so every merge can be checked (and undone in corrections.json).
+                print(f"[ai group] same incident: {story_lines(story, 1)!r} -> {story_lines(target, 1)!r}", file=sys.stderr)
+        anchor = min(target, key=lambda i: (i["published"], i["id"]))["id"] if target else ""
+        for item in story:
+            item.setdefault("ai_group", anchor)
+    return status
+
+
+def apply_groups(items: list[dict]) -> None:
+    """Merge the stories the AI model (ai_group) or a correction (same_as) found to be the same incident.
+    A merge of stories that name different places is refused, whoever asked for it except a correction."""
+    by_id = {i["id"]: i for i in items}
+    by_link = {i["link"]: i for i in items}
+    parent: dict[str, str] = {}
+
+    def find(x):
+        while parent.get(x, x) != x:
+            x = parent[x]
+        return x
+
+    stories = stories_by_cluster(items)
+    for item in items:
+        other = by_link.get(item.get("same_as")) if item.get("same_as") else None
+        by_hand = other is not None
+        if not other and item.get("ai_group"):
+            other = by_id.get(item["ai_group"])
+        if not other:
+            continue
+        a, b = find(item["cluster"]), find(other["cluster"])
+        if a == b or (not by_hand and places_differ(stories[item["cluster"]], stories[other["cluster"]])):
+            continue
+        # The older story keeps its id: feed entries and links to it stay valid.
+        older, newer = sorted((a, b), key=lambda c: min(i["published"] for i in stories[c]))
+        parent[newer] = older
+    for item in items:
+        item["cluster"] = find(item["cluster"])
 
 
 def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, offline: bool = False) -> int:
@@ -1172,6 +1283,13 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     patterns = place_patterns(places_cfg)
     for item in items:  # recomputed on every run, so a change to places.json applies to stored items too
         item["places"] = places_in(item["title"], patterns)
+    # Incident stories the keyword grouping missed: asked once (timed runs only), applied on every run.
+    group_status = previous_meta.get("ai_group") if offline else ai_group(items, now)
+    if not offline and group_status:
+        print(f"[{'ok ' if group_status['ok'] is not False else 'ERR'}] ai group: {group_status['asked']} asked, "
+              f"{group_status['merged']} merged" + (f" - {group_status['error']}" if group_status["error"] else ""),
+              file=sys.stderr)
+    apply_groups(items)
     stats = build_stats(items, now)
     stats["ransomware"] = ransomware
     # Feeds only list their latest items, so days before the first run are incomplete.
@@ -1218,6 +1336,8 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
         meta["ai"] = ai_status
     if swiss_status:
         meta["ai_swiss"] = swiss_status
+    if group_status:
+        meta["ai_group"] = group_status
     write_json(data_dir / "meta.json", meta)
     for name in FEEDS:
         (data_dir.parent / name).write_text(build_atom(items, name), encoding="utf-8")
@@ -1246,6 +1366,9 @@ def health_problems(meta: dict, radar: dict | None, now: dt.datetime) -> list[st
     model = meta.get("ai_swiss") or {}
     if model.get("ok") is False:
         problems.append(f"AI Swiss check failed ({model.get('error')}): rules only")
+    model = meta.get("ai_group") or {}
+    if model.get("ok") is False:
+        problems.append(f"AI incident grouping failed ({model.get('error')}): keyword grouping only")
     days = sorted((radar or {}).get("daily") or {})
     if days:
         age = (now.date() - dt.date.fromisoformat(days[-1])).days
