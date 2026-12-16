@@ -272,12 +272,5 @@
   "error": null,
   "labelled": 0,
   "fallback": false
- },
- "ai_group": {
-  "model": "@cf/openai/gpt-oss-120b",
-  "ok": true,
-  "error": null,
-  "asked": 0,
-  "merged": 0
  }
 }
