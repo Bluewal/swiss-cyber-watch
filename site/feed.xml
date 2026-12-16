@@ -5,8 +5,16 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-16T16:38:57Z</updated>
+  <updated>2026-12-16T17:30:51Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:4c5e0cc74411dcf0</id>
+    <title>«Ne perdez pas une seconde»: face aux cybercriminels, les entreprises suisses doivent agir de toute urgence</title>
+    <link rel="alternate" href="https://www.letemps.ch/cyber/intelligence-artificielle/ne-perdez-pas-une-seconde-face-aux-cybercriminels-les-entreprises-suisses-doivent-agir-de-toute-urgence"/>
+    <updated>2026-12-16T17:30:51Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · Le Temps (Cyber)</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:e4f3cae6e599bde7</id>
     <title>Axpo victime d’une cyberattaque</title>

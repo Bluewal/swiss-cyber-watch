@@ -1,5 +1,21 @@
 [
  {
+  "id": "4c5e0cc74411dcf0",
+  "title": "«Ne perdez pas une seconde»: face aux cybercriminels, les entreprises suisses doivent agir de toute urgence",
+  "link": "https://www.letemps.ch/cyber/intelligence-artificielle/ne-perdez-pas-une-seconde-face-aux-cybercriminels-les-entreprises-suisses-doivent-agir-de-toute-urgence",
+  "source": "letemps-cyber",
+  "source_name": "Le Temps (Cyber)",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-16T17:30:51Z",
+  "category": "advisory",
+  "swiss": true,
+  "ai_category": "advisory",
+  "first_seen": "2026-12-16T17:47:45Z",
+  "cluster": "4c5e0cc74411dcf0",
+  "places": []
+ },
+ {
   "id": "725ad18c5bfd8826",
   "title": "cyberattaque ia",
   "link": "https://www.lenouvelliste.ch/suisse/les-agents-dia-aggravent-la-cybermenace-en-suisse-1525830",
@@ -336,7 +352,8 @@
   "cluster": "6f4fce817f17fab4",
   "places": [],
   "ai_group": "6f4fce817f17fab4",
-  "ai_target": "tl"
+  "ai_target": "tl",
+  "ai_swiss": "no"
  },
  {
   "id": "6f4fce817f17fab4",
