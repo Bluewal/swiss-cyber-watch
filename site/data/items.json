@@ -1,5 +1,23 @@
 [
  {
+  "id": "00e67c4e5efc4c12",
+  "title": "Hacking-Welle trifft Tausende Hotels: Das musst du jetzt wissen",
+  "link": "https://www.20min.ch/story/scam-versuche-hacking-welle-trifft-tausende-hotels-das-musst-du-jetzt-wissen-103686546",
+  "source": "20min-de",
+  "source_name": "20 Minuten",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-16T18:51:59Z",
+  "category": "incident",
+  "swiss": false,
+  "ai_category": "incident",
+  "ai_swiss": "unsure",
+  "ai_target": "Dolder Grand",
+  "first_seen": "2026-12-16T19:21:11Z",
+  "cluster": "00e67c4e5efc4c12",
+  "places": []
+ },
+ {
   "id": "4c5e0cc74411dcf0",
   "title": "«Ne perdez pas une seconde»: face aux cybercriminels, les entreprises suisses doivent agir de toute urgence",
   "link": "https://www.letemps.ch/cyber/intelligence-artificielle/ne-perdez-pas-une-seconde-face-aux-cybercriminels-les-entreprises-suisses-doivent-agir-de-toute-urgence",
