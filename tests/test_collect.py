@@ -237,11 +237,15 @@ class PipelineTests(unittest.TestCase):
         self.assertNotEqual(by_id["r1"], by_id["r3"])
 
     def test_lead_prefers_french_then_english(self):
-        def it(lang, hours):
-            return {"title": lang, "lang": lang, "published": collect.iso(NOW - dt.timedelta(hours=hours))}
+        def it(lang, hours, category="other"):
+            return {"title": lang, "lang": lang, "category": category,
+                    "published": collect.iso(NOW - dt.timedelta(hours=hours))}
         self.assertEqual(collect.lead_item([it("de", 1), it("fr", 5)])["lang"], "fr")
         self.assertEqual(collect.lead_item([it("de", 1), it("en", 5)])["lang"], "en")
         self.assertEqual(collect.lead_item([it("de", 1), it("de", 5)])["title"], "de")
+        # A story with an incident report is an incident, even when a comment in French came later.
+        lead = collect.lead_item([it("fr", 1, "other"), it("de", 5, "incident")])
+        self.assertEqual((lead["lang"], lead["category"]), ("de", "incident"))
 
     def test_summary_places_and_map(self):
         cfg = json.loads((collect.ROOT / "site" / "data" / "places.json").read_text(encoding="utf-8"))
