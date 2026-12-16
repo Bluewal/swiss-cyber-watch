@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       test:
-        description: "labels: compare models on the categories; groups: would the model merge stories the rules keep apart? swiss: would it find Swiss articles the rules miss?"
+        description: "labels: compare models on the categories; groups: would the model merge stories the rules keep apart? swiss: would it find Swiss articles the rules miss? unified: one question per article (category, Swiss, organisation, place, with the feed teaser) against the site"
         type: choice
-        options: [labels, groups, swiss]
+        options: [labels, groups, swiss, unified]
         default: labels
       models:
         description: Workers AI models, comma-separated (labels and swiss tests)
@@ -39,6 +39,7 @@ jobs:
           case "$TEST" in
             groups) python3 tools/ai_group_eval.py ;;
             swiss) python3 tools/ai_swiss_eval.py ;;
+            unified) python3 tools/ai_unified_eval.py ;;
             *) python3 tools/ai_eval.py ;;
           esac
           cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
