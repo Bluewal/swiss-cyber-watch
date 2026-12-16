@@ -208,6 +208,7 @@ main { padding-bottom: 40px; }
 @keyframes pop { from { opacity: 0; transform: scale(.2); } }
 .map .city { fill: var(--blue); filter: drop-shadow(0 0 4px rgba(90, 162, 255, .8)); }
 .map .city.inc { fill: var(--crit); filter: drop-shadow(0 0 5px rgba(240, 86, 58, .8)); }
+.inc-card .inc-new { color: var(--crit); margin-right: 6px; }
 .map .ring { fill: none; stroke: var(--crit); stroke-width: 1.2; opacity: .7; }
 /* Sonar ping: only places with a story in the last 24 hours. */
 .map .ping { fill: none; stroke: var(--blue); stroke-width: 1.4; opacity: 0; transform-box: fill-box; transform-origin: center; animation: sonar 3.5s ease-out infinite; }

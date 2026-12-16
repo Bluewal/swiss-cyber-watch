@@ -832,10 +832,11 @@ def period_figures(items: list[dict], patterns, now: dt.datetime, days: int) -> 
     def newest(group):
         return max(i["published"] for i in group)
 
-    # Incident stories, biggest first (most outlets), then the most recent first.
+    # Incident stories, the most recently reported first (a new article puts a story back on top),
+    # then the most covered: a watch is read for what is new; the card shows how many outlets.
     incidents = sorted((cid for cid, g in groups.items() if lead_item(g)["category"] == "incident"),
-                       key=lambda cid: (-len({i["source_name"] for i in groups[cid]}),
-                                        -parse_iso(newest(groups[cid])).timestamp()))
+                       key=lambda cid: (-parse_iso(newest(groups[cid])).timestamp(),
+                                        -len({i["source_name"] for i in groups[cid]})))
     places = {}
     for cid, group in groups.items():
         # A story is in every place one of its articles names.
