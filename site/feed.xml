@@ -69,7 +69,7 @@
     <link rel="alternate" href="https://www.20min.ch/story/online-bestellung-brack-will-1000-fr-von-rentner-er-nennt-sich-betrugsopfer-103685218"/>
     <updated>2026-12-14T13:27:20Z</updated>
     <category term="other"/>
-    <summary>Other · 20 Minuten</summary>
+    <summary>Other · 20 Minuten, SRF News · 2 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:87c5429624186df0</id>
@@ -118,6 +118,14 @@
     <updated>2026-12-14T09:38:02Z</updated>
     <category term="incident"/>
     <summary>Incident · Inside IT</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:614b6cba1b8a91f7</id>
+    <title>Post, Schoggi oder Tiefkühler: So greifen uns Hacker an</title>
+    <link rel="alternate" href="https://www.20min.ch/story/hackerangriffe-2026-in-der-schweiz-alle-faelle-im-ueberblick-103680965"/>
+    <updated>2026-12-12T14:27:31Z</updated>
+    <category term="other"/>
+    <summary>Other · 20 Minuten</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:5eda45e681719b53</id>
@@ -226,10 +234,10 @@
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:6dc0bc54d8af8a19</id>
     <title>Gefälschte Amavita-E-Mails locken mit Rabatt auf Erste-Hilfe-Sets</title>
-    <link rel="alternate" href="https://www.netzwoche.ch/news/2026-12-10/gefaelschte-amavita-e-mails-locken-mit-rabatt-auf-erste-hilfe-sets"/>
-    <updated>2026-12-10T14:49:07Z</updated>
+    <link rel="alternate" href="https://www.swisscybersecurity.net/news/2026-12-10/gefaelschte-amavita-e-mails-locken-mit-rabatt-auf-erste-hilfe-sets"/>
+    <updated>2026-12-10T15:47:54Z</updated>
     <category term="advisory"/>
-    <summary>Advisory · Netzwoche</summary>
+    <summary>Advisory · Swisscybersecurity.net, Netzwoche · 2 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:eef7ac5e27b895bf</id>
