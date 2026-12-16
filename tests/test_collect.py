@@ -592,6 +592,24 @@ class AITests(unittest.TestCase):
         self.assertEqual(status["labelled"], 20)
         self.assertEqual(sum(1 for i in items if i.get("ai_category") == "law"), 20)
 
+    def test_retired_model_hands_over_to_fallback(self):
+        seen = []
+        labels = fake_model("law")
+        def poster(url, token, payload):
+            seen.append(payload["model"])
+            if payload["model"] == collect.ai.MODELS[0]:
+                raise collect.ai.ModelGone("HTTP 410")
+            return labels(url, token, payload)
+        items = [{"title": f"t{n}", "published": "2026-12-16T00:00:00Z"} for n in range(25)]
+        with mock.patch.dict(os.environ, self.ENV):
+            status = collect.ai.label(items, poster)
+            swiss = collect.ai.swiss([{"title": "x", "published": "2026-12-16T00:00:00Z", "kind": "press"}], poster)
+        self.assertEqual((status["ok"], status["labelled"], status["fallback"]), (True, 25, True))
+        self.assertEqual(status["model"], collect.ai.MODELS[1])
+        self.assertTrue(all(i["ai_category"] == "law" for i in items))
+        self.assertFalse(swiss["ok"], "the Swiss question never uses the fallback")
+        self.assertIn("fallback", " ".join(collect.health_problems({"ai": status}, None, NOW)))
+
     def test_swiss_can_only_add(self):
         rules = RULES
         press = {"kind": "press", "local": False}

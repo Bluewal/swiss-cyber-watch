@@ -16,7 +16,12 @@ import re
 import urllib.error
 import urllib.request
 
-MODEL = "@cf/openai/gpt-oss-120b"
+# Main model, then the fallback used when Cloudflare retires the main one or no longer serves it
+# (HTTP 400, 404 or 410: it retired Qwen3, Kimi K2.6 and Nemotron 3 on 2026-11-20). Both chosen with
+# tools/ai_eval.py; neither had a retirement date on 2026-12-16. Llama 4 Scout does no reasoning (fast,
+# cheap) but labelled two precautionary or civil cases as incidents in the test: good enough as a stand-in.
+MODELS = ("@cf/openai/gpt-oss-120b", "@cf/meta/llama-4-scout-17b-16e-instruct")
+MODEL = MODELS[0]
 CATEGORIES = ("incident", "law", "advisory", "policy", "other")
 BATCH = 20
 MAX_PER_RUN = 60   # newest first; the rest waits for the next run (keeps each run within the free quota)
@@ -54,6 +59,10 @@ class AIError(Exception):
     pass
 
 
+class ModelGone(AIError):
+    """The model is retired, unknown or no longer served: try the next one."""
+
+
 def post(url: str, token: str, payload: dict) -> dict:
     request = urllib.request.Request(url, data=json.dumps(payload).encode(), method="POST", headers={
         "Authorization": f"Bearer {token}", "Content-Type": "application/json"})
@@ -61,7 +70,7 @@ def post(url: str, token: str, payload: dict) -> dict:
         with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
             return json.loads(response.read())
     except urllib.error.HTTPError as exc:
-        raise AIError(f"HTTP {exc.code}") from None
+        raise (ModelGone if exc.code in (400, 404, 410) else AIError)(f"HTTP {exc.code}") from None
     except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
         raise AIError(type(exc).__name__) from None
 
@@ -87,16 +96,18 @@ def parse(text: str, count: int, key: str = "labels", field: str = "category",
 
 
 def ask(titles: list[str], account: str, token: str, poster, prompt: str, key: str, field: str,
-        allowed: tuple) -> tuple[list[str | None], str | None]:
-    """One answer per title (None where there is no usable answer), and the error that stopped
-    the calls, if any: the batches answered before it are kept."""
+        allowed: tuple, models: tuple = MODELS) -> tuple[list[str | None], str | None, str]:
+    """One answer per title (None where there is no usable answer), the error that stopped the calls
+    if any (the batches answered before it are kept), and the model that answered. A model that is
+    gone hands over to the next one in `models` for the rest of the run."""
     url = f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/v1/chat/completions"
     out: list[str | None] = [None] * len(titles)
+    models = list(models)
     for start in range(0, len(titles), BATCH):
         chunk = titles[start:start + BATCH]
         try:
             data = poster(url, token, {
-                "model": MODEL,
+                "model": models[0],
                 "temperature": 0,
                 "max_tokens": 8000,
                 "reasoning_effort": "low",
@@ -105,16 +116,27 @@ def ask(titles: list[str], account: str, token: str, poster, prompt: str, key: s
                                                                   for n, t in enumerate(chunk))}],
             })
             text = data["choices"][0]["message"].get("content") or ""
+        except ModelGone as exc:
+            if len(models) == 1:
+                return out, f"{models[0]}: {exc}", models[0]
+            models.pop(0)
+            return _resume(out, start, titles, account, token, poster, prompt, key, field, allowed, models)
         except AIError as exc:
-            return out, str(exc)
+            return out, str(exc), models[0]
         except (KeyError, IndexError, TypeError, AttributeError):
-            return out, "unexpected answer"
+            return out, "unexpected answer", models[0]
         for n, value in parse(text, len(chunk), key, field, allowed).items():
             out[start + n] = value
-    return out, None
+    return out, None, models[0]
 
 
-def classify(titles: list[str], account: str, token: str, poster=post) -> tuple[list[str | None], str | None]:
+def _resume(out, start, titles, account, token, poster, prompt, key, field, allowed, models):
+    """Carry on from batch `start` with the next model, keeping what was already answered."""
+    rest, error, used = ask(titles[start:], account, token, poster, prompt, key, field, allowed, tuple(models))
+    return out[:start] + rest, error, used
+
+
+def classify(titles: list[str], account: str, token: str, poster=post) -> tuple[list[str | None], str | None, str]:
     """One category per title; see ask()."""
     return ask(titles, account, token, poster, PROMPT, "labels", "category", CATEGORIES)
 
@@ -129,7 +151,7 @@ def label(items: list[dict], poster=None) -> dict:
     pending = pending[:MAX_PER_RUN]
     if not pending:
         return {"model": MODEL, "ok": True, "error": None, "labelled": 0}
-    answers, error = classify([i["title"] for i in pending], account, token, poster or post)
+    answers, error, used = classify([i["title"] for i in pending], account, token, poster or post)
     labelled = 0
     for item, category in zip(pending, answers):
         if category:
@@ -137,7 +159,7 @@ def label(items: list[dict], poster=None) -> dict:
             labelled += 1
     if not error and labelled < len(pending):
         error = f"{len(pending) - labelled} unusable answers"
-    return {"model": MODEL, "ok": error is None, "error": error, "labelled": labelled}
+    return {"model": used, "ok": error is None, "error": error, "labelled": labelled, "fallback": used != MODEL}
 
 
 def swiss(items: list[dict], poster=None) -> dict:
@@ -150,8 +172,9 @@ def swiss(items: list[dict], poster=None) -> dict:
                      key=lambda i: i["published"], reverse=True)[:MAX_PER_RUN]
     if not pending:
         return {"model": MODEL, "ok": True, "error": None, "asked": 0, "swiss": 0}
-    answers, error = ask([i["title"] for i in pending], account, token, poster or post,
-                         SWISS_PROMPT, "answers", "swiss", SWISS_ANSWERS)
+    # Main model only: the fallback was not tested on this question, and the rules alone are a safe default.
+    answers, error, _ = ask([i["title"] for i in pending], account, token, poster or post,
+                            SWISS_PROMPT, "answers", "swiss", SWISS_ANSWERS, models=MODELS[:1])
     asked = 0
     for item, answer in zip(pending, answers):
         if answer:

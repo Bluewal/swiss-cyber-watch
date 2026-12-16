@@ -1191,6 +1191,9 @@ def health_problems(meta: dict, radar: dict | None, now: dt.datetime) -> list[st
     model = meta.get("ai") or {}
     if model.get("ok") is False:
         problems.append(f"AI labels failed ({model.get('error')}): keyword rules used instead")
+    if model.get("fallback"):
+        problems.append(f"AI main model unavailable, fallback {model.get('model')} used: choose a new main "
+                        "model with the AI shadow test")
     model = meta.get("ai_swiss") or {}
     if model.get("ok") is False:
         problems.append(f"AI Swiss check failed ({model.get('error')}): rules only")
