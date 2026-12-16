@@ -831,6 +831,51 @@ class TargetTests(unittest.TestCase):
         self.assertFalse(collect.in_title("Swisscom", "Cyberangriff trifft Galliker"))
 
 
+class FollowUpTests(unittest.TestCase):
+    def item(self, id_, title, published, org, category="incident"):
+        return {"id": id_, "title": title, "link": f"https://e.ch/{id_}", "published": published, "cluster": id_,
+                "category": category, "swiss": True, "places": [], "ai_target": org, "source_name": "S",
+                "kind": "press", "lang": "de", "first_seen": published}
+
+    def test_follow_up_joins_the_incident_and_is_not_a_new_one(self):
+        attack = self.item("a", "Cyberangriff trifft Abacus", "2026-12-10T08:00:00Z", "Abacus")
+        later = self.item("b", "Abacus schliesst Untersuchung zum Cyberangriff", "2027-01-05T08:00:00Z", "Abacus Research")
+        other = self.item("c", "Cyberangriff trifft Galliker", "2027-01-05T09:00:00Z", "Galliker")
+        items = [later, other, attack]
+        collect.apply_follow_ups(items)
+        self.assertEqual(later["cluster"], "a", "same organisation, 26 days later: a follow-up")
+        self.assertEqual(other["cluster"], "c")
+        now = dt.datetime(2027, 1, 6, tzinfo=dt.timezone.utc)
+        fig = collect.period_figures(items, [], now, 7)
+        self.assertEqual(fig["incidents"], 1, "only Galliker is new in these 7 days")
+        self.assertEqual(sorted(fig["incident_stories"]), ["a", "c"], "Abacus still listed, as an update")
+        self.assertEqual(fig["incident_started"]["a"], "2026-12-10T08:00:00Z")
+
+    def test_no_join_after_90_days_or_when_separated(self):
+        old = self.item("a", "Cyberangriff trifft Abacus", "2026-09-01T08:00:00Z", "Abacus")
+        new = self.item("b", "Erneut Cyberangriff auf Abacus", "2026-12-10T08:00:00Z", "Abacus")
+        collect.apply_follow_ups([new, old])
+        self.assertEqual(new["cluster"], "b", "100 days apart: another incident")
+        a = self.item("c", "Cyberangriff trifft Galliker", "2026-12-01T08:00:00Z", "Galliker")
+        b = self.item("d", "Galliker erneut angegriffen", "2026-12-20T08:00:00Z", "Galliker")
+        fixed = collect.apply_corrections([b, a], {"items": {"https://e.ch/d": {"separate": True}}})
+        collect.apply_follow_ups(fixed)
+        self.assertEqual(b["cluster"], "d", "a correction keeps it apart")
+
+    def test_org_names(self):
+        self.assertTrue(collect.same_org(collect.org_key("Abacus"), collect.org_key("Abacus-Systeme")))
+        self.assertTrue(collect.same_org(collect.org_key("Swica"), collect.org_key("SWICA AG")))
+        self.assertFalse(collect.same_org(collect.org_key("Swiss Re"), collect.org_key("Swiss Life")))
+        self.assertFalse(collect.same_org(collect.org_key(""), collect.org_key("Abacus")))
+        self.assertEqual(collect.org_key("Stadt Zürich"), frozenset({"zurich"}))
+
+    def test_place_names_alone_never_join(self):
+        a = self.item("a", "Cyberangriff auf die Stadt Zürich", "2026-12-01T08:00:00Z", "Stadt Zürich")
+        b = self.item("b", "Zurich Versicherung meldet Datenleck", "2026-12-20T08:00:00Z", "Zurich")
+        collect.apply_follow_ups([b, a], collect.place_words({"places": [{"name": "Zurich", "words": ["zurich", "zuercher"]}]}))
+        self.assertEqual(b["cluster"], "b")
+
+
 class KVSyncTests(unittest.TestCase):
     def fake(self, stored=None):
         store = dict(stored or {})

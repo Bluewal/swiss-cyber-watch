@@ -835,6 +835,15 @@ def places_in(title: str, patterns) -> list[str]:
     return [place["name"] for place, rx in patterns if rx.search(text)]
 
 
+def story_starts(items: list[dict]) -> dict[str, str]:
+    """When each story was first reported: its earliest Swiss-related article, whatever the period."""
+    starts: dict[str, str] = {}
+    for item in items:
+        if item["swiss"] and (item["cluster"] not in starts or item["published"] < starts[item["cluster"]]):
+            starts[item["cluster"]] = item["published"]
+    return starts
+
+
 def period_figures(items: list[dict], patterns, now: dt.datetime, days: int) -> dict:
     """Every figure the dashboard shows for a period, counted once, here.
 
@@ -842,6 +851,7 @@ def period_figures(items: list[dict], patterns, now: dt.datetime, days: int) -> 
     (lead_item). The page and the lucienpannatier.ch section only display these numbers."""
     since = now - dt.timedelta(days=days)
     recent = [i for i in items if parse_iso(i["published"]) >= since]
+    starts = story_starts(items)
     groups: dict[str, list[dict]] = {}
     for item in recent:
         if item["swiss"]:
@@ -869,9 +879,13 @@ def period_figures(items: list[dict], patterns, now: dt.datetime, days: int) -> 
                 row["incidents"] += 1
             if newest(group) > row["newest"]:
                 row["last"], row["newest"] = cid, newest(group)
+    # The key figure counts incidents first reported in the period; the list also shows the follow-ups
+    # of earlier incidents (started before the period, or on an earlier day), marked as updates.
+    new_incidents = [cid for cid in incidents if parse_iso(starts[cid]) >= since]
     return {
         "stories": len(groups),
-        "incidents": len(incidents),
+        "incidents": len(new_incidents),
+        "incident_started": {cid: starts[cid] for cid in incidents},
         "official": len({i["cluster"] for i in recent if i["kind"] == "official"}),
         "incident_stories": incidents,
         "places": sorted(places.values(), key=lambda r: (-r["stories"], r["name"])),
@@ -1057,6 +1071,7 @@ def apply_corrections(items: list[dict], corrections: dict) -> list[dict]:
             item["ai_target"] = fix["organisation"].strip()
         if fix.get("separate") is True:
             item["ai_group"] = ""
+            item["separate"] = True
         if isinstance(fix.get("same_as"), str) and fix["same_as"] != item["link"]:
             item["same_as"] = fix["same_as"]
         item["corrected"] = True
@@ -1202,6 +1217,62 @@ def apply_groups(items: list[dict]) -> None:
         item["cluster"] = find(item["cluster"])
 
 
+# ---------------------------------------------------------------------------
+# One incident = one organisation hit
+# ---------------------------------------------------------------------------
+
+FOLLOW_UP_DAYS = 90  # a later incident article on the same organisation is a follow-up of the incident
+ORG_STOP = {"ag", "sa", "gmbh", "sarl", "ltd", "the", "la", "le", "les", "l", "der", "die", "das", "de", "du", "des",
+            # generic words: "Stadt Zürich" is the city, not the insurer "Zurich"
+            "swiss", "schweiz", "suisse", "schweizer", "kanton", "canton", "stadt", "ville", "gemeinde", "commune",
+            "city", "town", "spital", "hopital", "schule", "ecole", "primarschule"}
+
+
+def org_key(name: str) -> frozenset:
+    """The words of an organisation's name, accents and case aside, without legal forms and articles:
+    "Abacus Research AG" -> {abacus, research}."""
+    return frozenset(w for w in re.split(r"[^a-z0-9+]+", fold(name)) if len(w) >= 2 and w not in ORG_STOP)
+
+
+def same_org(a: frozenset, b: frozenset) -> bool:
+    """One name is the other, or contained in it: "Abacus" and "Abacus Research", "Abacus-Systeme"."""
+    return bool(a and b) and (a <= b or b <= a)
+
+
+def place_words(places_cfg: dict) -> frozenset:
+    """Single words that name a place (places.json): a name made of them alone ("Zurich", "Stadt Bern")
+    is too ambiguous to tie two incidents together."""
+    return frozenset(w for p in places_cfg.get("places", []) for phrase in [p["name"], *p["words"]]
+                     for w in [fold(phrase).rstrip("*")] if " " not in w)
+
+
+def apply_follow_ups(items: list[dict], ambiguous: frozenset = frozenset()) -> None:
+    """Join each Swiss incident story to an earlier one about the same organisation (ai_target), when it
+    started within FOLLOW_UP_DAYS of it: "Abacus closes its investigation" weeks after the attack is a
+    follow-up of the Abacus incident, not a new incident. The keyword grouping only joins articles 4 days
+    apart. A story with a correction "separate" keeps apart."""
+    stories = stories_by_cluster(items)
+    incidents = []
+    for cid, story in stories.items():
+        if not any(i["swiss"] and i["category"] == "incident" for i in story) or any(i.get("separate") for i in story):
+            continue
+        keys = {k for k in (org_key(i["ai_target"]) for i in story if i.get("ai_target")) if k and not k <= ambiguous}
+        if keys:
+            incidents.append((min(i["published"] for i in story), cid, keys))
+    incidents.sort()
+    root: dict[str, str] = {}
+    window = dt.timedelta(days=FOLLOW_UP_DAYS)
+    for n, (start, cid, keys) in enumerate(incidents):
+        for earlier_start, earlier, earlier_keys in reversed(incidents[:n]):
+            if parse_iso(start) - parse_iso(earlier_start) > window:
+                break
+            if any(same_org(a, b) for a in keys for b in earlier_keys):
+                root[cid] = root.get(earlier, earlier)
+                break
+    for item in items:
+        item["cluster"] = root.get(item["cluster"], item["cluster"])
+
+
 def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, offline: bool = False) -> int:
     """Collect, then rebuild every data file. offline=True (after a code change) rebuilds them from
     the stored data with the current code, without a single request: as if the last collection had
@@ -1332,6 +1403,7 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
               f"{group_status['merged']} merged" + (f" - {group_status['error']}" if group_status["error"] else ""),
               file=sys.stderr)
     apply_groups(items)
+    apply_follow_ups(items, place_words(places_cfg))
     stats = build_stats(items, now)
     stats["ransomware"] = ransomware
     # Feeds only list their latest items, so days before the first run are incomplete.
