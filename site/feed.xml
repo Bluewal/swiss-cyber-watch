@@ -5,8 +5,16 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-16T17:30:51Z</updated>
+  <updated>2026-12-16T20:25:22Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:6df2a728c52fac57</id>
+    <title>Hacker-Angriffe – Cyber-Chef des Bundes warnt vor automatisierten KI-Attacken</title>
+    <link rel="alternate" href="https://www.srf.ch/news/wirtschaft/hacker-angriffe-cyber-chef-des-bundes-warnt-vor-automatisierten-ki-attacken"/>
+    <updated>2026-12-16T20:25:22Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · SRF News</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:4c5e0cc74411dcf0</id>
     <title>«Ne perdez pas une seconde»: face aux cybercriminels, les entreprises suisses doivent agir de toute urgence</title>

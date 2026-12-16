@@ -1,5 +1,23 @@
 [
  {
+  "id": "6df2a728c52fac57",
+  "title": "Hacker-Angriffe – Cyber-Chef des Bundes warnt vor automatisierten KI-Attacken",
+  "link": "https://www.srf.ch/news/wirtschaft/hacker-angriffe-cyber-chef-des-bundes-warnt-vor-automatisierten-ki-attacken",
+  "source": "srf",
+  "source_name": "SRF News",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-16T20:25:22Z",
+  "category": "advisory",
+  "swiss": true,
+  "ai_category": "advisory",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-16T20:47:44Z",
+  "cluster": "6df2a728c52fac57",
+  "places": []
+ },
+ {
   "id": "00e67c4e5efc4c12",
   "title": "Hacking-Welle trifft Tausende Hotels: Das musst du jetzt wissen",
   "link": "https://www.20min.ch/story/scam-versuche-hacking-welle-trifft-tausende-hotels-das-musst-du-jetzt-wissen-103686546",
