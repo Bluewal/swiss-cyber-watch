@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       test:
-        description: "unified: the question asked of each article (category, Swiss, organisation, place, same organisation as an earlier incident, with the feed teaser) against the site"
+        description: "gateway-auth: can the AI Gateway token alone (CF_AIG_TOKEN) reach the model? unified: the question asked of each article (category, Swiss, organisation, place, same organisation as an earlier incident, with the feed teaser) against the site"
         type: choice
-        options: [unified]
+        options: [unified, gateway-auth]
         default: unified
       models:
         description: Workers AI models, comma-separated (unified test; empty = the collector's main and fallback models)
@@ -28,6 +28,7 @@ jobs:
         env:
           CF_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+          CF_AIG_TOKEN: ${{ secrets.CF_AIG_TOKEN }}
           MODELS: ${{ inputs.models }}
           # Through the AI Gateway "default" (created on the first request; its spending limit applies).
           CF_AIG_GATEWAY: default
@@ -39,6 +40,7 @@ jobs:
             echo "::error::CF_AI_TOKEN secret or CLOUDFLARE_ACCOUNT_ID variable missing."; exit 1
           fi
           case "$TEST" in
+            gateway-auth) python3 tools/ai_gateway_probe.py ;;
             *) python3 tools/ai_unified_eval.py ;;
           esac
           cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
