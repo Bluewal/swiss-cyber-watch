@@ -557,7 +557,7 @@ function incidentLine(c) {
     el("summary", {},
       el("span", { class: "dot", "aria-hidden": "true" }),
       el("span", { class: "t" }, link(c.latest.link, c.latest.title)),
-      el("span", { class: "m" }, org ? el("strong", { class: "org", text: org }) : null, org ? ` · ${rest}` : rest)));
+      el("span", { class: "m" }, org ? el("strong", { class: "org", text: org }) : null, org ? ` ${rest}` : rest)));
   const ul = el("ul");
   for (const item of ordered) {
     ul.append(el("li", {}, link(item.link, item.title), " ",
