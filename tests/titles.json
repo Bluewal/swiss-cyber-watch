@@ -234,6 +234,10 @@
   {
    "title": "Record ransomware attack hits Swiss hospital",
    "category": "incident"
+  },
+  {
+   "title": "Hacker greifen Kinderhilfswerk Terre des hommes an",
+   "swiss": true
   }
  ]
 }
