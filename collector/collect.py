@@ -19,6 +19,7 @@ import email.utils
 import hashlib
 import html
 import json
+import math
 import re
 import sys
 import unicodedata
@@ -815,7 +816,8 @@ def place_patterns(places_cfg: dict) -> list[tuple[dict, re.Pattern]]:
     patterns = []
     for place in places_cfg.get("places", []):
         words = "|".join(re.escape(fold(w)).replace(r"\*", "[a-z]*") for w in place["words"])
-        patterns.append((place, re.compile(f"(^|[^a-z])({words})([^a-z]|$)")))
+        # A place added from the AI answer has no words: its pattern never matches a title.
+        patterns.append((place, re.compile(f"(^|[^a-z])({words})([^a-z]|$)" if words else "(?!)")))
     return patterns
 
 
@@ -824,6 +826,54 @@ def places_in(title: str, patterns) -> list[str]:
     the result on each item, and the page only reads it."""
     text = fold(title)
     return [place["name"] for place, rx in patterns if rx.search(text)]
+
+
+COMMUNE_KM = 15  # a municipality this close to a map place counts at that place (as head offices do)
+
+
+def commune_index(communes: dict) -> dict[str, tuple[str, float, float]]:
+    """Folded name -> (name, lon, lat) of the municipalities whose name is unique ("Buchs" is not);
+    "Chapelle (Glâne)" is also found as "Chapelle" when that is unique."""
+    rows = communes.get("communes", []) if isinstance(communes, dict) else []
+    seen: dict[str, list] = {}
+    for name, _canton, lon, lat in rows:
+        keys = {fold(name)}
+        if "(" in name:
+            keys.add(fold(name.split("(")[0]).strip())
+        for key in keys:
+            seen.setdefault(key, []).append((name.split(" (")[0], lon, lat))
+    return {k: v[0] for k, v in seen.items() if len(v) == 1}
+
+
+def km(lon1: float, lat1: float, lon2: float, lat2: float) -> float:
+    dx = (lon2 - lon1) * math.cos(math.radians((lat1 + lat2) / 2)) * 111.32
+    return math.hypot(dx, (lat2 - lat1) * 110.57)
+
+
+def ai_places(items: list[dict], places_cfg: dict, patterns, communes: dict) -> list[dict]:
+    """For the articles whose headline names no map place, the place the AI model read in the headline or
+    teaser (ai_place): a map place it names (city, canton, head office: places.json), else a Swiss
+    municipality (communes.json), counted at the map place within COMMUNE_KM, or as a place of its own.
+    Returns those places of their own, to add to the map."""
+    index = commune_index(communes)
+    base = places_cfg.get("places", [])
+    extra: dict[str, dict] = {}
+    for item in items:
+        if item["places"] or not item.get("ai_place"):
+            continue
+        named = places_in(item["ai_place"], patterns)
+        if not named:
+            commune = index.get(SPACE_RE.sub(" ", fold(item["ai_place"])).strip())
+            if commune:
+                name, lon, lat = commune
+                near = min(base, key=lambda p: km(lon, lat, p["lon"], p["lat"]), default=None)
+                if near and km(lon, lat, near["lon"], near["lat"]) <= COMMUNE_KM:
+                    named = [near["name"]]
+                else:
+                    extra.setdefault(name, {"name": name, "lon": lon, "lat": lat, "words": [], "ai": True})
+                    named = [name]
+        item["places"] = named
+    return sorted(extra.values(), key=lambda p: p["name"])
 
 
 def story_starts(items: list[dict]) -> dict[str, str]:
@@ -899,7 +949,6 @@ def build_periods(items: list[dict], places_cfg: dict, now: dt.datetime, kev: di
 def build_summary(items: list[dict], stats: dict, places_cfg: dict, now: dt.datetime) -> dict:
     """Compact, factual summary for the section on lucienpannatier.ch: the dashboard's 30-day figures
     (counted once, in period_figures) and a dot-matrix map."""
-    import math
     figures = (stats.get("periods") or {}).get("30") or period_figures(items, place_patterns(places_cfg), now, 30)
     counts = {"stories": figures["stories"], "incidents": figures["incidents"]}
 
@@ -1071,18 +1120,37 @@ def apply_corrections(items: list[dict], corrections: dict) -> list[dict]:
 
 
 # ---------------------------------------------------------------------------
-# Incident stories the keyword grouping missed (AI model, collector/ai.py)
+# AI answers: organisation names, places (collector/ai.py)
 # ---------------------------------------------------------------------------
-
-AI_GROUP_DAYS = 4       # same window as the keyword grouping
-AI_GROUP_MAX_ASKS = 10  # questions per run, newest stories first; the rest waits for the next run
-
 
 def in_title(name: str, title: str) -> bool:
     """The name appears in the headline as written (accents and case aside), e.g. "Feldschlösschen" in
     "Feldschlösschen-Geschäftskunden": the model may pick a name, never invent or translate one."""
     name = SPACE_RE.sub(" ", fold(name)).strip()
     return len(name) >= 2 and name in SPACE_RE.sub(" ", fold(title))
+
+
+KNOWN_MAX = 30  # earlier incidents listed in the AI question, newest first
+
+
+def known_incidents(items: list[dict], now: dt.datetime) -> list[tuple[str, str]]:
+    """(organisation, id of its first article) of the Swiss incident stories of the last FOLLOW_UP_DAYS
+    that name one, newest first: the model is asked whether a new incident hits one of them."""
+    out, seen = [], set()
+    stories = sorted(stories_by_cluster([i for i in items if "cluster" in i]).values(),
+                     key=lambda s: max(i["published"] for i in s), reverse=True)
+    for story in stories:
+        named = sorted((i for i in story if i["swiss"] and i["category"] == "incident" and i.get("ai_target")),
+                       key=lambda i: i["published"])
+        if not named or now - parse_iso(named[-1]["published"]) > dt.timedelta(days=FOLLOW_UP_DAYS):
+            continue
+        key = org_key(named[0]["ai_target"])
+        if key and key not in seen:
+            seen.add(key)
+            out.append((named[0]["ai_target"], named[0]["id"]))
+        if len(out) >= KNOWN_MAX:
+            break
+    return out
 
 
 def stories_by_cluster(items: list[dict]) -> dict[str, list[dict]]:
@@ -1102,59 +1170,10 @@ def places_differ(a: list[dict], b: list[dict]) -> bool:
     return bool(pa and pb and not pa & pb)
 
 
-def story_lines(story: list[dict], n: int = 2) -> str:
-    titles = list(dict.fromkeys(i["title"] for i in sorted(story, key=lambda i: i["published"], reverse=True)))
-    return " / ".join(titles[:n])
-
-
-def ai_group(items: list[dict], now: dt.datetime, poster=None) -> dict:
-    """Ask the AI model, once per Swiss incident story, whether it is the same incident as one of the
-    incident stories of the AI_GROUP_DAYS before it. The answer is stored on each article of the story
-    (ai_group: the id of an article of the other story, or "" for none) and applied by apply_groups()
-    on every run, rebuilds included. Returns the status for meta.json."""
-    account, token = os.environ.get("CLOUDFLARE_ACCOUNT_ID"), os.environ.get("CF_AI_TOKEN")
-    status = {"model": ai.MODEL, "ok": None, "error": "not configured", "asked": 0, "merged": 0}
-    if not account or not token:
-        return status
-    status.update(ok=True, error=None)
-    window = dt.timedelta(days=AI_GROUP_DAYS)
-    stories = [s for s in stories_by_cluster(items).values()
-               if any(i["swiss"] and i["category"] == "incident" for i in s)
-               and now - max(parse_iso(i["published"]) for i in s) <= window]
-    stories.sort(key=lambda s: min(i["published"] for i in s), reverse=True)
-    for story in stories:
-        if all("ai_group" in i for i in story):
-            continue
-        if status["asked"] >= AI_GROUP_MAX_ASKS:
-            break
-        start = min(parse_iso(i["published"]) for i in story)
-        # Earlier incident stories only (each pair is asked once, from its newer story), within the window.
-        candidates = [o for o in stories if o is not story
-                      and min(parse_iso(i["published"]) for i in o) <= start
-                      and start - max(parse_iso(i["published"]) for i in o) <= window
-                      and not places_differ(story, o)]
-        target = None
-        if candidates:
-            index, error = ai.same_incident(story_lines(story, 1), [story_lines(o) for o in candidates],
-                                            account, token, poster or ai.post)
-            if error:
-                status.update(ok=False, error=error)
-                break
-            status["asked"] += 1
-            if index is not None:
-                target = candidates[index]
-                status["merged"] += 1
-                # In the run log, so every merge can be checked (and undone in corrections.json).
-                print(f"[ai group] same incident: {story_lines(story, 1)!r} -> {story_lines(target, 1)!r}", file=sys.stderr)
-        anchor = min(target, key=lambda i: (i["published"], i["id"]))["id"] if target else ""
-        for item in story:
-            item.setdefault("ai_group", anchor)
-    return status
-
-
 def apply_groups(items: list[dict]) -> None:
-    """Merge the stories the AI model (ai_group) or a correction (same_as) found to be the same incident.
-    A merge of stories that name different places is refused, whoever asked for it except a correction."""
+    """Merge the stories a correction (same_as) or the former same-incident question (ai_group, asked until
+    2026-12-16; kept until those articles expire) found to be the same incident. A merge by the model of
+    stories that name different places is refused."""
     by_id = {i["id"]: i for i in items}
     by_link = {i["link"]: i for i in items}
     parent: dict[str, str] = {}
@@ -1212,17 +1231,21 @@ def place_words(places_cfg: dict) -> frozenset:
 
 
 def apply_follow_ups(items: list[dict], ambiguous: frozenset = frozenset()) -> None:
-    """Join each Swiss incident story to an earlier one about the same organisation (ai_target), when it
-    started within FOLLOW_UP_DAYS of it: "Abacus closes its investigation" weeks after the attack is a
-    follow-up of the Abacus incident, not a new incident. The keyword grouping only joins articles 4 days
-    apart. A story with a correction "separate" keeps apart."""
+    """Join each Swiss incident story to an earlier one about the same organisation, when it started within
+    FOLLOW_UP_DAYS of it: "Abacus closes its investigation" weeks after the attack is a follow-up of the
+    Abacus incident, not a new incident. Same organisation: the names (ai_target) match, or the AI model
+    said so however they are written (ai_same: "les tl" / "Transports publics lausannois"). The keyword
+    grouping only joins articles 4 days apart. A story with a correction "separate" keeps apart."""
     stories = stories_by_cluster(items)
+    cluster_of = {i["id"]: i["cluster"] for i in items}
+    said = {cid: {cluster_of[i["ai_same"]] for i in story if i.get("ai_same") in cluster_of}
+            for cid, story in stories.items()}
     incidents = []
     for cid, story in stories.items():
         if not any(i["swiss"] and i["category"] == "incident" for i in story) or any(i.get("separate") for i in story):
             continue
         keys = {k for k in (org_key(i["ai_target"]) for i in story if i.get("ai_target")) if k and not k <= ambiguous}
-        if keys:
+        if keys or said[cid]:
             incidents.append((min(i["published"] for i in story), cid, keys))
     incidents.sort()
     root: dict[str, str] = {}
@@ -1231,7 +1254,7 @@ def apply_follow_ups(items: list[dict], ambiguous: frozenset = frozenset()) -> N
         for earlier_start, earlier, earlier_keys in reversed(incidents[:n]):
             if parse_iso(start) - parse_iso(earlier_start) > window:
                 break
-            if any(same_org(a, b) for a in keys for b in earlier_keys):
+            if earlier in said[cid] or any(same_org(a, b) for a in keys for b in earlier_keys):
                 root[cid] = root.get(earlier, earlier)
                 break
     for item in items:
@@ -1336,7 +1359,7 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     if offline:
         ai_status = previous_meta.get("ai")
     else:
-        ai_status = ai.unified(fresh + existing, in_title)
+        ai_status = ai.unified(fresh + existing, in_title, known=known_incidents(existing, now))
         print(f"[{'ok ' if ai_status['ok'] is not False else 'ERR'}] ai {ai_status['model']}: "
               f"{ai_status['labelled']} labelled" + (f" - {ai_status['error']}" if ai_status["error"] else "")
               + (f" (handover: {ai_status['handover']})" if ai_status.get("handover") else ""), file=sys.stderr)
@@ -1350,12 +1373,10 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     patterns = place_patterns(places_cfg)
     for item in items:  # recomputed on every run, so a change to places.json applies to stored items too
         item["places"] = places_in(item["title"], patterns)
-    # Incident stories the keyword grouping missed: asked once (timed runs only), applied on every run.
-    group_status = previous_meta.get("ai_group") if offline else ai_group(items, now)
-    if not offline and group_status:
-        print(f"[{'ok ' if group_status['ok'] is not False else 'ERR'}] ai group: {group_status['asked']} asked, "
-              f"{group_status['merged']} merged" + (f" - {group_status['error']}" if group_status["error"] else ""),
-              file=sys.stderr)
+    # Then the place the AI model read, for the headlines that name none; new ones are added to the map.
+    extra_places = ai_places(items, places_cfg, patterns, load_json(COLLECTOR / "communes.json", {}))
+    places_cfg = {**places_cfg, "places": places_cfg.get("places", []) + extra_places}
+    patterns = place_patterns(places_cfg)
     apply_groups(items)
     apply_follow_ups(items, place_words(places_cfg))
     stats = build_stats(items, now)
@@ -1366,6 +1387,8 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     stats["collection_start"] = min(filter(None, [previous_start, first_seen]))
     # Every period figure is counted here once; the page and the homepage section only display them.
     stats["periods"] = build_periods(items, places_cfg, now, kev)
+    # Map places that only the AI model's answers name (the page adds them to those of places.json).
+    stats["extra_places"] = [{k: p[k] for k in ("name", "lon", "lat")} for p in extra_places]
     # Incidents of the last 30 days that no place name or head office matched: candidates for
     # places.json. In the run log only; the dashboard simply leaves them off the map.
     by_cluster: dict[str, list[dict]] = {}
@@ -1402,8 +1425,6 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     meta = {"generated": iso(now), "sources": health}
     if ai_status:
         meta["ai"] = ai_status
-    if group_status:
-        meta["ai_group"] = group_status
     write_json(data_dir / "meta.json", meta)
     for name in FEEDS:
         (data_dir.parent / name).write_text(build_atom(items, name), encoding="utf-8")
@@ -1429,9 +1450,6 @@ def health_problems(meta: dict, radar: dict | None, now: dt.datetime) -> list[st
     if model.get("fallback"):
         problems.append(f"AI main model failed ({model.get('handover')}), fallback {model.get('model')} used: "
                         "check the AI Gateway credits, or choose a new main model with the AI shadow test")
-    model = meta.get("ai_group") or {}
-    if model.get("ok") is False:
-        problems.append(f"AI incident grouping failed ({model.get('error')}): keyword grouping only")
     days = sorted((radar or {}).get("daily") or {})
     if days:
         age = (now.date() - dt.date.fromisoformat(days[-1])).days

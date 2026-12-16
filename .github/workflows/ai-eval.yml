@@ -1,14 +1,14 @@
 name: AI shadow test
 
-# Manual only. Tests AI models on the stored articles: the unified question (unified) or story grouping (groups).
+# Manual only. Tests AI models on the stored articles: the unified question.
 # Changes nothing: no commit, no deploy. The report is in the run summary and as an artifact.
 on:
   workflow_dispatch:
     inputs:
       test:
-        description: "unified: the question asked of each article (category, Swiss, organisation, with the feed teaser) against the site; groups: would the model merge stories the rules keep apart?"
+        description: "unified: the question asked of each article (category, Swiss, organisation, place, same organisation as an earlier incident, with the feed teaser) against the site"
         type: choice
-        options: [unified, groups]
+        options: [unified]
         default: unified
       models:
         description: Workers AI models, comma-separated (unified test; empty = the collector's main and fallback models)
@@ -39,7 +39,6 @@ jobs:
             echo "::error::CF_AI_TOKEN secret or CLOUDFLARE_ACCOUNT_ID variable missing."; exit 1
           fi
           case "$TEST" in
-            groups) python3 tools/ai_group_eval.py ;;
             *) python3 tools/ai_unified_eval.py ;;
           esac
           cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"

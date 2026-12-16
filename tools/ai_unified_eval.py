@@ -3,8 +3,9 @@
 Changes nothing. Run by .github/workflows/ai-eval.yml with test=unified (manual only).
 For every stored article, each model is asked, from the headline and the outlet's teaser (read from the
 feeds now; older articles no longer in a feed get the headline only), for its category, whether it is
-Swiss, the organisation hit and the place. An org or place not written in the headline or the teaser is
-dropped, as the collector would. The report compares with the current answers (separate questions and
+Swiss, the organisation hit, the place, and whether an incident hits the same organisation as one of the
+earlier incidents (articles are asked oldest first, each batch with the incidents the site had before it).
+An org or place not written in the headline or the teaser is dropped, as the collector would. The report compares with the current answers (separate questions and
 keyword rules) and lists every difference to check by eye, plus the reference titles of tests/titles.json.
 
 Env: CF_ACCOUNT_ID, CF_AI_TOKEN, MODELS (comma-separated), REPORT_MD, REPORT_JSON.
@@ -49,12 +50,10 @@ def teasers() -> dict[str, str]:
     return out
 
 
-def ask(model: str, entries: list[dict]) -> tuple[dict[int, dict], dict]:
+def ask(model: str, entries: list[dict], known: list[str]) -> tuple[dict[int, dict], dict]:
     payload = {"model": model, "temperature": 0, "max_tokens": 12000,
                "messages": [{"role": "system", "content": ai.UNIFIED_PROMPT},
-                            {"role": "user", "content": "\n".join(
-                                f"{n}. " + json.dumps({"headline": e["title"], "teaser": e.get("teaser") or None}, ensure_ascii=False)
-                                for n, e in enumerate(entries))}]}
+                            {"role": "user", "content": ai.user_message(entries, known)}]}
     if "gpt-oss" in model or "qwen3" in model or "deepseek" in model:  # reasoning: low is enough, far cheaper
         payload["reasoning_effort"] = "low"
     data = ai.post(f"https://api.cloudflare.com/client/v4/accounts/{os.environ['CF_ACCOUNT_ID']}/ai/v1/chat/completions",
@@ -80,15 +79,22 @@ def checked(answer: dict | None, entry: dict) -> dict | None:
     org = answer.get("org") if isinstance(answer.get("org"), str) and collect.in_title(answer["org"], text) else None
     place = answer.get("place") if isinstance(answer.get("place"), str) and collect.in_title(answer["place"], text) else None
     return {"category": cat, "swiss": swiss, "org": org if cat == "incident" else None, "place": place,
+            "same": ai.same_index(answer.get("same"), len(entry.get("known") or [])) if cat == "incident" else None,
             "dropped": [k for k in ("org", "place") if answer.get(k) and not {"org": org, "place": place}[k]]}
 
 
-def run(model: str, entries: list[dict]) -> tuple[list, dict, list, float]:
+def run(model: str, entries: list[dict], items: list[dict] | None = None) -> tuple[list, dict, list, float]:
     answers, errors, usage, start = [], [], {"prompt_tokens": 0, "completion_tokens": 0}, time.time()
     for at in range(0, len(entries), BATCH):
         chunk = entries[at:at + BATCH]
+        known = []
+        if items:  # the incidents the site had before this batch, as the collector would list them
+            first = chunk[0]["published"]
+            known = collect.known_incidents([i for i in items if i["published"] < first], collect.parse_iso(first))
+        for e in chunk:
+            e["known"] = known
         try:
-            got, used = ask(model, chunk)
+            got, used = ask(model, chunk, [name for name, _ in known])
             for key in usage:
                 usage[key] += used.get(key, 0) or 0
         except (ai.AIError, KeyError, IndexError, TypeError, ValueError) as exc:
@@ -106,7 +112,8 @@ def main() -> int:
     places_cfg = json.loads((ROOT / "site" / "data" / "places.json").read_text(encoding="utf-8"))
     patterns = collect.place_patterns(places_cfg)
     found = teasers()
-    entries = [{**i, "teaser": found.get(i["link"], "")} for i in items]
+    entries = sorted(({**i, "teaser": found.get(i["link"], "")} for i in items), key=lambda e: e["published"])
+    communes = json.loads((ROOT / "collector" / "communes.json").read_text(encoding="utf-8"))
     reference = [t for t in json.loads((ROOT / "tests" / "titles.json").read_text(encoding="utf-8"))["titles"]
                  if t.get("category") in ai.CATEGORIES]
     models = [m.strip() for m in os.environ.get("MODELS") or ",".join(ai.UNIFIED_MODELS).split(",") if m.strip()]
@@ -116,7 +123,7 @@ def main() -> int:
     results = {}
     for model in models:
         print(f"Model {model}", file=sys.stderr)
-        answers, usage, errors, seconds = run(model, entries)
+        answers, usage, errors, seconds = run(model, entries, items)
         ref_answers, ref_usage, ref_errors, _ = run(model, [{"title": t["title"], "teaser": ""} for t in reference])
         price = PRICES.get(model)
         neurons = (round((usage["prompt_tokens"] * price[0] + usage["completion_tokens"] * price[1]) / 1e6)
@@ -130,12 +137,23 @@ def main() -> int:
         unplaced_found = [(e, a) for e, a in ok if e["swiss"] and not e.get("places") and a["place"]]
         place_unknown = [(e, a) for e, a in unplaced_found if not collect.places_in(a["place"], patterns)]
         dropped = sum(1 for _, a in ok if a["dropped"])
+        # Places as the collector would set them, for the Swiss articles whose headline names none.
+        trial = [{"title": e["title"], "places": [], "ai_place": a["place"] or ""} for e, a in unplaced_found]
+        extra = collect.ai_places(trial, places_cfg, patterns, communes)
+        # Same organisation: what the model says against the site's incident stories.
+        cluster = {i["id"]: i["cluster"] for i in items}
+        joins = [(e, e["known"][a["same"]]) for e, a in inc if a["same"] is not None]
+        new_joins = [(e, k) for e, k in joins if cluster.get(k[1]) != e["cluster"]]
+        missed = [e for e, a in inc if a["same"] is None
+                  and any(cluster.get(i) == e["cluster"] for _, i in e["known"])]
         ref_ok = sum(1 for t, a in zip(reference, ref_answers) if a and a["category"] == t["category"])
         ref_false_inc = [t["title"] for t, a in zip(reference, ref_answers)
                          if a and a["category"] == "incident" and t["category"] != "incident"]
         results[model] = [{"title": e["title"], "teaser": bool(e["teaser"]), "now": {
             "category": e["category"], "swiss": e["swiss"], "org": e.get("ai_target"), "places": e.get("places")},
             "model": a} for e, a in zip(entries, answers)]
+        for e in entries:
+            e.pop("known", None)
         md.append(f"\n## {model}\n\n"
                   f"- Answered: {len(ok)}/{len(entries)}; errors: {len(errors)}; time: {seconds:.0f} s\n"
                   f"- Tokens: {usage['prompt_tokens']} in, {usage['completion_tokens']} out"
@@ -153,8 +171,13 @@ def main() -> int:
         md += [f"- site: {e.get('ai_target') or '—'} / model: **{a['org'] or '—'}**: {e['title']}" for e, a in org_diff] or ["- none"]
         md.append(f"\n### Place found for Swiss articles with no place today ({len(unplaced_found)}; "
                   f"{len(place_unknown)} not in places.json)\n")
-        md += [f"- **{a['place']}**{'' if collect.places_in(a['place'], patterns) else ' (not in places.json)'}: {e['title']}"
-               for e, a in unplaced_found] or ["- none"]
+        md += [f"- **{a['place']}** → {', '.join(t['places']) or 'not placed (unknown or ambiguous)'}: {e['title']}"
+               for (e, a), t in zip(unplaced_found, trial)] or ["- none"]
+        md.append(f"\nNew map places: {', '.join(p['name'] for p in extra) or 'none'}\n")
+        md.append(f"\n### Same organisation as an earlier incident, not joined on the site ({len(new_joins)} of {len(joins)} answers)\n")
+        md += [f"- **{k[0]}** ← {e['title']}" for e, k in new_joins] or ["- none"]
+        md.append(f"\n### Joined on the site, the model says new ({len(missed)})\n")
+        md += [f"- {e['title']}" for e in missed] or ["- none"]
         if errors or ref_errors:
             md.append("\nErrors: " + "; ".join((errors + ref_errors)[:3]))
     report = "\n".join(md) + "\n"

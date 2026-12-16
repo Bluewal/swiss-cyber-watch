@@ -175,12 +175,19 @@ let CH_OUTLINE = [];
 
 // Places on the map (name, position). Which stories are in which place is decided by the collector; organisations count at their
 // head office (Bedag -> Bern, Abacus -> St. Gallen...), which the page says in its legend.
-let PLACES = [];
+let PLACES = [], BASE_PLACES = [];
 
 const fold = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 function setPlaces(data) {
   CH_OUTLINE = (data && data.outline) || [];
-  PLACES = ((data && data.places) || []).map((p) => [p.name, p.lon, p.lat]);
+  BASE_PLACES = ((data && data.places) || []).map((p) => [p.name, p.lon, p.lat]);
+  addExtraPlaces();
+}
+// Plus the municipalities that only the AI model's answers name (collector: stats.extra_places).
+function addExtraPlaces() {
+  const known = new Set(BASE_PLACES.map((p) => p[0]));
+  PLACES = BASE_PLACES.concat(((STATS && STATS.extra_places) || [])
+    .filter((p) => p && !known.has(p.name)).map((p) => [p.name, p.lon, p.lat]));
 }
 
 // The places a story is in: those its articles name. The collector matches them (one matcher, in
@@ -1055,6 +1062,7 @@ async function applyUpdate() {
   ]);
   if (!Array.isArray(items) || !stats) return;  // keep what is shown; the next check tries again
   ITEMS = items; STATS = stats; META = meta; RADAR = radar; KEV = kev;
+  addExtraPlaces();
   renderStatus();
   renderSources();
   renderRansomware();
