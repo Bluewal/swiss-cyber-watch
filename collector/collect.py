@@ -343,7 +343,9 @@ def set_labels(item: dict, source: dict, rules: "Rules") -> None:
     item["category"] = item.get("ai_category") or rules.category(title)
     item["swiss"] = (source["kind"] == "official" or rules.is_swiss(title)
                      or (source.get("local", False) and item["category"] in ("incident", "law")
-                         and not rules.is_foreign(title)))
+                         and not rules.is_foreign(title))
+                     # The AI model can only add an article to the Swiss-related ones (collector/ai.py).
+                     or item.get("ai_swiss") == "yes")
 
 
 def merge(existing: list[dict], new: list[dict], now: dt.datetime) -> list[dict]:
@@ -1092,12 +1094,14 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     stored = {i["id"]: i for i in existing}
     fresh = []
     for item in new_items:
-        if stored.get(item["id"], {}).get("ai_category"):
-            item["ai_category"] = stored[item["id"]]["ai_category"]
-        elif item["id"] not in stored:
+        if item["id"] in stored:
+            for key in ("ai_category", "ai_swiss"):
+                if key in stored[item["id"]]:
+                    item[key] = stored[item["id"]][key]
+        else:
             fresh.append(item)
     if offline:
-        ai_status = previous_meta.get("ai")
+        ai_status, swiss_status = previous_meta.get("ai"), previous_meta.get("ai_swiss")
     else:
         ai_status = ai.label(fresh + existing)
         print(f"[{'ok ' if ai_status['ok'] is not False else 'ERR'}] ai {ai_status['model']}: "
@@ -1105,6 +1109,14 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
               file=sys.stderr)
     for item in existing + new_items:
         set_labels(item, known[item["source"]], rules)
+    if not offline:
+        # Then the Swiss question, only for what the rules did not mark as Swiss (add only).
+        swiss_status = ai.swiss(fresh + existing)
+        print(f"[{'ok ' if swiss_status['ok'] is not False else 'ERR'}] ai swiss: {swiss_status['asked']} asked, "
+              f"{swiss_status['swiss']} added" + (f" - {swiss_status['error']}" if swiss_status["error"] else ""),
+              file=sys.stderr)
+        for item in existing + new_items:
+            set_labels(item, known[item["source"]], rules)
     corrections = load_json(COLLECTOR / "corrections.json", {})
     items = merge(apply_corrections(existing, corrections), apply_corrections(new_items, corrections), now)
     places_cfg = load_json(data_dir / "places.json", {})
@@ -1155,6 +1167,8 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     meta = {"generated": iso(now), "sources": health}
     if ai_status:
         meta["ai"] = ai_status
+    if swiss_status:
+        meta["ai_swiss"] = swiss_status
     write_json(data_dir / "meta.json", meta)
     for name in FEEDS:
         (data_dir.parent / name).write_text(build_atom(items, name), encoding="utf-8")
@@ -1177,6 +1191,12 @@ def health_problems(meta: dict, radar: dict | None, now: dt.datetime) -> list[st
     model = meta.get("ai") or {}
     if model.get("ok") is False:
         problems.append(f"AI labels failed ({model.get('error')}): keyword rules used instead")
+    if model.get("fallback"):
+        problems.append(f"AI main model unavailable, fallback {model.get('model')} used: choose a new main "
+                        "model with the AI shadow test")
+    model = meta.get("ai_swiss") or {}
+    if model.get("ok") is False:
+        problems.append(f"AI Swiss check failed ({model.get('error')}): rules only")
     days = sorted((radar or {}).get("daily") or {})
     if days:
         age = (now.date() - dt.date.fromisoformat(days[-1])).days
