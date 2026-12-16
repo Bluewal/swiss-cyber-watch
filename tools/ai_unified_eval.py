@@ -116,7 +116,7 @@ def main() -> int:
     communes = json.loads((ROOT / "collector" / "communes.json").read_text(encoding="utf-8"))
     reference = [t for t in json.loads((ROOT / "tests" / "titles.json").read_text(encoding="utf-8"))["titles"]
                  if t.get("category") in ai.CATEGORIES]
-    models = [m.strip() for m in os.environ.get("MODELS") or ",".join(ai.UNIFIED_MODELS).split(",") if m.strip()]
+    models = [m.strip() for m in (os.environ.get("MODELS") or ",".join(ai.UNIFIED_MODELS)).split(",") if m.strip()]
     with_teaser = sum(1 for e in entries if e["teaser"])
     md = [f"# Unified question: shadow test\n\n{len(entries)} stored articles, {with_teaser} with a teaser from "
           f"their feed today; {len(reference)} reference titles with a known category.\n"]
