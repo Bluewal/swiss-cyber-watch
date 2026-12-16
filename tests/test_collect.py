@@ -573,7 +573,7 @@ class PipelineTests(unittest.TestCase):
             stats = json.loads((out / "stats.json").read_text())
             latest = json.loads((out / "latest.json").read_text())
             meta = json.loads((out / "meta.json").read_text())
-            self.assertEqual(stats["windows"]["30"]["incident_stories"], 1)
+            self.assertEqual(stats["periods"]["30"]["incidents"], 1)
             self.assertEqual(len(stats["daily"]), 90)
             self.assertEqual(stats["collection_start"], collect.iso(NOW))
             self.assertEqual(len(latest["items"]), 1)
