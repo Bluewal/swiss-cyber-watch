@@ -15,7 +15,8 @@
   "cluster": "20a8bc8a94faab04",
   "places": [
    "Rheinfelden"
-  ]
+  ],
+  "ai_group": ""
  },
  {
   "id": "ae3fa81624c33830",
@@ -51,7 +52,8 @@
   "cluster": "20a8bc8a94faab04",
   "places": [
    "Rheinfelden"
-  ]
+  ],
+  "ai_group": ""
  },
  {
   "id": "454e3d4b59f95725",
@@ -86,7 +88,8 @@
   "cluster": "6f7d0aa246f68747",
   "places": [
    "Altishofen"
-  ]
+  ],
+  "ai_group": ""
  },
  {
   "id": "68d27dc18d18d51e",
@@ -104,7 +107,8 @@
   "cluster": "68d27dc18d18d51e",
   "places": [
    "Engelberg"
-  ]
+  ],
+  "ai_group": ""
  },
  {
   "id": "63073fa4dc895284",
@@ -139,7 +143,8 @@
   "cluster": "1c194a70cdcf98fe",
   "places": [
    "Lausanne"
-  ]
+  ],
+  "ai_group": ""
  },
  {
   "id": "7d713a1e9bf58e6b",
@@ -170,10 +175,11 @@
   "swiss": true,
   "ai_category": "incident",
   "first_seen": "2026-12-16T10:17:10Z",
-  "cluster": "31bf3f09d5094f9d",
+  "cluster": "6f4fce817f17fab4",
   "places": [
    "Lausanne"
-  ]
+  ],
+  "ai_group": "6f4fce817f17fab4"
  },
  {
   "id": "6f4fce817f17fab4",
@@ -192,7 +198,8 @@
   "cluster": "6f4fce817f17fab4",
   "places": [
    "Lausanne"
-  ]
+  ],
+  "ai_group": ""
  },
  {
   "id": "1c194a70cdcf98fe",
@@ -210,7 +217,8 @@
   "cluster": "1c194a70cdcf98fe",
   "places": [
    "Lausanne"
-  ]
+  ],
+  "ai_group": ""
  },
  {
   "id": "f272edee63a2b053",
@@ -293,7 +301,8 @@
   "first_seen": "2026-12-15T16:17:15Z",
   "cluster": "b89b333e4f1f443e",
   "places": [],
-  "ai_category": "incident"
+  "ai_category": "incident",
+  "ai_group": ""
  },
  {
   "id": "61ab1cf4e8b4a10e",
@@ -409,7 +418,8 @@
   "places": [
    "Winterthur"
   ],
-  "ai_category": "incident"
+  "ai_category": "incident",
+  "ai_group": ""
  },
  {
   "id": "d5df788ca5c45140",
@@ -427,7 +437,8 @@
   "places": [
    "Winterthur"
   ],
-  "ai_category": "incident"
+  "ai_category": "incident",
+  "ai_group": ""
  },
  {
   "id": "87d3f507058a0dd6",
@@ -545,7 +556,8 @@
   "places": [
    "Winterthur"
   ],
-  "ai_category": "incident"
+  "ai_category": "incident",
+  "ai_group": ""
  },
  {
   "id": "6ef10db3266062e5",
@@ -579,7 +591,8 @@
   "places": [
    "Winterthur"
   ],
-  "ai_category": "incident"
+  "ai_category": "incident",
+  "ai_group": ""
  },
  {
   "id": "eb7f099567829cc9",
@@ -630,7 +643,8 @@
   "places": [
    "St. Gallen"
   ],
-  "ai_category": "incident"
+  "ai_category": "incident",
+  "ai_group": ""
  },
  {
   "id": "1e638c77d688e7e3",
@@ -796,7 +810,8 @@
   "places": [
    "St. Gallen"
   ],
-  "ai_category": "incident"
+  "ai_category": "incident",
+  "ai_group": ""
  },
  {
   "id": "38accbcce61a5b31",
@@ -1249,7 +1264,8 @@
   "places": [
    "St. Gallen"
   ],
-  "ai_category": "incident"
+  "ai_category": "incident",
+  "ai_group": ""
  },
  {
   "id": "18906140e1a1a90b",
@@ -1303,7 +1319,8 @@
   "places": [
    "St. Gallen"
   ],
-  "ai_category": "incident"
+  "ai_category": "incident",
+  "ai_group": ""
  },
  {
   "id": "7f5e9a897dde7062",
@@ -1338,7 +1355,8 @@
   "places": [
    "St. Gallen"
   ],
-  "ai_category": "incident"
+  "ai_category": "incident",
+  "ai_group": ""
  },
  {
   "id": "e3bf8977bbca6719",
@@ -1526,7 +1544,8 @@
   "places": [
    "St. Gallen"
   ],
-  "ai_category": "incident"
+  "ai_category": "incident",
+  "ai_group": ""
  },
  {
   "id": "a245b41b9055b89f",
@@ -1579,7 +1598,8 @@
   "places": [
    "St. Gallen"
   ],
-  "ai_category": "incident"
+  "ai_category": "incident",
+  "ai_group": ""
  },
  {
   "id": "349a241963432b65",
@@ -1614,7 +1634,8 @@
   "places": [
    "St. Gallen"
   ],
-  "ai_category": "incident"
+  "ai_category": "incident",
+  "ai_group": ""
  },
  {
   "id": "ec516974462f87ec",
