@@ -641,9 +641,24 @@ class AITests(unittest.TestCase):
         self.assertEqual((status["ok"], status["labelled"], status["fallback"]), (True, 2, False))
         self.assertEqual(items[0]["ai_target"], "Galliker", "a name written in the teaser is kept")
         self.assertEqual(items[1]["ai_target"], "", "a name written nowhere is dropped")
+        self.assertEqual(items[0]["ai_same"], "", "no earlier incident given")
         self.assertTrue(all(i["ai_category"] == "incident" and i["ai_swiss"] == "yes" for i in items))
         with mock.patch.dict(os.environ, self.ENV):
             self.assertEqual(collect.ai.unified(items, collect.in_title, model)["labelled"], 0, "asked once")
+
+    def test_place_and_same_organisation(self):
+        item = {"title": "Les transports publics lausannois victimes", "teaser": "A Lausanne, le réseau ...",
+                "published": "2026-12-16T05:00:00Z"}
+        def poster(url, token, payload):
+            self.assertIn('K0. "tl"', payload["messages"][1]["content"])
+            answer = {"items": [{"i": 0, "category": "incident", "swiss": "yes", "org": "Transports publics lausannois",
+                                 "place": "Lausanne", "same": "K0"}]}
+            return {"choices": [{"message": {"content": json.dumps(answer)}}]}
+        with mock.patch.dict(os.environ, self.ENV):
+            collect.ai.unified([item], collect.in_title, poster, known=[("tl", "id-a")])
+        self.assertEqual((item["ai_place"], item["ai_same"]), ("Lausanne", "id-a"))
+        self.assertEqual(collect.ai.same_index("K7", 3), None)
+        self.assertEqual(collect.ai.same_index(2, 3), 2)
 
     def test_failure_keeps_answered_batches(self):
         items = self.items(25)
@@ -742,57 +757,10 @@ class GroupTests(unittest.TestCase):
         return {"id": id_, "title": title, "link": f"https://e.ch/{id_}", "published": when, "cluster": id_,
                 "category": category, "swiss": True, "places": list(places), "source_name": "S"}
 
-    def model(self, same):
-        calls = []
-        def poster(url, token, payload):
-            calls.append(payload["messages"][1]["content"])
-            return {"choices": [{"message": {"content": json.dumps({"same": same})}}]}
-        poster.calls = calls
-        return poster
-
-    def run_group(self, items, poster):
-        with mock.patch.dict(os.environ, {"CLOUDFLARE_ACCOUNT_ID": "a", "CF_AI_TOKEN": "t"}):
-            status = collect.ai_group(items, self.NOW, poster)
-        collect.apply_groups(items)
-        return status
-
-    def test_same_incident_is_merged_once(self):
-        old = self.item("a", "Lausanne: une cyberattaque perturbe l'informatique des tl", 3, ["Lausanne"])
-        new = self.item("b", "Les transports publics lausannois victimes d'une cyberattaque", 2, ["Lausanne"])
-        poster = self.model(0)
-        status = self.run_group([new, old], poster)
-        self.assertEqual((status["asked"], status["merged"]), (1, 1))
-        self.assertEqual(new["cluster"], "a", "the older story keeps its id")
-        self.assertEqual(new["ai_group"], "a")
-        # Next run: nothing asked again, the merge still applies (also in a rebuild).
-        new["cluster"], old["cluster"] = "b", "a"
-        self.assertEqual(self.run_group([new, old], poster)["asked"], 0)
-        self.assertEqual(new["cluster"], "a")
-        self.assertEqual(len(poster.calls), 1)
-
-    def test_different_places_never_asked_nor_merged(self):
-        a = self.item("a", "Cyberangriff auf Gemeinde Thun", 5, ["Thun"])
-        b = self.item("b", "Cyberangriff auf Gemeinde Chur", 1, ["Chur"])
-        poster = self.model(0)
-        self.run_group([b, a], poster)
-        self.assertEqual(poster.calls, [], "no candidate: nothing to ask")
-        self.assertNotEqual(a["cluster"], b["cluster"])
-
-    def test_only_incidents_and_null_keeps_apart(self):
-        a = self.item("a", "Phishing: BACS warnt", 5, category="advisory")
-        b = self.item("b", "Galliker gehackt", 2)
-        c = self.item("c", "Titlisbahnen melden Cyberangriff", 1)
-        poster = self.model(None)
-        status = self.run_group([c, b, a], poster)
-        self.assertEqual(status["asked"], 1, "c asked about b only; a is not an incident; b has nothing before it")
-        self.assertNotIn("Phishing", poster.calls[0], "an advisory is never a candidate")
-        self.assertEqual(len({a["cluster"], b["cluster"], c["cluster"]}), 3)
-        self.assertEqual(c["ai_group"], "")
-
     def test_corrections_separate_and_same_as(self):
         a = self.item("a", "Galliker gehackt", 3)
         b = self.item("b", "Logistiker aus Altishofen angegriffen", 2)
-        b["ai_group"] = "a"
+        b["ai_group"] = "a"  # stored by the former same-incident question
         fixes = {"items": {"https://e.ch/b": {"separate": True}}}
         items = collect.apply_corrections([b, a], fixes)
         collect.apply_groups(items)
@@ -803,14 +771,16 @@ class GroupTests(unittest.TestCase):
         collect.apply_groups(items)
         self.assertEqual(c["cluster"], "a", "a merge by hand wins over the place rule")
 
-    def test_model_error_is_reported_and_nothing_stored(self):
-        a = self.item("a", "Galliker gehackt", 3)
-        b = self.item("b", "Logistiker angegriffen", 2)
-        def poster(url, token, payload):
-            raise collect.ai.AIError("HTTP 429")
-        status = self.run_group([b, a], poster)
-        self.assertFalse(status["ok"])
-        self.assertNotIn("ai_group", b, "asked again next run")
+    def test_known_incidents_for_the_question(self):
+        a = self.item("a", "Lausanne: cyberattaque contre les tl", 30)
+        a["ai_target"] = "tl"
+        a2 = self.item("a2", "Les tl toujours perturbés", 20)
+        a2.update(cluster="a", ai_target="Les tl")
+        b = self.item("b", "Phishing", 10, category="advisory")
+        old = self.item("o", "Cyberangriff auf Abacus", 24 * 100)
+        old["ai_target"] = "Abacus"
+        known = collect.known_incidents([a, a2, b, old], self.NOW)
+        self.assertEqual(known, [("tl", "a")], "one line per incident, its first name; none older than 90 days")
 
 
 class TargetTests(unittest.TestCase):
@@ -856,6 +826,19 @@ class FollowUpTests(unittest.TestCase):
         collect.apply_follow_ups(fixed)
         self.assertEqual(b["cluster"], "d", "a correction keeps it apart")
 
+    def test_model_says_same_organisation_written_differently(self):
+        a = self.item("a", "Lausanne: une cyberattaque perturbe les tl", "2026-12-10T08:00:00Z", "tl")
+        b = self.item("b", "Les transports publics lausannois victimes", "2026-12-16T08:00:00Z",
+                      "Transports publics lausannois")
+        c = self.item("c", "Galliker gehackt", "2026-12-16T09:00:00Z", "Galliker")
+        collect.apply_follow_ups([b, c, a])
+        self.assertEqual(b["cluster"], "b", "the names alone do not match")
+        b["ai_same"] = "a"
+        c["ai_same"] = ""
+        collect.apply_follow_ups([b, c, a])
+        self.assertEqual(b["cluster"], "a")
+        self.assertEqual(c["cluster"], "c")
+
     def test_org_names(self):
         self.assertTrue(collect.same_org(collect.org_key("Abacus"), collect.org_key("Abacus-Systeme")))
         self.assertTrue(collect.same_org(collect.org_key("Swica"), collect.org_key("SWICA AG")))
@@ -868,6 +851,30 @@ class FollowUpTests(unittest.TestCase):
         b = self.item("b", "Zurich Versicherung meldet Datenleck", "2026-12-20T08:00:00Z", "Zurich")
         collect.apply_follow_ups([b, a], collect.place_words({"places": [{"name": "Zurich", "words": ["zurich", "zuercher"]}]}))
         self.assertEqual(b["cluster"], "b")
+
+
+class AIPlaceTests(unittest.TestCase):
+    CFG = {"places": [{"name": "Lucerne", "lon": 8.31, "lat": 47.05, "words": ["luzern", "lucerne"]},
+                      {"name": "Lausanne", "lon": 6.63, "lat": 46.52, "words": ["lausanne", "vaud"]}]}
+    COMMUNES = {"communes": [["Altishofen", "LU", 7.947, 47.189], ["Kriens", "LU", 8.27, 47.03],
+                             ["Buchs", "AG", 8.08, 47.39], ["Buchs", "SG", 9.47, 47.17],
+                             ["Chapelle (Glâne)", "FR", 6.838, 46.588]]}
+
+    def test_place_from_the_answer(self):
+        items = [{"title": t, "places": [], "ai_place": p} for t, p in [
+            ("Logistiker angegriffen", "Altishofen"),      # far from any map place: a place of its own
+            ("Gemeinde gehackt", "Kriens"),                # 3 km from Lucerne: counted there
+            ("Hôpital touché", "canton de Vaud"),          # a map place's word
+            ("Firma gehackt", "Buchs"),                    # two municipalities: none
+            ("Commune touchée", "Chapelle"),
+            ("Cyberangriff in Luzern", "Altishofen")]]     # the headline's own place wins
+        items[5]["places"] = ["Lucerne"]
+        extra = collect.ai_places(items, self.CFG, collect.place_patterns(self.CFG), self.COMMUNES)
+        self.assertEqual([i["places"] for i in items],
+                         [["Altishofen"], ["Lucerne"], ["Lausanne"], [], ["Chapelle"], ["Lucerne"]])
+        self.assertEqual([p["name"] for p in extra], ["Altishofen", "Chapelle"])
+        patterns = collect.place_patterns({"places": self.CFG["places"] + extra})
+        self.assertEqual(collect.places_in("Altishofen", patterns), [], "an added place never matches a title")
 
 
 class KVSyncTests(unittest.TestCase):
