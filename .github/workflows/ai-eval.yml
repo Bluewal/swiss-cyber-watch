@@ -29,6 +29,8 @@ jobs:
           CF_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
           MODELS: ${{ inputs.models }}
+          # Through the AI Gateway "default" (created on the first request; its spending limit applies).
+          CF_AIG_GATEWAY: default
           TEST: ${{ inputs.test }}
           REPORT_MD: ${{ runner.temp }}/report.md
           REPORT_JSON: ${{ runner.temp }}/answers.json

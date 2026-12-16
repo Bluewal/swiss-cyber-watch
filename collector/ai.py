@@ -104,8 +104,12 @@ class ModelGone(AIError):
 
 
 def post(url: str, token: str, payload: dict) -> dict:
-    request = urllib.request.Request(url, data=json.dumps(payload).encode(), method="POST", headers={
-        "Authorization": f"Bearer {token}", "Content-Type": "application/json"})
+    headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+    # Through the AI Gateway named in CF_AIG_GATEWAY (its spending limit, set in the dashboard, then
+    # applies); straight to Workers AI when unset.
+    if os.environ.get("CF_AIG_GATEWAY"):
+        headers["cf-aig-gateway-id"] = os.environ["CF_AIG_GATEWAY"]
+    request = urllib.request.Request(url, data=json.dumps(payload).encode(), method="POST", headers=headers)
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
             return json.loads(response.read())
