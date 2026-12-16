@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T04:17:16Z",
+ "generated": "2026-12-16T06:17:09Z",
  "sources": [
   {
    "id": "admin-ch",
@@ -61,11 +61,11 @@
    "name": "Swiss IT Magazine",
    "kind": "press",
    "verified": true,
-   "ok": false,
-   "url": null,
-   "entries": 0,
-   "kept": 0,
-   "error": "https://www.itmagazine.ch/rss/news.xml: HTTP 403"
+   "ok": true,
+   "url": "https://www.itmagazine.ch/rss/news.xml",
+   "entries": 25,
+   "kept": 3,
+   "error": null
   },
   {
    "id": "swisscybersecurity",
@@ -85,7 +85,7 @@
    "verified": true,
    "ok": true,
    "url": "https://www.srf.ch/news/bnf/rss/1646",
-   "entries": 84,
+   "entries": 85,
    "kept": 3,
    "error": null
   },
@@ -130,7 +130,7 @@
    "ok": true,
    "url": "https://partner-feeds.20min.ch/rss/20minuten",
    "entries": 115,
-   "kept": 2,
+   "kept": 3,
    "error": null
   },
   {
@@ -195,7 +195,7 @@
    "verified": true,
    "ok": true,
    "url": "https://api.lenouvelliste.ch/public-api/rss/all/?site=1&partner=false",
-   "entries": 27,
+   "entries": 28,
    "kept": 0,
    "error": null
   },
@@ -248,6 +248,6 @@
   "model": "@cf/openai/gpt-oss-120b",
   "ok": true,
   "error": null,
-  "labelled": 0
+  "labelled": 1
  }
 }

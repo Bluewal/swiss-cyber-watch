@@ -1,5 +1,21 @@
 [
  {
+  "id": "1c194a70cdcf98fe",
+  "title": "Hacker greifen Kinderhilfswerk Terre des hommes an",
+  "link": "https://www.20min.ch/story/daten-von-spendern-hacker-greifen-kinderhilfswerk-terre-des-hommes-an-103686161",
+  "source": "20min-de",
+  "source_name": "20 Minuten",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-16T05:48:21Z",
+  "category": "incident",
+  "swiss": false,
+  "ai_category": "incident",
+  "first_seen": "2026-12-16T06:17:09Z",
+  "cluster": "1c194a70cdcf98fe",
+  "places": []
+ },
+ {
   "id": "603a1f9d11f4cabf",
   "title": "Le piratage de Nestlé prend une nouvelle dimension avec les premières actions en justice aux Etats-Unis",
   "link": "https://www.letemps.ch/cyber/cybersecurite/le-piratage-de-nestle-prend-une-nouvelle-dimension-avec-les-premieres-actions-en-justice-aux-etats-unis",
