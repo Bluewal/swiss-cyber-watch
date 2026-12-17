@@ -298,6 +298,13 @@ def apply_corrections(items: list[dict], corrections: dict) -> list[dict]:
     return out
 
 
+def headline_places(title: str, patterns) -> list[str]:
+    """The places a headline names. A roundup ("En bref: Omega, Axpo, Swica…") names several events: its
+    places are theirs, not its own (17.12.2026: Omega shown at Baden and Winterthur, Axpo's and Swica's
+    head offices); it is placed like a headline naming none (place read by the AI model, head office)."""
+    return [] if ROUNDUP_RE.search(title) else places_in(title, patterns)
+
+
 def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, offline: bool = False) -> int:
     """Collect, then rebuild every data file. offline=True (after a code change) rebuilds them from
     the stored data with the current code, without a single request: as if the last collection had
@@ -420,7 +427,7 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
                   place_words(places_cfg))
     patterns = place_patterns(places_cfg)
     for item in items:  # recomputed on every run, so a change to places.json applies to stored items too
-        item["places"] = places_in(item["title"], patterns)
+        item["places"] = headline_places(item["title"], patterns)
         item.pop("place_seat", None)  # set again below if still placed by the head office
     # Then the place the AI model read, for the headlines that name none; new ones are added to the map.
     extra_places = ai_places(items, places_cfg, patterns, load_json(COLLECTOR / "communes.json", {}))

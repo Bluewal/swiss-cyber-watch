@@ -531,6 +531,12 @@ class PipelineTests(unittest.TestCase):
         self.assertLess(left, dt.timedelta(days=366), "RFC 9116: Expires at most a year ahead")
         self.assertIn("Contact: mailto:", text)
 
+    def test_roundup_takes_no_place_from_its_headline(self):
+        patterns = collect.place_patterns({"places": [{"name": "Baden", "words": ["baden", "axpo"]},
+                                                      {"name": "Winterthur", "words": ["winterthur", "swica"]}]})
+        self.assertEqual(collect.headline_places("En bref: Omega, Axpo, Swica… nouvelle série noire", patterns), [])
+        self.assertEqual(collect.headline_places("Axpo victime d'une cyberattaque", patterns), ["Baden"])
+
     def test_place_matching(self):
         cfg = json.loads((collect.ROOT / "site" / "data" / "places.json").read_text(encoding="utf-8"))
         patterns = collect.place_patterns(cfg)
