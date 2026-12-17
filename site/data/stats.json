@@ -447,7 +447,7 @@
   },
   {
    "day": "2026-12-17",
-   "incident": 5,
+   "incident": 4,
    "other": 4
   }
  ],
@@ -613,16 +613,15 @@
  "periods": {
   "generated": "2026-12-17T20:47:50Z",
   "7": {
-   "stories": 49,
-   "incidents": 19,
+   "stories": 48,
+   "incidents": 18,
    "incident_started": {
-    "e3c806ff1e968676": "2026-12-17T20:21:48Z",
+    "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
     "2709bbc9814dc983": "2026-12-17T18:59:43Z",
     "9ca045d87aac6aba": "2026-12-17T18:49:12Z",
     "66a5b122051f97ec": "2026-12-17T15:59:36Z",
     "6f4fce817f17fab4": "2026-12-16T09:42:52Z",
     "e4f3cae6e599bde7": "2026-12-16T15:30:03Z",
-    "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
     "00e67c4e5efc4c12": "2026-12-16T18:51:59Z",
     "4a8e103dd780ac92": "2026-12-09T17:45:11Z",
     "20a8bc8a94faab04": "2026-12-16T11:02:52Z",
@@ -640,13 +639,12 @@
    },
    "official": 7,
    "incident_stories": [
-    "e3c806ff1e968676",
+    "1b40abcdce9832c5",
     "2709bbc9814dc983",
     "9ca045d87aac6aba",
     "66a5b122051f97ec",
     "6f4fce817f17fab4",
     "e4f3cae6e599bde7",
-    "1b40abcdce9832c5",
     "00e67c4e5efc4c12",
     "4a8e103dd780ac92",
     "20a8bc8a94faab04",
@@ -667,8 +665,8 @@
      "name": "Zurich",
      "stories": 5,
      "incidents": 4,
-     "last": "2709bbc9814dc983",
-     "newest": "2026-12-17T18:59:43Z"
+     "last": "1b40abcdce9832c5",
+     "newest": "2026-12-17T20:21:48Z"
     },
     {
      "name": "Bern",
@@ -761,23 +759,18 @@
      "last": "e049037578a11bf8",
      "newest": "2026-12-15T09:20:49Z"
     }
-   ],
-   "kev": {
-    "added": 27,
-    "ransomware": 0
-   }
+   ]
   },
   "30": {
-   "stories": 63,
-   "incidents": 26,
+   "stories": 62,
+   "incidents": 25,
    "incident_started": {
-    "e3c806ff1e968676": "2026-12-17T20:21:48Z",
+    "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
     "2709bbc9814dc983": "2026-12-17T18:59:43Z",
     "9ca045d87aac6aba": "2026-12-17T18:49:12Z",
     "66a5b122051f97ec": "2026-12-17T15:59:36Z",
     "6f4fce817f17fab4": "2026-12-16T09:42:52Z",
     "e4f3cae6e599bde7": "2026-12-16T15:30:03Z",
-    "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
     "00e67c4e5efc4c12": "2026-12-16T18:51:59Z",
     "4a8e103dd780ac92": "2026-12-09T17:45:11Z",
     "20a8bc8a94faab04": "2026-12-16T11:02:52Z",
@@ -800,13 +793,12 @@
    },
    "official": 11,
    "incident_stories": [
-    "e3c806ff1e968676",
+    "1b40abcdce9832c5",
     "2709bbc9814dc983",
     "9ca045d87aac6aba",
     "66a5b122051f97ec",
     "6f4fce817f17fab4",
     "e4f3cae6e599bde7",
-    "1b40abcdce9832c5",
     "00e67c4e5efc4c12",
     "4a8e103dd780ac92",
     "20a8bc8a94faab04",
@@ -832,8 +824,8 @@
      "name": "Zurich",
      "stories": 6,
      "incidents": 5,
-     "last": "2709bbc9814dc983",
-     "newest": "2026-12-17T18:59:43Z"
+     "last": "1b40abcdce9832c5",
+     "newest": "2026-12-17T20:21:48Z"
     },
     {
      "name": "Bern",
@@ -940,23 +932,18 @@
      "last": "e049037578a11bf8",
      "newest": "2026-12-15T09:20:49Z"
     }
-   ],
-   "kev": {
-    "added": 70,
-    "ransomware": 2
-   }
+   ]
   },
   "90": {
-   "stories": 65,
-   "incidents": 27,
+   "stories": 64,
+   "incidents": 26,
    "incident_started": {
-    "e3c806ff1e968676": "2026-12-17T20:21:48Z",
+    "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
     "2709bbc9814dc983": "2026-12-17T18:59:43Z",
     "9ca045d87aac6aba": "2026-12-17T18:49:12Z",
     "66a5b122051f97ec": "2026-12-17T15:59:36Z",
     "6f4fce817f17fab4": "2026-12-16T09:42:52Z",
     "e4f3cae6e599bde7": "2026-12-16T15:30:03Z",
-    "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
     "00e67c4e5efc4c12": "2026-12-16T18:51:59Z",
     "4a8e103dd780ac92": "2026-12-09T17:45:11Z",
     "20a8bc8a94faab04": "2026-12-16T11:02:52Z",
@@ -980,13 +967,12 @@
    },
    "official": 11,
    "incident_stories": [
-    "e3c806ff1e968676",
+    "1b40abcdce9832c5",
     "2709bbc9814dc983",
     "9ca045d87aac6aba",
     "66a5b122051f97ec",
     "6f4fce817f17fab4",
     "e4f3cae6e599bde7",
-    "1b40abcdce9832c5",
     "00e67c4e5efc4c12",
     "4a8e103dd780ac92",
     "20a8bc8a94faab04",
@@ -1020,8 +1006,8 @@
      "name": "Zurich",
      "stories": 6,
      "incidents": 5,
-     "last": "2709bbc9814dc983",
-     "newest": "2026-12-17T18:59:43Z"
+     "last": "1b40abcdce9832c5",
+     "newest": "2026-12-17T20:21:48Z"
     },
     {
      "name": "Vevey",
@@ -1121,11 +1107,7 @@
      "last": "e049037578a11bf8",
      "newest": "2026-12-15T09:20:49Z"
     }
-   ],
-   "kev": {
-    "added": 136,
-    "ransomware": 2
-   }
+   ]
   }
  },
  "extra_places": []

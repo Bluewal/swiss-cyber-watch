@@ -18,8 +18,10 @@
   "ai_target": "",
   "ai_same": "",
   "first_seen": "2026-12-17T20:47:50Z",
-  "cluster": "e3c806ff1e968676",
-  "places": []
+  "cluster": "1b40abcdce9832c5",
+  "places": [],
+  "same_as": "https://www.20min.ch/story/cyberangriff-achtung-betrugsfalle-gastro-reservationssystem-gehackt-103686923",
+  "corrected": true
  },
  {
   "id": "2709bbc9814dc983",
