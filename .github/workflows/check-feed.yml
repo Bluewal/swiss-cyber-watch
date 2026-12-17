@@ -21,4 +21,4 @@ jobs:
       - name: Read the feed
         env:
           FEED_URL: ${{ inputs.url }}
-        run: python3 tools/check_feed.py
+        run: if [ "$FEED_URL" = "ticino" ]; then python3 tools/ticino_feeds.py; else python3 tools/check_feed.py; fi
