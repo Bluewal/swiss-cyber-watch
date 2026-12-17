@@ -8,7 +8,7 @@
   "kind": "press",
   "lang": "fr",
   "published": "2026-12-17T13:37:10Z",
-  "category": "incident",
+  "category": "law",
   "swiss": true,
   "ai_seat": "",
   "ai_seat_q": 1,
@@ -18,8 +18,10 @@
   "ai_target": "",
   "ai_same": "",
   "first_seen": "2026-12-17T13:47:45Z",
-  "cluster": "17a1e31daa197e68",
-  "places": []
+  "cluster": "8de68ba7b245f461",
+  "places": [],
+  "same_as": "https://www.admin.ch/fr/newnsb/VaLWfFh2UncK",
+  "corrected": true
  },
  {
   "id": "ac4e0a10123e67df",
