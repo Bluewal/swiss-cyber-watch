@@ -553,6 +553,12 @@ function renderIncidents(period) {
   // A place picked on the map: its incidents only, with a chip to see them all again.
   const list = state.place ? all.filter((c) => clusterInPlace(c, state.place)) : all;
   box.replaceChildren();
+  // The figure counts incidents that began in the period; the log also lists later articles on earlier
+  // ones (marked "since …"). Said here, so the log and the figure never seem to disagree.
+  const followUps = F && !state.place ? all.length - (F.incidents || 0) : 0;
+  if (followUps > 0) {
+    box.append(el("p", { class: "inc-follow", text: `${F.incidents} new · ${followUps} follow-up${followUps > 1 ? "s" : ""} of earlier incidents` }));
+  }
   if (state.place) {
     const clear = el("button", { type: "button", class: "chip active inc-place", "aria-label": `Remove the ${state.place} filter` },
       `${state.place} · ${list.length} of ${all.length}`, el("b", { text: "✕" }));
@@ -964,7 +970,7 @@ function renderBrief() {
     a.querySelector(".w").textContent = ` ${value === 1 ? one : many}`;
     return a;
   };
-  const inc = fig("b-inc", F.incidents || 0, "incident", "incidents", "b-inc");
+  const inc = fig("b-inc", F.incidents || 0, "new incident", "new incidents", "b-inc");
   inc.dataset.go = "h-incidents";
   // The joining words are spans: on a phone the sentence becomes three figures side by side (style.css).
   const sep = () => el("span", { class: "sep", text: " · " });
