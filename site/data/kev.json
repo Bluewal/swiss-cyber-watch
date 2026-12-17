@@ -1,6 +1,22 @@
 {
  "items": [
   {
+   "cve": "CVE-2026-154269",
+   "added": "2026-12-17",
+   "vendor": "Drupal",
+   "product": "Core",
+   "name": "Drupal Core Missing Authorization Vulnerability",
+   "ransomware": false
+  },
+  {
+   "cve": "CVE-2026-151754",
+   "added": "2026-12-17",
+   "vendor": "Barracuda Networks",
+   "product": "Email Security Gateway (ESG)",
+   "name": "Barracuda Email Security Gateway OS Command Injection Vulnerability",
+   "ransomware": false
+  },
+  {
    "cve": "CVE-2026-86934",
    "added": "2026-12-16",
    "vendor": "Claris",
@@ -1097,6 +1113,6 @@
    "ransomware": false
   }
  ],
- "catalog_version": "2026.12.16",
+ "catalog_version": "2026.12.17",
  "attribution": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
 }
