@@ -40,6 +40,14 @@
     <summary>Advisory · 20 minutes</summary>
   </entry>
   <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:8de68ba7b245f461</id>
+    <title>Le MPC met en accusation deux ressortissants russes soupçonnés d’appartenir au groupe de ransomware « 8Base »</title>
+    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/VaLWfFh2UncK"/>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <category term="law"/>
+    <summary>Law enforcement · Swiss Federal Administration</summary>
+  </entry>
+  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:6df2a728c52fac57</id>
     <title>Hacker-Angriffe – Cyber-Chef des Bundes warnt vor automatisierten KI-Attacken</title>
     <link rel="alternate" href="https://www.srf.ch/news/wirtschaft/hacker-angriffe-cyber-chef-des-bundes-warnt-vor-automatisierten-ki-attacken"/>
@@ -398,13 +406,5 @@
     <updated>2026-12-09T13:14:38Z</updated>
     <category term="incident"/>
     <summary>Incident · Inside IT</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:7d79eb46e7c5af1c</id>
-    <title>Cyberangriff auf Backup-Server von Infomaniak</title>
-    <link rel="alternate" href="https://www.itmagazine.ch/artikel/88685/Cyberangriff_auf_Backup-Server_von_Infomaniak.html"/>
-    <updated>2026-12-09T10:19:34Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Swiss IT Magazine</summary>
   </entry>
 </feed>

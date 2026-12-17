@@ -182,6 +182,24 @@
   "corrected": true
  },
  {
+  "id": "8de68ba7b245f461",
+  "title": "Le MPC met en accusation deux ressortissants russes soupçonnés d’appartenir au groupe de ransomware « 8Base »",
+  "link": "https://www.admin.ch/fr/newnsb/VaLWfFh2UncK",
+  "source": "admin-ch",
+  "source_name": "Swiss Federal Administration",
+  "kind": "official",
+  "lang": "fr",
+  "published": "2026-12-17T00:00:00Z",
+  "category": "law",
+  "swiss": true,
+  "ai_category": "law",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-17T13:17:45Z",
+  "cluster": "8de68ba7b245f461",
+  "places": []
+ },
+ {
   "id": "6df2a728c52fac57",
   "title": "Hacker-Angriffe – Cyber-Chef des Bundes warnt vor automatisierten KI-Attacken",
   "link": "https://www.srf.ch/news/wirtschaft/hacker-angriffe-cyber-chef-des-bundes-warnt-vor-automatisierten-ki-attacken",
