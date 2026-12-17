@@ -565,15 +565,30 @@
    "lat": 46.0,
    "words": [
     "lugano",
+    "luganese",
+    "moncucco"
+   ]
+  },
+  {
+   "name": "Bellinzona",
+   "lon": 9.02,
+   "lat": 46.19,
+   "words": [
+    "bellinzona",
     "ticino",
     "tessin",
     "tessinois",
-    "bellinzona",
-    "locarno",
-    "luganese",
     "ticinese",
-    "ticinesi",
-    "moncucco"
+    "ticinesi"
+   ]
+  },
+  {
+   "name": "Locarno",
+   "lon": 8.79,
+   "lat": 46.17,
+   "words": [
+    "locarno",
+    "locarnese"
    ]
   },
   {
