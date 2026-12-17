@@ -264,3 +264,40 @@ def apply_follow_ups(items: list[dict], ambiguous: frozenset = frozenset()) -> N
                 break
     for item in items:
         item["cluster"] = root.get(item["cluster"], item["cluster"])
+
+
+def check_stories(items: list[dict], ambiguous: frozenset = frozenset()) -> list[str]:
+    """What the grouping must never produce, checked on the real data after every run (meta.json
+    "consistency", which pings healthchecks.io /fail with the reason):
+    - one Swiss incident story holding incidents on different organisations (seen 17.12.2026: the Zoo
+      de Zurich inside the Swica story), unless the AI model or a correction tied them;
+    - two Swiss incident stories on the same organisation that started within FOLLOW_UP_DAYS of each
+      other (seen 17.12.2026: Axpo counted as five incidents).
+    A test checks chosen cases; this checks every story, so a new kind of mistake shows the day it happens."""
+    problems = []
+    stories = stories_by_cluster(items)
+    starts = []
+    for cid, story in stories.items():
+        named = [i for i in story if i["swiss"] and i["category"] == "incident" and i.get("ai_target")]
+        if not named or any(i.get("separate") for i in story):
+            continue
+        tied = any(i.get("ai_same") or i.get("same_as") or i.get("ai_group") for i in story)
+        keys = {org_key(i["ai_target"]) for i in named} - {frozenset()}
+        # Names with no word in common: "Abacus Research" and "Abacus-Systeme" are one organisation.
+        if not tied and any(not a & b for a in keys for b in keys):
+            problems.append("one story, several organisations: "
+                            + ", ".join(sorted({i["ai_target"] for i in named})))
+        keys = {k for k in keys if not k <= ambiguous}
+        if keys:
+            starts.append((min(i["published"] for i in story), cid, keys, named[0]["ai_target"]))
+    starts.sort()
+    window = dt.timedelta(days=FOLLOW_UP_DAYS)
+    split = set()
+    for n, (start, cid, keys, name) in enumerate(starts):
+        for earlier_start, _, earlier_keys, _ in starts[:n]:
+            if parse_iso(start) - parse_iso(earlier_start) <= window and \
+                    any(same_org(a, b) for a in keys for b in earlier_keys):
+                split.add(fold(name))
+                break
+    problems += [f"one organisation, several stories: {name}" for name in sorted(split)]
+    return problems
