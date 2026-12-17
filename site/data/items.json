@@ -130,9 +130,9 @@
   "first_seen": "2026-12-17T16:17:47Z",
   "cluster": "66a5b122051f97ec",
   "places": [
-   "Winterthur",
-   "Baden"
-  ]
+   "Biel"
+  ],
+  "place_seat": true
  },
  {
   "id": "1d99da91277e1148",
@@ -1946,12 +1946,7 @@
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "c25c3394778a51ae",
-  "places": [
-   "Bern",
-   "Basel",
-   "Zurich",
-   "Vevey"
-  ],
+  "places": [],
   "ai_category": "other"
  },
  {

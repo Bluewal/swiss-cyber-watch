@@ -665,24 +665,17 @@
    "places": [
     {
      "name": "Zurich",
-     "stories": 5,
+     "stories": 4,
      "incidents": 3,
      "last": "2709bbc9814dc983",
      "newest": "2026-12-17T18:59:43Z"
     },
     {
      "name": "Bern",
-     "stories": 4,
+     "stories": 3,
      "incidents": 2,
      "last": "ae3fa81624c33830",
      "newest": "2026-12-16T11:12:43Z"
-    },
-    {
-     "name": "Baden",
-     "stories": 2,
-     "incidents": 2,
-     "last": "66a5b122051f97ec",
-     "newest": "2026-12-17T15:59:36Z"
     },
     {
      "name": "Lausanne",
@@ -699,20 +692,6 @@
      "newest": "2026-12-16T12:40:08Z"
     },
     {
-     "name": "Vevey",
-     "stories": 2,
-     "incidents": 0,
-     "last": "603a1f9d11f4cabf",
-     "newest": "2026-12-15T19:57:00Z"
-    },
-    {
-     "name": "Winterthur",
-     "stories": 2,
-     "incidents": 2,
-     "last": "66a5b122051f97ec",
-     "newest": "2026-12-17T15:59:36Z"
-    },
-    {
      "name": "Altishofen",
      "stories": 1,
      "incidents": 1,
@@ -720,11 +699,11 @@
      "newest": "2026-12-16T10:49:39Z"
     },
     {
-     "name": "Basel",
+     "name": "Baden",
      "stories": 1,
-     "incidents": 0,
-     "last": "c25c3394778a51ae",
-     "newest": "2026-12-11T15:38:31Z"
+     "incidents": 1,
+     "last": "e4f3cae6e599bde7",
+     "newest": "2026-12-17T12:29:23Z"
     },
     {
      "name": "Bellinzona",
@@ -732,6 +711,13 @@
      "incidents": 0,
      "last": "b0b5edbe71b5605f",
      "newest": "2026-12-17T13:28:24Z"
+    },
+    {
+     "name": "Biel",
+     "stories": 1,
+     "incidents": 1,
+     "last": "66a5b122051f97ec",
+     "newest": "2026-12-17T15:59:36Z"
     },
     {
      "name": "Chur",
@@ -760,6 +746,20 @@
      "incidents": 1,
      "last": "20a8bc8a94faab04",
      "newest": "2026-12-16T12:02:34Z"
+    },
+    {
+     "name": "Vevey",
+     "stories": 1,
+     "incidents": 0,
+     "last": "603a1f9d11f4cabf",
+     "newest": "2026-12-15T19:57:00Z"
+    },
+    {
+     "name": "Winterthur",
+     "stories": 1,
+     "incidents": 1,
+     "last": "e049037578a11bf8",
+     "newest": "2026-12-15T09:20:49Z"
     }
    ],
    "kev": {
@@ -830,31 +830,24 @@
    "places": [
     {
      "name": "Bern",
-     "stories": 6,
+     "stories": 5,
      "incidents": 4,
      "last": "ae3fa81624c33830",
      "newest": "2026-12-16T11:12:43Z"
     },
     {
      "name": "Zurich",
-     "stories": 6,
+     "stories": 5,
      "incidents": 4,
      "last": "2709bbc9814dc983",
      "newest": "2026-12-17T18:59:43Z"
     },
     {
      "name": "Vevey",
-     "stories": 4,
+     "stories": 3,
      "incidents": 1,
      "last": "603a1f9d11f4cabf",
      "newest": "2026-12-15T19:57:00Z"
-    },
-    {
-     "name": "Baden",
-     "stories": 2,
-     "incidents": 2,
-     "last": "66a5b122051f97ec",
-     "newest": "2026-12-17T15:59:36Z"
     },
     {
      "name": "Lausanne",
@@ -871,13 +864,6 @@
      "newest": "2026-12-16T12:40:08Z"
     },
     {
-     "name": "Winterthur",
-     "stories": 2,
-     "incidents": 2,
-     "last": "66a5b122051f97ec",
-     "newest": "2026-12-17T15:59:36Z"
-    },
-    {
      "name": "Altishofen",
      "stories": 1,
      "incidents": 1,
@@ -885,11 +871,11 @@
      "newest": "2026-12-16T10:49:39Z"
     },
     {
-     "name": "Basel",
+     "name": "Baden",
      "stories": 1,
-     "incidents": 0,
-     "last": "c25c3394778a51ae",
-     "newest": "2026-12-11T15:38:31Z"
+     "incidents": 1,
+     "last": "e4f3cae6e599bde7",
+     "newest": "2026-12-17T12:29:23Z"
     },
     {
      "name": "Bellinzona",
@@ -897,6 +883,13 @@
      "incidents": 0,
      "last": "b0b5edbe71b5605f",
      "newest": "2026-12-17T13:28:24Z"
+    },
+    {
+     "name": "Biel",
+     "stories": 1,
+     "incidents": 1,
+     "last": "66a5b122051f97ec",
+     "newest": "2026-12-17T15:59:36Z"
     },
     {
      "name": "Chur",
@@ -939,6 +932,13 @@
      "incidents": 1,
      "last": "20a8bc8a94faab04",
      "newest": "2026-12-16T12:02:34Z"
+    },
+    {
+     "name": "Winterthur",
+     "stories": 1,
+     "incidents": 1,
+     "last": "e049037578a11bf8",
+     "newest": "2026-12-15T09:20:49Z"
     }
    ],
    "kev": {
@@ -1011,31 +1011,24 @@
    "places": [
     {
      "name": "Bern",
-     "stories": 8,
+     "stories": 7,
      "incidents": 5,
      "last": "ae3fa81624c33830",
      "newest": "2026-12-16T11:12:43Z"
     },
     {
      "name": "Zurich",
-     "stories": 6,
+     "stories": 5,
      "incidents": 4,
      "last": "2709bbc9814dc983",
      "newest": "2026-12-17T18:59:43Z"
     },
     {
      "name": "Vevey",
-     "stories": 4,
+     "stories": 3,
      "incidents": 1,
      "last": "603a1f9d11f4cabf",
      "newest": "2026-12-15T19:57:00Z"
-    },
-    {
-     "name": "Baden",
-     "stories": 2,
-     "incidents": 2,
-     "last": "66a5b122051f97ec",
-     "newest": "2026-12-17T15:59:36Z"
     },
     {
      "name": "Lausanne",
@@ -1052,13 +1045,6 @@
      "newest": "2026-12-16T12:40:08Z"
     },
     {
-     "name": "Winterthur",
-     "stories": 2,
-     "incidents": 2,
-     "last": "66a5b122051f97ec",
-     "newest": "2026-12-17T15:59:36Z"
-    },
-    {
      "name": "Altishofen",
      "stories": 1,
      "incidents": 1,
@@ -1066,11 +1052,11 @@
      "newest": "2026-12-16T10:49:39Z"
     },
     {
-     "name": "Basel",
+     "name": "Baden",
      "stories": 1,
-     "incidents": 0,
-     "last": "c25c3394778a51ae",
-     "newest": "2026-12-11T15:38:31Z"
+     "incidents": 1,
+     "last": "e4f3cae6e599bde7",
+     "newest": "2026-12-17T12:29:23Z"
     },
     {
      "name": "Bellinzona",
@@ -1078,6 +1064,13 @@
      "incidents": 0,
      "last": "b0b5edbe71b5605f",
      "newest": "2026-12-17T13:28:24Z"
+    },
+    {
+     "name": "Biel",
+     "stories": 1,
+     "incidents": 1,
+     "last": "66a5b122051f97ec",
+     "newest": "2026-12-17T15:59:36Z"
     },
     {
      "name": "Chur",
@@ -1120,6 +1113,13 @@
      "incidents": 1,
      "last": "20a8bc8a94faab04",
      "newest": "2026-12-16T12:02:34Z"
+    },
+    {
+     "name": "Winterthur",
+     "stories": 1,
+     "incidents": 1,
+     "last": "e049037578a11bf8",
+     "newest": "2026-12-15T09:20:49Z"
     }
    ],
    "kev": {
