@@ -238,7 +238,8 @@
   ],
   "corrected": true,
   "ai_seat": "Zürich",
-  "ai_seat_q": 1
+  "ai_seat_q": 1,
+  "place_seat": true
  },
  {
   "id": "0eca08f7bca79966",
@@ -649,7 +650,8 @@
   "ai_target": "tl",
   "ai_swiss": "no",
   "corrected": true,
-  "ai_seat": "Lausanne"
+  "ai_seat": "Lausanne",
+  "place_seat": true
  },
  {
   "id": "2ed92de7617f1a0c",
@@ -2247,7 +2249,8 @@
    "St. Gallen"
   ],
   "ai_seat": "Wittenbach",
-  "ai_seat_q": 1
+  "ai_seat_q": 1,
+  "place_seat": true
  },
  {
   "id": "ec516974462f87ec",
@@ -2894,7 +2897,8 @@
   "places": [
    "Bern"
   ],
-  "ai_seat": "Bern"
+  "ai_seat": "Bern",
+  "place_seat": true
  },
  {
   "id": "03407ffedb61061d",
