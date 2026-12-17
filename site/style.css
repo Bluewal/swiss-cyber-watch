@@ -172,6 +172,8 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 /* Legend of the map's sonar ping: a dot with the same expanding ring. */
 .ping-inline { display: inline-block; position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); margin: 0 5px 0 10px; }
 .ping-inline::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.4px solid var(--blue); animation: sonar-legend 3.5s ease-out infinite; }
+.ping-inline.inc { background: var(--crit); }
+.ping-inline.inc::after { border-color: var(--crit); }
 @keyframes sonar-legend { 0% { opacity: .9; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(2.4); } }
 .lamp-inline.on { background: var(--blue); box-shadow: 0 0 6px var(--blue); }
 .empty { color: var(--fg-dim); font-size: 13px; }
