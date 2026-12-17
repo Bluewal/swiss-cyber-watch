@@ -1,5 +1,30 @@
 [
  {
+  "id": "66a5b122051f97ec",
+  "title": "En bref: Omega, Axpo, Swica… nouvelle série noire sur le front cyber suisse",
+  "link": "https://www.ictjournal.ch/news/2026-12-17/en-bref-omega-axpo-swica-nouvelle-serie-noire-sur-le-front-cyber-suisse",
+  "source": "ictjournal",
+  "source_name": "ICTjournal (news)",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-17T15:59:36Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Biel/Bienne",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Omega",
+  "ai_same": "",
+  "first_seen": "2026-12-17T16:17:47Z",
+  "cluster": "66a5b122051f97ec",
+  "places": [
+   "Winterthur",
+   "Baden"
+  ]
+ },
+ {
   "id": "1d99da91277e1148",
   "title": "Lausanner Verkehrsbetriebe von Cyberangriff ausgebremst",
   "link": "https://www.inside-it.ch/lausanner-verkehrsbetriebe-von-cyberangriff-ausgebremst-20261217",
@@ -158,6 +183,30 @@
   "places": []
  },
  {
+  "id": "4c770bd04acf5c87",
+  "title": "Axpo meldet Cyberangriff",
+  "link": "https://www.itmagazine.ch/artikel/88742/Axpo_meldet_Cyberangriff.html",
+  "source": "itmagazine",
+  "source_name": "Swiss IT Magazine",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-17T12:29:23Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Baden",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Axpo",
+  "ai_same": "4309c9ec547cef9f",
+  "first_seen": "2026-12-17T16:17:47Z",
+  "cluster": "4c770bd04acf5c87",
+  "places": [
+   "Baden"
+  ]
+ },
+ {
   "id": "2d4cb40c118488ba",
   "title": "Cyberangriff trifft Energiekonzern Axpo",
   "link": "https://www.swisscybersecurity.net/news/2026-12-17/cyberangriff-trifft-energiekonzern-axpo",
@@ -174,7 +223,7 @@
   "ai_target": "Axpo",
   "ai_same": "4309c9ec547cef9f",
   "first_seen": "2026-12-17T10:47:44Z",
-  "cluster": "e4f3cae6e599bde7",
+  "cluster": "525d3d7760ed47f0",
   "places": [
    "Baden"
   ],
@@ -215,7 +264,7 @@
   "ai_target": "Axpo",
   "ai_same": "4309c9ec547cef9f",
   "first_seen": "2026-12-17T10:47:44Z",
-  "cluster": "e4f3cae6e599bde7",
+  "cluster": "525d3d7760ed47f0",
   "places": [
    "Baden"
   ],
@@ -256,7 +305,7 @@
   "ai_target": "Axpo",
   "ai_same": "4309c9ec547cef9f",
   "first_seen": "2026-12-17T10:17:52Z",
-  "cluster": "e4f3cae6e599bde7",
+  "cluster": "a30a33be04242694",
   "places": [
    "Baden"
   ],
@@ -416,7 +465,7 @@
   "ai_target": "Axpo",
   "ai_same": "4309c9ec547cef9f",
   "first_seen": "2026-12-17T10:17:52Z",
-  "cluster": "e4f3cae6e599bde7",
+  "cluster": "0eca08f7bca79966",
   "places": [
    "Baden"
   ],

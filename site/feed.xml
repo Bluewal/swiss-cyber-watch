@@ -5,8 +5,16 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-17T15:19:32Z</updated>
+  <updated>2026-12-17T15:59:36Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:66a5b122051f97ec</id>
+    <title>En bref: Omega, Axpo, Swica… nouvelle série noire sur le front cyber suisse</title>
+    <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-17/en-bref-omega-axpo-swica-nouvelle-serie-noire-sur-le-front-cyber-suisse"/>
+    <updated>2026-12-17T15:59:36Z</updated>
+    <category term="incident"/>
+    <summary>Incident · ICTjournal (news)</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:6f4fce817f17fab4</id>
     <title>Les transports publics lausannois à leur tour victimes d’une cyberattaque</title>
@@ -48,12 +56,28 @@
     <summary>Law enforcement · tio.ch</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:e4f3cae6e599bde7</id>
-    <title>Axpo victime d'une cyberattaque, ses infrastructures énergétiques fonctionnent normalement</title>
-    <link rel="alternate" href="https://www.rts.ch/info/economie/2026/article/axpo-victime-d-une-cyberattaque-29450533.html?rts_source=rss_t"/>
+    <id>tag:watch.lucienpannatier.ch,2026:4c770bd04acf5c87</id>
+    <title>Axpo meldet Cyberangriff</title>
+    <link rel="alternate" href="https://www.itmagazine.ch/artikel/88742/Axpo_meldet_Cyberangriff.html"/>
+    <updated>2026-12-17T12:29:23Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swiss IT Magazine</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:525d3d7760ed47f0</id>
+    <title>Cyberangriff trifft Energiekonzern Axpo</title>
+    <link rel="alternate" href="https://www.swisscybersecurity.net/news/2026-12-17/cyberangriff-trifft-energiekonzern-axpo"/>
     <updated>2026-12-17T11:44:18Z</updated>
     <category term="incident"/>
-    <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT, RTS, SRF News, Le Nouvelliste, LFM, 20 Minuten · 8 articles</summary>
+    <summary>Incident · Swisscybersecurity.net, Netzwoche · 2 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:a30a33be04242694</id>
+    <title>Axpo fällt Cyberangreifern zum Opfer</title>
+    <link rel="alternate" href="https://www.inside-it.ch/axpo-faellt-cyberangreifern-zum-opfer-20261217"/>
+    <updated>2026-12-17T10:03:49Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Inside IT</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:f742a1e4160a4bbf</id>
@@ -88,12 +112,28 @@
     <summary>Incident · 20 Minuten</summary>
   </entry>
   <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:0eca08f7bca79966</id>
+    <title>Axpo victime d'une cyberattaque, ses infrastructures énergétiques fonctionnent normalement</title>
+    <link rel="alternate" href="https://www.rts.ch/info/economie/2026/article/axpo-victime-d-une-cyberattaque-29450533.html?rts_source=rss_t"/>
+    <updated>2026-12-16T17:58:04Z</updated>
+    <category term="incident"/>
+    <summary>Incident · RTS</summary>
+  </entry>
+  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:4c5e0cc74411dcf0</id>
     <title>«Ne perdez pas une seconde»: face aux cybercriminels, les entreprises suisses doivent agir de toute urgence</title>
     <link rel="alternate" href="https://www.letemps.ch/cyber/intelligence-artificielle/ne-perdez-pas-une-seconde-face-aux-cybercriminels-les-entreprises-suisses-doivent-agir-de-toute-urgence"/>
     <updated>2026-12-16T17:30:51Z</updated>
     <category term="advisory"/>
     <summary>Advisory · Le Temps (Cyber)</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:e4f3cae6e599bde7</id>
+    <title>Axpo victime d’une cyberattaque</title>
+    <link rel="alternate" href="https://www.lenouvelliste.ch/suisse/suisse-le-plus-grand-producteur-delectricite-du-pays-axpo-victime-dune-cyberattaque-1525818"/>
+    <updated>2026-12-16T16:38:57Z</updated>
+    <category term="incident"/>
+    <summary>Incident · SRF News, Le Nouvelliste, LFM, 20 Minuten · 4 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:18894337c68c6cf5</id>
@@ -366,45 +406,5 @@
     <updated>2026-12-10T16:39:19Z</updated>
     <category term="advisory"/>
     <summary>Advisory · ICTjournal (news)</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:6dc0bc54d8af8a19</id>
-    <title>Gefälschte Amavita-E-Mails locken mit Rabatt auf Erste-Hilfe-Sets</title>
-    <link rel="alternate" href="https://www.swisscybersecurity.net/news/2026-12-10/gefaelschte-amavita-e-mails-locken-mit-rabatt-auf-erste-hilfe-sets"/>
-    <updated>2026-12-10T15:47:54Z</updated>
-    <category term="advisory"/>
-    <summary>Advisory · Swisscybersecurity.net, Netzwoche · 2 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:6fa76b776ee1d873</id>
-    <title>Nestle confirms cyberattack after hackers demand $80 million</title>
-    <link rel="alternate" href="https://www.thelocal.ch/20261210/nestle-confirms-cyberattack-after-hackers-demand-80-million"/>
-    <updated>2026-12-10T13:39:42Z</updated>
-    <category term="incident"/>
-    <summary>Incident · The Local Switzerland</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:a245b41b9055b89f</id>
-    <title>Update: Ransomware-Gruppe veröffentlicht mutmassliche Nestlé-Daten</title>
-    <link rel="alternate" href="https://www.swisscybersecurity.net/news/2026-12-08/cyberkriminelle-nehmen-nestle-ins-visier"/>
-    <updated>2026-12-10T11:51:13Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Swisscybersecurity.net, Netzwoche · 2 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:34deeeb0206bf4ef</id>
-    <title>Server vom Netz: KI-Cyberattacke auf Schweizer Softwarefirma</title>
-    <link rel="alternate" href="https://www.20min.ch/story/abacus-research-ag-server-vom-netz-ki-cyberattacke-auf-schweizer-softwarefirma-103682405"/>
-    <updated>2026-12-09T17:45:11Z</updated>
-    <category term="incident"/>
-    <summary>Incident · 20 Minuten</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:ec516974462f87ec</id>
-    <title>Le Conseil fédéral va signer la Convention de l’ONU contre la cybercriminalité (update)</title>
-    <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-09/le-conseil-federal-va-signer-la-convention-de-lonu-contre-la-cybercriminalite"/>
-    <updated>2026-12-09T16:07:29Z</updated>
-    <category term="policy"/>
-    <summary>Policy · ICTjournal (news)</summary>
   </entry>
 </feed>
