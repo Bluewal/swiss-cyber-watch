@@ -97,7 +97,8 @@ def main() -> int:
                 for key in (field, "link", "url", "press"):
                     url = r.get(key) if isinstance(r, dict) else None
                     if isinstance(url, str) and url.rstrip("/") in ours:
-                        linked[str(r.get("group") or r.get("ransomware") or r.get("group_name") or "no group")] += 1
+                        rw = r.get("ransomware") if isinstance(r.get("ransomware"), dict) else {}
+                        linked[str(r.get("group") or rw.get("group") or "no group")[:40]] += 1
                         break
         md.append(f"\n## Our articles found at ransomware.live by exact URL: {sum(linked.values())}\n")
         md += [f"- {g}: {n}" for g, n in linked.most_common()] or ["- none"]

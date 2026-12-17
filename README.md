@@ -9,7 +9,7 @@ Live at **https://swisscyberwat.ch** · made by [Lucien Pannatier](https://lucie
 - Reads RSS/Atom feeds from Swiss press, the federal administration and the Swiss security community ([`collector/sources.json`](collector/sources.json)).
 - Keeps items whose title matches cyber keywords in French, German or English ([`collector/keywords.json`](collector/keywords.json)).
 - Sorts them into incidents, law enforcement, advisories, policy and other, flags Swiss-related items, names the organisation hit and finds the place, with an AI model and keyword rules as fallback (see below). Groups near-identical headlines into one story, and follow-ups on the same organisation into one incident.
-- Adds aggregate ransomware figures for Switzerland from [ransomware.live](https://www.ransomware.live).
+- Adds aggregate ransomware figures for Switzerland from [ransomware.live](https://www.ransomware.live): its PRO API (free, a personal token in the secret `RANSOMWARE_LIVE_TOKEN`, no delay on new claims; non-commercial use with attribution under its terms), the legacy public API when the token is missing or the PRO API fails. Group names link to their profile on ransomware.live. Its terms forbid re-serving its data as an API or feed: an API of this site must leave the ransomware figures out.
 - Writes static JSON to `site/data/`, which a plain HTML page renders.
 
 ## Principles
@@ -74,6 +74,7 @@ Every failure has a fallback, so the site keeps working; this table says where t
 | healthchecks.io: *AI labels failed … keyword rules used instead* | same | Both models fail: same as above. `HTTP 401/403`: the `CF_AIG_TOKEN` token was deleted or lost its permission; check with *AI shadow test*, test *gateway-auth*. Articles not answered are asked again on the next run. |
 | healthchecks.io: *only N/M news sources working* | the "Sources and method" table on the page | Several outlets failing at once is usually GitHub's network or a short outage: wait a run. If one outlet stays red for a day, test its feed with *Check a feed* and fix its URL in `collector/sources.json`. |
 | Badge stays *degraded* | same table | Under 90 % of sources working, or the federal administration's feed down: as above. |
+| Sources table: ransomware.live working, with *PRO API: HTTP 401/403* in its error | the `ransomware` line of the run log | The PRO token (`RANSOMWARE_LIVE_TOKEN`) is revoked or wrong; the legacy API keeps the figures going. Create a new token at my.ransomware.live and replace the secret. |
 | healthchecks.io: *Cloudflare Radar data is N days old* | the `cloudflare-radar` line of the run log | `RADAR_API_TOKEN` expired or lacks *Account → Radar → Read*. |
 | healthchecks.io: no ping at all, or the data stops moving | Actions → *Collect and deploy*; Workers & Pages → `swiss-cyber-watch-cron` | A failed run: read its log, then *Run workflow* by hand. No run at all: the clock Worker (its cron trigger, or its `GH_TOKEN` secret, a fine-grained GitHub token with *Actions: Read and write*, which may have expired). |
 | The page shows old data | `curl -sI https://swisscyberwat.ch/data/meta.json` | `X-Data-Source: deploy` means KV is not read: check the `DATA` binding of the Pages project and the `KV_NAMESPACE_ID` variable. |

@@ -273,6 +273,7 @@
     "name": "ransomware.live",
     "enabled": true,
     "country": "CH",
+    "url_pro": "https://api-pro.ransomware.live/victims/?country=CH",
     "url": "https://api.ransomware.live/v2/countryvictims/CH",
     "attribution": "https://ransomware.live/"
   }
