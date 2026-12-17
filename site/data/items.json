@@ -42,6 +42,24 @@
   "corrected": true
  },
  {
+  "id": "c72c64f6b4b34947",
+  "title": "Anstieg wegen KI-Agenten – Cybervorfälle bei kritischer Infrastruktur auf Rekordhoch",
+  "link": "https://www.srf.ch/news/wirtschaft/anstieg-wegen-ki-agenten-cybervorfaelle-bei-kritischer-infrastruktur-auf-rekordhoch",
+  "source": "srf",
+  "source_name": "SRF News",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-17T13:24:20Z",
+  "category": "other",
+  "swiss": false,
+  "ai_category": "other",
+  "ai_swiss": "unsure",
+  "ai_place": "",
+  "first_seen": "2026-12-17T14:47:47Z",
+  "cluster": "655c2cc7e247e7af",
+  "places": []
+ },
+ {
   "id": "ac4e0a10123e67df",
   "title": "Neue Herausforderungen – Cybervorfälle bei kritischer Infrastruktur im Rekordhoch",
   "link": "https://www.srf.ch/news/wirtschaft/neue-herausforderungen-cybervorfaelle-bei-kritischer-infrastruktur-im-rekordhoch",
@@ -115,7 +133,7 @@
   "ai_swiss": "yes",
   "ai_place": "",
   "first_seen": "2026-12-17T10:47:44Z",
-  "cluster": "87c5429624186df0",
+  "cluster": "655c2cc7e247e7af",
   "places": []
  },
  {
@@ -156,7 +174,7 @@
   "ai_swiss": "yes",
   "ai_place": "",
   "first_seen": "2026-12-17T10:47:44Z",
-  "cluster": "87c5429624186df0",
+  "cluster": "655c2cc7e247e7af",
   "places": []
  },
  {
@@ -746,7 +764,7 @@
   "ai_swiss": "yes",
   "ai_place": "",
   "first_seen": "2026-12-17T10:17:52Z",
-  "cluster": "87c5429624186df0",
+  "cluster": "655c2cc7e247e7af",
   "places": []
  },
  {
@@ -839,7 +857,7 @@
   "category": "other",
   "swiss": true,
   "first_seen": "2026-12-15T18:17:09Z",
-  "cluster": "87c5429624186df0",
+  "cluster": "655c2cc7e247e7af",
   "places": [],
   "ai_category": "other"
  },
@@ -855,7 +873,7 @@
   "category": "other",
   "swiss": true,
   "first_seen": "2026-12-15T16:17:15Z",
-  "cluster": "87c5429624186df0",
+  "cluster": "655c2cc7e247e7af",
   "places": [],
   "ai_category": "other"
  },
@@ -1224,7 +1242,7 @@
   "category": "policy",
   "swiss": true,
   "first_seen": "2026-12-15T07:01:26Z",
-  "cluster": "87c5429624186df0",
+  "cluster": "655c2cc7e247e7af",
   "places": [],
   "ai_category": "policy"
  },
@@ -1312,7 +1330,7 @@
   "category": "policy",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "87c5429624186df0",
+  "cluster": "655c2cc7e247e7af",
   "places": [],
   "ai_category": "policy"
  },
@@ -1360,7 +1378,7 @@
   "category": "policy",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "87c5429624186df0",
+  "cluster": "655c2cc7e247e7af",
   "places": [],
   "ai_category": "policy"
  },
@@ -1393,7 +1411,7 @@
   "category": "policy",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "87c5429624186df0",
+  "cluster": "655c2cc7e247e7af",
   "places": [],
   "ai_category": "policy"
  },
@@ -1651,7 +1669,7 @@
   "ai_swiss": "yes",
   "ai_place": "",
   "first_seen": "2026-12-17T10:17:52Z",
-  "cluster": "87c5429624186df0",
+  "cluster": "655c2cc7e247e7af",
   "places": []
  },
  {
