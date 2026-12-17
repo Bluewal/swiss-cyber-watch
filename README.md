@@ -64,13 +64,13 @@ The collector, in `collector/` (Python, standard library only):
 | `ai.py` | The one question asked of the AI model per article (category, Swiss, organisation, place). |
 | `stories.py` | Groups articles into stories: one incident = one organisation hit. |
 | `places.py` | Places named in headlines (`places.json`) and the ones the AI model read. |
-| `external.py` | Ransomware.live (aggregates only), CISA KEV, Cloudflare Radar. |
+| `external.py` | Ransomware.live (aggregates only), Cloudflare Radar. |
 | `outputs.py` | The files the site reads: stats, history, periods, summary, Atom feeds. |
 | `common.py` | Shared helpers: paths, text, dates, fetching. |
 
 Every week, a read-only check of everything worth looking at: [`docs/CHECKS.md`](docs/CHECKS.md) (with `tools/weekly_check.py`).
 
-- **Rhythm.** The clock starts a run every 30 minutes. Each source is read at its own rhythm, `every` in [`collector/sources.json`](collector/sources.json) (default 30 minutes): the outlets that often refuse automated readers (the Netzmedien group, IT Magazine, The Local) are read every two hours, as before; Ransomware.live, CISA KEV and Cloudflare Radar too. The rule is stateless (`due()` in `collect.py`: runs are numbered by 30-minute slots), so a missed run only delays a source to its next slot. A source that is not due keeps its last status.
+- **Rhythm.** The clock starts a run every 30 minutes. Each source is read at its own rhythm, `every` in [`collector/sources.json`](collector/sources.json) (default 30 minutes): the outlets that often refuse automated readers (the Netzmedien group, IT Magazine, The Local) are read every two hours, as before; Ransomware.live and Cloudflare Radar too. The rule is stateless (`due()` in `collect.py`: runs are numbered by 30-minute slots), so a missed run only delays a source to its next slot. A source that is not due keeps its last status.
 - **Data in KV.** After every run, [`tools/kv_sync.py`](tools/kv_sync.py) writes the changed files to the KV namespace (a `manifest` key holds their hashes; every file once a day and after a code push). The Pages Function serves them at the same URLs, with an ETag (a 304 when unchanged), `no-cache` for the data and five minutes for the feeds, the site's security headers, and the CORS header of `latest.json`. It answers only those paths (`site/_routes.json`): every other file is static.
 - **Fallbacks.** No KV binding, missing key, KV down or the daily Functions limit reached (Pages fails open): the copy of the data in the last deploy is served, at most a day old (the 03:17 UTC run deploys every day). `X-Data-Source: kv` or `deploy` says which. A KV write failure turns the healthchecks.io ping red. Without the `KV_NAMESPACE_ID` variable, the workflow works as before KV: it deploys when the data changed.
 - **Live page.** An open page checks `data/meta.json` every 5 minutes while visible, and on return to the tab, and redraws with the new data at a quiet moment (scrolled to the top, left alone for a minute, or in a background tab); after a day open, it reloads.

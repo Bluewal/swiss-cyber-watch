@@ -461,39 +461,6 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(summary["counts"], {"stories": p["30"]["stories"], "incidents": p["30"]["incidents"]})
         self.assertEqual({m["name"]: m["stories"] for m in summary["map"]["places"]}, {"Bern": 2, "Geneva": 1})
 
-    def test_kev(self):
-        now = dt.datetime(2026, 12, 15, 8, tzinfo=dt.timezone.utc)
-        def row(cve, added, ransomware="Unknown", vendor="Fortinet"):
-            return {"cveID": cve, "vendorProject": vendor, "product": "FortiOS", "vulnerabilityName": "Fortinet FortiOS Heap Overflow",
-                    "dateAdded": added, "knownRansomwareCampaignUse": ransomware, "notes": "long text not kept"}
-        payload = {"catalogVersion": "2026.12.14", "vulnerabilities": [
-            row("CVE-2026-1111", "2026-12-14", "Known"), row("CVE-2026-2222", "2026-12-01"),
-            row("CVE-2020-0001", "2026-08-01"), row("not-a-cve", "2026-12-10"), row("CVE-2026-3333", "2026-12-20")]}
-        calls = []
-        def fetcher(url):
-            calls.append(url)
-            if "cisa.gov" in url:
-                raise collect.FeedError("HTTP 403")
-            return json.dumps(payload).encode()
-        kev, health = collect.collect_kev(None, now, fetcher)
-        self.assertTrue(health["ok"])
-        self.assertEqual(len(calls), 2, "falls back to the GitHub mirror")
-        self.assertEqual([k["cve"] for k in kev["items"]], ["CVE-2026-1111", "CVE-2026-2222"],
-                         "last 90 days only, newest first; no future date, no malformed id")
-        self.assertTrue(kev["items"][0]["ransomware"])
-        same_day = collect.kev_entries({"vulnerabilities": [row("CVE-2026-9999", "2026-12-14"),
-                                                            row("CVE-2026-1000", "2026-12-14", "Known")]}, now)
-        self.assertEqual([k["cve"] for k in same_day], ["CVE-2026-1000", "CVE-2026-9999"], "ransomware first on the same day")
-        self.assertNotIn("notes", kev["items"][0])
-        p = collect.build_periods([], {}, now, kev)
-        self.assertEqual(p["7"]["kev"], {"added": 1, "ransomware": 1})
-        self.assertEqual(p["30"]["kev"], {"added": 2, "ransomware": 1})
-        def down(url):
-            raise collect.FeedError("offline")
-        kept, health = collect.collect_kev(kev, now, down)
-        self.assertFalse(health["ok"])
-        self.assertEqual(kept, kev, "the last data is kept when the source is down")
-
     def test_unplaced_issues_open_once(self):
         import importlib.util, os
         spec = importlib.util.spec_from_file_location("unplaced", collect.ROOT / "tools" / "unplaced_issues.py")
@@ -711,7 +678,6 @@ class PipelineTests(unittest.TestCase):
             self.assertFalse(any("ictjournal" in u or "ransomware" in u for u in calls))
             self.assertTrue(any("inside-it" in u for u in calls), "the others are read on every run")
             self.assertTrue(any("netzwoche" in u for u in calls), "a two-hourly source that failed is retried at once")
-            self.assertTrue(any("known_exploited" in u for u in calls), "so is a side source that failed")
             meta = {s["id"]: s for s in json.loads((out / "meta.json").read_text())["sources"]}
             self.assertEqual(meta["ictjournal"], first["ictjournal"])
             self.assertEqual(meta["inside-it"]["checked"], collect.iso(later))
@@ -1159,6 +1125,24 @@ class KVSyncTests(unittest.TestCase):
                          ["data/items.json"])
         self.assertEqual(store["data/meta.json"], '{"generated": "new"}')
         self.assertEqual(json.loads(store["manifest"])["data/meta.json"], kv_sync.digest(files["data/meta.json"]))
+
+    def test_removed_file_is_deleted_from_kv(self):
+        store, calls = {}, []
+        def send(method, url, token, body=None):
+            calls.append((method, url.rsplit("/", 1)[-1]))
+            if method == "GET":
+                return store.get("manifest")
+            if method == "PUT":
+                for pair in json.loads(body):
+                    store[pair["key"]] = pair["value"]
+                return b'{"success": true}'
+            return b'{"success": true}'
+        kv_sync.sync({"data/kev.json": b"{}", "data/items.json": b"[]"}, "t", "a", "n", send=send)
+        written = kv_sync.sync({"data/items.json": b"[]"}, "t", "a", "n", send=send)
+        self.assertEqual(written, ["deleted data/kev.json"])
+        self.assertIn(("DELETE", "data%2Fkev.json"), calls)
+        self.assertNotIn("data/kev.json", json.loads(store["manifest"]))
+        self.assertEqual(kv_sync.sync({"data/items.json": b"[]"}, "t", "a", "n", send=send), [], "nothing left to do")
 
     def test_refused_write_is_an_error(self):
         def send(method, url, token, body=None):
