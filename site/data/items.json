@@ -29,13 +29,14 @@
   "lang": "fr",
   "published": "2026-12-17T06:56:42Z",
   "category": "advisory",
-  "swiss": false,
+  "swiss": true,
   "ai_category": "advisory",
   "ai_swiss": "unsure",
   "ai_place": "",
   "first_seen": "2026-12-17T07:18:09Z",
   "cluster": "8d95ac1342f9b7cc",
-  "places": []
+  "places": [],
+  "corrected": true
  },
  {
   "id": "6df2a728c52fac57",

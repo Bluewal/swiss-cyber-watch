@@ -5,8 +5,16 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-16T20:25:22Z</updated>
+  <updated>2026-12-17T06:56:42Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:8d95ac1342f9b7cc</id>
+    <title>Gare à vous: une vague de piratage frappe des milliers d'hôtels</title>
+    <link rel="alternate" href="https://www.20min.ch/fr/story/tentatives-d-escroquerie-gare-a-vous-une-vague-de-piratage-frappe-des-milliers-d-hotels-103686687"/>
+    <updated>2026-12-17T06:56:42Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · 20 minutes</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:6df2a728c52fac57</id>
     <title>Hacker-Angriffe – Cyber-Chef des Bundes warnt vor automatisierten KI-Attacken</title>
