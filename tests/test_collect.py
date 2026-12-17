@@ -735,8 +735,16 @@ class AITests(unittest.TestCase):
             self.assertEqual(old["ai_seat"], "Lausanne")
             self.assertNotIn("ai_seat", placed, "a place written in the text needs no seat")
             self.assertEqual(old["ai_target"], "tl", "the other answers stay")
+            self.assertIn('"organisation": "tl"', model.calls[0]["messages"][1]["content"],
+                          "the organisation found the first time is given (no teaser is stored)")
             collect.ai.unified([old, placed], collect.in_title, model)
         self.assertEqual(len(model.calls), 1, "asked once")
+        early = {**{k: v for k, v in old.items() if k != "ai_seat_q"}, "ai_seat": ""}  # first backfill: headline only
+        model = self.seat_model("Zürich")
+        with mock.patch.dict(os.environ, self.ENV), mock.patch.object(collect.ai, "SEAT", True):
+            collect.ai.unified([early], collect.in_title, model)
+            collect.ai.unified([early], collect.in_title, model)
+        self.assertEqual((early["ai_seat"], len(model.calls)), ("Zürich", 1), "asked once more, with the organisation")
 
     def test_failure_keeps_answered_batches(self):
         items = self.items(25)

@@ -75,7 +75,7 @@ Answer with JSON only: {"items": [{"i": <number>, "category": "<category>", "swi
 # seats at the place the site already had, 5 incidents placed that had none, other answers unchanged.
 # SEAT = False would leave the question exactly as before.
 SEAT = True
-SEAT_LINE = """- seat: only when category is incident and org is given: the Swiss municipality where that organisation is based (its head office; for a hotel, hospital, school, shop or local authority, where it is), from your own knowledge, ONLY if you are certain. Write the municipality as officially written ("Zürich", "Genève", "Biel/Bienne"); for a cantonal authority whose canton you know, its capital. null if you are not certain, if the organisation is not based in Switzerland or has no clear seat. A wrong seat is worse than none.
+SEAT_LINE = """- seat: only when category is incident and org is given: the Swiss municipality where that organisation is based (its head office; for a hotel, hospital, school, shop or local authority, where it is), from your own knowledge, ONLY if you are certain. Write the municipality as officially written ("Zürich", "Genève", "Biel/Bienne"); for a cantonal authority whose canton you know, its capital. null if you are not certain, if the organisation is not based in Switzerland or has no clear seat. A wrong seat is worse than none. An entry that gives "organisation" is an incident asked again for its seat: that is the organisation hit.
 """
 
 
@@ -137,7 +137,11 @@ def entries_of(text: str, count: int, key: str = "items") -> dict[int, dict]:
 
 
 def user_message(chunk: list[dict], known: list[str]) -> str:
-    lines = [f"{n}. " + json.dumps({"headline": e["title"], "teaser": e.get("teaser") or None}, ensure_ascii=False)
+    # A stored incident asked again for its seat has no teaser any more (never stored): the organisation
+    # found the first time is given instead, as "organisation".
+    lines = [f"{n}. " + json.dumps({"headline": e["title"], "teaser": e.get("teaser") or None,
+                                    **({"organisation": e["ai_target"]} if e.get("ai_category") and e.get("ai_target") else {})},
+                                   ensure_ascii=False)
              for n, e in enumerate(chunk)]
     if not known:
         return "\n".join(lines)
@@ -205,8 +209,9 @@ def unified(items: list[dict], name_in, poster=None, known: list[tuple[str, str]
     pending = sorted((i for i in items if not i.get("ai_category")), key=lambda i: i["published"], reverse=True)
     if SEAT:  # incidents asked before the seat existed, with an organisation and no place: asked once more,
         # for the seat only (their other answers stay)
+        # (ai_seat_q: asked with the organisation given; the first backfill, on 2026-12-17, had only the headline)
         pending += sorted((i for i in items if i.get("ai_category") == "incident" and i.get("ai_target")
-                           and not i.get("ai_place") and "ai_seat" not in i),
+                           and not i.get("ai_place") and not i.get("ai_seat") and not i.get("ai_seat_q")),
                           key=lambda i: i["published"], reverse=True)
     pending = pending[:MAX_PER_RUN]
     status.update(ok=True, error=None)
@@ -216,14 +221,14 @@ def unified(items: list[dict], name_in, poster=None, known: list[tuple[str, str]
     answers, error, used, handovers = ask_unified(pending, account, token, poster or post, known=names)
     for item, answer in zip(pending, answers):
         if answer and item.get("ai_category"):  # asked for the seat only: whatever the answer, never again
-            item["ai_seat"] = seat_of(answer)
+            item["ai_seat"], item["ai_seat_q"] = seat_of(answer), 1
             status["labelled"] += 1
             continue
         category = (answer or {}).get("category")
         if category not in CATEGORIES:
             continue  # asked again next run
         if SEAT and category == "incident":
-            item["ai_seat"] = seat_of(answer)
+            item["ai_seat"], item["ai_seat_q"] = seat_of(answer), 1
         item["ai_category"] = category
         if answer.get("swiss") in SWISS_ANSWERS:
             item["ai_swiss"] = answer["swiss"]
