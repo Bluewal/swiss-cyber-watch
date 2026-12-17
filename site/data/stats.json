@@ -610,10 +610,10 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-17T10:47:44Z",
+  "generated": "2026-12-17T11:17:45Z",
   "7": {
    "stories": 46,
-   "incidents": 17,
+   "incidents": 16,
    "incident_started": {
     "e4f3cae6e599bde7": "2026-12-16T15:30:03Z",
     "00e67c4e5efc4c12": "2026-12-16T18:51:59Z",
@@ -996,18 +996,18 @@
    ],
    "places": [
     {
+     "name": "Bern",
+     "stories": 8,
+     "incidents": 5,
+     "last": "ae3fa81624c33830",
+     "newest": "2026-12-16T11:12:43Z"
+    },
+    {
      "name": "Vevey",
      "stories": 8,
      "incidents": 5,
      "last": "603a1f9d11f4cabf",
      "newest": "2026-12-15T19:57:00Z"
-    },
-    {
-     "name": "Bern",
-     "stories": 7,
-     "incidents": 4,
-     "last": "ae3fa81624c33830",
-     "newest": "2026-12-16T11:12:43Z"
     },
     {
      "name": "Zurich",

@@ -19,7 +19,8 @@
   "cluster": "e4f3cae6e599bde7",
   "places": [
    "Baden"
-  ]
+  ],
+  "ai_seat": "Baden"
  },
  {
   "id": "2d8469f488e48e59",
@@ -59,7 +60,8 @@
   "cluster": "e4f3cae6e599bde7",
   "places": [
    "Baden"
-  ]
+  ],
+  "ai_seat": "Baden"
  },
  {
   "id": "f136d2df11006c4e",
@@ -99,7 +101,8 @@
   "cluster": "e4f3cae6e599bde7",
   "places": [
    "Baden"
-  ]
+  ],
+  "ai_seat": "Baden"
  },
  {
   "id": "f742a1e4160a4bbf",
@@ -121,7 +124,7 @@
  },
  {
   "id": "1b40abcdce9832c5",
-  "title": "Achtung, Betrugsfalle: Auch Kronenhalle warnt seine Gäste",
+  "title": "Achtung, Betrugsfalle: Auch Kronenhalle warnt ihre Gäste",
   "link": "https://www.20min.ch/story/cyberangriff-achtung-betrugsfalle-gastro-reservationssystem-gehackt-103686923",
   "source": "20min-de",
   "source_name": "20 Minuten",
@@ -137,7 +140,8 @@
   "ai_same": "",
   "first_seen": "2026-12-17T09:17:47Z",
   "cluster": "6ef10db3266062e5",
-  "places": []
+  "places": [],
+  "ai_seat": ""
  },
  {
   "id": "95477cfc656abd3d",
@@ -211,7 +215,8 @@
   "first_seen": "2026-12-16T19:21:11Z",
   "cluster": "00e67c4e5efc4c12",
   "places": [],
-  "corrected": true
+  "corrected": true,
+  "ai_seat": ""
  },
  {
   "id": "0eca08f7bca79966",
@@ -233,7 +238,8 @@
   "cluster": "e4f3cae6e599bde7",
   "places": [
    "Baden"
-  ]
+  ],
+  "ai_seat": "Baden"
  },
  {
   "id": "4c5e0cc74411dcf0",
@@ -286,7 +292,8 @@
    "Baden"
   ],
   "ai_target": "Axpo",
-  "ai_group": "e4f3cae6e599bde7"
+  "ai_group": "e4f3cae6e599bde7",
+  "ai_seat": "Baden"
  },
  {
   "id": "97b949192af1f0a2",
@@ -306,7 +313,8 @@
    "Lausanne"
   ],
   "ai_target": "Les transports publics lausannois",
-  "ai_group": ""
+  "ai_group": "",
+  "ai_seat": "Lausanne"
  },
  {
   "id": "09d26fd1b769fdaf",
@@ -326,7 +334,8 @@
    "Baden"
   ],
   "ai_target": "Axpo",
-  "ai_group": "e4f3cae6e599bde7"
+  "ai_group": "e4f3cae6e599bde7",
+  "ai_seat": "Baden"
  },
  {
   "id": "4309c9ec547cef9f",
@@ -346,7 +355,8 @@
    "Baden"
   ],
   "ai_target": "Axpo",
-  "ai_group": "e4f3cae6e599bde7"
+  "ai_group": "e4f3cae6e599bde7",
+  "ai_seat": "Baden"
  },
  {
   "id": "90cbc76e283f33e8",
@@ -401,7 +411,8 @@
    "St. Gallen"
   ],
   "ai_target": "Abacus",
-  "ai_group": ""
+  "ai_group": "",
+  "ai_seat": "Wittenbach"
  },
  {
   "id": "a5808125f1392957",
@@ -439,7 +450,8 @@
    "Rheinfelden"
   ],
   "ai_group": "",
-  "ai_target": "Feldschlösschen"
+  "ai_target": "Feldschlösschen",
+  "ai_seat": "Rheinfelden"
  },
  {
   "id": "ae3fa81624c33830",
@@ -477,7 +489,8 @@
    "Rheinfelden"
   ],
   "ai_group": "",
-  "ai_target": "Feldschlösschen"
+  "ai_target": "Feldschlösschen",
+  "ai_seat": "Rheinfelden"
  },
  {
   "id": "454e3d4b59f95725",
@@ -514,7 +527,8 @@
    "Altishofen"
   ],
   "ai_group": "",
-  "ai_target": "Galliker"
+  "ai_target": "Galliker",
+  "ai_seat": "Altishofen"
  },
  {
   "id": "68d27dc18d18d51e",
@@ -534,7 +548,8 @@
    "Engelberg"
   ],
   "ai_group": "",
-  "ai_target": "Titlisbahnen"
+  "ai_target": "Titlisbahnen",
+  "ai_seat": "Engelberg"
  },
  {
   "id": "63073fa4dc895284",
@@ -572,7 +587,8 @@
   ],
   "ai_group": "",
   "ai_target": "Terre des hommes",
-  "corrected": true
+  "corrected": true,
+  "ai_seat": "Lausanne"
  },
  {
   "id": "7d713a1e9bf58e6b",
@@ -604,11 +620,14 @@
   "ai_category": "incident",
   "first_seen": "2026-12-16T10:17:10Z",
   "cluster": "6f4fce817f17fab4",
-  "places": [],
+  "places": [
+   "Lausanne"
+  ],
   "ai_group": "6f4fce817f17fab4",
   "ai_target": "tl",
   "ai_swiss": "no",
-  "corrected": true
+  "corrected": true,
+  "ai_seat": "Lausanne"
  },
  {
   "id": "2ed92de7617f1a0c",
@@ -647,7 +666,8 @@
    "Lausanne"
   ],
   "ai_group": "",
-  "ai_target": "Les transports publics lausannois"
+  "ai_target": "Les transports publics lausannois",
+  "ai_seat": "Lausanne"
  },
  {
   "id": "1c194a70cdcf98fe",
@@ -667,7 +687,8 @@
    "Lausanne"
   ],
   "ai_group": "",
-  "ai_target": "Kinderhilfswerk Terre des hommes"
+  "ai_target": "Kinderhilfswerk Terre des hommes",
+  "ai_seat": "Lausanne"
  },
  {
   "id": "f272edee63a2b053",
@@ -752,7 +773,8 @@
   "places": [],
   "ai_category": "incident",
   "ai_group": "",
-  "ai_target": "Fischerei- und Jagdverwaltung"
+  "ai_target": "Fischerei- und Jagdverwaltung",
+  "ai_seat": ""
  },
  {
   "id": "61ab1cf4e8b4a10e",
@@ -870,7 +892,8 @@
   ],
   "ai_category": "incident",
   "ai_group": "",
-  "ai_target": "Swica"
+  "ai_target": "Swica",
+  "ai_seat": "Winterthur"
  },
  {
   "id": "d5df788ca5c45140",
@@ -890,7 +913,8 @@
   ],
   "ai_category": "incident",
   "ai_group": "",
-  "ai_target": "Swica"
+  "ai_target": "Swica",
+  "ai_seat": "Winterthur"
  },
  {
   "id": "87d3f507058a0dd6",
@@ -1010,7 +1034,8 @@
   ],
   "ai_category": "incident",
   "ai_group": "",
-  "ai_target": "Swica"
+  "ai_target": "Swica",
+  "ai_seat": "Winterthur"
  },
  {
   "id": "c33d7bac5a8f8658",
@@ -1064,7 +1089,8 @@
   ],
   "ai_category": "incident",
   "ai_group": "",
-  "ai_target": "Swica"
+  "ai_target": "Swica",
+  "ai_seat": "Winterthur"
  },
  {
   "id": "eb7f099567829cc9",
@@ -1117,7 +1143,8 @@
   ],
   "ai_category": "incident",
   "ai_group": "",
-  "ai_target": "Abacus-Systeme"
+  "ai_target": "Abacus-Systeme",
+  "ai_seat": "Wittenbach"
  },
  {
   "id": "1e638c77d688e7e3",
@@ -1285,7 +1312,8 @@
   ],
   "ai_category": "incident",
   "ai_group": "",
-  "ai_target": "Primarschule Wilen"
+  "ai_target": "Primarschule Wilen",
+  "ai_seat": "Wilen"
  },
  {
   "id": "38accbcce61a5b31",
@@ -1540,7 +1568,8 @@
    "Bern"
   ],
   "ai_category": "incident",
-  "ai_target": "Mobiliar"
+  "ai_target": "Mobiliar",
+  "ai_seat": "Bern"
  },
  {
   "id": "14046abfb50a005b",
@@ -1597,7 +1626,8 @@
    "Bern"
   ],
   "ai_category": "incident",
-  "ai_target": "Mobiliar"
+  "ai_target": "Mobiliar",
+  "ai_seat": "Bern"
  },
  {
   "id": "d05a184bbf09de05",
@@ -1616,7 +1646,8 @@
    "Bern"
   ],
   "ai_category": "incident",
-  "ai_target": "Bedag"
+  "ai_target": "Bedag",
+  "ai_seat": "Bern"
  },
  {
   "id": "c38a56b6c4f3d2c9",
@@ -1635,7 +1666,8 @@
    "Bern"
   ],
   "ai_category": "incident",
-  "ai_target": "Bedag"
+  "ai_target": "Bedag",
+  "ai_seat": "Bern"
  },
  {
   "id": "ac411abcb766970f",
@@ -1654,7 +1686,8 @@
    "Bern"
   ],
   "ai_category": "incident",
-  "ai_target": "Bedag"
+  "ai_target": "Bedag",
+  "ai_seat": "Bern"
  },
  {
   "id": "aaacfde5be407f1a",
@@ -1673,7 +1706,8 @@
    "Bern"
   ],
   "ai_category": "incident",
-  "ai_target": "Bedag Informatik"
+  "ai_target": "Bedag Informatik",
+  "ai_seat": "Bern"
  },
  {
   "id": "855bf530dac6d303",
@@ -1692,7 +1726,8 @@
    "Bern"
   ],
   "ai_category": "incident",
-  "ai_target": "La Mobilière"
+  "ai_target": "La Mobilière",
+  "ai_seat": "Bern"
  },
  {
   "id": "37fdf2312734b68c",
@@ -1711,7 +1746,8 @@
    "Bern"
   ],
   "ai_category": "incident",
-  "ai_target": "Mobiliar"
+  "ai_target": "Mobiliar",
+  "ai_seat": "Bern"
  },
  {
   "id": "a388be8750fc5b35",
@@ -1730,7 +1766,8 @@
    "Chur"
   ],
   "ai_category": "incident",
-  "ai_target": "Rhätischen Bahn"
+  "ai_target": "Rhätischen Bahn",
+  "ai_seat": "Chur"
  },
  {
   "id": "6fd38ef8d620430f",
@@ -1749,7 +1786,8 @@
    "Glarus"
   ],
   "ai_category": "incident",
-  "ai_target": "Chocolatier Läderach"
+  "ai_target": "Chocolatier Läderach",
+  "ai_seat": "Ennenda"
  },
  {
   "id": "c88f338d8994a08b",
@@ -1769,7 +1807,8 @@
   ],
   "ai_category": "incident",
   "ai_group": "",
-  "ai_target": "Abacus"
+  "ai_target": "Abacus",
+  "ai_seat": "Wittenbach"
  },
  {
   "id": "18906140e1a1a90b",
@@ -1788,7 +1827,8 @@
    "Chur"
   ],
   "ai_category": "incident",
-  "ai_target": "Rhätischen Bahn"
+  "ai_target": "Rhätischen Bahn",
+  "ai_seat": "Chur"
  },
  {
   "id": "25d530fcf2bd7cfc",
@@ -1807,7 +1847,8 @@
    "Glarus"
   ],
   "ai_category": "incident",
-  "ai_target": "Chocolatier Läderach"
+  "ai_target": "Chocolatier Läderach",
+  "ai_seat": "Ennenda"
  },
  {
   "id": "29d0b3b98917bfca",
@@ -1827,7 +1868,8 @@
   ],
   "ai_category": "incident",
   "ai_group": "",
-  "ai_target": "Abacus"
+  "ai_target": "Abacus",
+  "ai_seat": "Wittenbach"
  },
  {
   "id": "7f5e9a897dde7062",
@@ -1864,7 +1906,8 @@
   ],
   "ai_category": "incident",
   "ai_group": "",
-  "ai_target": "Abacus"
+  "ai_target": "Abacus",
+  "ai_seat": "Wittenbach"
  },
  {
   "id": "e3bf8977bbca6719",
@@ -1999,7 +2042,8 @@
    "Vevey"
   ],
   "ai_category": "incident",
-  "ai_target": "Nestle"
+  "ai_target": "Nestle",
+  "ai_seat": "Vevey"
  },
  {
   "id": "6354878cc46cfeb8",
@@ -2018,7 +2062,8 @@
    "Glarus"
   ],
   "ai_category": "incident",
-  "ai_target": "Chocolatier Läderach"
+  "ai_target": "Chocolatier Läderach",
+  "ai_seat": "Ennenda"
  },
  {
   "id": "a9b58d90e4d94b7a",
@@ -2037,7 +2082,8 @@
    "Vevey"
   ],
   "ai_category": "incident",
-  "ai_target": "Nestlé"
+  "ai_target": "Nestlé",
+  "ai_seat": "Vevey"
  },
  {
   "id": "9553fb5d57148e80",
@@ -2057,7 +2103,8 @@
   ],
   "ai_category": "incident",
   "ai_group": "",
-  "ai_target": "Abacus Research"
+  "ai_target": "Abacus Research",
+  "ai_seat": "Wittenbach"
  },
  {
   "id": "a245b41b9055b89f",
@@ -2076,7 +2123,8 @@
    "Vevey"
   ],
   "ai_category": "incident",
-  "ai_target": "Nestlé"
+  "ai_target": "Nestlé",
+  "ai_seat": "Vevey"
  },
  {
   "id": "436a882118222f6c",
@@ -2113,7 +2161,8 @@
   ],
   "ai_category": "incident",
   "ai_group": "",
-  "ai_target": "Abacus"
+  "ai_target": "Abacus",
+  "ai_seat": "Wittenbach"
  },
  {
   "id": "349a241963432b65",
@@ -2150,7 +2199,8 @@
   ],
   "ai_category": "incident",
   "ai_group": "",
-  "ai_target": "Abacus"
+  "ai_target": "Abacus",
+  "ai_seat": "Wittenbach"
  },
  {
   "id": "4a8e103dd780ac92",
@@ -2170,7 +2220,8 @@
   "ai_same": "18894337c68c6cf5",
   "first_seen": "2026-12-17T10:17:52Z",
   "cluster": "34deeeb0206bf4ef",
-  "places": []
+  "places": [],
+  "ai_seat": ""
  },
  {
   "id": "ec516974462f87ec",
@@ -2239,7 +2290,8 @@
    "Bern"
   ],
   "ai_category": "incident",
-  "ai_target": "Computerschule Bern"
+  "ai_target": "Computerschule Bern",
+  "ai_seat": "Bern"
  },
  {
   "id": "7d79eb46e7c5af1c",
@@ -2258,7 +2310,8 @@
    "Geneva"
   ],
   "ai_category": "incident",
-  "ai_target": "Infomaniak"
+  "ai_target": "Infomaniak",
+  "ai_seat": "Genève"
  },
  {
   "id": "f904a8a6396996cc",
@@ -2331,7 +2384,8 @@
   "cluster": "c19c6001c920b227",
   "places": [
    "Vevey"
-  ]
+  ],
+  "ai_seat": "Vevey"
  },
  {
   "id": "ac104d606028b64e",
@@ -2353,7 +2407,8 @@
   "cluster": "ac104d606028b64e",
   "places": [
    "Vevey"
-  ]
+  ],
+  "ai_seat": "Vevey"
  },
  {
   "id": "eef7ac5e27b895bf",
@@ -2372,7 +2427,8 @@
   "places": [
    "Vevey"
   ],
-  "ai_target": "Nestlé"
+  "ai_target": "Nestlé",
+  "ai_seat": "Vevey"
  },
  {
   "id": "75f29816e141dba4",
@@ -2394,7 +2450,8 @@
   "cluster": "75f29816e141dba4",
   "places": [
    "Zurich"
-  ]
+  ],
+  "ai_seat": "Zürich"
  },
  {
   "id": "3295b996f3dc98e1",
@@ -2431,7 +2488,8 @@
   "ai_same": "",
   "first_seen": "2026-12-17T10:17:52Z",
   "cluster": "dc8e458adc659d1f",
-  "places": []
+  "places": [],
+  "ai_seat": ""
  },
  {
   "id": "e88627da69a0d8a0",
@@ -2600,7 +2658,8 @@
    "Bern"
   ],
   "ai_category": "incident",
-  "ai_target": "Publica"
+  "ai_target": "Publica",
+  "ai_seat": ""
  },
  {
   "id": "e9dc23346092d6f9",
@@ -2764,7 +2823,8 @@
   "ai_same": "",
   "first_seen": "2026-12-17T10:17:52Z",
   "cluster": "d7bdc16f3926c2f5",
-  "places": []
+  "places": [],
+  "ai_seat": ""
  },
  {
   "id": "d4e07ce497f3b7c7",
@@ -2802,7 +2862,10 @@
   "ai_same": "f91d7aa831923c31",
   "first_seen": "2026-12-17T10:17:52Z",
   "cluster": "6c27ce00c86f3140",
-  "places": []
+  "places": [
+   "Bern"
+  ],
+  "ai_seat": "Bern"
  },
  {
   "id": "03407ffedb61061d",
