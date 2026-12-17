@@ -162,7 +162,7 @@ function clusters(items) {
   return [...map.values()].map((list) => {
     list.sort((a, b) => b.published.localeCompare(a.published));
     // An incident report first (a story with one is an incident), then French, English, German, then
-    // the newest: same rule as lead_item() in collector/collect.py.
+    // the newest: same rule as lead_item() in collector/outputs.py.
     const lead = [...list].sort((a, b) =>
       (a.category !== "incident") - (b.category !== "incident")
       || (LANG_RANK[a.lang] ?? 3) - (LANG_RANK[b.lang] ?? 3) || b.published.localeCompare(a.published))[0];
@@ -194,7 +194,7 @@ function addExtraPlaces() {
 }
 
 // The places a story is in: those its articles name. The collector matches them (one matcher, in
-// collect.py) and stores them on each item; the page never matches titles itself.
+// collector/places.py) and stores them on each item; the page never matches titles itself.
 const storyPlaces = (c) => new Set(c.items.flatMap((i) => i.places || []));
 
 function placeCounts(period) {
@@ -453,7 +453,7 @@ function spark(id, values, color) {
 }
 
 // When each story began: its first article among those that `keep` accepts, over all stored articles
-// (a story that began before the period is a continuing one). Same rule as story_starts() in collect.py.
+// (a story that began before the period is a continuing one). Same rule as story_starts() in collector/stories.py.
 function storyStarts(keep) {
   const out = new Map();
   for (const i of ITEMS) {
