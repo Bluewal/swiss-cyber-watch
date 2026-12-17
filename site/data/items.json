@@ -1,5 +1,23 @@
 [
  {
+  "id": "8d95ac1342f9b7cc",
+  "title": "Gare à vous: une vague de piratage frappe des milliers d'hôtels",
+  "link": "https://www.20min.ch/fr/story/tentatives-d-escroquerie-gare-a-vous-une-vague-de-piratage-frappe-des-milliers-d-hotels-103686687",
+  "source": "20min-fr",
+  "source_name": "20 minutes",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-17T06:56:42Z",
+  "category": "advisory",
+  "swiss": false,
+  "ai_category": "advisory",
+  "ai_swiss": "unsure",
+  "ai_place": "",
+  "first_seen": "2026-12-17T07:18:09Z",
+  "cluster": "8d95ac1342f9b7cc",
+  "places": []
+ },
+ {
   "id": "6df2a728c52fac57",
   "title": "Hacker-Angriffe – Cyber-Chef des Bundes warnt vor automatisierten KI-Attacken",
   "link": "https://www.srf.ch/news/wirtschaft/hacker-angriffe-cyber-chef-des-bundes-warnt-vor-automatisierten-ki-attacken",
