@@ -66,8 +66,10 @@
     </div>
   </section>
 
+  <p class="brief" id="brief" hidden></p>
+
   <section class="kpis" aria-label="Key figures">
-    <div class="kpi" data-go="h-feed">
+    <div class="kpi" data-go="h-feed" hidden>
       <div class="k-top"><span class="k-lbl">stories</span><span class="k-win" data-win>30d</span></div>
       <p class="num" id="k-stories">–</p>
       <div class="spark" id="s-stories"></div>
@@ -95,20 +97,26 @@
 
   <p class="coverage-note" id="coverage-note" hidden></p>
 
-  <div class="grid">
-    <section class="panel map-panel" aria-labelledby="h-map">
-      <h2 id="h-map">Where in Switzerland</h2>
-      <p class="lede">Places named in stories (an organisation counts at its head office). Click one to filter. <span class="lamp-inline crit"></span>with incidents <span class="lamp-inline on"></span>mentioned <span class="ping-inline"></span>pulsing: story in the last 24 h · brighter: more recent</p>
-      <div id="map" class="map" role="group" aria-label="Map of Switzerland: places named in cyber stories, or the head office of an organisation named"></div>
-      <ol id="places" class="places"></ol>
-    </section>
+  <div class="grid board">
     <section class="panel inc-panel" aria-labelledby="h-incidents">
       <h2 id="h-incidents">Reported incidents</h2>
       <p class="lede">Swiss targets as reported in the press, grouped across outlets. Not verified by this site.</p>
       <div id="incidents" class="incidents"><p class="empty">Nothing yet.</p></div>
       <button type="button" id="inc-more" class="more" hidden>show more</button>
     </section>
+    <section class="panel map-panel" aria-labelledby="h-map">
+      <h2 id="h-map">Where</h2>
+      <p class="lede">Incidents only, at the place reported or the organisation's head office. Click one to filter. <span class="ping-inline"></span>pulsing: last 24 h</p>
+      <div id="map" class="map" role="group" aria-label="Map of Switzerland: places named in cyber stories, or the head office of an organisation named"></div>
+      <ol id="places" class="places"></ol>
+    </section>
   </div>
+
+  <section class="panel chart-panel" aria-labelledby="h-daily">
+    <h2 id="h-daily">Stories per day</h2>
+    <p class="lede">Swiss-related stories, <span id="daily-unit">on the day of their first article.</span> <span class="lamp-inline crit"></span>incidents <span class="lamp-inline on"></span>other cyber stories</p>
+    <div id="daily-chart" class="chart tall" role="img" aria-label="Cyber stories per day"></div>
+  </section>
 
   <div class="grid even">
     <section class="panel" aria-labelledby="h-rw">
@@ -130,11 +138,6 @@
     </section>
   </div>
 
-  <section class="panel chart-panel" aria-labelledby="h-daily">
-    <h2 id="h-daily">Stories per day</h2>
-    <p class="lede">Swiss-related stories, <span id="daily-unit">on the day of their first article.</span> <span class="lamp-inline crit"></span>incidents <span class="lamp-inline on"></span>other cyber stories</p>
-    <div id="daily-chart" class="chart tall" role="img" aria-label="Cyber stories per day"></div>
-  </section>
 
   <section class="panel" aria-labelledby="h-feed">
     <div class="feed-head">

@@ -434,3 +434,17 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
   .map .ping { opacity: .55; transform: scale(1.6); stroke-dasharray: 2 3; }
   .ping-inline::after { opacity: .55; transform: scale(1.7); border-style: dashed; }
 }
+
+/* prototype: new layout */
+.brief[hidden], .kpi[hidden] { display: none; }
+.brief { font-size: 17px; line-height: 1.5; color: var(--fg); margin: 6px 0 14px; padding: 14px 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-elevated); }
+.brief b { font-weight: 600; }
+.brief .b-when { color: var(--fg-dim); }
+.brief .b-inc { color: var(--crit); }
+.brief .b-rw { color: var(--warn); }
+.brief .b-al { color: #5AA2FF; }
+.grid.board { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; }
+.grid.board .map-panel { position: sticky; top: 70px; }
+@media (max-width: 960px) { .grid.board { grid-template-columns: 1fr; } .grid.board .map-panel { position: static; } }
+@media (max-width: 600px) { .brief { font-size: 14.5px; padding: 12px 14px; } }
+.kpis[hidden] { display: none; }

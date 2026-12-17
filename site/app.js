@@ -988,12 +988,36 @@ function render() {
   } else note.hidden = true;
   renderKpis(period);
   renderSparks(period);
-  renderMap(period);
+  renderBrief();
+  const inc = incidentSet();
+  renderMap(period.filter((i) => inc.has(i.cluster)));
   renderIncidents(period);
   renderRadar();
   renderDaily(period);
   renderFeed(period);
   RENDERED = true;
+}
+
+
+/* ---------------------------------------------------------------- prototype: new layout */
+// The incident stories of the period, by cluster id (the collector's list).
+function incidentSet() {
+  const F = figures();
+  return new Set(F && F.incident_stories ? F.incident_stories : []);
+}
+
+// Variant A: one factual sentence instead of the key figures. Same figures as the tiles.
+function renderBrief() {
+  const F = figures() || {}, rw = STATS.ransomware || {};
+  const daily = rw.daily90 || {}, since = new Date(dataTime() - state.days * 86400e3).toISOString().slice(0, 10);
+  const claims = state.days === 30 && rw.last30 != null ? rw.last30
+    : Object.entries(daily).filter(([d]) => d > since).reduce((n, [, c]) => n + c, 0);
+  const n = (v, one, many) => `${v} ${v === 1 ? one : many}`;
+  $("brief").replaceChildren(
+    el("span", { class: "b-when", text: `Last ${state.days} days ` }),
+    el("b", { class: "b-inc", text: n(F.incidents || 0, "incident", "incidents") }), " reported in Switzerland · ",
+    el("b", { class: "b-rw", text: n(claims, "ransomware claim", "ransomware claims") }), " · ",
+    el("b", { class: "b-al", text: n(F.official || 0, "federal publication", "federal publications") }));
 }
 
 /* ---------------------------------------------------------------- init */
