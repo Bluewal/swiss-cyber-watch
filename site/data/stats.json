@@ -611,9 +611,9 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-17T16:17:47Z",
+  "generated": "2026-12-17T16:51:04Z",
   "7": {
-   "stories": 50,
+   "stories": 49,
    "incidents": 19,
    "incident_started": {
     "66a5b122051f97ec": "2026-12-17T15:59:36Z",
@@ -753,13 +753,6 @@
      "incidents": 1,
      "last": "6354878cc46cfeb8",
      "newest": "2026-12-11T09:36:43Z"
-    },
-    {
-     "name": "Neuchâtel",
-     "stories": 1,
-     "incidents": 0,
-     "last": "b17c1ac28b3b4847",
-     "newest": "2026-12-10T16:39:19Z"
     },
     {
      "name": "Rheinfelden",
