@@ -204,7 +204,7 @@ function placeCounts(period) {
     for (const r of F.places) {
       const last = byId.get(r.last);
       if (!last) continue;
-      counts.set(r.name, { stories: r.stories, incidents: r.incidents, last,
+      counts.set(r.name, { stories: r.stories, incidents: r.incidents, last, newest: Date.parse(r.newest),
         fresh: Date.now() - Date.parse(r.newest) < 86400e3 });
     }
     return counts;
@@ -222,7 +222,8 @@ function placeCounts(period) {
     }
   }
   for (const row of counts.values()) {
-    row.fresh = Date.now() - Date.parse(row.last.newest.published) < 86400e3;
+    row.newest = Date.parse(row.last.newest.published);
+    row.fresh = Date.now() - row.newest < 86400e3;
   }
   return counts;
 }
@@ -386,6 +387,11 @@ function renderMap(period) {
     g.addEventListener("focus", () => { if (g.matches(":focus-visible")) showCard(name, row, cx, cy, false); });
     g.addEventListener("blur", hideCard);
     const size = 3 + Math.min(6, Math.sqrt(row.stories) * 2);
+    // Fades with the age of its latest story: full in the last 24 hours, down to 40 % at the start of the period.
+    const age = Math.max(0, (Date.now() - row.newest) / 86400e3 - 1) / Math.max(1, state.days - 1);
+    g.style.opacity = (1 - 0.6 * Math.min(1, age)).toFixed(2);
+    // A new incident brought by a live update: one ripple, once.
+    if (ARRIVED.has(name)) g.append(svg("circle", { cx, cy, r: size + 2, class: "arrive" }));
     if (row.fresh) {
       const ping = svg("circle", { cx, cy, r: size + 2, class: "ping" + (row.incidents ? " inc" : "") });
       ping.style.animationDelay = `${(pings++ % 5) * 0.7}s`;
@@ -397,6 +403,7 @@ function renderMap(period) {
     root.append(g);
   }
   placeLabels(labels, W, H);
+  ARRIVED.clear();
   for (const [name, row] of ranked.slice(0, 10)) {
     const btn = el("button", { type: "button", class: "place-btn" + (state.place === name ? " active" : ""), "aria-pressed": String(state.place === name), "data-place": name },
       el("span", { text: name }), el("b", { text: String(row.stories) }));
@@ -1076,6 +1083,11 @@ async function checkForUpdate() {
   }
 }
 
+// Places of the incident stories a live update brought (renderMap ripples them once).
+const ARRIVED = new Set();
+const incidentStories = () => new Set(clusters(ITEMS.filter((i) => i.swiss)).filter((c) => c.latest.category === "incident")
+  .map((c) => c.items[0].cluster));
+
 async function applyUpdate() {
   if (!pendingMeta || !quietMoment()) return;
   if (Date.now() - LOADED_AT > RELOAD_AFTER_MS) { location.reload(); return; }
@@ -1085,8 +1097,12 @@ async function applyUpdate() {
     getJSON("data/items.json", null), getJSON("data/stats.json", null), getJSON("data/radar.json", RADAR), getJSON("data/kev.json", KEV),
   ]);
   if (!Array.isArray(items) || !stats) return;  // keep what is shown; the next check tries again
+  const before = incidentStories();
   ITEMS = items; STATS = stats; META = meta; RADAR = radar; KEV = kev;
   addExtraPlaces();
+  for (const c of clusters(ITEMS.filter((i) => i.swiss))) {
+    if (c.latest.category === "incident" && !before.has(c.items[0].cluster)) storyPlaces(c).forEach((n) => ARRIVED.add(n));
+  }
   renderStatus();
   renderSources();
   renderRansomware();
