@@ -108,7 +108,7 @@ Wrangler is pinned in the workflow (`WRANGLER_VERSION`); the checkout action is 
 
 ## Changelog
 
-[`site/changelog.html`](site/changelog.html) lists, newest first, every change that affects what readers see or how the figures are counted (method, sources, labels, panels). Add an entry with such a change, in the same pull request. Technical changes stay in the git history only.
+[`site/changelog.html`](site/changelog.html) lists, newest day first and within a day NEW, then CHANGED, then FIXED, every change that affects what readers see or how the figures are counted (method, sources, labels, panels). Add an entry with such a change, in the same pull request. Technical changes stay in the git history only.
 
 ## Adding or fixing a source
 
