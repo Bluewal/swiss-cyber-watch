@@ -1093,6 +1093,9 @@ def build_atom(items: list[dict], name: str = "feed.xml") -> str:
             f"    <id>tag:watch.lucienpannatier.ch,2026:{escape(cluster)}</id>\n"
             f"    <title>{escape(lead['title'])}</title>\n"
             f"    <link rel=\"alternate\" href={quoteattr(lead['link'])}/>\n"
+            # published: when the story began (its first article); updated: its latest article. A reader
+            # can tell a new story from news on an earlier one (RFC 4287).
+            f"    <published>{min(i['published'] for i in group)}</published>\n"
             f"    <updated>{group[0]['published']}</updated>\n"
             f"    <category term={quoteattr(lead['category'])}/>\n"
             f"    <summary>{escape(summary)}</summary>\n"
