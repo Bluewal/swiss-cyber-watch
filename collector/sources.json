@@ -1,5 +1,5 @@
 {
-  "_comment": "Each source lists one or more candidate URLs; the first one that returns a valid feed wins (RSS, Atom or a Google News sitemap). 'also': more sections of the same outlet, read every time in addition to the first URL that works, with duplicates merged by link. 'verified' records whether the URL was confirmed by hand. 'scope': 'security' = every item is cyber-related, 'general' = items are kept only if they match the cyber keywords. 'local': true marks a Swiss IT trade outlet, or the regional section of a news outlet (tio.ch Ticino) (general news outlets cover foreign events too); its incident and law-enforcement stories count as Swiss-related even when the title names no Swiss place. 'every' (minutes, a multiple of 30, default 30): how often the source is read; 120 for the outlets that often refuse automated readers, so they are asked no more than before. Curated: a source stays only if it brings Swiss cyber stories that others do not (see the 30-day column on the dashboard).",
+  "_comment": "Each source lists one or more candidate URLs; the first one that returns a valid feed wins (RSS, Atom or a Google News sitemap). 'also': more sections of the same outlet, read every time in addition to the first URL that works, with duplicates merged by link. 'verified' records whether the URL was confirmed by hand. 'scope': 'security' = every item is cyber-related, 'general' = items are kept only if they match the cyber keywords. 'local': true marks a Swiss IT trade outlet, or the Swiss sections of a news outlet (tio.ch Ticino and Svizzera) (general news outlets cover foreign events too); its incident and law-enforcement stories count as Swiss-related even when the title names no Swiss place. 'every' (minutes, a multiple of 30, default 30): how often the source is read; 120 for the outlets that often refuse automated readers, so they are asked no more than before. Curated: a source stays only if it brings Swiss cyber stories that others do not (see the 30-day column on the dashboard).",
   "feeds": [
     {
       "id": "admin-ch",
@@ -216,7 +216,7 @@
     },
     {
       "id": "tio-ticino",
-      "name": "tio.ch Ticino",
+      "name": "tio.ch",
       "kind": "press",
       "lang": "it",
       "scope": "general",
@@ -224,6 +224,9 @@
       "local": true,
       "urls": [
         "https://media.tio.ch/files/domains/tio.ch/rss/rss_ticino.xml"
+      ],
+      "also": [
+        "https://media.tio.ch/files/domains/tio.ch/rss/rss_svizzera.xml"
       ]
     },
     {
