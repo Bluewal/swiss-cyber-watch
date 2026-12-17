@@ -171,6 +171,20 @@ class ClusterTests(unittest.TestCase):
         self.assertEqual(items[0]["cluster"], items[1]["cluster"])
         self.assertEqual(items[2]["cluster"], items[3]["cluster"], "French and German name")
 
+    def test_story_check_finds_grouping_mistakes(self):
+        def it(i, org, day, cluster, **extra):
+            return {"id": f"k{i}", "title": f"Cyberangriff auf {org}", "published": f"2026-12-{day:02d}T10:00:00Z",
+                    "category": "incident", "swiss": True, "ai_target": org, "cluster": cluster, **extra}
+        self.assertEqual(collect.check_stories([it(1, "Abacus", 10, "a"), it(2, "Abacus Research", 11, "a"),
+                                                it(3, "Abacus-Systeme", 12, "a"), it(4, "Swica", 14, "s")]), [])
+        self.assertEqual(collect.check_stories([it(1, "Swica", 14, "s"), it(2, "Zoo de Zurich", 17, "s")]),
+                         ["one story, several organisations: Swica, Zoo de Zurich"])
+        self.assertEqual(collect.check_stories([it(1, "Axpo", 16, "a1"), it(2, "Axpo", 17, "a2"), it(3, "Axpo", 17, "a3")]),
+                         ["one organisation, several stories: axpo"])
+        self.assertEqual(collect.check_stories([it(1, "Swica", 14, "s"), it(2, "Krankenkasse Swica", 17, "s", ai_same="k1"),
+                                                it(3, "Zurich", 15, "z1"), it(4, "Zurich", 16, "z2")], frozenset({"zurich"})), [],
+                         "tied by the AI model; a place name alone is too ambiguous")
+
     def test_swiss_is_not_a_name(self):
         # Seen 15.12.2026: two unrelated English headlines starting with 'Swiss' became one story.
         items = [{"id": "s1", "title": "Swiss energy firms join forces to tackle cyber threats", "published": "2026-12-12T10:00:00Z"},

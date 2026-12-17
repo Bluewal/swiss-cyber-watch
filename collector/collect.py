@@ -35,7 +35,7 @@ from stories import (  # noqa: F401  re-exported: collect.X keeps working for th
     CLUSTER_WINDOW_DAYS, CLUSTER_THRESHOLD, NAME_ALIASES, ROUNDUP_RE, RARE_WORD_MAX, GENERIC_WORDS,
     merge, apart, assign_clusters, story_starts, KNOWN_MAX, known_incidents, stories_by_cluster,
     story_places, places_differ, apply_groups, FOLLOW_UP_DAYS, ORG_STOP, org_key, same_org, place_words,
-    apply_follow_ups,
+    apply_follow_ups, check_stories,
 )
 from places import (  # noqa: F401  re-exported: collect.X keeps working for the tests and tools
     place_patterns, places_in, COMMUNE_KM, commune_index, CANTON_PREFIX, km, ai_places, in_title,
@@ -474,7 +474,7 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     meta = {"generated": iso(now), "sources": health}
     if ai_status:
         meta["ai"] = ai_status
-    consistency = check_periods(stats["periods"])
+    consistency = check_periods(stats["periods"]) + check_stories(items, place_words(places_cfg))
     if consistency:
         meta["consistency"] = consistency
         print("[ERR] figures: " + "; ".join(consistency), file=sys.stderr)
