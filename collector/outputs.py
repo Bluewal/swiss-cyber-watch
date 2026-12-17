@@ -230,7 +230,7 @@ def build_periods(items: list[dict], places_cfg: dict, now: dt.datetime) -> dict
 
 def build_summary(items: list[dict], stats: dict, places_cfg: dict, now: dt.datetime) -> dict:
     """Compact, factual summary for the section on lucienpannatier.ch: the dashboard's 30-day figures
-    (counted once, in period_figures) and a dot-matrix map."""
+    (counted once, in period_figures) and a dot-matrix map of the incidents."""
     figures = (stats.get("periods") or {}).get("30") or period_figures(items, place_patterns(places_cfg), now, 30)
     counts = {"stories": figures["stories"], "incidents": figures["incidents"]}
 
@@ -250,10 +250,12 @@ def build_summary(items: list[dict], stats: dict, places_cfg: dict, now: dt.date
                 x += MAP_STEP
             lat -= MAP_STEP
 
+    # Incidents only, like the dashboard's map since 17.12.2026. "stories" (the point's size on the homepage)
+    # is the number of incidents there, so both fields agree.
     where = {p["name"]: p for p in places_cfg.get("places", [])}
     marks = {r["name"]: {"name": r["name"], "x": sx(where[r["name"]]["lon"] * k), "y": sy(where[r["name"]]["lat"]),
-                         "stories": r["stories"], "incidents": r["incidents"]}
-             for r in figures["places"] if r["name"] in where}
+                         "stories": r["incidents"], "incidents": r["incidents"]}
+             for r in figures["places"] if r["name"] in where and r["incidents"]}
 
     rw = stats.get("ransomware") or {}
     return {
