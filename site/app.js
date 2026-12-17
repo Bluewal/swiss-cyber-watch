@@ -926,8 +926,7 @@ function render() {
   const note = $("coverage-note");
   if (partial) {
     note.hidden = false;
-    note.textContent = `* Collection started on ${new Date(coverageStart()).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}. ` +
-      "Earlier days only include what the feeds still listed, so counts and trends before that date are incomplete.";
+    note.textContent = `* Collection started on ${new Date(coverageStart()).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}: earlier days are incomplete.`;
   } else note.hidden = true;
   renderBrief();
   renderMap(period);
