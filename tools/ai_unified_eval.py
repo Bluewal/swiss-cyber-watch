@@ -23,6 +23,8 @@ import ai  # noqa: E402
 import collect  # noqa: E402
 
 ai.CALL_BUDGET = 10**6  # a manual test, not a collector run
+if os.environ.get("SEAT"):  # test=unified-seat: the question with the seat line (ai.SEAT), before it is switched on
+    ai.SEAT = True
 
 BATCH = 15
 # Neurons per million tokens (input, output), Workers AI pricing page, 2026-12-16.
@@ -52,7 +54,7 @@ def teasers() -> dict[str, str]:
 
 def ask(model: str, entries: list[dict], known: list[str]) -> tuple[dict[int, dict], dict]:
     payload = {"model": model, "temperature": 0, "max_tokens": 12000,
-               "messages": [{"role": "system", "content": ai.UNIFIED_PROMPT},
+               "messages": [{"role": "system", "content": ai.unified_prompt()},
                             {"role": "user", "content": ai.user_message(entries, known)}]}
     if "gpt-oss" in model or "qwen3" in model or "deepseek" in model:  # reasoning: low is enough, far cheaper
         payload["reasoning_effort"] = "low"
@@ -80,7 +82,8 @@ def checked(answer: dict | None, entry: dict) -> dict | None:
     place = answer.get("place") if isinstance(answer.get("place"), str) and collect.in_title(answer["place"], text) else None
     return {"category": cat, "swiss": swiss, "org": org if cat == "incident" else None, "place": place,
             "same": ai.same_index(answer.get("same"), len(entry.get("known") or [])) if cat == "incident" else None,
-            "dropped": [k for k in ("org", "place") if answer.get(k) and not {"org": org, "place": place}[k]]}
+            "dropped": [k for k in ("org", "place") if answer.get(k) and not {"org": org, "place": place}[k]],
+            "seat": answer.get("seat") if cat == "incident" and isinstance(answer.get("seat"), str) else None}
 
 
 def run(model: str, entries: list[dict], items: list[dict] | None = None) -> tuple[list, dict, list, float]:
@@ -174,6 +177,20 @@ def main() -> int:
         md += [f"- **{a['place']}** → {', '.join(t['places']) or 'not placed (unknown or ambiguous)'}: {e['title']}"
                for (e, a), t in zip(unplaced_found, trial)] or ["- none"]
         md.append(f"\nNew map places: {', '.join(p['name'] for p in extra) or 'none'}\n")
+        if ai.SEAT:  # where the organisation is based, for Swiss incidents with no place written
+            seated = [(e, a) for e, a in inc if a["seat"] and not e.get("places") and not a["place"]]
+            seat_trial = [{"title": e["title"], "places": [], "ai_place": "", "ai_seat": a["seat"]} for e, a in seated]
+            collect.ai_places(seat_trial, places_cfg, patterns, communes)
+            checks = [(e, a) for e, a in inc if a["seat"] and e.get("places")]
+            check_trial = [{"title": e["title"], "places": [], "ai_place": "", "ai_seat": a["seat"]} for e, a in checks]
+            collect.ai_places(check_trial, places_cfg, patterns, communes)
+            off = [((e, a), t) for (e, a), t in zip(checks, check_trial) if t["places"] and not set(t["places"]) & set(e["places"])]
+            md.append(f"\n### Seat: Swiss incidents with no place, placed by the seat ({len(seated)})\n")
+            md += [f"- **{a['seat']}** → {', '.join(t['places']) or 'not placed'}: {e['title']}"
+                   for (e, a), t in zip(seated, seat_trial)] or ["- none"]
+            md.append(f"\n### Seat elsewhere than the site's place ({len(off)} of {len(checks)} with a place)\n")
+            md += [f"- {e.get('ai_target') or '—'}: seat **{a['seat']}** → {', '.join(t['places'])} (site: {', '.join(e['places'])})"
+                   for (e, a), t in off] or ["- none"]
         md.append(f"\n### Same organisation as an earlier incident, not joined on the site ({len(new_joins)} of {len(joins)} answers)\n")
         md += [f"- **{k[0]}** ← {e['title']}" for e, k in new_joins] or ["- none"]
         md.append(f"\n### Joined on the site, the model says new ({len(missed)})\n")

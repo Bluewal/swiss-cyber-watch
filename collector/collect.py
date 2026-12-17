@@ -883,11 +883,13 @@ def ai_places(items: list[dict], places_cfg: dict, patterns, communes: dict) -> 
     base = places_cfg.get("places", [])
     extra: dict[str, dict] = {}
     for item in items:
-        if item["places"] or not item.get("ai_place"):
+        # The place written in the headline or teaser, else where the organisation hit is based (ai_seat).
+        where = item.get("ai_place") or item.get("ai_seat")
+        if item["places"] or not where:
             continue
-        named = places_in(item["ai_place"], patterns)
+        named = places_in(where, patterns)
         if not named:
-            key = SPACE_RE.sub(" ", fold(item["ai_place"])).strip()
+            key = SPACE_RE.sub(" ", fold(where)).strip()
             commune = index.get(key) or index.get(CANTON_PREFIX.sub("", key))
             if commune:
                 name, lon, lat = commune
