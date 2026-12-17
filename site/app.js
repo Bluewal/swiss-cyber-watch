@@ -14,7 +14,7 @@ const PAGE = window.matchMedia("(max-width: 600px)").matches ? 10 : 20;
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const state = { days: 30, cat: "all", swiss: true, source: "", q: "", shown: PAGE, place: null, incOpen: false, day: null };
-let ITEMS = [], STATS = {}, META = {}, RADAR = null, KEV = null;
+let ITEMS = [], STATS = {}, META = {}, RADAR = null;
 // The opening animations (map, bars, sparklines, counters) play once, on the first render. After that,
 // a period switch, a filter or a resize updates the page calmly instead of replaying them.
 let RENDERED = false;
@@ -756,29 +756,6 @@ function ordinal(n) {
   return `${n}${s}`;
 }
 
-/* CISA KEV: vulnerabilities added to the catalogue in the period, newest first. Worldwide, not Swiss. */
-const KEV_FIRST = 4;
-function renderKev() {
-  const list = $("kev"), sum = $("kev-sum"), more = $("kev-more");
-  const since = new Date(dataTime() - state.days * 86400e3).toISOString().slice(0, 10);
-  const rows = ((KEV && KEV.items) || []).filter((k) => k.added > since);
-  const F = figures(), counts = (F && F.kev) || { added: rows.length, ransomware: rows.filter((k) => k.ransomware).length };
-  list.replaceChildren();
-  if (!KEV) { sum.textContent = ""; list.append(el("li", { class: "empty", text: "No data yet." })); more.hidden = true; return; }
-  sum.textContent = `${counts.added} ${counts.added === 1 ? "vulnerability" : "vulnerabilities"} added in the last ${state.days} days`
-    + (counts.ransomware ? `, ${counts.ransomware} used in ransomware campaigns.` : ".");
-  if (!rows.length) list.append(el("li", { class: "empty", text: "none in this period" }));
-  for (const k of state.kevOpen ? rows : rows.slice(0, KEV_FIRST)) {
-    list.append(el("li", {},
-      el("div", { class: "kev-top" }, el("b", { text: (k.product && k.product !== k.vendor ? [k.vendor, k.product] : [k.vendor || k.product]).join(" · ") }),
-        k.ransomware ? el("span", { class: "kev-rw", text: "ransomware" }) : null),
-      el("div", { class: "kev-name", text: k.name }),
-      el("div", { class: "info" }, link(`https://nvd.nist.gov/vuln/detail/${k.cve}`, k.cve), ` · added ${shortDate(k.added)}`)));
-  }
-  more.hidden = rows.length <= KEV_FIRST;
-  more.textContent = state.kevOpen ? "show less" : `show ${rows.length - KEV_FIRST} more`;
-}
-
 function niceStep(x) {
   const p = 10 ** Math.floor(Math.log10(x)), m = x / p;
   return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p;
@@ -990,7 +967,7 @@ function renderSources() {
     const status = s.ok ? el("span", { class: "ok", text: "working" }) : el("span", { class: "err", text: s.error === "disabled" ? "disabled" : "unreachable" });
     const name = s.url && s.kind !== "ransomware" ? link(s.url, s.name) : el("span", { text: s.name });
     body.append(el("tr", {}, el("td", {}, name), el("td", { text: s.kind }), el("td", {}, status),
-      el("td", { text: s.kind === "ransomware" ? "counts only" : s.kind === "radar" ? "shares only" : s.kind === "kev" ? "catalogue" : String(kept30[s.id] || 0) })));
+      el("td", { text: s.kind === "ransomware" ? "counts only" : s.kind === "radar" ? "shares only" : String(kept30[s.id] || 0) })));
     if (s.kind !== "ransomware" && !select.querySelector(`option[value="${CSS.escape(s.id)}"]`)) {
       select.append(el("option", { value: s.id, text: s.name }));
     }
@@ -1014,7 +991,6 @@ function render() {
   renderMap(period);
   renderIncidents(period);
   renderRadar();
-  renderKev();
   renderDaily(period);
   renderFeed(period);
   RENDERED = true;
@@ -1033,7 +1009,6 @@ function bind() {
     timer = setTimeout(() => { state.q = e.target.value; state.shown = PAGE; renderFeed(inPeriod(ITEMS)); }, 150);
   });
   $("inc-more").addEventListener("click", () => { state.incOpen = !state.incOpen; renderIncidents(inPeriod(ITEMS)); });
-  $("kev-more").addEventListener("click", () => { state.kevOpen = !state.kevOpen; renderKev(); });
   $("more").addEventListener("click", () => { state.shown += PAGE; renderFeed(inPeriod(ITEMS)); });
   // Each key figure leads to its panel (on a phone, the panels are far below the figures). "official"
   // opens the feed on the federal publications.
@@ -1100,12 +1075,12 @@ async function applyUpdate() {
   if (Date.now() - LOADED_AT > RELOAD_AFTER_MS) { location.reload(); return; }
   const meta = pendingMeta;
   pendingMeta = null;
-  const [items, stats, radar, kev] = await Promise.all([
-    getJSON("data/items.json", null), getJSON("data/stats.json", null), getJSON("data/radar.json", RADAR), getJSON("data/kev.json", KEV),
+  const [items, stats, radar] = await Promise.all([
+    getJSON("data/items.json", null), getJSON("data/stats.json", null), getJSON("data/radar.json", RADAR),
   ]);
   if (!Array.isArray(items) || !stats) return;  // keep what is shown; the next check tries again
   const before = incidentStories();
-  ITEMS = items; STATS = stats; META = meta; RADAR = radar; KEV = kev;
+  ITEMS = items; STATS = stats; META = meta; RADAR = radar;
   addExtraPlaces();
   for (const c of clusters(ITEMS.filter((i) => i.swiss))) {
     if (c.latest.category === "incident" && !before.has(c.items[0].cluster)) storyPlaces(c).forEach((n) => ARRIVED.add(n));
@@ -1137,9 +1112,9 @@ async function init() {
   bind();
   boot();
   let placesData;
-  [ITEMS, STATS, META, placesData, RADAR, KEV] = await Promise.all([
+  [ITEMS, STATS, META, placesData, RADAR] = await Promise.all([
     getJSON("data/items.json", []), getJSON("data/stats.json", {}), getJSON("data/meta.json", {}), getJSON("data/places.json", {}),
-    getJSON("data/radar.json", null), getJSON("data/kev.json", null),
+    getJSON("data/radar.json", null),
   ]);
   setPlaces(placesData);
   state.place = placeFromHash();
@@ -1163,7 +1138,7 @@ async function init() {
       if (window.innerWidth === lastWidth) return;
       lastWidth = window.innerWidth;
       settle();
-      renderRansomware(); renderRadar(); renderKev(); renderDaily(inPeriod(ITEMS)); renderIncidents(inPeriod(ITEMS));
+      renderRansomware(); renderRadar(); renderDaily(inPeriod(ITEMS)); renderIncidents(inPeriod(ITEMS));
     }, 200);
   });
 }

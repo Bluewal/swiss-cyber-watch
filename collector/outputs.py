@@ -220,16 +220,11 @@ def check_periods(periods: dict) -> list[str]:
     return problems
 
 
-def build_periods(items: list[dict], places_cfg: dict, now: dt.datetime, kev: dict | None = None) -> dict:
+def build_periods(items: list[dict], places_cfg: dict, now: dt.datetime) -> dict:
     patterns = place_patterns(places_cfg)
     periods = {"generated": iso(now)}
     for d in PERIODS:
-        figures = period_figures(items, patterns, now, d)
-        if kev:
-            since = (now - dt.timedelta(days=d)).date().isoformat()
-            added = [k for k in kev.get("items", []) if k["added"] > since]
-            figures["kev"] = {"added": len(added), "ransomware": sum(1 for k in added if k["ransomware"])}
-        periods[str(d)] = figures
+        periods[str(d)] = period_figures(items, patterns, now, d)
     return periods
 
 

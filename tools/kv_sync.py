@@ -8,7 +8,8 @@ site within a minute of the run, without a deploy.
 
 Only the files whose content changed since the last upload are written (KV allows 1,000 writes a day on
 the free plan): the namespace keeps a "manifest" key with the SHA-256 of every file it holds. --all
-writes every file again (daily, so a key lost or edited by hand is repaired within a day).
+writes every file again (daily, so a key lost or edited by hand is repaired within a day). A file the
+site no longer has (a removed feature) is deleted from KV too: the Function would serve it forever.
 
 Environment: CLOUDFLARE_API_TOKEN (permission Account > Workers KV Storage > Edit),
 CLOUDFLARE_ACCOUNT_ID, KV_NAMESPACE_ID. Standard library only.
@@ -21,6 +22,7 @@ import json
 import os
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -87,8 +89,12 @@ def sync(files: dict[str, bytes], token: str, account: str, namespace: str, ever
     if not isinstance(manifest, dict):
         manifest = {}
     keys = [k for k in plan(files, manifest, everything or not manifest) if k not in skip]
-    if not keys:
+    # Keys the manifest lists that the site no longer has: deleted before the manifest stops listing them.
+    gone = [k for k in manifest if k not in files and k != MANIFEST]
+    if not keys and not gone:
         return []
+    for key in gone:
+        send("DELETE", f"{base}/values/{urllib.parse.quote(key, safe='')}", token)
     # A skipped key keeps its stored hash, so the manifest still describes what KV holds.
     hashes = {k: (manifest.get(k, "") if k in skip else digest(v)) for k, v in files.items()}
     # One request: the files and the manifest that describes them. The ETag lets browsers revalidate
@@ -102,7 +108,7 @@ def sync(files: dict[str, bytes], token: str, account: str, namespace: str, ever
         ok = False
     if not ok:
         raise SyncError(f"bulk write refused: {(answer or b'')[:300]!r}")
-    return keys
+    return keys + [f"deleted {k}" for k in gone]
 
 
 def main() -> int:

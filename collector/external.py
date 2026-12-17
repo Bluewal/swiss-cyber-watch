@@ -1,17 +1,16 @@
-"""Figures from other services: ransomware.live (aggregates only, never a victim name), CISA KEV
-and Cloudflare Radar.
+"""Figures from other services: ransomware.live (aggregates only, never a victim name) and
+Cloudflare Radar.
 """
 from __future__ import annotations
 
 import datetime as dt
 import json
 import os
-import re
 import urllib.error
 import urllib.request
 from collections import Counter
 
-from common import FeedError, MAX_BYTES, SPACE_RE, TIMEOUT, USER_AGENT, UTC, fetch, iso, parse_date
+from common import FeedError, MAX_BYTES, TIMEOUT, USER_AGENT, UTC, fetch, iso, parse_date
 
 
 def ransomware_aggregates(payload, now: dt.datetime) -> dict:
@@ -100,58 +99,6 @@ def collect_ransomware(config: dict, now: dt.datetime, fetcher=fetch) -> tuple[d
     health["entries"] = aggregates["ytd"]
     aggregates["attribution"] = config["attribution"]
     return aggregates, health
-
-
-
-KEV_URLS = ("https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-            # Official mirror, used when cisa.gov refuses or does not answer.
-            "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json")
-KEV_DAYS = 90
-CVE_RE = re.compile(r"^CVE-\d{4}-\d{4,7}$")
-
-
-def kev_entries(payload, now: dt.datetime) -> list[dict]:
-    """Entries added to the catalogue in the last KEV_DAYS days, with the displayed fields only."""
-    rows = payload.get("vulnerabilities") if isinstance(payload, dict) else None
-    if not isinstance(rows, list):
-        raise FeedError("unexpected KEV payload")
-    since = (now - dt.timedelta(days=KEV_DAYS)).date()
-    kept = []
-    for row in rows:
-        if not isinstance(row, dict):
-            continue
-        cve, added = str(row.get("cveID", "")).strip(), str(row.get("dateAdded", ""))[:10]
-        try:
-            day = dt.date.fromisoformat(added)
-        except ValueError:
-            continue
-        if not CVE_RE.match(cve) or day < since or day > now.date():
-            continue
-        clip = lambda v: SPACE_RE.sub(" ", str(v or "")).strip()[:160]
-        kept.append({"cve": cve, "added": added, "vendor": clip(row.get("vendorProject")),
-                     "product": clip(row.get("product")), "name": clip(row.get("vulnerabilityName")),
-                     "ransomware": str(row.get("knownRansomwareCampaignUse", "")).strip().lower() == "known"})
-    # Newest first; on the same day, the ones CISA links to ransomware campaigns first.
-    kept.sort(key=lambda r: (r["added"], r["ransomware"], r["cve"]), reverse=True)
-    return kept
-
-
-def collect_kev(previous: dict | None, now: dt.datetime, fetcher=fetch) -> tuple[dict | None, dict]:
-    health = {"id": "cisa-kev", "name": "CISA KEV catalog", "kind": "kev", "verified": True, "ok": False,
-              "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog", "entries": 0, "kept": 0, "error": None}
-    errors = []
-    for url in KEV_URLS:
-        try:
-            payload = json.loads(fetcher(url).decode("utf-8"))
-            entries = kev_entries(payload, now)
-        except (FeedError, ValueError, UnicodeDecodeError) as exc:
-            errors.append(f"{url}: {str(exc)[:120] or type(exc).__name__}")
-            continue
-        health.update(ok=True, entries=len(payload["vulnerabilities"]), kept=len(entries))
-        return {"items": entries, "catalog_version": str(payload.get("catalogVersion", ""))[:20],
-                "attribution": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"}, health
-    health["error"] = "; ".join(errors)[:300]
-    return previous or None, health
 
 
 

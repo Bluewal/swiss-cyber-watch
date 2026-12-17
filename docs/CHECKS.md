@@ -12,7 +12,7 @@ exact lines, and waits for Lucien's yes.
    - *Incidents*: every Swiss incident story started in the period, to read once: one organisation each, none twice, each a real attack. Two stories whose organisations share a word are a LOOK.
    - *Possibly missed incidents*: attacks the AI may have taken for a warning, incidents marked not Swiss with a doubt.
    - *Large non-incident stories*: known weakness, changes no incident figure; note it, nothing more.
-   - *Ransomware, KEV, Radar*: a good read in the last 30 h; no victim name.
+   - *Ransomware and Radar*: a good read in the last 30 h; no victim name.
    - *Corrections by hand*: what was corrected in the period.
 2. **GitHub Actions.** `gh api "repos/Bluewal/swiss-cyber-watch/actions/workflows/collect.yml/runs?per_page=100"`: runs of the last 7 days, how many failed and why (`gh run view <id> --log-failed`, first lines only). The CI workflow on main: green.
 3. **The live site.** Fetch `https://swisscyberwat.ch/data/meta.json` (generated under 1 h ago, same as the repository or newer) and `https://swisscyberwat.ch/feed-incidents.xml` (loads, newest entry matches the newest incident). The served data comes from Workers KV: an old `generated` there with a fresh repository means publishing is broken.

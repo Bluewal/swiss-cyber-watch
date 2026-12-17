@@ -201,14 +201,14 @@ def main() -> int:
     details.append("- Known weakness (non-incident grouping by shared words): it changes no incident figure.")
     r.section("Large non-incident stories", problems, details)
 
-    # 6. Other data: ransomware.live, CISA KEV, Cloudflare Radar (read every 2 hours): last successful read.
+    # 6. Other data: ransomware.live, Cloudflare Radar (read every 2 hours): last successful read.
     problems, details = [], []
     last_ok = {}
     for m in history + [meta]:
         for src in m.get("sources", []):
             if src.get("ok") and src.get("checked"):
                 last_ok[src["id"]] = max(last_ok.get(src["id"], ""), src["checked"])
-    for sid, limit in (("ransomware-live", 30), ("cisa-kev", 30), ("cloudflare-radar", 30)):
+    for sid, limit in (("ransomware-live", 30), ("cloudflare-radar", 30)):
         when = last_ok.get(sid)
         hours = (now - collect.parse_iso(when)).total_seconds() / 3600 if when else None
         details.append(f"- {names.get(sid, sid)}: last good read " + (f"{hours:.0f} h ago" if hours is not None else "none in the period"))
@@ -219,7 +219,7 @@ def main() -> int:
         details.append(f"- Radar: latest day {days[-1]}")
     collect.assert_no_victim_names(stats.get("ransomware") or {})
     details.append("- No ransomware victim name in stats.json: checked")
-    r.section("Ransomware, KEV, Radar", problems, details)
+    r.section("Ransomware and Radar", problems, details)
 
     # 7. Corrections made by hand in the period.
     log = git("log", f"--since={since.isoformat()}", "--format=- %ad %s", "--date=short", "--", "collector/corrections.json").strip()

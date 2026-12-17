@@ -7,7 +7,7 @@ JSON files the dashboard reads (site/data/*.json).
 
 Standard library only, on purpose: nothing to install, nothing to audit
 beyond this folder. This file reads the feeds and runs everything in order (run); the rest is in
-common.py (helpers), stories.py (grouping), places.py, external.py (ransomware, KEV, Radar),
+common.py (helpers), stories.py (grouping), places.py, external.py (ransomware, Radar),
 outputs.py (files the site reads) and ai.py (the AI model).
 
 Ransomware data is reduced to aggregate counts before anything is written.
@@ -41,7 +41,7 @@ from places import (  # noqa: F401  re-exported: collect.X keeps working for the
     place_patterns, places_in, COMMUNE_KM, commune_index, CANTON_PREFIX, km, ai_places, in_title,
 )
 from external import (  # noqa: F401  re-exported: collect.X keeps working for the tests and tools
-    ransomware_aggregates, collect_ransomware, KEV_URLS, KEV_DAYS, CVE_RE, kev_entries, collect_kev,
+    ransomware_aggregates, collect_ransomware,
     RADAR_URL, RADAR_DAYS, RADAR_SETTLE_DAYS, RADAR_MAX_CALLS, radar_fetch, radar_day, collect_radar,
     RANSOMWARE_FIELDS, assert_no_victim_names,
 )
@@ -53,7 +53,7 @@ from outputs import (  # noqa: F401  re-exported: collect.X keeps working for th
 
 # Collection schedule: the clock (tools/cron-worker) starts a run every SLOT_MIN minutes. A source is read
 # on every run unless sources.json gives it a longer "every" (a multiple of SLOT_MIN): outlets that refuse
-# automated readers too often are asked less often. Ransomware.live, CISA KEV and Cloudflare Radar change
+# automated readers too often are asked less often. Ransomware.live and Cloudflare Radar change
 # a few times a day at most: every SIDE_EVERY_MIN minutes.
 SLOT_MIN = 30
 SIDE_EVERY_MIN = 120
@@ -369,16 +369,6 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
         ransomware = {k: v for k, v in previous.items() if k in RANSOMWARE_FIELDS} or None
     assert_no_victim_names(ransomware)
 
-    kev_path = data_dir / "kev.json"
-    kept = skip("cisa-kev", SIDE_EVERY_MIN)
-    if kept:
-        kev, status = load_json(kev_path, None), kept
-    else:
-        kev, status = collect_kev(load_json(kev_path, None), now, fetcher)
-        read(status)
-        print(f"[{'ok ' if status['ok'] else 'ERR'}] cisa-kev: " + (status["error"] or f"{status['kept']} entries in {KEV_DAYS} days"), file=sys.stderr)
-    health.append(status)
-
     radar_path = data_dir / "radar.json"
     kept = skip("cloudflare-radar", SIDE_EVERY_MIN)
     if kept:
@@ -445,7 +435,7 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     first_seen = min((i["first_seen"] for i in items if i.get("first_seen")), default=iso(now))
     stats["collection_start"] = min(filter(None, [previous_start, first_seen]))
     # Every period figure is counted here once; the page and the homepage section only display them.
-    stats["periods"] = build_periods(items, places_cfg, now, kev)
+    stats["periods"] = build_periods(items, places_cfg, now)
     # Map places that only the AI model's answers name (the page adds them to those of places.json).
     stats["extra_places"] = [{k: p[k] for k in ("name", "lon", "lat")} for p in extra_places]
     # Incidents of the last 30 days that no place name or head office matched: candidates for
@@ -468,8 +458,6 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
 
     write_json(data_dir / "items.json", items)
     write_json(data_dir / "stats.json", stats)
-    if kev:
-        write_json(kev_path, kev)
     history_path = data_dir / "history.json"
     write_json(history_path, build_history(load_json(history_path, {}), items, stats,
                                            radar or load_json(radar_path, None), now))
