@@ -421,7 +421,7 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
 .brief .b-rw { color: var(--warn); }
 .brief .b-off { color: var(--blue); }
 /* Incidents first, the map beside them (it stays in view while the list scrolls on a wide screen). */
-.grid.board { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; }
+.grid.board { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
 .grid.board .map-panel { position: sticky; top: 70px; }
 @media (max-width: 960px) { .grid.board { grid-template-columns: 1fr; } .grid.board .map-panel { position: static; } }
 /* On a phone: three figures side by side, the period above them. */
