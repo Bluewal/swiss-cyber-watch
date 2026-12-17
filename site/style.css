@@ -23,7 +23,7 @@
   --glow: rgba(46, 107, 212, .20);
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --display: "Space Mono", var(--mono);
-  --maxw: 1240px;
+  --maxw: 1360px;
 }
 * { box-sizing: border-box; }
 html { background: var(--bg); }
@@ -420,10 +420,12 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
 .brief .b-inc { color: var(--crit); }
 .brief .b-rw { color: var(--warn); }
 .brief .b-off { color: var(--blue); }
-/* Incidents first, the map beside them (it stays in view while the list scrolls on a wide screen). */
-.grid.board { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
-.grid.board .map-panel { position: sticky; top: 70px; }
-@media (max-width: 960px) { .grid.board { grid-template-columns: 1fr; } .grid.board .map-panel { position: static; } }
+/* Incidents first, the map beside them. */
+.grid.board { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+/* The place list under the map: on a phone only (the points are small to tap there); on a wide screen the
+   points and their card do the same. */
+@media (min-width: 961px) { .grid.board .places { display: none; } }
+@media (max-width: 960px) { .grid.board { grid-template-columns: 1fr; } }
 /* On a phone: three figures side by side, the period above them. */
 @media (max-width: 600px) {
   .brief { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 8px; padding: 12px 14px; font-size: 14px; }
