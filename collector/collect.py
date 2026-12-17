@@ -1299,15 +1299,24 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
         def fetcher(url):  # never called for feeds; anything else keeps its last data
             raise FeedError("offline rebuild")
     now = now or dt.datetime.now(UTC)
+    # The committed meta.json is only as recent as the last data change; the live one (KV) has the
+    # source statuses of the last run.
+    try:
+        live = json.loads(fetcher(f"{SITE}/data/meta.json"))
+        if isinstance(live, dict) and str(live.get("generated", "")) > str(previous_meta.get("generated", "")):
+            previous_meta = live
+    except Exception:  # noqa: BLE001 - offline, first run, anything: the committed one will do
+        pass
     sources = load_json(COLLECTOR / "sources.json", None)
     rules = Rules(load_json(COLLECTOR / "keywords.json", None))
 
     # A source that is not due in this run (see due()) keeps the status of its last reading; one that
-    # has none yet is read at once.
+    # has none yet, or whose last reading failed, is read at once: a passing failure (a blocked runner)
+    # then clears in one run instead of keeping the badge "degraded" until the source's next slot.
     last = {s.get("id"): s for s in previous_meta.get("sources") or [] if isinstance(s, dict)}
 
     def skip(source_id: str, every) -> dict | None:
-        if offline or source_id not in last or due(every, now):
+        if offline or source_id not in last or not last[source_id].get("ok") or due(every, now):
             return None
         print(f"[ -- ] {source_id}: not due (every {every} min), last status kept", file=sys.stderr)
         return last[source_id]

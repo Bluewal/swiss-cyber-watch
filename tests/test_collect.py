@@ -539,7 +539,7 @@ class PipelineTests(unittest.TestCase):
             calls.append(url)
             if "ransomware" in url:
                 return json.dumps(RANSOM).encode()
-            if "inside-it" in url:
+            if "inside-it" in url or "ictjournal" in url:
                 return RSS
             raise collect.FeedError("offline")
         odd = dt.datetime(2026, 12, 14, 11, 17, tzinfo=dt.timezone.utc)
@@ -554,8 +554,10 @@ class PipelineTests(unittest.TestCase):
             calls.clear()
             later = odd + dt.timedelta(minutes=30)
             collect.run(later, fetcher, out)
-            self.assertFalse(any("ictjournal" in u or "ransomware" in u or "known_exploited" in u for u in calls))
+            self.assertFalse(any("ictjournal" in u or "ransomware" in u for u in calls))
             self.assertTrue(any("inside-it" in u for u in calls), "the others are read on every run")
+            self.assertTrue(any("netzwoche" in u for u in calls), "a two-hourly source that failed is retried at once")
+            self.assertTrue(any("known_exploited" in u for u in calls), "so is a side source that failed")
             meta = {s["id"]: s for s in json.loads((out / "meta.json").read_text())["sources"]}
             self.assertEqual(meta["ictjournal"], first["ictjournal"])
             self.assertEqual(meta["inside-it"]["checked"], collect.iso(later))
