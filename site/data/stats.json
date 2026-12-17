@@ -610,7 +610,7 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-17T11:17:45Z",
+  "generated": "2026-12-17T11:47:45Z",
   "7": {
    "stories": 46,
    "incidents": 16,
@@ -671,6 +671,13 @@
      "newest": "2026-12-15T19:57:00Z"
     },
     {
+     "name": "Zurich",
+     "stories": 3,
+     "incidents": 1,
+     "last": "00e67c4e5efc4c12",
+     "newest": "2026-12-16T18:51:59Z"
+    },
+    {
      "name": "Lausanne",
      "stories": 2,
      "incidents": 2,
@@ -683,13 +690,6 @@
      "incidents": 2,
      "last": "18894337c68c6cf5",
      "newest": "2026-12-16T12:40:08Z"
-    },
-    {
-     "name": "Zurich",
-     "stories": 2,
-     "incidents": 0,
-     "last": "204ff78bc597094e",
-     "newest": "2026-12-14T11:40:19Z"
     },
     {
      "name": "Altishofen",
@@ -837,10 +837,17 @@
     },
     {
      "name": "Zurich",
+     "stories": 4,
+     "incidents": 2,
+     "last": "00e67c4e5efc4c12",
+     "newest": "2026-12-16T18:51:59Z"
+    },
+    {
+     "name": "St. Gallen",
      "stories": 3,
-     "incidents": 1,
-     "last": "204ff78bc597094e",
-     "newest": "2026-12-14T11:40:19Z"
+     "incidents": 3,
+     "last": "18894337c68c6cf5",
+     "newest": "2026-12-16T12:40:08Z"
     },
     {
      "name": "Lausanne",
@@ -848,13 +855,6 @@
      "incidents": 2,
      "last": "6f4fce817f17fab4",
      "newest": "2026-12-16T16:06:25Z"
-    },
-    {
-     "name": "St. Gallen",
-     "stories": 2,
-     "incidents": 2,
-     "last": "18894337c68c6cf5",
-     "newest": "2026-12-16T12:40:08Z"
     },
     {
      "name": "Altishofen",
@@ -1011,10 +1011,17 @@
     },
     {
      "name": "Zurich",
+     "stories": 4,
+     "incidents": 2,
+     "last": "00e67c4e5efc4c12",
+     "newest": "2026-12-16T18:51:59Z"
+    },
+    {
+     "name": "St. Gallen",
      "stories": 3,
-     "incidents": 1,
-     "last": "204ff78bc597094e",
-     "newest": "2026-12-14T11:40:19Z"
+     "incidents": 3,
+     "last": "18894337c68c6cf5",
+     "newest": "2026-12-16T12:40:08Z"
     },
     {
      "name": "Lausanne",
@@ -1022,13 +1029,6 @@
      "incidents": 2,
      "last": "6f4fce817f17fab4",
      "newest": "2026-12-16T16:06:25Z"
-    },
-    {
-     "name": "St. Gallen",
-     "stories": 2,
-     "incidents": 2,
-     "last": "18894337c68c6cf5",
-     "newest": "2026-12-16T12:40:08Z"
     },
     {
      "name": "Altishofen",

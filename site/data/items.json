@@ -141,7 +141,8 @@
   "first_seen": "2026-12-17T09:17:47Z",
   "cluster": "6ef10db3266062e5",
   "places": [],
-  "ai_seat": ""
+  "ai_seat": "",
+  "ai_seat_q": 1
  },
  {
   "id": "95477cfc656abd3d",
@@ -214,9 +215,12 @@
   "ai_target": "Dolder Grand",
   "first_seen": "2026-12-16T19:21:11Z",
   "cluster": "00e67c4e5efc4c12",
-  "places": [],
+  "places": [
+   "Zurich"
+  ],
   "corrected": true,
-  "ai_seat": ""
+  "ai_seat": "Zürich",
+  "ai_seat_q": 1
  },
  {
   "id": "0eca08f7bca79966",
@@ -774,7 +778,8 @@
   "ai_category": "incident",
   "ai_group": "",
   "ai_target": "Fischerei- und Jagdverwaltung",
-  "ai_seat": ""
+  "ai_seat": "",
+  "ai_seat_q": 1
  },
  {
   "id": "61ab1cf4e8b4a10e",
@@ -2220,8 +2225,11 @@
   "ai_same": "18894337c68c6cf5",
   "first_seen": "2026-12-17T10:17:52Z",
   "cluster": "34deeeb0206bf4ef",
-  "places": [],
-  "ai_seat": ""
+  "places": [
+   "St. Gallen"
+  ],
+  "ai_seat": "Wittenbach",
+  "ai_seat_q": 1
  },
  {
   "id": "ec516974462f87ec",
@@ -2489,7 +2497,8 @@
   "first_seen": "2026-12-17T10:17:52Z",
   "cluster": "dc8e458adc659d1f",
   "places": [],
-  "ai_seat": ""
+  "ai_seat": "",
+  "ai_seat_q": 1
  },
  {
   "id": "e88627da69a0d8a0",
@@ -2659,7 +2668,8 @@
   ],
   "ai_category": "incident",
   "ai_target": "Publica",
-  "ai_seat": ""
+  "ai_seat": "Bern",
+  "ai_seat_q": 1
  },
  {
   "id": "e9dc23346092d6f9",
@@ -2824,7 +2834,8 @@
   "first_seen": "2026-12-17T10:17:52Z",
   "cluster": "d7bdc16f3926c2f5",
   "places": [],
-  "ai_seat": ""
+  "ai_seat": "",
+  "ai_seat_q": 1
  },
  {
   "id": "d4e07ce497f3b7c7",
