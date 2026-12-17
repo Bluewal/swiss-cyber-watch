@@ -477,6 +477,11 @@ class PipelineTests(unittest.TestCase):
         titles = [e.find("a:title", ns).text for e in inc.findall("a:entry", ns)]
         self.assertEqual(titles, ["Cyberangriff auf Gemeinde"])
         self.assertTrue(inc.find("a:link[@rel='self']", ns).get("href").endswith("/feed-incidents.xml"))
+        follow = dict(base, id="4", title="Gemeinde: Daten im Darknet", link="https://a/4",
+                      published="2026-12-16T09:00:00Z", category="incident", cluster="c1")
+        entry = ET.fromstring(collect.build_atom([follow] + items, "feed-incidents.xml")).find("a:entry", ns)
+        self.assertEqual((entry.find("a:published", ns).text, entry.find("a:updated", ns).text),
+                         ("2026-12-15T09:00:00Z", "2026-12-16T09:00:00Z"), "published: the story began; updated: its latest article")
 
     def test_offline_rebuild_makes_no_request(self):
         with tempfile.TemporaryDirectory() as tmp:

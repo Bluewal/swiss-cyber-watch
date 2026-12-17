@@ -64,7 +64,7 @@ Visitor ──► swisscyberwat.ch ──► Cloudflare Pages: HTML, CSS, JS (de
 
 The Cloudflare Pages project is **not** connected to this repository: the workflow uploads the `site` folder and the `functions` folder itself (Direct Upload). So data commits trigger no Git build.
 
-`site/feed.xml` is an Atom feed of the latest 50 Swiss-related stories (one entry per story, linking to the original article), at https://swisscyberwat.ch/feed.xml.
+`site/feed.xml` is an Atom feed of the latest 50 Swiss-related stories (one entry per story, linking to the original article), at https://swisscyberwat.ch/feed.xml. Each entry has `published`, when the story began, and `updated`, its latest article: a reader can tell a new story from news on an earlier one. `site/feed-incidents.xml` keeps the incident stories only.
 
 `site/data/latest.json` holds the five most recent Swiss stories for the widget on [lucienpannatier.ch](https://lucienpannatier.ch). It is the only file served with a CORS header, for that origin only.
 
