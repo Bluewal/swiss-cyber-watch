@@ -230,6 +230,12 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .map .ping { fill: none; stroke: var(--blue); stroke-width: 1.4; opacity: 0; transform-box: fill-box; transform-origin: center; animation: sonar 3.5s ease-out infinite; }
 .map .ping.inc { stroke: var(--crit); }
 @keyframes sonar { 0% { opacity: .9; transform: scale(.8); } 70%, 100% { opacity: 0; transform: scale(3.2); } }
+/* A new incident arriving with a live update: one wide ripple, then nothing. */
+.map .arrive { fill: none; stroke: var(--crit); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; animation: arrive 2.2s ease-out 2; }
+@keyframes arrive { 0% { opacity: 1; transform: scale(.6); } 100% { opacity: 0; transform: scale(6); } }
+.map .city-g { transition: opacity .4s; }
+/* Hovered, focused or selected: always full, however old. */
+.map .city-g:hover, .map .city-g:focus-visible, .map .city-g.active { opacity: 1 !important; }
 .map { position: relative; }
 .map-card { position: absolute; z-index: 2; width: max-content; max-width: min(300px, 92%);
   background: var(--bg-panel); border: 1px solid var(--border-bright); border-radius: 8px; padding: 10px 12px;
