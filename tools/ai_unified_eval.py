@@ -50,9 +50,21 @@ def teasers() -> dict[str, str]:
     return out
 
 
+# Variant under test (VARIANT=swiss-teaser): the teaser may also say "yes, Swiss" when it says plainly
+# that organisations, places or people in Switzerland are affected (2026-12-17: "Des hôtels en Suisse
+# sont touchés" under a headline that names no country). Category stays decided on the headline alone.
+SWISS_TEASER_PROMPT = ai.UNIFIED_PROMPT.replace(
+    "Decide category and swiss FROM THE HEADLINE ALONE: the teaser often adds background (lawsuits, warnings, earlier events, other countries) that is not what the article is about. Use the teaser ONLY to find the exact name of the organisation and the place.",
+    "Decide category FROM THE HEADLINE ALONE: the teaser often adds background (lawsuits, warnings, earlier events, other countries) that is not what the article is about. Use the teaser to find the exact name of the organisation and the place, and for swiss as said below.").replace(
+    "- swiss (headline only): \"yes\" if the headline's subject is Swiss (an organisation, company, authority or institution based in Switzerland, people in Switzerland, or an event in Switzerland),",
+    "- swiss: \"yes\" if the headline's subject is Swiss (an organisation, company, authority or institution based in Switzerland, people in Switzerland, or an event in Switzerland), or if the teaser says plainly that organisations, places or people IN SWITZERLAND are hit or targeted by what the headline reports (\"Des hôtels en Suisse sont touchés\", \"auch Schweizer Firmen betroffen\"); a Swiss expert quoted, a Swiss outlet, or a service also used in Switzerland is not enough,")
+assert SWISS_TEASER_PROMPT != ai.UNIFIED_PROMPT and SWISS_TEASER_PROMPT.count("IN SWITZERLAND") == 1
+PROMPT = SWISS_TEASER_PROMPT if os.environ.get("VARIANT") == "swiss-teaser" else ai.UNIFIED_PROMPT
+
+
 def ask(model: str, entries: list[dict], known: list[str]) -> tuple[dict[int, dict], dict]:
     payload = {"model": model, "temperature": 0, "max_tokens": 12000,
-               "messages": [{"role": "system", "content": ai.UNIFIED_PROMPT},
+               "messages": [{"role": "system", "content": PROMPT},
                             {"role": "user", "content": ai.user_message(entries, known)}]}
     if "gpt-oss" in model or "qwen3" in model or "deepseek" in model:  # reasoning: low is enough, far cheaper
         payload["reasoning_effort"] = "low"

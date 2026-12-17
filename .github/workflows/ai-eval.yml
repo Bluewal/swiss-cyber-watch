@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       test:
-        description: "gateway-auth: can the AI Gateway token alone (CF_AIG_TOKEN) reach the model? unified: the question asked of each article (category, Swiss, organisation, place, same organisation as an earlier incident, with the feed teaser) against the site"
+        description: "swiss-teaser: the unified test with the teaser allowed for the Swiss question; gateway-auth: can the AI Gateway token alone (CF_AIG_TOKEN) reach the model? unified: the question asked of each article (category, Swiss, organisation, place, same organisation as an earlier incident, with the feed teaser) against the site"
         type: choice
-        options: [unified, gateway-auth]
+        options: [unified, swiss-teaser, gateway-auth]
         default: unified
       models:
         description: Workers AI models, comma-separated (unified test; empty = the collector's main and fallback models)
@@ -38,6 +38,7 @@ jobs:
           fi
           case "$TEST" in
             gateway-auth) python3 tools/ai_gateway_probe.py ;;
+            swiss-teaser) VARIANT=swiss-teaser python3 tools/ai_unified_eval.py ;;
             *) python3 tools/ai_unified_eval.py ;;
           esac
           cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
