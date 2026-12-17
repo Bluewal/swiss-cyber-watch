@@ -56,6 +56,9 @@ jobs:
           # Gateway "default" (prepaid credits, no top-up). Without it, or when the models fail, the
           # keyword rules label the articles. Never used by a code push.
           CF_AIG_TOKEN: ${{ secrets.CF_AIG_TOKEN }}
+          # ransomware.live PRO API token (free, my.ransomware.live): fresher ransomware figures. Without it,
+          # or when the PRO API fails, the legacy public API is read.
+          RANSOMWARE_LIVE_TOKEN: ${{ secrets.RANSOMWARE_LIVE_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           UNPLACED_OUT: ${{ runner.temp }}/unplaced.json
         run: |

@@ -548,6 +548,31 @@ class PipelineTests(unittest.TestCase):
         self.assertNotIn("last30_prev_year", agg)
         self.assertEqual(agg["top_group_30d"]["count"], 1)
 
+    def test_ransomware_pro_api_then_legacy(self):
+        config = {"id": "ransomware-live", "name": "ransomware.live", "enabled": True,
+                  "url_pro": "https://pro/victims", "url": "https://legacy/CH", "attribution": "https://ransomware.live/"}
+        calls = []
+        def fetcher(url, headers=None):
+            calls.append((url, headers))
+            if url == "https://pro/victims" and os.environ.get("FAIL_PRO"):
+                raise collect.FeedError("HTTP 401")
+            return json.dumps({"victims": RANSOM} if url.startswith("https://pro") else RANSOM).encode()
+        with mock.patch.dict(os.environ, {"RANSOMWARE_LIVE_TOKEN": "tok"}):
+            agg, health = collect.collect_ransomware(config, NOW, fetcher)
+        self.assertEqual(calls, [("https://pro/victims", {"X-API-KEY": "tok"})])
+        self.assertEqual((health["ok"], health["url"], health["error"], agg["last30"]), (True, "https://pro/victims", None, 2))
+        calls.clear()
+        with mock.patch.dict(os.environ, {"RANSOMWARE_LIVE_TOKEN": "tok", "FAIL_PRO": "1"}):
+            agg, health = collect.collect_ransomware(config, NOW, fetcher)
+        self.assertEqual([u for u, _ in calls], ["https://pro/victims", "https://legacy/CH"])
+        self.assertTrue(health["ok"])
+        self.assertIn("PRO API: HTTP 401", health["error"])
+        self.assertNotIn("tok", health["error"], "the token never reaches the status")
+        calls.clear()
+        with mock.patch.dict(os.environ, {}, clear=True):
+            collect.collect_ransomware(config, NOW, fetcher)
+        self.assertEqual(calls, [("https://legacy/CH", None)], "no token: the legacy API only")
+
     def test_due_by_slot(self):
         at = lambda h, m: dt.datetime(2026, 12, 14, h, m, tzinfo=dt.timezone.utc)
         # Runs start at minute 17 and 47; a few minutes late stays in the same slot.

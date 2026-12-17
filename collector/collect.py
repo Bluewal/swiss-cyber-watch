@@ -202,10 +202,11 @@ class FeedError(Exception):
     pass
 
 
-def fetch(url: str) -> bytes:
+def fetch(url: str, headers: dict | None = None) -> bytes:
     request = urllib.request.Request(url, headers={
         "User-Agent": USER_AGENT,
         "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, application/json;q=0.9, */*;q=0.5",
+        **(headers or {}),
     })
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
@@ -474,7 +475,7 @@ def ransomware_aggregates(payload, now: dt.datetime) -> dict:
     """Reduce a ransomware.live response to counts. Victim names are discarded."""
     records = payload
     if isinstance(payload, dict):
-        records = payload.get("victims") or payload.get("data") or payload.get("results") or []
+        records = payload.get("victims") or payload.get("data") or payload.get("results") or payload.get("items") or []
     if not isinstance(records, list):
         raise FeedError("unexpected ransomware payload")
 
@@ -535,13 +536,24 @@ def collect_ransomware(config: dict, now: dt.datetime, fetcher=fetch) -> tuple[d
     if not config.get("enabled"):
         health["error"] = "disabled"
         return None, health
-    try:
-        payload = json.loads(fetcher(config["url"]).decode("utf-8"))
-        aggregates = ransomware_aggregates(payload, now)
-    except (FeedError, ValueError, UnicodeDecodeError) as exc:
-        health["error"] = str(exc)[:300] or type(exc).__name__
+    # The PRO API (free, a personal token, no delay on new claims) when the token is set; the legacy
+    # public API otherwise, or when the PRO one fails (noted in the error field, the source stays up).
+    token = os.environ.get("RANSOMWARE_LIVE_TOKEN", "").strip()
+    attempts = ([(config["url_pro"], {"X-API-KEY": token})] if token and config.get("url_pro") else []) + [(config["url"], None)]
+    errors, aggregates = [], None
+    for url, headers in attempts:
+        try:
+            raw = fetcher(url, headers=headers) if headers else fetcher(url)
+            aggregates = ransomware_aggregates(json.loads(raw.decode("utf-8")), now)
+            health["url"] = url
+            break
+        except (FeedError, ValueError, UnicodeDecodeError, TypeError) as exc:
+            errors.append(f"{'PRO API' if headers else 'legacy API'}: {str(exc)[:200] or type(exc).__name__}")
+    if aggregates is None:
+        health["error"] = "; ".join(errors)[:300]
         return None, health
     health["ok"] = True
+    health["error"] = "; ".join(errors)[:300] or None
     health["entries"] = aggregates["ytd"]
     aggregates["attribution"] = config["attribution"]
     return aggregates, health

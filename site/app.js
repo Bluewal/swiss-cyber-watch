@@ -893,17 +893,21 @@ function renderRansomware() {
     values: [{ key: "claims", value: w.count, color: C.warn }],
   })), { height: 150, labels: 7 });
 
-  const fill = (id, rows) => {
+  // link(name): the group's profile on ransomware.live (background, techniques, exploited flaws).
+  const fill = (id, rows, link) => {
     const box = $(id), max = Math.max(1, ...rows.map((r) => r.count));
     box.replaceChildren();
     if (!rows.length) { box.append(el("li", {}, el("span", { text: "–" }))); return; }
     for (const r of rows) {
       const bar = el("i");
       bar.style.width = `${(100 * r.count) / max}%`;
-      box.append(el("li", {}, bar, el("span", { text: r.name }), el("b", { text: String(r.count) })));
+      const name = link && r.name !== "unknown"
+        ? el("a", { href: link(r.name), rel: "noopener noreferrer", title: `${r.name} on ransomware.live`, text: r.name })
+        : el("span", { text: r.name });
+      box.append(el("li", {}, bar, name, el("b", { text: String(r.count) })));
     }
   };
-  fill("rw-groups", rw.top_groups_90d || []);
+  fill("rw-groups", rw.top_groups_90d || [], (g) => `https://www.ransomware.live/group/${encodeURIComponent(g)}`);
   fill("rw-sectors", rw.top_sectors_90d || []);
   const attr = safeHref(rw.attribution);
   if (attr) $("rw-attr").href = attr;
