@@ -250,8 +250,10 @@ function selectPlace(name, scroll = true) {
     n.classList.toggle("active", on);
     if (n.tagName === "BUTTON") n.setAttribute("aria-pressed", String(on));
   });
+  // The incident log beside the map shows that place's incidents; the feed below, all its stories.
+  renderIncidents(inPeriod(ITEMS));
   renderFeed(inPeriod(ITEMS));
-  if (scroll && state.place) $("h-feed").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+  if (scroll && state.place) $("h-incidents").closest("section").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "nearest" });
 }
 
 function placeFromHash() {
@@ -545,10 +547,18 @@ function renderIncidents(period) {
   // Same definition as the "incidents" key figure: Swiss-related stories whose headline reports an
   // incident. All of them, the most recently reported first, so the list and the figure always agree.
   const F = figures(), byId = swissStories(period);
-  const list = F ? F.incident_stories.map((id) => byId.get(id)).filter(Boolean)
+  const all = F ? F.incident_stories.map((id) => byId.get(id)).filter(Boolean)
     : [...byId.values()].filter((c) => c.latest.category === "incident")
         .sort((a, b) => b.newest.published.localeCompare(a.newest.published) || b.sources.size - a.sources.size);
+  // A place picked on the map: its incidents only, with a chip to see them all again.
+  const list = state.place ? all.filter((c) => clusterInPlace(c, state.place)) : all;
   box.replaceChildren();
+  if (state.place) {
+    const clear = el("button", { type: "button", class: "chip active inc-place", "aria-label": `Remove the ${state.place} filter` },
+      `${state.place} · ${list.length} of ${all.length}`, el("b", { text: "✕" }));
+    clear.addEventListener("click", () => selectPlace(null, false));
+    box.append(clear);
+  }
   const today = list.filter((c) => dayKey(Date.parse(c.newest.published)) === dayKey(Date.now())).length;
   const first = Math.min(list.length, Math.max(INC_MIN, Math.min(today, INC_MAX)));
   const more = $("inc-more");
