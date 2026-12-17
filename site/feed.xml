@@ -5,8 +5,16 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-17T11:44:18Z</updated>
+  <updated>2026-12-17T13:37:10Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:17a1e31daa197e68</id>
+    <title>Des pirates russes rançonnaient des sociétés suisses en cryptomonnaie</title>
+    <link rel="alternate" href="https://www.blick.ch/fr/suisse/cryptomonnaie-des-pirates-russes-ranconnaient-des-societes-suisses/3yzsgnc"/>
+    <updated>2026-12-17T13:37:10Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Blick Romandie</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:e4f3cae6e599bde7</id>
     <title>Axpo victime d'une cyberattaque, ses infrastructures énergétiques fonctionnent normalement</title>
@@ -398,13 +406,5 @@
     <updated>2026-12-09T16:07:29Z</updated>
     <category term="policy"/>
     <summary>Policy · ICTjournal (news)</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:60b5bb6d5b156684</id>
-    <title>Computerschule Bern erleidet Ransomware-Angriff</title>
-    <link rel="alternate" href="https://www.inside-it.ch/computerschule-bern-erleidet-ransomware-angriff-20261209"/>
-    <updated>2026-12-09T13:14:38Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Inside IT</summary>
   </entry>
 </feed>
