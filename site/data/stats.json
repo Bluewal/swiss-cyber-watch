@@ -1,11 +1,6 @@
 {
  "daily": [
   {
-   "day": "2026-09-18",
-   "incident": 0,
-   "other": 0
-  },
-  {
    "day": "2026-09-19",
    "incident": 0,
    "other": 0
@@ -449,6 +444,11 @@
    "day": "2026-12-16",
    "incident": 6,
    "other": 5
+  },
+  {
+   "day": "2026-12-17",
+   "incident": 0,
+   "other": 0
   }
  ],
  "ransomware": {
@@ -610,7 +610,7 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-16T23:47:47Z",
+  "generated": "2026-12-17T00:17:59Z",
   "7": {
    "stories": 40,
    "incidents": 15,
@@ -752,7 +752,7 @@
     }
    ],
    "kev": {
-    "added": 29,
+    "added": 25,
     "ransomware": 0
    }
   },
@@ -910,7 +910,7 @@
     }
    ],
    "kev": {
-    "added": 69,
+    "added": 68,
     "ransomware": 2
    }
   },
@@ -1068,7 +1068,7 @@
     }
    ],
    "kev": {
-    "added": 137,
+    "added": 134,
     "ransomware": 2
    }
   }
