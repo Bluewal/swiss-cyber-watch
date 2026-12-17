@@ -1,5 +1,25 @@
 [
  {
+  "id": "d645492270fd17ee",
+  "title": "La police genevoise sensibilise les seniors contre les cyberescroqueries",
+  "link": "https://www.rts.ch/info/regions/geneve/2026/article/la-police-genevoise-sensibilise-les-seniors-contre-les-cyberescroqueries-29451771.html?rts_source=rss_t",
+  "source": "rts-tech",
+  "source_name": "RTS",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-17T20:42:42Z",
+  "category": "advisory",
+  "swiss": true,
+  "ai_category": "advisory",
+  "ai_swiss": "yes",
+  "ai_place": "Genève",
+  "first_seen": "2026-12-17T21:17:46Z",
+  "cluster": "d645492270fd17ee",
+  "places": [
+   "Geneva"
+  ]
+ },
+ {
   "id": "e3c806ff1e968676",
   "title": "Une vaste cyberattaque vise les restaurants de toute la Suisse",
   "link": "https://www.blick.ch/fr/suisse/police-une-cyberattaque-vise-les-restaurants-de-toute-la-suisse/sm3666c",
@@ -22,6 +42,30 @@
   "places": [],
   "same_as": "https://www.20min.ch/story/cyberangriff-achtung-betrugsfalle-gastro-reservationssystem-gehackt-103686923",
   "corrected": true
+ },
+ {
+  "id": "e2ebf095b8517e2f",
+  "title": "Hacker melden Mega-Angriff auf Galaxus",
+  "link": "https://www.blick.ch/schweiz/zuerich/zoo-zuerich-hack-bei-aleno-gefaehrdet-besucherdaten/gbw4p5d",
+  "source": "blick-de",
+  "source_name": "Blick",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-17T18:59:43Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Zürich",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Galaxus",
+  "ai_same": "2709bbc9814dc983",
+  "first_seen": "2026-12-17T21:17:46Z",
+  "cluster": "2709bbc9814dc983",
+  "places": [
+   "Zurich"
+  ]
  },
  {
   "id": "2709bbc9814dc983",

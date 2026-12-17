@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-17T20:21:48Z</updated>
+  <updated>2026-12-17T20:42:42Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:d645492270fd17ee</id>
+    <title>La police genevoise sensibilise les seniors contre les cyberescroqueries</title>
+    <link rel="alternate" href="https://www.rts.ch/info/regions/geneve/2026/article/la-police-genevoise-sensibilise-les-seniors-contre-les-cyberescroqueries-29451771.html?rts_source=rss_t"/>
+    <published>2026-12-17T20:42:42Z</published>
+    <updated>2026-12-17T20:42:42Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · RTS</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:1b40abcdce9832c5</id>
     <title>Une vaste cyberattaque vise les restaurants de toute la Suisse</title>
@@ -19,11 +28,11 @@
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:2709bbc9814dc983</id>
     <title>Hacker melden Mega-Angriff auf Galaxus</title>
-    <link rel="alternate" href="https://www.blick.ch/wirtschaft/zoo-zuerich-hack-bei-aleno-gefaehrdet-besucherdaten/s6e0f97"/>
+    <link rel="alternate" href="https://www.blick.ch/schweiz/zuerich/zoo-zuerich-hack-bei-aleno-gefaehrdet-besucherdaten/gbw4p5d"/>
     <published>2026-12-17T18:59:43Z</published>
     <updated>2026-12-17T18:59:43Z</updated>
     <category term="incident"/>
-    <summary>Incident · Blick</summary>
+    <summary>Incident · Blick · 2 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:9ca045d87aac6aba</id>
@@ -447,14 +456,5 @@
     <updated>2026-12-10T16:39:19Z</updated>
     <category term="advisory"/>
     <summary>Advisory · ICTjournal (news)</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:6dc0bc54d8af8a19</id>
-    <title>Gefälschte Amavita-E-Mails locken mit Rabatt auf Erste-Hilfe-Sets</title>
-    <link rel="alternate" href="https://www.swisscybersecurity.net/news/2026-12-10/gefaelschte-amavita-e-mails-locken-mit-rabatt-auf-erste-hilfe-sets"/>
-    <published>2026-12-10T14:49:07Z</published>
-    <updated>2026-12-10T15:47:54Z</updated>
-    <category term="advisory"/>
-    <summary>Advisory · Swisscybersecurity.net, Netzwoche · 2 articles</summary>
   </entry>
 </feed>

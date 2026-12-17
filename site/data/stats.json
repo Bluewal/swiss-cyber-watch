@@ -448,7 +448,7 @@
   {
    "day": "2026-12-17",
    "incident": 4,
-   "other": 4
+   "other": 5
   }
  ],
  "ransomware": {
@@ -611,9 +611,9 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-17T20:47:50Z",
+  "generated": "2026-12-17T21:17:46Z",
   "7": {
-   "stories": 48,
+   "stories": 49,
    "incidents": 18,
    "incident_started": {
     "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
@@ -732,6 +732,13 @@
      "newest": "2026-12-16T10:47:54Z"
     },
     {
+     "name": "Geneva",
+     "stories": 1,
+     "incidents": 0,
+     "last": "d645492270fd17ee",
+     "newest": "2026-12-17T20:42:42Z"
+    },
+    {
      "name": "Glarus",
      "stories": 1,
      "incidents": 1,
@@ -762,7 +769,7 @@
    ]
   },
   "30": {
-   "stories": 62,
+   "stories": 63,
    "incidents": 25,
    "incident_started": {
     "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
@@ -842,6 +849,13 @@
      "newest": "2026-12-15T19:57:00Z"
     },
     {
+     "name": "Geneva",
+     "stories": 2,
+     "incidents": 1,
+     "last": "d645492270fd17ee",
+     "newest": "2026-12-17T20:42:42Z"
+    },
+    {
      "name": "Lausanne",
      "stories": 2,
      "incidents": 2,
@@ -898,13 +912,6 @@
      "newest": "2026-12-16T10:47:54Z"
     },
     {
-     "name": "Geneva",
-     "stories": 1,
-     "incidents": 1,
-     "last": "7d79eb46e7c5af1c",
-     "newest": "2026-12-09T10:19:34Z"
-    },
-    {
      "name": "Glarus",
      "stories": 1,
      "incidents": 1,
@@ -935,7 +942,7 @@
    ]
   },
   "90": {
-   "stories": 64,
+   "stories": 65,
    "incidents": 26,
    "incident_started": {
     "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
@@ -1017,6 +1024,13 @@
      "newest": "2026-12-15T19:57:00Z"
     },
     {
+     "name": "Geneva",
+     "stories": 2,
+     "incidents": 1,
+     "last": "d645492270fd17ee",
+     "newest": "2026-12-17T20:42:42Z"
+    },
+    {
      "name": "Lausanne",
      "stories": 2,
      "incidents": 2,
@@ -1071,13 +1085,6 @@
      "incidents": 1,
      "last": "68d27dc18d18d51e",
      "newest": "2026-12-16T10:47:54Z"
-    },
-    {
-     "name": "Geneva",
-     "stories": 1,
-     "incidents": 1,
-     "last": "7d79eb46e7c5af1c",
-     "newest": "2026-12-09T10:19:34Z"
     },
     {
      "name": "Glarus",
