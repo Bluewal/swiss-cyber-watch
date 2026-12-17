@@ -288,6 +288,9 @@ def apply_corrections(items: list[dict], corrections: dict) -> list[dict]:
         # The organisation shown in bold in the incident log ("" shows none).
         if isinstance(fix.get("organisation"), str):
             item["ai_target"] = fix["organisation"].strip()
+        # Where the organisation is based, by hand, when the AI model was not sure: placed as a head office.
+        if isinstance(fix.get("seat"), str):
+            item["ai_seat"] = fix["seat"].strip()
         if fix.get("separate") is True:
             item["ai_group"] = ""
             item["separate"] = True

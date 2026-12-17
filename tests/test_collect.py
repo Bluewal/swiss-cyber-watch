@@ -537,6 +537,15 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(collect.headline_places("En bref: Omega, Axpo, Swica… nouvelle série noire", patterns), [])
         self.assertEqual(collect.headline_places("Axpo victime d'une cyberattaque", patterns), ["Baden"])
 
+    def test_correction_seat_places_the_incident(self):
+        item = {"id": "s1", "title": "Achtung, Betrugsfalle: Auch Kronenhalle warnt ihre Gäste", "link": "https://e.ch/s1",
+                "category": "incident", "swiss": False, "ai_target": "Aleno", "ai_seat": "", "places": []}
+        fixed = collect.apply_corrections([item], {"items": {"https://e.ch/s1": {"swiss": True, "seat": "Zürich"}}})[0]
+        cfg = {"places": [{"name": "Zurich", "lon": 8.54, "lat": 47.37, "words": ["zurich"]}]}
+        collect.ai_places([fixed], cfg, collect.place_patterns(cfg), {})
+        self.assertEqual(fixed["places"], ["Zurich"])
+        self.assertTrue(fixed["place_seat"], "shown as the head office")
+
     def test_place_matching(self):
         cfg = json.loads((collect.ROOT / "site" / "data" / "places.json").read_text(encoding="utf-8"))
         patterns = collect.place_patterns(cfg)
