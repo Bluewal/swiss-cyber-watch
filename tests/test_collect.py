@@ -214,6 +214,30 @@ class TitleCorpusTests(unittest.TestCase):
         self.assertEqual(wrong, [], "\n" + "\n".join(wrong))
 
 
+class ReferenceTests(unittest.TestCase):
+    """tests/reference.json, the answers the AI test is scored against (tools/ai_reference_eval.py)."""
+
+    def test_reference_is_well_formed(self):
+        lines = json.loads((Path(__file__).parent / "reference.json").read_text(encoding="utf-8"))["titles"]
+        self.assertEqual([line["n"] for line in lines], list(range(1, len(lines) + 1)))
+        for line in lines:
+            self.assertTrue(line["category"] and set(line["category"]) <= set(collect.ai.CATEGORIES), line)
+            self.assertTrue(line["swiss"] and set(line["swiss"]) <= set(collect.ai.SWISS_ANSWERS), line)
+            if "org" in line:  # judged on the headline alone: the name is in it
+                self.assertIn("incident", line["category"])
+                self.assertTrue(collect.in_title(line["org"], line["title"]), line)
+
+    def test_reference_scoring(self):
+        sys.path.insert(0, str(Path(__file__).parent.parent / "tools"))
+        import ai_reference_eval as ref
+        line = {"category": ["incident"], "swiss": ["yes"], "org": "Abacus"}
+        self.assertEqual(ref.score(line, {"category": "incident", "swiss": "yes", "org": "Abacus Research"}), [])
+        self.assertEqual(len(ref.score(line, {"category": "other", "swiss": "unsure", "org": None})), 2)
+        self.assertEqual(ref.score({"category": ["other"], "swiss": ["no", "unsure"]},
+                                   {"category": "other", "swiss": "unsure", "org": None}), [])
+        self.assertEqual(ref.score(line, None), ["no answer"])
+
+
 class PipelineTests(unittest.TestCase):
     def test_feed_and_clusters(self):
         source = {"id": "t", "name": "Test", "kind": "press", "lang": "fr", "scope": "general", "urls": ["u"]}

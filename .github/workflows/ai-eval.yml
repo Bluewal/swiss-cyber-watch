@@ -6,12 +6,12 @@ on:
   workflow_dispatch:
     inputs:
       test:
-        description: "gateway-auth: can the AI Gateway token alone (CF_AIG_TOKEN) reach the model? unified: the question asked of each article (category, Swiss, organisation, place, same organisation as an earlier incident, seat, with the feed teaser) against the site. ransomware-pro: what the ransomware.live PRO API offers for Switzerland (structure only, never a victim name; not AI). hq: can the model place an organisation by where it is based, when the text names no place (compared with the places the site already has)"
+        description: "reference: the question on the 100 headlines checked by hand (tests/reference.json), with a score. gateway-auth: can the AI Gateway token alone (CF_AIG_TOKEN) reach the model? unified: the question asked of each article (category, Swiss, organisation, place, same organisation as an earlier incident, seat, with the feed teaser) against the site. ransomware-pro: what the ransomware.live PRO API offers for Switzerland (structure only, never a victim name; not AI). hq: can the model place an organisation by where it is based, when the text names no place (compared with the places the site already has)"
         type: choice
-        options: [unified, hq, gateway-auth, ransomware-pro]
-        default: unified
+        options: [reference, unified, hq, gateway-auth, ransomware-pro]
+        default: reference
       models:
-        description: Workers AI models, comma-separated (unified and hq tests; empty = the collector's main and fallback models)
+        description: Workers AI models, comma-separated (reference, unified and hq tests; empty = the collector's main and fallback models)
         default: ""
 
 permissions:
@@ -39,6 +39,7 @@ jobs:
           fi
           case "$TEST" in
             gateway-auth) python3 tools/ai_gateway_probe.py ;;
+            reference) python3 tools/ai_reference_eval.py ;;
             hq) python3 tools/ai_hq_eval.py ;;
             ransomware-pro) python3 tools/ransomware_probe.py ;;
             *) python3 tools/ai_unified_eval.py ;;
