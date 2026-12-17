@@ -134,10 +134,42 @@ class ClusterTests(unittest.TestCase):
                  {"id": "z3", "title": "Swica meldet Cybervorfall", "published": "2026-12-14T14:57:00Z", "ai_target": "Swica"},
                  {"id": "z4", "title": "Le Zoo de Zurich victime à son tour d'une cyberattaque",
                   "published": "2026-12-17T18:49:00Z", "ai_target": "Zoo de Zurich"}]
+        for i in items:
+            i.update(category="other" if "ai_target" not in i else "incident", swiss=True)
         collect.assign_clusters(items, frozenset({"zurich"}))
+        collect.apply_follow_ups(items, frozenset({"zurich"}))
         clusters = [i["cluster"] for i in items]
         self.assertEqual(clusters[1], clusters[2], "same organisation, same story")
         self.assertEqual(len({clusters[0], clusters[1], clusters[3]}), 3)
+
+    def test_capitalised_word_does_not_tie_a_named_incident(self):
+        # Seen 17.12.2026: 'Server' tied an Abacus article to two Microsoft advisories.
+        items = [{"id": "v1", "title": "Microsoft warnt vor aktiv ausgenutzter Zero-Day-Lücke in Exchange Server",
+                  "published": "2026-12-09T08:00:00Z", "category": "advisory", "swiss": False},
+                 {"id": "v2", "title": "Server vom Netz: KI-Cyberattacke auf Schweizer Softwarefirma",
+                  "published": "2026-12-09T10:00:00Z", "category": "incident", "swiss": True, "ai_target": "Abacus"},
+                 {"id": "v3", "title": "Cyberangriff trifft Abacus (Update)", "published": "2026-12-10T10:00:00Z",
+                  "category": "incident", "swiss": True, "ai_target": "Abacus"}]
+        collect.assign_clusters(items)
+        collect.apply_follow_ups(items)
+        self.assertNotEqual(items[0]["cluster"], items[1]["cluster"])
+        self.assertEqual(items[1]["cluster"], items[2]["cluster"], "same organisation")
+
+    def test_company_listed_in_places_still_follows_up(self):
+        # places.json lists Abacus under St. Gallen (its head office): only place names are ambiguous.
+        cfg = {"places": [{"name": "St. Gallen", "words": ["st. gallen", "abacus"]}, {"name": "Zurich", "words": ["zurich"]}]}
+        self.assertEqual(collect.place_words(cfg), frozenset({"st. gallen", "zurich"}))
+        items = [{"id": "f1", "title": "Cyberangriff trifft Abacus", "published": "2026-12-10T10:00:00Z",
+                  "category": "incident", "swiss": True, "ai_target": "Abacus", "cluster": "f1"},
+                 {"id": "f2", "title": "Kein Lösegeld bezahlt: Abacus schliesst Untersuchung", "published": "2026-12-16T10:00:00Z",
+                  "category": "incident", "swiss": True, "ai_target": "Abacus", "cluster": "f2"},
+                 {"id": "f3", "title": "La Mobilière limite ses services", "published": "2026-12-11T10:00:00Z",
+                  "category": "incident", "swiss": True, "ai_target": "La Mobilière", "cluster": "f3"},
+                 {"id": "f4", "title": "Datenabfluss bei der Mobiliar", "published": "2026-12-12T10:00:00Z",
+                  "category": "incident", "swiss": True, "ai_target": "Mobiliar", "cluster": "f4"}]
+        collect.apply_follow_ups(items, collect.place_words(cfg))
+        self.assertEqual(items[0]["cluster"], items[1]["cluster"])
+        self.assertEqual(items[2]["cluster"], items[3]["cluster"], "French and German name")
 
     def test_swiss_is_not_a_name(self):
         # Seen 15.12.2026: two unrelated English headlines starting with 'Swiss' became one story.
