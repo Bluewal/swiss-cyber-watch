@@ -124,6 +124,21 @@ class ClusterTests(unittest.TestCase):
         self.assertNotEqual(items[0]["cluster"], items[1]["cluster"])
         self.assertEqual(items[1]["cluster"], items[2]["cluster"], "same name, same event")
 
+    def test_two_organisations_are_two_stories(self):
+        # Seen 17.12.2026: "Le Zoo de Zurich victime à son tour d'une cyberattaque" joined the Swica story
+        # (alike headlines) and an article on the insurer Zurich (the name "Zurich").
+        items = [{"id": "z1", "title": "Zurich-Chef wittert Wachstumspotenzial bei Cyberversicherungen",
+                  "published": "2026-12-14T11:40:00Z"},
+                 {"id": "z2", "title": "Swica à son tour victime d'une cyberattaque", "published": "2026-12-14T14:50:00Z",
+                  "ai_target": "Swica"},
+                 {"id": "z3", "title": "Swica meldet Cybervorfall", "published": "2026-12-14T14:57:00Z", "ai_target": "Swica"},
+                 {"id": "z4", "title": "Le Zoo de Zurich victime à son tour d'une cyberattaque",
+                  "published": "2026-12-17T18:49:00Z", "ai_target": "Zoo de Zurich"}]
+        collect.assign_clusters(items, frozenset({"zurich"}))
+        clusters = [i["cluster"] for i in items]
+        self.assertEqual(clusters[1], clusters[2], "same organisation, same story")
+        self.assertEqual(len({clusters[0], clusters[1], clusters[3]}), 3)
+
     def test_swiss_is_not_a_name(self):
         # Seen 15.12.2026: two unrelated English headlines starting with 'Swiss' became one story.
         items = [{"id": "s1", "title": "Swiss energy firms join forces to tackle cyber threats", "published": "2026-12-12T10:00:00Z"},
