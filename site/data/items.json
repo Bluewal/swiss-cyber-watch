@@ -1393,7 +1393,7 @@
   "category": "policy",
   "swiss": true,
   "first_seen": "2026-12-15T07:01:26Z",
-  "cluster": "655c2cc7e247e7af",
+  "cluster": "87c5429624186df0",
   "places": [],
   "ai_category": "policy"
  },
@@ -1481,7 +1481,7 @@
   "category": "policy",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "655c2cc7e247e7af",
+  "cluster": "87c5429624186df0",
   "places": [],
   "ai_category": "policy"
  },
@@ -1529,7 +1529,7 @@
   "category": "policy",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "655c2cc7e247e7af",
+  "cluster": "87c5429624186df0",
   "places": [],
   "ai_category": "policy"
  },
@@ -1562,7 +1562,7 @@
   "category": "policy",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "655c2cc7e247e7af",
+  "cluster": "87c5429624186df0",
   "places": [],
   "ai_category": "policy"
  },
@@ -1807,7 +1807,7 @@
  },
  {
   "id": "1c2e4ee14ad484c9",
-  "title": "MELDUNGEN SCHWEIZ - Schweizer Energieunternehmen gründen «Energy Cyber Security Center»",
+  "title": "MELDUNGEN SCHWEIZ - Bundesanwaltschaft erhebt Anklage gegen zwei mutmassliche russische Hacker",
   "link": "https://www.nzz.ch/schweiz/schweiz-die-neuesten-meldungen-ld.10054175",
   "source": "nzz-tech",
   "source_name": "NZZ",
