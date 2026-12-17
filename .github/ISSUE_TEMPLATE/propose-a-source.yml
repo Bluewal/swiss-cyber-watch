@@ -1,0 +1,37 @@
+name: Propose a source
+description: A Swiss outlet, authority or community feed that brings Swiss cyber news the dashboard misses.
+title: "Source: "
+labels: [source]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name of the source
+      placeholder: e.g. Corriere del Ticino
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Feed URL (RSS, Atom or news sitemap), or the site if you do not know it
+      placeholder: https://…
+    validations:
+      required: true
+  - type: dropdown
+    id: lang
+    attributes:
+      label: Language
+      options: [French, German, Italian, English, Romansh]
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What it brings
+      description: Swiss cyber stories it published that the dashboard does not show (links help).
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        A source is added only if it brings Swiss cyber stories that others do not, and can be read automatically without breaking its terms. The maintainer checks it with the *Check a feed* workflow first.

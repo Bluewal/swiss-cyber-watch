@@ -586,7 +586,10 @@ function incidentLine(c, started) {
   // A follow-up of an incident first reported on an earlier day: said, so it does not read as a new attack.
   const since = started && dayKey(Date.parse(started)) !== dayKey(Date.parse(c.newest.published))
     ? new Date(started).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : null;
-  const rest = [places[0], s > 1 ? `${s} sources` : c.latest.source_name, ago(c.newest.published)].filter(Boolean).join(" · ");
+  // A place no article names, only where the organisation hit is based (collector: ai_seat), says so.
+  const seat = places[0] && !c.items.some((i) => (i.places || []).includes(places[0]) && !i.place_seat);
+  const where = places[0] && (seat ? `${places[0]} (head office)` : places[0]);
+  const rest = [where, s > 1 ? `${s} sources` : c.latest.source_name, ago(c.newest.published)].filter(Boolean).join(" · ");
   // The organisation hit, as written in a headline of the story (collector: ai_target), in bold first:
   // who was hit, readable whatever the headline's language.
   const org = [c.latest, ...c.items].map((i) => i.ai_target).find(Boolean);

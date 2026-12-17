@@ -1011,6 +1011,8 @@ class AIPlaceTests(unittest.TestCase):
         collect.ai_places(items, self.CFG, collect.place_patterns(self.CFG), self.COMMUNES)
         self.assertEqual([i["places"] for i in items], [["Lucerne"], ["Lausanne"], []],
                          "the seat counts only when the text names no place, and only a known municipality")
+        self.assertEqual([i.get("place_seat", False) for i in items], [True, False, False],
+                         "a place from the seat is marked, to be said on the page")
 
 
 class KVSyncTests(unittest.TestCase):
