@@ -1,5 +1,29 @@
 [
  {
+  "id": "9ca045d87aac6aba",
+  "title": "Le Zoo de Zurich victime à son tour d'une cyberattaque",
+  "link": "https://www.20min.ch/fr/story/zurich-le-zoo-de-zurich-victime-a-son-tour-d-une-cyberattaque-103687406",
+  "source": "20min-fr",
+  "source_name": "20 minutes",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-17T18:49:12Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Zürich",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_swiss": "yes",
+  "ai_place": "Zurich",
+  "ai_target": "Zoo de Zurich",
+  "ai_same": "",
+  "first_seen": "2026-12-17T19:17:47Z",
+  "cluster": "204ff78bc597094e",
+  "places": [
+   "Zurich"
+  ]
+ },
+ {
   "id": "e04a9f4dd1eda417",
   "title": "Le site porno Jacquie et Michel victime d'une fuite de données",
   "link": "https://www.20min.ch/fr/story/suisses-aussi-touches-le-site-porno-jacquie-et-michel-victime-d-une-fuite-de-donnees-103687279",
@@ -1158,7 +1182,7 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-15T10:17:10Z",
-  "cluster": "e049037578a11bf8",
+  "cluster": "204ff78bc597094e",
   "places": [
    "Winterthur"
   ],
@@ -1179,7 +1203,7 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-15T10:17:10Z",
-  "cluster": "e049037578a11bf8",
+  "cluster": "204ff78bc597094e",
   "places": [
    "Winterthur"
   ],
@@ -1300,7 +1324,7 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T15:17:00Z",
-  "cluster": "e049037578a11bf8",
+  "cluster": "204ff78bc597094e",
   "places": [
    "Winterthur"
   ],
@@ -1355,7 +1379,7 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T14:50:05Z",
-  "cluster": "e049037578a11bf8",
+  "cluster": "204ff78bc597094e",
   "places": [
    "Winterthur"
   ],

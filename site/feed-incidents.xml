@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed-incidents.xml"/>
-  <updated>2026-12-17T15:59:36Z</updated>
+  <updated>2026-12-17T18:49:12Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:204ff78bc597094e</id>
+    <title>Le Zoo de Zurich victime à son tour d'une cyberattaque</title>
+    <link rel="alternate" href="https://www.20min.ch/fr/story/zurich-le-zoo-de-zurich-victime-a-son-tour-d-une-cyberattaque-103687406"/>
+    <published>2026-12-14T11:40:19Z</published>
+    <updated>2026-12-17T18:49:12Z</updated>
+    <category term="incident"/>
+    <summary>Incident · 20 minutes, Swisscybersecurity.net, Netzwoche, Inside IT, LFM · 6 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:66a5b122051f97ec</id>
     <title>En bref: Omega, Axpo, Swica… nouvelle série noire sur le front cyber suisse</title>
@@ -132,15 +141,6 @@
     <updated>2026-12-15T14:35:47Z</updated>
     <category term="incident"/>
     <summary>Incident · Inside IT</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:e049037578a11bf8</id>
-    <title>Swica à son tour victime d'une cyberattaque</title>
-    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/swica-a-son-tour-victime-dune-cyberattaque/"/>
-    <published>2026-12-14T14:50:46Z</published>
-    <updated>2026-12-15T09:20:49Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT, LFM · 4 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:0f5f1dfc2b1e0b64</id>
