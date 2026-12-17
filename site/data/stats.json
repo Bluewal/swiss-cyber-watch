@@ -97,7 +97,7 @@
   },
   {
    "day": "2026-10-08",
-   "incident": 0,
+   "incident": 1,
    "other": 0
   },
   {
@@ -263,7 +263,7 @@
   {
    "day": "2026-11-10",
    "incident": 0,
-   "other": 0
+   "other": 1
   },
   {
    "day": "2026-11-11",
@@ -397,28 +397,28 @@
   },
   {
    "day": "2026-12-07",
-   "incident": 1,
+   "incident": 4,
    "other": 0
   },
   {
    "day": "2026-12-08",
    "incident": 0,
-   "other": 1
+   "other": 2
   },
   {
    "day": "2026-12-09",
-   "incident": 2,
+   "incident": 3,
    "other": 1
   },
   {
    "day": "2026-12-10",
-   "incident": 2,
+   "incident": 4,
    "other": 2
   },
   {
    "day": "2026-12-11",
    "incident": 3,
-   "other": 5
+   "other": 6
   },
   {
    "day": "2026-12-12",
@@ -433,22 +433,22 @@
   {
    "day": "2026-12-14",
    "incident": 2,
-   "other": 6
+   "other": 7
   },
   {
    "day": "2026-12-15",
    "incident": 1,
-   "other": 3
+   "other": 2
   },
   {
    "day": "2026-12-16",
    "incident": 7,
-   "other": 5
+   "other": 6
   },
   {
    "day": "2026-12-17",
    "incident": 0,
-   "other": 1
+   "other": 2
   }
  ],
  "ransomware": {
@@ -610,13 +610,13 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-17T09:47:47Z",
+  "generated": "2026-12-17T10:17:52Z",
   "7": {
-   "stories": 42,
-   "incidents": 15,
+   "stories": 46,
+   "incidents": 17,
    "incident_started": {
-    "00e67c4e5efc4c12": "2026-12-16T18:51:59Z",
     "e4f3cae6e599bde7": "2026-12-16T15:30:03Z",
+    "00e67c4e5efc4c12": "2026-12-16T18:51:59Z",
     "6f4fce817f17fab4": "2026-12-16T09:42:52Z",
     "18894337c68c6cf5": "2026-12-10T06:53:55Z",
     "20a8bc8a94faab04": "2026-12-16T11:02:52Z",
@@ -631,12 +631,13 @@
     "aaacfde5be407f1a": "2026-12-11T12:19:14Z",
     "18906140e1a1a90b": "2026-12-11T09:07:42Z",
     "6354878cc46cfeb8": "2026-12-10T12:19:16Z",
-    "eef7ac5e27b895bf": "2026-12-07T19:21:33Z"
+    "6fa76b776ee1d873": "2026-12-10T13:39:42Z",
+    "a245b41b9055b89f": "2026-12-10T10:52:25Z"
    },
    "official": 6,
    "incident_stories": [
-    "00e67c4e5efc4c12",
     "e4f3cae6e599bde7",
+    "00e67c4e5efc4c12",
     "6f4fce817f17fab4",
     "18894337c68c6cf5",
     "20a8bc8a94faab04",
@@ -651,7 +652,8 @@
     "aaacfde5be407f1a",
     "18906140e1a1a90b",
     "6354878cc46cfeb8",
-    "eef7ac5e27b895bf"
+    "6fa76b776ee1d873",
+    "a245b41b9055b89f"
    ],
    "places": [
     {
@@ -663,8 +665,8 @@
     },
     {
      "name": "Vevey",
-     "stories": 3,
-     "incidents": 1,
+     "stories": 4,
+     "incidents": 2,
      "last": "603a1f9d11f4cabf",
      "newest": "2026-12-15T19:57:00Z"
     },
@@ -701,7 +703,7 @@
      "stories": 1,
      "incidents": 1,
      "last": "e4f3cae6e599bde7",
-     "newest": "2026-12-16T16:38:57Z"
+     "newest": "2026-12-17T10:03:49Z"
     },
     {
      "name": "Basel",
@@ -759,11 +761,11 @@
    }
   },
   "30": {
-   "stories": 51,
-   "incidents": 20,
+   "stories": 61,
+   "incidents": 26,
    "incident_started": {
-    "00e67c4e5efc4c12": "2026-12-16T18:51:59Z",
     "e4f3cae6e599bde7": "2026-12-16T15:30:03Z",
+    "00e67c4e5efc4c12": "2026-12-16T18:51:59Z",
     "6f4fce817f17fab4": "2026-12-16T09:42:52Z",
     "18894337c68c6cf5": "2026-12-10T06:53:55Z",
     "20a8bc8a94faab04": "2026-12-16T11:02:52Z",
@@ -778,15 +780,21 @@
     "aaacfde5be407f1a": "2026-12-11T12:19:14Z",
     "18906140e1a1a90b": "2026-12-11T09:07:42Z",
     "6354878cc46cfeb8": "2026-12-10T12:19:16Z",
-    "eef7ac5e27b895bf": "2026-12-07T19:21:33Z",
+    "6fa76b776ee1d873": "2026-12-10T13:39:42Z",
+    "a245b41b9055b89f": "2026-12-10T10:52:25Z",
+    "34deeeb0206bf4ef": "2026-12-09T17:45:11Z",
     "60b5bb6d5b156684": "2026-12-09T13:14:38Z",
     "7d79eb46e7c5af1c": "2026-12-09T10:19:34Z",
+    "c19c6001c920b227": "2026-12-07T20:21:23Z",
+    "ac104d606028b64e": "2026-12-07T19:34:39Z",
+    "eef7ac5e27b895bf": "2026-12-07T19:21:33Z",
+    "75f29816e141dba4": "2026-12-07T14:40:29Z",
     "f91d7aa831923c31": "2026-11-19T00:00:00Z"
    },
    "official": 10,
    "incident_stories": [
-    "00e67c4e5efc4c12",
     "e4f3cae6e599bde7",
+    "00e67c4e5efc4c12",
     "6f4fce817f17fab4",
     "18894337c68c6cf5",
     "20a8bc8a94faab04",
@@ -801,12 +809,25 @@
     "aaacfde5be407f1a",
     "18906140e1a1a90b",
     "6354878cc46cfeb8",
-    "eef7ac5e27b895bf",
+    "6fa76b776ee1d873",
+    "a245b41b9055b89f",
+    "34deeeb0206bf4ef",
     "60b5bb6d5b156684",
     "7d79eb46e7c5af1c",
+    "c19c6001c920b227",
+    "ac104d606028b64e",
+    "eef7ac5e27b895bf",
+    "75f29816e141dba4",
     "f91d7aa831923c31"
    ],
    "places": [
+    {
+     "name": "Vevey",
+     "stories": 8,
+     "incidents": 5,
+     "last": "603a1f9d11f4cabf",
+     "newest": "2026-12-15T19:57:00Z"
+    },
     {
      "name": "Bern",
      "stories": 6,
@@ -815,11 +836,11 @@
      "newest": "2026-12-16T11:12:43Z"
     },
     {
-     "name": "Vevey",
+     "name": "Zurich",
      "stories": 3,
      "incidents": 1,
-     "last": "603a1f9d11f4cabf",
-     "newest": "2026-12-15T19:57:00Z"
+     "last": "204ff78bc597094e",
+     "newest": "2026-12-14T11:40:19Z"
     },
     {
      "name": "Lausanne",
@@ -836,13 +857,6 @@
      "newest": "2026-12-16T12:40:08Z"
     },
     {
-     "name": "Zurich",
-     "stories": 2,
-     "incidents": 0,
-     "last": "204ff78bc597094e",
-     "newest": "2026-12-14T11:40:19Z"
-    },
-    {
      "name": "Altishofen",
      "stories": 1,
      "incidents": 1,
@@ -854,7 +868,7 @@
      "stories": 1,
      "incidents": 1,
      "last": "e4f3cae6e599bde7",
-     "newest": "2026-12-16T16:38:57Z"
+     "newest": "2026-12-17T10:03:49Z"
     },
     {
      "name": "Basel",
@@ -919,11 +933,11 @@
    }
   },
   "90": {
-   "stories": 51,
-   "incidents": 20,
+   "stories": 63,
+   "incidents": 27,
    "incident_started": {
-    "00e67c4e5efc4c12": "2026-12-16T18:51:59Z",
     "e4f3cae6e599bde7": "2026-12-16T15:30:03Z",
+    "00e67c4e5efc4c12": "2026-12-16T18:51:59Z",
     "6f4fce817f17fab4": "2026-12-16T09:42:52Z",
     "18894337c68c6cf5": "2026-12-10T06:53:55Z",
     "20a8bc8a94faab04": "2026-12-16T11:02:52Z",
@@ -938,15 +952,22 @@
     "aaacfde5be407f1a": "2026-12-11T12:19:14Z",
     "18906140e1a1a90b": "2026-12-11T09:07:42Z",
     "6354878cc46cfeb8": "2026-12-10T12:19:16Z",
-    "eef7ac5e27b895bf": "2026-12-07T19:21:33Z",
+    "6fa76b776ee1d873": "2026-12-10T13:39:42Z",
+    "a245b41b9055b89f": "2026-12-10T10:52:25Z",
+    "34deeeb0206bf4ef": "2026-12-09T17:45:11Z",
     "60b5bb6d5b156684": "2026-12-09T13:14:38Z",
     "7d79eb46e7c5af1c": "2026-12-09T10:19:34Z",
-    "f91d7aa831923c31": "2026-11-19T00:00:00Z"
+    "c19c6001c920b227": "2026-12-07T20:21:23Z",
+    "ac104d606028b64e": "2026-12-07T19:34:39Z",
+    "eef7ac5e27b895bf": "2026-12-07T19:21:33Z",
+    "75f29816e141dba4": "2026-12-07T14:40:29Z",
+    "f91d7aa831923c31": "2026-11-19T00:00:00Z",
+    "6c27ce00c86f3140": "2026-10-08T05:46:13Z"
    },
    "official": 10,
    "incident_stories": [
-    "00e67c4e5efc4c12",
     "e4f3cae6e599bde7",
+    "00e67c4e5efc4c12",
     "6f4fce817f17fab4",
     "18894337c68c6cf5",
     "20a8bc8a94faab04",
@@ -961,25 +982,39 @@
     "aaacfde5be407f1a",
     "18906140e1a1a90b",
     "6354878cc46cfeb8",
-    "eef7ac5e27b895bf",
+    "6fa76b776ee1d873",
+    "a245b41b9055b89f",
+    "34deeeb0206bf4ef",
     "60b5bb6d5b156684",
     "7d79eb46e7c5af1c",
-    "f91d7aa831923c31"
+    "c19c6001c920b227",
+    "ac104d606028b64e",
+    "eef7ac5e27b895bf",
+    "75f29816e141dba4",
+    "f91d7aa831923c31",
+    "6c27ce00c86f3140"
    ],
    "places": [
     {
+     "name": "Vevey",
+     "stories": 8,
+     "incidents": 5,
+     "last": "603a1f9d11f4cabf",
+     "newest": "2026-12-15T19:57:00Z"
+    },
+    {
      "name": "Bern",
-     "stories": 6,
+     "stories": 7,
      "incidents": 4,
      "last": "ae3fa81624c33830",
      "newest": "2026-12-16T11:12:43Z"
     },
     {
-     "name": "Vevey",
+     "name": "Zurich",
      "stories": 3,
      "incidents": 1,
-     "last": "603a1f9d11f4cabf",
-     "newest": "2026-12-15T19:57:00Z"
+     "last": "204ff78bc597094e",
+     "newest": "2026-12-14T11:40:19Z"
     },
     {
      "name": "Lausanne",
@@ -996,13 +1031,6 @@
      "newest": "2026-12-16T12:40:08Z"
     },
     {
-     "name": "Zurich",
-     "stories": 2,
-     "incidents": 0,
-     "last": "204ff78bc597094e",
-     "newest": "2026-12-14T11:40:19Z"
-    },
-    {
      "name": "Altishofen",
      "stories": 1,
      "incidents": 1,
@@ -1014,7 +1042,7 @@
      "stories": 1,
      "incidents": 1,
      "last": "e4f3cae6e599bde7",
-     "newest": "2026-12-16T16:38:57Z"
+     "newest": "2026-12-17T10:03:49Z"
     },
     {
      "name": "Basel",

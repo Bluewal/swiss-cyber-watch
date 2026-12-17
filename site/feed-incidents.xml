@@ -5,8 +5,16 @@
   <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed-incidents.xml"/>
-  <updated>2026-12-16T18:51:59Z</updated>
+  <updated>2026-12-17T10:03:49Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:e4f3cae6e599bde7</id>
+    <title>Axpo victime d'une cyberattaque, ses infrastructures énergétiques fonctionnent normalement</title>
+    <link rel="alternate" href="https://www.rts.ch/info/economie/2026/article/axpo-victime-d-une-cyberattaque-29450533.html?rts_source=rss_t"/>
+    <updated>2026-12-17T10:03:49Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Inside IT, RTS, SRF News, Le Nouvelliste, LFM, 20 Minuten · 6 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:00e67c4e5efc4c12</id>
     <title>Hacking-Welle trifft Tausende Hotels: Das musst du jetzt wissen</title>
@@ -14,14 +22,6 @@
     <updated>2026-12-16T18:51:59Z</updated>
     <category term="incident"/>
     <summary>Incident · 20 Minuten</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:e4f3cae6e599bde7</id>
-    <title>Axpo victime d’une cyberattaque</title>
-    <link rel="alternate" href="https://www.lenouvelliste.ch/suisse/suisse-le-plus-grand-producteur-delectricite-du-pays-axpo-victime-dune-cyberattaque-1525818"/>
-    <updated>2026-12-16T16:38:57Z</updated>
-    <category term="incident"/>
-    <summary>Incident · SRF News, Le Nouvelliste, LFM, 20 Minuten · 4 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:6f4fce817f17fab4</id>
@@ -136,12 +136,28 @@
     <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT · 3 articles</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:eef7ac5e27b895bf</id>
-    <title>Nestlé enquête sur une possible cyberattaque: des pirates réclament 80 millions de dollars de rançon</title>
-    <link rel="alternate" href="https://www.letemps.ch/cyber/cybersecurite/cyberattaque-nestle-serait-victime-d-une-tentative-d-extorsion-de-80-millions-de-dollars"/>
+    <id>tag:watch.lucienpannatier.ch,2026:6fa76b776ee1d873</id>
+    <title>Nestle confirms cyberattack after hackers demand $80 million</title>
+    <link rel="alternate" href="https://www.thelocal.ch/20261210/nestle-confirms-cyberattack-after-hackers-demand-80-million"/>
     <updated>2026-12-10T13:39:42Z</updated>
     <category term="incident"/>
-    <summary>Incident · The Local Switzerland, Swisscybersecurity.net, Netzwoche, Le Temps (Cyber) · 5 articles</summary>
+    <summary>Incident · The Local Switzerland</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:a245b41b9055b89f</id>
+    <title>Update: Ransomware-Gruppe veröffentlicht mutmassliche Nestlé-Daten</title>
+    <link rel="alternate" href="https://www.swisscybersecurity.net/news/2026-12-08/cyberkriminelle-nehmen-nestle-ins-visier"/>
+    <updated>2026-12-10T11:51:13Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swisscybersecurity.net, Netzwoche · 2 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:34deeeb0206bf4ef</id>
+    <title>Server vom Netz: KI-Cyberattacke auf Schweizer Softwarefirma</title>
+    <link rel="alternate" href="https://www.20min.ch/story/abacus-research-ag-server-vom-netz-ki-cyberattacke-auf-schweizer-softwarefirma-103682405"/>
+    <updated>2026-12-09T17:45:11Z</updated>
+    <category term="incident"/>
+    <summary>Incident · 20 Minuten</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:60b5bb6d5b156684</id>
@@ -160,11 +176,51 @@
     <summary>Incident · Swiss IT Magazine</summary>
   </entry>
   <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:c19c6001c920b227</id>
+    <title>Des pirates informatiques affirment avoir volé des données à Nestlé et réclament une rançon</title>
+    <link rel="alternate" href="https://www.rts.ch/info/economie/2026/article/possible-cyberattaque-chez-nestle-80-millions-reclames-29440694.html?rts_source=rss_t"/>
+    <updated>2026-12-07T20:21:23Z</updated>
+    <category term="incident"/>
+    <summary>Incident · RTS</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:ac104d606028b64e</id>
+    <title>Cyberangriff auf Nestlé? Hacker fordern Millionen Dollar</title>
+    <link rel="alternate" href="https://www.20min.ch/story/cyberangriff-360-000-dateien-von-nestle-geklaut-hacker-fordern-80-millionen-103681126"/>
+    <updated>2026-12-07T19:34:39Z</updated>
+    <category term="incident"/>
+    <summary>Incident · 20 Minuten</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:eef7ac5e27b895bf</id>
+    <title>Nestlé enquête sur une possible cyberattaque: des pirates réclament 80 millions de dollars de rançon</title>
+    <link rel="alternate" href="https://www.letemps.ch/cyber/cybersecurite/cyberattaque-nestle-serait-victime-d-une-tentative-d-extorsion-de-80-millions-de-dollars"/>
+    <updated>2026-12-07T19:21:33Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Le Temps (Cyber)</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:75f29816e141dba4</id>
+    <title>Helsana-Konten während Tagen gesperrt – einige wurden gehackt</title>
+    <link rel="alternate" href="https://www.20min.ch/story/cyberangriffe-helsana-konten-voruebergehend-gesperrt-einige-wurden-gehackt-103680994"/>
+    <updated>2026-12-07T14:40:29Z</updated>
+    <category term="incident"/>
+    <summary>Incident · 20 Minuten</summary>
+  </entry>
+  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:f91d7aa831923c31</id>
     <title>Cyberattaque contre un fournisseur de logiciel: Publica soumet sa gestion des données personnelles et ses contrôles de sécurité à un examen externe</title>
     <link rel="alternate" href="https://www.admin.ch/fr/newnsb/A40p0VPerHSv"/>
     <updated>2026-11-19T00:00:00Z</updated>
     <category term="incident"/>
     <summary>Incident · Swiss Federal Administration</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:6c27ce00c86f3140</id>
+    <title>Cyberangriff auf Pensionskasse des Bundes: Daten abgeflossen</title>
+    <link rel="alternate" href="https://www.20min.ch/story/publica-cyberangriff-auf-pensionskasse-des-bundes-daten-abgeflossen-103646201"/>
+    <updated>2026-10-08T05:46:13Z</updated>
+    <category term="incident"/>
+    <summary>Incident · 20 Minuten</summary>
   </entry>
 </feed>

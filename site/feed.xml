@@ -5,8 +5,24 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-17T06:56:42Z</updated>
+  <updated>2026-12-17T10:03:49Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:e4f3cae6e599bde7</id>
+    <title>Axpo victime d'une cyberattaque, ses infrastructures énergétiques fonctionnent normalement</title>
+    <link rel="alternate" href="https://www.rts.ch/info/economie/2026/article/axpo-victime-d-une-cyberattaque-29450533.html?rts_source=rss_t"/>
+    <updated>2026-12-17T10:03:49Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Inside IT, RTS, SRF News, Le Nouvelliste, LFM, 20 Minuten · 6 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:f742a1e4160a4bbf</id>
+    <title>Mega-Cyberangriff auf Restaurants in der ganzen Schweiz</title>
+    <link rel="alternate" href="https://www.blick.ch/wirtschaft/mega-cyberangriff-auf-restaurants-in-der-ganzen-schweiz/z7hx4rp"/>
+    <updated>2026-12-17T09:49:26Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · Blick</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:8d95ac1342f9b7cc</id>
     <title>Gare à vous: une vague de piratage frappe des milliers d'hôtels</title>
@@ -40,14 +56,6 @@
     <summary>Advisory · Le Temps (Cyber)</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:e4f3cae6e599bde7</id>
-    <title>Axpo victime d’une cyberattaque</title>
-    <link rel="alternate" href="https://www.lenouvelliste.ch/suisse/suisse-le-plus-grand-producteur-delectricite-du-pays-axpo-victime-dune-cyberattaque-1525818"/>
-    <updated>2026-12-16T16:38:57Z</updated>
-    <category term="incident"/>
-    <summary>Incident · SRF News, Le Nouvelliste, LFM, 20 Minuten · 4 articles</summary>
-  </entry>
-  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:6f4fce817f17fab4</id>
     <title>Les transports publics lausannois à leur tour victimes d’une cyberattaque</title>
     <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-16/les-transports-publics-lausannois-a-leur-tour-victimes-dune-cyberattaque"/>
@@ -62,6 +70,14 @@
     <updated>2026-12-16T12:40:08Z</updated>
     <category term="incident"/>
     <summary>Incident · Swiss IT Magazine, Inside IT, Swisscybersecurity.net, Netzwoche, ICTjournal (news) · 8 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:a5808125f1392957</id>
+    <title>La Confédération alerte sur les cyberattaques dopées à l'IA et appelle à "agir vite" pour se protéger</title>
+    <link rel="alternate" href="https://www.rts.ch/info/suisse/2026/article/cybersecurite-l-ofcs-alerte-sur-les-attaques-dopees-par-l-ia-29449943.html?rts_source=rss_t"/>
+    <updated>2026-12-16T12:10:00Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · RTS</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:20a8bc8a94faab04</id>
@@ -112,6 +128,14 @@
     <summary>Advisory · Le Temps (Cyber)</summary>
   </entry>
   <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:87c5429624186df0</id>
+    <title>«Die Lage ist angespannt»: Bund warnt vor Cyberangriffen und ruft Unternehmen zu raschem Handeln auf</title>
+    <link rel="alternate" href="https://www.nzz.ch/schweiz/die-lage-ist-angespannt-bund-warnt-vor-cyberangriffen-und-ruft-unternehmen-zu-raschem-handeln-auf-ld.10093414"/>
+    <updated>2026-12-16T10:00:00Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · NZZ, SRF News, Inside IT, Swiss IT Magazine, Swisscybersecurity.net, Netzwoche · 8 articles</summary>
+  </entry>
+  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:f272edee63a2b053</id>
     <title>Les cybermenaces bouleversées par les agents IA: l’OFCS enjoint aux entreprises d’agir vite</title>
     <link rel="alternate" href="https://www.admin.ch/fr/newnsb/e49tO-t4z6Nk"/>
@@ -128,14 +152,6 @@
     <summary>Other · Le Temps (Cyber)</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:4ecc4ad31fa5579b</id>
-    <title>Zunehmender Einsatz von KI – Bund verzeichnet im November Rekord bei den Cyberangriffen</title>
-    <link rel="alternate" href="https://www.srf.ch/news/wirtschaft/zunehmender-einsatz-von-ki-bund-verzeichnet-im-november-rekord-bei-den-cyberangriffen"/>
-    <updated>2026-12-15T17:44:25Z</updated>
-    <category term="other"/>
-    <summary>Other · SRF News, Inside IT · 2 articles</summary>
-  </entry>
-  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:b89b333e4f1f443e</id>
     <title>Kantone nehmen nach Cyberangriff Fischerei- und Jagdverwaltung vom Netz</title>
     <link rel="alternate" href="https://www.inside-it.ch/kantone-nehmen-nach-cyberangriff-fischerei-und-jagdverwaltung-vom-netz-20261215"/>
@@ -144,12 +160,12 @@
     <summary>Incident · Inside IT</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:2ebd07458067264b</id>
-    <title>Des centaines de serveurs du groupe de cybercriminels Akira ont été saisis lors d'une opération internationale suite à un mandat suisse</title>
-    <link rel="alternate" href="https://www.letemps.ch/cyber/des-centaines-de-serveurs-du-groupe-de-cybercriminels-akira-ont-ete-saisis-lors-d-une-operation-internationale-suite-a-un-mandat-suisse"/>
+    <id>tag:watch.lucienpannatier.ch,2026:6ef10db3266062e5</id>
+    <title>Die Polizei geht in einer grossen Aktion gegen die berüchtigte Hackergruppe Akira vor. Auch dank der Schweiz kommt es zu einer Verhaftung</title>
+    <link rel="alternate" href="https://www.nzz.ch/schweiz/die-polizei-geht-in-einer-grossen-aktion-gegen-die-beruechtigte-hackergruppe-akira-vor-auch-dank-der-schweiz-kommt-es-zu-einer-verhaftung-ld.10092992"/>
     <updated>2026-12-15T14:25:53Z</updated>
     <category term="law"/>
-    <summary>Law enforcement · NZZ, Swisscybersecurity.net, Netzwoche, SRF News, Le Temps (Cyber), 20 Minuten, Swiss Federal Administration · 7 articles</summary>
+    <summary>Law enforcement · NZZ, Swisscybersecurity.net, Netzwoche, SRF News, 20 Minuten · 6 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:552ba42371c39142</id>
@@ -168,20 +184,20 @@
     <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT, LFM · 4 articles</summary>
   </entry>
   <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:1efa2f8b41ace299</id>
+    <title>Des centaines de serveurs du groupe de cybercriminels Akira ont été saisis lors d'une opération internationale suite à un mandat suisse</title>
+    <link rel="alternate" href="https://www.letemps.ch/cyber/des-centaines-de-serveurs-du-groupe-de-cybercriminels-akira-ont-ete-saisis-lors-d-une-operation-internationale-suite-a-un-mandat-suisse"/>
+    <updated>2026-12-14T15:25:32Z</updated>
+    <category term="law"/>
+    <summary>Law enforcement · Le Temps (Cyber)</summary>
+  </entry>
+  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:13a35ed774e3f7cc</id>
     <title>Brack will 1000 Fr. von Rentner – er nennt sich «Betrugsopfer»</title>
     <link rel="alternate" href="https://www.20min.ch/story/online-bestellung-brack-will-1000-fr-von-rentner-er-nennt-sich-betrugsopfer-103685218"/>
     <updated>2026-12-14T13:27:20Z</updated>
     <category term="other"/>
     <summary>Other · 20 Minuten, SRF News · 2 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:87c5429624186df0</id>
-    <title>Schweizer Energieversorger gründen Energy Cyber Security Center</title>
-    <link rel="alternate" href="https://www.itmagazine.ch/artikel/88715/Schweizer_Energieversorger_gruenden_Energy_Cyber_Security_Center.html"/>
-    <updated>2026-12-14T13:00:20Z</updated>
-    <category term="policy"/>
-    <summary>Policy · Swiss IT Magazine, Swisscybersecurity.net, Inside IT, Netzwoche · 4 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:89d08ba6464dec0f</id>
@@ -214,6 +230,14 @@
     <updated>2026-12-14T09:38:02Z</updated>
     <category term="incident"/>
     <summary>Incident · Inside IT</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:2ebd07458067264b</id>
+    <title>Cybercriminalité : opération internationale contre le groupe « AKIRA » avec une participation déterminante de la Suisse</title>
+    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/vnIhx6VzSTtZ"/>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <category term="law"/>
+    <summary>Law enforcement · Swiss Federal Administration</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:614b6cba1b8a91f7</id>
@@ -336,12 +360,28 @@
     <summary>Advisory · Swisscybersecurity.net, Netzwoche · 2 articles</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:eef7ac5e27b895bf</id>
-    <title>Nestlé enquête sur une possible cyberattaque: des pirates réclament 80 millions de dollars de rançon</title>
-    <link rel="alternate" href="https://www.letemps.ch/cyber/cybersecurite/cyberattaque-nestle-serait-victime-d-une-tentative-d-extorsion-de-80-millions-de-dollars"/>
+    <id>tag:watch.lucienpannatier.ch,2026:6fa76b776ee1d873</id>
+    <title>Nestle confirms cyberattack after hackers demand $80 million</title>
+    <link rel="alternate" href="https://www.thelocal.ch/20261210/nestle-confirms-cyberattack-after-hackers-demand-80-million"/>
     <updated>2026-12-10T13:39:42Z</updated>
     <category term="incident"/>
-    <summary>Incident · The Local Switzerland, Swisscybersecurity.net, Netzwoche, Le Temps (Cyber) · 5 articles</summary>
+    <summary>Incident · The Local Switzerland</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:a245b41b9055b89f</id>
+    <title>Update: Ransomware-Gruppe veröffentlicht mutmassliche Nestlé-Daten</title>
+    <link rel="alternate" href="https://www.swisscybersecurity.net/news/2026-12-08/cyberkriminelle-nehmen-nestle-ins-visier"/>
+    <updated>2026-12-10T11:51:13Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swisscybersecurity.net, Netzwoche · 2 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:34deeeb0206bf4ef</id>
+    <title>Server vom Netz: KI-Cyberattacke auf Schweizer Softwarefirma</title>
+    <link rel="alternate" href="https://www.20min.ch/story/abacus-research-ag-server-vom-netz-ki-cyberattacke-auf-schweizer-softwarefirma-103682405"/>
+    <updated>2026-12-09T17:45:11Z</updated>
+    <category term="incident"/>
+    <summary>Incident · 20 Minuten</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:ec516974462f87ec</id>
@@ -366,45 +406,5 @@
     <updated>2026-12-09T10:19:34Z</updated>
     <category term="incident"/>
     <summary>Incident · Swiss IT Magazine</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:5ed5d788bd94f343</id>
-    <title>Entre essor de l’IA et dépendances IT, les cyberrisques s’accentuent pour la finance suisse</title>
-    <link rel="alternate" href="https://www.ictjournal.ch/etudes/2026-12-08/entre-essor-de-lia-et-dependances-it-les-cyberrisques-saccentuent-pour-la-finance"/>
-    <updated>2026-12-08T16:33:40Z</updated>
-    <category term="other"/>
-    <summary>Other · ICTjournal (news)</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:e88627da69a0d8a0</id>
-    <title>Les cyberattaques recourant à l'IA se multiplient en Suisse, 12 cas signalés</title>
-    <link rel="alternate" href="https://www.rts.ch/info/sciences-tech/2026/article/cyberattaques-l-ia-impliquee-dans-12-cas-en-suisse-29438980.html?rts_source=rss_t"/>
-    <updated>2026-12-06T16:54:47Z</updated>
-    <category term="other"/>
-    <summary>Other · RTS</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:a79d11f6dc2c0a37</id>
-    <title>Le Conseil fédéral a décidé de signer la Convention des Nations Unies contre la cybercriminalité</title>
-    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/bFYtSUh25rPp"/>
-    <updated>2026-12-04T00:00:00Z</updated>
-    <category term="policy"/>
-    <summary>Policy · Swiss Federal Administration</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:a64d678cc8259c07</id>
-    <title>L’OFCS met à la disposition des organisations deux nouvelles méthodes pour renforcer la cyberrésilience</title>
-    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/cjWYnPBtLxvd"/>
-    <updated>2026-12-03T00:00:00Z</updated>
-    <category term="advisory"/>
-    <summary>Advisory · Swiss Federal Administration</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:dc1456a880415221</id>
-    <title>Le commandement Cyber de l’Armée suisse reçoit un prix spécial</title>
-    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/xBkUgP5WF7RB"/>
-    <updated>2026-11-20T00:00:00Z</updated>
-    <category term="other"/>
-    <summary>Other · Swiss Federal Administration</summary>
   </entry>
 </feed>
