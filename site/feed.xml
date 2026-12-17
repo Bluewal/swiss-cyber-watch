@@ -5,8 +5,16 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-17T13:57:07Z</updated>
+  <updated>2026-12-17T14:48:11Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:655c2cc7e247e7af</id>
+    <title>Cyberangriffe auf Schweizer Firmen: Bund klagt zwei Hacker an</title>
+    <link rel="alternate" href="https://www.20min.ch/story/cyberkriminalitaet-hacker-angriffe-auf-schweizer-firmen-bund-klagt-zwei-russen-an-103687273"/>
+    <updated>2026-12-17T14:48:11Z</updated>
+    <category term="law"/>
+    <summary>Law enforcement · 20 Minuten, Swisscybersecurity.net, Netzwoche, NZZ, SRF News, Inside IT, Swiss IT Magazine · 17 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:343aa01d8713e49d</id>
     <title>Record de cyberattaques signalées en Suisse, les agents IA aggravent la menace</title>
@@ -24,20 +32,20 @@
     <summary>Law enforcement · Blick Romandie, Swiss Federal Administration · 2 articles</summary>
   </entry>
   <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:b0b5edbe71b5605f</id>
+    <title>Attacchi hacker contro aziende svizzere, due russi a processo a Bellinzona</title>
+    <link rel="alternate" href="https://www.tio.ch/svizzera/cronaca/1969238/due-mpc-aziende-indagini-russi-attacchi-bellinzona"/>
+    <updated>2026-12-17T13:28:24Z</updated>
+    <category term="law"/>
+    <summary>Law enforcement · tio.ch</summary>
+  </entry>
+  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:e4f3cae6e599bde7</id>
     <title>Axpo victime d'une cyberattaque, ses infrastructures énergétiques fonctionnent normalement</title>
     <link rel="alternate" href="https://www.rts.ch/info/economie/2026/article/axpo-victime-d-une-cyberattaque-29450533.html?rts_source=rss_t"/>
     <updated>2026-12-17T11:44:18Z</updated>
     <category term="incident"/>
     <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT, RTS, SRF News, Le Nouvelliste, LFM, 20 Minuten · 8 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:655c2cc7e247e7af</id>
-    <title>Mehr gemeldete Cyberangriffe denn je - KI-Agenten verschärfen die Lage</title>
-    <link rel="alternate" href="https://www.swisscybersecurity.net/news/2026-12-17/mehr-gemeldete-cyberangriffe-denn-je-ki-agenten-verschaerfen-die-lage"/>
-    <updated>2026-12-17T11:22:05Z</updated>
-    <category term="other"/>
-    <summary>Other · Swisscybersecurity.net, Netzwoche, NZZ, SRF News, Inside IT, Swiss IT Magazine · 10 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:f742a1e4160a4bbf</id>
@@ -174,14 +182,6 @@
     <updated>2026-12-15T14:35:47Z</updated>
     <category term="incident"/>
     <summary>Incident · Inside IT</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:6ef10db3266062e5</id>
-    <title>Die Polizei geht in einer grossen Aktion gegen die berüchtigte Hackergruppe Akira vor. Auch dank der Schweiz kommt es zu einer Verhaftung</title>
-    <link rel="alternate" href="https://www.nzz.ch/schweiz/die-polizei-geht-in-einer-grossen-aktion-gegen-die-beruechtigte-hackergruppe-akira-vor-auch-dank-der-schweiz-kommt-es-zu-einer-verhaftung-ld.10092992"/>
-    <updated>2026-12-15T14:25:53Z</updated>
-    <category term="law"/>
-    <summary>Law enforcement · NZZ, Swisscybersecurity.net, Netzwoche, SRF News, 20 Minuten · 6 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:552ba42371c39142</id>

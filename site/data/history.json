@@ -24,10 +24,10 @@
     "stories": 61,
     "by_category": {
      "incident": 25,
-     "law": 4,
+     "law": 5,
      "advisory": 13,
      "policy": 8,
-     "other": 11
+     "other": 10
     },
     "official": 9,
     "partial": true

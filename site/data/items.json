@@ -1,5 +1,23 @@
 [
  {
+  "id": "2af0800cbcc82716",
+  "title": "Cyberangriffe auf Schweizer Firmen: Bund klagt zwei Hacker an",
+  "link": "https://www.20min.ch/story/cyberkriminalitaet-hacker-angriffe-auf-schweizer-firmen-bund-klagt-zwei-russen-an-103687273",
+  "source": "20min-de",
+  "source_name": "20 Minuten",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-17T14:48:11Z",
+  "category": "law",
+  "swiss": true,
+  "ai_category": "law",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-17T15:17:49Z",
+  "cluster": "655c2cc7e247e7af",
+  "places": []
+ },
+ {
   "id": "343aa01d8713e49d",
   "title": "Record de cyberattaques signalées en Suisse, les agents IA aggravent la menace",
   "link": "https://www.ictjournal.ch/news/2026-12-17/record-de-cyberattaques-signalees-en-suisse-les-agents-ia-aggravent-la-menace",
@@ -40,6 +58,26 @@
   "places": [],
   "same_as": "https://www.admin.ch/fr/newnsb/VaLWfFh2UncK",
   "corrected": true
+ },
+ {
+  "id": "b0b5edbe71b5605f",
+  "title": "Attacchi hacker contro aziende svizzere, due russi a processo a Bellinzona",
+  "link": "https://www.tio.ch/svizzera/cronaca/1969238/due-mpc-aziende-indagini-russi-attacchi-bellinzona",
+  "source": "tio-ticino",
+  "source_name": "tio.ch",
+  "kind": "press",
+  "lang": "it",
+  "published": "2026-12-17T13:28:24Z",
+  "category": "law",
+  "swiss": true,
+  "ai_category": "law",
+  "ai_swiss": "yes",
+  "ai_place": "Bellinzona",
+  "first_seen": "2026-12-17T15:17:49Z",
+  "cluster": "b0b5edbe71b5605f",
+  "places": [
+   "Bellinzona"
+  ]
  },
  {
   "id": "c72c64f6b4b34947",
@@ -235,7 +273,7 @@
   "ai_target": "Aleno",
   "ai_same": "",
   "first_seen": "2026-12-17T09:17:47Z",
-  "cluster": "6ef10db3266062e5",
+  "cluster": "655c2cc7e247e7af",
   "places": [],
   "ai_seat": "",
   "ai_seat_q": 1
@@ -909,7 +947,7 @@
   "category": "law",
   "swiss": true,
   "first_seen": "2026-12-15T16:17:15Z",
-  "cluster": "6ef10db3266062e5",
+  "cluster": "655c2cc7e247e7af",
   "places": [],
   "ai_category": "law"
  },
@@ -925,7 +963,7 @@
   "category": "other",
   "swiss": false,
   "first_seen": "2026-12-15T16:17:15Z",
-  "cluster": "6ef10db3266062e5",
+  "cluster": "655c2cc7e247e7af",
   "places": [],
   "ai_category": "other",
   "ai_swiss": "no"
@@ -942,7 +980,7 @@
   "category": "law",
   "swiss": true,
   "first_seen": "2026-12-15T12:17:12Z",
-  "cluster": "6ef10db3266062e5",
+  "cluster": "655c2cc7e247e7af",
   "places": [],
   "ai_category": "law"
  },
@@ -958,7 +996,7 @@
   "category": "law",
   "swiss": true,
   "first_seen": "2026-12-15T12:17:12Z",
-  "cluster": "6ef10db3266062e5",
+  "cluster": "655c2cc7e247e7af",
   "places": [],
   "ai_category": "law"
  },
@@ -1117,7 +1155,7 @@
   "category": "law",
   "swiss": true,
   "first_seen": "2026-12-14T16:17:12Z",
-  "cluster": "6ef10db3266062e5",
+  "cluster": "655c2cc7e247e7af",
   "places": [],
   "ai_category": "law"
  },
@@ -1173,7 +1211,7 @@
   "ai_swiss": "yes",
   "ai_place": "",
   "first_seen": "2026-12-17T10:17:52Z",
-  "cluster": "6ef10db3266062e5",
+  "cluster": "655c2cc7e247e7af",
   "places": []
  },
  {
@@ -1188,7 +1226,7 @@
   "category": "law",
   "swiss": true,
   "first_seen": "2026-12-14T15:17:00Z",
-  "cluster": "6ef10db3266062e5",
+  "cluster": "655c2cc7e247e7af",
   "places": [],
   "ai_category": "law"
  },
