@@ -1044,7 +1044,7 @@ def build_summary(items: list[dict], stats: dict, places_cfg: dict, now: dt.date
 FEED_COUNT = 50
 SITE = "https://swisscyberwat.ch"
 FEED_ID_BASE = "https://watch.lucienpannatier.ch"  # never change: identifies the feeds to readers
-LANG_RANK = {"fr": 0, "en": 1, "de": 2}  # headline shown for a story: French, then English, then German
+LANG_RANK = {"fr": 0, "en": 1, "de": 2, "it": 3}  # headline shown for a story: French, then English, then German, then Italian
 
 
 def lead_item(group: list[dict]) -> dict:

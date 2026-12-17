@@ -2,7 +2,7 @@
 
 Swiss cyber news, incidents and official publications, collected every 30 minutes. Original titles, links to the sources.
 
-**For** security teams, IT managers, journalists and anyone following cyber security in Switzerland: what was reported today, which Swiss organisations were hit, what the federal administration published, in French, German and English sources at once, without opening twenty sites. No tracking, no account, free.
+**For** security teams, IT managers, journalists and anyone following cyber security in Switzerland: what was reported today, which Swiss organisations were hit, what the federal administration published, in French, German, Italian and English sources at once, without opening twenty sites. No tracking, no account, free.
 
 Live at **https://swisscyberwat.ch** · made by [Lucien Pannatier](https://lucienpannatier.ch) · [propose a source](https://github.com/Bluewal/swiss-cyber-watch/issues/new?template=propose-a-source.yml)
 
@@ -11,7 +11,7 @@ Live at **https://swisscyberwat.ch** · made by [Lucien Pannatier](https://lucie
 ## What it does
 
 - Reads RSS/Atom feeds from Swiss press, the federal administration and the Swiss security community ([`collector/sources.json`](collector/sources.json)).
-- Keeps items whose title matches cyber keywords in French, German or English ([`collector/keywords.json`](collector/keywords.json)).
+- Keeps items whose title matches cyber keywords in French, German, Italian or English ([`collector/keywords.json`](collector/keywords.json)).
 - Sorts them into incidents, law enforcement, advisories, policy and other, flags Swiss-related items, names the organisation hit and finds the place, with an AI model and keyword rules as fallback (see below). Groups near-identical headlines into one story, and follow-ups on the same organisation into one incident.
 - Adds aggregate ransomware figures for Switzerland from [ransomware.live](https://www.ransomware.live): its PRO API (free, a personal token in the secret `RANSOMWARE_LIVE_TOKEN`, no delay on new claims; non-commercial use with attribution under its terms), the legacy public API when the token is missing or the PRO API fails. Group names link to their profile on ransomware.live. Its terms forbid re-serving its data as an API or feed: an API of this site must leave the ransomware figures out.
 - Writes static JSON to `site/data/`, which a plain HTML page renders.
