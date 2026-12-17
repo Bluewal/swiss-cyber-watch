@@ -276,7 +276,9 @@
     "logitech",
     "epfl",
     "unil",
-    "terre des hommes"
+    "terre des hommes",
+    "losanna",
+    "losannese"
    ]
   },
   {
@@ -295,7 +297,8 @@
    "words": [
     "fribourg",
     "freiburg",
-    "fribourgeois"
+    "fribourgeois",
+    "friburgo"
    ]
   },
   {
@@ -333,7 +336,8 @@
     "bls",
     "postauto",
     "carpostal",
-    "fenaco"
+    "fenaco",
+    "berna"
    ]
   },
   {
@@ -370,7 +374,8 @@
     "walliser",
     "bcvs",
     "banque cantonale du valais",
-    "walliser kantonalbank"
+    "walliser kantonalbank",
+    "vallese"
    ]
   },
   {
@@ -407,7 +412,9 @@
     "sandoz",
     "syngenta",
     "straumann",
-    "swiss international air lines"
+    "swiss international air lines",
+    "basilea",
+    "basilese"
    ]
   },
   {
@@ -420,7 +427,8 @@
     "argovie",
     "aargauer",
     "ch media",
-    "swissgrid"
+    "swissgrid",
+    "argovia"
    ]
   },
   {
@@ -440,7 +448,8 @@
     "schindler",
     "pilatus aircraft",
     "pilatus flugzeugwerke",
-    "hslu"
+    "hslu",
+    "lucerna"
    ]
   },
   {
@@ -489,7 +498,9 @@
     "abb",
     "implenia",
     "uzh",
-    "fifa"
+    "fifa",
+    "zurigo",
+    "zurighese"
    ]
   },
   {
@@ -507,7 +518,8 @@
    "lat": 47.7,
    "words": [
     "schaffhausen",
-    "schaffhouse"
+    "schaffhouse",
+    "sciaffusa"
    ]
   },
   {
@@ -526,7 +538,8 @@
     "wilen",
     "sgkb",
     "st. galler kantonalbank",
-    "abraxas"
+    "abraxas",
+    "san gallo"
    ]
   },
   {
@@ -540,7 +553,10 @@
     "grisons",
     "bundner",
     "rhatisch* bahn",
-    "rhb"
+    "rhb",
+    "coira",
+    "grigioni",
+    "ferrovia retica"
    ]
   },
   {
@@ -549,11 +565,30 @@
    "lat": 46.0,
    "words": [
     "lugano",
+    "luganese",
+    "moncucco"
+   ]
+  },
+  {
+   "name": "Bellinzona",
+   "lon": 9.02,
+   "lat": 46.19,
+   "words": [
+    "bellinzona",
     "ticino",
     "tessin",
     "tessinois",
-    "bellinzona",
-    "locarno"
+    "ticinese",
+    "ticinesi"
+   ]
+  },
+  {
+   "name": "Locarno",
+   "lon": 8.79,
+   "lat": 46.17,
+   "words": [
+    "locarno",
+    "locarnese"
    ]
   },
   {
@@ -697,7 +732,8 @@
     "frauenfeld",
     "thurgau",
     "thurgovie",
-    "thurgauer"
+    "thurgauer",
+    "turgovia"
    ]
   }
  ]

@@ -75,11 +75,24 @@
     "cyberattack",
     "cyber attack",
     "data leak",
-    "\\bscam",
+    "\\bscam(?:s|mers?|ming)?\\b",
     "spionage",
     "espionnage",
     "espionage",
-    "cyber-?attack"
+    "cyber-?attack",
+    "attacc\\w* (?:informatic|hacker)",
+    "ciberattacc",
+    "pirat\\w* informatic",
+    "furto di dati",
+    "fuga di dati",
+    "dati (?:rubati|trafugati|sottratti)",
+    "truff\\w* (?:online|informatic)",
+    "sicurezza informatica",
+    "criminalita informatica",
+    "violazione dei dati",
+    "fall\\w* (?:informatic|di sicurezza)",
+    "software malevol",
+    "virus informatic"
   ],
   "_comment_cyber_exclude": "Words that contain a cyber term but are not about security (product names, sales). They are removed from a title before the cyber test, so 'Cyberangriff auf Tesla' still counts. Each case is in tests/titles.json.",
   "cyber_exclude": [
@@ -119,7 +132,15 @@
       "\\bextradit",
       "\\bseized\\b",
       "\\bindicted\\b",
-      "\\bprosecutor"
+      "\\bprosecutor",
+      "arrestat",
+      "condannat",
+      "promuove l.accusa",
+      "stato d.accusa",
+      "smantellat",
+      "sgominat",
+      "procedimento penale",
+      "\\barrest[oi]\\b"
     ],
     "incident": [
       "cyberattaque",
@@ -178,7 +199,15 @@
       "\\btargeted\\b",
       "\\bclaims? (?:responsibility|attack)",
       "cyber-attack",
-      "cybervorfall\\b"
+      "cybervorfall\\b",
+      "attacc\\w* informatic",
+      "attacc\\w* hacker",
+      "ciberattacc",
+      "colpit",
+      "vittim\\w* d",
+      "furto di dati",
+      "dati (?:rubati|trafugati|sottratti)",
+      "presi? di mira"
     ],
     "advisory": [
       "vulnerabilit",
@@ -220,12 +249,18 @@
       "lagebericht",
       "\\bwarns?\\b",
       "\\bwarning\\b",
-      "\\bscam",
+      "\\bscam(?:s|mers?|ming)?\\b",
       "\\bfraud",
       "vulnerab",
       "security flaw",
       "\\bflaw\\b",
-      "exploit"
+      "exploit",
+      "mette in guardia",
+      "avvert",
+      "allerta",
+      "truff",
+      "aggiornament\\w* di sicurezza",
+      "\\bfalla\\b"
     ],
     "policy": [
       "conseil federal",
@@ -256,7 +291,13 @@
       "\\blegislation\\b",
       "\\bregulation\\b",
       "\\bstrategy\\b",
-      "\\bbill\\b"
+      "\\bbill\\b",
+      "consiglio federale",
+      "\\blegge\\b",
+      "ordinanza",
+      "consultazione",
+      "regolament",
+      "esercito"
     ]
   },
   "swiss": [
@@ -391,7 +432,27 @@
     "swiss life",
     "\\bbcv\\b",
     "\\bbcge\\b",
-    "banque cantonale"
+    "banque cantonale",
+    "svizzer",
+    "confederazione",
+    "bellinzona",
+    "locarno",
+    "mendrisio",
+    "chiasso",
+    "grigioni",
+    "zurigo",
+    "ginevra",
+    "\\bberna\\b",
+    "basilea",
+    "losanna",
+    "lucerna",
+    "san gallo",
+    "friburgo",
+    "vallese",
+    "argovia",
+    "turgovia",
+    "soletta",
+    "sciaffusa"
   ],
   "_comment_foreign": "A Swiss outlet's incident story is not counted as Swiss-related when its title names a foreign country or region and no Swiss one.",
   "foreign": [
@@ -469,7 +530,18 @@
     "\\bnato\\b",
     "\\botan\\b",
     "\\bue\\b",
-    "\\beu\\b"
+    "\\beu\\b",
+    "\\bitalia\\b",
+    "germania",
+    "francia",
+    "stati uniti",
+    "regno unito",
+    "\\bcina\\b",
+    "\\brussia\\b",
+    "mosca",
+    "londra",
+    "parigi",
+    "berlino"
   ],
   "_comment_not_incident": "Explainers, interviews, opinion and questions use attack words without reporting a specific attack: they are never labelled 'incident'. When in doubt, the label is 'other'.",
   "not_incident": [
@@ -514,6 +586,17 @@
     "\\brekord",
     "\\bnombre record\\b",
     "\\bmeldungen\\b",
-    "\\bsignalements\\b"
+    "\\bsignalements\\b",
+    "raddoppi",
+    "\\bboom\\b",
+    "\\bintervista\\b",
+    "\\besperti?\\b",
+    "\\bconsigli\\b",
+    "^(?:come|perche)\\b",
+    "\\bsondaggio\\b",
+    "\\bstudio\\b",
+    "\\brapporto\\b",
+    "\\bsegnalazioni\\b",
+    "\\baument"
   ]
 }

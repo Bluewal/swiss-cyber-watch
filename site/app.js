@@ -150,8 +150,8 @@ function inPeriod(items) {
   return items.filter((i) => Date.parse(i.published) >= since);
 }
 
-// Headline shown for a story: French, then English, then German; the newest within a language.
-const LANG_RANK = { fr: 0, en: 1, de: 2 };
+// Headline shown for a story: French, then English, then German, then Italian; the newest within a language.
+const LANG_RANK = { fr: 0, en: 1, de: 2, it: 3 };
 
 function clusters(items) {
   const map = new Map();

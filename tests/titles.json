@@ -238,6 +238,60 @@
   {
    "title": "Hacker greifen Kinderhilfswerk Terre des hommes an",
    "swiss": true
+  },
+  {
+   "title": "Attacco informatico alle cliniche Moncucco e Santa Chiara",
+   "cyber": true,
+   "category": "incident",
+   "note": "laRegione, 3.12.2026"
+  },
+  {
+   "title": "Cliniche Moncucco e Santa Chiara colpite da un attacco hacker",
+   "cyber": true,
+   "category": "incident",
+   "note": "laRegione, 3.12.2026"
+  },
+  {
+   "title": "Attacco informatico contro Axpo, centrali e rete non coinvolte",
+   "cyber": true,
+   "category": "incident",
+   "note": "RSI, 16.12.2026"
+  },
+  {
+   "title": "Lotta contro gli hacker di AKIRA: un arresto e oltre 300 server disattivati",
+   "cyber": true,
+   "category": "law",
+   "note": "RSI, 16.12.2026"
+  },
+  {
+   "title": "Il MPC promuove l’accusa nei confronti di due cittadini russi sospettati di appartenere al gruppo di ransomware «8Base»",
+   "cyber": true,
+   "category": "law",
+   "note": "federal administration, Italian, 17.12.2026"
+  },
+  {
+   "title": "Attacchi hacker in forte aumento in Svizzera, record in novembre",
+   "cyber": true,
+   "category": "other",
+   "swiss": true,
+   "note": "swissinfo.ch/ita: a statistic, not an incident"
+  },
+  {
+   "title": "Boom di attacchi informatici in Svizzera",
+   "cyber": true,
+   "category": "other",
+   "swiss": true,
+   "note": "RSI, 16.12.2026"
+  },
+  {
+   "title": "Scambiati altri mille prigionieri russi e ucraini",
+   "cyber": false,
+   "note": "'scambio' (exchange) is not 'scam'"
+  },
+  {
+   "title": "Il presidente della Confederazione Guy Parmelin firma l’accordo di libero scambio modernizzato con il Regno Unito",
+   "cyber": false,
+   "note": "'scambio' (exchange) is not 'scam'"
   }
  ]
 }
