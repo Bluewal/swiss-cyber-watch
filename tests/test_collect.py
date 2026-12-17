@@ -796,7 +796,9 @@ class AITests(unittest.TestCase):
         model = self.seat_model()
         with mock.patch.dict(os.environ, self.ENV), mock.patch.object(collect.ai, "SEAT", False):
             collect.ai.unified([item], collect.in_title, model)
-        self.assertEqual(model.calls[0]["messages"][0]["content"], collect.ai.UNIFIED_PROMPT)
+        question = model.calls[0]["messages"][0]["content"]
+        self.assertNotIn("seat", question)
+        self.assertEqual(question, collect.ai.unified_prompt(False))
         self.assertNotIn("ai_seat", item)
 
     def test_seat_from_the_main_model_only(self):
