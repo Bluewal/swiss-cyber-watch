@@ -665,8 +665,8 @@
    "places": [
     {
      "name": "Zurich",
-     "stories": 4,
-     "incidents": 3,
+     "stories": 5,
+     "incidents": 4,
      "last": "2709bbc9814dc983",
      "newest": "2026-12-17T18:59:43Z"
     },
@@ -829,18 +829,18 @@
    ],
    "places": [
     {
+     "name": "Zurich",
+     "stories": 6,
+     "incidents": 5,
+     "last": "2709bbc9814dc983",
+     "newest": "2026-12-17T18:59:43Z"
+    },
+    {
      "name": "Bern",
      "stories": 5,
      "incidents": 4,
      "last": "ae3fa81624c33830",
      "newest": "2026-12-16T11:12:43Z"
-    },
-    {
-     "name": "Zurich",
-     "stories": 5,
-     "incidents": 4,
-     "last": "2709bbc9814dc983",
-     "newest": "2026-12-17T18:59:43Z"
     },
     {
      "name": "Vevey",
@@ -1018,8 +1018,8 @@
     },
     {
      "name": "Zurich",
-     "stories": 5,
-     "incidents": 4,
+     "stories": 6,
+     "incidents": 5,
      "last": "2709bbc9814dc983",
      "newest": "2026-12-17T18:59:43Z"
     },

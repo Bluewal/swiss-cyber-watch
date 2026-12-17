@@ -459,10 +459,13 @@
   "ai_same": "",
   "first_seen": "2026-12-17T09:17:47Z",
   "cluster": "1b40abcdce9832c5",
-  "places": [],
-  "ai_seat": "",
+  "places": [
+   "Zurich"
+  ],
+  "ai_seat": "Zürich",
   "ai_seat_q": 1,
-  "corrected": true
+  "corrected": true,
+  "place_seat": true
  },
  {
   "id": "95477cfc656abd3d",
