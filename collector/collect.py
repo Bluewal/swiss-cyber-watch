@@ -385,7 +385,7 @@ def set_labels(item: dict, source: dict, rules: "Rules") -> None:
                      or item.get("ai_swiss") == "yes")
 
 
-def merge(existing: list[dict], new: list[dict], now: dt.datetime) -> list[dict]:
+def merge(existing: list[dict], new: list[dict], now: dt.datetime, ambiguous: frozenset = frozenset()) -> list[dict]:
     """Add new items, keep first_seen, drop expired ones, assign story clusters."""
     by_id = {item["id"]: item for item in existing}
     for item in new:
@@ -400,27 +400,38 @@ def merge(existing: list[dict], new: list[dict], now: dt.datetime) -> list[dict]
     oldest = now - dt.timedelta(days=KEEP_DAYS)
     items = [i for i in by_id.values() if parse_iso(i["published"]) >= oldest]
     items.sort(key=lambda i: (i["published"], i["id"]))
-    assign_clusters(items)
+    assign_clusters(items, ambiguous)
     items.sort(key=lambda i: (i["published"], i["id"]), reverse=True)
     return items[:MAX_ITEMS]
 
 
-def assign_clusters(items: list[dict]) -> None:
+def apart(a: dict, b: dict) -> bool:
+    """Two incidents on different organisations (ai_target) are never one story, however alike their
+    headlines: "Swica à son tour victime d'une cyberattaque" and "Le Zoo de Zurich victime à son tour…".
+    The AI model's "same" still joins them later when they are one organisation written differently
+    (apply_follow_ups)."""
+    ka, kb = (frozenset(NAME_ALIASES.get(w, w) for w in org_key(i.get("ai_target") or "")) for i in (a, b))
+    return bool(ka and kb) and not same_org(ka, kb)
+
+
+def assign_clusters(items: list[dict], ambiguous: frozenset = frozenset()) -> None:
     """Group stories about the same event (items sorted oldest first).
 
     1. Near-identical headlines published within a few days share a cluster.
     2. Headlines that share a rare capitalised word (usually a name: 'Bedag', 'Abacus', 'Publica')
        within the same window are merged too. Outlets word the same event differently, and in
-       French and German, but they keep the name.
+       French and German, but they keep the name. A place name ("Zurich": the city, the insurer, the
+       zoo) is not a name here (ambiguous: the names of places.json, not the other words listed there).
+    Two incidents on different organisations are never joined (apart()).
     """
     window = dt.timedelta(days=CLUSTER_WINDOW_DAYS)
-    heads: list[tuple[dt.datetime, set[str], str]] = []
+    heads: list[tuple[dt.datetime, set[str], str, dict]] = []
     for item in items:
         when = parse_iso(item["published"])
         words = tokens(item["title"])
         best, best_score = None, 0.0
-        for head_when, head_words, cluster in heads:
-            if abs(when - head_when) > window:
+        for head_when, head_words, cluster, head in heads:
+            if abs(when - head_when) > window or apart(item, head):
                 continue
             score = jaccard(words, head_words)
             if score > best_score:
@@ -429,7 +440,7 @@ def assign_clusters(items: list[dict]) -> None:
             item["cluster"] = best
         else:
             item["cluster"] = item["id"]
-            heads.append((when, words, item["id"]))
+            heads.append((when, words, item["id"], item))
 
     # Pass 2: rare shared names, any category, any language.
     df = Counter(w for item in items for w in tokens(item["title"]))
@@ -446,7 +457,7 @@ def assign_clusters(items: list[dict]) -> None:
         found = {fold(w) for w in re.findall(r"\b[A-ZÄÖÜÉÈ][\wÀ-ÿ-]{3,}", title)}
         # 'Abacus-Systeme' names Abacus too: the part before a hyphen counts as a name of its own.
         found |= {w.split("-")[0] for w in found if "-" in w and len(w.split("-")[0]) >= 4}
-        rare = {w for w in found if df[w] <= RARE_WORD_MAX and w not in GENERIC_WORDS}
+        rare = {w for w in found if df[w] <= RARE_WORD_MAX and w not in GENERIC_WORDS and w not in ambiguous}
         return {NAME_ALIASES.get(w, w) for w in rare}
 
     incidents = items  # all categories; the list is sorted oldest first
@@ -459,7 +470,7 @@ def assign_clusters(items: list[dict]) -> None:
         for b in incidents[a_idx + 1:]:
             if parse_iso(b["published"]) - a_when > window:
                 break
-            if not ROUNDUP_RE.search(b["title"]) and a_words & names(b["title"]):
+            if not ROUNDUP_RE.search(b["title"]) and not apart(a, b) and a_words & names(b["title"]):
                 ra, rb = find(a["cluster"]), find(b["cluster"])
                 if ra != rb:
                     parent[rb] = ra
@@ -1440,8 +1451,9 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
         set_labels(item, known[item["source"]], rules)
         item["source_name"] = known[item["source"]]["name"]  # a renamed source renames its old items
     corrections = load_json(COLLECTOR / "corrections.json", {})
-    items = merge(apply_corrections(existing, corrections), apply_corrections(new_items, corrections), now)
     places_cfg = load_json(data_dir / "places.json", {})
+    items = merge(apply_corrections(existing, corrections), apply_corrections(new_items, corrections), now,
+                  frozenset(fold(p["name"]) for p in places_cfg.get("places", [])))
     patterns = place_patterns(places_cfg)
     for item in items:  # recomputed on every run, so a change to places.json applies to stored items too
         item["places"] = places_in(item["title"], patterns)
