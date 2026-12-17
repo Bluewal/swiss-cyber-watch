@@ -197,26 +197,15 @@ function addExtraPlaces() {
 // collector/places.py) and stores them on each item; the page never matches titles itself.
 const storyPlaces = (c) => new Set(c.items.flatMap((i) => i.places || []));
 
-function placeCounts(period) {
-  const F = figures();
-  if (F) {
-    const byId = swissStories(period), counts = new Map();
-    for (const r of F.places) {
-      const last = byId.get(r.last);
-      if (!last) continue;
-      counts.set(r.name, { stories: r.stories, incidents: r.incidents, last, newest: Date.parse(r.newest),
-        fresh: Date.now() - Date.parse(r.newest) < 86400e3 });
-    }
-    return counts;
-  }
-  // Older data without the collector's figures: count here, the same way.
-  const counts = new Map();
-  // Swiss-related stories only, grouped from their Swiss-related articles: the same counting as the key figures.
-  for (const c of clusters(period.filter((i) => i.swiss))) {
+// The map: incident stories only, by place, with the organisations hit there (newest first).
+function incidentPlaces(period) {
+  const inc = incidentSet(), counts = new Map();
+  for (const c of clusters(period.filter((i) => inc.has(i.cluster)))) {
+    const org = [c.latest, ...c.items].map((i) => i.ai_target).find(Boolean);  // as in the incident log
     for (const name of storyPlaces(c)) {
-      const row = counts.get(name) || { stories: 0, incidents: 0, last: null };
-      row.stories++;
-      if (c.latest.category === "incident") row.incidents++;
+      const row = counts.get(name) || { stories: 0, incidents: 0, last: null, orgs: [] };
+      row.stories++; row.incidents++;
+      row.orgs.push({ org, at: c.newest.published });
       if (!row.last || c.newest.published > row.last.newest.published) row.last = c;
       counts.set(name, row);
     }
@@ -224,6 +213,7 @@ function placeCounts(period) {
   for (const row of counts.values()) {
     row.newest = Date.parse(row.last.newest.published);
     row.fresh = Date.now() - row.newest < 86400e3;
+    row.orgs = [...new Set(row.orgs.sort((a, b) => b.at.localeCompare(a.at)).map((o) => o.org).filter(Boolean))];
   }
   return counts;
 }
@@ -335,7 +325,7 @@ function renderMap(period) {
     root.append(c);
   });
 
-  const counts = placeCounts(period);
+  const counts = incidentPlaces(period);
   let pings = 0;
   const card = el("div", { class: "map-card", role: "status", "aria-live": "polite" });
   card.hidden = true;
@@ -345,8 +335,8 @@ function renderMap(period) {
       el("div", { class: "mc-head" }, el("b", { text: name }),
         row.fresh ? el("span", { class: "mc-new", text: "new · 24 h" }) : null),
       el("div", { class: "mc-counts" },
-        el("span", { text: `${row.stories} ${row.stories > 1 ? "stories" : "story"}` }),
-        el("span", { class: row.incidents ? "crit" : "", text: `${row.incidents} incident${row.incidents === 1 ? "" : "s"}` })),
+        el("span", { class: "crit", text: `${row.incidents} incident${row.incidents === 1 ? "" : "s"}` })),
+      row.orgs.length ? el("div", { class: "mc-orgs", text: row.orgs.slice(0, 4).join(" · ") + (row.orgs.length > 4 ? ` · +${row.orgs.length - 4}` : "") }) : null,
       el("div", { class: "mc-title", text: lead.title }),
       el("div", { class: "mc-meta", text: `${lead.source_name} · ${ago(row.last.newest.published)}` }),
       el("div", { class: "mc-hint", text: touch ? "tap again to see its stories" : "click to see its stories" }));
@@ -407,6 +397,7 @@ function renderMap(period) {
   for (const [name, row] of ranked.slice(0, 10)) {
     const btn = el("button", { type: "button", class: "place-btn" + (state.place === name ? " active" : ""), "aria-pressed": String(state.place === name), "data-place": name },
       el("span", { text: name }), el("b", { text: String(row.stories) }));
+    if (row.orgs.length) btn.title = row.orgs.join(", ");
     btn.addEventListener("click", () => selectPlace(state.place === name ? null : name));
     list.append(el("li", { class: row.incidents ? "inc" : "" }, btn));
   }
@@ -438,20 +429,6 @@ function renderTicker() {
   track.style.animationDuration = `${Math.max(40, recent.length * 9)}s`;
 }
 
-function spark(id, values, color) {
-  const box = $(id);
-  if (!box) return;
-  box.replaceChildren();
-  if (values.length < 7 || values.every((v) => !v)) return;  // too short to mean anything
-  const W = 200, H = 28, max = Math.max(...values, 1);
-  const pts = values.map((v, i) => [(i / Math.max(1, values.length - 1)) * W, H - (v / max) * (H - 3) - 1.5]);
-  const d = pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("");
-  const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "none" });
-  root.append(svg("path", { d: `${d}L${W},${H}L0,${H}Z`, class: "area", fill: color }));
-  root.append(svg("path", { d, class: "line", stroke: color, "vector-effect": "non-scaling-stroke" }));
-  box.append(root);
-}
-
 // When each story began: its first article among those that `keep` accepts, over all stored articles
 // (a story that began before the period is a continuing one). Same rule as story_starts() in collector/stories.py.
 function storyStarts(keep) {
@@ -462,30 +439,6 @@ function storyStarts(keep) {
     if (!out.has(i.cluster) || t < out.get(i.cluster)) out.set(i.cluster, t);
   }
   return out;
-}
-
-// Stories counted on the day they began, only those that began in the period: the incidents line then
-// adds up to the incidents figure (follow-ups of earlier incidents are not new incidents).
-function dailyCounts(keep, pick) {
-  const start = coverageStart(), now = Date.now();
-  // Only days fully covered by the collection: a sparkline must not show the start-up as a trend.
-  const covered = start === null ? state.days : Math.min(state.days, Math.floor((now - start) / 86400e3));
-  const days = Math.max(0, covered), out = new Array(days).fill(0);
-  const starts = storyStarts(keep);
-  for (const c of clusters(inPeriod(ITEMS).filter(keep))) {
-    if (!pick(c)) continue;
-    const idx = days - 1 - Math.floor((now - starts.get(c.items[0].cluster)) / 86400e3);
-    if (idx >= 0 && idx < days) out[idx]++;
-  }
-  return out;
-}
-
-function renderSparks(period) {
-  const swiss = (i) => i.swiss;
-  spark("s-stories", dailyCounts(swiss, () => true), C.blue);
-  spark("s-incidents", dailyCounts(swiss, (c) => c.latest.category === "incident"), C.crit);
-  spark("s-official", dailyCounts((i) => i.kind === "official", () => true), C.blue);
-  if (STATS.ransomware) spark("s-rw", STATS.ransomware.weekly.map((w) => w.count), C.warn);
 }
 
 /* ---------------------------------------------------------------- render */
@@ -531,34 +484,6 @@ function boot() {
     else done();
   };
   setTimeout(tick, 80);
-}
-
-function renderKpis(period) {
-  const F = figures();
-  if (F) {
-    countUp($("k-stories"), F.stories);
-    countUp($("k-incidents"), F.incidents);
-    countUp($("k-official"), F.official);
-  } else {
-    const swissClusters = clusters(period.filter((i) => i.swiss));
-    countUp($("k-stories"), swissClusters.length);
-    countUp($("k-incidents"), swissClusters.filter((c) => c.latest.category === "incident").length);
-    countUp($("k-official"), clusters(period.filter((i) => i.kind === "official")).length);
-  }
-
-  const rw = STATS.ransomware;
-  if (rw) {
-    countUp($("k-rw30"), rw.last30);
-    const top = rw.top_group_30d;
-    // Factual context only: say so when one group posted a large share of the month's claims.
-    $("k-rw30-sub").textContent = top && rw.last30 >= 6 && top.count * 3 >= rw.last30
-      ? `${top.count} of them by ${top.name}` : "posted on leak sites";
-    // The year-to-date count shares the card: one ransomware figure, with the year as context.
-    $("k-rwytd").textContent = `${rw.ytd} in ${rw.year || new Date().getFullYear()}`;
-  } else {
-    $("k-rw30").textContent = "–"; $("k-rwytd").textContent = "";
-    $("k-rw30-sub").textContent = "no data yet";
-  }
 }
 
 // The incident log: one line per story, grouped by the day of its latest article (today, yesterday, a
@@ -979,21 +904,75 @@ function render() {
   const period = inPeriod(ITEMS);
   document.querySelectorAll(".periods button").forEach((b) => b.classList.toggle("active", Number(b.dataset.days) === state.days));
   const partial = partialPeriod();
-  document.querySelectorAll("[data-win]").forEach((n) => { n.textContent = `${state.days}d${partial ? "*" : ""}`; });
   const note = $("coverage-note");
   if (partial) {
     note.hidden = false;
     note.textContent = `* Collection started on ${new Date(coverageStart()).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}. ` +
       "Earlier days only include what the feeds still listed, so counts and trends before that date are incomplete.";
   } else note.hidden = true;
-  renderKpis(period);
-  renderSparks(period);
+  renderBrief();
   renderMap(period);
   renderIncidents(period);
   renderRadar();
   renderDaily(period);
   renderFeed(period);
   RENDERED = true;
+}
+
+
+/* ---------------------------------------------------------------- key figures */
+
+// The incident stories of the period, by cluster id (the collector's list): the map shows those only.
+function incidentSet() {
+  const F = figures();
+  return new Set(F && F.incident_stories ? F.incident_stories : []);
+}
+
+// Leak-site claims in the period, from the daily counts (the 30-day figure as the collector counts it).
+function claimsInPeriod() {
+  const rw = STATS.ransomware;
+  if (!rw) return null;
+  if (state.days === 30 && rw.last30 != null) return rw.last30;
+  const since = new Date(dataTime() - state.days * 86400e3).toISOString().slice(0, 10);
+  return Object.entries(rw.daily90 || {}).filter(([d]) => d > since).reduce((n, [, c]) => n + c, 0);
+}
+
+// The key figures as one sentence. Each figure leads to its panel; the federal publications open the
+// feed on them. The figures are the collector's (stats.json, periods); the claims, ransomware.live's.
+function renderBrief() {
+  const F = figures() || {}, claims = claimsInPeriod(), partial = partialPeriod();
+  const fig = (id, value, one, many, cls) => {
+    let a = $(id);
+    if (!a) {
+      a = el("a", { id, class: cls, href: "#" }, el("b", { class: "n" }), el("span", { class: "w" }));
+      a.addEventListener("click", (e) => { e.preventDefault(); goTo(a.dataset.go, a.dataset.source); });
+    }
+    countUp(a.querySelector(".n"), value);
+    a.querySelector(".w").textContent = ` ${value === 1 ? one : many}`;
+    return a;
+  };
+  const inc = fig("b-inc", F.incidents || 0, "incident", "incidents", "b-inc");
+  inc.dataset.go = "h-incidents";
+  const parts = [el("span", { class: "b-when", text: `Last ${state.days} days${partial ? "*" : ""} · ` }), inc, " reported in Switzerland"];
+  if (claims != null) {
+    const rw = fig("b-rw", claims, "ransomware claim", "ransomware claims", "b-rw");
+    rw.dataset.go = "h-rw";
+    parts.push(" · ", rw);
+  }
+  const off = fig("b-off", F.official || 0, "federal publication", "federal publications", "b-off");
+  off.dataset.go = "h-feed"; off.dataset.source = "admin-ch";
+  parts.push(" · ", off);
+  $("brief").replaceChildren(...parts);
+}
+
+// Scroll to a panel; with a source, open the feed on it first.
+function goTo(id, source) {
+  if (source) {
+    state.source = source; state.cat = "all"; state.shown = PAGE;
+    $("f-source").value = state.source;
+    renderFeed(inPeriod(ITEMS));
+  }
+  $(id).closest("section").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
 }
 
 /* ---------------------------------------------------------------- init */
@@ -1010,22 +989,6 @@ function bind() {
   });
   $("inc-more").addEventListener("click", () => { state.incOpen = !state.incOpen; renderIncidents(inPeriod(ITEMS)); });
   $("more").addEventListener("click", () => { state.shown += PAGE; renderFeed(inPeriod(ITEMS)); });
-  // Each key figure leads to its panel (on a phone, the panels are far below the figures). "official"
-  // opens the feed on the federal publications.
-  document.querySelectorAll(".kpi[data-go]").forEach((card) => {
-    card.setAttribute("role", "link");
-    card.tabIndex = 0;
-    const go = () => {
-      if (card.dataset.source) {
-        state.source = card.dataset.source; state.cat = "all"; state.shown = PAGE;
-        $("f-source").value = state.source;
-        renderFeed(inPeriod(ITEMS));
-      }
-      $(card.dataset.go).closest("section").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
-    };
-    card.addEventListener("click", go);
-    card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
-  });
 }
 
 /* ---------------------------------------------------------------- live updates */
