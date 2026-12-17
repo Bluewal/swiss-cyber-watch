@@ -1,6 +1,9 @@
 {
   "_comment": "Manual corrections, applied on every run after the automatic rules. Key: the article URL exactly as listed on the page. Fields (all optional): category (incident, law, advisory, policy, other), swiss (true/false), hide (true removes the article), separate (true: the AI model may not join this article's incident story to another), same_as (another article's URL: join the two stories), organisation (the organisation shown in bold in the incident log, \"\" for none), note (why; kept in the public history of this file). Example: \"https://example.ch/article\": {\"category\": \"other\", \"note\": \"opinion piece, not a reported incident\"}",
   "items": {
+    "https://www.20min.ch/story/scam-versuche-hacking-welle-trifft-tausende-hotels-das-musst-du-jetzt-wissen-103686546": {"swiss": true, "note": "the teaser names Swiss hotels hit (German version of the 20 minutes article)"},
+    "https://www.lfm.ch/actualite/suisse/romandie/vaud/lausanne/lausanne-une-cyberattaque-perturbe-linformatique-des-tl/": {"swiss": true, "note": "tl: the Lausanne public transport operator"},
+    "https://www.ictjournal.ch/articles/2026-09-08/kyos-plus-de-vingt-ans-devolution-portes-par-la-cybersecurite-et-le-collectif": {"swiss": true, "note": "Kyos: a company based in Geneva"},
     "https://www.20min.ch/fr/story/tentatives-d-escroquerie-gare-a-vous-une-vague-de-piratage-frappe-des-milliers-d-hotels-103686687": {"swiss": true, "note": "the teaser and the article name Swiss hotels hit (Dolder Grand, Zurich); the headline does not"},
     "https://www.letemps.ch/cyber/cybersecurite/le-piratage-de-nestle-prend-une-nouvelle-dimension-avec-les-premieres-actions-en-justice-aux-etats-unis": {
       "category": "other",
