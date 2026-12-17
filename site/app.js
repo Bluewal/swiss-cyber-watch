@@ -956,15 +956,18 @@ function renderBrief() {
   };
   const inc = fig("b-inc", F.incidents || 0, "incident", "incidents", "b-inc");
   inc.dataset.go = "h-incidents";
-  const parts = [el("span", { class: "b-when", text: `Last ${state.days} days${partial ? "*" : ""} · ` }), inc, " reported in Switzerland"];
+  // The joining words are spans: on a phone the sentence becomes three figures side by side (style.css).
+  const sep = () => el("span", { class: "sep", text: " · " });
+  const parts = [el("span", { class: "b-when", text: `Last ${state.days} days${partial ? "*" : ""}` }), sep(), inc,
+    el("span", { class: "ctx", text: " reported in Switzerland" })];
   if (claims != null) {
     const rw = fig("b-rw", claims, "ransomware claim", "ransomware claims", "b-rw");
     rw.dataset.go = "h-rw";
-    parts.push(" · ", rw);
+    parts.push(sep(), rw);
   }
   const off = fig("b-off", F.official || 0, "federal publication", "federal publications", "b-off");
   off.dataset.go = "h-feed"; off.dataset.source = "admin-ch";
-  parts.push(" · ", off);
+  parts.push(sep(), off);
   $("brief").replaceChildren(...parts);
 }
 
