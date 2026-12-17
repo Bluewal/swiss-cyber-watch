@@ -690,6 +690,54 @@ class AITests(unittest.TestCase):
         self.assertEqual(collect.ai.same_index("K7", 3), None)
         self.assertEqual(collect.ai.same_index(2, 3), 2)
 
+    def seat_model(self, seat="Zürich"):
+        def poster(url, token, payload):
+            n = len([l for l in payload["messages"][1]["content"].splitlines() if l[:1].isdigit()])
+            answer = {"items": [{"i": k, "category": "incident", "swiss": "yes", "org": "Dolder Grand",
+                                 "place": None, "seat": seat} for k in range(n)]}
+            poster.calls.append(payload)
+            return {"choices": [{"message": {"content": json.dumps(answer)}}]}
+        poster.calls = []
+        return poster
+
+    def test_seat_off_leaves_the_question_unchanged(self):
+        item = {"title": "Hacking-Welle trifft das Dolder Grand", "published": "2026-12-16T05:00:00Z"}
+        model = self.seat_model()
+        with mock.patch.dict(os.environ, self.ENV), mock.patch.object(collect.ai, "SEAT", False):
+            collect.ai.unified([item], collect.in_title, model)
+        self.assertEqual(model.calls[0]["messages"][0]["content"], collect.ai.UNIFIED_PROMPT)
+        self.assertNotIn("ai_seat", item)
+
+    def test_seat_from_the_main_model_only(self):
+        item = {"title": "Hacking-Welle trifft das Dolder Grand", "published": "2026-12-16T05:00:00Z"}
+        model = self.seat_model()
+        with mock.patch.dict(os.environ, self.ENV), mock.patch.object(collect.ai, "SEAT", True):
+            collect.ai.unified([item], collect.in_title, model)
+        self.assertIn("seat", model.calls[0]["messages"][0]["content"])
+        self.assertEqual(item["ai_seat"], "Zürich", "a seat need not be written in the text")
+        main = self.seat_model()
+        def poster(url, token, payload):
+            if payload["model"] == collect.ai.UNIFIED_MODELS[0]:
+                raise collect.ai.AIError("HTTP 429")
+            return main(url, token, payload)
+        other = {"title": "Hacking-Welle trifft das Dolder Grand", "published": "2026-12-16T05:00:00Z"}
+        with mock.patch.dict(os.environ, self.ENV), mock.patch.object(collect.ai, "SEAT", True):
+            collect.ai.unified([other], collect.in_title, poster)
+        self.assertEqual(other["ai_seat"], "", "the fallback model places organisations wrong: its seat is dropped")
+
+    def test_seat_asked_once_for_earlier_incidents(self):
+        old = {"title": "Les tl victimes d'une cyberattaque", "published": "2026-12-10T05:00:00Z",
+               "ai_category": "incident", "ai_swiss": "yes", "ai_target": "tl", "ai_place": "", "ai_same": ""}
+        placed = {**old, "title": "Galliker in Altishofen", "ai_place": "Altishofen"}
+        model = self.seat_model("Lausanne")
+        with mock.patch.dict(os.environ, self.ENV), mock.patch.object(collect.ai, "SEAT", True):
+            collect.ai.unified([old, placed], collect.in_title, model)
+            self.assertEqual(old["ai_seat"], "Lausanne")
+            self.assertNotIn("ai_seat", placed, "a place written in the text needs no seat")
+            self.assertEqual(old["ai_target"], "tl", "the other answers stay")
+            collect.ai.unified([old, placed], collect.in_title, model)
+        self.assertEqual(len(model.calls), 1, "asked once")
+
     def test_failure_keeps_answered_batches(self):
         items = self.items(25)
         with mock.patch.dict(os.environ, self.ENV):
@@ -922,6 +970,14 @@ class AIPlaceTests(unittest.TestCase):
         self.assertEqual([p["name"] for p in extra], ["Altishofen", "Chapelle"])
         patterns = collect.place_patterns({"places": self.CFG["places"] + extra})
         self.assertEqual(collect.places_in("Altishofen", patterns), [], "an added place never matches a title")
+
+    def test_seat_when_the_text_names_no_place(self):
+        items = [{"title": "Hotels gehackt", "places": [], "ai_place": "", "ai_seat": "Kriens"},
+                 {"title": "Les tl touchés", "places": [], "ai_place": "Lausanne", "ai_seat": "Altishofen"},
+                 {"title": "Firma gehackt", "places": [], "ai_seat": "Atlantis"}]
+        collect.ai_places(items, self.CFG, collect.place_patterns(self.CFG), self.COMMUNES)
+        self.assertEqual([i["places"] for i in items], [["Lucerne"], ["Lausanne"], []],
+                         "the seat counts only when the text names no place, and only a known municipality")
 
 
 class KVSyncTests(unittest.TestCase):
