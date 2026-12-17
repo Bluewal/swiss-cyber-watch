@@ -2,7 +2,11 @@
 
 Swiss cyber news, incidents and official publications, collected every 30 minutes. Original titles, links to the sources.
 
-Live at **https://swisscyberwat.ch** · made by [Lucien Pannatier](https://lucienpannatier.ch)
+**For** security teams, IT managers, journalists and anyone following cyber security in Switzerland: what was reported today, which Swiss organisations were hit, what the federal administration published, in French, German and English sources at once, without opening twenty sites. No tracking, no account, free.
+
+Live at **https://swisscyberwat.ch** · made by [Lucien Pannatier](https://lucienpannatier.ch) · [propose a source](https://github.com/Bluewal/swiss-cyber-watch/issues/new?template=propose-a-source.yml)
+
+[![The dashboard: key figures, the map of Switzerland and the incident log](docs/screenshot.png)](https://swisscyberwat.ch)
 
 ## What it does
 

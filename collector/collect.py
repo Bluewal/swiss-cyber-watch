@@ -912,6 +912,8 @@ def ai_places(items: list[dict], places_cfg: dict, patterns, communes: dict) -> 
                     extra.setdefault(name, {"name": name, "lon": lon, "lat": lat, "words": [], "ai": True})
                     named = [name]
         item["places"] = named
+        if named and not item.get("ai_place"):
+            item["place_seat"] = True  # placed at the organisation's head office: said on the page
     return sorted(extra.values(), key=lambda p: p["name"])
 
 
@@ -1440,6 +1442,7 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     patterns = place_patterns(places_cfg)
     for item in items:  # recomputed on every run, so a change to places.json applies to stored items too
         item["places"] = places_in(item["title"], patterns)
+        item.pop("place_seat", None)  # set again below if still placed by the head office
     # Then the place the AI model read, for the headlines that name none; new ones are added to the map.
     extra_places = ai_places(items, places_cfg, patterns, load_json(COLLECTOR / "communes.json", {}))
     places_cfg = {**places_cfg, "places": places_cfg.get("places", []) + extra_places}
