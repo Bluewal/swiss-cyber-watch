@@ -316,6 +316,21 @@ def collect_feed(source: dict, rules: Rules, now: dt.datetime, fetcher=fetch) ->
     if entries is None:
         health["error"] = "; ".join(errors)[:500]
         return [], health
+    # 'also': more sections of the same outlet, each read every time (their stories are missing
+    # from the main feed). Duplicates across sections merge by link; a section that fails only
+    # means fewer items, noted in the error field while the source stays up.
+    seen = {entry["link"] for entry in entries}
+    missed = []
+    for url in source.get("also", []):
+        try:
+            extra = parse_feed(fetcher(url))
+        except FeedError as exc:
+            missed.append(f"{url}: {exc}")
+            continue
+        entries += [entry for entry in extra if entry["link"] not in seen]
+        seen.update(entry["link"] for entry in extra)
+    if missed:
+        health["error"] = "; ".join(missed)[:500]
 
     health["ok"] = True
     health["entries"] = len(entries)
@@ -1404,6 +1419,7 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
         item.pop("teaser", None)  # never stored
     for item in existing + new_items:
         set_labels(item, known[item["source"]], rules)
+        item["source_name"] = known[item["source"]]["name"]  # a renamed source renames its old items
     corrections = load_json(COLLECTOR / "corrections.json", {})
     items = merge(apply_corrections(existing, corrections), apply_corrections(new_items, corrections), now)
     places_cfg = load_json(data_dir / "places.json", {})

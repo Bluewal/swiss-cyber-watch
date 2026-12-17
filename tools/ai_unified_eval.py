@@ -39,7 +39,7 @@ def teasers() -> dict[str, str]:
     out = {}
     sources = json.loads((ROOT / "collector" / "sources.json").read_text(encoding="utf-8"))
     for source in sources["feeds"]:
-        for url in source["urls"]:
+        for url in source["urls"][:1] + source.get("also", []):
             try:
                 for entry in collect.parse_feed(collect.fetch(url)):
                     link = collect.safe_link(entry.get("link"))

@@ -513,6 +513,30 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(health["url"], "good")
         self.assertEqual(items[0]["category"], "advisory")
 
+    def test_also_feeds_are_all_read(self):
+        """'also' sections are read every time, after the main feed, with duplicates merged by link."""
+        source = {"id": "t", "name": "Test", "kind": "press", "lang": "de", "scope": "security",
+                  "urls": ["main"], "also": ["second", "down"]}
+        calls = []
+
+        def fetcher(url):
+            calls.append(url)
+            if url == "down":
+                raise collect.FeedError("HTTP 404")
+            return ATOM
+        items, health = collect.collect_feed(source, RULES, NOW, fetcher=fetcher)
+        self.assertEqual(calls, ["main", "second", "down"])
+        self.assertEqual(len(items), len({i["id"] for i in items}), "a story in two sections is kept once")
+        self.assertTrue(health["ok"], "a failed extra section does not take the source down")
+        self.assertIn("down", health["error"])
+
+    def test_sources_json_also(self):
+        feeds = json.loads((Path(__file__).resolve().parents[1] / "collector" / "sources.json").read_text(encoding="utf-8"))["feeds"]
+        for source in feeds:
+            also = source.get("also", [])
+            self.assertTrue(all(u.startswith("https://") for u in also), source["id"])
+            self.assertFalse(set(also) & set(source["urls"]), source["id"])
+
     def test_ransomware_has_no_names(self):
         agg = collect.ransomware_aggregates(RANSOM, NOW)
         dumped = json.dumps(agg)

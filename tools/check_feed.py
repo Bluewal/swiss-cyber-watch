@@ -23,7 +23,7 @@ def main() -> int:
         return 1
     rules = collect.Rules(json.loads((ROOT / "collector" / "keywords.json").read_text(encoding="utf-8")))
     known = {u for s in json.loads((ROOT / "collector" / "sources.json").read_text(encoding="utf-8"))["feeds"]
-             for u in s["urls"]}
+             for u in s["urls"] + s.get("also", [])}
     md = [f"# Feed check\n\n`{url}`" + (" (already a source)" if url in known else "") + "\n"]
     try:
         entries = collect.parse_feed(collect.fetch(url))

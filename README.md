@@ -111,7 +111,7 @@ Wrangler is pinned in the workflow (`WRANGLER_VERSION`); the checkout action is 
 
 ## Adding or fixing a source
 
-First check the feed with the manual workflow *Check a feed* ([`tools/check_feed.py`](tools/check_feed.py)): it reads the URL exactly as the collector would, from a GitHub runner, and reports whether it is readable, how many entries pass the cyber filter and how many are Swiss. Then add an entry to `collector/sources.json`. List several candidate URLs if unsure: the first that returns a valid feed is used. The "Sources and method" panel on the page shows which sources work.
+First check the feed with the manual workflow *Check a feed* ([`tools/check_feed.py`](tools/check_feed.py)): it reads the URL exactly as the collector would, from a GitHub runner, and reports whether it is readable, how many entries pass the cyber filter and how many are Swiss. Then add an entry to `collector/sources.json`. List several candidate URLs if unsure: the first that returns a valid feed is used. When an outlet's cyber stories are spread over several sections, list the extra section feeds under `also`: they are all read, after the first working URL, and the same article in two sections is kept once. The "Sources and method" panel on the page shows which sources work.
 
 ## Licence
 
