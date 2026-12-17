@@ -326,6 +326,12 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .feed li.old { animation: none; }
 /* After the first render (body.calm), updates do not replay the opening animations. */
 .calm .map .px, .calm .chart rect.bar, .calm .bars li i { animation: none; }
+/* A period picked by the reader: bars rise from a third of their height and the map points fade in, briefly. */
+.calm.switch .chart rect.bar { animation: shift .45s cubic-bezier(.2, .8, .2, 1) both; }
+.calm.switch .map .city-g { animation: pointin .35s ease-out both; }
+@keyframes shift { from { transform: scaleY(.3); opacity: .35; } }
+@keyframes pointin { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .calm.switch .chart rect.bar, .calm.switch .map .city-g { animation: none; } }
 .feed li:first-child { border-top: 0; }
 .feed .title a { color: var(--fg-strong); }
 .feed .title a:hover { color: var(--blue); }

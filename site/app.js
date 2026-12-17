@@ -19,6 +19,7 @@ let ITEMS = [], STATS = {}, META = {}, RADAR = null;
 // a period switch, a filter or a resize updates the page calmly instead of replaying them.
 let RENDERED = false;
 function settle() { document.body.classList.add("calm"); }
+let switchTimer = null;
 const FEED_SEEN = new Set();  // feed lines already shown: only new lines fade in
 
 const $ = (id) => document.getElementById(id);
@@ -1000,7 +1001,17 @@ function goTo(id, source) {
 
 function bind() {
   document.querySelectorAll(".periods button").forEach((b) =>
-    b.addEventListener("click", () => { state.days = Number(b.dataset.days); state.shown = PAGE; render(); }));
+    b.addEventListener("click", () => {
+      state.days = Number(b.dataset.days); state.shown = PAGE;
+      // A period picked by the reader: the charts and the map ease into the new period (style.css, .switch).
+      // Live updates stay still (body.calm only).
+      document.body.classList.remove("switch");
+      render();
+      void document.body.offsetWidth;  // restart the transition on a quick second click
+      document.body.classList.add("switch");
+      clearTimeout(switchTimer);
+      switchTimer = setTimeout(() => document.body.classList.remove("switch"), 700);
+    }));
   $("f-swiss").addEventListener("change", (e) => { state.swiss = e.target.checked; state.shown = PAGE; renderFeed(inPeriod(ITEMS)); });
   $("f-source").addEventListener("change", (e) => { state.source = e.target.value; state.shown = PAGE; renderFeed(inPeriod(ITEMS)); });
   let timer;
