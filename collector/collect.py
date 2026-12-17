@@ -410,7 +410,7 @@ def apart(a: dict, b: dict) -> bool:
     headlines: "Swica à son tour victime d'une cyberattaque" and "Le Zoo de Zurich victime à son tour…".
     The AI model's "same" still joins them later when they are one organisation written differently
     (apply_follow_ups)."""
-    ka, kb = (frozenset(NAME_ALIASES.get(w, w) for w in org_key(i.get("ai_target") or "")) for i in (a, b))
+    ka, kb = org_key(a.get("ai_target") or ""), org_key(b.get("ai_target") or "")
     return bool(ka and kb) and not same_org(ka, kb)
 
 
@@ -419,7 +419,9 @@ def assign_clusters(items: list[dict], ambiguous: frozenset = frozenset()) -> No
 
     1. Near-identical headlines published within a few days share a cluster.
     2. Headlines that share a rare capitalised word (usually a name: 'Bedag', 'Abacus', 'Publica')
-       within the same window are merged too. Outlets word the same event differently, and in
+       within the same window are merged too, for articles without an organisation from the AI model:
+       an incident it named is grouped by that organisation (apply_follow_ups), not by a capitalised
+       word ('Server' tied an Abacus article to a Microsoft advisory). Outlets word the same event differently, and in
        French and German, but they keep the name. A place name ("Zurich": the city, the insurer, the
        zoo) is not a name here (ambiguous: the names of places.json, not the other words listed there).
     Two incidents on different organisations are never joined (apart()).
@@ -464,13 +466,13 @@ def assign_clusters(items: list[dict], ambiguous: frozenset = frozenset()) -> No
     for a_idx, a in enumerate(incidents):
         a_words = names(a["title"])
         # A roundup ("En bref: Nestlé, Bedag, Helsana…") names several events: it must not bridge them.
-        if not a_words or ROUNDUP_RE.search(a["title"]):
+        if not a_words or ROUNDUP_RE.search(a["title"]) or a.get("ai_target"):
             continue
         a_when = parse_iso(a["published"])
         for b in incidents[a_idx + 1:]:
             if parse_iso(b["published"]) - a_when > window:
                 break
-            if not ROUNDUP_RE.search(b["title"]) and not apart(a, b) and a_words & names(b["title"]):
+            if not ROUNDUP_RE.search(b["title"]) and not b.get("ai_target") and a_words & names(b["title"]):
                 ra, rb = find(a["cluster"]), find(b["cluster"])
                 if ra != rb:
                     parent[rb] = ra
@@ -1287,8 +1289,9 @@ ORG_STOP = {"ag", "sa", "gmbh", "sarl", "ltd", "the", "la", "le", "les", "l", "d
 
 def org_key(name: str) -> frozenset:
     """The words of an organisation's name, accents and case aside, without legal forms and articles:
-    "Abacus Research AG" -> {abacus, research}."""
-    return frozenset(w for w in re.split(r"[^a-z0-9+]+", fold(name)) if len(w) >= 2 and w not in ORG_STOP)
+    "Abacus Research AG" -> {abacus, research}, the same in French and German (NAME_ALIASES)."""
+    words = (w for w in re.split(r"[^a-z0-9+]+", fold(name)) if len(w) >= 2 and w not in ORG_STOP)
+    return frozenset(NAME_ALIASES.get(w, w) for w in words)  # "La Mobilière" -> {mobiliar}
 
 
 def same_org(a: frozenset, b: frozenset) -> bool:
@@ -1297,10 +1300,10 @@ def same_org(a: frozenset, b: frozenset) -> bool:
 
 
 def place_words(places_cfg: dict) -> frozenset:
-    """Single words that name a place (places.json): a name made of them alone ("Zurich", "Stadt Bern")
-    is too ambiguous to tie two incidents together."""
-    return frozenset(w for p in places_cfg.get("places", []) for phrase in [p["name"], *p["words"]]
-                     for w in [fold(phrase).rstrip("*")] if " " not in w)
+    """The names of the places of places.json ("Zurich", "Bern"): an organisation named by them alone
+    ("Zurich", "Stadt Bern") is too ambiguous to tie two incidents together. Only the names: the other
+    words listed for a place are mostly companies with their head office there (Abacus, Swica)."""
+    return frozenset(fold(p["name"]) for p in places_cfg.get("places", []))
 
 
 def apply_follow_ups(items: list[dict], ambiguous: frozenset = frozenset()) -> None:
@@ -1453,7 +1456,7 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     corrections = load_json(COLLECTOR / "corrections.json", {})
     places_cfg = load_json(data_dir / "places.json", {})
     items = merge(apply_corrections(existing, corrections), apply_corrections(new_items, corrections), now,
-                  frozenset(fold(p["name"]) for p in places_cfg.get("places", [])))
+                  place_words(places_cfg))
     patterns = place_patterns(places_cfg)
     for item in items:  # recomputed on every run, so a change to places.json applies to stored items too
         item["places"] = places_in(item["title"], patterns)
