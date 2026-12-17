@@ -1,5 +1,29 @@
 [
  {
+  "id": "1d99da91277e1148",
+  "title": "Lausanner Verkehrsbetriebe von Cyberangriff ausgebremst",
+  "link": "https://www.inside-it.ch/lausanner-verkehrsbetriebe-von-cyberangriff-ausgebremst-20261217",
+  "source": "inside-it",
+  "source_name": "Inside IT",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-17T15:19:32Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Lausanne",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_swiss": "yes",
+  "ai_place": "Lausanne",
+  "ai_target": "Lausanner Verkehrsbetriebe",
+  "ai_same": "6f4fce817f17fab4",
+  "first_seen": "2026-12-17T15:47:45Z",
+  "cluster": "6f4fce817f17fab4",
+  "places": [
+   "Lausanne"
+  ]
+ },
+ {
   "id": "2af0800cbcc82716",
   "title": "Cyberangriffe auf Schweizer Firmen: Bund klagt zwei Hacker an",
   "link": "https://www.20min.ch/story/cyberkriminalitaet-hacker-angriffe-auf-schweizer-firmen-bund-klagt-zwei-russen-an-103687273",

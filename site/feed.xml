@@ -5,8 +5,16 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-17T14:48:11Z</updated>
+  <updated>2026-12-17T15:19:32Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:6f4fce817f17fab4</id>
+    <title>Les transports publics lausannois à leur tour victimes d’une cyberattaque</title>
+    <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-16/les-transports-publics-lausannois-a-leur-tour-victimes-dune-cyberattaque"/>
+    <updated>2026-12-17T15:19:32Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Inside IT, ICTjournal (news), LFM, Blick Romandie · 4 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:655c2cc7e247e7af</id>
     <title>Cyberangriffe auf Schweizer Firmen: Bund klagt zwei Hacker an</title>
@@ -86,14 +94,6 @@
     <updated>2026-12-16T17:30:51Z</updated>
     <category term="advisory"/>
     <summary>Advisory · Le Temps (Cyber)</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:6f4fce817f17fab4</id>
-    <title>Les transports publics lausannois à leur tour victimes d’une cyberattaque</title>
-    <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-16/les-transports-publics-lausannois-a-leur-tour-victimes-dune-cyberattaque"/>
-    <updated>2026-12-16T16:06:25Z</updated>
-    <category term="incident"/>
-    <summary>Incident · ICTjournal (news), LFM, Blick Romandie · 3 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:18894337c68c6cf5</id>
