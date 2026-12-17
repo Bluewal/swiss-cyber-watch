@@ -5,15 +5,15 @@
   <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed-incidents.xml"/>
-  <updated>2026-12-17T10:03:49Z</updated>
+  <updated>2026-12-17T11:44:18Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:e4f3cae6e599bde7</id>
     <title>Axpo victime d'une cyberattaque, ses infrastructures énergétiques fonctionnent normalement</title>
     <link rel="alternate" href="https://www.rts.ch/info/economie/2026/article/axpo-victime-d-une-cyberattaque-29450533.html?rts_source=rss_t"/>
-    <updated>2026-12-17T10:03:49Z</updated>
+    <updated>2026-12-17T11:44:18Z</updated>
     <category term="incident"/>
-    <summary>Incident · Inside IT, RTS, SRF News, Le Nouvelliste, LFM, 20 Minuten · 6 articles</summary>
+    <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT, RTS, SRF News, Le Nouvelliste, LFM, 20 Minuten · 8 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:00e67c4e5efc4c12</id>
@@ -49,7 +49,7 @@
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:6f7d0aa246f68747</id>
-    <title>Cyberangriff trifft Galliker</title>
+    <title>Cyberangriff trifft Galliker (Update)</title>
     <link rel="alternate" href="https://www.inside-it.ch/cyberangriff-trifft-galliker-20261216"/>
     <updated>2026-12-16T10:49:39Z</updated>
     <category term="incident"/>

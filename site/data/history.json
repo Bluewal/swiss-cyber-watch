@@ -25,9 +25,9 @@
     "by_category": {
      "incident": 25,
      "law": 3,
-     "advisory": 14,
+     "advisory": 13,
      "policy": 8,
-     "other": 9
+     "other": 10
     },
     "official": 8,
     "partial": true

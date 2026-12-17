@@ -610,7 +610,7 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-17T10:17:52Z",
+  "generated": "2026-12-17T10:47:44Z",
   "7": {
    "stories": 46,
    "incidents": 17,
@@ -703,7 +703,7 @@
      "stories": 1,
      "incidents": 1,
      "last": "e4f3cae6e599bde7",
-     "newest": "2026-12-17T10:03:49Z"
+     "newest": "2026-12-17T11:44:18Z"
     },
     {
      "name": "Basel",
@@ -868,7 +868,7 @@
      "stories": 1,
      "incidents": 1,
      "last": "e4f3cae6e599bde7",
-     "newest": "2026-12-17T10:03:49Z"
+     "newest": "2026-12-17T11:44:18Z"
     },
     {
      "name": "Basel",
@@ -1042,7 +1042,7 @@
      "stories": 1,
      "incidents": 1,
      "last": "e4f3cae6e599bde7",
-     "newest": "2026-12-17T10:03:49Z"
+     "newest": "2026-12-17T11:44:18Z"
     },
     {
      "name": "Basel",

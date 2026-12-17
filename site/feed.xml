@@ -5,15 +5,23 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-17T10:03:49Z</updated>
+  <updated>2026-12-17T11:44:18Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:e4f3cae6e599bde7</id>
     <title>Axpo victime d'une cyberattaque, ses infrastructures énergétiques fonctionnent normalement</title>
     <link rel="alternate" href="https://www.rts.ch/info/economie/2026/article/axpo-victime-d-une-cyberattaque-29450533.html?rts_source=rss_t"/>
-    <updated>2026-12-17T10:03:49Z</updated>
+    <updated>2026-12-17T11:44:18Z</updated>
     <category term="incident"/>
-    <summary>Incident · Inside IT, RTS, SRF News, Le Nouvelliste, LFM, 20 Minuten · 6 articles</summary>
+    <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT, RTS, SRF News, Le Nouvelliste, LFM, 20 Minuten · 8 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:87c5429624186df0</id>
+    <title>Mehr gemeldete Cyberangriffe denn je - KI-Agenten verschärfen die Lage</title>
+    <link rel="alternate" href="https://www.swisscybersecurity.net/news/2026-12-17/mehr-gemeldete-cyberangriffe-denn-je-ki-agenten-verschaerfen-die-lage"/>
+    <updated>2026-12-17T11:22:05Z</updated>
+    <category term="other"/>
+    <summary>Other · Swisscybersecurity.net, Netzwoche, NZZ, SRF News, Inside IT, Swiss IT Magazine · 10 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:f742a1e4160a4bbf</id>
@@ -97,7 +105,7 @@
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:6f7d0aa246f68747</id>
-    <title>Cyberangriff trifft Galliker</title>
+    <title>Cyberangriff trifft Galliker (Update)</title>
     <link rel="alternate" href="https://www.inside-it.ch/cyberangriff-trifft-galliker-20261216"/>
     <updated>2026-12-16T10:49:39Z</updated>
     <category term="incident"/>
@@ -126,14 +134,6 @@
     <updated>2026-12-16T10:17:08Z</updated>
     <category term="advisory"/>
     <summary>Advisory · Le Temps (Cyber)</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:87c5429624186df0</id>
-    <title>«Die Lage ist angespannt»: Bund warnt vor Cyberangriffen und ruft Unternehmen zu raschem Handeln auf</title>
-    <link rel="alternate" href="https://www.nzz.ch/schweiz/die-lage-ist-angespannt-bund-warnt-vor-cyberangriffen-und-ruft-unternehmen-zu-raschem-handeln-auf-ld.10093414"/>
-    <updated>2026-12-16T10:00:00Z</updated>
-    <category term="advisory"/>
-    <summary>Advisory · NZZ, SRF News, Inside IT, Swiss IT Magazine, Swisscybersecurity.net, Netzwoche · 8 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:f272edee63a2b053</id>
