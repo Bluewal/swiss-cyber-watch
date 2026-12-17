@@ -87,6 +87,24 @@ def unified_prompt(seat: bool | None = None) -> str:
     return prompt.replace(', "same": "K<number>" | null}', ', "same": "K<number>" | null, "seat": "<municipality>" | null}')
 
 
+# Candidate for the next version of the question, tested with the AI shadow test (test=unified-next) before
+# it replaces UNIFIED_PROMPT: the swiss line split into yes / no / unsure, and four editorial rules for
+# headlines that could fit two categories (2026-12-17).
+UNIFIED_PROMPT_NEXT = UNIFIED_PROMPT.replace(
+    """- swiss: "yes" if the headline's subject is Swiss (an organisation, company, authority or institution based in Switzerland, people in Switzerland, or an event in Switzerland), or if the teaser says plainly that organisations, places or people IN SWITZERLAND are hit or targeted by what the headline reports ("Des hôtels en Suisse sont touchés", "auch Schweizer Firmen betroffen"); a Swiss expert quoted, a Swiss outlet, or a service also used in Switzerland is not enough, "no" if it is foreign or international with nothing Swiss named, "unsure" if the headline gives no way to tell. Never guess.
+""",
+    """- swiss: one of
+  - "yes": the headline's subject is Swiss (an organisation, company, authority or institution based in Switzerland, people in Switzerland, or an event in Switzerland), or the teaser says plainly that organisations, places or people IN SWITZERLAND are hit or targeted by what the headline reports ("Des hôtels en Suisse sont touchés", "auch Schweizer Firmen betroffen").
+  - "no": the subject is foreign or international and nothing Swiss is named. A Swiss expert quoted, a Swiss outlet, or a service also used in Switzerland is not enough for "yes".
+  - "unsure": the headline and teaser give no way to tell. Never guess.
+""").replace(
+    """A data leak published by attackers about a named organisation is an incident.""",
+    """A data leak published by attackers about a named organisation is an incident, and so is an attack claimed by attackers, even unconfirmed; an article about such an attack (its scale, its credibility, what was taken) is an incident too, but lawsuits and fines that follow it are other.
+A wave of attacks that actually hit organisations (thousands of hotels hacked) is an incident, even when the article mostly tells readers how to protect themselves; a scam aimed at the public with no organisation breached is advisory.
+A warning issued by an authority (the federal cyber office, the police) about a threat, even a general one, is advisory; an expert or a company saying attacks are rising is other.
+A centre, alliance or programme set up by companies or an industry is other; policy is for authorities: laws, regulation, official strategy and programmes.""")
+assert UNIFIED_PROMPT_NEXT.count("\n  - ") == 3 and "industry is other" in UNIFIED_PROMPT_NEXT
+
 class AIError(Exception):
     pass
 
