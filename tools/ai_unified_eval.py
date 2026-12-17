@@ -23,8 +23,6 @@ import ai  # noqa: E402
 import collect  # noqa: E402
 
 ai.CALL_BUDGET = 10**6  # a manual test, not a collector run
-if os.environ.get("NEXT"):  # test=unified-next: the candidate question (ai.UNIFIED_PROMPT_NEXT)
-    ai.UNIFIED_PROMPT = ai.UNIFIED_PROMPT_NEXT
 if os.environ.get("SEAT") == "0":  # the question without the seat line, to compare
     ai.SEAT = False
 
