@@ -659,10 +659,16 @@ function barChart(container, series, opts) {
   // No more date labels than the width can hold (about 56 px each), so they never overlap on a phone.
   const fit = Math.max(2, Math.floor((W - padL) / 56));
   const every = Math.ceil(series.length / Math.min(opts.labels || 8, fit));
+  const points = [];
   series.forEach((s, idx) => {
     let y = H - padB;
     const x = padL + idx * slot + (slot - bw) / 2;
-    for (const v of s.values) {
+    if (opts.line) {
+      // A line instead of bars: one point per day (opts.line), the shape of a share that moves little.
+      const v = s.values[0];
+      points.push({ x: padL + idx * slot + slot / 2, y: H - padB - ((H - padT - padB) * Math.min(v.value, nice)) / nice, v });
+    }
+    for (const v of opts.line ? [] : s.values) {
       if (!v.value) continue;
       const h = ((H - padT - padB) * v.value) / nice;
       y -= h;
@@ -679,6 +685,20 @@ function barChart(container, series, opts) {
       root.append(t);
     }
   });
+  if (points.length) {
+    const d = points.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join("");
+    root.append(svg("path", { d: `${d}L${points[points.length - 1].x.toFixed(1)},${H - padB}L${points[0].x.toFixed(1)},${H - padB}Z`, class: "area" }));
+    root.append(svg("path", { d, class: "line", pathLength: "1" }));
+    points.forEach((p, i) => {
+      // Marked: the unusual days (their own colour) and the last day.
+      if (p.v.color === C.blue && i !== points.length - 1) return;
+      const dot = svg("circle", { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: p.v.color === C.blue ? 3 : 4, fill: p.v.color, class: "dot" });
+      const tip = svg("title");
+      tip.textContent = p.v.tip;
+      dot.append(tip);
+      root.append(dot);
+    });
+  }
   overlay.forEach((n) => root.append(n));
   if (opts.onPick) {
     // One invisible target per day, full height: easier to hit than a thin bar, and keyboard reachable.
@@ -738,7 +758,7 @@ function renderRadar() {
                  : `${shortDate(key)}: no data` }],
     });
   }
-  barChart(box, series, { height: 190, labels: state.days === 7 ? 7 : 10, unit: " %", padL: 40,
+  barChart(box, series, { height: 190, labels: state.days === 7 ? 7 : 10, unit: " %", padL: 40, line: true,
     baseline: { value: typical, label: `typical level: ${typical.toFixed(2)} % (90-day median)` },
     onPick: (s) => selectDay(s.key) });
 
@@ -820,10 +840,10 @@ function renderRansomware() {
 
   // link(name): the group's profile on ransomware.live (background, techniques, exploited flaws).
   const fill = (id, rows, link) => {
-    const box = $(id), max = Math.max(1, ...rows.map((r) => r.count));
+    const box = $(id), max = Math.max(1, ...rows.slice(0, 5).map((r) => r.count));
     box.replaceChildren();
     if (!rows.length) { box.append(el("li", {}, el("span", { text: "–" }))); return; }
-    for (const r of rows) {
+    for (const r of rows.slice(0, 5)) {  // the five largest: the rest is on ransomware.live
       const bar = el("i");
       bar.style.width = `${(100 * r.count) / max}%`;
       const name = link && r.name !== "unknown"
