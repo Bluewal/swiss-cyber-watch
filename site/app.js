@@ -290,19 +290,19 @@ function mapDots() {
 // Map labels, for every place at once: the most covered first, each in the first free spot (right,
 // left, above, below its point), never over another point or label and always inside the map. A label
 // with no free spot is left out: the name stays in the hover card, the list under the map and for
-// screen readers. Sizes are in map units (the font is 10.5 px monospace, about 6.4 units a character).
+// screen readers. Sizes are in map units (the font is 13 px monospace, about 7.9 units a character).
 function placeLabels(entries, W, H) {
-  const CHAR = 6.4, placed = [];
+  const CHAR = 7.9, placed = [];
   const points = entries.map((e) => ({ x0: e.cx - e.size - 2, y0: e.cy - e.size - 2, x1: e.cx + e.size + 2, y1: e.cy + e.size + 2 }));
   const free = (b) => b.x0 >= 0 && b.y0 >= 0 && b.x1 <= W && b.y1 <= H
     && ![...points, ...placed].some((o) => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0);
   for (const e of [...entries].sort((a, b) => b.stories - a.stories || a.name.localeCompare(b.name))) {
     const w = e.name.length * CHAR, d = e.size + 4, { cx, cy } = e;
     const spots = [
-      { x: cx + d, y: cy + 3.5, anchor: "start", box: { x0: cx + d, y0: cy - 7, x1: cx + d + w, y1: cy + 5 } },
-      { x: cx - d, y: cy + 3.5, anchor: "end", box: { x0: cx - d - w, y0: cy - 7, x1: cx - d, y1: cy + 5 } },
-      { x: cx, y: cy - d - 1, anchor: "middle", box: { x0: cx - w / 2, y0: cy - d - 10, x1: cx + w / 2, y1: cy - d + 1 } },
-      { x: cx, y: cy + d + 8, anchor: "middle", box: { x0: cx - w / 2, y0: cy + d - 2, x1: cx + w / 2, y1: cy + d + 9 } },
+      { x: cx + d, y: cy + 4.5, anchor: "start", box: { x0: cx + d, y0: cy - 8.5, x1: cx + d + w, y1: cy + 6 } },
+      { x: cx - d, y: cy + 4.5, anchor: "end", box: { x0: cx - d - w, y0: cy - 8.5, x1: cx - d, y1: cy + 6 } },
+      { x: cx, y: cy - d - 1, anchor: "middle", box: { x0: cx - w / 2, y0: cy - d - 12.5, x1: cx + w / 2, y1: cy - d + 1 } },
+      { x: cx, y: cy + d + 10, anchor: "middle", box: { x0: cx - w / 2, y0: cy + d - 2, x1: cx + w / 2, y1: cy + d + 11 } },
     ];
     const spot = spots.find((s) => free(s.box));
     if (!spot) continue;
