@@ -1,5 +1,25 @@
 [
  {
+  "id": "1b40abcdce9832c5",
+  "title": "«Achtung, Betrugsfalle»: Gastro-Reservationssystem gehackt",
+  "link": "https://www.20min.ch/story/cyberangriff-achtung-betrugsfalle-gastro-reservationssystem-gehackt-103686923",
+  "source": "20min-de",
+  "source_name": "20 Minuten",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-17T08:53:47Z",
+  "category": "incident",
+  "swiss": false,
+  "ai_category": "incident",
+  "ai_swiss": "unsure",
+  "ai_place": "",
+  "ai_target": "Aleno",
+  "ai_same": "",
+  "first_seen": "2026-12-17T09:17:47Z",
+  "cluster": "1b40abcdce9832c5",
+  "places": []
+ },
+ {
   "id": "8d95ac1342f9b7cc",
   "title": "Gare à vous: une vague de piratage frappe des milliers d'hôtels",
   "link": "https://www.20min.ch/fr/story/tentatives-d-escroquerie-gare-a-vous-une-vague-de-piratage-frappe-des-milliers-d-hotels-103686687",
