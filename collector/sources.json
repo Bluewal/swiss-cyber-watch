@@ -195,6 +195,18 @@
       ]
     },
     {
+      "id": "blick-de",
+      "name": "Blick",
+      "kind": "press",
+      "lang": "de",
+      "scope": "general",
+      "verified": true,
+      "local": false,
+      "urls": [
+        "https://www.blick.ch/rss.xml"
+      ]
+    },
+    {
       "id": "rts-tech",
       "name": "RTS Sciences-Tech",
       "kind": "press",
