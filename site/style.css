@@ -228,7 +228,7 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .map-card .mc-counts .crit { color: var(--crit); }
 .map-card .mc-title { color: var(--fg-strong); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .map-card .mc-meta, .map-card .mc-hint { color: var(--fg-dim); font-size: 11px; margin-top: 4px; }
-.map text { fill: var(--fg-dim); font: 10.5px var(--mono); }
+.map text { fill: var(--fg-dim); font: 13px var(--mono); }
 .map .city-g:hover text { fill: var(--fg-strong); }
 .places { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
 .places li { display: flex; }
@@ -278,7 +278,7 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .grid.even .chart.tall { height: 330px; }
 /* Next to the taller ransomware panel: the chart fills its panel instead of leaving a gap below. */
 .grid.even .chart-panel { display: flex; flex-direction: column; }
-.grid.even .chart-panel .chart.tall { flex: 1 1 auto; height: auto; min-height: 220px; }
+.grid.even .chart-panel .chart.tall { flex: 1 1 auto; height: auto; min-height: 220px; max-height: 320px; }
 /* The drawing never sets the panel's height: it is placed over the space the panel next to it leaves. */
 .grid.even .chart-panel .chart.tall { position: relative; }
 .grid.even .chart-panel .chart.tall svg { position: absolute; inset: 0; }
@@ -326,6 +326,12 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .feed li.old { animation: none; }
 /* After the first render (body.calm), updates do not replay the opening animations. */
 .calm .map .px, .calm .chart rect.bar, .calm .bars li i { animation: none; }
+/* A period picked by the reader: bars rise from a third of their height and the map points fade in, briefly. */
+.calm.switch .chart rect.bar { animation: shift .45s cubic-bezier(.2, .8, .2, 1) both; }
+.calm.switch .map .city-g { animation: pointin .35s ease-out both; }
+@keyframes shift { from { transform: scaleY(.3); opacity: .35; } }
+@keyframes pointin { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .calm.switch .chart rect.bar, .calm.switch .map .city-g { animation: none; } }
 .feed li:first-child { border-top: 0; }
 .feed .title a { color: var(--fg-strong); }
 .feed .title a:hover { color: var(--blue); }
