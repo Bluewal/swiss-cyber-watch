@@ -384,14 +384,16 @@
   "kind": "press",
   "lang": "de",
   "published": "2026-12-17T09:49:26Z",
-  "category": "advisory",
+  "category": "incident",
   "swiss": true,
   "ai_category": "advisory",
   "ai_swiss": "yes",
   "ai_place": "",
   "first_seen": "2026-12-17T10:17:52Z",
-  "cluster": "f742a1e4160a4bbf",
-  "places": []
+  "cluster": "1b40abcdce9832c5",
+  "places": [],
+  "same_as": "https://www.20min.ch/story/cyberangriff-achtung-betrugsfalle-gastro-reservationssystem-gehackt-103686923",
+  "corrected": true
  },
  {
   "id": "1b40abcdce9832c5",
@@ -403,7 +405,7 @@
   "lang": "de",
   "published": "2026-12-17T08:53:47Z",
   "category": "incident",
-  "swiss": false,
+  "swiss": true,
   "ai_category": "incident",
   "ai_swiss": "unsure",
   "ai_place": "",
@@ -413,7 +415,8 @@
   "cluster": "1b40abcdce9832c5",
   "places": [],
   "ai_seat": "",
-  "ai_seat_q": 1
+  "ai_seat_q": 1,
+  "corrected": true
  },
  {
   "id": "95477cfc656abd3d",
