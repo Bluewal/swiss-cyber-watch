@@ -8,13 +8,13 @@
   <updated>2026-12-17T18:49:12Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:204ff78bc597094e</id>
+    <id>tag:watch.lucienpannatier.ch,2026:9ca045d87aac6aba</id>
     <title>Le Zoo de Zurich victime à son tour d'une cyberattaque</title>
     <link rel="alternate" href="https://www.20min.ch/fr/story/zurich-le-zoo-de-zurich-victime-a-son-tour-d-une-cyberattaque-103687406"/>
-    <published>2026-12-14T11:40:19Z</published>
+    <published>2026-12-17T18:49:12Z</published>
     <updated>2026-12-17T18:49:12Z</updated>
     <category term="incident"/>
-    <summary>Incident · 20 minutes, Swisscybersecurity.net, Netzwoche, Inside IT, LFM · 6 articles</summary>
+    <summary>Incident · 20 minutes</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:66a5b122051f97ec</id>
@@ -269,6 +269,15 @@
     <summary>Advisory · ICTjournal (news)</summary>
   </entry>
   <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:e049037578a11bf8</id>
+    <title>Swica à son tour victime d'une cyberattaque</title>
+    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/swica-a-son-tour-victime-dune-cyberattaque/"/>
+    <published>2026-12-14T14:50:46Z</published>
+    <updated>2026-12-15T09:20:49Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT, LFM · 4 articles</summary>
+  </entry>
+  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:1efa2f8b41ace299</id>
     <title>Des centaines de serveurs du groupe de cybercriminels Akira ont été saisis lors d'une opération internationale suite à un mandat suisse</title>
     <link rel="alternate" href="https://www.letemps.ch/cyber/des-centaines-de-serveurs-du-groupe-de-cybercriminels-akira-ont-ete-saisis-lors-d-une-operation-internationale-suite-a-un-mandat-suisse"/>
@@ -303,6 +312,15 @@
     <updated>2026-12-14T11:55:14Z</updated>
     <category term="policy"/>
     <summary>Policy · Swisscybersecurity.net, Netzwoche · 2 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:204ff78bc597094e</id>
+    <title>Zurich-Chef wittert Wachstumspotenzial bei Cyberversicherungen</title>
+    <link rel="alternate" href="https://www.inside-it.ch/zurich-chef-wittert-wachstumspotenzial-bei-cyberversicherungen-20261214"/>
+    <published>2026-12-14T11:40:19Z</published>
+    <updated>2026-12-14T11:40:19Z</updated>
+    <category term="other"/>
+    <summary>Other · Inside IT</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:1e74896ea6e4ebe9</id>
@@ -438,23 +456,5 @@
     <updated>2026-12-11T00:00:00Z</updated>
     <category term="policy"/>
     <summary>Policy · Swiss Federal Administration</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:32abf5d39b92b8e1</id>
-    <title>Le secteur énergétique suisse crée un centre de cybersécurité</title>
-    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/E66TOLtw-BMI"/>
-    <published>2026-12-11T00:00:00Z</published>
-    <updated>2026-12-11T00:00:00Z</updated>
-    <category term="other"/>
-    <summary>Other · Swiss Federal Administration</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:b17c1ac28b3b4847</id>
-    <title>Faille critique chez Microsoft: Neuchâtel a suspendu ses services en ligne par précaution</title>
-    <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-10/faille-critique-chez-microsoft-neuchatel-a-suspendu-ses-services-en-ligne-par"/>
-    <published>2026-12-10T16:39:19Z</published>
-    <updated>2026-12-10T16:39:19Z</updated>
-    <category term="advisory"/>
-    <summary>Advisory · ICTjournal (news)</summary>
   </entry>
 </feed>

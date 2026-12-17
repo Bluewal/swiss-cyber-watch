@@ -18,7 +18,7 @@
   "ai_target": "Zoo de Zurich",
   "ai_same": "",
   "first_seen": "2026-12-17T19:17:47Z",
-  "cluster": "204ff78bc597094e",
+  "cluster": "9ca045d87aac6aba",
   "places": [
    "Zurich"
   ]
@@ -1182,7 +1182,7 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-15T10:17:10Z",
-  "cluster": "204ff78bc597094e",
+  "cluster": "e049037578a11bf8",
   "places": [
    "Winterthur"
   ],
@@ -1203,7 +1203,7 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-15T10:17:10Z",
-  "cluster": "204ff78bc597094e",
+  "cluster": "e049037578a11bf8",
   "places": [
    "Winterthur"
   ],
@@ -1324,7 +1324,7 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T15:17:00Z",
-  "cluster": "204ff78bc597094e",
+  "cluster": "e049037578a11bf8",
   "places": [
    "Winterthur"
   ],
@@ -1379,7 +1379,7 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T14:50:05Z",
-  "cluster": "204ff78bc597094e",
+  "cluster": "e049037578a11bf8",
   "places": [
    "Winterthur"
   ],
