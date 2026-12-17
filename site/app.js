@@ -377,9 +377,12 @@ function renderMap(period) {
     g.addEventListener("focus", () => { if (g.matches(":focus-visible")) showCard(name, row, cx, cy, false); });
     g.addEventListener("blur", hideCard);
     const size = 3 + Math.min(6, Math.sqrt(row.stories) * 2);
-    // Fades with the age of its latest story: full in the last 24 hours, down to 40 % at the start of the period.
-    const age = Math.max(0, (Date.now() - row.newest) / 86400e3 - 1) / Math.max(1, state.days - 1);
-    g.style.opacity = (1 - 0.6 * Math.min(1, age)).toFixed(2);
+    // Fades with the age of its latest incident: full in the last 24 hours, down to 35 % after two weeks (or at
+    // the start of a shorter period). Counted in days, not as a share of the period: with incidents only, a
+    // share of 30 or 90 days left every point bright.
+    const horizon = Math.min(state.days, 14);
+    const age = Math.max(0, (Date.now() - row.newest) / 86400e3 - 1) / Math.max(1, horizon - 1);
+    g.style.opacity = (1 - 0.65 * Math.min(1, age)).toFixed(2);
     // A new incident brought by a live update: one ripple, once.
     if (ARRIVED.has(name)) g.append(svg("circle", { cx, cy, r: size + 2, class: "arrive" }));
     if (row.fresh) {
