@@ -265,7 +265,7 @@
   "ai_target": "Axpo",
   "ai_same": "4309c9ec547cef9f",
   "first_seen": "2026-12-17T16:17:47Z",
-  "cluster": "4c770bd04acf5c87",
+  "cluster": "e4f3cae6e599bde7",
   "places": [
    "Baden"
   ]
@@ -287,7 +287,7 @@
   "ai_target": "Axpo",
   "ai_same": "4309c9ec547cef9f",
   "first_seen": "2026-12-17T10:47:44Z",
-  "cluster": "525d3d7760ed47f0",
+  "cluster": "e4f3cae6e599bde7",
   "places": [
    "Baden"
   ],
@@ -328,7 +328,7 @@
   "ai_target": "Axpo",
   "ai_same": "4309c9ec547cef9f",
   "first_seen": "2026-12-17T10:47:44Z",
-  "cluster": "525d3d7760ed47f0",
+  "cluster": "e4f3cae6e599bde7",
   "places": [
    "Baden"
   ],
@@ -369,7 +369,7 @@
   "ai_target": "Axpo",
   "ai_same": "4309c9ec547cef9f",
   "first_seen": "2026-12-17T10:17:52Z",
-  "cluster": "a30a33be04242694",
+  "cluster": "e4f3cae6e599bde7",
   "places": [
    "Baden"
   ],
@@ -410,7 +410,7 @@
   "ai_target": "Aleno",
   "ai_same": "",
   "first_seen": "2026-12-17T09:17:47Z",
-  "cluster": "655c2cc7e247e7af",
+  "cluster": "1b40abcdce9832c5",
   "places": [],
   "ai_seat": "",
   "ai_seat_q": 1
@@ -529,7 +529,7 @@
   "ai_target": "Axpo",
   "ai_same": "4309c9ec547cef9f",
   "first_seen": "2026-12-17T10:17:52Z",
-  "cluster": "0eca08f7bca79966",
+  "cluster": "e4f3cae6e599bde7",
   "places": [
    "Baden"
   ],
@@ -700,7 +700,7 @@
   "swiss": true,
   "ai_category": "incident",
   "first_seen": "2026-12-16T16:17:45Z",
-  "cluster": "18894337c68c6cf5",
+  "cluster": "4a8e103dd780ac92",
   "places": [
    "St. Gallen"
   ],
@@ -1433,7 +1433,7 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T12:22:24Z",
-  "cluster": "18894337c68c6cf5",
+  "cluster": "4a8e103dd780ac92",
   "places": [
    "St. Gallen"
   ],
@@ -2097,7 +2097,7 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "18894337c68c6cf5",
+  "cluster": "4a8e103dd780ac92",
   "places": [
    "St. Gallen"
   ],
@@ -2158,7 +2158,7 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "18894337c68c6cf5",
+  "cluster": "4a8e103dd780ac92",
   "places": [
    "St. Gallen"
   ],
@@ -2196,7 +2196,7 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "18894337c68c6cf5",
+  "cluster": "4a8e103dd780ac92",
   "places": [
    "St. Gallen"
   ],
@@ -2333,7 +2333,7 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T12:05:46Z",
-  "cluster": "6fa76b776ee1d873",
+  "cluster": "eef7ac5e27b895bf",
   "places": [
    "Vevey"
   ],
@@ -2373,7 +2373,7 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "a245b41b9055b89f",
+  "cluster": "eef7ac5e27b895bf",
   "places": [
    "Vevey"
   ],
@@ -2393,7 +2393,7 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "18894337c68c6cf5",
+  "cluster": "4a8e103dd780ac92",
   "places": [
    "St. Gallen"
   ],
@@ -2414,7 +2414,7 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "a245b41b9055b89f",
+  "cluster": "eef7ac5e27b895bf",
   "places": [
    "Vevey"
   ],
@@ -2451,7 +2451,7 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "18894337c68c6cf5",
+  "cluster": "4a8e103dd780ac92",
   "places": [
    "St. Gallen"
   ],
@@ -2489,7 +2489,7 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
-  "cluster": "18894337c68c6cf5",
+  "cluster": "4a8e103dd780ac92",
   "places": [
    "St. Gallen"
   ],
@@ -2515,7 +2515,7 @@
   "ai_target": "Abacus",
   "ai_same": "18894337c68c6cf5",
   "first_seen": "2026-12-17T10:17:52Z",
-  "cluster": "34deeeb0206bf4ef",
+  "cluster": "4a8e103dd780ac92",
   "places": [
    "St. Gallen"
   ],
@@ -2681,7 +2681,7 @@
   "ai_target": "Nestlé",
   "ai_same": "eef7ac5e27b895bf",
   "first_seen": "2026-12-17T10:17:52Z",
-  "cluster": "c19c6001c920b227",
+  "cluster": "eef7ac5e27b895bf",
   "places": [
    "Vevey"
   ],
@@ -2704,7 +2704,7 @@
   "ai_target": "Nestlé",
   "ai_same": "eef7ac5e27b895bf",
   "first_seen": "2026-12-17T10:17:52Z",
-  "cluster": "ac104d606028b64e",
+  "cluster": "eef7ac5e27b895bf",
   "places": [
    "Vevey"
   ],
