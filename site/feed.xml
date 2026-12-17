@@ -5,8 +5,16 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-17T13:37:10Z</updated>
+  <updated>2026-12-17T13:57:07Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:343aa01d8713e49d</id>
+    <title>Record de cyberattaques signalées en Suisse, les agents IA aggravent la menace</title>
+    <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-17/record-de-cyberattaques-signalees-en-suisse-les-agents-ia-aggravent-la-menace"/>
+    <updated>2026-12-17T13:57:07Z</updated>
+    <category term="other"/>
+    <summary>Other · ICTjournal (news)</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:8de68ba7b245f461</id>
     <title>Des pirates russes rançonnaient des sociétés suisses en cryptomonnaie</title>
@@ -398,13 +406,5 @@
     <updated>2026-12-09T16:07:29Z</updated>
     <category term="policy"/>
     <summary>Policy · ICTjournal (news)</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:60b5bb6d5b156684</id>
-    <title>Computerschule Bern erleidet Ransomware-Angriff</title>
-    <link rel="alternate" href="https://www.inside-it.ch/computerschule-bern-erleidet-ransomware-angriff-20261209"/>
-    <updated>2026-12-09T13:14:38Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Inside IT</summary>
   </entry>
 </feed>
