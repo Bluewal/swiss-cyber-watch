@@ -23,8 +23,8 @@ import ai  # noqa: E402
 import collect  # noqa: E402
 
 ai.CALL_BUDGET = 10**6  # a manual test, not a collector run
-if os.environ.get("SEAT"):  # test=unified-seat: the question with the seat line (ai.SEAT), before it is switched on
-    ai.SEAT = True
+if os.environ.get("SEAT") == "0":  # the question without the seat line, to compare
+    ai.SEAT = False
 
 BATCH = 15
 # Neurons per million tokens (input, output), Workers AI pricing page, 2026-12-16.

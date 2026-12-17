@@ -71,8 +71,10 @@ Answer with JSON only: {"items": [{"i": <number>, "category": "<category>", "swi
 # The seat: where the organisation hit is based, from the model's own knowledge, when the headline and
 # teaser name no place (Dolder Grand -> Zürich). Kept only from the main model: in the test of 2026-12-17
 # (tools/ai_hq_eval.py) DeepSeek placed 21 of 23 known organisations right, none wrong, and said null when
-# unsure; gpt-oss-120b placed 11 wrong. SEAT = False leaves the question exactly as before.
-SEAT = False
+# unsure; gpt-oss-120b placed 11 wrong. With the whole question (test unified-seat, 152 articles): 48 of 48
+# seats at the place the site already had, 5 incidents placed that had none, other answers unchanged.
+# SEAT = False would leave the question exactly as before.
+SEAT = True
 SEAT_LINE = """- seat: only when category is incident and org is given: the Swiss municipality where that organisation is based (its head office; for a hotel, hospital, school, shop or local authority, where it is), from your own knowledge, ONLY if you are certain. Write the municipality as officially written ("Zürich", "Genève", "Biel/Bienne"); for a cantonal authority whose canton you know, its capital. null if you are not certain, if the organisation is not based in Switzerland or has no clear seat. A wrong seat is worse than none.
 """
 
