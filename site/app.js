@@ -840,10 +840,13 @@ function renderRansomware() {
 
   // link(name): the group's profile on ransomware.live (background, techniques, exploited flaws).
   const fill = (id, rows, link) => {
-    const box = $(id), max = Math.max(1, ...rows.slice(0, 5).map((r) => r.count));
+    // The five largest, and any tied with the fifth (no cut between equal counts); the rest is on ransomware.live.
+    const cut = rows.length > 5 ? rows[4].count : 0;
+    rows = rows.filter((r, i) => i < 5 || r.count === cut);
+    const box = $(id), max = Math.max(1, ...rows.map((r) => r.count));
     box.replaceChildren();
     if (!rows.length) { box.append(el("li", {}, el("span", { text: "–" }))); return; }
-    for (const r of rows.slice(0, 5)) {  // the five largest: the rest is on ransomware.live
+    for (const r of rows) {
       const bar = el("i");
       bar.style.width = `${(100 * r.count) / max}%`;
       const name = link && r.name !== "unknown"
