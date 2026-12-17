@@ -1,5 +1,23 @@
 [
  {
+  "id": "a44c69087a0a7500",
+  "title": "Cyber-Alarm in der Schweiz – niemand ist mehr sicher!",
+  "link": "https://www.blick.ch/digital/cyber-alarm-in-der-schweiz-diese-branchen-sind-betroffen/v35yrsz",
+  "source": "blick-de",
+  "source_name": "Blick",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-17T23:28:04Z",
+  "category": "other",
+  "swiss": true,
+  "ai_category": "other",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-17T23:47:46Z",
+  "cluster": "a44c69087a0a7500",
+  "places": []
+ },
+ {
   "id": "d645492270fd17ee",
   "title": "La police genevoise sensibilise les seniors contre les cyberescroqueries",
   "link": "https://www.rts.ch/info/regions/geneve/2026/article/la-police-genevoise-sensibilise-les-seniors-contre-les-cyberescroqueries-29451771.html?rts_source=rss_t",

@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-17T20:42:42Z</updated>
+  <updated>2026-12-17T23:28:04Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:a44c69087a0a7500</id>
+    <title>Cyber-Alarm in der Schweiz – niemand ist mehr sicher!</title>
+    <link rel="alternate" href="https://www.blick.ch/digital/cyber-alarm-in-der-schweiz-diese-branchen-sind-betroffen/v35yrsz"/>
+    <published>2026-12-17T23:28:04Z</published>
+    <updated>2026-12-17T23:28:04Z</updated>
+    <category term="other"/>
+    <summary>Other · Blick</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:d645492270fd17ee</id>
     <title>La police genevoise sensibilise les seniors contre les cyberescroqueries</title>
@@ -447,14 +456,5 @@
     <updated>2026-12-11T00:00:00Z</updated>
     <category term="other"/>
     <summary>Other · Swiss Federal Administration</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:b17c1ac28b3b4847</id>
-    <title>Faille critique chez Microsoft: Neuchâtel a suspendu ses services en ligne par précaution</title>
-    <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-10/faille-critique-chez-microsoft-neuchatel-a-suspendu-ses-services-en-ligne-par"/>
-    <published>2026-12-10T16:39:19Z</published>
-    <updated>2026-12-10T16:39:19Z</updated>
-    <category term="advisory"/>
-    <summary>Advisory · ICTjournal (news)</summary>
   </entry>
 </feed>
