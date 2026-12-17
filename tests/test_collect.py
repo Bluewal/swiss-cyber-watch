@@ -337,10 +337,13 @@ class PipelineTests(unittest.TestCase):
         def it(i, title, cat):
             return {"id": f"s{i}", "title": title, "link": f"https://e.ch/s{i}", "source": "t", "source_name": "S", "kind": "press",
                     "lang": "de", "published": collect.iso(NOW - dt.timedelta(days=1)), "category": cat, "swiss": True, "cluster": f"s{i}"}
-        items = [it(1, "Cyberangriff auf Bedag", "incident"), it(2, "Neue Version von Software XY", "other")]
+        items = [it(1, "Cyberangriff auf Bedag", "incident"), it(2, "Neue Version von Software XY", "other"),
+                 it(3, "Zürcher Firmen investieren in Cybersicherheit", "other")]
         s = collect.build_summary(items, {"ransomware": {"last30": 7}}, cfg, NOW)
         names = {p["name"]: p for p in s["map"]["places"]}
         self.assertEqual(names["Bern"]["incidents"], 1)
+        self.assertEqual(names["Bern"]["stories"], 1, "the point's size is its incidents")
+        self.assertNotIn("Zurich", names, "incidents only, like the dashboard's map")
         self.assertNotIn("Sion", names, "'version' must not match Sion")
         self.assertGreater(len(s["map"]["dots"]), 300)
         self.assertEqual(s["ransomware_30d"], 7)
