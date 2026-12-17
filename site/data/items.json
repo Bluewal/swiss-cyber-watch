@@ -66,13 +66,14 @@
   "lang": "de",
   "published": "2026-12-16T18:51:59Z",
   "category": "incident",
-  "swiss": false,
+  "swiss": true,
   "ai_category": "incident",
   "ai_swiss": "unsure",
   "ai_target": "Dolder Grand",
   "first_seen": "2026-12-16T19:21:11Z",
   "cluster": "00e67c4e5efc4c12",
-  "places": []
+  "places": [],
+  "corrected": true
  },
  {
   "id": "4c5e0cc74411dcf0",
@@ -421,14 +422,15 @@
   "lang": "fr",
   "published": "2026-12-16T10:03:42Z",
   "category": "incident",
-  "swiss": false,
+  "swiss": true,
   "ai_category": "incident",
   "first_seen": "2026-12-16T10:17:10Z",
   "cluster": "6f4fce817f17fab4",
   "places": [],
   "ai_group": "6f4fce817f17fab4",
   "ai_target": "tl",
-  "ai_swiss": "no"
+  "ai_swiss": "no",
+  "corrected": true
  },
  {
   "id": "6f4fce817f17fab4",
@@ -2305,11 +2307,12 @@
   "lang": "fr",
   "published": "2026-09-08T14:27:58Z",
   "category": "other",
-  "swiss": false,
+  "swiss": true,
   "first_seen": "2026-12-14T12:36:49Z",
   "cluster": "0a4d1c77e19cbc43",
   "places": [],
   "ai_category": "other",
-  "ai_swiss": "no"
+  "ai_swiss": "no",
+  "corrected": true
  }
 ]

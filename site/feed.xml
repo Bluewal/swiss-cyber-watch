@@ -24,6 +24,14 @@
     <summary>Advisory · SRF News</summary>
   </entry>
   <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:00e67c4e5efc4c12</id>
+    <title>Hacking-Welle trifft Tausende Hotels: Das musst du jetzt wissen</title>
+    <link rel="alternate" href="https://www.20min.ch/story/scam-versuche-hacking-welle-trifft-tausende-hotels-das-musst-du-jetzt-wissen-103686546"/>
+    <updated>2026-12-16T18:51:59Z</updated>
+    <category term="incident"/>
+    <summary>Incident · 20 Minuten</summary>
+  </entry>
+  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:4c5e0cc74411dcf0</id>
     <title>«Ne perdez pas une seconde»: face aux cybercriminels, les entreprises suisses doivent agir de toute urgence</title>
     <link rel="alternate" href="https://www.letemps.ch/cyber/intelligence-artificielle/ne-perdez-pas-une-seconde-face-aux-cybercriminels-les-entreprises-suisses-doivent-agir-de-toute-urgence"/>
@@ -45,7 +53,7 @@
     <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-16/les-transports-publics-lausannois-a-leur-tour-victimes-dune-cyberattaque"/>
     <updated>2026-12-16T16:06:25Z</updated>
     <category term="incident"/>
-    <summary>Incident · ICTjournal (news), Blick Romandie · 2 articles</summary>
+    <summary>Incident · ICTjournal (news), LFM, Blick Romandie · 3 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:18894337c68c6cf5</id>
@@ -398,13 +406,5 @@
     <updated>2026-11-20T00:00:00Z</updated>
     <category term="other"/>
     <summary>Other · Swiss Federal Administration</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:f91d7aa831923c31</id>
-    <title>Cyberattaque contre un fournisseur de logiciel: Publica soumet sa gestion des données personnelles et ses contrôles de sécurité à un examen externe</title>
-    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/A40p0VPerHSv"/>
-    <updated>2026-11-19T00:00:00Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Swiss Federal Administration</summary>
   </entry>
 </feed>
