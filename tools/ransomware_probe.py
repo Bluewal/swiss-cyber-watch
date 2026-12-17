@@ -18,10 +18,8 @@ from pathlib import Path
 BASE = "https://api-pro.ransomware.live"
 SAFE = {"group", "group_name", "activity", "sector", "country", "country_code", "infostealer", "type",
         "attack_type", "status", "source", "precision", "geo_precision", "region", "canton", "state"}
-CANDIDATES = ["/validate", "/openapi.json", "/swagger.json", "/apispec_1.json", "/stats", "/countries",
-              "/victims/?country=CH", "/victims?country=CH", "/countryvictims/CH", "/victims/country/CH",
-              "/victims/recent?country=CH", "/press/recent", "/press/country/CH", "/groups", "/sectors",
-              "/listcountries", "/countrystats/CH", "/negotiations"]
+CANDIDATES = ["/validate", "/stats", "/victims/?country=CH", "/press/recent?country=CH",
+              "/press/all?country=CH&year=2026", "/listsectors"]
 
 
 def get(path: str, token: str):
@@ -88,6 +86,21 @@ def main() -> int:
                 md.append("token accepted" if status == 200 else "token refused")
                 continue
             md += describe(data)
+        # Our articles that ransomware.live links to a ransomware claim: by exact URL only (their press
+        # entries, and the press field of their victims), never by name. Counts and group names only.
+        ours = {i["link"].rstrip("/") for i in json.loads((Path(__file__).resolve().parent.parent / "site" / "data"
+                                                          / "items.json").read_text(encoding="utf-8"))}
+        linked = Counter()
+        for path, field in (("/press/all?country=CH&year=2026", "url"), ("/victims/?country=CH", "press")):
+            _, data = get(path, token)
+            for r in records(data) or []:
+                for key in (field, "link", "url", "press"):
+                    url = r.get(key) if isinstance(r, dict) else None
+                    if isinstance(url, str) and url.rstrip("/") in ours:
+                        linked[str(r.get("group") or r.get("ransomware") or r.get("group_name") or "no group")] += 1
+                        break
+        md.append(f"\n## Our articles found at ransomware.live by exact URL: {sum(linked.values())}\n")
+        md += [f"- {g}: {n}" for g, n in linked.most_common()] or ["- none"]
     report = "\n".join(md) + "\n"
     print(report)
     Path(os.environ["REPORT_MD"]).write_text(report, encoding="utf-8")
