@@ -539,3 +539,26 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
    text-wrap ignore it; it never changes widths or positions, only where a line breaks. */
 h1, h2, h3 { text-wrap: balance; }
 p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
+
+
+/* New since the last visit: a pill in the status bar, a "new" tag on stories, a glow when they first appear. */
+.svc[hidden] { display: none; }
+/* Its own cell under the status pills, right-aligned: as wide as itself only, so it never squeezes the title. */
+.idblock > .visit { grid-column: 3; grid-row: 3; justify-self: end; }
+@media (max-width: 1300px) { .idblock > .visit { grid-column: 1 / -1; grid-row: auto; justify-self: start; margin-top: 2px; } }
+a.svc.visit { color: inherit; text-decoration: none; cursor: pointer; transition: border-color .2s, opacity .35s ease, transform .35s ease; }
+a.svc.visit:hover { border-color: var(--border-bright); }
+a.svc.visit:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.svc .st.crit { background: var(--crit); box-shadow: 0 0 8px var(--crit); }
+.svc.visit:not(.quiet) .st { animation: pulse 2.4s ease-in-out 1.2s infinite; }
+@media (prefers-reduced-motion: reduce) { .svc.visit .st { animation: none; } }
+.svc.visit.quiet .val { color: var(--fg-dim); }
+.new-pill { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blue);
+  border: 1px solid rgba(90, 162, 255, .55); border-radius: 4px; padding: 0 5px; margin-right: 7px; vertical-align: 1px; line-height: 1.5; }
+.inc-row.fresh > summary, .feed li.fresh { border-radius: 6px; }
+.glow > summary, .feed li.glow { animation: freshglow 2.6s ease-out var(--glow-delay, 0ms) both; }
+.glow .new-pill { animation: pop .45s cubic-bezier(.2, .8, .2, 1) var(--glow-delay, 0ms) both; }
+@keyframes freshglow { 0%, 30% { background: rgba(90, 162, 255, .14); } 100% { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .glow > summary, .feed li.glow, .glow .new-pill { animation: none; } }
+.visit-pref .more { display: inline-block; margin: 0 10px 0 0; }
+.visit-pref .muted { color: var(--fg-dim); font-size: 12.5px; }

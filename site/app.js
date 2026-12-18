@@ -20,6 +20,36 @@ let ITEMS = [], STATS = {}, META = {}, RADAR = null;
 let RENDERED = false;
 function settle() { document.body.classList.add("calm"); }
 let switchTimer = null;
+/* "New since your last visit". The browser keeps one record, the time of the visit before this one, and
+   nothing else; it is never sent anywhere. A visit ends after 30 minutes away, so a reload keeps the marks.
+   The about page has a button that turns it off and forgets the record. */
+const VISIT_KEY = "scw-visit", VISIT_OFF_KEY = "scw-new-off", VISIT_GAP_MS = 30 * 60e3;
+const VISIT = (() => {
+  const out = { prev: null, off: false, touched: 0, started: false };
+  try {
+    out.off = localStorage.getItem(VISIT_OFF_KEY) === "1";
+    if (out.off) { localStorage.removeItem(VISIT_KEY); return out; }
+    const now = Date.now(), rec = JSON.parse(localStorage.getItem(VISIT_KEY) || "null");
+    // First visit: nothing is new. A visit started more than 30 minutes after the last activity: what came
+    // after that activity is new. Otherwise the same visit goes on, with the same mark.
+    out.started = !!(rec && rec.last && now - rec.last > VISIT_GAP_MS);  // this load opens a new visit
+    if (rec && rec.last) out.prev = out.started ? rec.last : rec.prev || null;
+    localStorage.setItem(VISIT_KEY, JSON.stringify({ prev: out.prev, last: now }));
+    out.touched = now;
+  } catch (e) { /* storage blocked: no marks */ }
+  return out;
+})();
+// Activity keeps the visit open, written at most once a minute.
+function touchVisit() {
+  if (VISIT.off || Date.now() - VISIT.touched < 60e3) return;
+  VISIT.touched = Date.now();
+  try { localStorage.setItem(VISIT_KEY, JSON.stringify({ prev: VISIT.prev, last: VISIT.touched })); } catch (e) { /* blocked */ }
+}
+const isNewItem = (i) => VISIT.prev !== null && Date.parse(i.first_seen || i.published) > VISIT.prev;
+const isNewStory = (c) => c.items.some(isNewItem);
+const BASE_TITLE = document.title;
+let hiddenArrivals = 0;  // incidents arrived while the tab was in the background: shown in its title
+
 const FEED_SEEN = new Set();  // feed lines already shown: only new lines fade in
 
 const $ = (id) => document.getElementById(id);
@@ -452,6 +482,29 @@ function storyStarts(keep) {
 
 /* ---------------------------------------------------------------- render */
 
+// "yesterday 18:40", "18:40" today, "16 Dec" before.
+function visitLabel(t) {
+  const d = new Date(t), hm = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  if (dayKey(t) === dayKey(Date.now())) return hm;
+  if (dayKey(t) === dayKey(Date.now() - 86400e3)) return `yesterday ${hm}`;
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+}
+
+// The fourth pill: what came since the last visit, or that nothing did. Hidden on a first visit.
+function renderVisit() {
+  const pill = $("p-new");
+  if (VISIT.prev === null) { pill.hidden = true; return; }
+  const stories = clusters(ITEMS.filter((i) => i.swiss)).filter(isNewStory);
+  const inc = stories.filter((c) => c.latest.category === "incident").length;
+  const n = inc || stories.length;
+  const what = inc ? `incident${inc > 1 ? "s" : ""}` : `stor${n > 1 ? "ies" : "y"}`;
+  $("p-new-val").textContent = n ? `${n} ${what} since ${visitLabel(VISIT.prev)}` : `nothing since ${visitLabel(VISIT.prev)}`;
+  $("p-new-lamp").className = "st" + (inc ? " crit" : n ? " on" : "");
+  pill.classList.toggle("quiet", !n);
+  pill.dataset.go = inc ? "h-incidents" : "h-feed";
+  pill.hidden = false;
+}
+
 function renderStatus() {
   const lamp = $("p-status-lamp");
   if (!META.generated) {
@@ -513,6 +566,27 @@ function dayLabel(t, now = Date.now()) {
   return new Date(t).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
 }
 
+// A new story lights up once, when it first appears; a redraw (period switch, fonts loaded, live update)
+// continues the same animation instead of starting it again, and after it no longer glows.
+// A reload in the same visit keeps the "new" tags but does not light them up again (like the opening
+// animation, once per visit); a story that arrives while the page is open always lights up.
+const GLOW_MS = 2600, GLOWED = new Map();
+let GLOW_ON_LOAD = true, FIRST_RENDER_DONE = false;
+try { GLOW_ON_LOAD = VISIT.started || sessionStorage.getItem("scw-booted") !== "1"; } catch (e) { /* storage blocked */ }
+function glow(node, id) {
+  if (!GLOWED.has(id) && !GLOW_ON_LOAD && !FIRST_RENDER_DONE) GLOWED.set(id, 0);
+  const start = GLOWED.get(id) ?? (GLOWED.set(id, Date.now()), Date.now());
+  const elapsed = Date.now() - start;
+  if (elapsed >= GLOW_MS) return node;
+  node.classList.add("glow");
+  node.style.setProperty("--glow-delay", `${-elapsed}ms`);
+  return node;
+}
+
+function newPill() {
+  return el("span", { class: "new-pill", title: "new since your last visit", text: "new" });
+}
+
 function incidentLine(c, started) {
   const ordered = [c.latest, ...c.items.filter((i) => i !== c.latest)];
   const places = [...new Set(c.items.flatMap((i) => i.places || []))];
@@ -527,12 +601,14 @@ function incidentLine(c, started) {
   // The organisation hit, as written in a headline of the story (collector: ai_target), in bold first:
   // who was hit, readable whatever the headline's language.
   const org = [c.latest, ...c.items].map((i) => i.ai_target).find(Boolean);
-  const row = el("details", { class: "inc-row" + (recent ? " recent" : "") + (since ? " update" : "") },
+  const fresh = isNewStory(c);
+  const row = el("details", { class: "inc-row" + (recent ? " recent" : "") + (since ? " update" : "") + (fresh ? " fresh" : "") },
     el("summary", {},
       el("span", { class: "dot", "aria-hidden": "true" }),
       // The fact only (first reported on an earlier day), not a claim that the new article brings news.
-      el("span", { class: "t" }, since ? el("span", { class: "upd", text: `since ${since}` }) : null, link(c.latest.link, c.latest.title)),
+      el("span", { class: "t" }, fresh ? newPill() : null, since ? el("span", { class: "upd", text: `since ${since}` }) : null, link(c.latest.link, c.latest.title)),
       el("span", { class: "m" }, org ? el("strong", { class: "org", text: org }) : null, org ? ` ${rest}` : rest)));
+  if (fresh) glow(row, c.items[0].cluster);
   const ul = el("ul");
   for (const item of ordered) {
     ul.append(el("li", {}, link(item.link, item.title), " ",
@@ -933,15 +1009,18 @@ function renderFeed(period) {
     const others = [...c.sources].filter((s) => s !== item.source_name);
     const seen = FEED_SEEN.has(item.link);
     FEED_SEEN.add(item.link);
-    feed.append(el("li", seen ? { class: "old" } : {},
+    const fresh = isNewStory(c);
+    const li = el("li", { class: [seen ? "old" : "", fresh ? "fresh" : ""].join(" ").trim() || undefined },
       el("span", { class: `cat ${item.category}`, text: TAG_LABEL[item.category] || item.category }),
       el("div", {},
-        el("div", { class: "title" }, link(item.link, item.title)),
+        el("div", { class: "title" }, fresh ? newPill() : null, link(item.link, item.title)),
         el("div", { class: "info" },
           el("span", { class: "lang", text: (item.lang || "").toUpperCase() }),
           el("span", { text: item.source_name }),
           el("span", { text: ago(c.newest.published) }),
-          others.length ? el("span", { text: `also: ${others.join(", ")}` }) : null))));
+          others.length ? el("span", { text: `also: ${others.join(", ")}` }) : null)));
+    if (fresh) glow(li, `feed:${c.items[0].cluster}`);
+    feed.append(li);
   }
   const more = $("more");
   more.hidden = list.length <= state.shown;
@@ -1142,6 +1221,7 @@ function goTo(id, source) {
 /* ---------------------------------------------------------------- init */
 
 function bind() {
+  $("p-new").addEventListener("click", (e) => { e.preventDefault(); goTo(e.currentTarget.dataset.go || "h-incidents"); });
   document.querySelectorAll(".periods button").forEach((b) =>
     b.addEventListener("click", () => {
       state.days = Number(b.dataset.days); state.shown = PAGE;
@@ -1222,7 +1302,13 @@ async function applyUpdate() {
   for (const c of clusters(ITEMS.filter((i) => i.swiss))) {
     if (c.latest.category === "incident" && !before.has(c.items[0].cluster)) storyPlaces(c).forEach((n) => ARRIVED.add(n));
   }
+  if (document.hidden) {
+    hiddenArrivals += [...clusters(ITEMS.filter((i) => i.swiss))]
+      .filter((c) => c.latest.category === "incident" && !before.has(c.items[0].cluster)).length;
+    if (hiddenArrivals) document.title = `(${hiddenArrivals}) ${BASE_TITLE}`;
+  }
   renderStatus();
+  renderVisit();
   renderSources();
   renderRansomware();
   renderTicker();
@@ -1233,12 +1319,18 @@ function watchForUpdates() {
   for (const type of ["scroll", "pointerdown", "keydown"]) {
     window.addEventListener(type, () => {
       lastActivity = Date.now();
+      touchVisit();
       if (pendingMeta && window.scrollY < 200) applyUpdate();
     }, { passive: true });
   }
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) applyUpdate();
-    else checkForUpdate();
+    else {
+      // Back on the tab: the count in its title has done its job.
+      hiddenArrivals = 0; document.title = BASE_TITLE;
+      touchVisit();
+      checkForUpdate();
+    }
   });
   setInterval(() => (pendingMeta ? applyUpdate() : checkForUpdate()), CHECK_MS);
   // An update waiting for a quiet moment: retried as soon as the page has been left alone long enough.
@@ -1258,10 +1350,12 @@ async function init() {
   window.addEventListener("hashchange", () => selectPlace(placeFromHash(), true));
   if (!Array.isArray(ITEMS)) ITEMS = [];
   renderStatus();
+  renderVisit();
   renderSources();
   renderRansomware();
   renderTicker();
   render();
+  FIRST_RENDER_DONE = true;
   if (state.place) $("h-feed").scrollIntoView({ block: "start" });
   setInterval(renderStatus, 60e3);
   watchForUpdates();

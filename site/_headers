@@ -19,6 +19,9 @@
 /changelog.html
   Cache-Control: no-cache
 
+/about.js
+  Cache-Control: no-cache
+
 # app.js and style.css are only ever linked with a content hash (?v=..., added by the deploy step),
 # so a browser may keep each version for good: a new version has a new URL.
 /app.js
