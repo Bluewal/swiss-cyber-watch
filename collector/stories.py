@@ -244,7 +244,9 @@ def apply_follow_ups(items: list[dict], ambiguous: frozenset = frozenset()) -> N
     FOLLOW_UP_DAYS of it: "Abacus closes its investigation" weeks after the attack is a follow-up of the
     Abacus incident, not a new incident. Same organisation: the names (ai_target) match, or the AI model
     said so however they are written (ai_same: "les tl" / "Transports publics lausannois"). The keyword
-    grouping only joins articles 4 days apart. A story with a correction "separate" keeps apart."""
+    grouping only joins articles 4 days apart. An incident with no organisation joins an earlier one whose
+    organisation's whole name is in its headline ("Datendiebstahl bei Galaxus-Servicepartner"). A story with
+    a correction "separate" keeps apart."""
     stories = stories_by_cluster(items)
     cluster_of = {i["id"]: i["cluster"] for i in items}
     said = {cid: {cluster_of[i["ai_same"]] for i in story if i.get("ai_same") in cluster_of}
@@ -254,16 +256,22 @@ def apply_follow_ups(items: list[dict], ambiguous: frozenset = frozenset()) -> N
         if not any(i["swiss"] and i["category"] == "incident" for i in story) or any(i.get("separate") for i in story):
             continue
         keys = {k for k in (org_key(i["ai_target"]) for i in story if i.get("ai_target")) if k and not k <= ambiguous}
-        if keys or said[cid]:
-            incidents.append((min(i["published"] for i in story), cid, keys))
+        # No organisation from the AI model (an attack on "a Galaxus service partner", whose victim is not
+        # named): the words of its headlines, to find the name of an earlier incident's organisation in them.
+        words = frozenset().union(*(org_key(i["title"]) for i in story)) if not keys else frozenset()
+        if keys or said[cid] or words:
+            incidents.append((min(i["published"] for i in story), cid, keys, words))
     incidents.sort()
     root: dict[str, str] = {}
     window = dt.timedelta(days=FOLLOW_UP_DAYS)
-    for n, (start, cid, keys) in enumerate(incidents):
-        for earlier_start, earlier, earlier_keys in reversed(incidents[:n]):
+    for n, (start, cid, keys, words) in enumerate(incidents):
+        for earlier_start, earlier, earlier_keys, _ in reversed(incidents[:n]):
             if parse_iso(start) - parse_iso(earlier_start) > window:
                 break
-            if earlier in said[cid] or any(same_org(a, b) for a in keys for b in earlier_keys):
+            # The whole name of the earlier organisation in the headline (not a single rare word: "Server"
+            # once tied unrelated stories), for an incident whose organisation was not named.
+            named = bool(words) and any(k <= words for k in earlier_keys)
+            if earlier in said[cid] or named or any(same_org(a, b) for a in keys for b in earlier_keys):
                 root[cid] = root.get(earlier, earlier)
                 break
     for item in items:

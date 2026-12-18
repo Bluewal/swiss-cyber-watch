@@ -34,6 +34,7 @@
   <section class="panel">
     <h2>18 December 2026</h2>
     <ul class="steps changes">
+      <li><span class="tag warn">CHANGED</span> <strong>An incident with no organisation named joins the incident whose organisation is in its headline.</strong> Why: "data theft at a Galaxus service partner" was shown as a new incident beside the Galaxus one.</li>
       <li><span class="tag warn">CHANGED</span> <strong>An attack told as history is not an incident.</strong> Anniversaries, archive stories and looks back over past years are now labelled other. Why: an SRF archive story on a hack in 1985 was shown as a new incident.</li>
       <li><span class="tag warn">CHANGED</span> <strong>The organisation hit is the one attacked, not one that warns.</strong> The AI model is now told that an association, authority or company warning or commenting about an attack on another is never the organisation hit. Why: GastroSuisse, which only warned restaurants after the attack on the reservation system Aleno, was shown as a victim.</li>
       <li><span class="tag ok">NEW</span> <strong>Articles not about cyber are left out.</strong> The AI model can now answer that an article is off topic (a tennis portrait found by the word "vulnérabilité"); it is then not shown, and listed in <code>data/offtopic.json</code>, read in the weekly check. Why: a portrait of Stan Wawrinka was shown as a Swiss cyber story.</li>
