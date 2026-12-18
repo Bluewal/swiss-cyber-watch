@@ -90,6 +90,24 @@
   "places": []
  },
  {
+  "id": "0973a2f5b4f78486",
+  "title": "Cyberattacken verunsichern die Bevölkerung",
+  "link": "https://www.blick.ch/video/aktuell/cyberattacken-haeufen-sich-was-denken-schweizer-darueber/zbpbc12",
+  "source": "blick-de",
+  "source_name": "Blick",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-17T23:28:00Z",
+  "category": "other",
+  "swiss": true,
+  "ai_category": "other",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-18T05:48:03Z",
+  "cluster": "90cbc76e283f33e8",
+  "places": []
+ },
+ {
   "id": "d645492270fd17ee",
   "title": "La police genevoise sensibilise les seniors contre les cyberescroqueries",
   "link": "https://www.rts.ch/info/regions/geneve/2026/article/la-police-genevoise-sensibilise-les-seniors-contre-les-cyberescroqueries-29451771.html?rts_source=rss_t",

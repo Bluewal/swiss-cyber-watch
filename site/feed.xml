@@ -26,6 +26,15 @@
     <summary>Other · Blick · 3 articles</summary>
   </entry>
   <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:90cbc76e283f33e8</id>
+    <title>Cyberattacken verunsichern die Bevölkerung</title>
+    <link rel="alternate" href="https://www.blick.ch/video/aktuell/cyberattacken-haeufen-sich-was-denken-schweizer-darueber/zbpbc12"/>
+    <published>2026-12-17T23:28:00Z</published>
+    <updated>2026-12-17T23:28:00Z</updated>
+    <category term="other"/>
+    <summary>Other · Blick</summary>
+  </entry>
+  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:d645492270fd17ee</id>
     <title>La police genevoise sensibilise les seniors contre les cyberescroqueries</title>
     <link rel="alternate" href="https://www.rts.ch/info/regions/geneve/2026/article/la-police-genevoise-sensibilise-les-seniors-contre-les-cyberescroqueries-29451771.html?rts_source=rss_t"/>
@@ -447,14 +456,5 @@
     <updated>2026-12-11T00:00:00Z</updated>
     <category term="policy"/>
     <summary>Policy · Swiss Federal Administration</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:32abf5d39b92b8e1</id>
-    <title>Le secteur énergétique suisse crée un centre de cybersécurité</title>
-    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/E66TOLtw-BMI"/>
-    <published>2026-12-11T00:00:00Z</published>
-    <updated>2026-12-11T00:00:00Z</updated>
-    <category term="other"/>
-    <summary>Other · Swiss Federal Administration</summary>
   </entry>
 </feed>
