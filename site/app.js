@@ -981,15 +981,26 @@ function claimsInPeriod() {
 
 // The key figures as four tiles, each with its days drawn as small bars. Each tile leads to its panel.
 // Days before the collection started are drawn as dots, not as zero: no trend is shown that the data cannot give.
-function dayBars(values, color) {
+function dayBars(values, color, colors) {
   const W = 200, H = 30, n = values.length, gap = n > 40 ? 0.6 : 1.5, bw = W / n - gap;
   const max = Math.max(1, ...values.map((v) => v || 0));
   const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "none", "aria-hidden": "true" });
   values.forEach((v, k) => {
     const x = k * (W / n);
     if (v == null) root.append(svg("rect", { x, y: H - 1, width: bw, height: 1, class: "nodata" }));
-    else root.append(svg("rect", { x, y: H - Math.max(1.5, (v / max) * H), width: bw, height: Math.max(1.5, (v / max) * H), fill: color, class: v ? "on" : "zero" }));
+    else root.append(svg("rect", { x, y: H - Math.max(1.5, (v / max) * H), width: bw, height: Math.max(1.5, (v / max) * H), fill: (colors && colors[k]) || color, class: v ? "on" : "zero" }));
   });
+  return root;
+}
+
+// A share that moves within a narrow band: a line scaled to its own range, unusual days as red dots.
+function rangeLine(values, color, odd) {
+  const W = 200, H = 30, n = values.length, lo = Math.min(...values), hi = Math.max(...values), span = hi - lo || 1;
+  const pts = values.map((v, k) => [(k / Math.max(1, n - 1)) * W, H - 3 - ((v - lo) / span) * (H - 6)]);
+  const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "none", "aria-hidden": "true" });
+  root.append(svg("path", { d: pts.map((p, k) => `${k ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(""),
+    fill: "none", stroke: color, "stroke-width": 1.5, "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }));
+  pts.forEach((p, k) => { if (odd[k]) root.append(svg("rect", { x: p[0] - 2, y: p[1] - 2, width: 4, height: 4, fill: C.crit })); });
   return root;
 }
 
@@ -1007,14 +1018,10 @@ function renderBrief() {
   const F = figures() || {}, claims = claimsInPeriod(), partial = partialPeriod();
   const days = periodDays(), daily = new Map((STATS.daily || []).map((d) => [d.day, d]));
   const series = (get) => days.map((d) => (d.covered ? get(d.day) || 0 : null));
-  const official = new Map();
-  for (const i of inPeriod(ITEMS)) if (i.kind === "official") {
-    const d = i.published.slice(0, 10); official.set(d, (official.get(d) || 0) + 1);
-  }
   const swissArticles = inPeriod(ITEMS).filter((i) => i.swiss).length;
   const up = (META.sources || []).filter((x) => x.ok).length;
   const win = `${state.days}d${partial ? "*" : ""}`;
-  const tile = (id, cls, label, value, bars, sub, go, source) => {
+  const tile = (id, cls, label, value, bars, sub, go, source, full) => {
     let t = $(id);
     if (!t) {
       t = el("a", { id, class: `kpi ${cls}`, href: "#" },
@@ -1022,27 +1029,50 @@ function renderBrief() {
         el("b", { class: "num" }), el("div", { class: "spark" }), el("div", { class: "k-meta" }));
       t.addEventListener("click", (e) => { e.preventDefault(); goTo(go, source); });
     }
-    t.querySelector(".k-win").textContent = win;
+    // Ransomware and web attacks keep their own history: their period is complete whatever the collection start.
+    t.querySelector(".k-win").textContent = full ? `${state.days}d` : win;
     countUp(t.querySelector(".num"), value);
     t.querySelector(".spark").replaceChildren(bars);
     t.querySelector(".k-meta").textContent = sub;
     return t;
   };
+  // Incidents: the newest one's start, so the tile says how fresh the log is.
+  const starts = Object.values(F.incident_started || {}).sort();
+  const latest = starts.length ? `latest: ${ago(starts[starts.length - 1])}` : "none in the period";
   const tiles = [
     tile("k-inc", "crit", "incidents", F.incidents || 0, dayBars(series((d) => (daily.get(d) || {}).incident), C.crit),
-      "new, as reported in the press", "h-incidents"),
+      `new, in the press · ${latest}`, "h-incidents"),
   ];
+  const rwData = STATS.ransomware || {};
   if (claims != null) {
-    const rw = (STATS.ransomware || {}).daily90 || {};
+    const rw = rwData.daily90 || {};
+    // The most active group, where the collector gives it for the period (30 and 90 days): a group, never a victim.
+    const top = state.days === 30 ? rwData.top_group_30d : state.days === 90 ? (rwData.top_groups_90d || [])[0] : null;
     // Claims are known for 90 days whatever the collection start: ransomware.live keeps them.
     tiles.push(tile("k-rw", "warn", "ransomware", claims, dayBars(days.map((d) => rw[d.day] || 0), C.warn),
-      "leak-site claims, not confirmed", "h-rw"));
+      top ? `claims · most active: ${top.name} (${top.count})` : "leak-site claims, not confirmed", "h-rw", null, true));
+  }
+  // Web attacks (Cloudflare Radar): Switzerland's median rank among targeted countries over the period, and
+  // its daily share; a day over twice the 90-day median is unusual, in red (same rule as the Radar panel).
+  const rd = (RADAR && RADAR.daily) || {}, rdays = Object.keys(rd).sort();
+  if (rdays.length) {
+    const sorted = rdays.map((d) => rd[d].share).sort((a, b) => a - b), typical = sorted[Math.floor(sorted.length / 2)];
+    const last = rdays[rdays.length - 1], keys = [];
+    for (let k = state.days - 1; k >= 0; k--) keys.push(new Date(Date.parse(last) - k * 86400e3).toISOString().slice(0, 10));
+    const shares = keys.map((k) => (rd[k] ? rd[k].share : 0));
+    const odd = shares.map((v) => typical > 0 && v > 2 * typical);
+    const ranks = keys.map((k) => rd[k] && rd[k].rank).filter(Boolean).sort((a, b) => a - b);
+    const rank = ranks.length ? ranks[Math.floor(ranks.length / 2)] : null;
+    const n = odd.filter(Boolean).length;
+    const t = tile("k-web", "", "web attacks", 0, rangeLine(shares, C.blue, odd),
+      `typical rank worldwide · ${n ? `${n} unusual ${n > 1 ? "days" : "day"}` : "no unusual day"}`, "h-radar", null, true);
+    const num = t.querySelector(".num");
+    num.dataset.v = ""; num.textContent = rank ? ordinal(rank) : "100+";
+    tiles.push(t);
   }
   tiles.push(
-    tile("k-off", "", "federal", F.official || 0, dayBars(series((d) => official.get(d)), C.blue),
-      "publications of the federal administration", "h-feed", "admin-ch"),
     tile("k-sto", "dim", "stories", F.stories || 0, dayBars(series((d) => { const x = daily.get(d); return x ? x.incident + x.other : 0; }), "#8FA3C7"),
-      `from ${swissArticles} articles · ${up} sources`, "h-feed"));
+      `from ${swissArticles} articles · ${up} sources`, "h-daily"));
   $("brief").replaceChildren(...tiles);
 }
 
