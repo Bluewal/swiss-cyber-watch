@@ -622,10 +622,13 @@ function barChart(container, series, opts) {
   const total = series.map((s) => s.values.reduce((a, v) => a + v.value, 0));
   // Counts: whole steps, at least 4. Shares (opts.unit): a round step such as 0.25 or 0.5.
   const step = opts.unit ? niceStep(Math.max(...total, 1e-6) / 4) : Math.ceil(Math.max(4, ...total) / 4);
-  const nice = step * 4;
+  // Shares: only as many gridlines as the highest value needs (1.28 % stops at 1.5 %, not 2 %), so the
+  // line fills the chart. Counts keep four steps.
+  const ticks = opts.unit ? Math.max(2, Math.ceil(Math.max(...total, 1e-6) / step - 1e-9)) : 4;
+  const nice = step * ticks;
   const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H });
-  for (let i = 0; i <= 4; i++) {
-    const y = padT + (H - padT - padB) * (1 - i / 4);
+  for (let i = 0; i <= ticks; i++) {
+    const y = padT + (H - padT - padB) * (1 - i / ticks);
     root.append(svg("line", { x1: padL, x2: W, y1: y, y2: y, class: "gridline" }));
     const t = svg("text", { x: padL - 6, y: y + 3, "text-anchor": "end", class: "axis" });
     t.textContent = opts.unit ? `${+(step * i).toFixed(2)}${opts.unit}` : String(step * i);
@@ -689,15 +692,42 @@ function barChart(container, series, opts) {
     const d = points.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join("");
     root.append(svg("path", { d: `${d}L${points[points.length - 1].x.toFixed(1)},${H - padB}L${points[0].x.toFixed(1)},${H - padB}Z`, class: "area" }));
     root.append(svg("path", { d, class: "line", pathLength: "1" }));
-    points.forEach((p, i) => {
-      // Marked: the unusual days (their own colour) and the last day.
-      if (p.v.color === C.blue && i !== points.length - 1) return;
-      const dot = svg("circle", { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: p.v.color === C.blue ? 3 : 4, fill: p.v.color, class: "dot" });
+    // Unusual days in their own colour: a run of them as a stretch of red line, a lone one as a dot.
+    // (One dot per day made a cluster of touching dots on 90 days.) The last day keeps its dot.
+    const mark = (p, r) => {
+      const dot = svg("circle", { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r, fill: p.v.color, class: "dot" });
       const tip = svg("title");
       tip.textContent = p.v.tip;
       dot.append(tip);
       root.append(dot);
-    });
+    };
+    let run = [];
+    const flush = () => {
+      if (run.length) {
+        // A soft band behind the unusual days, with their dates on top: reads as a marked period.
+        const x0 = run[0].x - slot / 2, x1 = run[run.length - 1].x + slot / 2;
+        root.insertBefore(svg("rect", { x: x0, y: padT, width: x1 - x0, height: H - padT - padB, class: "odd-band" }), root.firstChild.nextSibling);
+        const a = run[0].v.day, b = run[run.length - 1].v.day;
+        const t = svg("text", { x: (x0 + x1) / 2, y: Math.max(padT + 10, Math.min(...run.map((p) => p.y)) - 10), "text-anchor": "middle", class: "odd-label" });
+        // "10–14 Nov" within a month, "28 Nov – 2 Dec" across two.
+        const sameMonth = a.slice(0, 7) === b.slice(0, 7);
+        t.textContent = a === b ? shortDate(a) : sameMonth ? `${Number(a.slice(8))}–${shortDate(b)}` : `${shortDate(a)} – ${shortDate(b)}`;
+        root.append(t);
+      }
+      if (run.length === 1) mark(run[0], 3.5);
+      else if (run.length > 1) {
+        const seg = svg("path", { d: run.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(""), class: "line odd", stroke: run[0].v.color, pathLength: "1" });
+        const tip = svg("title");
+        tip.textContent = run.map((p) => p.v.tip).join("\n");
+        seg.append(tip);
+        root.append(seg);
+      }
+      run = [];
+    };
+    points.forEach((p) => { if (p.v.color !== C.blue) run.push(p); else flush(); });
+    flush();
+    const lastP = points[points.length - 1];
+    if (lastP.v.color === C.blue) mark(lastP, 3);
   }
   overlay.forEach((n) => root.append(n));
   if (opts.onPick) {
@@ -752,7 +782,7 @@ function renderRadar() {
       key, label: shortDate(key), short: shortDate(key),
       pickLabel: (row ? `${shortDate(key)}: ${row.rank ? `rank ${row.rank}` : "not in the top 100"} · ${share.toFixed(2)} %`
                       + (unusual(share) ? " · unusual" : "") : `${shortDate(key)}: no data`) + " · click to see the news around this day",
-      values: [{ key: "share", value: share, color: unusual(share) ? C.crit : C.blue,
+      values: [{ key: "share", day: key, value: share, color: unusual(share) ? C.crit : C.blue,
         tip: row ? `${shortDate(key)}: ${row.rank ? `rank ${row.rank}` : "not in the top 100"} · ${share.toFixed(2)} % of mitigated web attacks`
                    + (unusual(share) ? ` · unusual (over twice the typical ${typical.toFixed(2)} %)` : "")
                  : `${shortDate(key)}: no data` }],
@@ -979,35 +1009,115 @@ function claimsInPeriod() {
   return Object.entries(rw.daily90 || {}).filter(([d]) => d > since).reduce((n, [, c]) => n + c, 0);
 }
 
-// The key figures as one sentence. Each figure leads to its panel; the federal publications open the
-// feed on them. The figures are the collector's (stats.json, periods); the claims, ransomware.live's.
+// The key figures as four tiles, each with its days drawn as small bars. Each tile leads to its panel.
+// Days before the collection started are drawn as dots, not as zero: no trend is shown that the data cannot give.
+function dayBars(values, color, colors, dim) {
+  const W = 200, H = 30, n = values.length, gap = n > 40 ? 0.6 : 1.5, bw = W / n - gap;
+  const max = Math.max(1, ...values.map((v) => v || 0));
+  const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "none", "aria-hidden": "true",
+    "data-sum": values.reduce((a, v) => a + (v || 0), 0) });  // checked by the tests: the bars add up to the figure
+  values.forEach((v, k) => {
+    const x = k * (W / n);
+    if (dim && dim[k] && !v) root.append(svg("rect", { x, y: H - 1, width: bw, height: 1, class: "nodata" }));
+    else root.append(svg("rect", { x, y: H - Math.max(1.5, (v / max) * H), width: bw, height: Math.max(1.5, (v / max) * H),
+      fill: (colors && colors[k]) || color, class: `${v ? "on" : "zero"}${dim && dim[k] ? " early" : ""}` }));
+  });
+  return root;
+}
+
+// A share that moves within a narrow band: a line scaled to its own range, unusual days as red dots.
+function rangeLine(values, color, odd) {
+  const W = 200, H = 30, n = values.length, lo = Math.min(...values), hi = Math.max(...values), span = hi - lo || 1;
+  const pts = values.map((v, k) => [(k / Math.max(1, n - 1)) * W, H - 3 - ((v - lo) / span) * (H - 6)]);
+  const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "none", "aria-hidden": "true" });
+  root.append(svg("path", { d: pts.map((p, k) => `${k ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(""),
+    fill: "none", stroke: color, "stroke-width": 1.5, "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }));
+  pts.forEach((p, k) => { if (odd[k]) root.append(svg("rect", { x: p[0] - 2, y: p[1] - 2, width: 4, height: 4, fill: C.crit })); });
+  return root;
+}
+
+// The days of the period, oldest first, as "YYYY-MM-DD" (UTC, like the collector): from the day the
+// period starts (a rolling window, so that first day is partly in it) to the day of the data.
+// `covered`: the collection ran that day; earlier days hold only what the feeds still listed.
+function periodDays() {
+  const end = dataTime(), since = end - state.days * 86400e3, start = coverageStart(), out = [];
+  const startDay = start === null ? "" : new Date(start).toISOString().slice(0, 10);
+  for (let t = Date.parse(new Date(since).toISOString().slice(0, 10)); t <= end; t += 86400e3) {
+    const day = new Date(t).toISOString().slice(0, 10);
+    out.push({ day, covered: day >= startDay });
+  }
+  return out;
+}
+
 function renderBrief() {
   const F = figures() || {}, claims = claimsInPeriod(), partial = partialPeriod();
-  const fig = (id, value, one, many, cls) => {
-    let a = $(id);
-    if (!a) {
-      a = el("a", { id, class: cls, href: "#" }, el("b", { class: "n" }), el("span", { class: "w" }));
-      a.addEventListener("click", (e) => { e.preventDefault(); goTo(a.dataset.go, a.dataset.source); });
-    }
-    countUp(a.querySelector(".n"), value);
-    a.querySelector(".w").textContent = ` ${value === 1 ? one : many}`;
-    return a;
+  // Every tile's bars add up to its figure: the bars are counted from the same data, by day.
+  const days = periodDays(), dim = days.map((d) => !d.covered);
+  const since = dataTime() - state.days * 86400e3;
+  const byDay = (times) => {
+    const m = new Map();
+    for (const t of times) if (Date.parse(t) >= since) { const d = new Date(t).toISOString().slice(0, 10); m.set(d, (m.get(d) || 0) + 1); }
+    return days.map((d) => m.get(d.day) || 0);
   };
-  const inc = fig("b-inc", F.incidents || 0, "new incident", "new incidents", "b-inc");
-  inc.dataset.go = "h-incidents";
-  // The joining words are spans: on a phone the sentence becomes three figures side by side (style.css).
-  const sep = () => el("span", { class: "sep", text: " · " });
-  const parts = [el("span", { class: "b-when", text: `Last ${state.days} days${partial ? "*" : ""}` }), sep(), inc,
-    el("span", { class: "ctx", text: " reported in Switzerland" })];
+  const swissArticles = inPeriod(ITEMS).filter((i) => i.swiss);
+  const up = (META.sources || []).filter((x) => x.ok).length;
+  const win = `${state.days}d${partial ? "*" : ""}`;
+  const tile = (id, cls, label, value, bars, sub, go, source, full) => {
+    let t = $(id);
+    if (!t) {
+      t = el("a", { id, class: `kpi ${cls}`, href: "#" },
+        el("div", { class: "k-top" }, el("span", { class: "k-lbl", text: label }), el("span", { class: "k-win" })),
+        el("b", { class: "num" }), el("div", { class: "spark" }), el("div", { class: "k-meta" }));
+      t.addEventListener("click", (e) => { e.preventDefault(); goTo(go, source); });
+    }
+    // Ransomware and web attacks keep their own history: their period is complete whatever the collection start.
+    t.querySelector(".k-win").textContent = full ? `${state.days}d` : win;
+    countUp(t.querySelector(".num"), value);
+    t.querySelector(".spark").replaceChildren(bars);
+    t.querySelector(".k-meta").textContent = sub;
+    return t;
+  };
+  // Incidents: the newest one's start, so the tile says how fresh the log is.
+  const starts = Object.values(F.incident_started || {}).sort();
+  const latest = starts.length ? `latest: ${ago(starts[starts.length - 1])}` : "none in the period";
+  const tiles = [
+    tile("k-inc", "crit", "incidents", F.incidents || 0, dayBars(byDay(Object.values(F.incident_started || {})), C.crit, null, dim),
+      `new, in the press · ${latest}`, "h-incidents"),
+  ];
+  const rwData = STATS.ransomware || {};
   if (claims != null) {
-    const rw = fig("b-rw", claims, "ransomware claim", "ransomware claims", "b-rw");
-    rw.dataset.go = "h-rw";
-    parts.push(sep(), rw);
+    const rw = rwData.daily90 || {};
+    // The most active group, where the collector gives it for the period (30 and 90 days): a group, never a victim.
+    const top = state.days === 30 ? rwData.top_group_30d : state.days === 90 ? (rwData.top_groups_90d || [])[0] : null;
+    // Claims are known for 90 days whatever the collection start: ransomware.live keeps them.
+    const sinceDay = new Date(since).toISOString().slice(0, 10);
+    tiles.push(tile("k-rw", "warn", "ransomware", claims, dayBars(days.map((d) => (d.day > sinceDay ? rw[d.day] || 0 : 0)), C.warn),
+      top ? `claims · most active: ${top.name} (${top.count})` : "leak-site claims, not confirmed", "h-rw", null, true));
   }
-  const off = fig("b-off", F.official || 0, "federal publication", "federal publications", "b-off");
-  off.dataset.go = "h-feed"; off.dataset.source = "admin-ch";
-  parts.push(sep(), off);
-  $("brief").replaceChildren(...parts);
+  // Web attacks (Cloudflare Radar): Switzerland's median rank among targeted countries over the period, and
+  // its daily share; a day over twice the 90-day median is unusual, in red (same rule as the Radar panel).
+  const rd = (RADAR && RADAR.daily) || {}, rdays = Object.keys(rd).sort();
+  if (rdays.length) {
+    const sorted = rdays.map((d) => rd[d].share).sort((a, b) => a - b), typical = sorted[Math.floor(sorted.length / 2)];
+    const last = rdays[rdays.length - 1], keys = [];
+    for (let k = state.days - 1; k >= 0; k--) keys.push(new Date(Date.parse(last) - k * 86400e3).toISOString().slice(0, 10));
+    const shares = keys.map((k) => (rd[k] ? rd[k].share : 0));
+    const odd = shares.map((v) => typical > 0 && v > 2 * typical);
+    const ranks = keys.map((k) => rd[k] && rd[k].rank).filter(Boolean).sort((a, b) => a - b);
+    const rank = ranks.length ? ranks[Math.floor(ranks.length / 2)] : null;
+    const n = odd.filter(Boolean).length;
+    const t = tile("k-web", "", "web attacks", 0, rangeLine(shares, C.blue, odd),
+      `typical rank worldwide · ${n ? `${n} unusual ${n > 1 ? "days" : "day"}` : "no unusual day"}`, "h-radar", null, true);
+    const num = t.querySelector(".num");
+    num.dataset.v = ""; num.textContent = rank ? ordinal(rank) : "100+";
+    tiles.push(t);
+  }
+  tiles.push(
+    // Stories: the bars are the Swiss articles per day (their sum is the "from N articles"), since a story
+    // spans several days and has no single day to be counted on.
+    tile("k-sto", "dim", "stories", F.stories || 0, dayBars(byDay(swissArticles.map((i) => i.published)), "#8FA3C7", null, dim),
+      `from ${swissArticles.length} articles (bars) · ${up} sources`, "h-daily"));
+  $("brief").replaceChildren(...tiles);
 }
 
 // Scroll to a panel; with a source, open the feed on it first.

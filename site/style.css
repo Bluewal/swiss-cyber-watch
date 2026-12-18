@@ -446,6 +446,10 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
 /* Web attacks: a line (the share moves little; bars made a flat wall). */
 .chart path.line { fill: none; stroke: var(--blue); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; animation: draw 1s cubic-bezier(.2, .8, .2, 1) both; }
 .chart path.area { fill: rgba(90, 162, 255, .12); animation: pointin .8s ease-out both; }
+.chart path.line.odd { stroke: var(--crit); stroke-width: 2.5; }
+.chart rect.odd-band { fill: var(--crit); opacity: .08; }
+.chart text.odd-label { fill: var(--crit); font-size: 10.5px; opacity: .9; }
+.seg-inline { display: inline-block; width: 14px; height: 3px; border-radius: 2px; background: var(--crit); vertical-align: middle; margin: 0 5px 0 2px; }
 .chart circle.dot { stroke: var(--bg-elevated); stroke-width: 1.5; }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .calm .chart path.line, .calm .chart path.area { animation: none; }
@@ -494,3 +498,33 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
   .inc-row .t { font-size: 16px; }
 }
 @media (max-width: 600px) { .console-top { display: none; } .coverage-note { font-size: 10.5px; } }
+
+/* Prototype: key figures as instrument tiles. */
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 10px 0 8px; }
+.kpi { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px 14px; background: var(--bg-elevated); color: inherit; text-decoration: none; transition: border-color .2s, transform .2s; }
+.kpi:hover { border-color: var(--border-bright); transform: translateY(-2px); }
+.kpi:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.k-top { display: flex; justify-content: space-between; align-items: baseline; }
+.k-lbl { color: var(--blue); font-weight: 700; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.kpi.crit .k-lbl, .kpi.crit .num { color: var(--crit); }
+.kpi.warn .k-lbl, .kpi.warn .num { color: var(--warn); }
+.kpi .num { color: var(--blue); }
+.kpi.dim .k-lbl { color: var(--fg-dim); }
+.kpi.dim .num { color: var(--fg-strong); }
+.k-win { font-size: 10.5px; color: var(--fg-dim); border: 1px solid var(--border); border-radius: 4px; padding: 0 6px; }
+.kpi .num { font-family: var(--display); font-size: 2.4rem; line-height: 1; letter-spacing: -.02em; margin: 12px 0 10px; font-variant-numeric: tabular-nums; }
+.spark { height: 30px; margin-bottom: 10px; }
+.spark svg { width: 100%; height: 100%; display: block; }
+.spark rect.on { opacity: .85; }
+.spark rect.zero { opacity: .25; }
+.spark rect.nodata { fill: var(--fg-dim); opacity: .35; }
+.spark rect.early { opacity: .4; }  /* before the collection started: real, but incomplete */
+.k-meta { color: var(--fg-dim); font-size: 11.5px; line-height: 1.35; margin-top: auto; }
+@media (max-width: 1000px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .kpis { gap: 10px; }
+  .kpi { padding: 12px 13px 11px; }
+  .kpi .num { font-size: 1.9rem; margin: 8px 0 8px; }
+  .spark { height: 22px; margin-bottom: 7px; }
+  .k-meta { font-size: 11px; }
+}
