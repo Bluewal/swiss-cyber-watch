@@ -1,5 +1,47 @@
 [
  {
+  "id": "a80ca53622cd9771",
+  "title": "Cyberattaque: Galaxus victime de chantage par des pirates informatiques",
+  "link": "https://www.lenouvelliste.ch/suisse/cyberattaque-galaxus-victime-de-chantage-par-des-pirates-informatiques-1526132",
+  "source": "lenouvelliste",
+  "source_name": "Le Nouvelliste",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-18T14:08:23Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Zürich",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Galaxus",
+  "ai_same": "e2ebf095b8517e2f",
+  "first_seen": "2026-12-18T14:18:00Z",
+  "cluster": "2709bbc9814dc983",
+  "places": [
+   "Zurich"
+  ]
+ },
+ {
+  "id": "df7787f8bc534db1",
+  "title": "Comment se protéger des cyberattaques?",
+  "link": "https://www.lenouvelliste.ch/suisse/comment-se-proteger-des-cyberattaques-1526133",
+  "source": "lenouvelliste",
+  "source_name": "Le Nouvelliste",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-18T14:04:00Z",
+  "category": "advisory",
+  "swiss": true,
+  "ai_category": "advisory",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-18T14:18:00Z",
+  "cluster": "df7787f8bc534db1",
+  "places": []
+ },
+ {
   "id": "bbcf9d1d0a189cab",
   "title": "Vaud présente son plan contre les cyberattaques",
   "link": "https://www.letemps.ch/cyber/cybersecurite/vaud-presente-son-plan-contre-les-cyberattaques",
@@ -17,6 +59,30 @@
   "cluster": "db8c6947615798e7",
   "places": [
    "Lausanne"
+  ]
+ },
+ {
+  "id": "72eec9b484409cd6",
+  "title": "Galaxus ciblé par des hackers qui réclament une rançon",
+  "link": "https://www.blick.ch/fr/suisse/galaxus-donnees-volees-les-hackers-reclament-une-rancon/gspm844",
+  "source": "blick-fr",
+  "source_name": "Blick Romandie",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-18T13:36:51Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Zürich",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Galaxus",
+  "ai_same": "e2ebf095b8517e2f",
+  "first_seen": "2026-12-18T14:18:00Z",
+  "cluster": "2709bbc9814dc983",
+  "places": [
+   "Zurich"
   ]
  },
  {
@@ -353,6 +419,24 @@
    "Geneva"
   ],
   "place_seat": true
+ },
+ {
+  "id": "77371e3007f31ffb",
+  "title": "Phishing-Kit nimmt Microsoft-365-Konten ins Visier",
+  "link": "https://www.itmagazine.ch/artikel/88749/Phishing-Kit_nimmt_Microsoft-365-Konten_ins_Visier.html",
+  "source": "itmagazine",
+  "source_name": "Swiss IT Magazine",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-18T08:44:48Z",
+  "category": "advisory",
+  "swiss": false,
+  "ai_category": "advisory",
+  "ai_swiss": "no",
+  "ai_place": "",
+  "first_seen": "2026-12-18T14:18:00Z",
+  "cluster": "77371e3007f31ffb",
+  "places": []
  },
  {
   "id": "4ebf976cb97b7bb5",

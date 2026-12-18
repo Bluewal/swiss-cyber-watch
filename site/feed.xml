@@ -5,8 +5,26 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-18T13:45:20Z</updated>
+  <updated>2026-12-18T14:08:23Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:2709bbc9814dc983</id>
+    <title>Cyberattaque: Galaxus victime de chantage par des pirates informatiques</title>
+    <link rel="alternate" href="https://www.lenouvelliste.ch/suisse/cyberattaque-galaxus-victime-de-chantage-par-des-pirates-informatiques-1526132"/>
+    <published>2026-12-17T18:59:43Z</published>
+    <updated>2026-12-18T14:08:23Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Le Nouvelliste, Blick Romandie, LFM, Swisscybersecurity.net, Inside IT, Netzwoche, SRF News, Swiss IT Magazine, 20 minutes, Blick · 12 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:df7787f8bc534db1</id>
+    <title>Comment se protéger des cyberattaques?</title>
+    <link rel="alternate" href="https://www.lenouvelliste.ch/suisse/comment-se-proteger-des-cyberattaques-1526133"/>
+    <published>2026-12-18T14:04:00Z</published>
+    <updated>2026-12-18T14:04:00Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · Le Nouvelliste</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:db8c6947615798e7</id>
     <title>Vaud présente son plan contre les cyberattaques</title>
@@ -15,15 +33,6 @@
     <updated>2026-12-18T13:45:20Z</updated>
     <category term="policy"/>
     <summary>Policy · Le Temps (Cyber), LFM · 2 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:2709bbc9814dc983</id>
-    <title>Galaxus victime de chantage par des cybercriminels</title>
-    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/galaxus-victime-de-chantage-par-des-cybercriminels/"/>
-    <published>2026-12-17T18:59:43Z</published>
-    <updated>2026-12-18T13:36:12Z</updated>
-    <category term="incident"/>
-    <summary>Incident · LFM, Swisscybersecurity.net, Inside IT, Netzwoche, SRF News, Swiss IT Magazine, 20 minutes, Blick · 10 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:eddb96bcadf0c8c0</id>
@@ -447,14 +456,5 @@
     <updated>2026-12-11T16:29:21Z</updated>
     <category term="incident"/>
     <summary>Incident · Swisscybersecurity.net, Netzwoche, LFM, Inside IT · 4 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:c25c3394778a51ae</id>
-    <title>En bref: Nestlé, Bedag, Helsana, Manor… la Suisse face à une déferlante de cyberincidents</title>
-    <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-11/en-bref-nestle-bedag-helsana-manor-la-suisse-face-a-une-deferlante-de"/>
-    <published>2026-12-11T15:38:31Z</published>
-    <updated>2026-12-11T15:38:31Z</updated>
-    <category term="other"/>
-    <summary>Other · ICTjournal (news)</summary>
   </entry>
 </feed>
