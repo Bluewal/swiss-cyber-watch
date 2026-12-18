@@ -837,10 +837,14 @@ function renderDaily(period) {
   const startDay = start === null ? "" : new Date(start).toISOString().slice(0, 10);
   const series = [];
   let partial = 0;
-  for (let end = 0; end < state.days; end += span) {  // offsets in days back from today, newest block first
-    const first = Math.min(state.days - 1, end + span - 1);  // the oldest block may be shorter
+  // The period is a rolling window (like the figures): it reaches into the day it starts, so that day
+  // has its bar too, or the chart would miss the stories begun early in the window.
+  const now = dataTime(), dayMs = (t) => Date.parse(new Date(t).toISOString().slice(0, 10));
+  const nDays = Math.round((dayMs(now) - dayMs(since)) / 86400e3) + 1;
+  for (let end = 0; end < nDays; end += span) {  // offsets in days back from the data's day, newest block first
+    const first = Math.min(nDays - 1, end + span - 1);  // the oldest block may be shorter
     const days = [];
-    for (let i = first; i >= end; i--) days.push(new Date(Date.now() - i * 86400e3).toISOString().slice(0, 10));
+    for (let i = first; i >= end; i--) days.push(new Date(now - i * 86400e3).toISOString().slice(0, 10));
     const row = { incident: 0, other: 0 };
     for (const key of days) { const r = byDay.get(key); if (r) { row.incident += r.incident; row.other += r.other; } }
     const from = days[0], to = days[days.length - 1];
