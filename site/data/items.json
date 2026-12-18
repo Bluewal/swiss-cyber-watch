@@ -1,5 +1,25 @@
 [
  {
+  "id": "484e755e632afb03",
+  "title": "Cyberattaques peu avant Noël: «Le timing est calculé»",
+  "link": "https://www.20min.ch/fr/story/cybersecurite-cyberattaques-peu-avant-noel-le-timing-est-calcule-103687948",
+  "source": "20min-fr",
+  "source_name": "20 minutes",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-18T20:25:10Z",
+  "category": "other",
+  "swiss": false,
+  "ai_category": "other",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "no",
+  "ai_place": "",
+  "first_seen": "2026-12-18T20:47:54Z",
+  "cluster": "484e755e632afb03",
+  "places": []
+ },
+ {
   "id": "1e657bd7a23353be",
   "title": "L'université de Bâle victime d'une cyberattaque",
   "link": "https://www.blick.ch/fr/suisse/universite-de-bale-54000-enregistrements-derobes/1jcmdlk",
