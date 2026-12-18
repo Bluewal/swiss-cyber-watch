@@ -535,3 +535,7 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
 .chip:active, .place-btn:active, .more:active { transform: scale(.96); }
 .periods button:active { transform: translateY(1px); }
 .kpi:active { transform: translateY(0) scale(.985); transition-duration: .08s; }
+/* Line breaks: headings balanced, text with no lone word on its last line. Browsers that do not know
+   text-wrap ignore it; it never changes widths or positions, only where a line breaks. */
+h1, h2, h3 { text-wrap: balance; }
+p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
