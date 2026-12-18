@@ -920,6 +920,11 @@ class AITests(unittest.TestCase):
         on = collect.ai.unified_prompt(victim=True)
         self.assertIn("the target is a person." + collect.ai.VICTIM_TEXT, on)
 
+    def test_history_rule_off_leaves_the_question_unchanged(self):
+        both_off = dict(offtopic=False, victim=False)
+        self.assertEqual(collect.ai.unified_prompt(history=False, **both_off), collect.ai.UNIFIED_PROMPT)
+        self.assertIn(collect.ai.HISTORY_TEXT, collect.ai.unified_prompt(history=True))
+
     def test_offtopic_articles_are_dropped_and_never_asked_again(self):
         def fetcher(url):
             if "inside-it" in url:

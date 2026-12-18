@@ -13,6 +13,13 @@ on:
       models:
         description: Workers AI models, comma-separated (reference, unified and hq tests; empty = the collector's main and fallback models)
         default: ""
+      history:
+        description: "Reference test: ask with the history rule (an attack told as history is not an incident)"
+        type: boolean
+        default: false
+      repeats:
+        description: "Reference test: runs per model (a run varies by 2 to 3 points: 3 to compare)"
+        default: "1"
       victim:
         description: "Reference and unified tests: ask with the rule on who the organisation is (the one attacked, not one that warns)"
         type: boolean
@@ -28,7 +35,7 @@ permissions:
 jobs:
   eval:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     environment: cloudflare
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -40,6 +47,8 @@ jobs:
           MODELS: ${{ inputs.models }}
           OFFTOPIC: ${{ inputs.offtopic }}
           VICTIM: ${{ inputs.victim }}
+          HISTORY: ${{ inputs.history }}
+          REPEATS: ${{ inputs.repeats }}
           TEST: ${{ inputs.test }}
           REPORT_MD: ${{ runner.temp }}/report.md
           REPORT_JSON: ${{ runner.temp }}/answers.json
