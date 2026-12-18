@@ -142,6 +142,20 @@ class ClusterTests(unittest.TestCase):
         self.assertEqual(clusters[1], clusters[2], "same organisation, same story")
         self.assertEqual(len({clusters[0], clusters[1], clusters[3]}), 3)
 
+    def test_incident_without_organisation_joins_the_one_named_in_its_headline(self):
+        # Seen 18.12.2026: "Erneuter Datendiebstahl bei Galaxus-Servicepartner" (victim not named: no
+        # organisation) became a new incident beside the Galaxus one.
+        items = [{"id": "g1", "title": "Hacker melden Mega-Angriff auf Galaxus", "published": "2026-12-17T18:59:00Z",
+                  "category": "incident", "swiss": True, "ai_target": "Galaxus"},
+                 {"id": "g2", "title": "Cyberangriffe und Datenlecks – Erneuter Datendiebstahl bei Galaxus-Servicepartner",
+                  "published": "2026-12-18T08:31:00Z", "category": "incident", "swiss": True, "ai_target": ""},
+                 {"id": "g3", "title": "Cyberangriff auf Server einer Gemeinde", "published": "2026-12-18T09:00:00Z",
+                  "category": "incident", "swiss": True, "ai_target": ""}]
+        collect.assign_clusters(items)
+        collect.apply_follow_ups(items)
+        self.assertEqual(items[0]["cluster"], items[1]["cluster"])
+        self.assertNotEqual(items[0]["cluster"], items[2]["cluster"], "no name of an earlier organisation")
+
     def test_separate_keeps_an_article_out_of_every_grouping(self):
         # Seen 18.12.2026: the SRF kicker "Anstieg wegen KI-Agenten –" tied a Galaxus article to another story
         # by its headline; "separate" only undid the former AI grouping, not the headline one.
