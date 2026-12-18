@@ -90,7 +90,7 @@ OFFTOPIC = True  # on since 18.12.2026: reference test, DeepSeek 87/102, no cybe
 # VICTIM = True adds to the org line who the organisation is: the one attacked, not one that warns or
 # comments (tio.ch, 18.12.2026: "presa di mira anche GastroSuisse" about the Aleno attack, GastroSuisse only
 # warning). Off, the question is unchanged; the manual tests ask it on (ai-eval.yml, victim) first.
-VICTIM = False
+VICTIM = True  # on since 18.12.2026: shadow test unchanged (organisations, categories), reference 91/102
 VICTIM_TEXT = (" The organisation is the one actually attacked or breached: an association, authority or company that"
                " warns, advises, comments or reports about an attack on another one is never it, even when the headline"
                " says it is targeted too; when the teaser shows this, give the one attacked if it is named, else null.")
