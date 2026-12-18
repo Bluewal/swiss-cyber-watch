@@ -5,8 +5,35 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-18T11:06:20Z</updated>
+  <updated>2026-12-18T12:05:21Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:7d7f6cb8dc51ce91</id>
+    <title>Die grosse Hacker-Übersicht für die Schweiz</title>
+    <link rel="alternate" href="https://www.blick.ch/wirtschaft/hacker-angriffe-grosse-uebersicht-fuer-die-schweiz/mwqgl64"/>
+    <published>2026-12-18T12:05:21Z</published>
+    <updated>2026-12-18T12:05:21Z</updated>
+    <category term="other"/>
+    <summary>Other · Blick</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:db8c6947615798e7</id>
+    <title>Vaud présente son plan contre les cyberattaques</title>
+    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/romandie/vaud/lausanne/vaud-presente-son-plan-contre-les-cyberattaques/"/>
+    <published>2026-12-18T12:03:40Z</published>
+    <updated>2026-12-18T12:03:40Z</updated>
+    <category term="policy"/>
+    <summary>Policy · LFM</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:2709bbc9814dc983</id>
+    <title>Digitec Galaxus victime d'une vaste cyberattaque</title>
+    <link rel="alternate" href="https://www.20min.ch/fr/story/une-semaine-avant-noel-digitec-galaxus-victime-d-une-vaste-cyberattaque-103687522"/>
+    <published>2026-12-17T18:59:43Z</published>
+    <updated>2026-12-18T11:38:49Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swisscybersecurity.net, Inside IT, Netzwoche, SRF News, Swiss IT Magazine, 20 minutes, Blick · 8 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:ac773ae2a7afd92c</id>
     <title>Datensicherheit 1985 – Vier Einsen genügten: Als Hacker die Schweiz knackten</title>
@@ -42,15 +69,6 @@
     <updated>2026-12-18T10:42:43Z</updated>
     <category term="incident"/>
     <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT, ICTjournal (news), LFM, Blick Romandie · 6 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:2709bbc9814dc983</id>
-    <title>Digitec Galaxus victime d'une vaste cyberattaque</title>
-    <link rel="alternate" href="https://www.20min.ch/fr/story/une-semaine-avant-noel-digitec-galaxus-victime-d-une-vaste-cyberattaque-103687522"/>
-    <published>2026-12-17T18:59:43Z</published>
-    <updated>2026-12-18T10:40:20Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Inside IT, SRF News, Swiss IT Magazine, 20 minutes, Blick · 6 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:1b40abcdce9832c5</id>
@@ -438,23 +456,5 @@
     <updated>2026-12-11T15:38:31Z</updated>
     <category term="other"/>
     <summary>Other · ICTjournal (news)</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:aaacfde5be407f1a</id>
-    <title>Cyberkriminelle greifen IT-Infrastruktur der Bedag an</title>
-    <link rel="alternate" href="https://www.swisscybersecurity.net/news/2026-12-11/cyberkriminelle-greifen-it-infrastruktur-der-bedag-an"/>
-    <published>2026-12-11T12:19:14Z</published>
-    <updated>2026-12-11T14:40:33Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT, Swiss IT Magazine · 4 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:18906140e1a1a90b</id>
-    <title>Cyberkriminelle dringen in die Buchungsplattform der Rhätischen Bahn ein</title>
-    <link rel="alternate" href="https://www.swisscybersecurity.net/news/2026-12-11/cyberkriminelle-dringen-in-die-buchungsplattform-der-rhaetischen-bahn-ein"/>
-    <published>2026-12-11T09:07:42Z</published>
-    <updated>2026-12-11T10:06:45Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Swisscybersecurity.net, Netzwoche · 2 articles</summary>
   </entry>
 </feed>

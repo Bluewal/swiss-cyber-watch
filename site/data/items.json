@@ -1,5 +1,67 @@
 [
  {
+  "id": "7d7f6cb8dc51ce91",
+  "title": "Die grosse Hacker-Übersicht für die Schweiz",
+  "link": "https://www.blick.ch/wirtschaft/hacker-angriffe-grosse-uebersicht-fuer-die-schweiz/mwqgl64",
+  "source": "blick-de",
+  "source_name": "Blick",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-18T12:05:21Z",
+  "category": "other",
+  "swiss": true,
+  "ai_category": "other",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-18T12:17:52Z",
+  "cluster": "7d7f6cb8dc51ce91",
+  "places": []
+ },
+ {
+  "id": "db8c6947615798e7",
+  "title": "Vaud présente son plan contre les cyberattaques",
+  "link": "https://www.lfm.ch/actualite/suisse/romandie/vaud/lausanne/vaud-presente-son-plan-contre-les-cyberattaques/",
+  "source": "lfm",
+  "source_name": "LFM",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-18T12:03:40Z",
+  "category": "policy",
+  "swiss": true,
+  "ai_category": "policy",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-18T12:17:52Z",
+  "cluster": "db8c6947615798e7",
+  "places": [
+   "Lausanne"
+  ]
+ },
+ {
+  "id": "5f4574215ad73bb3",
+  "title": "Hackergruppe droht Digitec Galaxus mit Veröffentlichung von Kundendaten",
+  "link": "https://www.swisscybersecurity.net/news/2026-12-18/hackergruppe-droht-digitec-galaxus-mit-veroeffentlichung-von-kundendaten",
+  "source": "swisscybersecurity",
+  "source_name": "Swisscybersecurity.net",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-18T11:38:49Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Zürich",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Digitec Galaxus",
+  "ai_same": "e2ebf095b8517e2f",
+  "first_seen": "2026-12-18T12:17:52Z",
+  "cluster": "2709bbc9814dc983",
+  "places": [
+   "Zurich"
+  ]
+ },
+ {
   "id": "ac773ae2a7afd92c",
   "title": "Datensicherheit 1985 – Vier Einsen genügten: Als Hacker die Schweiz knackten",
   "link": "https://www.srf.ch/radio-srf-musikwelle/datensicherheit-1985-vier-einsen-genuegten-als-hacker-die-schweiz-knackten",
@@ -103,6 +165,30 @@
   "ai_target": "Galaxus",
   "ai_same": "e2ebf095b8517e2f",
   "first_seen": "2026-12-18T10:47:48Z",
+  "cluster": "2709bbc9814dc983",
+  "places": [
+   "Zurich"
+  ]
+ },
+ {
+  "id": "cb3d443dde338196",
+  "title": "Hackergruppe droht Digitec Galaxus mit Veröffentlichung von Kundendaten",
+  "link": "https://www.netzwoche.ch/news/2026-12-18/hackergruppe-droht-digitec-galaxus-mit-veroeffentlichung-von-kundendaten-0",
+  "source": "netzwoche",
+  "source_name": "Netzwoche",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-18T10:38:14Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Zürich",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Digitec Galaxus",
+  "ai_same": "e2ebf095b8517e2f",
+  "first_seen": "2026-12-18T12:17:52Z",
   "cluster": "2709bbc9814dc983",
   "places": [
    "Zurich"
