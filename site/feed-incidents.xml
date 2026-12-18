@@ -5,8 +5,26 @@
   <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed-incidents.xml"/>
-  <updated>2026-12-18T16:29:18Z</updated>
+  <updated>2026-12-18T18:47:52Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:1e657bd7a23353be</id>
+    <title>L'université de Bâle victime d'une cyberattaque</title>
+    <link rel="alternate" href="https://www.blick.ch/fr/suisse/universite-de-bale-54000-enregistrements-derobes/1jcmdlk"/>
+    <published>2026-12-18T18:47:52Z</published>
+    <updated>2026-12-18T18:47:52Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Blick Romandie</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:1b40abcdce9832c5</id>
+    <title>Une vaste cyberattaque vise les restaurants de toute la Suisse</title>
+    <link rel="alternate" href="https://www.blick.ch/fr/suisse/police-une-cyberattaque-vise-les-restaurants-de-toute-la-suisse/sm3666c"/>
+    <published>2026-12-17T08:53:47Z</published>
+    <updated>2026-12-18T18:36:16Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Blick, Inside IT, tio.ch, LFM, Blick Romandie, 20 Minuten · 7 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:6f4fce817f17fab4</id>
     <title>Cyberattaque au tl: des données clients ont été volées</title>
@@ -24,15 +42,6 @@
     <updated>2026-12-18T15:45:57Z</updated>
     <category term="incident"/>
     <summary>Incident · RTS, Le Nouvelliste, Blick Romandie, LFM, Swisscybersecurity.net, Inside IT, Netzwoche, SRF News, Swiss IT Magazine, 20 minutes, Blick · 13 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:1b40abcdce9832c5</id>
-    <title>Une vaste cyberattaque vise les restaurants de toute la Suisse</title>
-    <link rel="alternate" href="https://www.blick.ch/fr/suisse/police-une-cyberattaque-vise-les-restaurants-de-toute-la-suisse/sm3666c"/>
-    <published>2026-12-17T08:53:47Z</published>
-    <updated>2026-12-18T14:16:33Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Inside IT, tio.ch, LFM, Blick Romandie, Blick, 20 Minuten · 6 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:80b178ee6a3f47ef</id>

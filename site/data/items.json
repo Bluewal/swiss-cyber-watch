@@ -1,5 +1,31 @@
 [
  {
+  "id": "1e657bd7a23353be",
+  "title": "L'université de Bâle victime d'une cyberattaque",
+  "link": "https://www.blick.ch/fr/suisse/universite-de-bale-54000-enregistrements-derobes/1jcmdlk",
+  "source": "blick-fr",
+  "source_name": "Blick Romandie",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-18T18:47:52Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Basel",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "Bâle",
+  "ai_target": "Université de Bâle",
+  "ai_same": "",
+  "first_seen": "2026-12-18T19:17:48Z",
+  "cluster": "1e657bd7a23353be",
+  "places": [
+   "Basel"
+  ]
+ },
+ {
   "id": "8c2854c847806bd8",
   "title": "Face aux cyberattaques, le Canton veut protéger ses entreprises",
   "link": "https://www.20min.ch/fr/story/vaud-face-aux-cyberattaques-le-canton-veut-proteger-ses-entreprises-103687625",
@@ -17,6 +43,30 @@
   "ai_place": "",
   "first_seen": "2026-12-18T18:47:51Z",
   "cluster": "8c2854c847806bd8",
+  "places": []
+ },
+ {
+  "id": "b48e3ba219ee9b73",
+  "title": "Aleno nimmt nach Hacker-Angriffen Stellung",
+  "link": "https://www.blick.ch/schweiz/cyberangriffe-systembetreiberin-aleno-bezieht-stellung/4mtcz5t",
+  "source": "blick-de",
+  "source_name": "Blick",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-18T18:36:16Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Aleno",
+  "ai_same": "1b40abcdce9832c5",
+  "first_seen": "2026-12-18T19:17:48Z",
+  "cluster": "1b40abcdce9832c5",
   "places": []
  },
  {

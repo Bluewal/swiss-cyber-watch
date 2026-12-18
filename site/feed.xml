@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-18T18:42:23Z</updated>
+  <updated>2026-12-18T18:47:52Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:1e657bd7a23353be</id>
+    <title>L'université de Bâle victime d'une cyberattaque</title>
+    <link rel="alternate" href="https://www.blick.ch/fr/suisse/universite-de-bale-54000-enregistrements-derobes/1jcmdlk"/>
+    <published>2026-12-18T18:47:52Z</published>
+    <updated>2026-12-18T18:47:52Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Blick Romandie</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:8c2854c847806bd8</id>
     <title>Face aux cyberattaques, le Canton veut protéger ses entreprises</title>
@@ -15,6 +24,15 @@
     <updated>2026-12-18T18:42:23Z</updated>
     <category term="policy"/>
     <summary>Policy · 20 minutes</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:1b40abcdce9832c5</id>
+    <title>Une vaste cyberattaque vise les restaurants de toute la Suisse</title>
+    <link rel="alternate" href="https://www.blick.ch/fr/suisse/police-une-cyberattaque-vise-les-restaurants-de-toute-la-suisse/sm3666c"/>
+    <published>2026-12-17T08:53:47Z</published>
+    <updated>2026-12-18T18:36:16Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Blick, Inside IT, tio.ch, LFM, Blick Romandie, 20 Minuten · 7 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:6f4fce817f17fab4</id>
@@ -51,15 +69,6 @@
     <updated>2026-12-18T14:57:19Z</updated>
     <category term="advisory"/>
     <summary>Advisory · SRF News</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:1b40abcdce9832c5</id>
-    <title>Une vaste cyberattaque vise les restaurants de toute la Suisse</title>
-    <link rel="alternate" href="https://www.blick.ch/fr/suisse/police-une-cyberattaque-vise-les-restaurants-de-toute-la-suisse/sm3666c"/>
-    <published>2026-12-17T08:53:47Z</published>
-    <updated>2026-12-18T14:16:33Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Inside IT, tio.ch, LFM, Blick Romandie, Blick, 20 Minuten · 6 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:df7787f8bc534db1</id>
@@ -447,14 +456,5 @@
     <updated>2026-12-14T09:38:02Z</updated>
     <category term="incident"/>
     <summary>Incident · Inside IT</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:2ebd07458067264b</id>
-    <title>Cybercriminalité : opération internationale contre le groupe « AKIRA » avec une participation déterminante de la Suisse</title>
-    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/vnIhx6VzSTtZ"/>
-    <published>2026-12-14T00:00:00Z</published>
-    <updated>2026-12-14T00:00:00Z</updated>
-    <category term="law"/>
-    <summary>Law enforcement · Swiss Federal Administration</summary>
   </entry>
 </feed>
