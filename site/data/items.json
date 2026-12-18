@@ -14,7 +14,25 @@
   "ai_swiss": "yes",
   "ai_place": "",
   "first_seen": "2026-12-17T23:47:46Z",
-  "cluster": "a44c69087a0a7500",
+  "cluster": "1fc13d4c1d33e4f9",
+  "places": []
+ },
+ {
+  "id": "1fc13d4c1d33e4f9",
+  "title": "Cyber-Alarm in der Schweiz – niemand ist mehr sicher!",
+  "link": "https://www.blick.ch/life/reisen/cyber-alarm-in-der-schweiz-diese-branchen-sind-betroffen/fx1de88",
+  "source": "blick-de",
+  "source_name": "Blick",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-17T23:28:04Z",
+  "category": "other",
+  "swiss": true,
+  "ai_category": "other",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-18T00:17:51Z",
+  "cluster": "1fc13d4c1d33e4f9",
   "places": []
  },
  {
