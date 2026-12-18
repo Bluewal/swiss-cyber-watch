@@ -447,8 +447,8 @@
   },
   {
    "day": "2026-12-18",
-   "incident": 2,
-   "other": 5
+   "incident": 1,
+   "other": 6
   }
  ],
  "ransomware": {
@@ -614,10 +614,9 @@
   "generated": "2026-12-18T12:17:52Z",
   "7": {
    "stories": 51,
-   "incidents": 18,
+   "incidents": 17,
    "incident_started": {
     "2709bbc9814dc983": "2026-12-17T18:59:43Z",
-    "ac773ae2a7afd92c": "2026-12-18T11:06:20Z",
     "6f4fce817f17fab4": "2026-12-16T09:42:52Z",
     "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
     "6483cab8b996c4ec": "2026-12-18T08:50:01Z",
@@ -640,7 +639,6 @@
    "official": 3,
    "incident_stories": [
     "2709bbc9814dc983",
-    "ac773ae2a7afd92c",
     "6f4fce817f17fab4",
     "1b40abcdce9832c5",
     "6483cab8b996c4ec",
@@ -685,7 +683,7 @@
     {
      "name": "Biel",
      "stories": 2,
-     "incidents": 2,
+     "incidents": 1,
      "last": "ac773ae2a7afd92c",
      "newest": "2026-12-18T11:06:20Z"
     },
@@ -756,10 +754,9 @@
   },
   "30": {
    "stories": 71,
-   "incidents": 27,
+   "incidents": 26,
    "incident_started": {
     "2709bbc9814dc983": "2026-12-17T18:59:43Z",
-    "ac773ae2a7afd92c": "2026-12-18T11:06:20Z",
     "6f4fce817f17fab4": "2026-12-16T09:42:52Z",
     "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
     "6483cab8b996c4ec": "2026-12-18T08:50:01Z",
@@ -789,7 +786,6 @@
    "official": 11,
    "incident_stories": [
     "2709bbc9814dc983",
-    "ac773ae2a7afd92c",
     "6f4fce817f17fab4",
     "1b40abcdce9832c5",
     "6483cab8b996c4ec",
@@ -855,7 +851,7 @@
     {
      "name": "Biel",
      "stories": 2,
-     "incidents": 2,
+     "incidents": 1,
      "last": "ac773ae2a7afd92c",
      "newest": "2026-12-18T11:06:20Z"
     },
@@ -933,10 +929,9 @@
   },
   "90": {
    "stories": 74,
-   "incidents": 28,
+   "incidents": 27,
    "incident_started": {
     "2709bbc9814dc983": "2026-12-17T18:59:43Z",
-    "ac773ae2a7afd92c": "2026-12-18T11:06:20Z",
     "6f4fce817f17fab4": "2026-12-16T09:42:52Z",
     "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
     "6483cab8b996c4ec": "2026-12-18T08:50:01Z",
@@ -967,7 +962,6 @@
    "official": 12,
    "incident_stories": [
     "2709bbc9814dc983",
-    "ac773ae2a7afd92c",
     "6f4fce817f17fab4",
     "1b40abcdce9832c5",
     "6483cab8b996c4ec",
@@ -1034,7 +1028,7 @@
     {
      "name": "Biel",
      "stories": 2,
-     "incidents": 2,
+     "incidents": 1,
      "last": "ac773ae2a7afd92c",
      "newest": "2026-12-18T11:06:20Z"
     },

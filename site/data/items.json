@@ -70,7 +70,7 @@
   "kind": "press",
   "lang": "de",
   "published": "2026-12-18T11:06:20Z",
-  "category": "incident",
+  "category": "other",
   "swiss": true,
   "ai_seat": "Biel/Bienne",
   "ai_seat_q": 1,
@@ -83,7 +83,8 @@
   "cluster": "ac773ae2a7afd92c",
   "places": [
    "Biel"
-  ]
+  ],
+  "corrected": true
  },
  {
   "id": "c0eae7fbccdffdf7",
