@@ -622,10 +622,13 @@ function barChart(container, series, opts) {
   const total = series.map((s) => s.values.reduce((a, v) => a + v.value, 0));
   // Counts: whole steps, at least 4. Shares (opts.unit): a round step such as 0.25 or 0.5.
   const step = opts.unit ? niceStep(Math.max(...total, 1e-6) / 4) : Math.ceil(Math.max(4, ...total) / 4);
-  const nice = step * 4;
+  // Shares: only as many gridlines as the highest value needs (1.28 % stops at 1.5 %, not 2 %), so the
+  // line fills the chart. Counts keep four steps.
+  const ticks = opts.unit ? Math.max(2, Math.ceil(Math.max(...total, 1e-6) / step - 1e-9)) : 4;
+  const nice = step * ticks;
   const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H });
-  for (let i = 0; i <= 4; i++) {
-    const y = padT + (H - padT - padB) * (1 - i / 4);
+  for (let i = 0; i <= ticks; i++) {
+    const y = padT + (H - padT - padB) * (1 - i / ticks);
     root.append(svg("line", { x1: padL, x2: W, y1: y, y2: y, class: "gridline" }));
     const t = svg("text", { x: padL - 6, y: y + 3, "text-anchor": "end", class: "axis" });
     t.textContent = opts.unit ? `${+(step * i).toFixed(2)}${opts.unit}` : String(step * i);
@@ -700,6 +703,17 @@ function barChart(container, series, opts) {
     };
     let run = [];
     const flush = () => {
+      if (run.length) {
+        // A soft band behind the unusual days, with their dates on top: reads as a marked period.
+        const x0 = run[0].x - slot / 2, x1 = run[run.length - 1].x + slot / 2;
+        root.insertBefore(svg("rect", { x: x0, y: padT, width: x1 - x0, height: H - padT - padB, class: "odd-band" }), root.firstChild.nextSibling);
+        const a = run[0].v.day, b = run[run.length - 1].v.day;
+        const t = svg("text", { x: (x0 + x1) / 2, y: Math.max(padT + 10, Math.min(...run.map((p) => p.y)) - 10), "text-anchor": "middle", class: "odd-label" });
+        // "10–14 Nov" within a month, "28 Nov – 2 Dec" across two.
+        const sameMonth = a.slice(0, 7) === b.slice(0, 7);
+        t.textContent = a === b ? shortDate(a) : sameMonth ? `${Number(a.slice(8))}–${shortDate(b)}` : `${shortDate(a)} – ${shortDate(b)}`;
+        root.append(t);
+      }
       if (run.length === 1) mark(run[0], 3.5);
       else if (run.length > 1) {
         const seg = svg("path", { d: run.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(""), class: "line odd", stroke: run[0].v.color, pathLength: "1" });
@@ -768,7 +782,7 @@ function renderRadar() {
       key, label: shortDate(key), short: shortDate(key),
       pickLabel: (row ? `${shortDate(key)}: ${row.rank ? `rank ${row.rank}` : "not in the top 100"} · ${share.toFixed(2)} %`
                       + (unusual(share) ? " · unusual" : "") : `${shortDate(key)}: no data`) + " · click to see the news around this day",
-      values: [{ key: "share", value: share, color: unusual(share) ? C.crit : C.blue,
+      values: [{ key: "share", day: key, value: share, color: unusual(share) ? C.crit : C.blue,
         tip: row ? `${shortDate(key)}: ${row.rank ? `rank ${row.rank}` : "not in the top 100"} · ${share.toFixed(2)} % of mitigated web attacks`
                    + (unusual(share) ? ` · unusual (over twice the typical ${typical.toFixed(2)} %)` : "")
                  : `${shortDate(key)}: no data` }],
