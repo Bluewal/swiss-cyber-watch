@@ -22,6 +22,10 @@ ITEMS = [
      "category": "incident", "ai_target": "Zoo de Zurich", "cluster": "c"},
     {"id": "d", "link": "https://x.ch/zoo2", "title": "Zoo Zürich gehackt", "published": RECENT,
      "category": "incident", "ai_target": "Zoo Zürich", "cluster": "d"},
+    {"id": "e", "link": "https://x.ch/zoo2-update", "title": "Zoo Zürich: Daten gestohlen", "published": RECENT,
+     "category": "incident", "ai_target": "Zoo Zürich", "cluster": "d"},
+    {"id": "f", "link": "https://x.ch/zoo2-advice", "title": "So schützen Sie sich", "published": RECENT,
+     "category": "advisory", "cluster": "d"},
 ]
 DROPPED = [{"id": "w", "link": "https://x.ch/wawrinka", "title": "Stan Wawrinka", "source": "s", "published": RECENT}]
 COMMUNES = {"communes": [["Zürich", "ZH", 8.54, 47.37], ["Biel/Bienne", "BE", 7.25, 47.14]]}
@@ -99,6 +103,13 @@ class RunTests(unittest.TestCase):
                 self.assertEqual(written["items"]["https://x.ch/gastro?utm=1"],
                                  {"same_as": "https://x.ch/aleno", "note": "only warns (#7)"})
                 self.assertEqual(written["items"]["https://x.ch/zoo"], {"swiss": True, "note": "kept"})
+                # "Not an incident" from a notification: the whole story, its incident articles only.
+                self.run_issue(tmp, body("https://x.ch/zoo2", "Not an incident", "", "an exercise"), 11)
+                written = json.loads(corr.read_text())["items"]
+                self.assertEqual(written["https://x.ch/zoo2-update"]["category"], "other")
+                self.assertNotIn("https://x.ch/zoo2-advice", written)
+                self.run_issue(tmp, body("https://x.ch/zoo2", "Not an incident"), 11, event="reopened")
+                self.assertFalse({"https://x.ch/zoo2", "https://x.ch/zoo2-update"} & set(json.loads(corr.read_text())["items"]))
                 status, msg = self.run_issue(tmp, body("https://x.ch/nowhere", "Swiss: yes"), 8)
                 self.assertEqual(status, "unchanged")
                 self.assertIn("Not written", msg)
