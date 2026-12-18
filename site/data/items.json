@@ -14,7 +14,25 @@
   "ai_swiss": "yes",
   "ai_place": "",
   "first_seen": "2026-12-18T12:17:52Z",
-  "cluster": "7d7f6cb8dc51ce91",
+  "cluster": "eddb96bcadf0c8c0",
+  "places": []
+ },
+ {
+  "id": "eddb96bcadf0c8c0",
+  "title": "Die grosse Hacker-Übersicht für die Schweiz",
+  "link": "https://www.blick.ch/schweiz/hacker-angriffe-grosse-uebersicht-fuer-die-schweiz/nw1g1c7",
+  "source": "blick-de",
+  "source_name": "Blick",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-18T12:05:20Z",
+  "category": "other",
+  "swiss": true,
+  "ai_category": "other",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-18T13:22:05Z",
+  "cluster": "eddb96bcadf0c8c0",
   "places": []
  },
  {
@@ -1615,8 +1633,9 @@
    "Lausanne"
   ],
   "ai_group": "",
-  "ai_target": "Kinderhilfswerk Terre des hommes",
-  "ai_seat": "Lausanne"
+  "ai_target": "Terre des hommes",
+  "ai_seat": "Lausanne",
+  "corrected": true
  },
  {
   "id": "f272edee63a2b053",
