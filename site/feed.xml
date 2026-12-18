@@ -5,8 +5,35 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-18T06:51:35Z</updated>
+  <updated>2026-12-18T08:43:16Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:68644968e317f483</id>
+    <title>Stan Wawrinka, la force de la vulnérabilité</title>
+    <link rel="alternate" href="https://www.blick.ch/fr/sport/stan-wawrinka-ses-doutes-ses-triomphes-et-ses-adieux-au-tennis/zhg83gx"/>
+    <published>2026-12-18T08:43:16Z</published>
+    <updated>2026-12-18T08:43:16Z</updated>
+    <category term="other"/>
+    <summary>Other · Blick Romandie</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:655c2cc7e247e7af</id>
+    <title>Anstieg wegen KI-Agenten – Erneuter Datendiebstahl bei Galaxus-Servicepartner</title>
+    <link rel="alternate" href="https://www.srf.ch/news/wirtschaft/anstieg-wegen-ki-agenten-erneuter-datendiebstahl-bei-galaxus-servicepartner"/>
+    <published>2026-12-11T21:23:14Z</published>
+    <updated>2026-12-18T08:31:38Z</updated>
+    <category term="incident"/>
+    <summary>Incident · SRF News, 20 Minuten, Swisscybersecurity.net, Netzwoche, NZZ, Inside IT · 15 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:ddc85f20d6932168</id>
+    <title>Swiss prosecutors charge suspected Russian hackers</title>
+    <link rel="alternate" href="https://www.swissinfo.ch/eng/various/federal-public-prosecutors-office-charges-two-suspected-russian-hackers/92564841"/>
+    <published>2026-12-18T07:50:38Z</published>
+    <updated>2026-12-18T07:50:38Z</updated>
+    <category term="law"/>
+    <summary>Law enforcement · Swissinfo</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:2709bbc9814dc983</id>
     <title>Digitec Galaxus victime d'une vaste cyberattaque</title>
@@ -15,15 +42,6 @@
     <updated>2026-12-18T06:51:35Z</updated>
     <category term="incident"/>
     <summary>Incident · 20 minutes, Blick · 3 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:655c2cc7e247e7af</id>
-    <title>Cyberangriffe mit KI-Agenten – Wie verwundbar sind Schweizer Firmen über die Festtage?</title>
-    <link rel="alternate" href="https://www.srf.ch/news/schweiz/cyberangriffe-mit-ki-agenten-wie-verwundbar-sind-schweizer-firmen-ueber-die-festtage"/>
-    <published>2026-12-11T21:23:14Z</published>
-    <updated>2026-12-18T05:05:57Z</updated>
-    <category term="other"/>
-    <summary>Other · SRF News, 20 Minuten, Swisscybersecurity.net, Netzwoche, NZZ, Inside IT · 14 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:12bf050e1e039de4</id>
@@ -434,24 +452,6 @@
     <id>tag:watch.lucienpannatier.ch,2026:e3bf8977bbca6719</id>
     <title>Les bases légales existantes suffisent pour un appui de l’OFCS par l’armée en cas de cyberincident</title>
     <link rel="alternate" href="https://www.admin.ch/fr/newnsb/1oSN7wl8OxwR"/>
-    <published>2026-12-11T00:00:00Z</published>
-    <updated>2026-12-11T00:00:00Z</updated>
-    <category term="policy"/>
-    <summary>Policy · Swiss Federal Administration</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:9cab12876cb6282d</id>
-    <title>Ouverture d’une consultation DFJP: Loi fédérale sur la modification de lois fédérales dans le cadre de l’application de l’acquis de Schengen dans le domaine de la protection des données personnelles</title>
-    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/b3ri84ntMVIF"/>
-    <published>2026-12-11T00:00:00Z</published>
-    <updated>2026-12-11T00:00:00Z</updated>
-    <category term="policy"/>
-    <summary>Policy · Swiss Federal Administration</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:4889d665b1a63a5f</id>
-    <title>Renforcer la protection des données et garantir la reconnaissance à l’étranger du niveau de protection suisse</title>
-    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/8FPsG5rqN371"/>
     <published>2026-12-11T00:00:00Z</published>
     <updated>2026-12-11T00:00:00Z</updated>
     <category term="policy"/>

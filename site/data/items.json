@@ -1,5 +1,47 @@
 [
  {
+  "id": "68644968e317f483",
+  "title": "Stan Wawrinka, la force de la vulnérabilité",
+  "link": "https://www.blick.ch/fr/sport/stan-wawrinka-ses-doutes-ses-triomphes-et-ses-adieux-au-tennis/zhg83gx",
+  "source": "blick-fr",
+  "source_name": "Blick Romandie",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-18T08:43:16Z",
+  "category": "other",
+  "swiss": true,
+  "ai_category": "other",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-18T08:47:49Z",
+  "cluster": "68644968e317f483",
+  "places": []
+ },
+ {
+  "id": "4ebf976cb97b7bb5",
+  "title": "Anstieg wegen KI-Agenten – Erneuter Datendiebstahl bei Galaxus-Servicepartner",
+  "link": "https://www.srf.ch/news/wirtschaft/anstieg-wegen-ki-agenten-erneuter-datendiebstahl-bei-galaxus-servicepartner",
+  "source": "srf",
+  "source_name": "SRF News",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-18T08:31:38Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "",
+  "ai_same": "",
+  "first_seen": "2026-12-18T08:47:49Z",
+  "cluster": "655c2cc7e247e7af",
+  "places": [
+   "Zurich"
+  ]
+ },
+ {
   "id": "8d4808deda74e829",
   "title": "Mit Googles neuster KI: Über 100 Sicherheitslücken entdeckt",
   "link": "https://www.20min.ch/story/gemini-titanium-mit-googles-neuster-ki-ueber-100-sicherheitsluecken-entdeckt-103687524",
@@ -15,6 +57,24 @@
   "ai_place": "",
   "first_seen": "2026-12-18T08:17:47Z",
   "cluster": "655c2cc7e247e7af",
+  "places": []
+ },
+ {
+  "id": "ddc85f20d6932168",
+  "title": "Swiss prosecutors charge suspected Russian hackers",
+  "link": "https://www.swissinfo.ch/eng/various/federal-public-prosecutors-office-charges-two-suspected-russian-hackers/92564841",
+  "source": "swissinfo",
+  "source_name": "Swissinfo",
+  "kind": "press",
+  "lang": "en",
+  "published": "2026-12-18T07:50:38Z",
+  "category": "law",
+  "swiss": true,
+  "ai_category": "law",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-18T08:47:49Z",
+  "cluster": "ddc85f20d6932168",
   "places": []
  },
  {
