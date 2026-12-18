@@ -447,8 +447,8 @@
   },
   {
    "day": "2026-12-18",
-   "incident": 1,
-   "other": 1
+   "incident": 2,
+   "other": 3
   }
  ],
  "ransomware": {
@@ -611,11 +611,12 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-18T10:47:48Z",
+  "generated": "2026-12-18T11:17:52Z",
   "7": {
-   "stories": 46,
+   "stories": 49,
    "incidents": 18,
    "incident_started": {
+    "ac773ae2a7afd92c": "2026-12-18T11:06:20Z",
     "6f4fce817f17fab4": "2026-12-16T09:42:52Z",
     "2709bbc9814dc983": "2026-12-17T18:59:43Z",
     "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
@@ -638,6 +639,7 @@
    },
    "official": 3,
    "incident_stories": [
+    "ac773ae2a7afd92c",
     "6f4fce817f17fab4",
     "2709bbc9814dc983",
     "1b40abcdce9832c5",
@@ -672,6 +674,13 @@
      "incidents": 2,
      "last": "ae3fa81624c33830",
      "newest": "2026-12-16T11:12:43Z"
+    },
+    {
+     "name": "Biel",
+     "stories": 2,
+     "incidents": 2,
+     "last": "ac773ae2a7afd92c",
+     "newest": "2026-12-18T11:06:20Z"
     },
     {
      "name": "Geneva",
@@ -716,13 +725,6 @@
      "newest": "2026-12-17T13:28:24Z"
     },
     {
-     "name": "Biel",
-     "stories": 1,
-     "incidents": 1,
-     "last": "66a5b122051f97ec",
-     "newest": "2026-12-17T15:59:36Z"
-    },
-    {
      "name": "Engelberg",
      "stories": 1,
      "incidents": 1,
@@ -753,9 +755,10 @@
    ]
   },
   "30": {
-   "stories": 66,
-   "incidents": 26,
+   "stories": 69,
+   "incidents": 27,
    "incident_started": {
+    "ac773ae2a7afd92c": "2026-12-18T11:06:20Z",
     "6f4fce817f17fab4": "2026-12-16T09:42:52Z",
     "2709bbc9814dc983": "2026-12-17T18:59:43Z",
     "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
@@ -785,6 +788,7 @@
    },
    "official": 11,
    "incident_stories": [
+    "ac773ae2a7afd92c",
     "6f4fce817f17fab4",
     "2709bbc9814dc983",
     "1b40abcdce9832c5",
@@ -842,6 +846,13 @@
      "newest": "2026-12-15T19:57:00Z"
     },
     {
+     "name": "Biel",
+     "stories": 2,
+     "incidents": 2,
+     "last": "ac773ae2a7afd92c",
+     "newest": "2026-12-18T11:06:20Z"
+    },
+    {
      "name": "Lausanne",
      "stories": 2,
      "incidents": 2,
@@ -875,13 +886,6 @@
      "incidents": 0,
      "last": "b0b5edbe71b5605f",
      "newest": "2026-12-17T13:28:24Z"
-    },
-    {
-     "name": "Biel",
-     "stories": 1,
-     "incidents": 1,
-     "last": "66a5b122051f97ec",
-     "newest": "2026-12-17T15:59:36Z"
     },
     {
      "name": "Chur",
@@ -928,9 +932,10 @@
    ]
   },
   "90": {
-   "stories": 69,
-   "incidents": 27,
+   "stories": 72,
+   "incidents": 28,
    "incident_started": {
+    "ac773ae2a7afd92c": "2026-12-18T11:06:20Z",
     "6f4fce817f17fab4": "2026-12-16T09:42:52Z",
     "2709bbc9814dc983": "2026-12-17T18:59:43Z",
     "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
@@ -961,6 +966,7 @@
    },
    "official": 12,
    "incident_stories": [
+    "ac773ae2a7afd92c",
     "6f4fce817f17fab4",
     "2709bbc9814dc983",
     "1b40abcdce9832c5",
@@ -1019,6 +1025,13 @@
      "newest": "2026-12-15T19:57:00Z"
     },
     {
+     "name": "Biel",
+     "stories": 2,
+     "incidents": 2,
+     "last": "ac773ae2a7afd92c",
+     "newest": "2026-12-18T11:06:20Z"
+    },
+    {
      "name": "Lausanne",
      "stories": 2,
      "incidents": 2,
@@ -1052,13 +1065,6 @@
      "incidents": 0,
      "last": "b0b5edbe71b5605f",
      "newest": "2026-12-17T13:28:24Z"
-    },
-    {
-     "name": "Biel",
-     "stories": 1,
-     "incidents": 1,
-     "last": "66a5b122051f97ec",
-     "newest": "2026-12-17T15:59:36Z"
     },
     {
      "name": "Chur",

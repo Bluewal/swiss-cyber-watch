@@ -5,8 +5,35 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-18T10:42:43Z</updated>
+  <updated>2026-12-18T11:06:20Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:ac773ae2a7afd92c</id>
+    <title>Datensicherheit 1985 – Vier Einsen genügten: Als Hacker die Schweiz knackten</title>
+    <link rel="alternate" href="https://www.srf.ch/radio-srf-musikwelle/datensicherheit-1985-vier-einsen-genuegten-als-hacker-die-schweiz-knackten"/>
+    <published>2026-12-18T11:06:20Z</published>
+    <updated>2026-12-18T11:06:20Z</updated>
+    <category term="incident"/>
+    <summary>Incident · SRF News</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:c0eae7fbccdffdf7</id>
+    <title>Plus aucune entreprise n'est à l'abri des cyberattaques en Suisse</title>
+    <link rel="alternate" href="https://www.blick.ch/fr/suisse/cyberattaques-les-pme-restaurants-et-hotels-plus-a-labri/l67s01j"/>
+    <published>2026-12-18T10:51:05Z</published>
+    <updated>2026-12-18T10:51:05Z</updated>
+    <category term="other"/>
+    <summary>Other · Blick Romandie</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:3383e483883ed5b0</id>
+    <title>Les cyberattaques inquiètent la population</title>
+    <link rel="alternate" href="https://www.blick.ch/fr/suisse/les-cyberattaques-se-multiplient-quen-pensent-les-suisses/7xmlw9p"/>
+    <published>2026-12-18T10:51:03Z</published>
+    <updated>2026-12-18T10:51:03Z</updated>
+    <category term="other"/>
+    <summary>Other · Blick Romandie</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:6f4fce817f17fab4</id>
     <title>Les transports publics lausannois à leur tour victimes d’une cyberattaque</title>
@@ -429,32 +456,5 @@
     <updated>2026-12-11T10:06:45Z</updated>
     <category term="incident"/>
     <summary>Incident · Swisscybersecurity.net, Netzwoche · 2 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:6354878cc46cfeb8</id>
-    <title>Chocolatier Läderach meldet Abfluss von Kundendaten</title>
-    <link rel="alternate" href="https://www.swisscybersecurity.net/news/2026-12-11/chocolatier-laederach-meldet-abfluss-von-kundendaten"/>
-    <published>2026-12-10T12:19:16Z</published>
-    <updated>2026-12-11T09:36:43Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT · 3 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:e3bf8977bbca6719</id>
-    <title>Les bases légales existantes suffisent pour un appui de l’OFCS par l’armée en cas de cyberincident</title>
-    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/1oSN7wl8OxwR"/>
-    <published>2026-12-11T00:00:00Z</published>
-    <updated>2026-12-11T00:00:00Z</updated>
-    <category term="policy"/>
-    <summary>Policy · Swiss Federal Administration</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:9cab12876cb6282d</id>
-    <title>Ouverture d’une consultation DFJP: Loi fédérale sur la modification de lois fédérales dans le cadre de l’application de l’acquis de Schengen dans le domaine de la protection des données personnelles</title>
-    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/b3ri84ntMVIF"/>
-    <published>2026-12-11T00:00:00Z</published>
-    <updated>2026-12-11T00:00:00Z</updated>
-    <category term="policy"/>
-    <summary>Policy · Swiss Federal Administration</summary>
   </entry>
 </feed>

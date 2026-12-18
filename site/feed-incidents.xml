@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed-incidents.xml"/>
-  <updated>2026-12-18T10:42:43Z</updated>
+  <updated>2026-12-18T11:06:20Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:ac773ae2a7afd92c</id>
+    <title>Datensicherheit 1985 – Vier Einsen genügten: Als Hacker die Schweiz knackten</title>
+    <link rel="alternate" href="https://www.srf.ch/radio-srf-musikwelle/datensicherheit-1985-vier-einsen-genuegten-als-hacker-die-schweiz-knackten"/>
+    <published>2026-12-18T11:06:20Z</published>
+    <updated>2026-12-18T11:06:20Z</updated>
+    <category term="incident"/>
+    <summary>Incident · SRF News</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:6f4fce817f17fab4</id>
     <title>Les transports publics lausannois à leur tour victimes d’une cyberattaque</title>
