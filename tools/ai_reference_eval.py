@@ -6,7 +6,8 @@ article is Swiss ("no" and "unsure" both count as not Swiss, unless the line acc
 incidents, the organisation as written in the headline. A line may accept two answers: the true
 borderline cases. Every miss is listed, to check by eye: a miss can also be a mistake in the reference.
 
-Env: CF_ACCOUNT_ID, CF_AIG_TOKEN, MODELS (comma-separated), OFFTOPIC ("true": the question with the offtopic
+Env: CF_ACCOUNT_ID, CF_AIG_TOKEN, MODELS (comma-separated), REPEATS (runs per model, default 1), HISTORY
+("true": with the history rule), VICTIM ("true": with the victim rule), OFFTOPIC ("true": the question with the offtopic
 answer), REPORT_MD, REPORT_JSON.
 """
 import json
@@ -47,20 +48,24 @@ def main() -> int:
     # The question with the offtopic answer (ai.OFFTOPIC), to test it before it is turned on.
     ai.OFFTOPIC = ai.OFFTOPIC or os.environ.get("OFFTOPIC") == "true"
     ai.VICTIM = ai.VICTIM or os.environ.get("VICTIM") == "true"
+    ai.HISTORY = ai.HISTORY or os.environ.get("HISTORY") == "true"
+    repeats = int(os.environ.get("REPEATS") or 1)
     models = [m.strip() for m in (os.environ.get("MODELS") or ",".join(ai.UNIFIED_MODELS)).split(",") if m.strip()]
     md = [f"# Reference test: {len(lines)} headlines checked by hand"
-          f"{' (offtopic answer on)' if ai.OFFTOPIC else ''}{' (victim rule on)' if ai.VICTIM else ''}\n"]
+          f"{' (offtopic answer on)' if ai.OFFTOPIC else ''}{' (victim rule on)' if ai.VICTIM else ''}{' (history rule on)' if ai.HISTORY else ''}\n"]
     results = {}
-    for model in models:
-        print(f"Model {model}", file=sys.stderr)
+    scores = {}
+    for model, r in [(m, r) for m in models for r in range(repeats)]:
+        print(f"Model {model}, run {r + 1}", file=sys.stderr)
         answers, usage, errors, seconds = run(model, [{"title": line["title"], "teaser": ""} for line in lines])
         misses = [(line, score(line, a)) for line, a in zip(lines, answers)]
         misses = [(line, w) for line, w in misses if w]
         cat = sum(1 for line, a in zip(lines, answers) if a and a["category"] in line["category"])
         false_inc = [line for line, a in zip(lines, answers)
                      if a and a["category"] == "incident" and "incident" not in line["category"]]
-        results[model] = [{"n": line["n"], "answer": a, "wrong": score(line, a)} for line, a in zip(lines, answers)]
-        md.append(f"\n## {model}\n\n"
+        scores.setdefault(model, []).append((len(lines) - len(misses), len(false_inc)))
+        results[f"{model} run {r + 1}"] = [{"n": line["n"], "answer": a, "wrong": score(line, a)} for line, a in zip(lines, answers)]
+        md.append(f"\n## {model}" + (f", run {r + 1}" if repeats > 1 else "") + "\n\n"
                   f"- **All right: {len(lines) - len(misses)}/{len(lines)}**; category right: {cat}/{len(lines)}; "
                   f"false incidents: {len(false_inc)}\n"
                   f"- Errors: {len(errors)}; time: {seconds:.0f} s; tokens: {usage['prompt_tokens']} in, "
@@ -69,6 +74,10 @@ def main() -> int:
         md += [f"- {line['n']}. {line['title']}: {'; '.join(w)}" for line, w in misses] or ["- none"]
         if errors:
             md.append("\nErrors: " + "; ".join(errors[:3]))
+    if repeats > 1:  # one run varies by 2 to 3 points: compare means
+        md.insert(1, "\n| Model | Runs (right, false incidents) | Mean |\n|---|---|---|\n" + "\n".join(
+            f"| {m} | {'; '.join(f'{a}, {b}' for a, b in v)} | **{sum(a for a, _ in v) / len(v):.1f}**, "
+            f"{sum(b for _, b in v) / len(v):.1f} |" for m, v in scores.items()) + "\n")
     report = "\n".join(md) + "\n"
     print(report)
     Path(os.environ["REPORT_MD"]).write_text(report, encoding="utf-8")

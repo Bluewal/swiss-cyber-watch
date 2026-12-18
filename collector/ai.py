@@ -94,6 +94,11 @@ VICTIM = True  # on since 18.12.2026: shadow test unchanged (organisations, cate
 VICTIM_TEXT = (" The organisation is the one actually attacked or breached: an association, authority or company that"
                " warns, advises, comments or reports about an attack on another one is never it, even when the headline"
                " says it is targeted too; when the teaser shows this, give the one attacked if it is named, else null.")
+# HISTORY = True: an attack told as history is not an incident (SRF, 18.12.2026: "Datensicherheit 1985 – …
+# Als Hacker die Schweiz knackten" became an incident on the city of Biel). Off, the question is unchanged.
+HISTORY = False
+HISTORY_TEXT = ("An attack told as history (an anniversary, an archive story, a look back over past years) is other:"
+                " an incident is a recent attack.\n")
 OFFTOPIC_LINE = """- offtopic: the article is not about cybersecurity, computer crime or digital security at all (sport, culture, health, politics, a person's portrait), even when a word such as vulnérabilité, attaque, virus, hacker or piratage appears in another sense. An article about cyber in any way is never offtopic: when unsure, choose one of the other categories.
 """
 SEAT_LINE = """- seat: only when category is incident and org is given: the Swiss municipality where that organisation is based (its head office; for a hotel, hospital, school, shop or local authority, where it is), from your own knowledge, ONLY if you are certain. Write the municipality as officially written ("Zürich", "Genève", "Biel/Bienne"); for a cantonal authority whose canton you know, its capital. null if you are not certain, if the organisation is not based in Switzerland or has no clear seat. A wrong seat is worse than none. An entry that gives "organisation" is an incident asked again for its seat: that is the organisation hit.
@@ -106,7 +111,8 @@ def categories(offtopic: bool | None = None) -> tuple:
     return CATEGORIES + (("offtopic",) if (OFFTOPIC if offtopic is None else offtopic) else ())
 
 
-def unified_prompt(seat: bool | None = None, offtopic: bool | None = None, victim: bool | None = None) -> str:
+def unified_prompt(seat: bool | None = None, offtopic: bool | None = None, victim: bool | None = None,
+                   history: bool | None = None) -> str:
     """The question, with the seat line when seat (default SEAT) is on, the offtopic answer when offtopic
     (default OFFTOPIC) is on, and the rule on who the organisation is when victim (default VICTIM) is on."""
     prompt = UNIFIED_PROMPT
@@ -118,6 +124,10 @@ def unified_prompt(seat: bool | None = None, offtopic: bool | None = None, victi
                                  "exactly one of incident, law, advisory, policy, other, offtopic (definitions below)")
                   .replace("events.\nWhen unsure between incident", "events.\n" + OFFTOPIC_LINE + "When unsure between incident"))
         assert OFFTOPIC_LINE in prompt and "other, offtopic (definitions" in prompt
+    # After the offtopic line, which is anchored on the same sentence.
+    if HISTORY if history is None else history:
+        prompt = prompt.replace("When unsure between incident and something else", HISTORY_TEXT + "When unsure between incident and something else", 1)
+        assert HISTORY_TEXT in prompt
     if not (SEAT if seat is None else seat):
         prompt = prompt.replace(SEAT_LINE, "").replace(', "seat": "<municipality>" | null}', "}")
     return prompt
