@@ -5,8 +5,35 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-18T08:50:01Z</updated>
+  <updated>2026-12-18T10:42:43Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:6f4fce817f17fab4</id>
+    <title>Les transports publics lausannois à leur tour victimes d’une cyberattaque</title>
+    <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-16/les-transports-publics-lausannois-a-leur-tour-victimes-dune-cyberattaque"/>
+    <published>2026-12-16T09:42:52Z</published>
+    <updated>2026-12-18T10:42:43Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT, ICTjournal (news), LFM, Blick Romandie · 6 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:9749cf92f9fa2204</id>
+    <title>Hacker in azione: presa di mira anche GastroSuisse</title>
+    <link rel="alternate" href="https://www.tio.ch/svizzera/attualita/1969381/attacco-gastrosuisse-clienti-associazione-invita"/>
+    <published>2026-12-18T09:55:18Z</published>
+    <updated>2026-12-18T09:55:18Z</updated>
+    <category term="incident"/>
+    <summary>Incident · tio.ch</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:196cfa734bcbb1da</id>
+    <title>Cyberattaques: GastroSuisse appelle les restaurants à la vigilance</title>
+    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/cyberattaques-gastrosuisse-appelle-les-restaurants-a-la-vigilance/"/>
+    <published>2026-12-18T09:53:46Z</published>
+    <updated>2026-12-18T09:53:46Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · LFM</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:6483cab8b996c4ec</id>
     <title>Swiss utilities provider SIG falls victim to cyberattack</title>
@@ -96,15 +123,6 @@
     <updated>2026-12-17T15:59:36Z</updated>
     <category term="incident"/>
     <summary>Incident · ICTjournal (news)</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:6f4fce817f17fab4</id>
-    <title>Les transports publics lausannois à leur tour victimes d’une cyberattaque</title>
-    <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-16/les-transports-publics-lausannois-a-leur-tour-victimes-dune-cyberattaque"/>
-    <published>2026-12-16T09:42:52Z</published>
-    <updated>2026-12-17T15:19:32Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Inside IT, ICTjournal (news), LFM, Blick Romandie · 4 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:343aa01d8713e49d</id>
@@ -438,23 +456,5 @@
     <updated>2026-12-11T10:06:45Z</updated>
     <category term="incident"/>
     <summary>Incident · Swisscybersecurity.net, Netzwoche · 2 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:6354878cc46cfeb8</id>
-    <title>Chocolatier Läderach meldet Abfluss von Kundendaten</title>
-    <link rel="alternate" href="https://www.swisscybersecurity.net/news/2026-12-11/chocolatier-laederach-meldet-abfluss-von-kundendaten"/>
-    <published>2026-12-10T12:19:16Z</published>
-    <updated>2026-12-11T09:36:43Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT · 3 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:e3bf8977bbca6719</id>
-    <title>Les bases légales existantes suffisent pour un appui de l’OFCS par l’armée en cas de cyberincident</title>
-    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/1oSN7wl8OxwR"/>
-    <published>2026-12-11T00:00:00Z</published>
-    <updated>2026-12-11T00:00:00Z</updated>
-    <category term="policy"/>
-    <summary>Policy · Swiss Federal Administration</summary>
   </entry>
 </feed>

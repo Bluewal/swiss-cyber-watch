@@ -5,8 +5,26 @@
   <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed-incidents.xml"/>
-  <updated>2026-12-18T08:50:01Z</updated>
+  <updated>2026-12-18T10:42:43Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:6f4fce817f17fab4</id>
+    <title>Les transports publics lausannois à leur tour victimes d’une cyberattaque</title>
+    <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-16/les-transports-publics-lausannois-a-leur-tour-victimes-dune-cyberattaque"/>
+    <published>2026-12-16T09:42:52Z</published>
+    <updated>2026-12-18T10:42:43Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT, ICTjournal (news), LFM, Blick Romandie · 6 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:9749cf92f9fa2204</id>
+    <title>Hacker in azione: presa di mira anche GastroSuisse</title>
+    <link rel="alternate" href="https://www.tio.ch/svizzera/attualita/1969381/attacco-gastrosuisse-clienti-associazione-invita"/>
+    <published>2026-12-18T09:55:18Z</published>
+    <updated>2026-12-18T09:55:18Z</updated>
+    <category term="incident"/>
+    <summary>Incident · tio.ch</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:6483cab8b996c4ec</id>
     <title>Swiss utilities provider SIG falls victim to cyberattack</title>
@@ -51,15 +69,6 @@
     <updated>2026-12-17T15:59:36Z</updated>
     <category term="incident"/>
     <summary>Incident · ICTjournal (news)</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:6f4fce817f17fab4</id>
-    <title>Les transports publics lausannois à leur tour victimes d’une cyberattaque</title>
-    <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-16/les-transports-publics-lausannois-a-leur-tour-victimes-dune-cyberattaque"/>
-    <published>2026-12-16T09:42:52Z</published>
-    <updated>2026-12-17T15:19:32Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Inside IT, ICTjournal (news), LFM, Blick Romandie · 4 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:e4f3cae6e599bde7</id>
