@@ -317,7 +317,10 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
         now = parse_iso(previous_meta.get("generated") or iso(now or dt.datetime.now(UTC)))
         def fetcher(url):  # never called for feeds; anything else keeps its last data
             raise FeedError("offline rebuild")
-    now = now or dt.datetime.now(UTC)
+    # Whole seconds, as every time written (iso()): the figures and their check (check_periods, which reads
+    # the written time) must cut the period at the same instant. On 18.12.2026 an incident begun exactly
+    # 7 days before the run, to the second, was counted by one and not the other (a false DOWN).
+    now = (now or dt.datetime.now(UTC)).replace(microsecond=0)
     # The committed meta.json is only as recent as the last data change; the live one (KV) has the
     # source statuses of the last run.
     try:
