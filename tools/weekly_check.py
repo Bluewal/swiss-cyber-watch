@@ -221,7 +221,13 @@ def main() -> int:
     details.append("- No ransomware victim name in stats.json: checked")
     r.section("Ransomware and Radar", problems, details)
 
-    # 7. Corrections made by hand in the period.
+    # 7. Articles the AI model dropped as off topic (data/offtopic.json): read every title once. A real
+    # cyber article dropped is a LOOK, put back by a correction that gives its category.
+    dropped = [o for o in collect.load_json(DATA / "offtopic.json", []) if collect.parse_iso(o["published"]) >= since]
+    r.section("Dropped as off topic", [f"{len(dropped)} articles dropped as off topic: read each title"] if dropped else [],
+              [f"- {o['published'][:10]} {o['title']} ({o['link']})" for o in dropped] or ["- none"])
+
+    # 8. Corrections made by hand in the period.
     log = git("log", f"--since={since.isoformat()}", "--format=- %ad %s", "--date=short", "--", "collector/corrections.json").strip()
     r.section("Corrections by hand", [], [log or "- none"])
 
