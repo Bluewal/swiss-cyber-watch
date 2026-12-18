@@ -3255,6 +3255,24 @@
   "places": []
  },
  {
+  "id": "08a722401eff0559",
+  "title": "Cyber Commanders Forum: des commandants internationaux du domaine cyber en visite en Suisse",
+  "link": "https://www.admin.ch/fr/newnsb/31k5emf-f4QS",
+  "source": "admin-ch",
+  "source_name": "Swiss Federal Administration",
+  "kind": "official",
+  "lang": "fr",
+  "published": "2026-10-22T00:00:00Z",
+  "category": "other",
+  "swiss": true,
+  "ai_category": "other",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-18T06:17:50Z",
+  "cluster": "08a722401eff0559",
+  "places": []
+ },
+ {
   "id": "7449f2c3443ad917",
   "title": "Betrüger locken Hotelgäste in die Twint-Falle",
   "link": "https://www.20min.ch/story/phishing-bei-hotelbuchungen-betrueger-wollen-twint-und-e-banking-knacken-103653471",
