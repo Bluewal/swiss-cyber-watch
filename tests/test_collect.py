@@ -1118,6 +1118,15 @@ class FollowUpTests(unittest.TestCase):
         self.assertEqual(b["cluster"], "a")
         self.assertEqual(c["cluster"], "c")
 
+    def test_model_ties_a_late_article_to_a_later_incident(self):
+        # Read late, the article is older than the incident the model tied it to: the two still join.
+        release = self.item("a", "Publica soumet sa gestion des données à une enquête", "2026-11-19T08:00:00Z", "Publica")
+        first = self.item("b", "Cyberangriff auf Pensionskasse des Bundes", "2026-10-08T08:00:00Z", "Pensionskasse des Bundes")
+        first["ai_same"] = "a"
+        collect.apply_follow_ups([release, first])
+        self.assertEqual(release["cluster"], first["cluster"], "one incident")
+        self.assertEqual(release["cluster"], "b", "it started on 8 October")
+
     def test_org_names(self):
         self.assertTrue(collect.same_org(collect.org_key("Abacus"), collect.org_key("Abacus-Systeme")))
         self.assertTrue(collect.same_org(collect.org_key("Swica"), collect.org_key("SWICA AG")))

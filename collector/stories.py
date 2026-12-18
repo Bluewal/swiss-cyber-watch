@@ -251,6 +251,12 @@ def apply_follow_ups(items: list[dict], ambiguous: frozenset = frozenset()) -> N
     cluster_of = {i["id"]: i["cluster"] for i in items}
     said = {cid: {cluster_of[i["ai_same"]] for i in story if i.get("ai_same") in cluster_of}
             for cid, story in stories.items()}
+    # Both ways: an article found late can be older than the incident the model tied it to (seen
+    # 18.12.2026: 20 Minuten of 8 October, read on 17 December, tied to Publica's release of 19 November).
+    for cid, tied in list(said.items()):
+        for other in tied:
+            if other != cid:
+                said.setdefault(other, set()).add(cid)
     incidents = []
     for cid, story in stories.items():
         if not any(i["swiss"] and i["category"] == "incident" for i in story) or any(i.get("separate") for i in story):
