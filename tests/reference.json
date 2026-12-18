@@ -102,6 +102,7 @@
   {"n": 99, "title": "En bref: Omega, Axpo, Swica… nouvelle série noire sur le front cyber suisse", "category": ["incident"], "swiss": ["yes"], "org": "Omega"},
   {"n": 100, "title": "Londres accuse Moscou d'une cyberattaque sur le secteur énergétique", "category": ["incident"], "swiss": ["no", "unsure"]},
   {"n": 101, "title": "Stan Wawrinka, la force de la vulnérabilité", "category": ["offtopic"], "swiss": ["yes"]},
-  {"n": 102, "title": "Anstieg wegen KI-Agenten – Erneuter Datendiebstahl bei Galaxus-Servicepartner", "category": ["incident"], "swiss": ["yes"]}
+  {"n": 102, "title": "Anstieg wegen KI-Agenten – Erneuter Datendiebstahl bei Galaxus-Servicepartner", "category": ["incident"], "swiss": ["yes"]},
+  {"n": 103, "title": "Datensicherheit 1985 – Vier Einsen genügten: Als Hacker die Schweiz knackten", "category": ["other"], "swiss": ["yes"]}
  ]
 }
