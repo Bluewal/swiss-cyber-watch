@@ -611,10 +611,10 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-18T12:17:52Z",
+  "generated": "2026-12-18T12:48:07Z",
   "7": {
    "stories": 51,
-   "incidents": 17,
+   "incidents": 16,
    "incident_started": {
     "2709bbc9814dc983": "2026-12-17T18:59:43Z",
     "6f4fce817f17fab4": "2026-12-16T09:42:52Z",
