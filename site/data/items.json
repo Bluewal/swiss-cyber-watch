@@ -4086,14 +4086,16 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T11:51:48Z",
-  "cluster": "f91d7aa831923c31",
+  "cluster": "6c27ce00c86f3140",
   "places": [
    "Bern"
   ],
   "ai_category": "incident",
   "ai_target": "Publica",
   "ai_seat": "Bern",
-  "ai_seat_q": 1
+  "ai_seat_q": 1,
+  "same_as": "https://www.20min.ch/story/publica-cyberangriff-auf-pensionskasse-des-bundes-daten-abgeflossen-103646201",
+  "corrected": true
  },
  {
   "id": "e9dc23346092d6f9",

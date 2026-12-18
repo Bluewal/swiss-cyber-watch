@@ -251,21 +251,12 @@
     <summary>Incident · 20 Minuten</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:f91d7aa831923c31</id>
+    <id>tag:watch.lucienpannatier.ch,2026:6c27ce00c86f3140</id>
     <title>Cyberattaque contre un fournisseur de logiciel: Publica soumet sa gestion des données personnelles et ses contrôles de sécurité à un examen externe</title>
     <link rel="alternate" href="https://www.admin.ch/fr/newnsb/A40p0VPerHSv"/>
-    <published>2026-11-19T00:00:00Z</published>
+    <published>2026-10-08T05:46:13Z</published>
     <updated>2026-11-19T00:00:00Z</updated>
     <category term="incident"/>
-    <summary>Incident · Swiss Federal Administration</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:6c27ce00c86f3140</id>
-    <title>Cyberangriff auf Pensionskasse des Bundes: Daten abgeflossen</title>
-    <link rel="alternate" href="https://www.20min.ch/story/publica-cyberangriff-auf-pensionskasse-des-bundes-daten-abgeflossen-103646201"/>
-    <published>2026-10-08T05:46:13Z</published>
-    <updated>2026-10-08T05:46:13Z</updated>
-    <category term="incident"/>
-    <summary>Incident · 20 Minuten</summary>
+    <summary>Incident · Swiss Federal Administration, 20 Minuten · 2 articles</summary>
   </entry>
 </feed>
