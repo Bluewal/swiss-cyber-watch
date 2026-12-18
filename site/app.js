@@ -24,6 +24,9 @@ const FEED_SEEN = new Set();  // feed lines already shown: only new lines fade i
 
 const $ = (id) => document.getElementById(id);
 
+// iOS Safari shows :active (the press feedback) only on pages that listen to touches.
+document.addEventListener("touchstart", () => {}, { passive: true });
+
 function el(tag, attrs, ...children) {
   const node = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs || {})) {
