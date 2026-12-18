@@ -32,7 +32,7 @@
     <published>2026-12-17T18:59:43Z</published>
     <updated>2026-12-18T11:38:49Z</updated>
     <category term="incident"/>
-    <summary>Incident · Swisscybersecurity.net, Inside IT, Netzwoche, SRF News, Swiss IT Magazine, 20 minutes, Blick · 8 articles</summary>
+    <summary>Incident · Swisscybersecurity.net, Inside IT, Netzwoche, SRF News, Swiss IT Magazine, 20 minutes, Blick · 9 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:ac773ae2a7afd92c</id>
@@ -87,15 +87,6 @@
     <updated>2026-12-18T08:50:01Z</updated>
     <category term="incident"/>
     <summary>Incident · Swissinfo</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:345ffe8ed6b6c51c</id>
-    <title>Cyberangriffe und Datenlecks – Erneuter Datendiebstahl bei Galaxus-Servicepartner</title>
-    <link rel="alternate" href="https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-erneuter-datendiebstahl-bei-galaxus-servicepartner"/>
-    <published>2026-12-18T08:31:38Z</published>
-    <updated>2026-12-18T08:31:38Z</updated>
-    <category term="incident"/>
-    <summary>Incident · SRF News</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:ddc85f20d6932168</id>
@@ -456,5 +447,14 @@
     <updated>2026-12-11T16:29:21Z</updated>
     <category term="incident"/>
     <summary>Incident · Swisscybersecurity.net, Netzwoche, LFM, Inside IT · 4 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:c25c3394778a51ae</id>
+    <title>En bref: Nestlé, Bedag, Helsana, Manor… la Suisse face à une déferlante de cyberincidents</title>
+    <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-11/en-bref-nestle-bedag-helsana-manor-la-suisse-face-a-une-deferlante-de"/>
+    <published>2026-12-11T15:38:31Z</published>
+    <updated>2026-12-11T15:38:31Z</updated>
+    <category term="other"/>
+    <summary>Other · ICTjournal (news)</summary>
   </entry>
 </feed>
