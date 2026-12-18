@@ -284,8 +284,5 @@
   "error": null,
   "labelled": 3,
   "fallback": false
- },
- "consistency": [
-  "7-day incidents figure does not match its list"
- ]
+ }
 }
