@@ -536,3 +536,6 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
 .tagline .tl-2 { display: block; }  /* the promise on its own line, never cut in two */
 .k-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }  /* one line in every tile */
 @media (max-width: 600px) { .k-meta { white-space: normal; } }
+/* Key figure words that depend on the width (see tile() in app.js). */
+.kpi .k-narrow { display: none; }
+@media (max-width: 600px) { .kpi .k-wide { display: none; } .kpi .k-narrow { display: inline; } }

@@ -27,6 +27,10 @@ import urllib.request
 # Unified question: main model, then the fallback, used for the rest of the run when the main one fails
 # for any reason (retired, error, credits or budget used up). Both tested with tools/ai_unified_eval.py.
 UNIFIED_MODELS = ("@cf/deepseek-ai/deepseek-v4.1-flash-1214", "@cf/openai/gpt-oss-120b")
+# Revision of the question and its rules, stored with every answer (ai_rev, with ai_model): answers are kept
+# for good, so this tells which version labelled which article. Bump it (today's date) whenever the prompt,
+# its options or the rules applied to its answers change.
+QUESTION_REV = "2026-12-18"
 CATEGORIES = ("incident", "law", "advisory", "policy", "other")
 SWISS_ANSWERS = ("yes", "no", "unsure")
 BATCH = 20
@@ -276,6 +280,8 @@ def unified(items: list[dict], name_in, poster=None, known: list[tuple[str, str]
         if SEAT and category == "incident":
             item["ai_seat"], item["ai_seat_q"] = seat_of(answer), 1
         item["ai_category"] = category
+        item["ai_model"] = str(answer.get("_model") or "").rsplit("/", 1)[-1]
+        item["ai_rev"] = QUESTION_REV
         if answer.get("swiss") in SWISS_ANSWERS:
             item["ai_swiss"] = answer["swiss"]
         text = item["title"] + " " + (item.get("teaser") or "")

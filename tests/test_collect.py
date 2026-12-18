@@ -799,6 +799,9 @@ class AITests(unittest.TestCase):
         self.assertEqual(items[1]["ai_target"], "", "a name written nowhere is dropped")
         self.assertEqual(items[0]["ai_same"], "", "no earlier incident given")
         self.assertTrue(all(i["ai_category"] == "incident" and i["ai_swiss"] == "yes" for i in items))
+        self.assertEqual({(i["ai_model"], i["ai_rev"]) for i in items},
+                         {(collect.ai.UNIFIED_MODELS[0].rsplit("/", 1)[-1], collect.ai.QUESTION_REV)},
+                         "each answer records the model and the question revision that gave it")
         with mock.patch.dict(os.environ, self.ENV):
             self.assertEqual(collect.ai.unified(items, collect.in_title, model)["labelled"], 0, "asked once")
 
