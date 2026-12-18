@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed-incidents.xml"/>
-  <updated>2026-12-18T14:08:23Z</updated>
+  <updated>2026-12-18T14:16:33Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:1b40abcdce9832c5</id>
+    <title>Une vaste cyberattaque vise les restaurants de toute la Suisse</title>
+    <link rel="alternate" href="https://www.blick.ch/fr/suisse/police-une-cyberattaque-vise-les-restaurants-de-toute-la-suisse/sm3666c"/>
+    <published>2026-12-17T08:53:47Z</published>
+    <updated>2026-12-18T14:16:33Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Inside IT, tio.ch, LFM, Blick Romandie, Blick, 20 Minuten · 6 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:2709bbc9814dc983</id>
     <title>Cyberattaque: Galaxus victime de chantage par des pirates informatiques</title>
@@ -24,15 +33,6 @@
     <updated>2026-12-18T10:42:43Z</updated>
     <category term="incident"/>
     <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT, ICTjournal (news), LFM, Blick Romandie · 6 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:1b40abcdce9832c5</id>
-    <title>Une vaste cyberattaque vise les restaurants de toute la Suisse</title>
-    <link rel="alternate" href="https://www.blick.ch/fr/suisse/police-une-cyberattaque-vise-les-restaurants-de-toute-la-suisse/sm3666c"/>
-    <published>2026-12-17T08:53:47Z</published>
-    <updated>2026-12-18T09:55:18Z</updated>
-    <category term="incident"/>
-    <summary>Incident · tio.ch, LFM, Blick Romandie, Blick, 20 Minuten · 5 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:6483cab8b996c4ec</id>
