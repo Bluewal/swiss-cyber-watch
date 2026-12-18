@@ -68,7 +68,7 @@ The collector, in `collector/` (Python, standard library only):
 | `outputs.py` | The files the site reads: stats, history, periods, summary, Atom feeds. |
 | `common.py` | Shared helpers: paths, text, dates, fetching. |
 
-Every week, a read-only check of everything worth looking at: [`docs/CHECKS.md`](docs/CHECKS.md) (with `tools/weekly_check.py`).
+Every week, a read-only check of everything worth looking at: [`docs/CHECKS.md`](docs/CHECKS.md) (with `tools/weekly_check.py`, and `tools/page_check.py` for the figures the page shows).
 
 - **Rhythm.** The clock starts a run every 30 minutes. Each source is read at its own rhythm, `every` in [`collector/sources.json`](collector/sources.json) (default 30 minutes): the outlets that often refuse automated readers (the Netzmedien group, IT Magazine, The Local) are read every two hours, as before; Ransomware.live and Cloudflare Radar too. The rule is stateless (`due()` in `collect.py`: runs are numbered by 30-minute slots), so a missed run only delays a source to its next slot. A source that is not due keeps its last status.
 - **Data in KV.** After every run, [`tools/kv_sync.py`](tools/kv_sync.py) writes the changed files to the KV namespace (a `manifest` key holds their hashes; every file once a day and after a code push). The Pages Function serves them at the same URLs, with an ETag (a 304 when unchanged), `no-cache` for the data and five minutes for the feeds, the site's security headers, and the CORS header of `latest.json`. It answers only those paths (`site/_routes.json`): every other file is static.

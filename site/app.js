@@ -1036,7 +1036,18 @@ function rangeLine(values, color, odd) {
   const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "none", "aria-hidden": "true" });
   root.append(svg("path", { d: pts.map((p, k) => `${k ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(""),
     fill: "none", stroke: color, "stroke-width": 1.5, "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }));
-  pts.forEach((p, k) => { if (odd[k]) root.append(svg("rect", { x: p[0] - 2, y: p[1] - 2, width: 4, height: 4, fill: C.crit })); });
+  // Unusual days as the big chart draws them: a faint band and a red stretch of line (a lone day: a dot),
+  // not one square per day, which piled up on 90 days.
+  for (let k = 0; k < n; k++) {
+    if (!odd[k] || odd[k - 1]) continue;
+    let e = k;
+    while (e + 1 < n && odd[e + 1]) e++;
+    const half = W / Math.max(1, n - 1) / 2, x0 = Math.max(0, pts[k][0] - half), x1 = Math.min(W, pts[e][0] + half);
+    root.insertBefore(svg("rect", { x: x0, y: 0, width: x1 - x0, height: H, fill: C.crit, opacity: 0.1 }), root.firstChild);
+    if (e > k) root.append(svg("path", { d: pts.slice(k, e + 1).map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(""),
+      fill: "none", stroke: C.crit, "stroke-width": 2, "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }));
+    else root.append(svg("circle", { cx: pts[k][0], cy: pts[k][1], r: 1.6, fill: C.crit }));
+  }
   return root;
 }
 
