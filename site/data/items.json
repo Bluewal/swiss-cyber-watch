@@ -1,5 +1,49 @@
 [
  {
+  "id": "bbcf9d1d0a189cab",
+  "title": "Vaud présente son plan contre les cyberattaques",
+  "link": "https://www.letemps.ch/cyber/cybersecurite/vaud-presente-son-plan-contre-les-cyberattaques",
+  "source": "letemps-cyber",
+  "source_name": "Le Temps (Cyber)",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-18T13:45:20Z",
+  "category": "policy",
+  "swiss": true,
+  "ai_category": "policy",
+  "ai_swiss": "yes",
+  "ai_place": "Vaud",
+  "first_seen": "2026-12-18T13:47:50Z",
+  "cluster": "db8c6947615798e7",
+  "places": [
+   "Lausanne"
+  ]
+ },
+ {
+  "id": "00c3700a3e9373bf",
+  "title": "Galaxus victime de chantage par des cybercriminels",
+  "link": "https://www.lfm.ch/actualite/suisse/galaxus-victime-de-chantage-par-des-cybercriminels/",
+  "source": "lfm",
+  "source_name": "LFM",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-18T13:36:12Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Zürich",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Galaxus",
+  "ai_same": "e2ebf095b8517e2f",
+  "first_seen": "2026-12-18T13:47:50Z",
+  "cluster": "2709bbc9814dc983",
+  "places": [
+   "Zurich"
+  ]
+ },
+ {
   "id": "7d7f6cb8dc51ce91",
   "title": "Die grosse Hacker-Übersicht für die Schweiz",
   "link": "https://www.blick.ch/wirtschaft/hacker-angriffe-grosse-uebersicht-fuer-die-schweiz/mwqgl64",

@@ -611,7 +611,7 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-18T13:22:05Z",
+  "generated": "2026-12-18T13:47:50Z",
   "7": {
    "stories": 51,
    "incidents": 16,
@@ -664,7 +664,7 @@
      "stories": 5,
      "incidents": 4,
      "last": "2709bbc9814dc983",
-     "newest": "2026-12-18T11:38:49Z"
+     "newest": "2026-12-18T13:36:12Z"
     },
     {
      "name": "Bern",
@@ -678,7 +678,7 @@
      "stories": 3,
      "incidents": 2,
      "last": "db8c6947615798e7",
-     "newest": "2026-12-18T12:03:40Z"
+     "newest": "2026-12-18T13:45:20Z"
     },
     {
      "name": "Biel",
@@ -818,7 +818,7 @@
      "stories": 6,
      "incidents": 5,
      "last": "2709bbc9814dc983",
-     "newest": "2026-12-18T11:38:49Z"
+     "newest": "2026-12-18T13:36:12Z"
     },
     {
      "name": "Bern",
@@ -839,7 +839,7 @@
      "stories": 3,
      "incidents": 2,
      "last": "db8c6947615798e7",
-     "newest": "2026-12-18T12:03:40Z"
+     "newest": "2026-12-18T13:45:20Z"
     },
     {
      "name": "Vevey",
@@ -1002,7 +1002,7 @@
      "stories": 6,
      "incidents": 5,
      "last": "2709bbc9814dc983",
-     "newest": "2026-12-18T11:38:49Z"
+     "newest": "2026-12-18T13:36:12Z"
     },
     {
      "name": "Geneva",
@@ -1016,7 +1016,7 @@
      "stories": 3,
      "incidents": 2,
      "last": "db8c6947615798e7",
-     "newest": "2026-12-18T12:03:40Z"
+     "newest": "2026-12-18T13:45:20Z"
     },
     {
      "name": "Vevey",
