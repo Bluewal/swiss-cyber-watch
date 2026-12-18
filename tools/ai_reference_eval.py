@@ -46,9 +46,10 @@ def main() -> int:
     lines = json.loads((ROOT / "tests" / "reference.json").read_text(encoding="utf-8"))["titles"]
     # The question with the offtopic answer (ai.OFFTOPIC), to test it before it is turned on.
     ai.OFFTOPIC = ai.OFFTOPIC or os.environ.get("OFFTOPIC") == "true"
+    ai.VICTIM = ai.VICTIM or os.environ.get("VICTIM") == "true"
     models = [m.strip() for m in (os.environ.get("MODELS") or ",".join(ai.UNIFIED_MODELS)).split(",") if m.strip()]
     md = [f"# Reference test: {len(lines)} headlines checked by hand"
-          f"{' (offtopic answer on)' if ai.OFFTOPIC else ''}\n"]
+          f"{' (offtopic answer on)' if ai.OFFTOPIC else ''}{' (victim rule on)' if ai.VICTIM else ''}\n"]
     results = {}
     for model in models:
         print(f"Model {model}", file=sys.stderr)

@@ -23,6 +23,8 @@ import ai  # noqa: E402
 import collect  # noqa: E402
 
 ai.CALL_BUDGET = 10**6  # a manual test, not a collector run
+if os.environ.get("VICTIM") == "true":  # the rule on who the organisation is (ai.VICTIM), to test it
+    ai.VICTIM = True
 if os.environ.get("SEAT") == "0":  # the question without the seat line, to compare
     ai.SEAT = False
 
@@ -121,7 +123,7 @@ def main() -> int:
                  if t.get("category") in ai.CATEGORIES]
     models = [m.strip() for m in (os.environ.get("MODELS") or ",".join(ai.UNIFIED_MODELS)).split(",") if m.strip()]
     with_teaser = sum(1 for e in entries if e["teaser"])
-    md = [f"# Unified question: shadow test\n\n{len(entries)} stored articles, {with_teaser} with a teaser from "
+    md = [f"# Unified question: shadow test{' (victim rule on)' if ai.VICTIM else ''}\n\n{len(entries)} stored articles, {with_teaser} with a teaser from "
           f"their feed today; {len(reference)} reference titles with a known category.\n"]
     results = {}
     for model in models:
