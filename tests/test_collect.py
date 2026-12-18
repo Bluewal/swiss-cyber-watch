@@ -142,6 +142,19 @@ class ClusterTests(unittest.TestCase):
         self.assertEqual(clusters[1], clusters[2], "same organisation, same story")
         self.assertEqual(len({clusters[0], clusters[1], clusters[3]}), 3)
 
+    def test_separate_keeps_an_article_out_of_every_grouping(self):
+        # Seen 18.12.2026: the SRF kicker "Anstieg wegen KI-Agenten –" tied a Galaxus article to another story
+        # by its headline; "separate" only undid the former AI grouping, not the headline one.
+        items = [{"id": "s1", "title": "Anstieg wegen KI-Agenten – Cybervorfälle bei kritischer Infrastruktur auf Rekordhoch",
+                  "published": "2026-12-16T08:00:00Z", "category": "other", "swiss": True},
+                 {"id": "s2", "title": "Anstieg wegen KI-Agenten – Erneuter Datendiebstahl bei Galaxus-Servicepartner",
+                  "published": "2026-12-18T08:31:00Z", "category": "incident", "swiss": True}]
+        collect.assign_clusters(items)
+        self.assertEqual(items[0]["cluster"], items[1]["cluster"], "alike headlines: one story without the correction")
+        items[1]["separate"] = True
+        collect.assign_clusters(items)
+        self.assertNotEqual(items[0]["cluster"], items[1]["cluster"])
+
     def test_capitalised_word_does_not_tie_a_named_incident(self):
         # Seen 17.12.2026: 'Server' tied an Abacus article to two Microsoft advisories.
         items = [{"id": "v1", "title": "Microsoft warnt vor aktiv ausgenutzter Zero-Day-Lücke in Exchange Server",

@@ -1,0 +1,54 @@
+name: Correction (site owner only)
+description: Correct an article on the dashboard. Applied automatically when opened by the site owner; ignored otherwise.
+title: "Correction"
+labels: [correction]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only the site owner's corrections are applied. To report a mistake, open a blank issue instead.
+        **Value** by choice: *Not an incident*: other (default), advisory, law or policy · *Change the category*
+        and *Put back*: incident, law, advisory, policy or other · *Missed incident*: the organisation hit (optional)
+        · *Wrong organisation*: the name as written in the article, or none · *Wrong place*: the municipality
+        (Zürich, Biel/Bienne) · *Join an incident*: the organisation shown on the site, or another article's link
+        · otherwise empty.
+  - type: input
+    id: link
+    attributes:
+      label: Article link
+      placeholder: https://…
+    validations:
+      required: true
+  - type: dropdown
+    id: what
+    attributes:
+      label: What is wrong
+      options:
+        - Not an incident
+        - "Off topic: hide it"
+        - Change the category
+        - Missed incident
+        - Wrong organisation
+        - "Wrong place: the organisation's head office"
+        - "Swiss: yes"
+        - "Swiss: no"
+        - Join an incident
+        - "Separate: a story of its own"
+        - Put back an article dropped as off topic
+    validations:
+      required: true
+  - type: input
+    id: value
+    attributes:
+      label: Value
+  - type: textarea
+    id: note
+    attributes:
+      label: Why
+      description: Kept in the public history of the corrections.
+  - type: checkboxes
+    id: now
+    attributes:
+      label: When
+      options:
+        - label: Apply now (a normal collection run, no deploy); otherwise at the next one, within 30 minutes
