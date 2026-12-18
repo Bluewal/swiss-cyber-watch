@@ -46,7 +46,26 @@ function touchVisit() {
   try { localStorage.setItem(VISIT_KEY, JSON.stringify({ prev: VISIT.prev, last: VISIT.touched })); } catch (e) { /* blocked */ }
 }
 const isNewItem = (i) => VISIT.prev !== null && Date.parse(i.first_seen || i.published) > VISIT.prev;
-const isNewStory = (c) => c.items.some(isNewItem);
+// A story is "new" when its first article came after the previous visit, "updated" (+n) when it was known
+// then and n articles were added since. Its first article is looked up in all the data, not only the
+// period shown, so a known incident with a fresh article in the 7-day view still reads as updated.
+let firstSeenOf = null, firstSeenFor = null;
+function storyFirstSeen(c) {
+  if (firstSeenFor !== ITEMS) {
+    firstSeenFor = ITEMS; firstSeenOf = new Map();
+    for (const i of ITEMS) {
+      const t = Date.parse(i.first_seen || i.published);
+      if (!(firstSeenOf.get(i.cluster) <= t)) firstSeenOf.set(i.cluster, t);
+    }
+  }
+  return Math.min(...[...new Set(c.items.map((i) => i.cluster))].map((k) => firstSeenOf.get(k) ?? Infinity));
+}
+function storyStatus(c) {
+  if (VISIT.prev === null) return null;
+  const added = c.items.filter(isNewItem).length;
+  if (!added) return null;
+  return storyFirstSeen(c) > VISIT.prev ? { kind: "new" } : { kind: "updated", added };
+}
 const BASE_TITLE = document.title;
 let hiddenArrivals = 0;  // incidents arrived while the tab was in the background: shown in its title
 
@@ -490,21 +509,6 @@ function visitLabel(t) {
   return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 }
 
-// The fourth pill: what came since the last visit, or that nothing did. Hidden on a first visit.
-function renderVisit() {
-  const pill = $("p-new");
-  if (VISIT.prev === null) { pill.hidden = true; return; }
-  const stories = clusters(ITEMS.filter((i) => i.swiss)).filter(isNewStory);
-  const inc = stories.filter((c) => c.latest.category === "incident").length;
-  const n = inc || stories.length;
-  const what = inc ? `incident${inc > 1 ? "s" : ""}` : `stor${n > 1 ? "ies" : "y"}`;
-  $("p-new-val").textContent = n ? `${n} ${what} since ${visitLabel(VISIT.prev)}` : `nothing since ${visitLabel(VISIT.prev)}`;
-  $("p-new-lamp").className = "st" + (inc ? " crit" : n ? " on" : "");
-  pill.classList.toggle("quiet", !n);
-  pill.dataset.go = inc ? "h-incidents" : "h-feed";
-  pill.hidden = false;
-}
-
 function renderStatus() {
   const lamp = $("p-status-lamp");
   if (!META.generated) {
@@ -583,8 +587,11 @@ function glow(node, id) {
   return node;
 }
 
-function newPill() {
-  return el("span", { class: "new-pill", title: "new since your last visit", text: "new" });
+function statusPill(st) {
+  if (!st) return null;
+  return st.kind === "new"
+    ? el("span", { class: "new-pill", title: "new since your previous visit", text: "new" })
+    : el("span", { class: "new-pill upd-pill", title: `${st.added} new article${st.added > 1 ? "s" : ""} since your previous visit`, text: `+${st.added}` });
 }
 
 function incidentLine(c, started) {
@@ -601,17 +608,18 @@ function incidentLine(c, started) {
   // The organisation hit, as written in a headline of the story (collector: ai_target), in bold first:
   // who was hit, readable whatever the headline's language.
   const org = [c.latest, ...c.items].map((i) => i.ai_target).find(Boolean);
-  const fresh = isNewStory(c);
+  const st = storyStatus(c), fresh = st && st.kind === "new";
   const row = el("details", { class: "inc-row" + (recent ? " recent" : "") + (since ? " update" : "") + (fresh ? " fresh" : "") },
     el("summary", {},
       el("span", { class: "dot", "aria-hidden": "true" }),
       // The fact only (first reported on an earlier day), not a claim that the new article brings news.
-      el("span", { class: "t" }, fresh ? newPill() : null, since ? el("span", { class: "upd", text: `since ${since}` }) : null, link(c.latest.link, c.latest.title)),
+      el("span", { class: "t" }, statusPill(st), since ? el("span", { class: "upd", text: `since ${since}` }) : null, link(c.latest.link, c.latest.title)),
       el("span", { class: "m" }, org ? el("strong", { class: "org", text: org }) : null, org ? ` ${rest}` : rest)));
   if (fresh) glow(row, c.items[0].cluster);
   const ul = el("ul");
   for (const item of ordered) {
-    ul.append(el("li", {}, link(item.link, item.title), " ",
+    // Opened, the story shows which of its articles came since the previous visit.
+    ul.append(el("li", st && isNewItem(item) ? { class: "new-art", title: "since your previous visit" } : {}, link(item.link, item.title), " ",
       el("span", { class: "info", text: `· ${item.source_name} · ${ago(item.published)}` })));
   }
   // Said openly when the AI model joined articles the keyword grouping had kept apart.
@@ -638,6 +646,16 @@ function renderIncidents(period) {
   const followUps = F && !state.place ? all.length - (F.incidents || 0) : 0;
   if (followUps > 0) {
     box.append(el("p", { class: "inc-follow", text: `${F.incidents} new · ${followUps} follow-up${followUps > 1 ? "s" : ""} of earlier incidents` }));
+  }
+  // Since the previous visit: new incidents and known ones with new articles, said once above the list.
+  if (VISIT.prev !== null) {
+    const sts = all.map(storyStatus).filter(Boolean);
+    const nNew = sts.filter((x) => x.kind === "new").length, nUpd = sts.length - nNew;
+    if (sts.length) {
+      const parts = [nNew ? `${nNew} new incident${nNew > 1 ? "s" : ""}` : "", nUpd ? `${nUpd} updated` : ""].filter(Boolean);
+      box.append(el("p", { class: "inc-new", title: "Marked since your previous visit. Only your browser keeps that time; it can be turned off on the About page." },
+        el("span", { class: "st", "aria-hidden": "true" }), `${parts.join(" · ")} since ${visitLabel(VISIT.prev)}`));
+    }
   }
   if (state.place) {
     const clear = el("button", { type: "button", class: "chip active inc-place", "aria-label": `Remove the ${state.place} filter` },
@@ -1009,11 +1027,11 @@ function renderFeed(period) {
     const others = [...c.sources].filter((s) => s !== item.source_name);
     const seen = FEED_SEEN.has(item.link);
     FEED_SEEN.add(item.link);
-    const fresh = isNewStory(c);
+    const st = storyStatus(c), fresh = st && st.kind === "new";
     const li = el("li", { class: [seen ? "old" : "", fresh ? "fresh" : ""].join(" ").trim() || undefined },
       el("span", { class: `cat ${item.category}`, text: TAG_LABEL[item.category] || item.category }),
       el("div", {},
-        el("div", { class: "title" }, fresh ? newPill() : null, link(item.link, item.title)),
+        el("div", { class: "title" }, statusPill(st), link(item.link, item.title)),
         el("div", { class: "info" },
           el("span", { class: "lang", text: (item.lang || "").toUpperCase() }),
           el("span", { text: item.source_name }),
@@ -1221,7 +1239,6 @@ function goTo(id, source) {
 /* ---------------------------------------------------------------- init */
 
 function bind() {
-  $("p-new").addEventListener("click", (e) => { e.preventDefault(); goTo(e.currentTarget.dataset.go || "h-incidents"); });
   document.querySelectorAll(".periods button").forEach((b) =>
     b.addEventListener("click", () => {
       state.days = Number(b.dataset.days); state.shown = PAGE;
@@ -1308,7 +1325,6 @@ async function applyUpdate() {
     if (hiddenArrivals) document.title = `(${hiddenArrivals}) ${BASE_TITLE}`;
   }
   renderStatus();
-  renderVisit();
   renderSources();
   renderRansomware();
   renderTicker();
@@ -1350,7 +1366,6 @@ async function init() {
   window.addEventListener("hashchange", () => selectPlace(placeFromHash(), true));
   if (!Array.isArray(ITEMS)) ITEMS = [];
   renderStatus();
-  renderVisit();
   renderSources();
   renderRansomware();
   renderTicker();
