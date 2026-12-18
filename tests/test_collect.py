@@ -890,6 +890,24 @@ class AITests(unittest.TestCase):
         self.assertTrue(all(h.get("Cf-aig-authorization") == "Bearer tok" and "Authorization" not in h for h in sent),
                         "the gateway token, never a Cloudflare API token")
 
+    def test_period_edge_to_the_second(self):
+        def fetcher(url):
+            if "inside-it" in url:
+                return RSS
+            raise collect.FeedError("offline")
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, self.ENV):
+            out = Path(tmp)
+            with mock.patch.object(collect.ai, "post", fake_model("incident", swiss="yes")):
+                collect.run(NOW, fetcher, out)
+            stats = json.loads((out / "stats.json").read_text())
+            first = min(stats["periods"]["90"]["incident_started"].values())
+            # A run exactly 7 days after an incident began, with a fraction of a second: the check must agree.
+            later = collect.parse_iso(first) + collect.dt.timedelta(days=7, microseconds=400000)
+            with mock.patch.object(collect.ai, "post", fake_model("incident", swiss="yes")):
+                collect.run(later, fetcher, out)
+            meta = json.loads((out / "meta.json").read_text())
+            self.assertEqual(meta.get("consistency") or [], [])
+
     def test_offtopic_off_leaves_the_question_unchanged(self):
         self.assertEqual(collect.ai.unified_prompt(offtopic=False, victim=False), collect.ai.UNIFIED_PROMPT)
         self.assertNotIn("offtopic", collect.ai.categories(False))
