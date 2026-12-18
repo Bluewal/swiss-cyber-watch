@@ -1029,24 +1029,21 @@ function dayBars(values, color, colors, dim) {
   return root;
 }
 
-// A share that moves within a narrow band: a line scaled to its own range, unusual days as red dots.
-function rangeLine(values, color, odd) {
-  const W = 200, H = 30, n = values.length, lo = Math.min(...values), hi = Math.max(...values), span = hi - lo || 1;
-  const pts = values.map((v, k) => [(k / Math.max(1, n - 1)) * W, H - 3 - ((v - lo) / span) * (H - 6)]);
+// Switzerland's daily share of web attacks: bars from zero (a small move stays small), the usual level
+// (the 90-day median) as a dashed line, unusual days (over twice that median) in red, as on the Radar chart.
+function shareBars(values, typical, odd) {
+  const W = 200, H = 30, n = values.length, gap = n > 40 ? 0.6 : 1.5, bw = W / n - gap;
+  const max = Math.max(1e-9, ...values, typical * 1.25);
   const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "none", "aria-hidden": "true" });
-  root.append(svg("path", { d: pts.map((p, k) => `${k ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(""),
-    fill: "none", stroke: color, "stroke-width": 1.5, "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }));
-  // Unusual days as the big chart draws them: a faint band and a red stretch of line (a lone day: a dot),
-  // not one square per day, which piled up on 90 days.
-  for (let k = 0; k < n; k++) {
-    if (!odd[k] || odd[k - 1]) continue;
-    let e = k;
-    while (e + 1 < n && odd[e + 1]) e++;
-    const half = W / Math.max(1, n - 1) / 2, x0 = Math.max(0, pts[k][0] - half), x1 = Math.min(W, pts[e][0] + half);
-    root.insertBefore(svg("rect", { x: x0, y: 0, width: x1 - x0, height: H, fill: C.crit, opacity: 0.1 }), root.firstChild);
-    if (e > k) root.append(svg("path", { d: pts.slice(k, e + 1).map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(""),
-      fill: "none", stroke: C.crit, "stroke-width": 2, "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }));
-    else root.append(svg("circle", { cx: pts[k][0], cy: pts[k][1], r: 1.6, fill: C.crit }));
+  values.forEach((v, k) => {
+    const h = v ? Math.max(1.5, (v / max) * H) : 1;
+    root.append(svg("rect", { x: k * (W / n), y: H - h, width: bw, height: h,
+      fill: odd[k] ? C.crit : C.blue, class: v ? "on" : "zero" }));
+  });
+  if (typical > 0) {
+    const y = (H - (typical / max) * H).toFixed(1);
+    root.append(svg("line", { x1: 0, x2: W, y1: y, y2: y, stroke: C.text || "#c9d4e5", "stroke-width": 1,
+      "stroke-dasharray": "3 3", "vector-effect": "non-scaling-stroke", opacity: 0.7, class: "typical" }));
   }
   return root;
 }
@@ -1127,8 +1124,10 @@ function renderBrief() {
     const ranks = keys.map((k) => rd[k] && rd[k].rank).filter(Boolean).sort((a, b) => a - b);
     const rank = ranks.length ? ranks[Math.floor(ranks.length / 2)] : null;
     const n = odd.filter(Boolean).length;
-    const t = tile("k-web", "", "web attacks", 0, rangeLine(shares, C.blue, odd),
-      `typical rank · ${n ? `${n} unusual ${n > 1 ? "days" : "day"}` : "no unusual day"}`, "h-radar", null, true);
+    // The figure is the typical rank; the bars are the daily share (higher = more targeted), with the usual
+    // share dashed, so a reader sees at once whether the period was quiet.
+    const t = tile("k-web", "", "web attacks", 0, shareBars(shares, typical, odd),
+      `typical rank · ┄ usual · ${n ? `${n} unusual ${n > 1 ? "days" : "day"}` : "no unusual day"}`, "h-radar", null, true);
     const num = t.querySelector(".num");
     num.dataset.v = ""; num.textContent = rank ? ordinal(rank) : "100+";
     tiles.push(t);
