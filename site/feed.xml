@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-18T08:31:38Z</updated>
+  <updated>2026-12-18T08:50:01Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:6483cab8b996c4ec</id>
+    <title>Swiss utilities provider SIG falls victim to cyberattack</title>
+    <link rel="alternate" href="https://www.swissinfo.ch/eng/various/geneva-sig-falls-victim-to-a-customer-data-breach/92562402"/>
+    <published>2026-12-18T08:50:01Z</published>
+    <updated>2026-12-18T08:50:01Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swissinfo</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:2709bbc9814dc983</id>
     <title>Digitec Galaxus victime d'une vaste cyberattaque</title>
@@ -443,15 +452,6 @@
     <id>tag:watch.lucienpannatier.ch,2026:e3bf8977bbca6719</id>
     <title>Les bases légales existantes suffisent pour un appui de l’OFCS par l’armée en cas de cyberincident</title>
     <link rel="alternate" href="https://www.admin.ch/fr/newnsb/1oSN7wl8OxwR"/>
-    <published>2026-12-11T00:00:00Z</published>
-    <updated>2026-12-11T00:00:00Z</updated>
-    <category term="policy"/>
-    <summary>Policy · Swiss Federal Administration</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:9cab12876cb6282d</id>
-    <title>Ouverture d’une consultation DFJP: Loi fédérale sur la modification de lois fédérales dans le cadre de l’application de l’acquis de Schengen dans le domaine de la protection des données personnelles</title>
-    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/b3ri84ntMVIF"/>
     <published>2026-12-11T00:00:00Z</published>
     <updated>2026-12-11T00:00:00Z</updated>
     <category term="policy"/>

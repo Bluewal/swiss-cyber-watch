@@ -1,5 +1,30 @@
 [
  {
+  "id": "6483cab8b996c4ec",
+  "title": "Swiss utilities provider SIG falls victim to cyberattack",
+  "link": "https://www.swissinfo.ch/eng/various/geneva-sig-falls-victim-to-a-customer-data-breach/92562402",
+  "source": "swissinfo",
+  "source_name": "Swissinfo",
+  "kind": "press",
+  "lang": "en",
+  "published": "2026-12-18T08:50:01Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Genève",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "SIG",
+  "ai_same": "",
+  "first_seen": "2026-12-18T09:48:05Z",
+  "cluster": "6483cab8b996c4ec",
+  "places": [
+   "Geneva"
+  ],
+  "place_seat": true
+ },
+ {
   "id": "4ebf976cb97b7bb5",
   "title": "Anstieg wegen KI-Agenten – Erneuter Datendiebstahl bei Galaxus-Servicepartner",
   "link": "https://www.srf.ch/news/wirtschaft/anstieg-wegen-ki-agenten-erneuter-datendiebstahl-bei-galaxus-servicepartner",
