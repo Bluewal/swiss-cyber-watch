@@ -17,6 +17,15 @@
     <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT, ICTjournal (news), LFM, Blick Romandie · 6 articles</summary>
   </entry>
   <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:2709bbc9814dc983</id>
+    <title>Digitec Galaxus victime d'une vaste cyberattaque</title>
+    <link rel="alternate" href="https://www.20min.ch/fr/story/une-semaine-avant-noel-digitec-galaxus-victime-d-une-vaste-cyberattaque-103687522"/>
+    <published>2026-12-17T18:59:43Z</published>
+    <updated>2026-12-18T10:40:20Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Inside IT, SRF News, Swiss IT Magazine, 20 minutes, Blick · 6 articles</summary>
+  </entry>
+  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:1b40abcdce9832c5</id>
     <title>Une vaste cyberattaque vise les restaurants de toute la Suisse</title>
     <link rel="alternate" href="https://www.blick.ch/fr/suisse/police-une-cyberattaque-vise-les-restaurants-de-toute-la-suisse/sm3666c"/>
@@ -35,15 +44,6 @@
     <summary>Incident · Swissinfo</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:2709bbc9814dc983</id>
-    <title>Digitec Galaxus victime d'une vaste cyberattaque</title>
-    <link rel="alternate" href="https://www.20min.ch/fr/story/une-semaine-avant-noel-digitec-galaxus-victime-d-une-vaste-cyberattaque-103687522"/>
-    <published>2026-12-17T18:59:43Z</published>
-    <updated>2026-12-18T08:31:38Z</updated>
-    <category term="incident"/>
-    <summary>Incident · SRF News, 20 minutes, Blick · 4 articles</summary>
-  </entry>
-  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:ddc85f20d6932168</id>
     <title>Swiss prosecutors charge suspected Russian hackers</title>
     <link rel="alternate" href="https://www.swissinfo.ch/eng/various/federal-public-prosecutors-office-charges-two-suspected-russian-hackers/92564841"/>
@@ -59,7 +59,7 @@
     <published>2026-12-11T21:23:14Z</published>
     <updated>2026-12-18T05:05:57Z</updated>
     <category term="other"/>
-    <summary>Other · SRF News, 20 Minuten, Swisscybersecurity.net, Netzwoche, NZZ, Inside IT · 14 articles</summary>
+    <summary>Other · SRF News, 20 Minuten, Swisscybersecurity.net, Netzwoche, NZZ, Inside IT · 15 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:12bf050e1e039de4</id>
@@ -368,15 +368,6 @@
     <summary>Law enforcement · Swiss Federal Administration</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:614b6cba1b8a91f7</id>
-    <title>Diese Hackerangriffe haben die Schweiz 2026 getroffen</title>
-    <link rel="alternate" href="https://www.20min.ch/story/hackerangriffe-2026-in-der-schweiz-alle-faelle-im-ueberblick-103680965"/>
-    <published>2026-12-12T14:27:31Z</published>
-    <updated>2026-12-12T14:27:31Z</updated>
-    <category term="other"/>
-    <summary>Other · 20 Minuten</summary>
-  </entry>
-  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:5eda45e681719b53</id>
     <title>Swiss energy firms join forces to tackle cyber threats</title>
     <link rel="alternate" href="https://www.swissinfo.ch/eng/energy-transition/swiss-energy-firms-join-forces-to-tackle-cyber-threats/92531752"/>
@@ -452,6 +443,15 @@
     <id>tag:watch.lucienpannatier.ch,2026:e3bf8977bbca6719</id>
     <title>Les bases légales existantes suffisent pour un appui de l’OFCS par l’armée en cas de cyberincident</title>
     <link rel="alternate" href="https://www.admin.ch/fr/newnsb/1oSN7wl8OxwR"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="policy"/>
+    <summary>Policy · Swiss Federal Administration</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:9cab12876cb6282d</id>
+    <title>Ouverture d’une consultation DFJP: Loi fédérale sur la modification de lois fédérales dans le cadre de l’application de l’acquis de Schengen dans le domaine de la protection des données personnelles</title>
+    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/b3ri84ntMVIF"/>
     <published>2026-12-11T00:00:00Z</published>
     <updated>2026-12-11T00:00:00Z</updated>
     <category term="policy"/>

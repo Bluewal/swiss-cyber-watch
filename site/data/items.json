@@ -25,6 +25,30 @@
   "place_seat": true
  },
  {
+  "id": "061dffdb9fa66bb0",
+  "title": "Galaxus meldet Cyberangriff auf Servicepartner",
+  "link": "https://www.inside-it.ch/galaxus-meldet-cyberangriff-auf-servicepartner-20261218",
+  "source": "inside-it",
+  "source_name": "Inside IT",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-18T10:40:20Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Zürich",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Galaxus",
+  "ai_same": "e2ebf095b8517e2f",
+  "first_seen": "2026-12-18T10:47:48Z",
+  "cluster": "2709bbc9814dc983",
+  "places": [
+   "Zurich"
+  ]
+ },
+ {
   "id": "9749cf92f9fa2204",
   "title": "Hacker in azione: presa di mira anche GastroSuisse",
   "link": "https://www.tio.ch/svizzera/attualita/1969381/attacco-gastrosuisse-clienti-associazione-invita",
@@ -182,6 +206,30 @@
   "first_seen": "2026-12-18T08:47:49Z",
   "cluster": "ddc85f20d6932168",
   "places": []
+ },
+ {
+  "id": "bdc1dd2e9e5b2ae5",
+  "title": "450'000 Datensätze von Digitec Galaxus angeblich in Hackerhand",
+  "link": "https://www.itmagazine.ch/artikel/88746/450000_Datensaetze_von_Digitec_Galaxus_angeblich_in_Hackerhand.html",
+  "source": "itmagazine",
+  "source_name": "Swiss IT Magazine",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-18T06:55:47Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Zürich",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Digitec Galaxus",
+  "ai_same": "e2ebf095b8517e2f",
+  "first_seen": "2026-12-18T10:47:48Z",
+  "cluster": "2709bbc9814dc983",
+  "places": [
+   "Zurich"
+  ]
  },
  {
   "id": "10456e151a42856a",
@@ -2128,7 +2176,7 @@
  },
  {
   "id": "614b6cba1b8a91f7",
-  "title": "Diese Hackerangriffe haben die Schweiz 2026 getroffen",
+  "title": "Der Überblick: Diese Firmen wurden von Hackern angegriffen",
   "link": "https://www.20min.ch/story/hackerangriffe-2026-in-der-schweiz-alle-faelle-im-ueberblick-103680965",
   "source": "20min-de",
   "source_name": "20 Minuten",
@@ -2138,7 +2186,7 @@
   "category": "other",
   "swiss": true,
   "first_seen": "2026-12-14T12:01:19Z",
-  "cluster": "614b6cba1b8a91f7",
+  "cluster": "655c2cc7e247e7af",
   "places": [],
   "ai_category": "other",
   "ai_swiss": "yes"
