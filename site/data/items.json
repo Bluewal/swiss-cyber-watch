@@ -1,5 +1,32 @@
 [
  {
+  "id": "303ec69a34bace4f",
+  "title": "Cyberattaque au tl: des données clients ont été volées",
+  "link": "https://www.lfm.ch/actualite/suisse/romandie/vaud/lausanne/cyberattaque-au-tl-des-donnees-clients-ont-ete-volees/",
+  "source": "lfm",
+  "source_name": "LFM",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-18T16:29:18Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Lausanne",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "tl",
+  "ai_same": "6f4fce817f17fab4",
+  "first_seen": "2026-12-18T16:47:57Z",
+  "cluster": "6f4fce817f17fab4",
+  "places": [
+   "Lausanne"
+  ],
+  "place_seat": true
+ },
+ {
   "id": "72b48dc11109ff22",
   "title": "Des données personnelles volées lors d’une cyberattaque des TL",
   "link": "https://www.20min.ch/fr/story/vaud-des-donnees-personnelles-volees-lors-d-une-cyberattaque-des-tl-103687923",

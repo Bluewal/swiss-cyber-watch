@@ -5,16 +5,16 @@
   <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed-incidents.xml"/>
-  <updated>2026-12-18T16:12:20Z</updated>
+  <updated>2026-12-18T16:29:18Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:6f4fce817f17fab4</id>
-    <title>Des données personnelles volées lors d’une cyberattaque des TL</title>
-    <link rel="alternate" href="https://www.20min.ch/fr/story/vaud-des-donnees-personnelles-volees-lors-d-une-cyberattaque-des-tl-103687923"/>
+    <title>Cyberattaque au tl: des données clients ont été volées</title>
+    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/romandie/vaud/lausanne/cyberattaque-au-tl-des-donnees-clients-ont-ete-volees/"/>
     <published>2026-12-16T09:42:52Z</published>
-    <updated>2026-12-18T16:12:20Z</updated>
+    <updated>2026-12-18T16:29:18Z</updated>
     <category term="incident"/>
-    <summary>Incident · 20 minutes, Swisscybersecurity.net, Netzwoche, Inside IT, ICTjournal (news), LFM, Blick Romandie · 7 articles</summary>
+    <summary>Incident · LFM, 20 minutes, Swisscybersecurity.net, Netzwoche, Inside IT, ICTjournal (news), Blick Romandie · 8 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:2709bbc9814dc983</id>

@@ -611,9 +611,9 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-18T16:17:52Z",
+  "generated": "2026-12-18T16:47:57Z",
   "7": {
-   "stories": 53,
+   "stories": 52,
    "incidents": 17,
    "incident_started": {
     "6f4fce817f17fab4": "2026-12-16T09:42:52Z",
@@ -633,8 +633,7 @@
     "b89b333e4f1f443e": "2026-12-15T14:35:47Z",
     "e049037578a11bf8": "2026-12-14T14:50:46Z",
     "0f5f1dfc2b1e0b64": "2026-12-14T09:38:02Z",
-    "c65f00274c351e21": "2026-12-12T10:07:33Z",
-    "37fdf2312734b68c": "2026-12-11T11:17:52Z"
+    "c65f00274c351e21": "2026-12-12T10:07:33Z"
    },
    "official": 3,
    "incident_stories": [
@@ -655,8 +654,7 @@
     "b89b333e4f1f443e",
     "e049037578a11bf8",
     "0f5f1dfc2b1e0b64",
-    "c65f00274c351e21",
-    "37fdf2312734b68c"
+    "c65f00274c351e21"
    ],
    "places": [
     {
@@ -671,14 +669,7 @@
      "stories": 3,
      "incidents": 2,
      "last": "6f4fce817f17fab4",
-     "newest": "2026-12-18T16:12:20Z"
-    },
-    {
-     "name": "Bern",
-     "stories": 2,
-     "incidents": 1,
-     "last": "ae3fa81624c33830",
-     "newest": "2026-12-16T11:12:43Z"
+     "newest": "2026-12-18T16:29:18Z"
     },
     {
      "name": "Biel",
@@ -721,6 +712,13 @@
      "incidents": 0,
      "last": "b0b5edbe71b5605f",
      "newest": "2026-12-17T13:28:24Z"
+    },
+    {
+     "name": "Bern",
+     "stories": 1,
+     "incidents": 0,
+     "last": "ae3fa81624c33830",
+     "newest": "2026-12-16T11:12:43Z"
     },
     {
      "name": "Engelberg",
@@ -841,7 +839,7 @@
      "stories": 3,
      "incidents": 2,
      "last": "6f4fce817f17fab4",
-     "newest": "2026-12-18T16:12:20Z"
+     "newest": "2026-12-18T16:29:18Z"
     },
     {
      "name": "Vevey",
@@ -1020,7 +1018,7 @@
      "stories": 3,
      "incidents": 2,
      "last": "6f4fce817f17fab4",
-     "newest": "2026-12-18T16:12:20Z"
+     "newest": "2026-12-18T16:29:18Z"
     },
     {
      "name": "Vevey",
