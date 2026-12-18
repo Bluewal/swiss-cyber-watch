@@ -134,6 +134,16 @@ def build(form: dict, items: list[dict], dropped: list[dict], communes: dict) ->
     raise Refused("unknown correction")
 
 
+def story_links(link: str, items: list[dict]) -> list[str]:
+    """"Not an incident" and "Wrong organisation" are about the incident, not one article: they apply to
+    every article of its story that is an incident (from a notification, the link is the story's headline
+    article). The other corrections apply to the article alone."""
+    cluster = next((i.get("cluster") for i in items if i["link"] == link), None)
+    others = [i["link"] for i in items if cluster and i.get("cluster") == cluster and i["link"] != link
+              and i.get("category") == "incident"]
+    return [link] + others
+
+
 def dump(corrections: dict) -> str:
     """One line per article, so that every correction is one line in the history."""
     lines = [f"    {json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False)}"
@@ -171,12 +181,17 @@ def main() -> int:
             communes = collect.load_json(ROOT / "collector" / "communes.json", {})
             link, fix = build(form, items, dropped, communes)
             note = (form["note"] or form["what"]).replace("\n", " ").strip()
-            entry = {**corrections["items"].get(link, {}), **fix}
-            entry["note"] = f"{note} {tag}"
-            corrections["items"][link] = entry
+            story_wide = KINDS.get(form["what"].strip()) in ("not_incident", "organisation")
+            links = story_links(link, items) if story_wide else [link]
+            for each in links:
+                entry = {**corrections["items"].get(each, {}), **fix}
+                entry["note"] = f"{note} {tag}"
+                corrections["items"][each] = entry
             now = "[x]" in form["now"].lower()
             when = "now (a collection run starts)" if now else "at the next collection, within 30 minutes"
-            message = f"Written: `{json.dumps(fix, ensure_ascii=False)}` for {link}. Applied {when}. Reopen this issue to undo."
+            more = f" and the {len(links) - 1} other article(s) of its story" if len(links) > 1 else ""
+            message = (f"Written: `{json.dumps(fix, ensure_ascii=False)}` for {link}{more}. Applied {when}. "
+                       "Reopen this issue to undo.")
             changed = True
     except Refused as exc:
         message = f"Not written: {exc}."
