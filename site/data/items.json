@@ -40,13 +40,15 @@
   "ai_category": "incident",
   "ai_swiss": "yes",
   "ai_place": "",
-  "ai_target": "GastroSuisse",
+  "ai_target": "Aleno",
   "ai_same": "",
   "first_seen": "2026-12-18T10:18:07Z",
-  "cluster": "9749cf92f9fa2204",
+  "cluster": "1b40abcdce9832c5",
   "places": [
    "Zurich"
   ],
+  "same_as": "https://www.20min.ch/story/cyberangriff-achtung-betrugsfalle-gastro-reservationssystem-gehackt-103686923",
+  "corrected": true,
   "place_seat": true
  },
  {
@@ -64,8 +66,10 @@
   "ai_swiss": "yes",
   "ai_place": "",
   "first_seen": "2026-12-18T10:18:07Z",
-  "cluster": "196cfa734bcbb1da",
-  "places": []
+  "cluster": "1b40abcdce9832c5",
+  "places": [],
+  "same_as": "https://www.20min.ch/story/cyberangriff-achtung-betrugsfalle-gastro-reservationssystem-gehackt-103686923",
+  "corrected": true
  },
  {
   "id": "a1605fe32f4e0542",

@@ -447,8 +447,8 @@
   },
   {
    "day": "2026-12-18",
-   "incident": 2,
-   "other": 2
+   "incident": 1,
+   "other": 1
   }
  ],
  "ransomware": {
@@ -613,14 +613,13 @@
  "periods": {
   "generated": "2026-12-18T10:18:07Z",
   "7": {
-   "stories": 49,
-   "incidents": 19,
+   "stories": 47,
+   "incidents": 18,
    "incident_started": {
     "6f4fce817f17fab4": "2026-12-16T09:42:52Z",
-    "9749cf92f9fa2204": "2026-12-18T09:55:18Z",
+    "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
     "6483cab8b996c4ec": "2026-12-18T08:50:01Z",
     "2709bbc9814dc983": "2026-12-17T18:59:43Z",
-    "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
     "9ca045d87aac6aba": "2026-12-17T18:49:12Z",
     "66a5b122051f97ec": "2026-12-17T15:59:36Z",
     "e4f3cae6e599bde7": "2026-12-16T15:30:03Z",
@@ -640,10 +639,9 @@
    "official": 3,
    "incident_stories": [
     "6f4fce817f17fab4",
-    "9749cf92f9fa2204",
+    "1b40abcdce9832c5",
     "6483cab8b996c4ec",
     "2709bbc9814dc983",
-    "1b40abcdce9832c5",
     "9ca045d87aac6aba",
     "66a5b122051f97ec",
     "e4f3cae6e599bde7",
@@ -663,9 +661,9 @@
    "places": [
     {
      "name": "Zurich",
-     "stories": 6,
-     "incidents": 5,
-     "last": "9749cf92f9fa2204",
+     "stories": 5,
+     "incidents": 4,
+     "last": "1b40abcdce9832c5",
      "newest": "2026-12-18T09:55:18Z"
     },
     {
@@ -755,14 +753,13 @@
    ]
   },
   "30": {
-   "stories": 69,
-   "incidents": 27,
+   "stories": 67,
+   "incidents": 26,
    "incident_started": {
     "6f4fce817f17fab4": "2026-12-16T09:42:52Z",
-    "9749cf92f9fa2204": "2026-12-18T09:55:18Z",
+    "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
     "6483cab8b996c4ec": "2026-12-18T08:50:01Z",
     "2709bbc9814dc983": "2026-12-17T18:59:43Z",
-    "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
     "9ca045d87aac6aba": "2026-12-17T18:49:12Z",
     "66a5b122051f97ec": "2026-12-17T15:59:36Z",
     "e4f3cae6e599bde7": "2026-12-16T15:30:03Z",
@@ -789,10 +786,9 @@
    "official": 11,
    "incident_stories": [
     "6f4fce817f17fab4",
-    "9749cf92f9fa2204",
+    "1b40abcdce9832c5",
     "6483cab8b996c4ec",
     "2709bbc9814dc983",
-    "1b40abcdce9832c5",
     "9ca045d87aac6aba",
     "66a5b122051f97ec",
     "e4f3cae6e599bde7",
@@ -819,9 +815,9 @@
    "places": [
     {
      "name": "Zurich",
-     "stories": 7,
-     "incidents": 6,
-     "last": "9749cf92f9fa2204",
+     "stories": 6,
+     "incidents": 5,
+     "last": "1b40abcdce9832c5",
      "newest": "2026-12-18T09:55:18Z"
     },
     {
@@ -932,14 +928,13 @@
    ]
   },
   "90": {
-   "stories": 72,
-   "incidents": 28,
+   "stories": 70,
+   "incidents": 27,
    "incident_started": {
     "6f4fce817f17fab4": "2026-12-16T09:42:52Z",
-    "9749cf92f9fa2204": "2026-12-18T09:55:18Z",
+    "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
     "6483cab8b996c4ec": "2026-12-18T08:50:01Z",
     "2709bbc9814dc983": "2026-12-17T18:59:43Z",
-    "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
     "9ca045d87aac6aba": "2026-12-17T18:49:12Z",
     "66a5b122051f97ec": "2026-12-17T15:59:36Z",
     "e4f3cae6e599bde7": "2026-12-16T15:30:03Z",
@@ -967,10 +962,9 @@
    "official": 12,
    "incident_stories": [
     "6f4fce817f17fab4",
-    "9749cf92f9fa2204",
+    "1b40abcdce9832c5",
     "6483cab8b996c4ec",
     "2709bbc9814dc983",
-    "1b40abcdce9832c5",
     "9ca045d87aac6aba",
     "66a5b122051f97ec",
     "e4f3cae6e599bde7",
@@ -1005,9 +999,9 @@
     },
     {
      "name": "Zurich",
-     "stories": 7,
-     "incidents": 6,
-     "last": "9749cf92f9fa2204",
+     "stories": 6,
+     "incidents": 5,
+     "last": "1b40abcdce9832c5",
      "newest": "2026-12-18T09:55:18Z"
     },
     {
