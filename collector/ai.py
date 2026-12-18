@@ -96,7 +96,7 @@ VICTIM_TEXT = (" The organisation is the one actually attacked or breached: an a
                " says it is targeted too; when the teaser shows this, give the one attacked if it is named, else null.")
 # HISTORY = True: an attack told as history is not an incident (SRF, 18.12.2026: "Datensicherheit 1985 – …
 # Als Hacker die Schweiz knackten" became an incident on the city of Biel). Off, the question is unchanged.
-HISTORY = False
+HISTORY = True  # on since 18.12.2026: reference 89.7/103 over 3 runs, the 1985 story right each time
 HISTORY_TEXT = ("An attack told as history (an anniversary, an archive story, a look back over past years) is other:"
                 " an incident is a recent attack.\n")
 OFFTOPIC_LINE = """- offtopic: the article is not about cybersecurity, computer crime or digital security at all (sport, culture, health, politics, a person's portrait), even when a word such as vulnérabilité, attaque, virus, hacker or piratage appears in another sense. An article about cyber in any way is never offtopic: when unsure, choose one of the other categories.
