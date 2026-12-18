@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-18T14:16:33Z</updated>
+  <updated>2026-12-18T14:57:19Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:266516843ffa0e7b</id>
+    <title>Cyberangriffe in der Schweiz – Was tun, wenn mich digitale Ausfälle und Angriffe betreffen?</title>
+    <link rel="alternate" href="https://www.srf.ch/news/ratgeber/cyberangriffe-in-der-schweiz-was-tun-wenn-mich-digitale-ausfaelle-und-angriffe-betreffen"/>
+    <published>2026-12-18T14:57:19Z</published>
+    <updated>2026-12-18T14:57:19Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · SRF News</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:1b40abcdce9832c5</id>
     <title>Une vaste cyberattaque vise les restaurants de toute la Suisse</title>
@@ -447,14 +456,5 @@
     <updated>2026-12-12T04:30:09Z</updated>
     <category term="advisory"/>
     <summary>Advisory · Le Temps (Cyber)</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:37fdf2312734b68c</id>
-    <title>La Mobilière limite ses services après une cyberattaque</title>
-    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/la-mobiliere-limite-ses-services-apres-une-cyberattaque/"/>
-    <published>2026-12-11T11:17:52Z</published>
-    <updated>2026-12-11T16:29:21Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Swisscybersecurity.net, Netzwoche, LFM, Inside IT · 4 articles</summary>
   </entry>
 </feed>
