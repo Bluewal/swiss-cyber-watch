@@ -1,23 +1,5 @@
 [
  {
-  "id": "68644968e317f483",
-  "title": "Stan Wawrinka, la force de la vulnérabilité",
-  "link": "https://www.blick.ch/fr/sport/stan-wawrinka-ses-doutes-ses-triomphes-et-ses-adieux-au-tennis/zhg83gx",
-  "source": "blick-fr",
-  "source_name": "Blick Romandie",
-  "kind": "press",
-  "lang": "fr",
-  "published": "2026-12-18T08:43:16Z",
-  "category": "other",
-  "swiss": true,
-  "ai_category": "other",
-  "ai_swiss": "yes",
-  "ai_place": "",
-  "first_seen": "2026-12-18T08:47:49Z",
-  "cluster": "68644968e317f483",
-  "places": []
- },
- {
   "id": "4ebf976cb97b7bb5",
   "title": "Anstieg wegen KI-Agenten – Erneuter Datendiebstahl bei Galaxus-Servicepartner",
   "link": "https://www.srf.ch/news/wirtschaft/anstieg-wegen-ki-agenten-erneuter-datendiebstahl-bei-galaxus-servicepartner",
@@ -33,13 +15,15 @@
   "ai_category": "incident",
   "ai_swiss": "yes",
   "ai_place": "",
-  "ai_target": "",
+  "ai_target": "Digitec Galaxus",
   "ai_same": "",
   "first_seen": "2026-12-18T08:47:49Z",
-  "cluster": "655c2cc7e247e7af",
+  "cluster": "2709bbc9814dc983",
   "places": [
    "Zurich"
-  ]
+  ],
+  "same_as": "https://www.20min.ch/fr/story/une-semaine-avant-noel-digitec-galaxus-victime-d-une-vaste-cyberattaque-103687522",
+  "corrected": true
  },
  {
   "id": "8d4808deda74e829",
