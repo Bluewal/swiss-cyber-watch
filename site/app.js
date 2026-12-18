@@ -644,6 +644,16 @@ function barChart(container, series, opts) {
     line.append(tip);
     overlay.push(line);
   }
+  if (opts.threshold && opts.threshold.value <= nice) {
+    // The level above which a day counts as unusual: a thin dotted red line, only when it fits the scale
+    // (a quiet period keeps its own scale instead of being squashed under a line nobody reaches).
+    const y = padT + (H - padT - padB) * (1 - opts.threshold.value / nice);
+    const line = svg("line", { x1: padL, x2: W, y1: y, y2: y, class: "threshold" });
+    const tip = svg("title");
+    tip.textContent = opts.threshold.label;
+    line.append(tip);
+    overlay.push(line);
+  }
   const slot = (W - padL) / series.length, bw = Math.max(1, slot * 0.72);
   if (opts.partial) {
     // Days before collection started: shaded and labelled, so nobody reads them as a trend.
@@ -662,16 +672,11 @@ function barChart(container, series, opts) {
   // No more date labels than the width can hold (about 56 px each), so they never overlap on a phone.
   const fit = Math.max(2, Math.floor((W - padL) / 56));
   const every = Math.ceil(series.length / Math.min(opts.labels || 8, fit));
-  const points = [];
+  const tops = [];
   series.forEach((s, idx) => {
     let y = H - padB;
     const x = padL + idx * slot + (slot - bw) / 2;
-    if (opts.line) {
-      // A line instead of bars: one point per day (opts.line), the shape of a share that moves little.
-      const v = s.values[0];
-      points.push({ x: padL + idx * slot + slot / 2, y: H - padB - ((H - padT - padB) * Math.min(v.value, nice)) / nice, v });
-    }
-    for (const v of opts.line ? [] : s.values) {
+    for (const v of s.values) {
       if (!v.value) continue;
       const h = ((H - padT - padB) * v.value) / nice;
       y -= h;
@@ -682,52 +687,31 @@ function barChart(container, series, opts) {
       r.append(tip);
       root.append(r);
     }
+    if (opts.oddBands) tops.push({ x: padL + idx * slot + slot / 2, y, v: s.values[0] });
     if (idx % every === 0) {
       const t = svg("text", { x: x + bw / 2, y: H - 4, "text-anchor": "middle", class: "axis" });
       t.textContent = s.short || s.label;
       root.append(t);
     }
   });
-  if (points.length) {
-    const d = points.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join("");
-    root.append(svg("path", { d: `${d}L${points[points.length - 1].x.toFixed(1)},${H - padB}L${points[0].x.toFixed(1)},${H - padB}Z`, class: "area" }));
-    root.append(svg("path", { d, class: "line", pathLength: "1" }));
-    // Unusual days in their own colour: a run of them as a stretch of red line, a lone one as a dot.
-    // (One dot per day made a cluster of touching dots on 90 days.) The last day keeps its dot.
-    const mark = (p, r) => {
-      const dot = svg("circle", { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r, fill: p.v.color, class: "dot" });
-      const tip = svg("title");
-      tip.textContent = p.v.tip;
-      dot.append(tip);
-      root.append(dot);
-    };
+  if (tops.length) {
+    // Unusual days (bars in red): a soft band behind each run, with its dates on top, as on the line chart.
     let run = [];
     const flush = () => {
       if (run.length) {
-        // A soft band behind the unusual days, with their dates on top: reads as a marked period.
         const x0 = run[0].x - slot / 2, x1 = run[run.length - 1].x + slot / 2;
         root.insertBefore(svg("rect", { x: x0, y: padT, width: x1 - x0, height: H - padT - padB, class: "odd-band" }), root.firstChild.nextSibling);
         const a = run[0].v.day, b = run[run.length - 1].v.day;
-        const t = svg("text", { x: (x0 + x1) / 2, y: Math.max(padT + 10, Math.min(...run.map((p) => p.y)) - 10), "text-anchor": "middle", class: "odd-label" });
-        // "10–14 Nov" within a month, "28 Nov – 2 Dec" across two.
+        const t = svg("text", { x: Math.min(W - 30, Math.max(padL + 30, (x0 + x1) / 2)), y: Math.max(padT + 10, Math.min(...run.map((p) => p.y)) - 6),
+          "text-anchor": "middle", class: "odd-label" });
         const sameMonth = a.slice(0, 7) === b.slice(0, 7);
         t.textContent = a === b ? shortDate(a) : sameMonth ? `${Number(a.slice(8))}–${shortDate(b)}` : `${shortDate(a)} – ${shortDate(b)}`;
         root.append(t);
       }
-      if (run.length === 1) mark(run[0], 3.5);
-      else if (run.length > 1) {
-        const seg = svg("path", { d: run.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(""), class: "line odd", stroke: run[0].v.color, pathLength: "1" });
-        const tip = svg("title");
-        tip.textContent = run.map((p) => p.v.tip).join("\n");
-        seg.append(tip);
-        root.append(seg);
-      }
       run = [];
     };
-    points.forEach((p) => { if (p.v.color !== C.blue) run.push(p); else flush(); });
+    tops.forEach((p) => { if (p.v.color === C.crit) run.push(p); else flush(); });
     flush();
-    const lastP = points[points.length - 1];
-    if (lastP.v.color === C.blue) mark(lastP, 3);
   }
   overlay.forEach((n) => root.append(n));
   if (opts.onPick) {
@@ -788,8 +772,10 @@ function renderRadar() {
                  : `${shortDate(key)}: no data` }],
     });
   }
-  barChart(box, series, { height: 190, labels: state.days === 7 ? 7 : 10, unit: " %", padL: 40, line: true,
+  // One bar per day: the chart is read day by day (unusual days in red, a click shows that day's news).
+  barChart(box, series, { height: 190, labels: state.days === 7 ? 7 : 10, unit: " %", padL: 40, oddBands: true,
     baseline: { value: typical, label: `typical level: ${typical.toFixed(2)} % (90-day median)` },
+    threshold: { value: 2 * typical, label: `unusual above ${(2 * typical).toFixed(2)} % (twice the 90-day median)` },
     onPick: (s) => selectDay(s.key) });
 
   // Average over the period, typical rank, and the period before when the history covers it.
@@ -1029,24 +1015,21 @@ function dayBars(values, color, colors, dim) {
   return root;
 }
 
-// A share that moves within a narrow band: a line scaled to its own range, unusual days as red dots.
-function rangeLine(values, color, odd) {
-  const W = 200, H = 30, n = values.length, lo = Math.min(...values), hi = Math.max(...values), span = hi - lo || 1;
-  const pts = values.map((v, k) => [(k / Math.max(1, n - 1)) * W, H - 3 - ((v - lo) / span) * (H - 6)]);
+// Switzerland's daily share of web attacks: bars from zero (a small move stays small), the usual level
+// (the 90-day median) as a dashed line, unusual days (over twice that median) in red, as on the Radar chart.
+function shareBars(values, typical, odd) {
+  const W = 200, H = 30, n = values.length, gap = n > 40 ? 0.6 : 1.5, bw = W / n - gap;
+  const max = Math.max(1e-9, ...values, typical * 1.25);
   const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "none", "aria-hidden": "true" });
-  root.append(svg("path", { d: pts.map((p, k) => `${k ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(""),
-    fill: "none", stroke: color, "stroke-width": 1.5, "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }));
-  // Unusual days as the big chart draws them: a faint band and a red stretch of line (a lone day: a dot),
-  // not one square per day, which piled up on 90 days.
-  for (let k = 0; k < n; k++) {
-    if (!odd[k] || odd[k - 1]) continue;
-    let e = k;
-    while (e + 1 < n && odd[e + 1]) e++;
-    const half = W / Math.max(1, n - 1) / 2, x0 = Math.max(0, pts[k][0] - half), x1 = Math.min(W, pts[e][0] + half);
-    root.insertBefore(svg("rect", { x: x0, y: 0, width: x1 - x0, height: H, fill: C.crit, opacity: 0.1 }), root.firstChild);
-    if (e > k) root.append(svg("path", { d: pts.slice(k, e + 1).map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(""),
-      fill: "none", stroke: C.crit, "stroke-width": 2, "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }));
-    else root.append(svg("circle", { cx: pts[k][0], cy: pts[k][1], r: 1.6, fill: C.crit }));
+  values.forEach((v, k) => {
+    const h = v ? Math.max(1.5, (v / max) * H) : 1;
+    root.append(svg("rect", { x: k * (W / n), y: H - h, width: bw, height: h,
+      fill: odd[k] ? C.crit : C.blue, class: v ? "on" : "zero" }));
+  });
+  if (typical > 0) {
+    const y = (H - (typical / max) * H).toFixed(1);
+    root.append(svg("line", { x1: 0, x2: W, y1: y, y2: y, stroke: C.text || "#c9d4e5", "stroke-width": 1,
+      "stroke-dasharray": "3 3", "vector-effect": "non-scaling-stroke", opacity: 0.7, class: "typical" }));
   }
   return root;
 }
@@ -1127,8 +1110,10 @@ function renderBrief() {
     const ranks = keys.map((k) => rd[k] && rd[k].rank).filter(Boolean).sort((a, b) => a - b);
     const rank = ranks.length ? ranks[Math.floor(ranks.length / 2)] : null;
     const n = odd.filter(Boolean).length;
-    const t = tile("k-web", "", "web attacks", 0, rangeLine(shares, C.blue, odd),
-      `typical rank · ${n ? `${n} unusual ${n > 1 ? "days" : "day"}` : "no unusual day"}`, "h-radar", null, true);
+    // The figure is the typical rank; the bars are the daily share (higher = more targeted), with the usual
+    // share dashed, so a reader sees at once whether the period was quiet.
+    const t = tile("k-web", "", "web attacks", 0, shareBars(shares, typical, odd),
+      `typical rank · ┄ usual · ${n ? `${n} unusual ${n > 1 ? "days" : "day"}` : "no unusual day"}`, "h-radar", null, true);
     const num = t.querySelector(".num");
     num.dataset.v = ""; num.textContent = rank ? ordinal(rank) : "100+";
     tiles.push(t);
