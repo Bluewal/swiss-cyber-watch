@@ -86,7 +86,7 @@ SEAT = True
 # (sport, culture…, found by a word such as "vulnérabilité" in another sense): the collector then drops it
 # (collect.py, data/offtopic.json). Off, the question is word for word the one above. The manual reference
 # test asks it on (ai-eval.yml, offtopic) before it is turned on here.
-OFFTOPIC = False
+OFFTOPIC = True  # on since 18.12.2026: reference test, DeepSeek 87/102, no cyber article dropped
 OFFTOPIC_LINE = """- offtopic: the article is not about cybersecurity, computer crime or digital security at all (sport, culture, health, politics, a person's portrait), even when a word such as vulnérabilité, attaque, virus, hacker or piratage appears in another sense. An article about cyber in any way is never offtopic: when unsure, choose one of the other categories.
 """
 SEAT_LINE = """- seat: only when category is incident and org is given: the Swiss municipality where that organisation is based (its head office; for a hotel, hospital, school, shop or local authority, where it is), from your own knowledge, ONLY if you are certain. Write the municipality as officially written ("Zürich", "Genève", "Biel/Bienne"); for a cantonal authority whose canton you know, its capital. null if you are not certain, if the organisation is not based in Switzerland or has no clear seat. A wrong seat is worse than none. An entry that gives "organisation" is an incident asked again for its seat: that is the organisation hit.

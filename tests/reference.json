@@ -1,10 +1,10 @@
 {
- "_comment": "Reference answers for the AI question, judged on the headline alone (tools/ai_reference_eval.py). 100 real articles of 1-17.12.2026, reviewed line by line on 17.12.2026: category and swiss list the accepted answers (two for true borderline cases); org, for incidents, the organisation as written in the headline. Add every mistake found on the site as a new line. 101-102 added on 18.12.2026: a tennis portrait (offtopic: only with the offtopic answer on, a miss otherwise) and the Galaxus service-partner article.",
+ "_comment": "Reference answers for the AI question, judged on the headline alone (tools/ai_reference_eval.py). 100 real articles of 1-17.12.2026, reviewed line by line on 17.12.2026: category and swiss list the accepted answers (two for true borderline cases); org, for incidents, the organisation as written in the headline. Add every mistake found on the site as a new line. 4 and 65 accept offtopic (a physical spy bug, a munitions factory explosion: not cyber). 101-102 added on 18.12.2026: a tennis portrait (offtopic: only with the offtopic answer on, a miss otherwise) and the Galaxus service-partner article.",
  "titles": [
   {"n": 1, "title": "Kyos, plus de vingt ans d’évolution portés par la cybersécurité et le collectif", "category": ["other"], "swiss": ["yes"]},
   {"n": 2, "title": "Q-Day: la cyberrésilience ne peut pas attendre l’ordinateur quantique", "category": ["other"], "swiss": ["no", "unsure"]},
   {"n": 3, "title": "Cyberangriff auf Pensionskasse des Bundes: Daten abgeflossen", "category": ["incident"], "swiss": ["yes"], "org": "Pensionskasse des Bundes"},
-  {"n": 4, "title": "Wanze in Toilettenpapier eingewickelt: Spionage-Fall bei OpenAI", "category": ["other"], "swiss": ["no", "unsure"]},
+  {"n": 4, "title": "Wanze in Toilettenpapier eingewickelt: Spionage-Fall bei OpenAI", "category": ["other", "offtopic"], "swiss": ["no", "unsure"]},
   {"n": 5, "title": "Smart Glasses können heimlich filmen – Datenschützer warnen", "category": ["advisory"], "swiss": ["no", "unsure"]},
   {"n": 6, "title": "So betreffen dich die gefährlichen PHP-Sicherheitslücken", "category": ["advisory"], "swiss": ["no", "unsure"]},
   {"n": 7, "title": "Russische Aktivistengruppen bekennen sich zum Cyberangriff auf Kühlregale in Europa. Doch stimmt das?", "category": ["other"], "swiss": ["no", "unsure"]},
@@ -65,7 +65,7 @@
   {"n": 62, "title": "Londres accuse Moscou de cyberattaque", "category": ["incident"], "swiss": ["no", "unsure"]},
   {"n": 63, "title": "Gros bug pour les hackers: leur chef de la maintenance arrêté", "category": ["law"], "swiss": ["no", "unsure"]},
   {"n": 64, "title": "Une escroquerie aux cryptos démantelée, des milliers de victimes", "category": ["law"], "swiss": ["no", "unsure"]},
-  {"n": 65, "title": "Explosion in Munitionsfabrik – Rüstungsexperte: «Es zeigt die Vulnerabilität unserer Versorgung»", "category": ["other"], "swiss": ["no", "unsure"]},
+  {"n": 65, "title": "Explosion in Munitionsfabrik – Rüstungsexperte: «Es zeigt die Vulnerabilität unserer Versorgung»", "category": ["other", "offtopic"], "swiss": ["no", "unsure"]},
   {"n": 66, "title": "Les fournisseurs d'énergie suisses unissent leurs forces contre les cybermenaces", "category": ["other"], "swiss": ["yes"]},
   {"n": 67, "title": "Schweizer Behörden beteiligen sich an internationalem Schlag gegen Hackergruppe Akira", "category": ["law"], "swiss": ["yes"]},
   {"n": 68, "title": "Schlag gegen Cyber-Erpresser – Wer steckt hinter der Hackergruppe Akira?", "category": ["other"], "swiss": ["no", "unsure"]},
