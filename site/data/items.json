@@ -1,5 +1,23 @@
 [
  {
+  "id": "8d4808deda74e829",
+  "title": "Mit Googles neuster KI: Über 100 Sicherheitslücken entdeckt",
+  "link": "https://www.20min.ch/story/gemini-titanium-mit-googles-neuster-ki-ueber-100-sicherheitsluecken-entdeckt-103687524",
+  "source": "20min-de",
+  "source_name": "20 Minuten",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-18T07:51:51Z",
+  "category": "other",
+  "swiss": false,
+  "ai_category": "other",
+  "ai_swiss": "no",
+  "ai_place": "",
+  "first_seen": "2026-12-18T08:17:47Z",
+  "cluster": "655c2cc7e247e7af",
+  "places": []
+ },
+ {
   "id": "10456e151a42856a",
   "title": "Digitec Galaxus victime d'une vaste cyberattaque",
   "link": "https://www.20min.ch/fr/story/une-semaine-avant-noel-digitec-galaxus-victime-d-une-vaste-cyberattaque-103687522",
