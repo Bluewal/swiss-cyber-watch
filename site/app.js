@@ -979,35 +979,71 @@ function claimsInPeriod() {
   return Object.entries(rw.daily90 || {}).filter(([d]) => d > since).reduce((n, [, c]) => n + c, 0);
 }
 
-// The key figures as one sentence. Each figure leads to its panel; the federal publications open the
-// feed on them. The figures are the collector's (stats.json, periods); the claims, ransomware.live's.
+// The key figures as four tiles, each with its days drawn as small bars. Each tile leads to its panel.
+// Days before the collection started are drawn as dots, not as zero: no trend is shown that the data cannot give.
+function dayBars(values, color) {
+  const W = 200, H = 30, n = values.length, gap = n > 40 ? 0.6 : 1.5, bw = W / n - gap;
+  const max = Math.max(1, ...values.map((v) => v || 0));
+  const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "none", "aria-hidden": "true" });
+  values.forEach((v, k) => {
+    const x = k * (W / n);
+    if (v == null) root.append(svg("rect", { x, y: H - 1, width: bw, height: 1, class: "nodata" }));
+    else root.append(svg("rect", { x, y: H - Math.max(1.5, (v / max) * H), width: bw, height: Math.max(1.5, (v / max) * H), fill: color, class: v ? "on" : "zero" }));
+  });
+  return root;
+}
+
+// The last `state.days` days, oldest first, as "YYYY-MM-DD", and whether the collection covered each.
+function periodDays() {
+  const end = dataTime(), start = coverageStart(), out = [];
+  for (let k = state.days - 1; k >= 0; k--) {
+    const t = end - k * 86400e3, day = new Date(t).toISOString().slice(0, 10);
+    out.push({ day, covered: start === null || day >= new Date(start).toISOString().slice(0, 10) });
+  }
+  return out;
+}
+
 function renderBrief() {
   const F = figures() || {}, claims = claimsInPeriod(), partial = partialPeriod();
-  const fig = (id, value, one, many, cls) => {
-    let a = $(id);
-    if (!a) {
-      a = el("a", { id, class: cls, href: "#" }, el("b", { class: "n" }), el("span", { class: "w" }));
-      a.addEventListener("click", (e) => { e.preventDefault(); goTo(a.dataset.go, a.dataset.source); });
-    }
-    countUp(a.querySelector(".n"), value);
-    a.querySelector(".w").textContent = ` ${value === 1 ? one : many}`;
-    return a;
-  };
-  const inc = fig("b-inc", F.incidents || 0, "new incident", "new incidents", "b-inc");
-  inc.dataset.go = "h-incidents";
-  // The joining words are spans: on a phone the sentence becomes three figures side by side (style.css).
-  const sep = () => el("span", { class: "sep", text: " · " });
-  const parts = [el("span", { class: "b-when", text: `Last ${state.days} days${partial ? "*" : ""}` }), sep(), inc,
-    el("span", { class: "ctx", text: " reported in Switzerland" })];
-  if (claims != null) {
-    const rw = fig("b-rw", claims, "ransomware claim", "ransomware claims", "b-rw");
-    rw.dataset.go = "h-rw";
-    parts.push(sep(), rw);
+  const days = periodDays(), daily = new Map((STATS.daily || []).map((d) => [d.day, d]));
+  const series = (get) => days.map((d) => (d.covered ? get(d.day) || 0 : null));
+  const official = new Map();
+  for (const i of inPeriod(ITEMS)) if (i.kind === "official") {
+    const d = i.published.slice(0, 10); official.set(d, (official.get(d) || 0) + 1);
   }
-  const off = fig("b-off", F.official || 0, "federal publication", "federal publications", "b-off");
-  off.dataset.go = "h-feed"; off.dataset.source = "admin-ch";
-  parts.push(sep(), off);
-  $("brief").replaceChildren(...parts);
+  const swissArticles = inPeriod(ITEMS).filter((i) => i.swiss).length;
+  const up = (META.sources || []).filter((x) => x.ok).length;
+  const win = `${state.days}d${partial ? "*" : ""}`;
+  const tile = (id, cls, label, value, bars, sub, go, source) => {
+    let t = $(id);
+    if (!t) {
+      t = el("a", { id, class: `kpi ${cls}`, href: "#" },
+        el("div", { class: "k-top" }, el("span", { class: "k-lbl", text: label }), el("span", { class: "k-win" })),
+        el("b", { class: "num" }), el("div", { class: "spark" }), el("div", { class: "k-meta" }));
+      t.addEventListener("click", (e) => { e.preventDefault(); goTo(go, source); });
+    }
+    t.querySelector(".k-win").textContent = win;
+    countUp(t.querySelector(".num"), value);
+    t.querySelector(".spark").replaceChildren(bars);
+    t.querySelector(".k-meta").textContent = sub;
+    return t;
+  };
+  const tiles = [
+    tile("k-inc", "crit", "incidents", F.incidents || 0, dayBars(series((d) => (daily.get(d) || {}).incident), C.crit),
+      "new, as reported in the press", "h-incidents"),
+  ];
+  if (claims != null) {
+    const rw = (STATS.ransomware || {}).daily90 || {};
+    // Claims are known for 90 days whatever the collection start: ransomware.live keeps them.
+    tiles.push(tile("k-rw", "warn", "ransomware", claims, dayBars(days.map((d) => rw[d.day] || 0), C.warn),
+      "leak-site claims, not confirmed", "h-rw"));
+  }
+  tiles.push(
+    tile("k-off", "", "federal", F.official || 0, dayBars(series((d) => official.get(d)), C.blue),
+      "publications of the federal administration", "h-feed", "admin-ch"),
+    tile("k-sto", "dim", "stories", F.stories || 0, dayBars(series((d) => { const x = daily.get(d); return x ? x.incident + x.other : 0; }), "#8FA3C7"),
+      `from ${swissArticles} articles · ${up} sources`, "h-feed"));
+  $("brief").replaceChildren(...tiles);
 }
 
 // Scroll to a panel; with a source, open the feed on it first.
