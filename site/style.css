@@ -528,3 +528,4 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
   .spark { height: 22px; margin-bottom: 7px; }
   .k-meta { font-size: 11px; }
 }
+.tagline .tl-2 { display: block; }  /* the promise on its own line, never cut in two */
