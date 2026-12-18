@@ -82,16 +82,35 @@ Answer with JSON only: {"items": [{"i": <number>, "category": "<category>", "swi
 
 # SEAT = False asks the question without the seat (the line below and its field in the answer).
 SEAT = True
+# OFFTOPIC = True lets the model answer "offtopic" for an article that is not about cybersecurity at all
+# (sport, culture…, found by a word such as "vulnérabilité" in another sense): the collector then drops it
+# (collect.py, data/offtopic.json). Off, the question is word for word the one above. The manual reference
+# test asks it on (ai-eval.yml, offtopic) before it is turned on here.
+OFFTOPIC = False
+OFFTOPIC_LINE = """- offtopic: the article is not about cybersecurity, computer crime or digital security at all (sport, culture, health, politics, a person's portrait), even when a word such as vulnérabilité, attaque, virus, hacker or piratage appears in another sense. An article about cyber in any way is never offtopic: when unsure, choose one of the other categories.
+"""
 SEAT_LINE = """- seat: only when category is incident and org is given: the Swiss municipality where that organisation is based (its head office; for a hotel, hospital, school, shop or local authority, where it is), from your own knowledge, ONLY if you are certain. Write the municipality as officially written ("Zürich", "Genève", "Biel/Bienne"); for a cantonal authority whose canton you know, its capital. null if you are not certain, if the organisation is not based in Switzerland or has no clear seat. A wrong seat is worse than none. An entry that gives "organisation" is an incident asked again for its seat: that is the organisation hit.
 """
 assert SEAT_LINE in UNIFIED_PROMPT
 
 
-def unified_prompt(seat: bool | None = None) -> str:
-    """The question, with the seat line when seat (default SEAT) is on."""
-    if SEAT if seat is None else seat:
-        return UNIFIED_PROMPT
-    return UNIFIED_PROMPT.replace(SEAT_LINE, "").replace(', "seat": "<municipality>" | null}', "}")
+def categories(offtopic: bool | None = None) -> tuple:
+    """The answers accepted for the category: offtopic too when that option is on."""
+    return CATEGORIES + (("offtopic",) if (OFFTOPIC if offtopic is None else offtopic) else ())
+
+
+def unified_prompt(seat: bool | None = None, offtopic: bool | None = None) -> str:
+    """The question, with the seat line when seat (default SEAT) is on, and the offtopic answer when
+    offtopic (default OFFTOPIC) is on."""
+    prompt = UNIFIED_PROMPT
+    if OFFTOPIC if offtopic is None else offtopic:
+        prompt = (prompt.replace("exactly one of incident, law, advisory, policy, other (definitions below)",
+                                 "exactly one of incident, law, advisory, policy, other, offtopic (definitions below)")
+                  .replace("events.\nWhen unsure between incident", "events.\n" + OFFTOPIC_LINE + "When unsure between incident"))
+        assert OFFTOPIC_LINE in prompt and "other, offtopic (definitions" in prompt
+    if not (SEAT if seat is None else seat):
+        prompt = prompt.replace(SEAT_LINE, "").replace(', "seat": "<municipality>" | null}', "}")
+    return prompt
 
 
 class AIError(Exception):
@@ -232,7 +251,7 @@ def unified(items: list[dict], name_in, poster=None, known: list[tuple[str, str]
             status["labelled"] += 1
             continue
         category = (answer or {}).get("category")
-        if category not in CATEGORIES:
+        if category not in categories():
             continue  # asked again next run
         if SEAT and category == "incident":
             item["ai_seat"], item["ai_seat_q"] = seat_of(answer), 1
