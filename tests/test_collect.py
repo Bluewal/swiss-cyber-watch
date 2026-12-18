@@ -891,14 +891,14 @@ class AITests(unittest.TestCase):
                         "the gateway token, never a Cloudflare API token")
 
     def test_offtopic_off_leaves_the_question_unchanged(self):
-        self.assertEqual(collect.ai.unified_prompt(offtopic=False), collect.ai.UNIFIED_PROMPT)
+        self.assertEqual(collect.ai.unified_prompt(offtopic=False, victim=False), collect.ai.UNIFIED_PROMPT)
         self.assertNotIn("offtopic", collect.ai.categories(False))
         on = collect.ai.unified_prompt(offtopic=True)
         self.assertIn("other, offtopic (definitions below)", on)
         self.assertIn(collect.ai.OFFTOPIC_LINE, on)
 
     def test_victim_rule_off_leaves_the_question_unchanged(self):
-        self.assertEqual(collect.ai.unified_prompt(victim=False), collect.ai.unified_prompt())
+        self.assertEqual(collect.ai.unified_prompt(victim=False, offtopic=False), collect.ai.UNIFIED_PROMPT)
         on = collect.ai.unified_prompt(victim=True)
         self.assertIn("the target is a person." + collect.ai.VICTIM_TEXT, on)
 
