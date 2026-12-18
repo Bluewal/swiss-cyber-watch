@@ -611,9 +611,9 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-18T15:17:51Z",
+  "generated": "2026-12-18T15:47:50Z",
   "7": {
-   "stories": 52,
+   "stories": 51,
    "incidents": 16,
    "incident_started": {
     "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
@@ -668,7 +668,7 @@
      "name": "Lausanne",
      "stories": 3,
      "incidents": 2,
-     "last": "db8c6947615798e7",
+     "last": "a0e9d6b123f0dff3",
      "newest": "2026-12-18T13:45:20Z"
     },
     {
@@ -836,7 +836,7 @@
      "name": "Lausanne",
      "stories": 3,
      "incidents": 2,
-     "last": "db8c6947615798e7",
+     "last": "a0e9d6b123f0dff3",
      "newest": "2026-12-18T13:45:20Z"
     },
     {
@@ -1013,7 +1013,7 @@
      "name": "Lausanne",
      "stories": 3,
      "incidents": 2,
-     "last": "db8c6947615798e7",
+     "last": "a0e9d6b123f0dff3",
      "newest": "2026-12-18T13:45:20Z"
     },
     {

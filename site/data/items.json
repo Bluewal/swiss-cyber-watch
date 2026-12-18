@@ -1,5 +1,25 @@
 [
  {
+  "id": "af6bb796aa3ac9bb",
+  "title": "Cyberangriffe kurz vor Weihnachten: «Das ist Kalkül»",
+  "link": "https://www.20min.ch/story/hunderte-vorfaelle-cyberangriffe-kurz-vor-weihnachten-das-ist-kalkuel-103687868",
+  "source": "20min-de",
+  "source_name": "20 Minuten",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-18T15:38:08Z",
+  "category": "other",
+  "swiss": false,
+  "ai_category": "other",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "no",
+  "ai_place": "",
+  "first_seen": "2026-12-18T15:47:50Z",
+  "cluster": "af6bb796aa3ac9bb",
+  "places": []
+ },
+ {
   "id": "266516843ffa0e7b",
   "title": "Cyberangriffe in der Schweiz – Was tun, wenn mich digitale Ausfälle und Angriffe betreffen?",
   "link": "https://www.srf.ch/news/ratgeber/cyberangriffe-in-der-schweiz-was-tun-wenn-mich-digitale-ausfaelle-und-angriffe-betreffen",
@@ -114,7 +134,7 @@
   "ai_swiss": "yes",
   "ai_place": "Vaud",
   "first_seen": "2026-12-18T13:47:50Z",
-  "cluster": "db8c6947615798e7",
+  "cluster": "a0e9d6b123f0dff3",
   "places": [
    "Lausanne"
   ]
@@ -218,7 +238,29 @@
   "ai_swiss": "yes",
   "ai_place": "",
   "first_seen": "2026-12-18T12:17:52Z",
-  "cluster": "db8c6947615798e7",
+  "cluster": "a0e9d6b123f0dff3",
+  "places": [
+   "Lausanne"
+  ]
+ },
+ {
+  "id": "a0e9d6b123f0dff3",
+  "title": "Vaud présente son plan contre les cyberattaques",
+  "link": "https://www.lfm.ch/actualite/suisse/romandie/vaud/vaud-presente-son-plan-contre-les-cyberattaques/",
+  "source": "lfm",
+  "source_name": "LFM",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-18T12:03:40Z",
+  "category": "policy",
+  "swiss": true,
+  "ai_category": "policy",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "Vaud",
+  "first_seen": "2026-12-18T15:47:50Z",
+  "cluster": "a0e9d6b123f0dff3",
   "places": [
    "Lausanne"
   ]
