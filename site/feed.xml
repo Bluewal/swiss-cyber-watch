@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-18T05:05:57Z</updated>
+  <updated>2026-12-18T06:51:35Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:2709bbc9814dc983</id>
+    <title>Digitec Galaxus victime d'une vaste cyberattaque</title>
+    <link rel="alternate" href="https://www.20min.ch/fr/story/une-semaine-avant-noel-digitec-galaxus-victime-d-une-vaste-cyberattaque-103687522"/>
+    <published>2026-12-17T18:59:43Z</published>
+    <updated>2026-12-18T06:51:35Z</updated>
+    <category term="incident"/>
+    <summary>Incident · 20 minutes, Blick · 3 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:655c2cc7e247e7af</id>
     <title>Cyberangriffe mit KI-Agenten – Wie verwundbar sind Schweizer Firmen über die Festtage?</title>
@@ -51,15 +60,6 @@
     <updated>2026-12-17T20:21:48Z</updated>
     <category term="incident"/>
     <summary>Incident · Blick Romandie, Blick, 20 Minuten · 3 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:2709bbc9814dc983</id>
-    <title>Hacker melden Mega-Angriff auf Galaxus</title>
-    <link rel="alternate" href="https://www.blick.ch/schweiz/zuerich/zoo-zuerich-hack-bei-aleno-gefaehrdet-besucherdaten/gbw4p5d"/>
-    <published>2026-12-17T18:59:43Z</published>
-    <updated>2026-12-17T18:59:43Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Blick · 2 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:9ca045d87aac6aba</id>

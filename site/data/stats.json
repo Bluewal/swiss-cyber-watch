@@ -611,13 +611,13 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-18T06:47:51Z",
+  "generated": "2026-12-18T07:17:51Z",
   "7": {
    "stories": 47,
    "incidents": 18,
    "incident_started": {
-    "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
     "2709bbc9814dc983": "2026-12-17T18:59:43Z",
+    "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
     "9ca045d87aac6aba": "2026-12-17T18:49:12Z",
     "66a5b122051f97ec": "2026-12-17T15:59:36Z",
     "6f4fce817f17fab4": "2026-12-16T09:42:52Z",
@@ -639,8 +639,8 @@
    },
    "official": 3,
    "incident_stories": [
-    "1b40abcdce9832c5",
     "2709bbc9814dc983",
+    "1b40abcdce9832c5",
     "9ca045d87aac6aba",
     "66a5b122051f97ec",
     "6f4fce817f17fab4",
@@ -665,8 +665,8 @@
      "name": "Zurich",
      "stories": 5,
      "incidents": 4,
-     "last": "1b40abcdce9832c5",
-     "newest": "2026-12-17T20:21:48Z"
+     "last": "2709bbc9814dc983",
+     "newest": "2026-12-18T06:51:35Z"
     },
     {
      "name": "Bern",
@@ -772,8 +772,8 @@
    "stories": 65,
    "incidents": 25,
    "incident_started": {
-    "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
     "2709bbc9814dc983": "2026-12-17T18:59:43Z",
+    "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
     "9ca045d87aac6aba": "2026-12-17T18:49:12Z",
     "66a5b122051f97ec": "2026-12-17T15:59:36Z",
     "6f4fce817f17fab4": "2026-12-16T09:42:52Z",
@@ -800,8 +800,8 @@
    },
    "official": 11,
    "incident_stories": [
-    "1b40abcdce9832c5",
     "2709bbc9814dc983",
+    "1b40abcdce9832c5",
     "9ca045d87aac6aba",
     "66a5b122051f97ec",
     "6f4fce817f17fab4",
@@ -831,8 +831,8 @@
      "name": "Zurich",
      "stories": 6,
      "incidents": 5,
-     "last": "1b40abcdce9832c5",
-     "newest": "2026-12-17T20:21:48Z"
+     "last": "2709bbc9814dc983",
+     "newest": "2026-12-18T06:51:35Z"
     },
     {
      "name": "Bern",
@@ -945,8 +945,8 @@
    "stories": 68,
    "incidents": 26,
    "incident_started": {
-    "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
     "2709bbc9814dc983": "2026-12-17T18:59:43Z",
+    "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
     "9ca045d87aac6aba": "2026-12-17T18:49:12Z",
     "66a5b122051f97ec": "2026-12-17T15:59:36Z",
     "6f4fce817f17fab4": "2026-12-16T09:42:52Z",
@@ -974,8 +974,8 @@
    },
    "official": 12,
    "incident_stories": [
-    "1b40abcdce9832c5",
     "2709bbc9814dc983",
+    "1b40abcdce9832c5",
     "9ca045d87aac6aba",
     "66a5b122051f97ec",
     "6f4fce817f17fab4",
@@ -1013,8 +1013,8 @@
      "name": "Zurich",
      "stories": 6,
      "incidents": 5,
-     "last": "1b40abcdce9832c5",
-     "newest": "2026-12-17T20:21:48Z"
+     "last": "2709bbc9814dc983",
+     "newest": "2026-12-18T06:51:35Z"
     },
     {
      "name": "Vevey",

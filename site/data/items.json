@@ -1,5 +1,29 @@
 [
  {
+  "id": "10456e151a42856a",
+  "title": "Digitec Galaxus victime d'une vaste cyberattaque",
+  "link": "https://www.20min.ch/fr/story/une-semaine-avant-noel-digitec-galaxus-victime-d-une-vaste-cyberattaque-103687522",
+  "source": "20min-fr",
+  "source_name": "20 minutes",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-18T06:51:35Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Zürich",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Digitec Galaxus",
+  "ai_same": "e2ebf095b8517e2f",
+  "first_seen": "2026-12-18T07:17:51Z",
+  "cluster": "2709bbc9814dc983",
+  "places": [
+   "Zurich"
+  ]
+ },
+ {
   "id": "0d934ff0ce530c77",
   "title": "Cyberangriffe mit KI-Agenten – Wie verwundbar sind Schweizer Firmen über die Festtage?",
   "link": "https://www.srf.ch/news/schweiz/cyberangriffe-mit-ki-agenten-wie-verwundbar-sind-schweizer-firmen-ueber-die-festtage",
