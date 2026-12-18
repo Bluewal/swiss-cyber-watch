@@ -604,17 +604,26 @@ function incidentLine(c, started) {
   // A place no article names, only where the organisation hit is based (collector: ai_seat), says so.
   const seat = places[0] && !c.items.some((i) => (i.places || []).includes(places[0]) && !i.place_seat);
   const where = places[0] && (seat ? `${places[0]} (head office)` : places[0]);
-  const rest = [where, s > 1 ? `${s} sources` : c.latest.source_name, ago(c.newest.published)].filter(Boolean).join(" · ");
+  const st = storyStatus(c), fresh = st && st.kind === "new";
+  // Each piece kept whole: a narrow screen breaks the line between pieces, never inside one ("5 h" / "ago").
+  // A known story's new articles are counted here, beside its sources, not before its title.
+  const added = st && st.kind === "updated"
+    ? el("span", { class: "seg added", title: `${st.added} new article${st.added > 1 ? "s" : ""} since your previous visit`, text: `+${st.added} new` }) : null;
+  const rest = [];
+  for (const piece of [where, s > 1 ? `${s} sources` : c.latest.source_name, added, ago(c.newest.published)]) {
+    if (!piece) continue;
+    if (rest.length) rest.push(" · ");
+    rest.push(typeof piece === "string" ? el("span", { class: "seg", text: piece }) : piece);
+  }
   // The organisation hit, as written in a headline of the story (collector: ai_target), in bold first:
   // who was hit, readable whatever the headline's language.
   const org = [c.latest, ...c.items].map((i) => i.ai_target).find(Boolean);
-  const st = storyStatus(c), fresh = st && st.kind === "new";
   const row = el("details", { class: "inc-row" + (recent ? " recent" : "") + (since ? " update" : "") + (fresh ? " fresh" : "") },
     el("summary", {},
       el("span", { class: "dot", "aria-hidden": "true" }),
       // The fact only (first reported on an earlier day), not a claim that the new article brings news.
-      el("span", { class: "t" }, statusPill(st), since ? el("span", { class: "upd", text: `since ${since}` }) : null, link(c.latest.link, c.latest.title)),
-      el("span", { class: "m" }, org ? el("strong", { class: "org", text: org }) : null, org ? ` ${rest}` : rest)));
+      el("span", { class: "t" }, fresh ? statusPill(st) : null, since ? el("span", { class: "upd", text: `since ${since}` }) : null, link(c.latest.link, c.latest.title)),
+      el("span", { class: "m" }, org ? el("strong", { class: "org", text: org }) : null, org ? " " : null, ...rest)));
   if (fresh) glow(row, c.items[0].cluster);
   const ul = el("ul");
   for (const item of ordered) {
