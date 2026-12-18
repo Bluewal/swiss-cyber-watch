@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-18T16:29:18Z</updated>
+  <updated>2026-12-18T18:42:23Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:8c2854c847806bd8</id>
+    <title>Face aux cyberattaques, le Canton veut protéger ses entreprises</title>
+    <link rel="alternate" href="https://www.20min.ch/fr/story/vaud-face-aux-cyberattaques-le-canton-veut-proteger-ses-entreprises-103687625"/>
+    <published>2026-12-18T18:42:23Z</published>
+    <updated>2026-12-18T18:42:23Z</updated>
+    <category term="policy"/>
+    <summary>Policy · 20 minutes</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:6f4fce817f17fab4</id>
     <title>Cyberattaque au tl: des données clients ont été volées</title>
@@ -447,14 +456,5 @@
     <updated>2026-12-14T00:00:00Z</updated>
     <category term="law"/>
     <summary>Law enforcement · Swiss Federal Administration</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:5eda45e681719b53</id>
-    <title>Swiss energy firms join forces to tackle cyber threats</title>
-    <link rel="alternate" href="https://www.swissinfo.ch/eng/energy-transition/swiss-energy-firms-join-forces-to-tackle-cyber-threats/92531752"/>
-    <published>2026-12-12T11:35:47Z</published>
-    <updated>2026-12-12T11:35:47Z</updated>
-    <category term="policy"/>
-    <summary>Policy · Swissinfo</summary>
   </entry>
 </feed>

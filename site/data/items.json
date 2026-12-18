@@ -1,5 +1,25 @@
 [
  {
+  "id": "8c2854c847806bd8",
+  "title": "Face aux cyberattaques, le Canton veut protéger ses entreprises",
+  "link": "https://www.20min.ch/fr/story/vaud-face-aux-cyberattaques-le-canton-veut-proteger-ses-entreprises-103687625",
+  "source": "20min-fr",
+  "source_name": "20 minutes",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-18T18:42:23Z",
+  "category": "policy",
+  "swiss": true,
+  "ai_category": "policy",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-18T18:47:51Z",
+  "cluster": "8c2854c847806bd8",
+  "places": []
+ },
+ {
   "id": "303ec69a34bace4f",
   "title": "Cyberattaque au tl: des données clients ont été volées",
   "link": "https://www.lfm.ch/actualite/suisse/romandie/vaud/lausanne/cyberattaque-au-tl-des-donnees-clients-ont-ete-volees/",
