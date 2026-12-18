@@ -689,15 +689,31 @@ function barChart(container, series, opts) {
     const d = points.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join("");
     root.append(svg("path", { d: `${d}L${points[points.length - 1].x.toFixed(1)},${H - padB}L${points[0].x.toFixed(1)},${H - padB}Z`, class: "area" }));
     root.append(svg("path", { d, class: "line", pathLength: "1" }));
-    points.forEach((p, i) => {
-      // Marked: the unusual days (their own colour) and the last day.
-      if (p.v.color === C.blue && i !== points.length - 1) return;
-      const dot = svg("circle", { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: p.v.color === C.blue ? 3 : 4, fill: p.v.color, class: "dot" });
+    // Unusual days in their own colour: a run of them as a stretch of red line, a lone one as a dot.
+    // (One dot per day made a cluster of touching dots on 90 days.) The last day keeps its dot.
+    const mark = (p, r) => {
+      const dot = svg("circle", { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r, fill: p.v.color, class: "dot" });
       const tip = svg("title");
       tip.textContent = p.v.tip;
       dot.append(tip);
       root.append(dot);
-    });
+    };
+    let run = [];
+    const flush = () => {
+      if (run.length === 1) mark(run[0], 3.5);
+      else if (run.length > 1) {
+        const seg = svg("path", { d: run.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(""), class: "line odd", stroke: run[0].v.color, pathLength: "1" });
+        const tip = svg("title");
+        tip.textContent = run.map((p) => p.v.tip).join("\n");
+        seg.append(tip);
+        root.append(seg);
+      }
+      run = [];
+    };
+    points.forEach((p) => { if (p.v.color !== C.blue) run.push(p); else flush(); });
+    flush();
+    const lastP = points[points.length - 1];
+    if (lastP.v.color === C.blue) mark(lastP, 3);
   }
   overlay.forEach((n) => root.append(n));
   if (opts.onPick) {
