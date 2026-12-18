@@ -283,8 +283,9 @@ def apply_corrections(items: list[dict], corrections: dict) -> list[dict]:
             item["category"] = fix["category"]
         if isinstance(fix.get("swiss"), bool):
             item["swiss"] = fix["swiss"]
-        # Incident grouping by hand: "separate" undoes (and prevents) the AI model's merge of this
-        # article's story; "same_as" (another article's URL) merges the two stories.
+        # Grouping by hand: "separate" makes the article a story of its own (no grouping by headline, name,
+        # organisation or the AI model: stories.apart); "same_as" (another article's URL) merges the two
+        # stories, a separate article too.
         # The organisation shown in bold in the incident log ("" shows none).
         if isinstance(fix.get("organisation"), str):
             item["ai_target"] = fix["organisation"].strip()

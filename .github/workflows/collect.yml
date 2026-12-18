@@ -99,6 +99,22 @@ jobs:
           ASSIGNEE: ${{ github.repository_owner }}
         run: python3 tools/unplaced_issues.py
 
+      - name: Did the push change the site?
+        # A push that changes only the collector or its corrections rebuilds the data and publishes it to
+        # KV: the site itself (site/ but its data, functions/) is redeployed only when it changed.
+        id: changes
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then echo "site=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if git diff --name-only "$BEFORE" "$AFTER" | grep -E '^(site/|functions/)' | grep -vE '^site/data/' | grep -q .; then
+            echo "site=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "site=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Daily slot
         id: daily
         run: |
@@ -126,11 +142,11 @@ jobs:
           python3 tools/kv_sync.py $args
 
       - name: Deploy to Cloudflare Pages (Direct Upload)
-        # Code pushes always deploy. Timed runs: with live data in KV, once a day (the 03:17 UTC run),
+        # Pushes that change the site deploy. Timed runs: with live data in KV, once a day (the 03:17 UTC run),
         # to refresh the copy of the data the site falls back on if KV cannot answer; without KV, when
         # the data changed (as before KV).
         if: >-
-          github.event_name == 'push' ||
+          (github.event_name == 'push' && (steps.changes.outputs.site == 'true' || vars.KV_NAMESPACE_ID == '')) ||
           (vars.KV_NAMESPACE_ID == '' && steps.commit.outputs.changed == 'true') ||
           (vars.KV_NAMESPACE_ID != '' && steps.daily.outputs.daily == 'true')
         env:

@@ -1,0 +1,72 @@
+name: Correction
+
+# A correction issue (.github/ISSUE_TEMPLATE/correction.yml) opened by the site owner is written to
+# collector/corrections.json; reopened, it is taken out again. Issues by anyone else are ignored.
+# The commit (GITHUB_TOKEN) starts no other workflow: nothing is deployed. The next collection run applies
+# the correction; "Apply now" starts one at once (a normal run: data to Workers KV, no deploy).
+on:
+  issues:
+    types: [opened, reopened]
+
+permissions: {}
+
+concurrency:
+  group: correction
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    if: >-
+      github.event.issue.user.login == github.repository_owner &&
+      contains(github.event.issue.labels.*.name, 'correction')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      issues: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Write the correction
+        id: write
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          EVENT: ${{ github.event.action }}
+          RESULT: ${{ runner.temp }}/result.md
+        run: |
+          status=$(python3 tools/apply_correction.py | tail -n 1)
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+      - name: Commit
+        if: startsWith(steps.write.outputs.status, 'changed')
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add collector/corrections.json
+          git commit -m "Correction from issue #${ISSUE_NUMBER}"
+          # A collection run may have pushed meanwhile: rebase on it (it never touches this file).
+          for n in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
+          exit 1
+      - name: Apply now
+        if: steps.write.outputs.status == 'changed now'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run collect.yml --ref main
+      - name: Answer on the issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          RESULT: ${{ runner.temp }}/result.md
+          OUTCOME: ${{ job.status }}
+          STATUS: ${{ steps.write.outputs.status }}
+        run: |
+          if [ "$OUTCOME" != success ] || [ ! -s "$RESULT" ]; then
+            echo "The workflow failed ($OUTCOME): the correction may not be written. See its log." > "$RESULT"
+          fi
+          gh issue comment "$ISSUE_NUMBER" --body-file "$RESULT"
+          case "$STATUS" in changed*) [ "$OUTCOME" = success ] && gh issue close "$ISSUE_NUMBER" ;; esac

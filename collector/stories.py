@@ -58,6 +58,9 @@ def apart(a: dict, b: dict) -> bool:
     headlines: "Swica à son tour victime d'une cyberattaque" and "Le Zoo de Zurich victime à son tour…".
     The AI model's "same" still joins them later when they are one organisation written differently
     (apply_follow_ups)."""
+    # A correction "separate": the article is a story of its own (only a "same_as" by hand joins it).
+    if a.get("separate") or b.get("separate"):
+        return True
     ka, kb = org_key(a.get("ai_target") or ""), org_key(b.get("ai_target") or "")
     return bool(ka and kb) and not same_org(ka, kb)
 
@@ -72,7 +75,7 @@ def assign_clusters(items: list[dict], ambiguous: frozenset = frozenset()) -> No
        word ('Server' tied an Abacus article to a Microsoft advisory). Outlets word the same event differently, and in
        French and German, but they keep the name. A place name ("Zurich": the city, the insurer, the
        zoo) is not a name here (ambiguous: the names of places.json, not the other words listed there).
-    Two incidents on different organisations are never joined (apart()).
+    Two incidents on different organisations are never joined, nor an article corrected "separate" (apart()).
     """
     window = dt.timedelta(days=CLUSTER_WINDOW_DAYS)
     heads: list[tuple[dt.datetime, set[str], str, dict]] = []
@@ -114,13 +117,14 @@ def assign_clusters(items: list[dict], ambiguous: frozenset = frozenset()) -> No
     for a_idx, a in enumerate(incidents):
         a_words = names(a["title"])
         # A roundup ("En bref: Nestlé, Bedag, Helsana…") names several events: it must not bridge them.
-        if not a_words or ROUNDUP_RE.search(a["title"]) or a.get("ai_target"):
+        if not a_words or ROUNDUP_RE.search(a["title"]) or a.get("ai_target") or a.get("separate"):
             continue
         a_when = parse_iso(a["published"])
         for b in incidents[a_idx + 1:]:
             if parse_iso(b["published"]) - a_when > window:
                 break
-            if not ROUNDUP_RE.search(b["title"]) and not b.get("ai_target") and a_words & names(b["title"]):
+            if (not ROUNDUP_RE.search(b["title"]) and not b.get("ai_target") and not b.get("separate")
+                    and a_words & names(b["title"])):
                 ra, rb = find(a["cluster"]), find(b["cluster"])
                 if ra != rb:
                     parent[rb] = ra
