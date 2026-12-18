@@ -13,6 +13,10 @@ on:
       models:
         description: Workers AI models, comma-separated (reference, unified and hq tests; empty = the collector's main and fallback models)
         default: ""
+      victim:
+        description: "Reference and unified tests: ask with the rule on who the organisation is (the one attacked, not one that warns)"
+        type: boolean
+        default: false
       offtopic:
         description: "Reference test: ask with the offtopic answer (not about cyber at all), to test it before it is turned on"
         type: boolean
@@ -35,6 +39,7 @@ jobs:
           RANSOMWARE_LIVE_TOKEN: ${{ secrets.RANSOMWARE_LIVE_TOKEN }}
           MODELS: ${{ inputs.models }}
           OFFTOPIC: ${{ inputs.offtopic }}
+          VICTIM: ${{ inputs.victim }}
           TEST: ${{ inputs.test }}
           REPORT_MD: ${{ runner.temp }}/report.md
           REPORT_JSON: ${{ runner.temp }}/answers.json

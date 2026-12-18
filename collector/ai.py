@@ -87,6 +87,13 @@ SEAT = True
 # (collect.py, data/offtopic.json). Off, the question is word for word the one above. The manual reference
 # test asks it on (ai-eval.yml, offtopic) before it is turned on here.
 OFFTOPIC = True  # on since 18.12.2026: reference test, DeepSeek 87/102, no cyber article dropped
+# VICTIM = True adds to the org line who the organisation is: the one attacked, not one that warns or
+# comments (tio.ch, 18.12.2026: "presa di mira anche GastroSuisse" about the Aleno attack, GastroSuisse only
+# warning). Off, the question is unchanged; the manual tests ask it on (ai-eval.yml, victim) first.
+VICTIM = False
+VICTIM_TEXT = (" The organisation is the one actually attacked or breached: an association, authority or company that"
+               " warns, advises, comments or reports about an attack on another one is never it, even when the headline"
+               " says it is targeted too; when the teaser shows this, give the one attacked if it is named, else null.")
 OFFTOPIC_LINE = """- offtopic: the article is not about cybersecurity, computer crime or digital security at all (sport, culture, health, politics, a person's portrait), even when a word such as vulnérabilité, attaque, virus, hacker or piratage appears in another sense. An article about cyber in any way is never offtopic: when unsure, choose one of the other categories.
 """
 SEAT_LINE = """- seat: only when category is incident and org is given: the Swiss municipality where that organisation is based (its head office; for a hotel, hospital, school, shop or local authority, where it is), from your own knowledge, ONLY if you are certain. Write the municipality as officially written ("Zürich", "Genève", "Biel/Bienne"); for a cantonal authority whose canton you know, its capital. null if you are not certain, if the organisation is not based in Switzerland or has no clear seat. A wrong seat is worse than none. An entry that gives "organisation" is an incident asked again for its seat: that is the organisation hit.
@@ -99,10 +106,13 @@ def categories(offtopic: bool | None = None) -> tuple:
     return CATEGORIES + (("offtopic",) if (OFFTOPIC if offtopic is None else offtopic) else ())
 
 
-def unified_prompt(seat: bool | None = None, offtopic: bool | None = None) -> str:
-    """The question, with the seat line when seat (default SEAT) is on, and the offtopic answer when
-    offtopic (default OFFTOPIC) is on."""
+def unified_prompt(seat: bool | None = None, offtopic: bool | None = None, victim: bool | None = None) -> str:
+    """The question, with the seat line when seat (default SEAT) is on, the offtopic answer when offtopic
+    (default OFFTOPIC) is on, and the rule on who the organisation is when victim (default VICTIM) is on."""
     prompt = UNIFIED_PROMPT
+    if VICTIM if victim is None else victim:
+        prompt = prompt.replace("the target is a person.", "the target is a person." + VICTIM_TEXT, 1)
+        assert VICTIM_TEXT in prompt
     if OFFTOPIC if offtopic is None else offtopic:
         prompt = (prompt.replace("exactly one of incident, law, advisory, policy, other (definitions below)",
                                  "exactly one of incident, law, advisory, policy, other, offtopic (definitions below)")
