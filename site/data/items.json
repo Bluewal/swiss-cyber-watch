@@ -319,6 +319,30 @@
   "corrected": true
  },
  {
+  "id": "345ffe8ed6b6c51c",
+  "title": "Cyberangriffe und Datenlecks – Erneuter Datendiebstahl bei Galaxus-Servicepartner",
+  "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-erneuter-datendiebstahl-bei-galaxus-servicepartner",
+  "source": "srf",
+  "source_name": "SRF News",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-18T08:31:38Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "",
+  "ai_same": "",
+  "first_seen": "2026-12-18T13:17:55Z",
+  "cluster": "345ffe8ed6b6c51c",
+  "places": [
+   "Zurich"
+  ]
+ },
+ {
   "id": "8d4808deda74e829",
   "title": "Mit Googles neuster KI: Über 100 Sicherheitslücken entdeckt",
   "link": "https://www.20min.ch/story/gemini-titanium-mit-googles-neuster-ki-ueber-100-sicherheitsluecken-entdeckt-103687524",
