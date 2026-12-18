@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-17T23:28:04Z</updated>
+  <updated>2026-12-18T05:05:57Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:655c2cc7e247e7af</id>
+    <title>Cyberangriffe mit KI-Agenten – Wie verwundbar sind Schweizer Firmen über die Festtage?</title>
+    <link rel="alternate" href="https://www.srf.ch/news/schweiz/cyberangriffe-mit-ki-agenten-wie-verwundbar-sind-schweizer-firmen-ueber-die-festtage"/>
+    <published>2026-12-11T21:23:14Z</published>
+    <updated>2026-12-18T05:05:57Z</updated>
+    <category term="other"/>
+    <summary>Other · SRF News, 20 Minuten, Swisscybersecurity.net, Netzwoche, NZZ, Inside IT · 14 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:12bf050e1e039de4</id>
     <title>Cyber-Alarm in der Schweiz – niemand ist mehr sicher!</title>
@@ -69,15 +78,6 @@
     <updated>2026-12-17T15:19:32Z</updated>
     <category term="incident"/>
     <summary>Incident · Inside IT, ICTjournal (news), LFM, Blick Romandie · 4 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:655c2cc7e247e7af</id>
-    <title>Cyberangriffe auf Schweizer Firmen: Bund klagt zwei Hacker an</title>
-    <link rel="alternate" href="https://www.20min.ch/story/cyberkriminalitaet-hacker-angriffe-auf-schweizer-firmen-bund-klagt-zwei-russen-an-103687273"/>
-    <published>2026-12-11T21:23:14Z</published>
-    <updated>2026-12-17T14:48:11Z</updated>
-    <category term="law"/>
-    <summary>Law enforcement · 20 Minuten, Swisscybersecurity.net, Netzwoche, NZZ, SRF News, Inside IT · 13 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:343aa01d8713e49d</id>
