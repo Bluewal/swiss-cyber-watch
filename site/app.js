@@ -1075,7 +1075,6 @@ function renderBrief() {
     return days.map((d) => m.get(d.day) || 0);
   };
   const swissArticles = inPeriod(ITEMS).filter((i) => i.swiss);
-  const up = (META.sources || []).filter((x) => x.ok).length;
   const win = `${state.days}d${partial ? "*" : ""}`;
   const tile = (id, cls, label, value, bars, sub, go, source, full) => {
     let t = $(id);
@@ -1094,10 +1093,10 @@ function renderBrief() {
   };
   // Incidents: the newest one's start, so the tile says how fresh the log is.
   const starts = Object.values(F.incident_started || {}).sort();
-  const latest = starts.length ? `latest: ${ago(starts[starts.length - 1])}` : "none in the period";
+  const latest = starts.length ? `latest ${ago(starts[starts.length - 1])}` : "none in the period";
   const tiles = [
     tile("k-inc", "crit", "incidents", F.incidents || 0, dayBars(byDay(Object.values(F.incident_started || {})), C.crit, null, dim),
-      `new, in the press · ${latest}`, "h-incidents"),
+      `new · ${latest}`, "h-incidents"),
   ];
   const rwData = STATS.ransomware || {};
   if (claims != null) {
@@ -1107,7 +1106,7 @@ function renderBrief() {
     // Claims are known for 90 days whatever the collection start: ransomware.live keeps them.
     const sinceDay = new Date(since).toISOString().slice(0, 10);
     tiles.push(tile("k-rw", "warn", "ransomware", claims, dayBars(days.map((d) => (d.day > sinceDay ? rw[d.day] || 0 : 0)), C.warn),
-      top ? `claims · most active: ${top.name} (${top.count})` : "leak-site claims, not confirmed", "h-rw", null, true));
+      top ? `claims · top: ${top.name} (${top.count})` : "leak-site claims, not confirmed", "h-rw", null, true));
   }
   // Web attacks (Cloudflare Radar): Switzerland's median rank among targeted countries over the period, and
   // its daily share; a day over twice the 90-day median is unusual, in red (same rule as the Radar panel).
@@ -1122,7 +1121,7 @@ function renderBrief() {
     const rank = ranks.length ? ranks[Math.floor(ranks.length / 2)] : null;
     const n = odd.filter(Boolean).length;
     const t = tile("k-web", "", "web attacks", 0, rangeLine(shares, C.blue, odd),
-      `typical rank worldwide · ${n ? `${n} unusual ${n > 1 ? "days" : "day"}` : "no unusual day"}`, "h-radar", null, true);
+      `typical rank · ${n ? `${n} unusual ${n > 1 ? "days" : "day"}` : "no unusual day"}`, "h-radar", null, true);
     const num = t.querySelector(".num");
     num.dataset.v = ""; num.textContent = rank ? ordinal(rank) : "100+";
     tiles.push(t);
@@ -1131,7 +1130,7 @@ function renderBrief() {
     // Stories: the bars are the Swiss articles per day (their sum is the "from N articles"), since a story
     // spans several days and has no single day to be counted on.
     tile("k-sto", "dim", "stories", F.stories || 0, dayBars(byDay(swissArticles.map((i) => i.published)), "#8FA3C7", null, dim),
-      `from ${swissArticles.length} articles (bars) · ${up} sources`, "h-daily"));
+      `from ${swissArticles.length} articles, by day`, "h-daily"));
   $("brief").replaceChildren(...tiles);
 }
 
