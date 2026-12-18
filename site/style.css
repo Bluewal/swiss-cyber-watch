@@ -237,7 +237,7 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .map .city-g:hover text { fill: var(--fg-strong); }
 .places { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
 .places li { display: flex; }
-.place-btn { font-size: 12px; border: 1px solid var(--border); border-radius: 5px; padding: 3px 9px; background: rgba(255, 255, 255, .015); display: flex; gap: 8px; cursor: pointer; transition: border-color .2s; }
+.place-btn { font-size: 12px; border: 1px solid var(--border); border-radius: 5px; padding: 3px 9px; background: rgba(255, 255, 255, .015); display: flex; gap: 8px; cursor: pointer; transition: border-color .2s, transform .12s ease-out; }
 .place-btn:hover { border-color: var(--border-bright); }
 .place-btn.active { border-color: var(--blue); background: rgba(90, 162, 255, .1); color: var(--fg-strong); }
 .place-btn b { font-weight: 700; color: var(--blue); }
@@ -320,7 +320,7 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .check { display: flex; gap: 6px; align-items: center; font-size: 12.5px; color: var(--fg-dim); cursor: pointer; }
 .check input { accent-color: var(--blue); }
 .chips { display: flex; gap: 7px; flex-wrap: wrap; margin: 0 0 12px; }
-.chip { font-size: 12px; color: var(--fg); border: 1px solid var(--border); border-radius: 5px; padding: 3px 9px; background: rgba(255, 255, 255, .015); cursor: pointer; transition: border-color .2s, color .2s; }
+.chip { font-size: 12px; color: var(--fg); border: 1px solid var(--border); border-radius: 5px; padding: 3px 9px; background: rgba(255, 255, 255, .015); cursor: pointer; transition: border-color .2s, color .2s, transform .12s ease-out; }
 .chip:hover { border-color: var(--border-bright); }
 .chip b { font-weight: 400; color: var(--fg-dim); margin-left: 6px; }
 .chip.active { border-color: var(--blue); color: var(--fg-strong); background: rgba(90, 162, 255, .1); }
@@ -349,7 +349,7 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .cat.advisory { color: var(--warn); }
 .cat.policy { color: var(--blue); }
 .lang { font-size: 10px; color: var(--fg); border: 1px solid var(--border); border-radius: 3px; padding: 0 4px; }
-.more { display: block; margin: 14px auto 0; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 6px 16px; cursor: pointer; color: var(--fg-dim); }
+.more { display: block; margin: 14px auto 0; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 6px 16px; cursor: pointer; color: var(--fg-dim); transition: transform .12s ease-out; }
 .more::before { content: "$ "; color: var(--ok); }
 .more:hover { border-color: var(--border-bright); color: var(--fg-strong); }
 .more[hidden] { display: none; }
@@ -531,3 +531,7 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
 /* Key figure words that depend on the width (see tile() in app.js). */
 .kpi .k-narrow { display: none; }
 @media (max-width: 600px) { .kpi .k-wide { display: none; } .kpi .k-narrow { display: inline; } }
+/* Press feedback: what is pressed gives way a little, as a physical button does. */
+.chip:active, .place-btn:active, .more:active { transform: scale(.96); }
+.periods button:active { transform: translateY(1px); }
+.kpi:active { transform: translateY(0) scale(.985); transition-duration: .08s; }
