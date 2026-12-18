@@ -76,7 +76,7 @@ def checked(answer: dict | None, entry: dict) -> dict | None:
     if not answer:
         return None
     text = entry["title"] + " " + (entry.get("teaser") or "")
-    cat = answer.get("category") if answer.get("category") in ai.CATEGORIES else None
+    cat = answer.get("category") if answer.get("category") in ai.categories() else None
     swiss = answer.get("swiss") if answer.get("swiss") in ai.SWISS_ANSWERS else None
     org = answer.get("org") if isinstance(answer.get("org"), str) and collect.in_title(answer["org"], text) else None
     place = answer.get("place") if isinstance(answer.get("place"), str) and collect.in_title(answer["place"], text) else None

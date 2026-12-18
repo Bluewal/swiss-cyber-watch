@@ -1,4 +1,4 @@
-"""Reference test: the AI question on tests/reference.json, 100 real headlines with answers checked by hand.
+"""Reference test: the AI question on tests/reference.json, real headlines with answers checked by hand.
 
 Changes nothing. Run by .github/workflows/ai-eval.yml with test=reference (manual only). Each model gets
 the headline alone (no teaser, as the reference was judged) and is scored on the category, whether the
@@ -6,7 +6,8 @@ article is Swiss ("no" and "unsure" both count as not Swiss, unless the line acc
 incidents, the organisation as written in the headline. A line may accept two answers: the true
 borderline cases. Every miss is listed, to check by eye: a miss can also be a mistake in the reference.
 
-Env: CF_ACCOUNT_ID, CF_AIG_TOKEN, MODELS (comma-separated), REPORT_MD, REPORT_JSON.
+Env: CF_ACCOUNT_ID, CF_AIG_TOKEN, MODELS (comma-separated), OFFTOPIC ("true": the question with the offtopic
+answer), REPORT_MD, REPORT_JSON.
 """
 import json
 import os
@@ -43,8 +44,11 @@ def score(line: dict, answer: dict | None) -> list[str]:
 def main() -> int:
     from ai_unified_eval import run  # sets the manual test's call budget: only when a test runs
     lines = json.loads((ROOT / "tests" / "reference.json").read_text(encoding="utf-8"))["titles"]
+    # The question with the offtopic answer (ai.OFFTOPIC), to test it before it is turned on.
+    ai.OFFTOPIC = ai.OFFTOPIC or os.environ.get("OFFTOPIC") == "true"
     models = [m.strip() for m in (os.environ.get("MODELS") or ",".join(ai.UNIFIED_MODELS)).split(",") if m.strip()]
-    md = [f"# Reference test: {len(lines)} headlines checked by hand\n"]
+    md = [f"# Reference test: {len(lines)} headlines checked by hand"
+          f"{' (offtopic answer on)' if ai.OFFTOPIC else ''}\n"]
     results = {}
     for model in models:
         print(f"Model {model}", file=sys.stderr)

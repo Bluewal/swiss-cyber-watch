@@ -1,5 +1,5 @@
 {
- "_comment": "Reference answers for the AI question, judged on the headline alone (tools/ai_reference_eval.py). 100 real articles of 1-17.12.2026, reviewed line by line on 17.12.2026: category and swiss list the accepted answers (two for true borderline cases); org, for incidents, the organisation as written in the headline. Add every mistake found on the site as a new line.",
+ "_comment": "Reference answers for the AI question, judged on the headline alone (tools/ai_reference_eval.py). 100 real articles of 1-17.12.2026, reviewed line by line on 17.12.2026: category and swiss list the accepted answers (two for true borderline cases); org, for incidents, the organisation as written in the headline. Add every mistake found on the site as a new line. 101-102 added on 18.12.2026: a tennis portrait (offtopic: only with the offtopic answer on, a miss otherwise) and the Galaxus service-partner article.",
  "titles": [
   {"n": 1, "title": "Kyos, plus de vingt ans d’évolution portés par la cybersécurité et le collectif", "category": ["other"], "swiss": ["yes"]},
   {"n": 2, "title": "Q-Day: la cyberrésilience ne peut pas attendre l’ordinateur quantique", "category": ["other"], "swiss": ["no", "unsure"]},
@@ -100,6 +100,8 @@
   {"n": 97, "title": "Des pirates russes rançonnaient des sociétés suisses en cryptomonnaie", "category": ["law", "other"], "swiss": ["yes"]},
   {"n": 98, "title": "Cyberangriffe auf Schweizer Firmen: Bund klagt zwei Hacker an", "category": ["law"], "swiss": ["yes"]},
   {"n": 99, "title": "En bref: Omega, Axpo, Swica… nouvelle série noire sur le front cyber suisse", "category": ["incident"], "swiss": ["yes"], "org": "Omega"},
-  {"n": 100, "title": "Londres accuse Moscou d'une cyberattaque sur le secteur énergétique", "category": ["incident"], "swiss": ["no", "unsure"]}
+  {"n": 100, "title": "Londres accuse Moscou d'une cyberattaque sur le secteur énergétique", "category": ["incident"], "swiss": ["no", "unsure"]},
+  {"n": 101, "title": "Stan Wawrinka, la force de la vulnérabilité", "category": ["offtopic"], "swiss": ["yes"]},
+  {"n": 102, "title": "Anstieg wegen KI-Agenten – Erneuter Datendiebstahl bei Galaxus-Servicepartner", "category": ["incident"], "swiss": ["yes"]}
  ]
 }

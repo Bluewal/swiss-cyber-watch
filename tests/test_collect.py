@@ -221,7 +221,7 @@ class ReferenceTests(unittest.TestCase):
         lines = json.loads((Path(__file__).parent / "reference.json").read_text(encoding="utf-8"))["titles"]
         self.assertEqual([line["n"] for line in lines], list(range(1, len(lines) + 1)))
         for line in lines:
-            self.assertTrue(line["category"] and set(line["category"]) <= set(collect.ai.CATEGORIES), line)
+            self.assertTrue(line["category"] and set(line["category"]) <= set(collect.ai.categories(True)), line)
             self.assertTrue(line["swiss"] and set(line["swiss"]) <= set(collect.ai.SWISS_ANSWERS), line)
             if "org" in line:  # judged on the headline alone: the name is in it
                 self.assertIn("incident", line["category"])
@@ -889,6 +889,39 @@ class AITests(unittest.TestCase):
         self.assertEqual(len(sent), collect.ai.CALL_BUDGET)
         self.assertTrue(all(h.get("Cf-aig-authorization") == "Bearer tok" and "Authorization" not in h for h in sent),
                         "the gateway token, never a Cloudflare API token")
+
+    def test_offtopic_off_leaves_the_question_unchanged(self):
+        self.assertEqual(collect.ai.unified_prompt(offtopic=False), collect.ai.UNIFIED_PROMPT)
+        self.assertNotIn("offtopic", collect.ai.categories(False))
+        on = collect.ai.unified_prompt(offtopic=True)
+        self.assertIn("other, offtopic (definitions below)", on)
+        self.assertIn(collect.ai.OFFTOPIC_LINE, on)
+
+    def test_offtopic_articles_are_dropped_and_never_asked_again(self):
+        def fetcher(url):
+            if "inside-it" in url:
+                return RSS
+            raise collect.FeedError("offline")
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, self.ENV), \
+                mock.patch.object(collect.ai, "OFFTOPIC", True):
+            out = Path(tmp)
+            with mock.patch.object(collect.ai, "post", fake_model("offtopic")):
+                collect.run(NOW, fetcher, out)
+            self.assertEqual(json.loads((out / "items.json").read_text()), [], "off-topic articles are not shown")
+            dropped = json.loads((out / "offtopic.json").read_text())
+            self.assertTrue(dropped and all(set(o) == {"id", "title", "link", "source", "published"} for o in dropped))
+            def forbidden(url, token, payload):
+                raise AssertionError("an off-topic article was asked again")
+            with mock.patch.object(collect.ai, "post", forbidden):
+                collect.run(NOW, fetcher, out)
+                collect.run(fetcher=fetcher, data_dir=out, offline=True)
+            self.assertEqual(json.loads((out / "offtopic.json").read_text()), dropped)
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, self.ENV), \
+                mock.patch.object(collect.ai, "OFFTOPIC", False):
+            out = Path(tmp)
+            with mock.patch.object(collect.ai, "post", fake_model("offtopic")):
+                collect.run(NOW, fetcher, out)
+            self.assertFalse((out / "offtopic.json").exists(), "option off: an offtopic answer is not accepted")
 
     def test_swiss_can_only_add(self):
         press = {"kind": "press", "local": False}

@@ -394,6 +394,16 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     # only) and, for incidents, the organisation hit. The keyword rules for everything it has not answered.
     # A rebuild never calls the model.
     stored = {i["id"]: i for i in existing}
+    # Articles the model found off topic (not about cyber at all): dropped, and remembered here so that
+    # they are never asked again while their feed still lists them. A correction by hand that gives the
+    # article a category keeps it. Public, so that a wrong drop can be seen (weekly check).
+    corrections = load_json(COLLECTOR / "corrections.json", {})
+    restored = {link for link, fix in (corrections.get("items") or {}).items()
+                if isinstance(fix, dict) and fix.get("category") in CATEGORY_VALUES}
+    offtopic_path = data_dir / "offtopic.json"
+    offtopic = {o["id"]: o for o in load_json(offtopic_path, [])
+                if parse_iso(o["published"]) >= now - dt.timedelta(days=KEEP_DAYS)}
+    new_items = [i for i in new_items if i["id"] not in offtopic or i["link"] in restored]
     fresh = []
     for item in new_items:
         if item["id"] in stored:
@@ -412,9 +422,15 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     for item in new_items:
         item.pop("teaser", None)  # never stored
     for item in existing + new_items:
+        if item.get("ai_category") == "offtopic" and item["link"] not in restored:
+            offtopic[item["id"]] = {k: item[k] for k in ("id", "title", "link", "source", "published")}
+    if offtopic_path.exists() or offtopic:
+        write_json(offtopic_path, sorted(offtopic.values(), key=lambda o: o["published"], reverse=True))
+    existing = [i for i in existing if i["id"] not in offtopic or i["link"] in restored]
+    new_items = [i for i in new_items if i["id"] not in offtopic or i["link"] in restored]
+    for item in existing + new_items:
         set_labels(item, known[item["source"]], rules)
         item["source_name"] = known[item["source"]]["name"]  # a renamed source renames its old items
-    corrections = load_json(COLLECTOR / "corrections.json", {})
     places_cfg = load_json(data_dir / "places.json", {})
     items = merge(apply_corrections(existing, corrections), apply_corrections(new_items, corrections), now,
                   place_words(places_cfg))
