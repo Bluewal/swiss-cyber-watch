@@ -1,7 +1,8 @@
 name: Correction
 
 # A correction issue (.github/ISSUE_TEMPLATE/correction.yml) opened by the site owner is written to
-# collector/corrections.json; reopened, it is taken out again. Issues by anyone else are ignored.
+# collector/corrections.json; reopened, it is taken out again (or written, if it never was). Issues by
+# anyone else are ignored.
 # The commit (GITHUB_TOKEN) starts no other workflow: nothing is deployed. The next collection run applies
 # the correction; "Apply now" starts one at once (a normal run: data to Workers KV, no deploy).
 on:
@@ -16,9 +17,11 @@ concurrency:
 
 jobs:
   apply:
+    # The owner's issues made with the form (its "What is wrong" heading). Not by label: an issue form adds
+    # its label only if the label exists in the repository.
     if: >-
       github.event.issue.user.login == github.repository_owner &&
-      contains(github.event.issue.labels.*.name, 'correction')
+      contains(github.event.issue.body, '### What is wrong')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

@@ -102,9 +102,20 @@ class RunTests(unittest.TestCase):
                 status, msg = self.run_issue(tmp, body("https://x.ch/nowhere", "Swiss: yes"), 8)
                 self.assertEqual(status, "unchanged")
                 self.assertIn("Not written", msg)
-                status, _ = self.run_issue(tmp, "", 7, event="reopened")
+                text7 = body("https://x.ch/gastro", "Join an incident", "Aleno", "only warns", now=True)
+                status, _ = self.run_issue(tmp, text7, 7, event="reopened")
                 self.assertEqual(status, "changed")
                 self.assertEqual(json.loads(corr.read_text())["items"], start["items"])
+                # An issue never written (made before the workflow ran): reopening writes it.
+                status, msg = self.run_issue(tmp, body("https://x.ch/aleno", "Swiss: yes"), 9, event="reopened")
+                self.assertEqual(status, "changed")
+                self.assertIn("Written", msg)
+                # Undo takes out only what the issue wrote: another correction of the article stays.
+                self.run_issue(tmp, body("https://x.ch/zoo", "Separate: a story of its own"), 10)
+                self.assertTrue(json.loads(corr.read_text())["items"]["https://x.ch/zoo"]["separate"])
+                self.run_issue(tmp, body("https://x.ch/zoo", "Separate: a story of its own"), 10, event="reopened")
+                left = json.loads(corr.read_text())["items"]["https://x.ch/zoo"]
+                self.assertEqual({k: v for k, v in left.items() if k != "note"}, {"swiss": True})
 
 
 if __name__ == "__main__":

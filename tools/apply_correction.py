@@ -2,7 +2,8 @@
 
 Run by .github/workflows/correction.yml, for issues opened by the repository owner only. Opened: the
 correction is checked (the article is on the site, the values are allowed, the organisation to join is one
-recent incident) and written. Reopened: the correction written for that issue is taken out again. Writes
+recent incident) and written. Reopened: the correction written for that issue is taken out again; an issue
+never written (refused, or made before the workflow ran) is written as if just opened. Writes
 nothing when the correction is refused; the reason goes back to the issue as a comment.
 
 Env: ISSUE_BODY, ISSUE_NUMBER, EVENT ("opened" or "reopened"), RESULT (file for the comment).
@@ -147,12 +148,21 @@ def main() -> int:
     tag = f"(#{number})"
     message, changed, now = "", False, False
     try:
-        if event == "reopened":
-            mine = [k for k, v in corrections["items"].items() if tag in (v.get("note") or "")]
-            if not mine:
-                raise Refused("no correction of this issue to take out")
+        mine = [k for k, v in corrections["items"].items() if tag in (v.get("note") or "")]
+        if event == "reopened" and mine:  # reopened after it was written: undo what this issue wrote
+            try:  # the fields this issue set: another correction of the same article stays
+                _, fix = build(parse_form(body), collect.load_json(DATA / "items.json", []),
+                               collect.load_json(DATA / "offtopic.json", []),
+                               collect.load_json(ROOT / "collector" / "communes.json", {}))
+            except Refused:
+                fix = None  # the article or the incident it joined is gone: take the whole line out
             for k in mine:
-                del corrections["items"][k]
+                entry = corrections["items"][k]
+                rest = {f: v for f, v in entry.items() if fix is not None and f not in fix and f != "note"}
+                if rest:
+                    corrections["items"][k] = {**rest, "note": entry["note"].replace(tag, "").strip() + " (part undone)"}
+                else:
+                    del corrections["items"][k]
             message, changed = "Taken out: the article is back as the automatic rules and the AI model have it.", True
         else:
             form = parse_form(body)
