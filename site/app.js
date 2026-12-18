@@ -1080,7 +1080,10 @@ function renderBrief() {
     let t = $(id);
     if (!t) {
       t = el("a", { id, class: `kpi ${cls}`, href: "#" },
-        el("div", { class: "k-top" }, el("span", { class: "k-lbl", text: label }), el("span", { class: "k-win" })),
+        // label: a string, or [optional words, words]: the optional ones are left out on narrow screens.
+        el("div", { class: "k-top" }, Array.isArray(label)
+          ? el("span", { class: "k-lbl" }, el("span", { class: "k-wide", text: label[0] }), label[1])
+          : el("span", { class: "k-lbl", text: label }), el("span", { class: "k-win" })),
         el("b", { class: "num" }), el("div", { class: "spark" }), el("div", { class: "k-meta" }));
       t.addEventListener("click", (e) => { e.preventDefault(); goTo(go, source); });
     }
@@ -1088,15 +1091,19 @@ function renderBrief() {
     t.querySelector(".k-win").textContent = full ? `${state.days}d` : win;
     countUp(t.querySelector(".num"), value);
     t.querySelector(".spark").replaceChildren(bars);
-    t.querySelector(".k-meta").textContent = sub;
+    // sub: a string, or [words shown on narrow screens only, words].
+    if (Array.isArray(sub)) t.querySelector(".k-meta").replaceChildren(el("span", { class: "k-narrow", text: sub[0] }), sub[1]);
+    else t.querySelector(".k-meta").textContent = sub;
     return t;
   };
   // Incidents: the newest one's start, so the tile says how fresh the log is.
   const starts = Object.values(F.incident_started || {}).sort();
   const latest = starts.length ? `latest ${ago(starts[starts.length - 1])}` : "none in the period";
   const tiles = [
-    tile("k-inc", "crit", "incidents", F.incidents || 0, dayBars(byDay(Object.values(F.incident_started || {})), C.crit, null, dim),
-      `new · ${latest}`, "h-incidents"),
+    // "Reported": counted from press and official reports, not every incident in Switzerland. On a phone the
+    // word moves from the label (it would wrap) to the line below.
+    tile("k-inc", "crit", ["reported ", "incidents"], F.incidents || 0, dayBars(byDay(Object.values(F.incident_started || {})), C.crit, null, dim),
+      ["reported · ", `new · ${latest}`], "h-incidents"),
   ];
   const rwData = STATS.ransomware || {};
   if (claims != null) {
