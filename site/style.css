@@ -245,6 +245,18 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .map .city-g { transition: opacity .4s; }
 /* Hovered, focused or selected: always full, however old. */
 .map .city-g:hover, .map .city-g:focus-visible, .map .city-g.active { opacity: 1 !important; }
+/* An older place fades by its colour, towards the panel, not by transparency: a transparent point let the
+   grid show through it and its name. --fade comes from app.js: 100 % in the last 24 hours, down to 35 %.
+   Its glow fades with it. Hovered or picked, a place is at full strength. */
+.map .city-g { opacity: 1 !important; }
+.map .city-g circle.city { fill: color-mix(in srgb, var(--blue) var(--fade, 100%), var(--bg-elevated));
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--blue) calc(var(--fade, 100%) * .8), transparent)); }
+.map .city-g circle.city.inc { fill: color-mix(in srgb, var(--crit) var(--fade, 100%), var(--bg-elevated));
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--crit) calc(var(--fade, 100%) * .8), transparent)); }
+.map .city-g text { fill: color-mix(in srgb, var(--fg-dim) var(--fade, 100%), var(--bg-elevated)); }
+.map .city-g:is(:hover, :focus-visible, .active) { --fade: 100%; }
+/* Names are outlined in the panel's colour, so the grid does not run through their letters. */
+.map text { paint-order: stroke; stroke: var(--bg-elevated); stroke-width: 4px; stroke-linejoin: round; }
 .map { position: relative; }
 .map-card { position: absolute; z-index: 2; width: max-content; max-width: min(300px, 92%);
   background: var(--bg-panel); border: 1px solid var(--border-bright); border-radius: 8px; padding: 10px 12px;
@@ -727,23 +739,18 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 :root[data-theme="light"] .kpi.warn { box-shadow: 0 12px 30px -18px color-mix(in srgb, var(--vivid-warn) 55%, transparent), inset 0 1px 0 #fff; }
 :root[data-theme="light"] .kpi.dim { box-shadow: 0 10px 28px -18px rgba(30, 60, 120, .45), inset 0 1px 0 #fff; }
 :root[data-theme="light"] .panel, :root[data-theme="light"] .console { box-shadow: 0 14px 34px -24px rgba(30, 60, 120, .45); }
-:root[data-theme="light"] .map .city { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--vivid-blue) 55%, transparent)); }
-:root[data-theme="light"] .map .city.inc { fill: var(--vivid-crit); filter: drop-shadow(0 0 3px color-mix(in srgb, var(--vivid-crit) 60%, transparent)); }
+:root[data-theme="light"] .map .city-g circle.city { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--vivid-blue) calc(var(--fade, 100%) * .55), transparent)); }
+:root[data-theme="light"] .map .city-g circle.city.inc { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--vivid-crit) calc(var(--fade, 100%) * .6), transparent)); }
 :root[data-theme="light"] .inc-row.recent .dot { background: var(--vivid-crit); box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--vivid-crit) 22%, transparent), 0 0 8px color-mix(in srgb, var(--vivid-crit) 60%, transparent); }
 :root[data-theme="light"] .inc-row.recent.update .dot { --lamp: var(--warn); background: var(--vivid-warn); box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--vivid-warn) 22%, transparent), 0 0 8px color-mix(in srgb, var(--vivid-warn) 60%, transparent); }
 :root[data-theme="light"] body { background-image: radial-gradient(900px 420px at 18% -8%, color-mix(in srgb, var(--vivid-blue) 10%, transparent), transparent 70%),
   radial-gradient(700px 380px at 90% 0%, color-mix(in srgb, var(--vivid-warn) 7%, transparent), transparent 70%); background-repeat: no-repeat; }
-/* Light theme, map: an older place fades by its colour, towards the panel's white, not by transparency
-   (on white, a transparent point let the grey grid show through it and its name). --fade comes from
-   app.js: 100 % in the last 24 hours, down to 35 %. Hovered or picked, a place is at full strength. */
-:root[data-theme="light"] .map .city-g { opacity: 1 !important; }
-:root[data-theme="light"] .map .city-g circle.city { fill: color-mix(in srgb, var(--blue) var(--fade, 100%), var(--bg-panel)); }
-:root[data-theme="light"] .map .city-g circle.city.inc { fill: color-mix(in srgb, var(--vivid-crit) var(--fade, 100%), var(--bg-panel)); }
-:root[data-theme="light"] .map .city-g text { fill: color-mix(in srgb, var(--fg) var(--fade, 100%), var(--bg-panel)); }
-:root[data-theme="light"] .map .city-g:is(:hover, :focus-visible, .active) { --fade: 100%; }
+/* Light theme, map: the fading (see .map .city-g) in the vivid red, and names in the darker text colour. */
+:root[data-theme="light"] .map .city-g circle.city.inc { fill: color-mix(in srgb, var(--vivid-crit) var(--fade, 100%), var(--bg-elevated)); }
+:root[data-theme="light"] .map .city-g text { fill: color-mix(in srgb, var(--fg) var(--fade, 100%), var(--bg-elevated)); }
 /* The "$" of the console buttons: a thin glyph in a dark green almost vanished on white. */
 :root[data-theme="light"] .more::before { color: #15803D; font-weight: 700; }
-:root[data-theme="light"] .map text { paint-order: stroke; stroke: var(--bg-elevated); stroke-width: 4px; stroke-linejoin: round; }
+
 /* Phones: the switch needs room in the top bar. The title right below already names the site,
    so the brand keeps its dot and its text is kept for screen readers only. */
 @media (max-width: 460px) {
