@@ -30,7 +30,7 @@
     group.querySelectorAll("button").forEach((b) => {
       const on = b.dataset.mode === window.SCWTheme.mode();
       b.classList.toggle("active", on);
-      b.setAttribute("aria-checked", String(on));
+      b.setAttribute("aria-pressed", String(on));
     });
     // What the device asks for, so "follow device" can be seen to work even when it changes nothing.
     if (note) note.textContent = `your device: ${window.SCWTheme.device()}`;
