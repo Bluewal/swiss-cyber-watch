@@ -637,7 +637,7 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 
 /* Theme switch: the browser takes a picture of the page before and after, and the new theme opens as
    a circle from the switch (theme.js sets the centre and radius). The knob has its own name, so it
-   slides across on its own instead of being uncovered. Nothing else is animated: smooth on any phone. */
+   slides across on its own instead of being uncovered, with no overshoot, so it stays inside the track. Nothing else is animated: smooth on any phone. */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-new(root) { animation: theme-reveal .65s cubic-bezier(.45, 0, .2, 1); }
 @keyframes theme-reveal {
@@ -645,20 +645,20 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
   to { clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 100%) var(--vt-y, 0)); }
 }
 .theme-switch .knob { view-transition-name: theme-knob; }
-::view-transition-group(theme-knob) { animation-duration: .5s; animation-timing-function: cubic-bezier(.3, 1.35, .45, 1); z-index: 2; }
-::view-transition-old(theme-knob), ::view-transition-new(theme-knob) { animation-duration: .35s; }
+::view-transition-group(theme-knob) { animation-duration: .4s; animation-timing-function: cubic-bezier(.4, 0, .2, 1); z-index: 2; }
+::view-transition-old(theme-knob), ::view-transition-new(theme-knob) { animation-duration: .3s; }
 
 /* Theme switch: a small track, the knob slides and turns from a moon into a sun. */
 .theme-switch { position: relative; width: 46px; height: 24px; flex: none; border: 1px solid var(--border-bright); border-radius: 999px;
   background: var(--tint); padding: 0; cursor: pointer; color: var(--fg-dim); }
 .theme-switch:hover { color: var(--fg-strong); border-color: var(--blue); }
 .theme-switch .knob { position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: var(--bg-panel);
-  border: 1px solid var(--border-bright); display: grid; place-items: center; transition: transform .45s cubic-bezier(.3, 1.35, .45, 1); will-change: transform; }
-.theme-switch svg { width: 12px; height: 12px; overflow: visible; transition: transform .55s cubic-bezier(.65, -0.3, .3, 1.35); }
+  border: 1px solid var(--border-bright); display: grid; place-items: center; transition: transform .4s cubic-bezier(.4, 0, .2, 1); will-change: transform; }
+.theme-switch svg { width: 12px; height: 12px; overflow: visible; transition: transform .4s cubic-bezier(.4, 0, .2, 1); }
 .theme-switch .core { fill: currentColor; transform-box: fill-box; transform-origin: center; transition: transform .45s ease; }
 .theme-switch .bite { transition: transform .45s ease; }
 .theme-switch .rays { stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; transform-origin: 6px 6px; transform: scale(0) rotate(-90deg); opacity: 0;
-  transition: transform .5s cubic-bezier(.65, -0.3, .3, 1.35), opacity .3s ease; }
+  transition: transform .4s cubic-bezier(.4, 0, .2, 1), opacity .3s ease; }
 :root[data-theme="light"] .theme-switch .knob { transform: translateX(22px); }
 :root[data-theme="light"] .theme-switch .knob svg { transform: rotate(180deg); color: var(--warn); }
 :root[data-theme="light"] .theme-switch .core { transform: scale(.52); }
