@@ -52,6 +52,17 @@ const VISIT = (() => {
   } catch (e) { /* storage blocked: no marks */ }
   return out;
 })();
+// Back on a page left open (a tab, or the app on the home screen) after more than 30 minutes away: a new
+// visit starts, as if the page had been reloaded. What came while the reader was away is new; what they
+// had already seen loses its mark. Returns true when the marks changed.
+function resumeVisit() {
+  if (VISIT.off || !VISIT.touched || Date.now() - VISIT.touched <= VISIT_GAP_MS) return false;
+  VISIT.prev = VISIT.touched;
+  VISIT.started = true;
+  VISIT.touched = 0;  // so touchVisit writes the new visit at once
+  touchVisit();
+  return true;
+}
 // Activity keeps the visit open, written at most once a minute.
 function touchVisit() {
   if (VISIT.off || Date.now() - VISIT.touched < 60e3) return;
@@ -1499,6 +1510,7 @@ function watchForUpdates() {
     else {
       // Back on the tab: the count in its title has done its job.
       hiddenArrivals = 0; document.title = BASE_TITLE;
+      if (resumeVisit()) render();  // a new visit: the "new" marks are drawn again
       touchVisit();
       checkForUpdate();
     }
