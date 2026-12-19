@@ -270,7 +270,7 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 /* Incident log: a day header, then one line per story; a line opens to list every article. */
 .inc-day { display: flex; justify-content: space-between; color: var(--fg-dim); font-size: 11.5px; text-transform: lowercase; padding: 10px 0 4px; border-bottom: 1px solid var(--border); }
 .inc-day:first-child { padding-top: 0; }
-.inc-row { border-bottom: 1px solid var(--border); }
+.inc-row { border-bottom: 1px solid var(--border); scroll-margin-top: 76px; }
 .inc-row summary { display: grid; grid-template-columns: 8px minmax(0, 1fr); column-gap: 10px; padding: 7px 0; cursor: pointer; list-style: none; }
 .inc-row summary::-webkit-details-marker { display: none; }
 .inc-row .dot { grid-row: 1 / span 2; align-self: start; margin-top: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--fg-dim); opacity: .6; }
@@ -577,6 +577,49 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 /* Incident meta: pieces kept whole; a known story's new articles in the accent, beside its sources. */
 .inc-row .m .seg { white-space: nowrap; }
 .inc-row .m .added { color: var(--blue); }
+
+/* Link to one incident: a small button at the end of the opened story. The chain turns into a tick
+   when the link is copied. */
+.inc-row li.share-li { list-style: none; margin: 8px 0 2px; }
+.share { display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 11.5px; color: var(--fg-dim); background: none;
+  border: 1px solid var(--border); border-radius: 999px; padding: 3px 11px 3px 8px; cursor: pointer; transition: color .2s, border-color .2s, background-color .2s; }
+.share:hover { color: var(--fg-strong); border-color: var(--border-bright); background: var(--glow); }
+.share-ic { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.share-ic .chain { transition: opacity .25s, transform .35s cubic-bezier(.3, 1.4, .5, 1); transform-origin: 12px 12px; }
+.share-ic .check { stroke: var(--ok); stroke-dasharray: 22; stroke-dashoffset: 22; }
+.share:hover .share-ic .chain:first-child { transform: translate(1px, -1px); }
+.share:hover .share-ic .chain:nth-child(2) { transform: translate(-1px, 1px); }
+.share.done { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
+.share.done .share-ic .chain { opacity: 0; transform: scale(.4) rotate(-30deg); }
+.share.done .share-ic .check { animation: tick .45s .12s cubic-bezier(.3, 1.3, .5, 1) forwards; }
+.share.done .share-t { animation: fadein .3s ease; }
+@keyframes tick { to { stroke-dashoffset: 0; } }
+
+/* Opened from a link: four corner marks close in on the story, like a target being locked, then the
+   row glows and fades back. --target-delay resumes the animation when the list is drawn again. */
+.inc-row.target { position: relative; animation: target-glow 3.2s ease-out var(--target-delay, 0s) both; border-radius: 6px; }
+.inc-row.target::before, .inc-row.target::after { content: ""; position: absolute; inset: -4px -8px; pointer-events: none; border: 2px solid var(--blue);
+  border-radius: 8px; opacity: 0; animation: lock 3.2s cubic-bezier(.2, .9, .3, 1) var(--target-delay, 0s) both;
+  -webkit-mask: linear-gradient(black 0 0) top left / 16px 16px no-repeat, linear-gradient(black 0 0) top right / 16px 16px no-repeat,
+                linear-gradient(black 0 0) bottom left / 16px 16px no-repeat, linear-gradient(black 0 0) bottom right / 16px 16px no-repeat;
+          mask: linear-gradient(black 0 0) top left / 16px 16px no-repeat, linear-gradient(black 0 0) top right / 16px 16px no-repeat,
+                linear-gradient(black 0 0) bottom left / 16px 16px no-repeat, linear-gradient(black 0 0) bottom right / 16px 16px no-repeat; }
+.inc-row.target::after { border-color: color-mix(in srgb, var(--blue) 45%, transparent); animation-name: lock-echo; }
+@keyframes lock { 0% { opacity: 0; transform: scale(1.12); } 18% { opacity: 1; transform: scale(1); } 24% { transform: scale(1.015); } 30%, 75% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
+@keyframes lock-echo { 0%, 22% { opacity: 0; transform: scale(1); } 30% { opacity: .9; } 60%, 100% { opacity: 0; transform: scale(1.06); } }
+@keyframes target-glow { 0%, 15% { background-color: transparent; } 30% { background-color: color-mix(in srgb, var(--blue) 12%, transparent); } 100% { background-color: transparent; } }
+
+/* A short message at the bottom of the screen (an incident link that no longer leads anywhere). */
+.toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 50; max-width: min(92vw, 560px);
+  background: var(--bg-panel); color: var(--fg-strong); border: 1px solid var(--border-bright); border-radius: 8px; padding: 9px 14px;
+  font-size: 12.5px; box-shadow: 0 12px 30px -12px var(--shadow); animation: toast-in .35s cubic-bezier(.2, 1.2, .4, 1); transition: opacity .5s, transform .5s; }
+.toast .p { color: var(--blue); }
+.toast.out { opacity: 0; transform: translate(-50%, 8px); }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 12px); } }
+@media (prefers-reduced-motion: reduce) {
+  .inc-row.target, .inc-row.target::before, .inc-row.target::after, .share.done .share-ic .check, .toast { animation-duration: .01s; }
+  .inc-row.target { animation: none; background-color: color-mix(in srgb, var(--blue) 10%, transparent); }
+}
 
 /* Light theme: ink on a cool off-white, panels in white, the same monospace console, crisp borders
    instead of glows. Chosen with the switch in the top bar; dark stays the default. */
