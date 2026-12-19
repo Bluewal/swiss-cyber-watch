@@ -1078,7 +1078,8 @@ function renderSources() {
   for (const s of [...(META.sources || [])].sort((a, b) => Number(a.ok) - Number(b.ok))) {
     const status = s.ok ? el("span", { class: "ok", text: "working" }) : el("span", { class: "err", text: s.error === "disabled" ? "disabled" : "unreachable" });
     const name = s.url && s.kind !== "ransomware" ? link(s.url, s.name) : el("span", { text: s.name });
-    body.append(el("tr", {}, el("td", {}, name), el("td", { text: s.kind }), el("td", {}, status),
+    const kind = s.lang ? `${s.kind} · ${s.lang.toUpperCase()}` : s.kind;  // the outlet's language
+    body.append(el("tr", {}, el("td", {}, name), el("td", { text: kind }), el("td", {}, status),
       el("td", { text: s.kind === "ransomware" ? "counts only" : s.kind === "radar" ? "shares only" : String(kept30[s.id] || 0) })));
   }
   for (const s of META.sources || []) {  // the source filter keeps the usual order
