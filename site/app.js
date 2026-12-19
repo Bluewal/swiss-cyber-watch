@@ -484,8 +484,10 @@ function mapDots() {
 // left, above, below its point), never over another point or label and always inside the map. A label
 // with no free spot is left out: the name stays in the hover card, the list under the map and for
 // screen readers. Sizes are in map units (the font is 15 px monospace, about 9.1 units a character).
-function placeLabels(entries, W, H) {
-  const CHAR = 9.1, placed = [];
+// font: the labels' size in map units (15 on a wide map, more on a phone, so a name stays about 11 px on
+// screen); boxes and offsets scale with it. A larger font leaves room for fewer names: the most recent first.
+function placeLabels(entries, W, H, font = 15) {
+  const f = font / 15, CHAR = 9.1 * f, placed = [];
   const points = entries.map((e) => ({ x0: e.cx - e.size - 2, y0: e.cy - e.size - 2, x1: e.cx + e.size + 2, y1: e.cy + e.size + 2 }));
   const free = (b) => b.x0 >= 0 && b.y0 >= 0 && b.x1 <= W && b.y1 <= H
     && ![...points, ...placed].some((o) => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0);
@@ -495,10 +497,10 @@ function placeLabels(entries, W, H) {
   for (const e of [...entries].sort((a, b) => daysAgo(a) - daysAgo(b) || b.stories - a.stories || a.name.localeCompare(b.name))) {
     const w = e.name.length * CHAR, d = e.size + 4, { cx, cy } = e;
     const spots = [
-      { x: cx + d, y: cy + 5, anchor: "start", box: { x0: cx + d, y0: cy - 10, x1: cx + d + w, y1: cy + 7 } },
-      { x: cx - d, y: cy + 5, anchor: "end", box: { x0: cx - d - w, y0: cy - 10, x1: cx - d, y1: cy + 7 } },
-      { x: cx, y: cy - d - 1, anchor: "middle", box: { x0: cx - w / 2, y0: cy - d - 14.5, x1: cx + w / 2, y1: cy - d + 1 } },
-      { x: cx, y: cy + d + 12, anchor: "middle", box: { x0: cx - w / 2, y0: cy + d - 2, x1: cx + w / 2, y1: cy + d + 13 } },
+      { x: cx + d, y: cy + 5 * f, anchor: "start", box: { x0: cx + d, y0: cy - 10 * f, x1: cx + d + w, y1: cy + 7 * f } },
+      { x: cx - d, y: cy + 5 * f, anchor: "end", box: { x0: cx - d - w, y0: cy - 10 * f, x1: cx - d, y1: cy + 7 * f } },
+      { x: cx, y: cy - d - 1, anchor: "middle", box: { x0: cx - w / 2, y0: cy - d - 14.5 * f, x1: cx + w / 2, y1: cy - d + 1 } },
+      { x: cx, y: cy + d + 12 * f, anchor: "middle", box: { x0: cx - w / 2, y0: cy + d - 2, x1: cx + w / 2, y1: cy + d + 13 * f } },
     ];
     const spot = spots.find((s) => free(s.box));
     if (!spot) continue;
@@ -670,7 +672,10 @@ function renderMap(period) {
     labels.push({ g, name, cx, cy, size, stories: row.stories, newest: row.newest });
     root.append(g);
   }
-  placeLabels(labels, W, H);
+  // Names stay readable on a phone: about 11 px on screen whatever the map's width (15 map units on a wide one).
+  const font = Math.min(26, Math.max(15, Math.round(11 / Math.max(0.1, (box.clientWidth || W) / W))));
+  root.style.setProperty("--label", `${font}px`);
+  placeLabels(labels, W, H, font);
   // The legend's far end: where a place's heat bottoms out (14 days, or the start of a shorter period).
   const end = $("heat-end");
   if (end) end.textContent = Math.min(state.days, 14) === 14 ? "2 weeks" : `${Math.min(state.days, 14)} days`;
