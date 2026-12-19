@@ -1080,6 +1080,27 @@ class FollowUpTests(unittest.TestCase):
                 "category": category, "swiss": True, "places": [], "ai_target": org, "source_name": "S",
                 "kind": "press", "lang": "de", "first_seen": published}
 
+    def test_advisory_naming_the_incident_organisation_joins_it(self):
+        # Seen 19.12.2026: a company warning its clients of phishing after its attack (names made up here).
+        attack = self.item("a", "Muster, dernière victime de la vague de cyberattaques", "2026-12-19T12:00:00Z", "Muster")
+        warn = self.item("b", "Muster alerte ses clients contre de possibles tentatives d'hameçonnage",
+                         "2026-12-19T12:30:00Z", "", category="advisory")
+        later = self.item("c", "Muster: nouvelle alerte de phishing", "2026-12-28T08:00:00Z", "", category="advisory")
+        other = self.item("d", "La Confédération met en garde contre le phishing", "2026-12-19T13:00:00Z", "",
+                          category="advisory")
+        roundup = self.item("e", "Muster, Galliker, Abacus: les faits de la semaine", "2026-12-19T14:00:00Z", "",
+                            category="other")
+        two = [self.item("f", "Cyberangriff trifft Galliker", "2026-12-19T09:00:00Z", "Galliker"),
+               self.item("g", "Galliker und Muster warnen vor Phishing", "2026-12-19T15:00:00Z", "", category="advisory")]
+        items = [attack, warn, later, other, roundup, *two]
+        collect.apply_follow_ups(items)
+        self.assertEqual(warn["cluster"], "a", "the organisation's name in the headline, the same day")
+        self.assertEqual(later["cluster"], "c", "9 days later: beyond the keyword window")
+        self.assertEqual(other["cluster"], "d", "no organisation named")
+        self.assertEqual(roundup["cluster"], "e", "a roundup bridges nothing")
+        self.assertEqual(two[1]["cluster"], "g", "two incidents named: joins neither")
+        self.assertEqual(attack["cluster"], "a")
+
     def test_follow_up_joins_the_incident_and_is_not_a_new_one(self):
         attack = self.item("a", "Cyberangriff trifft Abacus", "2026-12-10T08:00:00Z", "Abacus")
         later = self.item("b", "Abacus schliesst Untersuchung zum Cyberangriff", "2027-01-05T08:00:00Z", "Abacus Research")
