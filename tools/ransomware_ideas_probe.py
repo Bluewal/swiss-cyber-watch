@@ -5,9 +5,7 @@ never printed. The report holds counts, percentages, days and group names.
 
 1. Posts vs distinct organisations: the same organisation posted twice (by two groups, or reposted).
 2. Old attacks: posts whose claimed attack date is long before the post (recycled leaks).
-3. Press: claims that ransomware.live links to an article, and claims matching an incident of ours.
-4. Delay between the claimed attack date and the post.
-5. Neighbours: posts per million inhabitants over 365 days, same source, same rules.
+3. Neighbours: posts per million inhabitants over 365 days, same source, same rules.
 
 Changes nothing. Run by .github/workflows/ai-eval.yml with test=ransomware-ideas (manual only).
 Env: RANSOMWARE_LIVE_TOKEN, REPORT_MD.
@@ -16,7 +14,6 @@ import datetime as dt
 import json
 import os
 import re
-import statistics
 import sys
 import unicodedata
 import urllib.error
@@ -119,29 +116,10 @@ def main() -> int:
                 if gap > 180:
                     old[str(r.get("group") or "?")[:40]] += 1
         if gaps:
-            md.append(f"- claimed attack date given: {len(gaps)}/{len(recent)}; days from attack to post: "
-                      f"median {statistics.median(gaps):.0f}, over 30 days {sum(g > 30 for g in gaps)}, "
-                      f"over 180 days {sum(g > 180 for g in gaps)} (groups: {dict(old.most_common(5))})")
-        press = sum(1 for r in recent if r.get("press"))
-        md.append(f"- claims ransomware.live links to a press article: {press}")
+            md.append(f"- claimed attack date given: {len(gaps)}/{len(recent)}; attack over 180 days before the post: "
+                      f"{sum(g > 180 for g in gaps)} (groups: {dict(old.most_common(5))})")
         md.append("- groups: " + ", ".join(f"{g} {n}" for g, n in Counter(
             str(r.get("group") or "?")[:40] for r in recent).most_common(8)))
-
-    # Claims of the last 90 days that match one of our incidents, by organisation name (in memory).
-    items = json.loads((Path(__file__).resolve().parent.parent / "site" / "data" / "items.json").read_text("utf-8"))
-    ours = {key(i.get("ai_target")) for i in items if i.get("ai_target") and i.get("category") == "incident"}
-    ours.discard("")
-    recent = [r for r in ch if (p := posted(r)) and now - p <= dt.timedelta(days=90)]
-    claims = {key(name_of(r)) for r in recent} - {""}
-
-    def matches(a: str, b: str) -> bool:
-        wa, wb = set(a.split()), set(b.split())
-        return bool(wa and wb) and (wa <= wb or wb <= wa)
-
-    hit = sum(1 for c in claims if any(matches(c, o) for o in ours))
-    md.append(f"\n## Press coverage, 90 days\n- distinct claimed organisations: {len(claims)}\n"
-              f"- matching an organisation in our incidents (name, in memory): {hit}\n"
-              f"- our incidents with an organisation (all kept articles): {len(ours)}")
 
     md.append("\n## Neighbours, posts in the last 365 days per million inhabitants")
     for code, pop in POPULATION.items():
