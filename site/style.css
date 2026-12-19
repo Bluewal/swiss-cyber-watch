@@ -313,7 +313,7 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .map .city-g.hot .ring { opacity: 1; stroke-width: 2; }
 .map .city-g.hot text { fill: var(--fg-strong); }
 .inc-row > summary { transition: background-color .2s; border-radius: 6px; }
-.inc-row.hot > summary { background-color: color-mix(in srgb, var(--crit) 12%, transparent); box-shadow: inset 2px 0 0 var(--crit); }
+.inc-row.hot > summary { background-color: color-mix(in srgb, var(--crit) 12%, transparent); }
 /* The legend of the map's heat: a small gradient from a place hit today to one hit two weeks ago. */
 .heat-scale { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; }
 .heat-scale i { display: inline-block; width: 56px; height: 6px; border-radius: 3px;
