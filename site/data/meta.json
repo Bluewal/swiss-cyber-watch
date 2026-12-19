@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T01:48:09Z",
+ "generated": "2026-12-19T02:18:02Z",
  "sources": [
   {
    "id": "admin-ch",
@@ -11,7 +11,7 @@
    "entries": 499,
    "kept": 11,
    "error": null,
-   "checked": "2026-12-19T01:48:09Z"
+   "checked": "2026-12-19T02:18:02Z"
   },
   {
    "id": "ictjournal",
@@ -23,7 +23,7 @@
    "entries": 20,
    "kept": 5,
    "error": null,
-   "checked": "2026-12-19T00:17:49Z"
+   "checked": "2026-12-19T02:18:02Z"
   },
   {
    "id": "ictjournal-articles",
@@ -35,7 +35,7 @@
    "entries": 20,
    "kept": 2,
    "error": null,
-   "checked": "2026-12-19T00:17:49Z"
+   "checked": "2026-12-19T02:18:02Z"
   },
   {
    "id": "inside-it",
@@ -47,7 +47,7 @@
    "entries": 20,
    "kept": 4,
    "error": null,
-   "checked": "2026-12-19T01:48:09Z"
+   "checked": "2026-12-19T02:18:02Z"
   },
   {
    "id": "netzwoche",
@@ -59,19 +59,19 @@
    "entries": 20,
    "kept": 5,
    "error": null,
-   "checked": "2026-12-19T00:17:49Z"
+   "checked": "2026-12-19T02:18:02Z"
   },
   {
    "id": "itmagazine",
    "name": "Swiss IT Magazine",
    "kind": "press",
    "verified": true,
-   "ok": true,
-   "url": "https://www.itmagazine.ch/rss/news.xml",
-   "entries": 25,
-   "kept": 5,
-   "error": null,
-   "checked": "2026-12-19T00:17:49Z"
+   "ok": false,
+   "url": null,
+   "entries": 0,
+   "kept": 0,
+   "error": "https://www.itmagazine.ch/rss/news.xml: HTTP 403",
+   "checked": "2026-12-19T02:18:02Z"
   },
   {
    "id": "swisscybersecurity",
@@ -83,19 +83,19 @@
    "entries": 20,
    "kept": 9,
    "error": null,
-   "checked": "2026-12-19T00:17:49Z"
+   "checked": "2026-12-19T02:18:02Z"
   },
   {
    "id": "srf",
    "name": "SRF News",
    "kind": "press",
    "verified": true,
-   "ok": false,
-   "url": null,
-   "entries": 0,
-   "kept": 0,
-   "error": "https://www.srf.ch/news/bnf/rss/1646: HTTP 403",
-   "checked": "2026-12-19T01:48:09Z"
+   "ok": true,
+   "url": "https://www.srf.ch/news/bnf/rss/1646",
+   "entries": 93,
+   "kept": 4,
+   "error": null,
+   "checked": "2026-12-19T02:18:02Z"
   },
   {
    "id": "nzz-tech",
@@ -107,7 +107,7 @@
    "entries": 99,
    "kept": 8,
    "error": null,
-   "checked": "2026-12-19T01:48:09Z"
+   "checked": "2026-12-19T02:18:02Z"
   },
   {
    "id": "20min-fr",
@@ -119,19 +119,19 @@
    "entries": 121,
    "kept": 6,
    "error": null,
-   "checked": "2026-12-19T01:48:09Z"
+   "checked": "2026-12-19T02:18:02Z"
   },
   {
    "id": "watson-fr",
    "name": "watson",
    "kind": "press",
    "verified": true,
-   "ok": false,
-   "url": null,
-   "entries": 0,
+   "ok": true,
+   "url": "https://www.watson.ch/fr/api/1.0/rss/index.xml",
+   "entries": 126,
    "kept": 0,
-   "error": "https://www.watson.ch/fr/api/1.0/rss/index.xml: URLError; https://www.watson.ch/fr/rss: URLError",
-   "checked": "2026-12-19T01:48:09Z"
+   "error": null,
+   "checked": "2026-12-19T02:18:02Z"
   },
   {
    "id": "20min-de",
@@ -143,7 +143,7 @@
    "entries": 279,
    "kept": 22,
    "error": null,
-   "checked": "2026-12-19T01:48:09Z"
+   "checked": "2026-12-19T02:18:02Z"
   },
   {
    "id": "swissinfo",
@@ -155,19 +155,19 @@
    "entries": 32,
    "kept": 2,
    "error": null,
-   "checked": "2026-12-19T01:48:09Z"
+   "checked": "2026-12-19T02:18:02Z"
   },
   {
    "id": "thelocal",
    "name": "The Local Switzerland",
    "kind": "press",
    "verified": true,
-   "ok": true,
-   "url": "https://feeds.thelocal.com/rss/ch",
-   "entries": 20,
+   "ok": false,
+   "url": null,
+   "entries": 0,
    "kept": 0,
-   "error": null,
-   "checked": "2026-12-19T00:17:49Z"
+   "error": "https://feeds.thelocal.com/rss/ch: HTTP 403",
+   "checked": "2026-12-19T02:18:02Z"
   },
   {
    "id": "blick-fr",
@@ -179,7 +179,7 @@
    "entries": 49,
    "kept": 2,
    "error": null,
-   "checked": "2026-12-19T01:48:09Z"
+   "checked": "2026-12-19T02:18:02Z"
   },
   {
    "id": "blick-de",
@@ -191,7 +191,7 @@
    "entries": 39,
    "kept": 0,
    "error": null,
-   "checked": "2026-12-19T01:48:09Z"
+   "checked": "2026-12-19T02:18:02Z"
   },
   {
    "id": "tio-ticino",
@@ -203,19 +203,19 @@
    "entries": 40,
    "kept": 0,
    "error": null,
-   "checked": "2026-12-19T01:48:09Z"
+   "checked": "2026-12-19T02:18:02Z"
   },
   {
    "id": "rts-tech",
    "name": "RTS",
    "kind": "press",
    "verified": true,
-   "ok": false,
-   "url": null,
-   "entries": 0,
-   "kept": 0,
-   "error": "https://www.rts.ch/info/sciences-tech/?format=rss/news: HTTP 403; https://www.rts.ch/info/sciences-tech/?format=rss/all: HTTP 403",
-   "checked": "2026-12-19T01:48:09Z"
+   "ok": true,
+   "url": "https://www.rts.ch/info/sciences-tech/?format=rss/news",
+   "entries": 75,
+   "kept": 6,
+   "error": null,
+   "checked": "2026-12-19T02:18:02Z"
   },
   {
    "id": "lfm",
@@ -227,7 +227,7 @@
    "entries": 100,
    "kept": 5,
    "error": null,
-   "checked": "2026-12-19T01:48:09Z"
+   "checked": "2026-12-19T02:18:02Z"
   },
   {
    "id": "lenouvelliste",
@@ -239,7 +239,7 @@
    "entries": 31,
    "kept": 2,
    "error": null,
-   "checked": "2026-12-19T01:48:09Z"
+   "checked": "2026-12-19T02:18:02Z"
   },
   {
    "id": "letemps-cyber",
@@ -251,7 +251,7 @@
    "entries": 21,
    "kept": 6,
    "error": null,
-   "checked": "2026-12-19T01:48:09Z"
+   "checked": "2026-12-19T02:18:02Z"
   },
   {
    "id": "ransomware-live",
@@ -263,7 +263,7 @@
    "entries": 136,
    "kept": 0,
    "error": null,
-   "checked": "2026-12-19T00:17:49Z"
+   "checked": "2026-12-19T02:18:02Z"
   },
   {
    "id": "cloudflare-radar",
@@ -275,7 +275,7 @@
    "entries": 2,
    "kept": 0,
    "error": null,
-   "checked": "2026-12-19T00:17:49Z"
+   "checked": "2026-12-19T02:18:02Z"
   }
  ],
  "ai": {
