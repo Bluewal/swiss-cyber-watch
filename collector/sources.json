@@ -15,18 +15,30 @@
       "local": false
     },
     {
-      "id": "ictjournal",
-      "every": 120,
-      "name": "ICTjournal (news)",
+      "id": "20min-fr",
+      "name": "20 minutes",
       "kind": "press",
       "lang": "fr",
       "scope": "general",
       "verified": true,
+      "local": false,
       "urls": [
-        "https://www.ictjournal.ch/taxonomy/term/31/feed",
-        "https://www.ictjournal.ch/rss.xml"
-      ],
-      "local": true
+        "https://partner-feeds.20min.ch/rss/20minutes",
+        "https://www.20min.ch/fr/rss"
+      ]
+    },
+    {
+      "id": "blick-fr",
+      "name": "Blick Romandie",
+      "kind": "press",
+      "lang": "fr",
+      "scope": "general",
+      "verified": true,
+      "local": false,
+      "urls": [
+        "https://www.blick.ch/fr/rss.xml",
+        "https://www.blick.ch/fr/rss"
+      ]
     },
     {
       "id": "ictjournal-articles",
@@ -42,95 +54,70 @@
       ]
     },
     {
-      "id": "inside-it",
-      "name": "Inside IT",
-      "kind": "press",
-      "lang": "de",
-      "scope": "general",
-      "verified": true,
-      "urls": [
-        "https://www.inside-it.ch/rss.xml"
-      ],
-      "local": true
-    },
-    {
-      "id": "netzwoche",
+      "id": "ictjournal",
       "every": 120,
-      "name": "Netzwoche",
+      "name": "ICTjournal (news)",
       "kind": "press",
-      "lang": "de",
+      "lang": "fr",
       "scope": "general",
       "verified": true,
       "urls": [
-        "https://www.netzwoche.ch/taxonomy/term/31/feed"
+        "https://www.ictjournal.ch/taxonomy/term/31/feed",
+        "https://www.ictjournal.ch/rss.xml"
       ],
       "local": true
     },
     {
-      "id": "itmagazine",
-      "every": 120,
-      "name": "Swiss IT Magazine",
-      "kind": "press",
-      "lang": "de",
-      "scope": "general",
-      "verified": true,
-      "urls": [
-        "https://www.itmagazine.ch/rss/news.xml"
-      ],
-      "local": true
-    },
-    {
-      "id": "swisscybersecurity",
-      "every": 120,
-      "name": "Swisscybersecurity.net",
-      "kind": "press",
-      "lang": "de",
-      "scope": "general",
-      "verified": true,
-      "urls": [
-        "https://www.swisscybersecurity.net/rss.xml",
-        "https://www.swisscybersecurity.net/news/rss"
-      ],
-      "local": true
-    },
-    {
-      "id": "srf",
-      "name": "SRF News",
-      "kind": "press",
-      "lang": "de",
-      "scope": "general",
-      "verified": true,
-      "urls": [
-        "https://www.srf.ch/news/bnf/rss/1646"
-      ],
-      "local": false
-    },
-    {
-      "id": "nzz-tech",
-      "name": "NZZ",
-      "kind": "press",
-      "lang": "de",
-      "scope": "general",
-      "verified": true,
-      "urls": [
-        "https://www.nzz.ch/technologie.rss"
-      ],
-      "also": [
-        "https://www.nzz.ch/schweiz.rss"
-      ],
-      "local": false
-    },
-    {
-      "id": "20min-fr",
-      "name": "20 minutes",
+      "id": "lenouvelliste",
+      "name": "Le Nouvelliste",
       "kind": "press",
       "lang": "fr",
       "scope": "general",
       "verified": true,
       "local": false,
       "urls": [
-        "https://partner-feeds.20min.ch/rss/20minutes",
-        "https://www.20min.ch/fr/rss"
+        "https://api.lenouvelliste.ch/public-api/rss/all/?site=1&partner=false"
+      ]
+    },
+    {
+      "id": "letemps-cyber",
+      "name": "Le Temps (Cyber)",
+      "kind": "press",
+      "lang": "fr",
+      "scope": "general",
+      "verified": true,
+      "local": false,
+      "urls": [
+        "https://www.letemps.ch/cyber.rss"
+      ]
+    },
+    {
+      "id": "lfm",
+      "name": "LFM",
+      "kind": "press",
+      "lang": "fr",
+      "scope": "general",
+      "verified": true,
+      "local": false,
+      "urls": [
+        "https://www.lfm.ch/feed/"
+      ]
+    },
+    {
+      "id": "rts-tech",
+      "name": "RTS",
+      "kind": "press",
+      "lang": "fr",
+      "scope": "general",
+      "verified": true,
+      "local": false,
+      "urls": [
+        "https://www.rts.ch/info/sciences-tech/?format=rss/news",
+        "https://www.rts.ch/info/sciences-tech/?format=rss/all"
+      ],
+      "also": [
+        "https://www.rts.ch/info/suisse/?format=rss/news",
+        "https://www.rts.ch/info/economie/?format=rss/news"
       ]
     },
     {
@@ -164,6 +151,112 @@
       ]
     },
     {
+      "id": "blick-de",
+      "name": "Blick",
+      "kind": "press",
+      "lang": "de",
+      "scope": "general",
+      "verified": true,
+      "local": false,
+      "urls": [
+        "https://www.blick.ch/rss.xml"
+      ]
+    },
+    {
+      "id": "inside-it",
+      "name": "Inside IT",
+      "kind": "press",
+      "lang": "de",
+      "scope": "general",
+      "verified": true,
+      "urls": [
+        "https://www.inside-it.ch/rss.xml"
+      ],
+      "local": true
+    },
+    {
+      "id": "netzwoche",
+      "every": 120,
+      "name": "Netzwoche",
+      "kind": "press",
+      "lang": "de",
+      "scope": "general",
+      "verified": true,
+      "urls": [
+        "https://www.netzwoche.ch/taxonomy/term/31/feed"
+      ],
+      "local": true
+    },
+    {
+      "id": "nzz-tech",
+      "name": "NZZ",
+      "kind": "press",
+      "lang": "de",
+      "scope": "general",
+      "verified": true,
+      "urls": [
+        "https://www.nzz.ch/technologie.rss"
+      ],
+      "also": [
+        "https://www.nzz.ch/schweiz.rss"
+      ],
+      "local": false
+    },
+    {
+      "id": "srf",
+      "name": "SRF News",
+      "kind": "press",
+      "lang": "de",
+      "scope": "general",
+      "verified": true,
+      "urls": [
+        "https://www.srf.ch/news/bnf/rss/1646"
+      ],
+      "local": false
+    },
+    {
+      "id": "itmagazine",
+      "every": 120,
+      "name": "Swiss IT Magazine",
+      "kind": "press",
+      "lang": "de",
+      "scope": "general",
+      "verified": true,
+      "urls": [
+        "https://www.itmagazine.ch/rss/news.xml"
+      ],
+      "local": true
+    },
+    {
+      "id": "swisscybersecurity",
+      "every": 120,
+      "name": "Swisscybersecurity.net",
+      "kind": "press",
+      "lang": "de",
+      "scope": "general",
+      "verified": true,
+      "urls": [
+        "https://www.swisscybersecurity.net/rss.xml",
+        "https://www.swisscybersecurity.net/news/rss"
+      ],
+      "local": true
+    },
+    {
+      "id": "tio-ticino",
+      "name": "tio.ch",
+      "kind": "press",
+      "lang": "it",
+      "scope": "general",
+      "verified": true,
+      "local": true,
+      "urls": [
+        "https://media.tio.ch/files/domains/tio.ch/rss/rss_ticino.xml"
+      ],
+      "also": [
+        "https://media.tio.ch/files/domains/tio.ch/rss/rss_svizzera.xml"
+      ]
+    },
+    {
       "id": "swissinfo",
       "name": "Swissinfo",
       "kind": "press",
@@ -187,99 +280,6 @@
       "local": false,
       "urls": [
         "https://feeds.thelocal.com/rss/ch"
-      ]
-    },
-    {
-      "id": "blick-fr",
-      "name": "Blick Romandie",
-      "kind": "press",
-      "lang": "fr",
-      "scope": "general",
-      "verified": true,
-      "local": false,
-      "urls": [
-        "https://www.blick.ch/fr/rss.xml",
-        "https://www.blick.ch/fr/rss"
-      ]
-    },
-    {
-      "id": "blick-de",
-      "name": "Blick",
-      "kind": "press",
-      "lang": "de",
-      "scope": "general",
-      "verified": true,
-      "local": false,
-      "urls": [
-        "https://www.blick.ch/rss.xml"
-      ]
-    },
-    {
-      "id": "tio-ticino",
-      "name": "tio.ch",
-      "kind": "press",
-      "lang": "it",
-      "scope": "general",
-      "verified": true,
-      "local": true,
-      "urls": [
-        "https://media.tio.ch/files/domains/tio.ch/rss/rss_ticino.xml"
-      ],
-      "also": [
-        "https://media.tio.ch/files/domains/tio.ch/rss/rss_svizzera.xml"
-      ]
-    },
-    {
-      "id": "rts-tech",
-      "name": "RTS",
-      "kind": "press",
-      "lang": "fr",
-      "scope": "general",
-      "verified": true,
-      "local": false,
-      "urls": [
-        "https://www.rts.ch/info/sciences-tech/?format=rss/news",
-        "https://www.rts.ch/info/sciences-tech/?format=rss/all"
-      ],
-      "also": [
-        "https://www.rts.ch/info/suisse/?format=rss/news",
-        "https://www.rts.ch/info/economie/?format=rss/news"
-      ]
-    },
-    {
-      "id": "lfm",
-      "name": "LFM",
-      "kind": "press",
-      "lang": "fr",
-      "scope": "general",
-      "verified": true,
-      "local": false,
-      "urls": [
-        "https://www.lfm.ch/feed/"
-      ]
-    },
-    {
-      "id": "lenouvelliste",
-      "name": "Le Nouvelliste",
-      "kind": "press",
-      "lang": "fr",
-      "scope": "general",
-      "verified": true,
-      "local": false,
-      "urls": [
-        "https://api.lenouvelliste.ch/public-api/rss/all/?site=1&partner=false"
-      ]
-    },
-    {
-      "id": "letemps-cyber",
-      "name": "Le Temps (Cyber)",
-      "kind": "press",
-      "lang": "fr",
-      "scope": "general",
-      "verified": true,
-      "local": false,
-      "urls": [
-        "https://www.letemps.ch/cyber.rss"
       ]
     }
   ],

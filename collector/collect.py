@@ -183,7 +183,7 @@ def item_id(link: str) -> str:
 
 def collect_feed(source: dict, rules: Rules, now: dt.datetime, fetcher=fetch) -> tuple[list[dict], dict]:
     health = {"id": source["id"], "name": source["name"], "kind": source["kind"],
-              "verified": source.get("verified", False), "ok": False, "url": None,
+              "lang": source.get("lang"), "verified": source.get("verified", False), "ok": False, "url": None,
               "entries": 0, "kept": 0, "error": None}
     errors = []
     entries = None
