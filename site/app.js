@@ -178,8 +178,23 @@ function nextLabel(due, now = Date.now()) {
   return ` · next in ${Math.floor(min / 60)} h ${String(min % 60).padStart(2, "0")}`;
 }
 
+// A day ("2026-12-19") is a calendar date, shown as written; a time is shown in the reader's time zone.
 function shortDate(iso) {
-  return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  const day = /^\d{4}-\d{2}-\d{2}$/.test(iso);
+  return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", ...(day ? { timeZone: "UTC" } : {}) });
+}
+
+// The reader's calendar day of a time, as "2026-12-19": the stories' charts count by it, like the day
+// headings of the incident log (in UTC, an article of 00:30 in Zurich fell on the day before).
+function localDay(t) {
+  const d = new Date(t);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+// The calendar days from the one of `from` to the one of `to`, oldest first (a day is 23 or 25 h when the clocks change).
+function localDays(from, to) {
+  const out = [], d = new Date(from), last = localDay(to);
+  for (let c = new Date(d.getFullYear(), d.getMonth(), d.getDate()); localDay(c) <= last; c.setDate(c.getDate() + 1)) out.push(localDay(c));
+  return out;
 }
 
 function countUp(node, value) {
@@ -1048,7 +1063,7 @@ function renderDaily(period) {
   for (const c of clusters(period.filter((i) => i.swiss))) {
     const begun = starts.get(c.items[0].cluster);
     if (begun < since) continue;  // a continuing story: counted on the day it began, before the period
-    const day = new Date(begun).toISOString().slice(0, 10);
+    const day = localDay(begun);
     const row = byDay.get(day) || { incident: 0, other: 0 };
     row[c.latest.category === "incident" ? "incident" : "other"]++;
     byDay.set(day, row);
@@ -1061,17 +1076,15 @@ function renderDaily(period) {
   $("daily-unit").textContent = weekly ? "by week of their first article (7-day blocks ending today)." : "on the day of their first article.";
   $("daily-chart").setAttribute("aria-label", weekly ? "Cyber stories per week" : "Cyber stories per day");
   const start = coverageStart();
-  const startDay = start === null ? "" : new Date(start).toISOString().slice(0, 10);
+  const startDay = start === null ? "" : localDay(start);
   const series = [];
   let partial = 0;
   // The period is a rolling window (like the figures): it reaches into the day it starts, so that day
   // has its bar too, or the chart would miss the stories begun early in the window.
-  const now = dataTime(), dayMs = (t) => Date.parse(new Date(t).toISOString().slice(0, 10));
-  const nDays = Math.round((dayMs(now) - dayMs(since)) / 86400e3) + 1;
+  const all = localDays(since, dataTime()), nDays = all.length;
   for (let end = 0; end < nDays; end += span) {  // offsets in days back from the data's day, newest block first
     const first = Math.min(nDays - 1, end + span - 1);  // the oldest block may be shorter
-    const days = [];
-    for (let i = first; i >= end; i--) days.push(new Date(now - i * 86400e3).toISOString().slice(0, 10));
+    const days = all.slice(nDays - 1 - first, nDays - end);
     const row = { incident: 0, other: 0 };
     for (const key of days) { const r = byDay.get(key); if (r) { row.incident += r.incident; row.other += r.other; } }
     const from = days[0], to = days[days.length - 1];
@@ -1307,13 +1320,9 @@ function shareBars(values, typical, odd) {
 // period starts (a rolling window, so that first day is partly in it) to the day of the data.
 // `covered`: the collection ran that day; earlier days hold only what the feeds still listed.
 function periodDays() {
-  const end = dataTime(), since = end - state.days * 86400e3, start = coverageStart(), out = [];
-  const startDay = start === null ? "" : new Date(start).toISOString().slice(0, 10);
-  for (let t = Date.parse(new Date(since).toISOString().slice(0, 10)); t <= end; t += 86400e3) {
-    const day = new Date(t).toISOString().slice(0, 10);
-    out.push({ day, covered: day >= startDay });
-  }
-  return out;
+  const end = dataTime(), since = end - state.days * 86400e3, start = coverageStart();
+  const startDay = start === null ? "" : localDay(start);
+  return localDays(since, end).map((day) => ({ day, covered: day >= startDay }));
 }
 
 function renderBrief() {
@@ -1323,7 +1332,7 @@ function renderBrief() {
   const since = dataTime() - state.days * 86400e3;
   const byDay = (times) => {
     const m = new Map();
-    for (const t of times) if (Date.parse(t) >= since) { const d = new Date(t).toISOString().slice(0, 10); m.set(d, (m.get(d) || 0) + 1); }
+    for (const t of times) if (Date.parse(t) >= since) { const d = localDay(t); m.set(d, (m.get(d) || 0) + 1); }
     return days.map((d) => m.get(d.day) || 0);
   };
   const swissArticles = inPeriod(ITEMS).filter((i) => i.swiss);
