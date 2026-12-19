@@ -255,6 +255,24 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
   filter: drop-shadow(0 0 5px color-mix(in srgb, var(--crit) calc(var(--fade, 100%) * .8), transparent)); }
 .map .city-g text { fill: color-mix(in srgb, var(--fg-dim) var(--fade, 100%), var(--bg-elevated)); }
 .map .city-g:is(:hover, :focus-visible, .active) { --fade: 100%; }
+/* The grid lit around each place hit (app.js, renderMap): --lit from 0 to 1, by distance and age. The light
+   theme has its own mix, below. */
+.map { --lit-max: 85%; }
+.map .px.lit { fill: color-mix(in srgb, var(--crit) calc(var(--lit) * var(--lit-max)), var(--map-px)); }
+/* Hovering an incident lights its places; hovering a place lights its incidents in the log. */
+.map .city-g.hot { --fade: 100%; }
+.map .city-g circle.city { transform-box: fill-box; transform-origin: center; transition: transform .2s ease-out; }
+.map .city-g.hot circle.city { transform: scale(1.4); }
+.map .city-g.hot .ring { opacity: 1; stroke-width: 2; }
+.map .city-g.hot text { fill: var(--fg-strong); }
+.inc-row > summary { transition: background-color .2s; border-radius: 6px; }
+.inc-row.hot > summary { background-color: color-mix(in srgb, var(--crit) 9%, transparent); }
+/* The legend of the map's heat: a small gradient from a place hit today to one hit two weeks ago. */
+.heat-scale { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; }
+.heat-scale i { display: inline-block; width: 56px; height: 6px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--crit), color-mix(in srgb, var(--crit) 35%, var(--map-px)) 70%, var(--map-px)); }
+/* As the grid: oklch in the light theme only (in the dark, oklch turns red to dark blue through purple). */
+:root[data-theme="light"] .heat-scale i { background: linear-gradient(90deg, var(--vivid-crit), color-mix(in oklch, var(--vivid-crit) 35%, var(--map-px)) 70%, var(--map-px)); }
 /* Names are outlined in the panel's colour, so the grid does not run through their letters. */
 .map text { paint-order: stroke; stroke: var(--bg-elevated); stroke-width: 4px; stroke-linejoin: round; }
 .map { position: relative; }
@@ -647,7 +665,7 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
   --shadow: rgba(30, 42, 64, .24);
   --tip-shadow: rgba(30, 42, 64, .16);
   --partial: rgba(30, 42, 64, .05);
-  --map-px: #C4CCD8;
+  --map-px: #D5DCE7;
   --org-fg: #A62E15;
   --law: #6B3FC4;
   --chart-line: #5E6677;
@@ -742,13 +760,16 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 :root[data-theme="light"] .kpi.dim { box-shadow: 0 10px 28px -18px rgba(30, 60, 120, .45), inset 0 1px 0 #fff; }
 :root[data-theme="light"] .panel, :root[data-theme="light"] .console { box-shadow: 0 14px 34px -24px rgba(30, 60, 120, .45); }
 :root[data-theme="light"] .map .city-g circle.city { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--vivid-blue) calc(var(--fade, 100%) * .55), transparent)); }
-:root[data-theme="light"] .map .city-g circle.city.inc { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--vivid-crit) calc(var(--fade, 100%) * .6), transparent)); }
+:root[data-theme="light"] .map .city-g circle.city.inc { filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--vivid-crit) calc(var(--fade, 100%) * .45), transparent)); }
 :root[data-theme="light"] .inc-row.recent .dot { background: var(--vivid-crit); box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--vivid-crit) 22%, transparent), 0 0 8px color-mix(in srgb, var(--vivid-crit) 60%, transparent); }
 :root[data-theme="light"] .inc-row.recent.update .dot { --lamp: var(--warn); background: var(--vivid-warn); box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--vivid-warn) 22%, transparent), 0 0 8px color-mix(in srgb, var(--vivid-warn) 60%, transparent); }
 :root[data-theme="light"] body { background-image: radial-gradient(900px 420px at 18% -8%, color-mix(in srgb, var(--vivid-blue) 10%, transparent), transparent 70%),
   radial-gradient(700px 380px at 90% 0%, color-mix(in srgb, var(--vivid-warn) 7%, transparent), transparent 70%); background-repeat: no-repeat; }
 /* Light theme, map: the fading (see .map .city-g) in the vivid red, and names in the darker text colour. */
-:root[data-theme="light"] .map .city-g circle.city.inc { fill: color-mix(in srgb, var(--vivid-crit) var(--fade, 100%), var(--bg-elevated)); }
+:root[data-theme="light"] .map .city-g circle.city.inc { fill: color-mix(in oklch, var(--vivid-crit) calc(40% + var(--fade, 100%) * .6), var(--map-px)); }
+/* Light theme: the grid's heat mixed in oklch, a clean pink rather than the muddy mauve of red mixed with grey
+   in sRGB; an older incident towards the grid's grey, not towards white (pastel). */
+:root[data-theme="light"] .map .px.lit { fill: color-mix(in oklch, var(--vivid-crit) calc(var(--lit) * 75%), var(--map-px)); }
 :root[data-theme="light"] .map .city-g text { fill: color-mix(in srgb, var(--fg) var(--fade, 100%), var(--bg-elevated)); }
 /* The "$" of the console buttons: a thin glyph in a dark green almost vanished on white. */
 :root[data-theme="light"] .more::before { color: #15803D; font-weight: 700; }
@@ -762,5 +783,7 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 
 /* Controls: what can be clicked has an outline of at least 3:1 against what is around it, in both themes
    (WCAG 1.4.11). Hover and selected states keep their own, brighter colour. */
-:is(.more, .share, .chip, select, input[type="search"], .seg-ctl, .theme-switch, a.svc, .place-btn) { border-color: var(--control-line); }
+:is(.more, .share, .chip, select, input[type="search"], .seg-ctl, .theme-switch, .place-btn) { border-color: var(--control-line); }
+/* The sources pill keeps the outline of the status pills beside it, by choice: it reads as one of them; the
+   hover outline and the pointer say it opens the sources table. */
 .chip.active { border-color: var(--blue); }
