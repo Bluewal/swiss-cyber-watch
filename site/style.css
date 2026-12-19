@@ -169,6 +169,27 @@ a.svc:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .js .statusbar .svc.i1 { transition-delay: 180ms; }
 .js .statusbar .svc.i2 { transition-delay: 360ms; }
 .js .statusbar.boot .svc.now .st { animation: pulse 2.4s ease-in-out .8s infinite; }
+/* The run gauge (app.js, runGauge): a hairline along the foot of the "updated" pill, filling from the last
+   collection to the next, in the accent with its glow. Due: full, breathing until the new data arrives. */
+.svc.now { position: relative; }
+.run-gauge { position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px; border-radius: 1px; overflow: hidden; pointer-events: none;
+  background: color-mix(in srgb, var(--blue) 12%, transparent); }
+.run-gauge i { display: block; height: 100%; width: var(--now, 0%); border-radius: inherit;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--blue) 35%, transparent), var(--blue));
+  box-shadow: 0 0 6px color-mix(in srgb, var(--blue) 70%, transparent);
+  animation: run-fill linear both; }
+@keyframes run-fill { from { width: var(--from, 0%); } to { width: 100%; } }
+.run-gauge.due i { width: 100%; animation: run-due 1.8s ease-in-out infinite; }
+@keyframes run-due { 50% { opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .run-gauge i { animation: none; } .run-gauge.due i { animation: none; } }
+/* Key-figure bars rise one after another when drawn (not on live updates: body.calm). */
+.spark rect { transform-box: fill-box; transform-origin: bottom; animation: rise .55s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 22ms + 120ms); }
+@keyframes rise { from { transform: scaleY(0); } }
+.calm .spark rect { animation: none; }
+@media (prefers-reduced-motion: reduce) { .spark rect { animation: none; } }
+/* Charts: under the mouse, one day stays bright and the others step back. */
+.chart svg.focusing rect.bar { transition: opacity .18s; opacity: .42; }
+.chart svg.focusing rect.bar.on-focus { opacity: 1; }
 
 /* KPI cards, built like the site's cards */
 /* A panel reached from a key figure or a place stops below the sticky top bar, not under it. */
@@ -256,6 +277,12 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 /* The grid lit around each place hit (app.js, renderMap): --lit from 0 to 1, by distance and age. */
 .map { --lit-max: 85%; }
 .map .px.lit { fill: color-mix(in srgb, var(--crit) calc(var(--lit) * var(--lit-max)), var(--map-px)); }
+/* The radar sweep (app.js, renderMap): the grid waits, unseen, until the map comes into view; then a beam
+   crosses it and the dots appear right behind it (their delays follow x, 1.2 ms per unit; each takes 0.5 s). */
+.map.sweep-wait .px { animation-play-state: paused; }
+.map .sweep-beam { display: none; }
+.map.sweeping .sweep-beam { display: block; pointer-events: none; fill: url(#sweep-grad); animation: sweep 1s linear both; }
+@keyframes sweep { from { transform: translateX(0); opacity: 1; } 90% { opacity: 1; } to { transform: translateX(780px); opacity: 0; } }
 /* Hovering an incident lights its places; hovering a place lights its incidents in the log. */
 .map .city-g.hot { --fade: 100%; }
 .map .city-g circle.city { transform-box: fill-box; transform-origin: center; transition: transform .2s ease-out; }
@@ -443,6 +470,7 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
   /* status pills become one quiet line */
   .idblock .statusbar { margin-top: 10px; gap: 4px 16px; }
   .svc { border: 0; padding: 0; background: none; gap: 6px; font-size: 12px; }
+  .run-gauge { left: 14px; right: 0; bottom: -5px; }
 
   .coverage-note { font-size: 11px; }
 

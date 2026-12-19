@@ -509,6 +509,8 @@ function placeLabels(entries, W, H) {
   }
 }
 
+let mapSwept = false, mapSweep = null;
+
 // The incident log and the map answer each other on hover (a mouse only; on touch, a tap filters): an
 // incident lights its places, a place lights its incidents.
 function hotPlaces(names) {
@@ -540,6 +542,33 @@ function renderMap(period) {
     return { c, x: sx(x), y: sy(y) };
   });
   const hit = [];  // the places drawn: where the grid lights up
+  // Once per visit, when the map first comes into view: a radar beam crosses it, west to east, and the grid
+  // appears behind it (the dots' own delays follow the same line). Not on a phone scrolled past, not twice,
+  // not with reduced motion; the same dots and animation as before, so no cost.
+  if (!mapSwept && !REDUCED && "IntersectionObserver" in window) {
+    box.classList.add("sweep-wait");
+    // The beam: faint behind, bright at its leading edge, in the accent.
+    const grad = svg("linearGradient", { id: "sweep-grad", x1: 0, x2: 1, y1: 0, y2: 0 });
+    for (const [offset, opacity] of [[0, 0], [0.8, 0.14], [0.97, 0.45], [1, 0.75]]) {
+      const stop = svg("stop", { offset });
+      stop.style.stopColor = "var(--blue)";
+      stop.style.stopOpacity = opacity;
+      grad.append(stop);
+    }
+    const defs = svg("defs");
+    defs.append(grad);
+    root.append(defs, svg("rect", { x: -70, y: 0, width: 70, height: H, class: "sweep-beam" }));
+    if (!mapSweep) {
+      mapSweep = new IntersectionObserver((entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        mapSweep.disconnect();
+        mapSwept = true;
+        box.classList.replace("sweep-wait", "sweeping");
+        setTimeout(() => { box.classList.remove("sweeping"); box.querySelectorAll(".sweep-beam").forEach((b) => b.remove()); }, 1400);
+      }, { threshold: 0.35 });
+      mapSweep.observe(box);
+    }
+  }
 
   const counts = incidentPlaces(period);
   let pings = 0;
@@ -711,7 +740,32 @@ function renderStatus() {
   $("p-sources-lamp").className = "st " + (degraded ? "warn" : "on");
   $("p-sources-link").title = down.length ? `Not working: ${down.join(", ")}. Click for the sources table.` : "All sources working. Click for the sources table.";
   $("p-updated").textContent = updatedLabel(META.generated);
-  $("p-next").textContent = nextLabel(nextUpdate(META.generated));
+  const due = nextUpdate(META.generated);
+  $("p-next").textContent = nextLabel(due);
+  runGauge(Date.parse(META.generated), due);
+}
+
+// The time to the next collection, as a thin line along the foot of the "updated" pill: it fills from the
+// last run to the next one. Drawn by a CSS animation started once per run (smooth, no timer); with reduced
+// motion, set once a minute by renderStatus. Hidden when no run is announced (late or failed).
+function runGauge(gen, due) {
+  const pill = document.querySelector(".svc.now");
+  if (!pill) return;
+  let bar = pill.querySelector(".run-gauge");
+  if (!bar) { bar = el("span", { class: "run-gauge", "aria-hidden": "true" }, el("i")); pill.append(bar); }
+  bar.hidden = due === null;
+  if (due === null) return;
+  const now = Date.now(), done = Math.min(1, Math.max(0, (now - gen) / Math.max(1, due - gen)));
+  bar.classList.toggle("due", now >= due);
+  bar.style.setProperty("--now", `${(done * 100).toFixed(1)}%`);
+  if (bar.dataset.due === String(due)) return;
+  bar.dataset.due = String(due);
+  const fill = bar.firstChild;
+  fill.style.setProperty("--from", `${(done * 100).toFixed(1)}%`);
+  fill.style.animationDuration = `${Math.max(0, due - now)}ms`;
+  fill.style.animationName = "none";
+  void fill.offsetWidth;  // restart from the new run
+  fill.style.animationName = "";
 }
 
 function boot() {
@@ -969,8 +1023,9 @@ function barChart(container, series, opts) {
   // No more date labels than the width can hold (about 56 px each), so they never overlap on a phone.
   const fit = Math.max(2, Math.floor((W - padL) / 56));
   const every = Math.ceil(series.length / Math.min(opts.labels || 8, fit));
-  const tops = [];
+  const tops = [], cols = [];
   series.forEach((s, idx) => {
+    cols[idx] = [];
     let y = H - padB;
     const x = padL + idx * slot + (slot - bw) / 2;
     for (const v of s.values) {
@@ -983,6 +1038,7 @@ function barChart(container, series, opts) {
       tip.textContent = v.tip || `${s.label}: ${v.value} ${v.key}`;
       r.append(tip);
       root.append(r);
+      cols[idx].push(r);
     }
     if (opts.oddBands) tops.push({ x: padL + idx * slot + slot / 2, y, v: s.values[0] });
     if (idx % every === 0) {
@@ -1011,6 +1067,23 @@ function barChart(container, series, opts) {
     flush();
   }
   overlay.forEach((n) => root.append(n));
+  // A mouse over the chart: the day under it stays bright, the others step back (style.css, .focusing).
+  // The same numbers as before, in the same tooltips.
+  let focused = -1;
+  const focus = (idx) => {
+    if (idx === focused) return;
+    if (cols[focused]) cols[focused].forEach((r) => r.classList.remove("on-focus"));
+    focused = idx;
+    root.classList.toggle("focusing", idx >= 0);
+    if (cols[idx]) cols[idx].forEach((r) => r.classList.add("on-focus"));
+  };
+  root.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch") return;
+    const box = root.getBoundingClientRect(), x = ((e.clientX - box.left) / box.width) * W;
+    const idx = Math.floor((x - padL) / slot);
+    focus(x >= padL && idx < series.length && cols[idx] && cols[idx].length ? idx : -1);
+  });
+  root.addEventListener("pointerleave", () => focus(-1));
   if (opts.onPick) {
     // One invisible target per day, full height: easier to hit than a thin bar, and keyboard reachable.
     series.forEach((s, idx) => {
@@ -1338,8 +1411,12 @@ function dayBars(values, color, colors, dim) {
   values.forEach((v, k) => {
     const x = k * (W / n);
     if (dim && dim[k] && !v) root.append(svg("rect", { x, y: H - 1, width: bw, height: 1, class: "nodata" }));
-    else root.append(svg("rect", { x, y: H - Math.max(1.5, (v / max) * H), width: bw, height: Math.max(1.5, (v / max) * H),
-      fill: (colors && colors[k]) || color, class: `${v ? "on" : "zero"}${dim && dim[k] ? " early" : ""}` }));
+    else {
+      const r = svg("rect", { x, y: H - Math.max(1.5, (v / max) * H), width: bw, height: Math.max(1.5, (v / max) * H),
+        fill: (colors && colors[k]) || color, class: `${v ? "on" : "zero"}${dim && dim[k] ? " early" : ""}` });
+      r.style.setProperty("--i", k);  // the bars rise one after another (style.css, .spark rect)
+      root.append(r);
+    }
   });
   return root;
 }
@@ -1352,8 +1429,10 @@ function shareBars(values, typical, odd) {
   const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "none", "aria-hidden": "true" });
   values.forEach((v, k) => {
     const h = v ? Math.max(1.5, (v / max) * H) : 1;
-    root.append(svg("rect", { x: k * (W / n), y: H - h, width: bw, height: h,
-      fill: odd[k] ? C.crit : C.blue, class: v ? "on" : "zero" }));
+    const r = svg("rect", { x: k * (W / n), y: H - h, width: bw, height: h,
+      fill: odd[k] ? C.crit : C.blue, class: v ? "on" : "zero" });
+    r.style.setProperty("--i", k);
+    root.append(r);
   });
   if (typical > 0) {
     const y = (H - (typical / max) * H).toFixed(1);
