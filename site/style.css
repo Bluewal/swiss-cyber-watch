@@ -600,7 +600,7 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 /* Light theme: ink on a cool off-white, panels in white, the same monospace console, crisp borders
    instead of glows. Chosen with the switch in the top bar; dark stays the default. */
 :root[data-theme="light"] {
-  --bg: #F1F3F6;
+  --bg: #EEF2F8;
   --bg-elevated: #FFFFFF;
   --bg-panel: #FFFFFF;
   --fg: #2A3142;
@@ -615,7 +615,7 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
   --border: rgba(30, 42, 64, .13);
   --border-bright: rgba(30, 91, 198, .4);
   --glow: rgba(30, 91, 198, .07);
-  --top-bg: rgba(241, 243, 246, .86);
+  --top-bg: rgba(238, 242, 248, .86);
   --ticker-bg: rgba(255, 255, 255, .8);
   --tint: rgba(30, 42, 64, .025);
   --inner-light: rgba(255, 255, 255, .9);
@@ -699,6 +699,25 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 :root[data-theme="light"] .upd-pill { color: var(--blue-deep); background: color-mix(in srgb, var(--blue) 9%, transparent); border-color: color-mix(in srgb, var(--blue) 75%, transparent); }
 :root[data-theme="light"] .inc-row .upd { background: color-mix(in srgb, var(--warn) 9%, transparent); border-color: color-mix(in srgb, var(--warn) 55%, transparent); }
 :root[data-theme="light"] .inc-row .m .added { font-weight: 600; }
+/* Light theme, light: on white a colour cannot glow, so the large figures take vivid colours (3:1 is
+   enough for text this size; small text keeps the darker shades), each tile casts a soft light of its
+   colour, lamps and map points get a soft halo back, and a faint wash of colour sits behind the header. */
+:root[data-theme="light"] { --vivid-crit: #E2382A; --vivid-warn: #F07818; --vivid-blue: #2B6FF0; --vivid-ok: #1FA45A; }
+:root[data-theme="light"] .kpi.crit .num { color: var(--vivid-crit); }
+:root[data-theme="light"] .kpi.warn .num { color: var(--vivid-warn); }
+:root[data-theme="light"] .kpi .num { color: var(--vivid-blue); }
+:root[data-theme="light"] .kpi.dim .num { color: var(--fg-strong); }
+:root[data-theme="light"] .kpi svg { --crit: var(--vivid-crit); --warn: var(--vivid-warn); --blue: var(--vivid-blue); }
+:root[data-theme="light"] .kpi { box-shadow: 0 12px 30px -18px color-mix(in srgb, var(--vivid-blue) 55%, transparent), inset 0 1px 0 #fff; }
+:root[data-theme="light"] .kpi.crit { box-shadow: 0 12px 30px -18px color-mix(in srgb, var(--vivid-crit) 55%, transparent), inset 0 1px 0 #fff; }
+:root[data-theme="light"] .kpi.warn { box-shadow: 0 12px 30px -18px color-mix(in srgb, var(--vivid-warn) 55%, transparent), inset 0 1px 0 #fff; }
+:root[data-theme="light"] .kpi.dim { box-shadow: 0 10px 28px -18px rgba(30, 60, 120, .45), inset 0 1px 0 #fff; }
+:root[data-theme="light"] .panel, :root[data-theme="light"] .console { box-shadow: 0 14px 34px -24px rgba(30, 60, 120, .45); }
+:root[data-theme="light"] .map .city { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--vivid-blue) 55%, transparent)); }
+:root[data-theme="light"] .map .city.inc { fill: var(--vivid-crit); filter: drop-shadow(0 0 3px color-mix(in srgb, var(--vivid-crit) 60%, transparent)); }
+:root[data-theme="light"] .inc-row.recent .dot { background: var(--vivid-crit); box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--vivid-crit) 22%, transparent), 0 0 8px color-mix(in srgb, var(--vivid-crit) 60%, transparent); }
+:root[data-theme="light"] body { background-image: radial-gradient(900px 420px at 18% -8%, color-mix(in srgb, var(--vivid-blue) 10%, transparent), transparent 70%),
+  radial-gradient(700px 380px at 90% 0%, color-mix(in srgb, var(--vivid-warn) 7%, transparent), transparent 70%); background-repeat: no-repeat; }
 :root[data-theme="light"] .map text { paint-order: stroke; stroke: var(--bg-elevated); stroke-width: 4px; stroke-linejoin: round; }
 /* Phones: the switch needs room in the top bar. The title right below already names the site,
    so the brand keeps its dot and its text is kept for screen readers only. */
