@@ -1,0 +1,56 @@
+name: Morning digest on X
+
+# Weekday mornings at 07:45 Zurich time, started by the Cloudflare Worker (tools/cron-worker): yesterday's
+# Swiss incidents as one post on @SwissCyberWatch (Friday to Sunday on Monday). tools/x_digest.py.
+# Posts only when the repository variable X_DIGEST is "post"; otherwise a dry run: the post is shown in the
+# run's summary and nothing is sent. Setting X_DIGEST to anything else stops the posts at once (kill switch).
+on:
+  workflow_dispatch:
+    inputs:
+      day:
+        description: First day (YYYY-MM-DD), empty for the usual period
+        required: false
+      to:
+        description: Last day (YYYY-MM-DD), empty for the first day
+        required: false
+      dry_run:
+        description: Show the post only, never send it
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # The X keys live in this environment, restricted to the main branch.
+    environment: x
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test
+        run: python3 -m unittest tests/test_x_digest.py
+      - name: Build, and post if enabled
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          ENABLED: ${{ vars.X_DIGEST == 'post' }}
+          # A timed run (no inputs) posts when enabled; a manual run posts only if dry_run is unticked.
+          DRY: ${{ inputs.dry_run == true }}
+          DAY: ${{ inputs.day }}
+          TO: ${{ inputs.to }}
+        run: |
+          args=()
+          [ -n "$DAY" ] && args+=(--day "$DAY")
+          [ -n "$TO" ] && args+=(--to "$TO")
+          if [ "$ENABLED" = "true" ] && [ "$DRY" != "true" ]; then args+=(--post); else echo "Dry run: nothing is posted."; fi
+          python3 tools/x_digest.py "${args[@]}"
