@@ -578,40 +578,40 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .inc-row .m .seg { white-space: nowrap; }
 .inc-row .m .added { color: var(--blue); }
 
-/* Light theme ("paper terminal"): ink on warm paper, the same monospace console, crisp borders
+/* Light theme: ink on a cool off-white, panels in white, the same monospace console, crisp borders
    instead of glows. Chosen with the switch in the top bar; dark stays the default. */
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #F4F4F1;
-  --bg-elevated: #FCFCFA;
+  --bg: #F1F3F6;
+  --bg-elevated: #FFFFFF;
   --bg-panel: #FFFFFF;
   --fg: #2A3142;
   --fg-strong: #0E1524;
   --fg-dim: #5E6677;
-  --fg-faint: #AFB1AD;
+  --fg-faint: #ADB3BD;
   --blue: #1E5BC6;
   --blue-deep: #17489E;
   --ok: #1D7A36;
   --warn: #935F00;
   --crit: #BE3418;
-  --border: rgba(40, 44, 52, .13);
+  --border: rgba(30, 42, 64, .13);
   --border-bright: rgba(30, 91, 198, .4);
   --glow: rgba(30, 91, 198, .07);
-  --top-bg: rgba(244, 244, 241, .86);
-  --ticker-bg: rgba(252, 252, 250, .75);
-  --tint: rgba(40, 44, 52, .025);
+  --top-bg: rgba(241, 243, 246, .86);
+  --ticker-bg: rgba(255, 255, 255, .8);
+  --tint: rgba(30, 42, 64, .025);
   --inner-light: rgba(255, 255, 255, .9);
-  --shadow: rgba(40, 44, 52, .26);
-  --tip-shadow: rgba(40, 44, 52, .18);
-  --partial: rgba(40, 44, 52, .05);
-  --map-px: #D8D9D4;
+  --shadow: rgba(30, 42, 64, .24);
+  --tip-shadow: rgba(30, 42, 64, .16);
+  --partial: rgba(30, 42, 64, .05);
+  --map-px: #D3D9E1;
   --org-fg: #A62E15;
   --law: #6B3FC4;
   --chart-line: #5E6677;
   --chart-dim: #8A93A3;
   --selection: #CBDCF7;
 }
-:root[data-theme="light"] .console-top { background: #EDEDE9; }
+:root[data-theme="light"] .console-top { background: #EAEEF3; }
 :root[data-theme="light"] .map .city, :root[data-theme="light"] .map .city.inc { filter: none; }
 :root[data-theme="light"] .dot { box-shadow: none; }
 :root[data-theme="light"] .cursor { background: var(--fg-strong); }

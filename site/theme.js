@@ -5,7 +5,7 @@
   const KEY = "scw-theme";
   const root = document.documentElement;
   const meta = () => document.querySelector('meta[name="theme-color"]');
-  const paint = { dark: "#0A0E17", light: "#F4F4F1" };
+  const paint = { dark: "#0A0E17", light: "#F1F3F6" };
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) { /* storage off: dark */ }
   if (saved === "light") root.dataset.theme = "light";
