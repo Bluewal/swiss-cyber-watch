@@ -762,5 +762,7 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 
 /* Controls: what can be clicked has an outline of at least 3:1 against what is around it, in both themes
    (WCAG 1.4.11). Hover and selected states keep their own, brighter colour. */
-:is(.more, .share, .chip, select, input[type="search"], .seg-ctl, .theme-switch, a.svc, .place-btn) { border-color: var(--control-line); }
+:is(.more, .share, .chip, select, input[type="search"], .seg-ctl, .theme-switch, .place-btn) { border-color: var(--control-line); }
+/* The sources pill keeps the outline of the status pills beside it, by choice: it reads as one of them; the
+   hover outline and the pointer say it opens the sources table. */
 .chip.active { border-color: var(--blue); }
