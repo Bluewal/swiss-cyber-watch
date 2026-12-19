@@ -15,6 +15,7 @@ const TAG_LABEL = { incident: "Incident", law: "Law", advisory: "Advisory", poli
 const PAGE = window.matchMedia("(max-width: 600px)").matches ? 10 : 20;
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+let FEED_REFILTER = false;  // set by the feed filters (renderFeed)
 const state = { days: 30, cat: "all", swiss: true, source: "", q: "", shown: PAGE, place: null, incOpen: false, day: null,
                 target: null, targetAt: 0 };
 let ITEMS = [], STATS = {}, META = {}, RADAR = null;
@@ -1118,7 +1119,7 @@ function renderFeed(period) {
   for (const [key, label] of CATS) {
     const b = el("button", { type: "button", class: "chip" + (state.cat === key ? " active" : ""), "aria-pressed": String(state.cat === key) },
       label, el("b", { text: String(counts[key] || 0) }));
-    b.addEventListener("click", () => { state.cat = key; state.shown = PAGE; renderFeed(inPeriod(ITEMS)); });
+    b.addEventListener("click", () => { state.cat = key; state.shown = PAGE; FEED_REFILTER = true; renderFeed(inPeriod(ITEMS)); });
     chips.append(b);
   }
 
@@ -1140,6 +1141,16 @@ function renderFeed(period) {
   }
   const feed = $("feed");
   feed.replaceChildren();
+  // A filter picked by the reader: the whole list eases in, every time (items already seen do not
+  // animate on their own, so a second toggle used to change the list without any motion).
+  if (FEED_REFILTER) {
+    FEED_REFILTER = false;
+    feed.classList.remove("refilter");
+    void feed.offsetWidth;
+    feed.classList.add("refilter");
+  } else {
+    feed.classList.remove("refilter");  // a live update: only the stories new to the list ease in
+  }
   if (!list.length) feed.append(el("li", {}, el("span"), el("p", { class: "empty", text: "nothing matches these filters" })));
   for (const c of list.slice(0, state.shown)) {
     const item = c.latest;
@@ -1383,8 +1394,8 @@ function bind() {
       clearTimeout(switchTimer);
       switchTimer = setTimeout(() => document.body.classList.remove("switch"), 700);
     }));
-  $("f-swiss").addEventListener("change", (e) => { state.swiss = e.target.checked; state.shown = PAGE; renderFeed(inPeriod(ITEMS)); });
-  $("f-source").addEventListener("change", (e) => { state.source = e.target.value; state.shown = PAGE; renderFeed(inPeriod(ITEMS)); });
+  $("f-swiss").addEventListener("change", (e) => { state.swiss = e.target.checked; state.shown = PAGE; FEED_REFILTER = true; renderFeed(inPeriod(ITEMS)); });
+  $("f-source").addEventListener("change", (e) => { state.source = e.target.value; state.shown = PAGE; FEED_REFILTER = true; renderFeed(inPeriod(ITEMS)); });
   let timer;
   $("f-search").addEventListener("input", (e) => {
     clearTimeout(timer);
