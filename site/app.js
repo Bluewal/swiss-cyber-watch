@@ -1060,7 +1060,7 @@ function renderRadar() {
     const row = daily[key];
     const share = row ? row.share : 0;
     series.push({
-      key, label: shortDate(key), short: shortDate(key),
+      key, label: shortDate(key), short: state.days === 7 ? weekdayDate(key) : shortDate(key),
       pickLabel: (row ? `${shortDate(key)}: ${row.rank ? `rank ${row.rank}` : "not in the top 100"} · ${share.toFixed(2)} %`
                       + (unusual(share) ? " · unusual" : "") : `${shortDate(key)}: no data`) + " · click to see the news around this day",
       values: [{ key: "share", day: key, value: share, color: unusual(share) ? C.crit : C.blue,
@@ -1247,7 +1247,8 @@ function renderFeed(period) {
           el("span", { class: "src", text: item.source_name }),
           el("span", { text: ago(item.published) }),
           c.newest !== item && c.newest.published > item.published ? el("span", { text: `updated ${ago(c.newest.published)}` }) : null,
-          others.length ? el("span", { text: `also: ${others.join(", ")}` }) : null)));
+          // Three outlets, then how many more, on one line; the opened story lists them all.
+          others.length ? el("span", { title: others.join(", "), text: `also: ${others.slice(0, 3).join(", ")}${others.length > 3 ? ` +${others.length - 3}` : ""}` }) : null)));
     if (fresh) glow(li, `feed:${c.items[0].cluster}`);
     feed.append(li);
   }
@@ -1439,7 +1440,7 @@ function renderBrief() {
     // The figure is the typical rank; the bars are the daily share (higher = more targeted), with the usual
     // share dashed, so a reader sees at once whether the period was quiet.
     const t = tile("k-web", "", "web attacks", 0, shareBars(shares, typical, odd),
-      `typical rank · ┄ usual · ${n ? `${n} unusual ${n > 1 ? "days" : "day"}` : "no unusual day"}`, "h-radar", null, true);
+      `typical rank · ${n ? `${n} unusual ${n > 1 ? "days" : "day"}` : "no unusual day"}`, "h-radar", null, true);
     const num = t.querySelector(".num");
     num.dataset.v = ""; num.textContent = rank ? ordinal(rank) : "100+";
     tiles.push(t);
