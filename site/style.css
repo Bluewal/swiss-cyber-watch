@@ -624,7 +624,7 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
   --shadow: rgba(30, 42, 64, .24);
   --tip-shadow: rgba(30, 42, 64, .16);
   --partial: rgba(30, 42, 64, .05);
-  --map-px: #D3D9E1;
+  --map-px: #C4CCD8;
   --org-fg: #A62E15;
   --law: #6B3FC4;
   --chart-line: #5E6677;
@@ -706,12 +706,13 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 /* Light theme, light: on white a colour cannot glow, so the large figures take vivid colours (3:1 is
    enough for text this size; small text keeps the darker shades), each tile casts a soft light of its
    colour, lamps and map points get a soft halo back, and a faint wash of colour sits behind the header. */
-:root[data-theme="light"] { --vivid-crit: #E2382A; --vivid-warn: #F07818; --vivid-blue: #2B6FF0; }
+:root[data-theme="light"] { --vivid-crit: #E2382A; --vivid-warn: #E06A10; --vivid-blue: #2B6FF0; }
 :root[data-theme="light"] .kpi.crit .num { color: var(--vivid-crit); }
 :root[data-theme="light"] .kpi.warn .num { color: var(--vivid-warn); }
 :root[data-theme="light"] .kpi .num { color: var(--vivid-blue); }
 :root[data-theme="light"] .kpi.dim .num { color: var(--fg-strong); }
-:root[data-theme="light"] .kpi svg { --crit: var(--vivid-crit); --warn: var(--vivid-warn); --blue: var(--vivid-blue); }
+:root[data-theme="light"] :is(.kpi, .chart) svg { --crit: var(--vivid-crit); --warn: var(--vivid-warn); --blue: var(--vivid-blue); }
+:root[data-theme="light"] .bars li i { background: color-mix(in srgb, var(--vivid-warn) 14%, transparent); }
 :root[data-theme="light"] .kpi { box-shadow: 0 12px 30px -18px color-mix(in srgb, var(--vivid-blue) 55%, transparent), inset 0 1px 0 #fff; }
 :root[data-theme="light"] .kpi.crit { box-shadow: 0 12px 30px -18px color-mix(in srgb, var(--vivid-crit) 55%, transparent), inset 0 1px 0 #fff; }
 :root[data-theme="light"] .kpi.warn { box-shadow: 0 12px 30px -18px color-mix(in srgb, var(--vivid-warn) 55%, transparent), inset 0 1px 0 #fff; }
@@ -720,6 +721,7 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 :root[data-theme="light"] .map .city { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--vivid-blue) 55%, transparent)); }
 :root[data-theme="light"] .map .city.inc { fill: var(--vivid-crit); filter: drop-shadow(0 0 3px color-mix(in srgb, var(--vivid-crit) 60%, transparent)); }
 :root[data-theme="light"] .inc-row.recent .dot { background: var(--vivid-crit); box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--vivid-crit) 22%, transparent), 0 0 8px color-mix(in srgb, var(--vivid-crit) 60%, transparent); }
+:root[data-theme="light"] .inc-row.recent.update .dot { --lamp: var(--warn); background: var(--vivid-warn); box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--vivid-warn) 22%, transparent), 0 0 8px color-mix(in srgb, var(--vivid-warn) 60%, transparent); }
 :root[data-theme="light"] body { background-image: radial-gradient(900px 420px at 18% -8%, color-mix(in srgb, var(--vivid-blue) 10%, transparent), transparent 70%),
   radial-gradient(700px 380px at 90% 0%, color-mix(in srgb, var(--vivid-warn) 7%, transparent), transparent 70%); background-repeat: no-repeat; }
 :root[data-theme="light"] .map text { paint-order: stroke; stroke: var(--bg-elevated); stroke-width: 4px; stroke-linejoin: round; }
