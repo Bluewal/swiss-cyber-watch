@@ -735,6 +735,8 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 :root[data-theme="light"] .map .city-g circle.city.inc { fill: color-mix(in srgb, var(--vivid-crit) var(--fade, 100%), var(--bg-panel)); }
 :root[data-theme="light"] .map .city-g text { fill: color-mix(in srgb, var(--fg) var(--fade, 100%), var(--bg-panel)); }
 :root[data-theme="light"] .map .city-g:is(:hover, :focus-visible, .active) { --fade: 100%; }
+/* The "$" of the console buttons: a thin glyph in a dark green almost vanished on white. */
+:root[data-theme="light"] .more::before { color: #15803D; font-weight: 700; }
 :root[data-theme="light"] .map text { paint-order: stroke; stroke: var(--bg-elevated); stroke-width: 4px; stroke-linejoin: round; }
 /* Phones: the switch needs room in the top bar. The title right below already names the site,
    so the brand keeps its dot and its text is kept for screen readers only. */
