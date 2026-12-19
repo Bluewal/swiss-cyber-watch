@@ -184,6 +184,11 @@ function shortDate(iso) {
   return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", ...(day ? { timeZone: "UTC" } : {}) });
 }
 
+// A calendar day ("2026-12-14") as its weekday and day of the month: "Mon 14".
+function weekdayDate(day) {
+  return new Date(day).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", timeZone: "UTC" });
+}
+
 // The reader's calendar day of a time, as "2026-12-19": the stories' charts count by it, like the day
 // headings of the incident log (in UTC, an article of 00:30 in Zurich fell on the day before).
 function localDay(t) {
@@ -1096,14 +1101,15 @@ function renderDaily(period) {
     series.unshift({
       key: to,
       label: weekly ? `${shortDate(from)} – ${shortDate(to)}` : shortDate(to),
-      short: shortDate(weekly ? from : to),
+      // A week: every day, by its weekday ("Mon 14"), as a week is thought of.
+      short: weekly ? shortDate(from) : state.days === 7 ? weekdayDate(to) : shortDate(to),
       values: [
         { key: "other stories", value: row.other, color: C.blue },
         { key: "incidents", value: row.incident, color: C.crit },
       ],
     });
   }
-  barChart($("daily-chart"), series, { height: 190, labels: state.days === 7 ? 7 : weekly ? 7 : 10, partial });
+  barChart($("daily-chart"), series, { height: 190, labels: state.days === 7 ? series.length : weekly ? 7 : 10, partial });
 }
 
 function renderRansomware() {
