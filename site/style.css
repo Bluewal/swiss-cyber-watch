@@ -764,3 +764,16 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
    (WCAG 1.4.11). Hover and selected states keep their own, brighter colour. */
 :is(.more, .share, .chip, select, input[type="search"], .seg-ctl, .theme-switch, a.svc, .place-btn) { border-color: var(--control-line); }
 .chip.active { border-color: var(--blue); }
+
+/* Digest page (digest.html): the daily post for X, built from the data, edited by hand. */
+.digest textarea { width: 100%; box-sizing: border-box; margin-top: 8px; padding: 12px; resize: vertical; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--fg-strong); font: 14px/1.5 var(--mono); }
+.digest textarea:focus { outline: none; border-color: var(--border-bright); }
+.digest-days input { margin-left: 4px; padding: 3px 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--fg); font: inherit; }
+.digest-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; }
+.digest-actions .count { margin-right: auto; color: var(--fg-dim); }
+.digest-actions .count.over { color: var(--crit); font-weight: 700; }
+.digest-btn { border: 1px solid var(--border); border-radius: 6px; padding: 6px 14px; background: none; color: var(--fg); font: inherit; cursor: pointer; text-decoration: none; }
+.digest-btn:hover { border-color: var(--border-bright); color: var(--fg-strong); }
+.digest-btn.primary { border-color: var(--border-bright); color: var(--blue); }
+.digest h3 { margin: 14px 0 4px; color: var(--fg-strong); font-size: 14px; }
+.digest #stories li { font-family: var(--read); }

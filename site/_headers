@@ -22,6 +22,18 @@
 /about.js
   Cache-Control: no-cache
 
+# The X digest page: not for search engines, and always the latest version.
+/digest.html
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex, nofollow
+
+/digest
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex, nofollow
+
+/digest.js
+  Cache-Control: no-cache
+
 /theme.js
   Cache-Control: no-cache
 

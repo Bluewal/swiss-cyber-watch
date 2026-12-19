@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digest · Swiss Cyber Watch</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0A0E17">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap topbar">
+    <a class="brand" href="./"><span class="dot" aria-hidden="true"></span><span class="brand-text">swiss-cyber-watch</span></a>
+    <div class="topnav"><nav class="periods" aria-label="Pages"><a class="navlink" href="./">dashboard</a><a class="navlink" href="about.html">about</a></nav><button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="Light theme"><span class="knob"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><defs><mask id="moon-bite"><rect width="12" height="12" fill="#fff"/><circle class="bite" cx="9.6" cy="2.6" r="4.1" fill="#000"/></mask></defs><g class="rays"><line x1="10.30" y1="6.00" x2="11.90" y2="6.00"/><line x1="9.04" y1="9.04" x2="10.17" y2="10.17"/><line x1="6.00" y1="10.30" x2="6.00" y2="11.90"/><line x1="2.96" y1="9.04" x2="1.83" y2="10.17"/><line x1="1.70" y1="6.00" x2="0.10" y2="6.00"/><line x1="2.96" y1="2.96" x2="1.83" y2="1.83"/><line x1="6.00" y1="1.70" x2="6.00" y2="0.10"/><line x1="9.04" y1="2.96" x2="10.17" y2="1.83"/></g><circle class="core" cx="6" cy="6" r="5" mask="url(#moon-bite)"/></svg></span></button></div>
+  </div>
+</header>
+
+<main class="wrap prose-page digest">
+  <section class="panel">
+    <h2>Daily digest for X</h2>
+    <p class="muted">Swiss incident stories of the period, as one post. On Monday the period is Friday to Sunday. Edit the text if needed, then copy it or open it in X.</p>
+    <p class="digest-days"><label>from <input type="date" id="from"></label> <label>to <input type="date" id="to"></label></p>
+    <textarea id="post" rows="16" spellcheck="false" aria-label="Post text"></textarea>
+    <p class="digest-actions"><span id="count" class="count" aria-live="polite"></span>
+      <button type="button" id="reset" class="digest-btn">rebuild</button>
+      <button type="button" id="copy" class="digest-btn">copy</button>
+      <a id="open-x" class="digest-btn primary" href="https://x.com/intent/post" target="_blank" rel="noopener noreferrer">open in X</a></p>
+  </section>
+  <section class="panel">
+    <h2>Stories</h2>
+    <div id="stories"></div>
+  </section>
+</main>
+<script src="digest.js" defer></script>
+</body>
+</html>
