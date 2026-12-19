@@ -638,17 +638,21 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 :root[data-theme="light"] ::selection { color: var(--fg-strong); }
 
 /* Theme switch: the browser takes a picture of the page before and after, and the new theme opens as
-   a circle from the switch (theme.js sets the centre and radius). The knob has its own name, so it
-   slides across on its own instead of being uncovered, with no overshoot, so it stays inside the track. Nothing else is animated: smooth on any phone. */
+   a circle from the switch (theme.js sets the centre and radius). The switch is kept
+   out of the picture (below). Nothing else is animated: smooth on any phone. */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-new(root) { animation: theme-reveal .65s cubic-bezier(.45, 0, .2, 1); }
 @keyframes theme-reveal {
   from { clip-path: circle(0 at var(--vt-x, 100%) var(--vt-y, 0)); }
   to { clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 100%) var(--vt-y, 0)); }
 }
-.theme-switch .knob { view-transition-name: theme-knob; }
-::view-transition-group(theme-knob) { animation-duration: .4s; animation-timing-function: cubic-bezier(.4, 0, .2, 1); z-index: 2; }
-::view-transition-old(theme-knob), ::view-transition-new(theme-knob) { animation-duration: .3s; }
+/* The whole switch has its own name: during the switch it is shown live above the page, so the knob
+   slides by its own transition, inside the track. (Naming the knob alone made the browser move it too,
+   and in Safari both moves added up: the knob left the track.) */
+.theme-switch { view-transition-name: theme-switch; }
+::view-transition-group(theme-switch) { animation: none; z-index: 2; }
+::view-transition-old(theme-switch) { display: none; }
+::view-transition-new(theme-switch) { animation: none; }
 
 /* Theme switch: a small track, the knob slides and turns from a moon into a sun. */
 .theme-switch { position: relative; width: 46px; height: 24px; flex: none; border: 1px solid var(--border-bright); border-radius: 999px;
