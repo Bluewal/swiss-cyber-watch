@@ -378,6 +378,8 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .feed .title a { color: var(--fg-strong); }
 .feed .title a:hover { color: var(--blue); }
 .feed .info { color: var(--fg-dim); font-size: 11.5px; margin-top: 3px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+/* A dot between the pieces after the language tag: "20 minutes · 4 h ago" does not read as a duration. */
+.feed .info > span:not(.lang) + span::before { content: "·"; margin-right: 10px; opacity: .7; }
 .cat { font-weight: 700; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; padding: 1px 6px; border-radius: 4px; border: 1px solid currentColor; align-self: start; justify-self: start; margin-top: 3px; color: var(--fg-dim); }
 .cat.incident { color: var(--crit); }
 /* "other" means not classified, not less important: same label, no frame, so the sure categories stand out. */

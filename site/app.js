@@ -130,11 +130,14 @@ function link(url, text) {
   return href ? el("a", { href, rel: "noopener noreferrer", text }) : el("span", { text });
 }
 
-function ago(iso) {
-  const s = Math.max(0, (Date.now() - Date.parse(iso)) / 1000);
+// Under a day, in minutes or hours; beyond, in calendar days, like the day headings of the incident log
+// (an article of Thursday 22:00 read on Saturday 08:00 is "2 days ago", not "yesterday").
+function ago(iso, now = Date.now()) {
+  const t = Date.parse(iso), s = Math.max(0, (now - t) / 1000);
   if (s < 3600) return `${Math.max(1, Math.round(s / 60))} min ago`;
   if (s < 86400) return `${Math.floor(s / 3600)} h ago`;
-  const d = Math.floor(s / 86400);
+  const midnight = (x) => { const d = new Date(x); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
+  const d = Math.max(1, Math.round((midnight(now) - midnight(t)) / 86400e3));
   return d === 1 ? "yesterday" : `${d} days ago`;
 }
 
@@ -1185,8 +1188,10 @@ function renderFeed(period) {
         el("div", { class: "title" }, statusPill(st), link(item.link, item.title)),
         el("div", { class: "info" },
           el("span", { class: "lang", text: (item.lang || "").toUpperCase() }),
-          el("span", { text: item.source_name }),
-          el("span", { text: ago(c.newest.published) }),
+          // The source and the time of the article shown; the story's latest article, if another, after it.
+          el("span", { class: "src", text: item.source_name }),
+          el("span", { text: ago(item.published) }),
+          c.newest !== item && c.newest.published > item.published ? el("span", { text: `updated ${ago(c.newest.published)}` }) : null,
           others.length ? el("span", { text: `also: ${others.join(", ")}` }) : null)));
     if (fresh) glow(li, `feed:${c.items[0].cluster}`);
     feed.append(li);
