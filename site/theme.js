@@ -37,9 +37,12 @@
     document.startViewTransition(() => set(theme));
   }
   // "Follow device": the page changes with the device (evening, Focus).
-  device.addEventListener("change", () => { if (mode() === "system") set(wanted()); });
+  device.addEventListener("change", () => {
+    if (mode() === "system") set(wanted());
+    document.dispatchEvent(new CustomEvent("devicechange"));
+  });
   // For the About page's setting.
-  window.SCWTheme = { mode, choose };
+  window.SCWTheme = { mode, choose, device: () => (device.matches ? "light" : "dark") };
 
   function sync() {
     const light = root.dataset.theme === "light";
