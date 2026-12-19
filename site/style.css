@@ -485,7 +485,9 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
 /* Prototype: key figures as instrument tiles. */
 .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 10px 0 8px; }
 .kpi { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px 14px; background: var(--bg-elevated); color: inherit; text-decoration: none; transition: border-color .2s, transform .2s; }
-.kpi:hover { border-color: var(--border-bright); transform: translateY(-2px); }
+/* Lifted on hover only where there is a mouse: on a touch screen the browser keeps :hover after a tap,
+   and the tile stayed highlighted. A tap gets the press effect (:active) instead. */
+@media (hover: hover) and (pointer: fine) { .kpi:hover { border-color: var(--border-bright); transform: translateY(-2px); } }
 .kpi:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .k-top { display: flex; justify-content: space-between; align-items: baseline; }
 .k-lbl { color: var(--blue); font-weight: 700; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
