@@ -19,8 +19,8 @@ def item(cluster, day, category="incident", org="", source="Blick", swiss=True, 
 
 class Digest(unittest.TestCase):
     def test_days(self):
-        self.assertEqual(X.default_days(D(2026, 12, 21)), [D(2026, 12, 18), D(2026, 12, 19), D(2026, 12, 20)])  # Monday
-        self.assertEqual(X.default_days(D(2026, 12, 22)), [D(2026, 12, 21)])
+        self.assertEqual(X.default_days(D(2026, 12, 21)), [D(2026, 12, 20)])  # Monday: Sunday, every day is posted
+        self.assertEqual(X.default_days(D(2026, 12, 20)), [D(2026, 12, 19)])
         self.assertEqual(X.period_label([D(2026, 11, 29), D(2026, 11, 30), D(2026, 12, 1)]), "Sun 29 Nov – Tue 1 Dec")
 
     def test_zurich_day(self):

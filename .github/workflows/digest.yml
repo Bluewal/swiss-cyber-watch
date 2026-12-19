@@ -1,9 +1,9 @@
 name: Morning digest on X
 
-# Weekday mornings at 07:45 Zurich time, started by the Cloudflare Worker (tools/cron-worker): yesterday's
-# Swiss incidents as one post on @SwissCyberWatch (Friday to Sunday on Monday). tools/x_digest.py.
-# Posts only when the repository variable X_DIGEST is "post"; otherwise a dry run: the post is shown in the
-# run's summary and nothing is sent. Setting X_DIGEST to anything else stops the posts at once (kill switch).
+# Every morning at 07:45 Zurich time, weekends included, started by the Cloudflare Worker (tools/cron-worker):
+# yesterday's Swiss incidents as one post on @SwissCyberWatch. tools/x_digest.py.
+# Kill switch: the repository variable X_DIGEST set to "off" stops the posts at once (the post is then only
+# shown in the run's summary).
 on:
   workflow_dispatch:
     inputs:
@@ -43,7 +43,7 @@ jobs:
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
           X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
-          ENABLED: ${{ vars.X_DIGEST == 'post' }}
+          ENABLED: ${{ vars.X_DIGEST != 'off' }}
           # A timed run (no inputs) posts when enabled; a manual run posts only if dry_run is unticked.
           DRY: ${{ inputs.dry_run == true }}
           DAY: ${{ inputs.day }}

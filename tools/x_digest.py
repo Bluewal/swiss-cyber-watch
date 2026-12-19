@@ -1,7 +1,7 @@
 """Morning digest for X (@SwissCyberWatch): the previous day's Swiss incident stories as one post.
 
-Run by .github/workflows/digest.yml on weekday mornings (the clock is tools/cron-worker). On Monday the post
-covers Friday to Sunday. The stories are sorted with the dashboard's rules: a story is an incident when its
+Run by .github/workflows/digest.yml every morning at 07:45 Zurich time (the clock is tools/cron-worker),
+weekends included: each post covers the day before. The stories are sorted with the dashboard's rules: a story is an incident when its
 lead article is one (lead_item() in collector/outputs.py), it is new when its first article falls in the
 period, developing when it began before and has new articles in it.
 
@@ -54,9 +54,8 @@ def day_of(iso: str) -> dt.date:
 
 
 def default_days(today: dt.date) -> list[dt.date]:
-    """The day before; on Monday, Friday to Sunday."""
-    back = 3 if today.weekday() == 0 else 1
-    return [today - dt.timedelta(days=n) for n in range(back, 0, -1)]
+    """The day before, every day of the week."""
+    return [today - dt.timedelta(days=1)]
 
 
 def period_label(days: list[dt.date]) -> str:
@@ -223,7 +222,7 @@ def post(text: str) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--post", action="store_true", help="post it on X (default: print only)")
-    ap.add_argument("--day", help="first day, YYYY-MM-DD (default: yesterday; Friday to Sunday on Monday)")
+    ap.add_argument("--day", help="first day, YYYY-MM-DD (default: yesterday)")
     ap.add_argument("--to", help="last day, YYYY-MM-DD (default: --day)")
     args = ap.parse_args()
     today = dt.datetime.now(ZURICH).date()
