@@ -562,6 +562,9 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
 .feed .title { font-family: var(--read); font-size: 15px; letter-spacing: 0; }
 @media (max-width: 600px) {
   .panel { padding: 20px 18px; }
+  /* The map runs to the panel's edges on a phone: Switzerland is wide, so every pixel of width counts
+     (the points and names keep clear of the edge: the country's outline has its own margin). */
+  .map-panel .map { margin-inline: -16px; width: calc(100% + 32px); }
   .inc-row .t { font-size: 16px; }
 }
 @media (max-width: 600px) { .console-top { display: none; } .coverage-note { font-size: 10.5px; } }
