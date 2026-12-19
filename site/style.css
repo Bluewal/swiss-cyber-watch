@@ -530,9 +530,9 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
 .grid { gap: 20px; margin-bottom: 20px; }
 .panel { padding: 24px 26px; margin-bottom: 20px; }
 .panel h2 { margin-bottom: 14px; }
-.panel-foot { color: var(--fg-dim); font-size: 11.5px; margin: 14px 0 0; opacity: .8; }
+.panel-foot { color: var(--fg-dim); font-size: 11.5px; margin: 14px 0 0; }  /* no opacity: small print keeps 4.5:1 (WCAG AA) */
 .panel-foot .ping-inline { margin-right: 4px; }
-.coverage-note { font-size: 11px; margin: 0 0 18px 2px; opacity: .75; }
+.coverage-note { font-size: 11px; margin: 0 0 18px 2px; }
 /* Incident log: headlines in a reading font, more space between stories. */
 .inc-day { padding: 14px 0 8px; font-size: 11px; letter-spacing: .04em; }
 .inc-row summary { padding: 13px 0; row-gap: 6px; }
