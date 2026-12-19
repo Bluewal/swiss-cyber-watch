@@ -608,7 +608,7 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
   --org-fg: #A62E15;
   --law: #6B3FC4;
   --chart-line: #5E6677;
-  --chart-dim: #8A93A3;
+  --chart-dim: #687182;
   --selection: #CBDCF7;
 }
 :root[data-theme="light"] .console-top { background: #EAEEF3; }
