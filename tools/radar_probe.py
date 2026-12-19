@@ -69,7 +69,7 @@ def main() -> None:
     def note(title: str, status: int, body: dict, shown) -> None:
         data[title] = {"status": status, "shown": shown, "meta": (body.get("result") or {}).get("meta")}
         lines.append(f"## {title}\nHTTP {status} {errors(body)}\n")
-        lines.append(f"```\n{json.dumps(shown, ensure_ascii=False)[:1500]}\n```\n")
+        lines.append(f"```\n{json.dumps(shown, ensure_ascii=False)[:6000]}\n```\n")
 
     common = {"dateRange": "91d", "aggInterval": "1d"}
     # 1. Volume of web attacks on Switzerland alone (0 to 100 over the period), target vs origin.
@@ -114,6 +114,19 @@ def main() -> None:
     status, body = get("layer7/timeseries", location="CH", direction="TARGET",
                        normalization="PERCENTAGE", **common)
     note("L7, CH target (PERCENTAGE)", status, body, {"last14": series(body)[-14:]})
+
+    # 7. World volume (no location: no ambiguity). MIN0_MAX keeps 0 at 0, so values stay proportional:
+    # Switzerland's share x world volume = an index of attacks on Switzerland alone.
+    status, body = get("layer7/timeseries", normalization="MIN0_MAX", **common)
+    world = (body.get("result") or {}).get("serie_0") or {}
+    note("L7 world volume (MIN0_MAX)", status, body,
+         {"timestamps": world.get("timestamps"), "values": world.get("values")})
+
+    # 8. Do the summaries apply direction? Same request with ORIGIN, and with no direction.
+    for direction in ("ORIGIN", None):
+        extra = {"direction": direction} if direction else {}
+        status, body = get("layer7/summary/INDUSTRY", location="CH", dateRange="28d", **extra)
+        note(f"L7 summary by INDUSTRY, CH, direction={direction}", status, body, summary(body))
 
     report = "\n".join(lines)
     print(report)
