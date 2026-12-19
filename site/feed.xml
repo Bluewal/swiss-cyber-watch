@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-19T12:23:33Z</updated>
+  <updated>2026-12-19T15:32:15Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:f4c7f9d3a0e89717</id>
+    <title>Sonne, Schnee und Cybercrime</title>
+    <link rel="alternate" href="https://www.blick.ch/wirtschaft/buchungsplattform-von-feratel-gehackt-touristiker-im-cyber-stress/4nq15f5"/>
+    <published>2026-12-19T15:32:15Z</published>
+    <updated>2026-12-19T15:32:15Z</updated>
+    <category term="other"/>
+    <summary>Other · Blick</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:88eeb3a255885f49</id>
     <title>Rolex alerte ses clients contre de possibles tentatives d'hameçonnage</title>
@@ -447,14 +456,5 @@
     <updated>2026-12-14T11:55:14Z</updated>
     <category term="policy"/>
     <summary>Policy · Swisscybersecurity.net, Netzwoche · 2 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:204ff78bc597094e</id>
-    <title>Zurich-Chef wittert Wachstumspotenzial bei Cyberversicherungen</title>
-    <link rel="alternate" href="https://www.inside-it.ch/zurich-chef-wittert-wachstumspotenzial-bei-cyberversicherungen-20261214"/>
-    <published>2026-12-14T11:40:19Z</published>
-    <updated>2026-12-14T11:40:19Z</updated>
-    <category term="other"/>
-    <summary>Other · Inside IT</summary>
   </entry>
 </feed>

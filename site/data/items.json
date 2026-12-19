@@ -1,5 +1,25 @@
 [
  {
+  "id": "f4c7f9d3a0e89717",
+  "title": "Sonne, Schnee und Cybercrime",
+  "link": "https://www.blick.ch/wirtschaft/buchungsplattform-von-feratel-gehackt-touristiker-im-cyber-stress/4nq15f5",
+  "source": "blick-de",
+  "source_name": "Blick",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-19T15:32:15Z",
+  "category": "other",
+  "swiss": true,
+  "ai_category": "other",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-19T15:47:51Z",
+  "cluster": "f4c7f9d3a0e89717",
+  "places": []
+ },
+ {
   "id": "5e011bbb1e9c6998",
   "title": "La compagnie ferroviaire publique est la cible d’une cyberattaque",
   "link": "https://www.20min.ch/fr/story/espagne-la-compagnie-ferroviaire-publique-est-la-cible-d-une-cyberattaque-103688294",
