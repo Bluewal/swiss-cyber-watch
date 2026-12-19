@@ -34,14 +34,18 @@
   --chart-line: #c9d4e5;
   --chart-dim: #8FA3C7;
   --selection: var(--blue-deep);
-  color-scheme: dark;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --display: "Space Mono", var(--mono);
   --read: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;  /* headlines: the reader's own font, nothing downloaded */
   --maxw: 1360px;
 }
 * { box-sizing: border-box; }
-html { background: var(--bg); }
+html { background: var(--bg); scrollbar-color: color-mix(in srgb, var(--fg-dim) 60%, transparent) var(--bg); }
+/* Native controls and scrollbars take the theme from body, not from the root: a colour scheme declared on
+   the root also changes what Safari reports as the device's preference (prefers-color-scheme), which
+   would stop "follow device" from seeing a light device. */
+body { color-scheme: dark; }
+:root[data-theme="light"] body { color-scheme: light; }
 body {
   margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.6 var(--mono);
   -webkit-font-smoothing: antialiased; overflow-x: hidden;
@@ -539,11 +543,11 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .visit-pref .muted { color: var(--fg-dim); font-size: 12.5px; }
 .theme-pref { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .theme-pref .muted { color: var(--fg-dim); font-size: 12.5px; }
-.seg { display: inline-flex; border: 1px solid var(--border-bright); border-radius: 8px; padding: 2px; background: var(--tint); }
-.seg button { font: inherit; font-size: 12.5px; color: var(--fg-dim); background: none; border: 0; border-radius: 6px; padding: 4px 11px; cursor: pointer;
+.seg-ctl { display: inline-flex; border: 1px solid var(--border-bright); border-radius: 8px; padding: 2px; background: var(--tint); }
+.seg-ctl button { font: inherit; font-size: 12.5px; color: var(--fg-dim); background: none; border: 0; border-radius: 6px; padding: 4px 11px; cursor: pointer;
   transition: color .2s, background-color .2s; }
-.seg button:hover { color: var(--fg-strong); }
-.seg button.active { color: var(--fg-strong); background: color-mix(in srgb, var(--blue) 22%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 45%, transparent); }
+.seg-ctl button:hover { color: var(--fg-strong); }
+.seg-ctl button.active { color: var(--fg-strong); background: color-mix(in srgb, var(--blue) 22%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 45%, transparent); }
 
 /* Incident meta: pieces kept whole; a known story's new articles in the accent, beside its sources. */
 .inc-row .m .seg { white-space: nowrap; }
@@ -595,7 +599,6 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 /* Light theme: ink on a cool off-white, panels in white, the same monospace console, crisp borders
    instead of glows. Chosen with the switch in the top bar; dark stays the default. */
 :root[data-theme="light"] {
-  color-scheme: light;
   --bg: #F1F3F6;
   --bg-elevated: #FFFFFF;
   --bg-panel: #FFFFFF;
@@ -687,6 +690,17 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 :root[data-theme="light"] .map .arrive { stroke-width: 2.6; }
 :root[data-theme="light"] .ping-inline::after { border-width: 2px; }
 @media (prefers-reduced-motion: reduce) { :root[data-theme="light"] :is(.dot, .inc-new .st, .inc-row.recent .dot) { animation: none; } }
+/* Light theme, contrast: what can be clicked has an outline of at least 3:1 against what is around it
+   (WCAG 1.4.11; a hairline that is enough on dark vanishes on white), and the small markers ("new", "+2",
+   "since 17 Dec") get a tinted fill so they stand out at a glance. */
+:root[data-theme="light"] { --control-line: #7A8394; }
+:root[data-theme="light"] :is(.more, .share, .chip, select, input[type="search"], .seg-ctl, .theme-switch, a.svc, .place-btn) { border-color: var(--control-line); }
+:root[data-theme="light"] .chip.active { border-color: var(--blue); }
+:root[data-theme="light"] .theme-switch .knob { border-color: var(--control-line); }
+:root[data-theme="light"] .new-pill { background: color-mix(in srgb, var(--blue) 10%, transparent); border-color: color-mix(in srgb, var(--blue) 70%, transparent); }
+:root[data-theme="light"] .upd-pill { color: var(--blue-deep); background: color-mix(in srgb, var(--blue) 9%, transparent); border-color: color-mix(in srgb, var(--blue) 75%, transparent); }
+:root[data-theme="light"] .inc-row .upd { background: color-mix(in srgb, var(--warn) 9%, transparent); border-color: color-mix(in srgb, var(--warn) 55%, transparent); }
+:root[data-theme="light"] .inc-row .m .added { font-weight: 600; }
 :root[data-theme="light"] .map text { paint-order: stroke; stroke: var(--bg-elevated); stroke-width: 4px; stroke-linejoin: round; }
 /* Phones: the switch needs room in the top bar. The title right below already names the site,
    so the brand keeps its dot and its text is kept for screen readers only. */
