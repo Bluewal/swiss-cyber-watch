@@ -303,6 +303,9 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .map .city-g.hot { --fade: 100%; }
 .map .city-g circle.city { transform-box: fill-box; transform-origin: center; transition: transform .2s ease-out; }
 .map .city-g.hot circle.city { transform: scale(1.6); }
+/* A point over the lit grid: a thin ring in the panel's colour around it, so its edge stays round (without
+   it, the grid's dots showing at its rim drew a hexagon on a large point). */
+.map .city-g circle.city { stroke: var(--bg-elevated); stroke-width: 1.6px; paint-order: stroke; }
 /* Hovering an incident: its places stand out, the others step back. */
 .map .city-g { transition: opacity .2s; }
 .map.hovering .city-g:not(.hot) { opacity: .35 !important; }
