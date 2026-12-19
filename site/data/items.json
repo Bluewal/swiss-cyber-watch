@@ -1,5 +1,32 @@
 [
  {
+  "id": "9f655fa69d40d5a9",
+  "title": "Cyberangriffe und Datenlecks – Datendiebstahl bei Uni Basel +++ Galaxus bestätigt Cyberangriff",
+  "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-datendiebstahl-bei-uni-basel-galaxus-bestaetigt-cyberangriff",
+  "source": "srf",
+  "source_name": "SRF News",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-19T10:27:10Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Basel",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "Basel",
+  "ai_target": "Uni Basel",
+  "ai_same": "1e657bd7a23353be",
+  "first_seen": "2026-12-19T10:48:31Z",
+  "cluster": "1e657bd7a23353be",
+  "places": [
+   "Basel",
+   "Zurich"
+  ]
+ },
+ {
   "id": "484e755e632afb03",
   "title": "Cyberattaques peu avant Noël: «Le timing est calculé»",
   "link": "https://www.20min.ch/fr/story/cybersecurite-cyberattaques-peu-avant-noel-le-timing-est-calcule-103687948",

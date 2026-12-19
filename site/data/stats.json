@@ -612,7 +612,7 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-19T10:17:48Z",
+  "generated": "2026-12-19T10:48:31Z",
   "7": {
    "stories": 52,
    "incidents": 17,
@@ -660,10 +660,10 @@
    "places": [
     {
      "name": "Zurich",
-     "stories": 6,
-     "incidents": 5,
-     "last": "1b40abcdce9832c5",
-     "newest": "2026-12-18T18:36:16Z"
+     "stories": 7,
+     "incidents": 6,
+     "last": "1e657bd7a23353be",
+     "newest": "2026-12-19T10:27:10Z"
     },
     {
      "name": "Lausanne",
@@ -712,7 +712,7 @@
      "stories": 1,
      "incidents": 1,
      "last": "1e657bd7a23353be",
-     "newest": "2026-12-18T18:47:52Z"
+     "newest": "2026-12-19T10:27:10Z"
     },
     {
      "name": "Bellinzona",
@@ -823,10 +823,10 @@
    "places": [
     {
      "name": "Zurich",
-     "stories": 7,
-     "incidents": 6,
-     "last": "1b40abcdce9832c5",
-     "newest": "2026-12-18T18:36:16Z"
+     "stories": 8,
+     "incidents": 7,
+     "last": "1e657bd7a23353be",
+     "newest": "2026-12-19T10:27:10Z"
     },
     {
      "name": "Bern",
@@ -889,7 +889,7 @@
      "stories": 1,
      "incidents": 1,
      "last": "1e657bd7a23353be",
-     "newest": "2026-12-18T18:47:52Z"
+     "newest": "2026-12-19T10:27:10Z"
     },
     {
      "name": "Bellinzona",
@@ -1009,10 +1009,10 @@
    "places": [
     {
      "name": "Zurich",
-     "stories": 7,
-     "incidents": 6,
-     "last": "1b40abcdce9832c5",
-     "newest": "2026-12-18T18:36:16Z"
+     "stories": 8,
+     "incidents": 7,
+     "last": "1e657bd7a23353be",
+     "newest": "2026-12-19T10:27:10Z"
     },
     {
      "name": "Bern",
@@ -1075,7 +1075,7 @@
      "stories": 1,
      "incidents": 1,
      "last": "1e657bd7a23353be",
-     "newest": "2026-12-18T18:47:52Z"
+     "newest": "2026-12-19T10:27:10Z"
     },
     {
      "name": "Bellinzona",
