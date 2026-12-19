@@ -514,7 +514,15 @@ let mapSwept = false, mapSweep = null;
 // The incident log and the map answer each other on hover (a mouse only; on touch, a tap filters): an
 // incident lights its places, a place lights its incidents.
 function hotPlaces(names) {
-  document.querySelectorAll(".map .city-g").forEach((g) => g.classList.toggle("hot", !!names && names.includes(g.dataset.place)));
+  let any = false;
+  document.querySelectorAll(".map .city-g").forEach((g) => {
+    const hot = !!names && names.includes(g.dataset.place);
+    g.classList.toggle("hot", hot);
+    any = any || hot;
+  });
+  // The other places step back, as the other days do on a chart (style.css, .map .hovering).
+  const map = $("map");
+  if (map) map.classList.toggle("hovering", any);
 }
 function hotRows(name) {
   document.querySelectorAll(".inc-row").forEach((r) => r.classList.toggle("hot", !!name && (r.dataset.places || "").split("|").includes(name)));
@@ -571,8 +579,13 @@ function renderMap(period) {
         mapSweep.disconnect();
         mapSwept = true;
         box.classList.replace("sweep-wait", "sweeping");
-        // After the turn and the last echo (0.9 s): the needle, rings and echoes leave the page.
-        setTimeout(() => { box.classList.remove("sweeping"); box.querySelectorAll(".sweep, .blip").forEach((n) => n.remove()); }, TURN + 1000);
+        // The ending: as the needle completes its turn, the heat around the places warms up (style.css,
+        // .settling); then the needle, rings and echoes leave the page.
+        setTimeout(() => box.classList.add("settling"), TURN * 0.85);
+        setTimeout(() => {
+          box.classList.remove("sweeping", "settling");
+          box.querySelectorAll(".sweep, .blip").forEach((n) => n.remove());
+        }, TURN + 1000);
       }, { threshold: 0.35 });
       mapSweep.observe(box);
     }

@@ -285,11 +285,15 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .map.sweeping .sweep { display: inline; transform-box: view-box; transform-origin: 320px 200px; animation: radar var(--turn, 1.3s) linear both; }
 .map .sweep-trail { fill: var(--blue); opacity: .07; }
 .map .sweep-needle { stroke: var(--blue); stroke-width: 1.5; opacity: .8; filter: drop-shadow(0 0 4px var(--blue)); }
-@keyframes radar { from { transform: rotate(0deg); } 80% { opacity: 1; } to { transform: rotate(360deg); opacity: 0; } }
+@keyframes radar { from { transform: rotate(0deg); opacity: 0; } 6% { opacity: 1; } 82% { opacity: 1; } to { transform: rotate(360deg); opacity: 0; } }
 /* Range rings, as on the logo: they come with the needle and fade with it (they do not turn). */
-.map.sweeping .sweep-rings { animation: rings var(--turn, 1.3s) ease-out both; }
+.map.sweeping .sweep-rings { transform-box: view-box; transform-origin: 320px 200px; animation: rings calc(var(--turn, 1.3s) + .45s) ease-out both; }
 .map .sweep-rings circle { fill: none; stroke: var(--blue); stroke-width: 1; opacity: .16; }
-@keyframes rings { from { opacity: 0; } 15% { opacity: 1; } 75% { opacity: 1; } to { opacity: 0; } }
+@keyframes rings { from { opacity: 0; transform: scale(.96); } 12% { opacity: 1; } 70% { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.06); } }
+/* The ending: while the grid is swept it stays plain; as the needle completes its turn, the heat around the
+   places warms up, so the scan ends on what it found. */
+.map.sweeping .px.lit { fill: var(--map-px); transition: fill .9s ease-out; }
+.map.sweeping.settling .px.lit { fill: color-mix(in srgb, var(--crit) calc(var(--lit) * var(--lit-max)), var(--map-px)); }
 /* The echo: a place hit answers once as the needle passes it, a ring opening from the point. */
 .map .blip { display: none; }
 .map.sweeping .blip { display: block; fill: none; stroke: var(--crit); stroke-width: 1.6; opacity: 0; pointer-events: none;
@@ -298,11 +302,15 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 /* Hovering an incident lights its places; hovering a place lights its incidents in the log. */
 .map .city-g.hot { --fade: 100%; }
 .map .city-g circle.city { transform-box: fill-box; transform-origin: center; transition: transform .2s ease-out; }
-.map .city-g.hot circle.city { transform: scale(1.4); }
+.map .city-g.hot circle.city { transform: scale(1.6); }
+/* Hovering an incident: its places stand out, the others step back. */
+.map .city-g { transition: opacity .2s; }
+.map.hovering .city-g:not(.hot) { opacity: .35 !important; }
+.map .city-g.hot circle.city.inc { filter: drop-shadow(0 0 9px var(--crit)); }
 .map .city-g.hot .ring { opacity: 1; stroke-width: 2; }
 .map .city-g.hot text { fill: var(--fg-strong); }
 .inc-row > summary { transition: background-color .2s; border-radius: 6px; }
-.inc-row.hot > summary { background-color: color-mix(in srgb, var(--crit) 9%, transparent); }
+.inc-row.hot > summary { background-color: color-mix(in srgb, var(--crit) 12%, transparent); box-shadow: inset 2px 0 0 var(--crit); }
 /* The legend of the map's heat: a small gradient from a place hit today to one hit two weeks ago. */
 .heat-scale { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; }
 .heat-scale i { display: inline-block; width: 56px; height: 6px; border-radius: 3px;
