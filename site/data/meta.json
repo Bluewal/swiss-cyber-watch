@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T21:48:03Z",
+ "generated": "2026-12-19T22:17:55Z",
  "sources": [
   {
    "id": "admin-ch",
@@ -12,7 +12,7 @@
    "entries": 499,
    "kept": 11,
    "error": null,
-   "checked": "2026-12-19T21:48:03Z"
+   "checked": "2026-12-19T22:17:55Z"
   },
   {
    "id": "20min-fr",
@@ -25,7 +25,7 @@
    "entries": 121,
    "kept": 7,
    "error": null,
-   "checked": "2026-12-19T21:48:03Z"
+   "checked": "2026-12-19T22:17:55Z"
   },
   {
    "id": "blick-fr",
@@ -38,7 +38,7 @@
    "entries": 50,
    "kept": 1,
    "error": null,
-   "checked": "2026-12-19T21:48:03Z"
+   "checked": "2026-12-19T22:17:55Z"
   },
   {
    "id": "ictjournal-articles",
@@ -51,7 +51,7 @@
    "entries": 20,
    "kept": 2,
    "error": null,
-   "checked": "2026-12-19T20:17:49Z"
+   "checked": "2026-12-19T22:17:55Z"
   },
   {
    "id": "ictjournal",
@@ -64,7 +64,7 @@
    "entries": 20,
    "kept": 5,
    "error": null,
-   "checked": "2026-12-19T20:17:49Z"
+   "checked": "2026-12-19T22:17:55Z"
   },
   {
    "id": "lenouvelliste",
@@ -77,7 +77,7 @@
    "entries": 44,
    "kept": 2,
    "error": null,
-   "checked": "2026-12-19T21:48:03Z"
+   "checked": "2026-12-19T22:17:55Z"
   },
   {
    "id": "letemps-cyber",
@@ -90,7 +90,7 @@
    "entries": 21,
    "kept": 6,
    "error": null,
-   "checked": "2026-12-19T21:48:03Z"
+   "checked": "2026-12-19T22:17:55Z"
   },
   {
    "id": "lfm",
@@ -103,7 +103,7 @@
    "entries": 100,
    "kept": 6,
    "error": null,
-   "checked": "2026-12-19T21:48:03Z"
+   "checked": "2026-12-19T22:17:55Z"
   },
   {
    "id": "rts-tech",
@@ -116,7 +116,7 @@
    "entries": 75,
    "kept": 6,
    "error": null,
-   "checked": "2026-12-19T21:48:03Z"
+   "checked": "2026-12-19T22:17:55Z"
   },
   {
    "id": "watson-fr",
@@ -129,7 +129,7 @@
    "entries": 126,
    "kept": 0,
    "error": null,
-   "checked": "2026-12-19T21:48:03Z"
+   "checked": "2026-12-19T22:17:55Z"
   },
   {
    "id": "20min-de",
@@ -142,7 +142,7 @@
    "entries": 279,
    "kept": 22,
    "error": null,
-   "checked": "2026-12-19T21:48:03Z"
+   "checked": "2026-12-19T22:17:55Z"
   },
   {
    "id": "blick-de",
@@ -152,10 +152,10 @@
    "verified": true,
    "ok": true,
    "url": "https://www.blick.ch/rss.xml",
-   "entries": 35,
+   "entries": 34,
    "kept": 0,
    "error": null,
-   "checked": "2026-12-19T21:48:03Z"
+   "checked": "2026-12-19T22:17:55Z"
   },
   {
    "id": "inside-it",
@@ -168,7 +168,7 @@
    "entries": 20,
    "kept": 4,
    "error": null,
-   "checked": "2026-12-19T21:48:03Z"
+   "checked": "2026-12-19T22:17:55Z"
   },
   {
    "id": "netzwoche",
@@ -181,7 +181,7 @@
    "entries": 20,
    "kept": 5,
    "error": null,
-   "checked": "2026-12-19T20:17:49Z"
+   "checked": "2026-12-19T22:17:55Z"
   },
   {
    "id": "nzz-tech",
@@ -194,7 +194,7 @@
    "entries": 99,
    "kept": 8,
    "error": null,
-   "checked": "2026-12-19T21:48:03Z"
+   "checked": "2026-12-19T22:17:55Z"
   },
   {
    "id": "srf",
@@ -207,7 +207,7 @@
    "entries": 89,
    "kept": 1,
    "error": null,
-   "checked": "2026-12-19T21:48:03Z"
+   "checked": "2026-12-19T22:17:55Z"
   },
   {
    "id": "itmagazine",
@@ -220,7 +220,7 @@
    "entries": 25,
    "kept": 5,
    "error": null,
-   "checked": "2026-12-19T20:17:49Z"
+   "checked": "2026-12-19T22:17:55Z"
   },
   {
    "id": "swisscybersecurity",
@@ -233,7 +233,7 @@
    "entries": 20,
    "kept": 9,
    "error": null,
-   "checked": "2026-12-19T20:17:49Z"
+   "checked": "2026-12-19T22:17:55Z"
   },
   {
    "id": "tio-ticino",
@@ -246,7 +246,7 @@
    "entries": 40,
    "kept": 0,
    "error": null,
-   "checked": "2026-12-19T21:48:03Z"
+   "checked": "2026-12-19T22:17:55Z"
   },
   {
    "id": "swissinfo",
@@ -259,7 +259,7 @@
    "entries": 20,
    "kept": 2,
    "error": null,
-   "checked": "2026-12-19T21:48:03Z"
+   "checked": "2026-12-19T22:17:55Z"
   },
   {
    "id": "thelocal",
@@ -272,7 +272,7 @@
    "entries": 20,
    "kept": 0,
    "error": null,
-   "checked": "2026-12-19T20:17:49Z"
+   "checked": "2026-12-19T22:17:55Z"
   },
   {
    "id": "ransomware-live",
@@ -281,10 +281,10 @@
    "verified": true,
    "ok": true,
    "url": "https://api-pro.ransomware.live/victims/?country=CH",
-   "entries": 138,
+   "entries": 143,
    "kept": 0,
    "error": null,
-   "checked": "2026-12-19T20:17:49Z"
+   "checked": "2026-12-19T22:17:55Z"
   },
   {
    "id": "cloudflare-radar",
@@ -296,7 +296,7 @@
    "entries": 2,
    "kept": 0,
    "error": null,
-   "checked": "2026-12-19T20:17:49Z"
+   "checked": "2026-12-19T22:17:55Z"
   }
  ],
  "ai": {
