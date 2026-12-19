@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       test:
-        description: "reference: the question on the 100 headlines checked by hand (tests/reference.json), with a score. gateway-auth: can the AI Gateway token alone (CF_AIG_TOKEN) reach the model? unified: the question asked of each article (category, Swiss, organisation, place, same organisation as an earlier incident, seat, with the feed teaser) against the site. cases: the articles corrected by hand, asked again with today's question (would it have avoided the correction?), 3 runs. available: which Workers AI chat models answer today (the gateway model list, one tiny request each). ransomware-pro: what the ransomware.live PRO API offers for Switzerland (structure only, never a victim name; not AI). radar: what Cloudflare Radar says about web attacks on Switzerland alone (volume, origins, industries, DDoS), and whether the target filter is applied (not AI). hq: can the model place an organisation by where it is based, when the text names no place (compared with the places the site already has)"
+        description: "reference: the question on the 100 headlines checked by hand (tests/reference.json), with a score. gateway-auth: can the AI Gateway token alone (CF_AIG_TOKEN) reach the model? unified: the question asked of each article (category, Swiss, organisation, place, same organisation as an earlier incident, seat, with the feed teaser) against the site. cases: the articles corrected by hand, asked again with today's question (would it have avoided the correction?), 3 runs. available: which Workers AI chat models answer today (the gateway model list, one tiny request each). ransomware-pro: what the ransomware.live PRO API offers for Switzerland (structure only, never a victim name; not AI). ransomware-ideas: other views of the Swiss claims, counts only (distinct organisations, old attacks, neighbours per million). radar: what Cloudflare Radar says about web attacks on Switzerland alone (volume, origins, industries, DDoS), and whether the target filter is applied (not AI). hq: can the model place an organisation by where it is based, when the text names no place (compared with the places the site already has)"
         type: choice
-        options: [reference, cases, unified, hq, gateway-auth, available, ransomware-pro, radar]
+        options: [reference, cases, unified, hq, gateway-auth, available, ransomware-pro, radar, ransomware-ideas]
         default: reference
       models:
         description: Workers AI models, comma-separated (reference, unified and hq tests; empty = the collector's main and fallback models)
@@ -65,6 +65,7 @@ jobs:
             hq) python3 tools/ai_hq_eval.py ;;
             ransomware-pro) python3 tools/ransomware_probe.py ;;
             radar) python3 tools/radar_probe.py ;;
+            ransomware-ideas) python3 tools/ransomware_ideas_probe.py ;;
             *) python3 tools/ai_unified_eval.py ;;
           esac
           cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
