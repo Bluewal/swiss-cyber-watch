@@ -561,14 +561,18 @@ function renderMap(period) {
     g.append(svg("path", { d: wedge(50), class: "sweep-trail" }), svg("path", { d: wedge(12), class: "sweep-trail" }),
       svg("line", { x1: SX, y1: SY, x2: SX, y2: SY - R, class: "sweep-needle" }));
     g.style.setProperty("--turn", `${TURN}ms`);
-    root.append(g);
+    // Range rings around the centre, as on the logo: shown with the needle, gone with it.
+    const rings = svg("g", { class: "sweep sweep-rings" });
+    for (const k of [0.3, 0.6, 0.9]) rings.append(svg("circle", { cx: SX, cy: SY, r: (R * k).toFixed(1) }));
+    root.append(rings, g);
     if (!mapSweep) {
       mapSweep = new IntersectionObserver((entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;
         mapSweep.disconnect();
         mapSwept = true;
         box.classList.replace("sweep-wait", "sweeping");
-        setTimeout(() => { box.classList.remove("sweeping"); box.querySelectorAll(".sweep").forEach((n) => n.remove()); }, TURN + 700);
+        // After the turn and the last echo (0.9 s): the needle, rings and echoes leave the page.
+        setTimeout(() => { box.classList.remove("sweeping"); box.querySelectorAll(".sweep, .blip").forEach((n) => n.remove()); }, TURN + 1000);
       }, { threshold: 0.35 });
       mapSweep.observe(box);
     }
@@ -637,6 +641,12 @@ function renderMap(period) {
     hit.push({ x: cx, y: cy, reach: 16 + size * 4, heat: ((fade - 0.35) / 0.65) ** 1.5 * 0.85 + 0.15 });
     // A new incident brought by a live update: one ripple, once.
     if (ARRIVED.has(name)) g.append(svg("circle", { cx, cy, r: size + 2, class: "arrive" }));
+    // The radar's echo: when the needle passes a place hit, the place answers once (style.css, .blip).
+    if (sweep) {
+      const blip = svg("circle", { cx, cy, r: size + 2, class: "blip" });
+      blip.style.animationDelay = `${Math.round((((Math.atan2(cx - SX, SY - cy) / (2 * Math.PI)) + 1) % 1) * TURN)}ms`;
+      g.append(blip);
+    }
     if (row.fresh) {
       const ping = svg("circle", { cx, cy, r: size + 2, class: "ping" + (row.incidents ? " inc" : "") });
       ping.style.animationDelay = `${(pings++ % 5) * 0.7}s`;

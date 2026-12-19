@@ -286,6 +286,15 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .map .sweep-trail { fill: var(--blue); opacity: .07; }
 .map .sweep-needle { stroke: var(--blue); stroke-width: 1.5; opacity: .8; filter: drop-shadow(0 0 4px var(--blue)); }
 @keyframes radar { from { transform: rotate(0deg); } 80% { opacity: 1; } to { transform: rotate(360deg); opacity: 0; } }
+/* Range rings, as on the logo: they come with the needle and fade with it (they do not turn). */
+.map.sweeping .sweep-rings { animation: rings var(--turn, 1.3s) ease-out both; }
+.map .sweep-rings circle { fill: none; stroke: var(--blue); stroke-width: 1; opacity: .16; }
+@keyframes rings { from { opacity: 0; } 15% { opacity: 1; } 75% { opacity: 1; } to { opacity: 0; } }
+/* The echo: a place hit answers once as the needle passes it, a ring opening from the point. */
+.map .blip { display: none; }
+.map.sweeping .blip { display: block; fill: none; stroke: var(--crit); stroke-width: 1.6; opacity: 0; pointer-events: none;
+  transform-box: fill-box; transform-origin: center; animation: blip .9s ease-out both; }
+@keyframes blip { 0% { opacity: .95; transform: scale(.7); } 100% { opacity: 0; transform: scale(3.4); } }
 /* Hovering an incident lights its places; hovering a place lights its incidents in the log. */
 .map .city-g.hot { --fade: 100%; }
 .map .city-g circle.city { transform-box: fill-box; transform-origin: center; transition: transform .2s ease-out; }
