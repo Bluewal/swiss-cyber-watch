@@ -351,9 +351,8 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .feed li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; padding: 11px 4px; border-top: 1px solid var(--border); animation: fadein .35s ease both; }
 @keyframes fadein { from { opacity: 0; transform: translateY(4px); } }
 .feed li.old { animation: none; }
-.feed.refilter li, .feed.refilter li.old { animation: fadein .3s ease both; }
-.feed.refilter li:nth-child(2) { animation-delay: .03s; } .feed.refilter li:nth-child(3) { animation-delay: .06s; }
-.feed.refilter li:nth-child(4) { animation-delay: .09s; } .feed.refilter li:nth-child(n+5) { animation-delay: .12s; }
+.feed.refilter li, .feed.refilter li.old { animation: refilter .22s ease-out both; }
+@keyframes refilter { from { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .feed.refilter li { animation: none; } }
 /* After the first render (body.calm), updates do not replay the opening animations. */
 .calm .map .px, .calm .chart rect.bar, .calm .bars li i { animation: none; }

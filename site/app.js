@@ -16,6 +16,15 @@ const PAGE = window.matchMedia("(max-width: 600px)").matches ? 10 : 20;
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 let FEED_REFILTER = false;  // set by the feed filters (renderFeed)
+// A filter picked by the reader: the list is drawn again, and the control the reader used stays where it
+// was on screen (Safari does not always keep the scroll position when a list is emptied and filled).
+function refilter(control) {
+  const before = control.getBoundingClientRect().top;
+  FEED_REFILTER = true;
+  renderFeed(inPeriod(ITEMS));
+  const shift = control.getBoundingClientRect().top - before;
+  if (Math.abs(shift) > 1) window.scrollBy(0, shift);
+}
 const state = { days: 30, cat: "all", swiss: true, source: "", q: "", shown: PAGE, place: null, incOpen: false, day: null,
                 target: null, targetAt: 0 };
 let ITEMS = [], STATS = {}, META = {}, RADAR = null;
@@ -1122,7 +1131,7 @@ function renderFeed(period) {
   for (const [key, label] of CATS) {
     const b = el("button", { type: "button", class: "chip" + (state.cat === key ? " active" : ""), "aria-pressed": String(state.cat === key) },
       label, el("b", { text: String(counts[key] || 0) }));
-    b.addEventListener("click", () => { state.cat = key; state.shown = PAGE; FEED_REFILTER = true; renderFeed(inPeriod(ITEMS)); });
+    b.addEventListener("click", () => { state.cat = key; state.shown = PAGE; refilter($("chips")); });
     chips.append(b);
   }
 
@@ -1397,8 +1406,8 @@ function bind() {
       clearTimeout(switchTimer);
       switchTimer = setTimeout(() => document.body.classList.remove("switch"), 700);
     }));
-  $("f-swiss").addEventListener("change", (e) => { state.swiss = e.target.checked; state.shown = PAGE; FEED_REFILTER = true; renderFeed(inPeriod(ITEMS)); });
-  $("f-source").addEventListener("change", (e) => { state.source = e.target.value; state.shown = PAGE; FEED_REFILTER = true; renderFeed(inPeriod(ITEMS)); });
+  $("f-swiss").addEventListener("change", (e) => { state.swiss = e.target.checked; state.shown = PAGE; refilter(e.target); });
+  $("f-source").addEventListener("change", (e) => { state.source = e.target.value; state.shown = PAGE; refilter(e.target); });
   let timer;
   $("f-search").addEventListener("input", (e) => {
     clearTimeout(timer);
