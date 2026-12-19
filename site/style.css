@@ -277,12 +277,15 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 /* The grid lit around each place hit (app.js, renderMap): --lit from 0 to 1, by distance and age. */
 .map { --lit-max: 85%; }
 .map .px.lit { fill: color-mix(in srgb, var(--crit) calc(var(--lit) * var(--lit-max)), var(--map-px)); }
-/* The radar sweep (app.js, renderMap): the grid waits, unseen, until the map comes into view; then a beam
-   crosses it and the dots appear right behind it (their delays follow x, 1.2 ms per unit; each takes 0.5 s). */
+/* The radar sweep (app.js, renderMap): the grid waits, unseen, until the map comes into view; then a needle
+   turns once around the middle of the country, a fading trail behind it, and each dot appears as it passes
+   (its delay is its angle). One rotating group: composited, nothing else moves. */
 .map.sweep-wait .px { animation-play-state: paused; }
-.map .sweep-beam { display: none; }
-.map.sweeping .sweep-beam { display: block; pointer-events: none; fill: url(#sweep-grad); animation: sweep 1s linear both; }
-@keyframes sweep { from { transform: translateX(0); opacity: 1; } 90% { opacity: 1; } to { transform: translateX(780px); opacity: 0; } }
+.map .sweep { display: none; pointer-events: none; }
+.map.sweeping .sweep { display: inline; transform-box: view-box; transform-origin: 320px 200px; animation: radar var(--turn, 1.3s) linear both; }
+.map .sweep-trail { fill: var(--blue); opacity: .07; }
+.map .sweep-needle { stroke: var(--blue); stroke-width: 1.5; opacity: .8; filter: drop-shadow(0 0 4px var(--blue)); }
+@keyframes radar { from { transform: rotate(0deg); } 80% { opacity: 1; } to { transform: rotate(360deg); opacity: 0; } }
 /* Hovering an incident lights its places; hovering a place lights its incidents in the log. */
 .map .city-g.hot { --fade: 100%; }
 .map .city-g circle.city { transform-box: fill-box; transform-origin: center; transition: transform .2s ease-out; }

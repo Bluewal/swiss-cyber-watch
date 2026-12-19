@@ -535,36 +535,40 @@ function renderMap(period) {
   const sy = (y) => ((y0 - y) / (y0 - y1)) * H;
   const r = Math.min(W / ((x1 - x0) / 0.05), H / ((y0 - y1) / 0.05)) * 0.36;
   const root = svg("svg", { viewBox: `0 0 ${W} ${H}` });
+  // The radar sweep's centre (below) and the time its needle takes for one turn.
+  const SX = W / 2, SY = H / 2, TURN = 1300;
+  const sweep = !mapSwept && !REDUCED && "IntersectionObserver" in window;
   const grid = dots.map(([x, y]) => {
     const c = svg("circle", { cx: sx(x).toFixed(1), cy: sy(y).toFixed(1), r: r.toFixed(2), class: "px" });
-    c.style.animationDelay = `${Math.round(sx(x) * 1.2)}ms`;
+    // Swept: each dot appears as the needle passes it (its angle from north, clockwise); otherwise west to east.
+    const turn = ((Math.atan2(sx(x) - SX, SY - sy(y)) / (2 * Math.PI)) + 1) % 1;
+    c.style.animationDelay = `${Math.round(sweep ? turn * TURN : sx(x) * 1.2)}ms`;
     root.append(c);
     return { c, x: sx(x), y: sy(y) };
   });
   const hit = [];  // the places drawn: where the grid lights up
-  // Once per visit, when the map first comes into view: a radar beam crosses it, west to east, and the grid
-  // appears behind it (the dots' own delays follow the same line). Not on a phone scrolled past, not twice,
-  // not with reduced motion; the same dots and animation as before, so no cost.
-  if (!mapSwept && !REDUCED && "IntersectionObserver" in window) {
+  // Once per visit, when the map first comes into view: a radar needle turns once around the middle of the
+  // country, as in the logo, and the grid appears behind it. Not on a phone scrolled past, not twice, not
+  // with reduced motion. The same dots and animation as before, plus one turning shape: no cost.
+  if (sweep) {
     box.classList.add("sweep-wait");
-    // The beam: faint behind, bright at its leading edge, in the accent.
-    const grad = svg("linearGradient", { id: "sweep-grad", x1: 0, x2: 1, y1: 0, y2: 0 });
-    for (const [offset, opacity] of [[0, 0], [0.8, 0.14], [0.97, 0.45], [1, 0.75]]) {
-      const stop = svg("stop", { offset });
-      stop.style.stopColor = "var(--blue)";
-      stop.style.stopOpacity = opacity;
-      grad.append(stop);
-    }
-    const defs = svg("defs");
-    defs.append(grad);
-    root.append(defs, svg("rect", { x: -70, y: 0, width: 70, height: H, class: "sweep-beam" }));
+    // The needle and its fading trail: a 50° wedge, bright at its leading edge (style.css, .sweep).
+    const R = Math.hypot(W, H) / 2 + 10, wedge = (deg) => {
+      const a = (deg * Math.PI) / 180;
+      return `M${SX},${SY} L${SX},${SY - R} A${R},${R} 0 0 0 ${(SX - R * Math.sin(a)).toFixed(1)},${(SY - R * Math.cos(a)).toFixed(1)} Z`;
+    };
+    const g = svg("g", { class: "sweep" });
+    g.append(svg("path", { d: wedge(50), class: "sweep-trail" }), svg("path", { d: wedge(12), class: "sweep-trail" }),
+      svg("line", { x1: SX, y1: SY, x2: SX, y2: SY - R, class: "sweep-needle" }));
+    g.style.setProperty("--turn", `${TURN}ms`);
+    root.append(g);
     if (!mapSweep) {
       mapSweep = new IntersectionObserver((entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;
         mapSweep.disconnect();
         mapSwept = true;
         box.classList.replace("sweep-wait", "sweeping");
-        setTimeout(() => { box.classList.remove("sweeping"); box.querySelectorAll(".sweep-beam").forEach((b) => b.remove()); }, 1400);
+        setTimeout(() => { box.classList.remove("sweeping"); box.querySelectorAll(".sweep").forEach((n) => n.remove()); }, TURN + 700);
       }, { threshold: 0.35 });
       mapSweep.observe(box);
     }
@@ -1160,12 +1164,12 @@ function renderRadar() {
   };
   const rank = rankOf(now), rankBefore = rankOf(before);
   const odd = now.filter((k) => unusual(daily[k].share)).length;
-  let text = rank ? `Usually the ${ordinal(rank)} most targeted country over the last ${state.days} days`
-                  : `Outside the top 100 targeted countries over the last ${state.days} days`;
-  text += ` (${avg(now).toFixed(2)} % of mitigated web attacks worldwide`;
-  if (before.length >= state.days * 0.8) text += `; previous ${state.days} days: ${rankBefore ? `${ordinal(rankBefore)}, ` : ""}${avg(before).toFixed(2)} %`;
-  text += "). ";
-  text += odd ? `${odd} unusual ${odd > 1 ? "days" : "day"} in red.` : "No unusual day.";
+  // Short, every fact kept: the rank, the share of all attacks blocked, the period before, unusual days.
+  const parts = [rank ? `Typically ${ordinal(rank)} most targeted` : "Outside the top 100 targeted countries",
+    `${avg(now).toFixed(2)} % of attacks blocked worldwide`];
+  if (before.length >= state.days * 0.8) parts.push(`previous ${state.days} days: ${rankBefore ? `${ordinal(rankBefore)}, ` : ""}${avg(before).toFixed(2)} %`);
+  parts.push(odd ? `${odd} unusual ${odd > 1 ? "days" : "day"} (in red)` : "no unusual day");
+  const text = parts.join(" · ") + ".";
   sum.textContent = text;
 }
 
