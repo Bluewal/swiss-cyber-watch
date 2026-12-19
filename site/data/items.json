@@ -1,5 +1,31 @@
 [
  {
+  "id": "b713db85dd5836ef",
+  "title": "Rolex, dernière victime en date de la vague de cyberattaques",
+  "link": "https://www.20min.ch/fr/story/securite-rolex-derniere-victime-en-date-de-la-vague-de-cyberattaques-103688266",
+  "source": "20min-fr",
+  "source_name": "20 minutes",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-19T11:38:33Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Genève",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Rolex",
+  "ai_same": "",
+  "first_seen": "2026-12-19T11:48:21Z",
+  "cluster": "b713db85dd5836ef",
+  "places": [
+   "Geneva"
+  ]
+ },
+ {
   "id": "9f655fa69d40d5a9",
   "title": "Cyberangriffe und Datenlecks – Datendiebstahl bei Uni Basel +++ Galaxus bestätigt Cyberangriff",
   "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-datendiebstahl-bei-uni-basel-galaxus-bestaetigt-cyberangriff",
