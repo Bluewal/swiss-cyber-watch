@@ -632,8 +632,6 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
   --selection: #CBDCF7;
 }
 :root[data-theme="light"] .console-top { background: #EAEEF3; }
-:root[data-theme="light"] .map .city, :root[data-theme="light"] .map .city.inc { filter: none; }
-:root[data-theme="light"] .dot { box-shadow: none; }
 :root[data-theme="light"] .cursor { background: var(--fg-strong); }
 :root[data-theme="light"] ::selection { color: var(--fg-strong); }
 
@@ -685,7 +683,7 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
   box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--lamp) 20%, transparent); }
 :root[data-theme="light"] :is(.dot, .inc-new .st) { animation: halo 2.4s ease-out infinite; }
 :root[data-theme="light"] .inc-row .dot { box-shadow: none; animation: none; }
-:root[data-theme="light"] .inc-row.recent .dot { box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--lamp) 20%, transparent); animation: halo 2.4s ease-out infinite; }
+:root[data-theme="light"] .inc-row.recent .dot { animation: halo 2.4s ease-out infinite; }
 :root[data-theme="light"] .js .statusbar.boot .svc.now .st { animation: halo 2.4s ease-out .8s infinite; }
 @keyframes halo {
   0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--lamp) 55%, transparent); }
@@ -708,7 +706,7 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 /* Light theme, light: on white a colour cannot glow, so the large figures take vivid colours (3:1 is
    enough for text this size; small text keeps the darker shades), each tile casts a soft light of its
    colour, lamps and map points get a soft halo back, and a faint wash of colour sits behind the header. */
-:root[data-theme="light"] { --vivid-crit: #E2382A; --vivid-warn: #F07818; --vivid-blue: #2B6FF0; --vivid-ok: #1FA45A; }
+:root[data-theme="light"] { --vivid-crit: #E2382A; --vivid-warn: #F07818; --vivid-blue: #2B6FF0; }
 :root[data-theme="light"] .kpi.crit .num { color: var(--vivid-crit); }
 :root[data-theme="light"] .kpi.warn .num { color: var(--vivid-warn); }
 :root[data-theme="light"] .kpi .num { color: var(--vivid-blue); }
