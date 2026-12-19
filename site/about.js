@@ -23,7 +23,7 @@
 
 // About page: appearance. Dark is the default; light, or follow the device (theme.js does the work).
 (() => {
-  const group = document.querySelector(".theme-pref .seg");
+  const group = document.querySelector(".theme-pref .seg-ctl");
   if (!group || !window.SCWTheme) return;
   const note = document.getElementById("device-state");
   const show = () => {
