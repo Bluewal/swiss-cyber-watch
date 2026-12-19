@@ -331,7 +331,7 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .map-card .mc-counts .crit { color: var(--crit); }
 .map-card .mc-title { color: var(--fg-strong); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .map-card .mc-meta, .map-card .mc-hint { color: var(--fg-dim); font-size: 11px; margin-top: 4px; }
-.map text { fill: var(--fg-dim); font: 15px var(--mono); }
+.map text { fill: var(--fg-dim); font: var(--label, 15px) var(--mono); }
 .map .city-g:hover text { fill: var(--fg-strong); }
 .places { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
 .places li { display: flex; }
