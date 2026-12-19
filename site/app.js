@@ -2,15 +2,9 @@
    All feed text goes through textContent: nothing from a feed is ever parsed as HTML. */
 "use strict";
 document.documentElement.classList.add("js");
-// Chart colours come from the theme's CSS variables, read again when the reader switches theme.
-const C = {};
-function readColors() {
-  const css = getComputedStyle(document.documentElement);
-  const v = (name, fallback) => css.getPropertyValue(name).trim() || fallback;
-  Object.assign(C, { blue: v("--blue", "#5AA2FF"), crit: v("--crit", "#F0563A"), warn: v("--warn", "#D9A441"),
-                     line: v("--chart-line", "#c9d4e5"), dim: v("--chart-dim", C.dim) });
-}
-readColors();
+// Chart colours are the theme's CSS variables themselves, so a theme switch recolours the charts with
+// no redrawing (svg() sets them as style properties: an SVG attribute cannot hold var()).
+const C = { blue: "var(--blue)", crit: "var(--crit)", warn: "var(--warn)", line: "var(--chart-line)", dim: "var(--chart-dim)" };
 
 const CATS = [
   ["all", "All"], ["incident", "Incidents"], ["law", "Law enforcement"],
@@ -99,7 +93,10 @@ function el(tag, attrs, ...children) {
 
 function svg(tag, attrs) {
   const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
-  for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, v);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if ((k === "fill" || k === "stroke") && String(v).startsWith("var(")) node.style.setProperty(k, v);
+    else node.setAttribute(k, v);
+  }
   return node;
 }
 
@@ -1530,7 +1527,7 @@ async function init() {
     }, 200);
   });
   // Theme switch (theme.js): charts are drawn with the theme's colours, so they are drawn again.
-  document.addEventListener("themechange", () => { readColors(); settle(); renderRansomware(); render(); });
+  // Theme switch (theme.js): the charts follow by themselves (their colours are CSS variables).
 }
 
 document.addEventListener("DOMContentLoaded", init);
