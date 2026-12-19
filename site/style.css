@@ -565,6 +565,13 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
   /* The map runs to the screen's edges on a phone, past the panel's padding and border: Switzerland is
      wide, so its size is the screen's width (18 px padding + 1 px border + 14 px page margin each side). */
   .map-panel .map { margin-inline: -33px; width: calc(100% + 66px); }
+  /* Its places on one line that slides sideways, from edge to edge, as filters do in an app: the map keeps
+     the panel's height. The edges fade so the row says it goes on. */
+  .map-panel .places { flex-wrap: nowrap; overflow-x: auto; margin-inline: -33px; padding: 2px 33px 4px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-padding-inline: 33px;
+    mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
+  .map-panel .places::-webkit-scrollbar { display: none; }
+  .map-panel .places li { flex: none; }
   .inc-row .t { font-size: 16px; }
 }
 @media (max-width: 600px) { .console-top { display: none; } .coverage-note { font-size: 10.5px; } }
