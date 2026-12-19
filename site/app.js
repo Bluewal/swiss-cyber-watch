@@ -2,8 +2,8 @@
    All feed text goes through textContent: nothing from a feed is ever parsed as HTML. */
 "use strict";
 document.documentElement.classList.add("js");
-// Chart colours are the theme's CSS variables themselves, so a theme switch recolours the charts with
-// no redrawing (svg() sets them as style properties: an SVG attribute cannot hold var()).
+// Chart colours are the palette's CSS variables themselves, so every colour lives in style.css
+// (svg() sets them as style properties: an SVG attribute cannot hold var()).
 const C = { blue: "var(--blue)", crit: "var(--crit)", warn: "var(--warn)", line: "var(--chart-line)", dim: "var(--chart-dim)" };
 
 const CATS = [
@@ -509,6 +509,8 @@ function placeLabels(entries, W, H) {
   }
 }
 
+let mapSwept = false, mapSweep = null;
+
 // The incident log and the map answer each other on hover (a mouse only; on touch, a tap filters): an
 // incident lights its places, a place lights its incidents.
 function hotPlaces(names) {
@@ -533,13 +535,48 @@ function renderMap(period) {
   const sy = (y) => ((y0 - y) / (y0 - y1)) * H;
   const r = Math.min(W / ((x1 - x0) / 0.05), H / ((y0 - y1) / 0.05)) * 0.36;
   const root = svg("svg", { viewBox: `0 0 ${W} ${H}` });
+  // The radar sweep's centre (below) and the time its needle takes for one turn.
+  const SX = W / 2, SY = H / 2, TURN = 1300;
+  const sweep = !mapSwept && !REDUCED && "IntersectionObserver" in window;
   const grid = dots.map(([x, y]) => {
     const c = svg("circle", { cx: sx(x).toFixed(1), cy: sy(y).toFixed(1), r: r.toFixed(2), class: "px" });
-    c.style.animationDelay = `${Math.round(sx(x) * 1.2)}ms`;
+    // Swept: each dot appears as the needle passes it (its angle from north, clockwise); otherwise west to east.
+    const turn = ((Math.atan2(sx(x) - SX, SY - sy(y)) / (2 * Math.PI)) + 1) % 1;
+    c.style.animationDelay = `${Math.round(sweep ? turn * TURN : sx(x) * 1.2)}ms`;
     root.append(c);
     return { c, x: sx(x), y: sy(y) };
   });
   const hit = [];  // the places drawn: where the grid lights up
+  // Once per visit, when the map first comes into view: a radar needle turns once around the middle of the
+  // country, as in the logo, and the grid appears behind it. Not on a phone scrolled past, not twice, not
+  // with reduced motion. The same dots and animation as before, plus one turning shape: no cost.
+  if (sweep) {
+    box.classList.add("sweep-wait");
+    // The needle and its fading trail: a 50° wedge, bright at its leading edge (style.css, .sweep).
+    const R = Math.hypot(W, H) / 2 + 10, wedge = (deg) => {
+      const a = (deg * Math.PI) / 180;
+      return `M${SX},${SY} L${SX},${SY - R} A${R},${R} 0 0 0 ${(SX - R * Math.sin(a)).toFixed(1)},${(SY - R * Math.cos(a)).toFixed(1)} Z`;
+    };
+    const g = svg("g", { class: "sweep" });
+    g.append(svg("path", { d: wedge(50), class: "sweep-trail" }), svg("path", { d: wedge(12), class: "sweep-trail" }),
+      svg("line", { x1: SX, y1: SY, x2: SX, y2: SY - R, class: "sweep-needle" }));
+    g.style.setProperty("--turn", `${TURN}ms`);
+    // Range rings around the centre, as on the logo: shown with the needle, gone with it.
+    const rings = svg("g", { class: "sweep sweep-rings" });
+    for (const k of [0.3, 0.6, 0.9]) rings.append(svg("circle", { cx: SX, cy: SY, r: (R * k).toFixed(1) }));
+    root.append(rings, g);
+    if (!mapSweep) {
+      mapSweep = new IntersectionObserver((entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        mapSweep.disconnect();
+        mapSwept = true;
+        box.classList.replace("sweep-wait", "sweeping");
+        // After the turn and the last echo (0.9 s): the needle, rings and echoes leave the page.
+        setTimeout(() => { box.classList.remove("sweeping"); box.querySelectorAll(".sweep, .blip").forEach((n) => n.remove()); }, TURN + 1000);
+      }, { threshold: 0.35 });
+      mapSweep.observe(box);
+    }
+  }
 
   const counts = incidentPlaces(period);
   let pings = 0;
@@ -604,6 +641,12 @@ function renderMap(period) {
     hit.push({ x: cx, y: cy, reach: 16 + size * 4, heat: ((fade - 0.35) / 0.65) ** 1.5 * 0.85 + 0.15 });
     // A new incident brought by a live update: one ripple, once.
     if (ARRIVED.has(name)) g.append(svg("circle", { cx, cy, r: size + 2, class: "arrive" }));
+    // The radar's echo: when the needle passes a place hit, the place answers once (style.css, .blip).
+    if (sweep) {
+      const blip = svg("circle", { cx, cy, r: size + 2, class: "blip" });
+      blip.style.animationDelay = `${Math.round((((Math.atan2(cx - SX, SY - cy) / (2 * Math.PI)) + 1) % 1) * TURN)}ms`;
+      g.append(blip);
+    }
     if (row.fresh) {
       const ping = svg("circle", { cx, cy, r: size + 2, class: "ping" + (row.incidents ? " inc" : "") });
       ping.style.animationDelay = `${(pings++ % 5) * 0.7}s`;
@@ -711,7 +754,32 @@ function renderStatus() {
   $("p-sources-lamp").className = "st " + (degraded ? "warn" : "on");
   $("p-sources-link").title = down.length ? `Not working: ${down.join(", ")}. Click for the sources table.` : "All sources working. Click for the sources table.";
   $("p-updated").textContent = updatedLabel(META.generated);
-  $("p-next").textContent = nextLabel(nextUpdate(META.generated));
+  const due = nextUpdate(META.generated);
+  $("p-next").textContent = nextLabel(due);
+  runGauge(Date.parse(META.generated), due);
+}
+
+// The time to the next collection, as a thin line along the foot of the "updated" pill: it fills from the
+// last run to the next one. Drawn by a CSS animation started once per run (smooth, no timer); with reduced
+// motion, set once a minute by renderStatus. Hidden when no run is announced (late or failed).
+function runGauge(gen, due) {
+  const pill = document.querySelector(".svc.now");
+  if (!pill) return;
+  let bar = pill.querySelector(".run-gauge");
+  if (!bar) { bar = el("span", { class: "run-gauge", "aria-hidden": "true" }, el("i")); pill.append(bar); }
+  bar.hidden = due === null;
+  if (due === null) return;
+  const now = Date.now(), done = Math.min(1, Math.max(0, (now - gen) / Math.max(1, due - gen)));
+  bar.classList.toggle("due", now >= due);
+  bar.style.setProperty("--now", `${(done * 100).toFixed(1)}%`);
+  if (bar.dataset.due === String(due)) return;
+  bar.dataset.due = String(due);
+  const fill = bar.firstChild;
+  fill.style.setProperty("--from", `${(done * 100).toFixed(1)}%`);
+  fill.style.animationDuration = `${Math.max(0, due - now)}ms`;
+  fill.style.animationName = "none";
+  void fill.offsetWidth;  // restart from the new run
+  fill.style.animationName = "";
 }
 
 function boot() {
@@ -969,8 +1037,9 @@ function barChart(container, series, opts) {
   // No more date labels than the width can hold (about 56 px each), so they never overlap on a phone.
   const fit = Math.max(2, Math.floor((W - padL) / 56));
   const every = Math.ceil(series.length / Math.min(opts.labels || 8, fit));
-  const tops = [];
+  const tops = [], cols = [];
   series.forEach((s, idx) => {
+    cols[idx] = [];
     let y = H - padB;
     const x = padL + idx * slot + (slot - bw) / 2;
     for (const v of s.values) {
@@ -983,6 +1052,7 @@ function barChart(container, series, opts) {
       tip.textContent = v.tip || `${s.label}: ${v.value} ${v.key}`;
       r.append(tip);
       root.append(r);
+      cols[idx].push(r);
     }
     if (opts.oddBands) tops.push({ x: padL + idx * slot + slot / 2, y, v: s.values[0] });
     if (idx % every === 0) {
@@ -1011,6 +1081,23 @@ function barChart(container, series, opts) {
     flush();
   }
   overlay.forEach((n) => root.append(n));
+  // A mouse over the chart: the day under it stays bright, the others step back (style.css, .focusing).
+  // The same numbers as before, in the same tooltips.
+  let focused = -1;
+  const focus = (idx) => {
+    if (idx === focused) return;
+    if (cols[focused]) cols[focused].forEach((r) => r.classList.remove("on-focus"));
+    focused = idx;
+    root.classList.toggle("focusing", idx >= 0);
+    if (cols[idx]) cols[idx].forEach((r) => r.classList.add("on-focus"));
+  };
+  root.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch") return;
+    const box = root.getBoundingClientRect(), x = ((e.clientX - box.left) / box.width) * W;
+    const idx = Math.floor((x - padL) / slot);
+    focus(x >= padL && idx < series.length && cols[idx] && cols[idx].length ? idx : -1);
+  });
+  root.addEventListener("pointerleave", () => focus(-1));
   if (opts.onPick) {
     // One invisible target per day, full height: easier to hit than a thin bar, and keyboard reachable.
     series.forEach((s, idx) => {
@@ -1060,7 +1147,7 @@ function renderRadar() {
     const row = daily[key];
     const share = row ? row.share : 0;
     series.push({
-      key, label: shortDate(key), short: shortDate(key),
+      key, label: shortDate(key), short: state.days === 7 ? weekdayDate(key) : shortDate(key),
       pickLabel: (row ? `${shortDate(key)}: ${row.rank ? `rank ${row.rank}` : "not in the top 100"} · ${share.toFixed(2)} %`
                       + (unusual(share) ? " · unusual" : "") : `${shortDate(key)}: no data`) + " · click to see the news around this day",
       values: [{ key: "share", day: key, value: share, color: unusual(share) ? C.crit : C.blue,
@@ -1087,12 +1174,12 @@ function renderRadar() {
   };
   const rank = rankOf(now), rankBefore = rankOf(before);
   const odd = now.filter((k) => unusual(daily[k].share)).length;
-  let text = rank ? `Usually the ${ordinal(rank)} most targeted country over the last ${state.days} days`
-                  : `Outside the top 100 targeted countries over the last ${state.days} days`;
-  text += ` (${avg(now).toFixed(2)} % of mitigated web attacks worldwide`;
-  if (before.length >= state.days * 0.8) text += `; previous ${state.days} days: ${rankBefore ? `${ordinal(rankBefore)}, ` : ""}${avg(before).toFixed(2)} %`;
-  text += "). ";
-  text += odd ? `${odd} unusual ${odd > 1 ? "days" : "day"} in red.` : "No unusual day.";
+  // Short, every fact kept: the rank, the share of all attacks blocked, the period before, unusual days.
+  const parts = [rank ? `Typically ${ordinal(rank)} most targeted` : "Outside the top 100 targeted countries",
+    `${avg(now).toFixed(2)} % of attacks blocked worldwide`];
+  if (before.length >= state.days * 0.8) parts.push(`previous ${state.days} days: ${rankBefore ? `${ordinal(rankBefore)}, ` : ""}${avg(before).toFixed(2)} %`);
+  parts.push(odd ? `${odd} unusual ${odd > 1 ? "days" : "day"} (in red)` : "no unusual day");
+  const text = parts.join(" · ") + ".";
   sum.textContent = text;
 }
 
@@ -1247,7 +1334,8 @@ function renderFeed(period) {
           el("span", { class: "src", text: item.source_name }),
           el("span", { text: ago(item.published) }),
           c.newest !== item && c.newest.published > item.published ? el("span", { text: `updated ${ago(c.newest.published)}` }) : null,
-          others.length ? el("span", { text: `also: ${others.join(", ")}` }) : null)));
+          // Three outlets, then how many more, on one line; the opened story lists them all.
+          others.length ? el("span", { title: others.join(", "), text: `also: ${others.slice(0, 3).join(", ")}${others.length > 3 ? ` +${others.length - 3}` : ""}` }) : null)));
     if (fresh) glow(li, `feed:${c.items[0].cluster}`);
     feed.append(li);
   }
@@ -1337,8 +1425,12 @@ function dayBars(values, color, colors, dim) {
   values.forEach((v, k) => {
     const x = k * (W / n);
     if (dim && dim[k] && !v) root.append(svg("rect", { x, y: H - 1, width: bw, height: 1, class: "nodata" }));
-    else root.append(svg("rect", { x, y: H - Math.max(1.5, (v / max) * H), width: bw, height: Math.max(1.5, (v / max) * H),
-      fill: (colors && colors[k]) || color, class: `${v ? "on" : "zero"}${dim && dim[k] ? " early" : ""}` }));
+    else {
+      const r = svg("rect", { x, y: H - Math.max(1.5, (v / max) * H), width: bw, height: Math.max(1.5, (v / max) * H),
+        fill: (colors && colors[k]) || color, class: `${v ? "on" : "zero"}${dim && dim[k] ? " early" : ""}` });
+      r.style.setProperty("--i", k);  // the bars rise one after another (style.css, .spark rect)
+      root.append(r);
+    }
   });
   return root;
 }
@@ -1351,8 +1443,10 @@ function shareBars(values, typical, odd) {
   const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "none", "aria-hidden": "true" });
   values.forEach((v, k) => {
     const h = v ? Math.max(1.5, (v / max) * H) : 1;
-    root.append(svg("rect", { x: k * (W / n), y: H - h, width: bw, height: h,
-      fill: odd[k] ? C.crit : C.blue, class: v ? "on" : "zero" }));
+    const r = svg("rect", { x: k * (W / n), y: H - h, width: bw, height: h,
+      fill: odd[k] ? C.crit : C.blue, class: v ? "on" : "zero" });
+    r.style.setProperty("--i", k);
+    root.append(r);
   });
   if (typical > 0) {
     const y = (H - (typical / max) * H).toFixed(1);
@@ -1439,7 +1533,7 @@ function renderBrief() {
     // The figure is the typical rank; the bars are the daily share (higher = more targeted), with the usual
     // share dashed, so a reader sees at once whether the period was quiet.
     const t = tile("k-web", "", "web attacks", 0, shareBars(shares, typical, odd),
-      `typical rank · ┄ usual · ${n ? `${n} unusual ${n > 1 ? "days" : "day"}` : "no unusual day"}`, "h-radar", null, true);
+      `typical rank · ${n ? `${n} unusual ${n > 1 ? "days" : "day"}` : "no unusual day"}`, "h-radar", null, true);
     const num = t.querySelector(".num");
     num.dataset.v = ""; num.textContent = rank ? ordinal(rank) : "100+";
     tiles.push(t);
@@ -1621,8 +1715,9 @@ async function init() {
       renderRansomware(); renderRadar(); renderDaily(inPeriod(ITEMS)); renderIncidents(inPeriod(ITEMS));
     }, 200);
   });
-  // Theme switch (theme.js): charts are drawn with the theme's colours, so they are drawn again.
-  // Theme switch (theme.js): the charts follow by themselves (their colours are CSS variables).
 }
+
+// The light theme was removed on 19.12.2026: forget a choice a reader had kept (nothing else used it).
+try { localStorage.removeItem("scw-theme"); } catch (e) { /* storage off */ }
 
 document.addEventListener("DOMContentLoaded", init);

@@ -21,22 +21,5 @@
   show();
 })();
 
-// About page: appearance. Dark is the default; light, or follow the device (theme.js does the work).
-(() => {
-  const group = document.querySelector(".theme-pref .seg-ctl");
-  if (!group || !window.SCWTheme) return;
-  const note = document.getElementById("device-state");
-  const show = () => {
-    group.querySelectorAll("button").forEach((b) => {
-      const on = b.dataset.mode === window.SCWTheme.mode();
-      b.classList.toggle("active", on);
-      b.setAttribute("aria-pressed", String(on));
-    });
-    // What the device asks for, so "follow device" can be seen to work even when it changes nothing.
-    if (note) note.textContent = `your device: ${window.SCWTheme.device()}`;
-  };
-  group.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { window.SCWTheme.choose(b.dataset.mode, b); show(); }));
-  document.addEventListener("themechange", show);
-  document.addEventListener("devicechange", show);
-  show();
-})();
+// The light theme was removed on 19.12.2026: forget a choice a reader had kept.
+try { localStorage.removeItem("scw-theme"); } catch (e) { /* storage off */ }
