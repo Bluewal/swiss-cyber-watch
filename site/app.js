@@ -528,6 +528,10 @@ function renderStatus() {
   $("p-status").textContent = stale ? "stale" : degraded ? "degraded" : "operational";
   lamp.className = "st " + (stale || degraded ? "warn" : "ok");
   $("p-sources").textContent = `${ok}/${total} up`;
+  // The sources pill opens the sources table (sourcesLink): amber when one is down, its names on hover.
+  const down = sources.filter((s) => !s.ok).map((s) => s.name);
+  $("p-sources-lamp").className = "st " + (down.length ? "warn" : "on");
+  $("p-sources-link").title = down.length ? `Not working: ${down.join(", ")}. Click for the sources table.` : "All sources working. Click for the sources table.";
   $("p-updated").textContent = updatedLabel(META.generated);
   $("p-next").textContent = nextLabel(nextUpdate(META.generated));
 }
@@ -1053,6 +1057,15 @@ function renderFeed(period) {
   more.hidden = list.length <= state.shown;
 }
 
+// The sources pill at the top opens the sources table at the bottom, and scrolls to it.
+function sourcesLink() {
+  const panel = $("sources-panel");
+  // Straight to the table (the method text above it is long on a phone).
+  const open = () => { panel.open = true; panel.querySelector("table").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" }); };
+  $("p-sources-link").addEventListener("click", (e) => { e.preventDefault(); open(); history.replaceState(null, "", "#sources-panel"); });
+  if (location.hash === "#sources-panel") open();
+}
+
 function renderSources() {
   const body = $("sources");
   body.replaceChildren();
@@ -1060,11 +1073,14 @@ function renderSources() {
   // Items kept over the last 30 days, per source: what each source actually brings.
   const since = Date.now() - 30 * 86400e3, kept30 = {};
   for (const i of ITEMS) if (Date.parse(i.published) >= since) kept30[i.source] = (kept30[i.source] || 0) + 1;
-  for (const s of META.sources || []) {
+  // Sources not working first: that is what someone opening the table from the pill looks for.
+  for (const s of [...(META.sources || [])].sort((a, b) => Number(a.ok) - Number(b.ok))) {
     const status = s.ok ? el("span", { class: "ok", text: "working" }) : el("span", { class: "err", text: s.error === "disabled" ? "disabled" : "unreachable" });
     const name = s.url && s.kind !== "ransomware" ? link(s.url, s.name) : el("span", { text: s.name });
     body.append(el("tr", {}, el("td", {}, name), el("td", { text: s.kind }), el("td", {}, status),
       el("td", { text: s.kind === "ransomware" ? "counts only" : s.kind === "radar" ? "shares only" : String(kept30[s.id] || 0) })));
+  }
+  for (const s of META.sources || []) {  // the source filter keeps the usual order
     if (s.kind !== "ransomware" && !select.querySelector(`option[value="${CSS.escape(s.id)}"]`)) {
       select.append(el("option", { value: s.id, text: s.name }));
     }
@@ -1365,6 +1381,7 @@ function watchForUpdates() {
 async function init() {
   bind();
   boot();
+  sourcesLink();
   let placesData;
   [ITEMS, STATS, META, placesData, RADAR] = await Promise.all([
     getJSON("data/items.json", []), getJSON("data/stats.json", {}), getJSON("data/meta.json", {}), getJSON("data/places.json", {}),
