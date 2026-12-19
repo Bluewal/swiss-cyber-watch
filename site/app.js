@@ -509,6 +509,22 @@ function placeLabels(entries, W, H) {
   }
 }
 
+// The incident log and the map answer each other on hover (a mouse only; on touch, a tap filters): an
+// incident lights its places, a place lights its incidents.
+function hotPlaces(names) {
+  document.querySelectorAll(".map .city-g").forEach((g) => g.classList.toggle("hot", !!names && names.includes(g.dataset.place)));
+}
+function hotRows(name) {
+  document.querySelectorAll(".inc-row").forEach((r) => r.classList.toggle("hot", !!name && (r.dataset.places || "").split("|").includes(name)));
+}
+document.addEventListener("pointerover", (e) => {
+  if (e.pointerType === "touch") return;
+  const row = e.target.closest && e.target.closest(".inc-row");
+  if (row === hotPlaces.row) return;
+  hotPlaces.row = row;
+  hotPlaces(row && row.dataset.places ? row.dataset.places.split("|") : null);
+});
+
 function renderMap(period) {
   const box = $("map");
   const { dots, k } = mapDots();
@@ -517,11 +533,13 @@ function renderMap(period) {
   const sy = (y) => ((y0 - y) / (y0 - y1)) * H;
   const r = Math.min(W / ((x1 - x0) / 0.05), H / ((y0 - y1) / 0.05)) * 0.36;
   const root = svg("svg", { viewBox: `0 0 ${W} ${H}` });
-  dots.forEach(([x, y]) => {
+  const grid = dots.map(([x, y]) => {
     const c = svg("circle", { cx: sx(x).toFixed(1), cy: sy(y).toFixed(1), r: r.toFixed(2), class: "px" });
     c.style.animationDelay = `${Math.round(sx(x) * 1.2)}ms`;
     root.append(c);
+    return { c, x: sx(x), y: sy(y) };
   });
+  const hit = [];  // the places drawn: where the grid lights up
 
   const counts = incidentPlaces(period);
   let pings = 0;
@@ -569,8 +587,8 @@ function renderMap(period) {
       selectPlace(state.place === name ? null : name);
     });
     g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectPlace(state.place === name ? null : name); } });
-    g.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch") showCard(name, row, cx, cy, false); });
-    g.addEventListener("pointerleave", (e) => { if (e.pointerType !== "touch") hideCard(); });
+    g.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch") { showCard(name, row, cx, cy, false); hotRows(name); } });
+    g.addEventListener("pointerleave", (e) => { if (e.pointerType !== "touch") { hideCard(); hotRows(null); } });
     // Keyboard focus only: a tap also focuses the place, and must not count as the first tap.
     g.addEventListener("focus", () => { if (g.matches(":focus-visible")) showCard(name, row, cx, cy, false); });
     g.addEventListener("blur", hideCard);
@@ -581,7 +599,9 @@ function renderMap(period) {
     const horizon = Math.min(state.days, 14);
     const age = Math.max(0, (Date.now() - row.newest) / 86400e3 - 1) / Math.max(1, horizon - 1);
     // Fades by colour, not transparency (style.css, .map .city-g): the grid would show through.
-    g.style.setProperty("--fade", `${Math.round((1 - 0.65 * Math.min(1, age)) * 100)}%`);
+    const fade = 1 - 0.65 * Math.min(1, age);
+    g.style.setProperty("--fade", `${Math.round(fade * 100)}%`);
+    hit.push({ x: cx, y: cy, reach: 16 + size * 4, heat: ((fade - 0.35) / 0.65) ** 1.5 * 0.85 + 0.15 });
     // A new incident brought by a live update: one ripple, once.
     if (ARRIVED.has(name)) g.append(svg("circle", { cx, cy, r: size + 2, class: "arrive" }));
     if (row.fresh) {
@@ -595,6 +615,19 @@ function renderMap(period) {
     root.append(g);
   }
   placeLabels(labels, W, H);
+  // The legend's far end: where a place's heat bottoms out (14 days, or the start of a shorter period).
+  const end = $("heat-end");
+  if (end) end.textContent = Math.min(state.days, 14) === 14 ? "2 weeks" : `${Math.min(state.days, 14)} days`;
+  // The grid lights up around each place hit, like an LED panel: strongest at the place, fading with the
+  // distance and with the age of its latest incident (style.css, .map .px.lit). Computed once per drawing.
+  for (const d of grid) {
+    let lit = 0;
+    for (const p of hit) {
+      const dist = Math.hypot(d.x - p.x, d.y - p.y);
+      if (dist < p.reach) lit = Math.max(lit, (1 - dist / p.reach) ** 1.6 * p.heat);
+    }
+    if (lit > 0.03) { d.c.classList.add("lit"); d.c.style.setProperty("--lit", lit.toFixed(2)); }
+  }
   ARRIVED.clear();
   for (const [name, row] of ranked.slice(0, 10)) {
     const btn = el("button", { type: "button", class: "place-btn" + (state.place === name ? " active" : ""), "aria-pressed": String(state.place === name), "data-place": name },
@@ -768,7 +801,7 @@ function incidentLine(c, started) {
   // who was hit, readable whatever the headline's language.
   const org = [c.latest, ...c.items].map((i) => i.ai_target).find(Boolean);
   const row = el("details", { class: "inc-row" + (recent ? " recent" : "") + (since ? " update" : "") + (fresh ? " fresh" : ""),
-                              "data-ids": c.items.map((i) => i.id.slice(0, 8)).join(" ") },
+                              "data-ids": c.items.map((i) => i.id.slice(0, 8)).join(" "), "data-places": places.join("|") },
     el("summary", {},
       el("span", { class: "dot", "aria-hidden": "true" }),
       // The fact only (first reported on an earlier day), not a claim that the new article brings news.
