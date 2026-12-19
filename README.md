@@ -20,7 +20,7 @@ Live at **https://swisscyberwat.ch** · made by [Lucien Pannatier](https://lucie
 
 - **Titles and links only.** No article text is copied. Titles stay in their original language.
 - **No ransomware victim names.** Leak-site posts are extortion tools and often wrong. The collector reduces them to counts by week, group and sector before writing anything, and refuses to write any other field. Named incidents appear only when the press or an official source reports them.
-- **No tracking.** No cookies, no analytics, no third-party scripts, fonts or images. The browser keeps two things that never leave it: a session flag (the opening animation plays once per visit) and the time of the previous visit (`scw-visit` in localStorage), so the page can mark what is new since then; it can be turned off on the About page. A strict Content-Security-Policy is set in [`site/_headers`](site/_headers).
+- **No tracking.** No cookies, no analytics, no third-party scripts, fonts or images. The browser keeps a few things that never leave it: a session flag (the opening animation plays once per visit), the time of the previous visit (`scw-visit` in localStorage), so the page can mark what is new since then (it can be turned off on the About page), and the theme, if the reader picks one (`scw-theme`). A strict Content-Security-Policy is set in [`site/_headers`](site/_headers).
 - **Small attack surface.** Static site, Python standard library only, GitHub Actions pinned by commit SHA with minimal permissions.
 - **The AI helps, nothing depends on it.** It never writes anything shown; names and places it gives are kept only if written in the source, except where an organisation hit is based (see Places); when it is unavailable, keyword rules take over and the site works as before.
 
@@ -119,6 +119,12 @@ python3 -m http.server -d site 8000     # open http://localhost:8000
 7. **Domain**: in Cloudflare, Workers & Pages → `swiss-cyber-watch` → Custom domains → `swisscyberwat.ch`. The former address, `watch.lucienpannatier.ch`, redirects to it (a Cloudflare redirect rule on the lucienpannatier.ch zone).
 
 Wrangler is pinned in the workflow (`WRANGLER_VERSION`); the checkout action is pinned by commit SHA.
+
+## The page
+
+- **Themes.** Dark by default. The switch in the top bar picks dark or light; the About page also offers *follow device*. [`site/theme.js`](site/theme.js) applies the theme before the page is painted and opens the new one as a circle from the switch (View Transitions; at once without them or with reduced motion). Every colour is a CSS variable of the two palettes in `style.css`, charts included (`C` in `app.js` holds `var(--…)`, so a switch needs no redraw); [`tests/test_site_colors.py`](tests/test_site_colors.py) fails on a colour written straight into a rule. Controls have an outline of at least 3:1 in both themes (WCAG 1.4.11). The colour scheme is declared on `body`, not the root: on the root it changes what Safari reports as the device's preference.
+- **Link to an incident.** `#incident-<organisation>-<id>` (the first 8 characters of one of its articles' ids, so the link survives regrouping) opens the page on that story: the period is chosen, the story opened and marked, its place answers on the map. *copy link* in an opened story shares it (the share sheet on a phone).
+- **Cache.** The deploy step gives `style.css`, `app.js`, `theme.js` and `about.js` a content hash in their URL (`?v=…`) on every page and checks it, so a browser never keeps an old copy after a deploy.
 
 ## Home screen icon
 
