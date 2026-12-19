@@ -452,8 +452,8 @@
   }
  ],
  "ransomware": {
-  "last30": 41,
-  "ytd": 136,
+  "last30": 42,
+  "ytd": 137,
   "year": 2026,
   "top_group_30d": {
    "name": "ven0m",
@@ -510,7 +510,7 @@
    },
    {
     "week": "2026-12-14",
-    "count": 8
+    "count": 9
    }
   ],
   "daily90": {
@@ -545,7 +545,8 @@
    "2026-12-13": 4,
    "2026-12-14": 5,
    "2026-12-16": 2,
-   "2026-12-17": 1
+   "2026-12-17": 1,
+   "2026-12-19": 1
   },
   "top_groups_90d": [
    {
@@ -595,15 +596,15 @@
     "count": 6
    },
    {
+    "name": "Energy & Utilities",
+    "count": 5
+   },
+   {
     "name": "Healthcare",
     "count": 5
    },
    {
     "name": "Professional Services",
-    "count": 4
-   },
-   {
-    "name": "Transportation",
     "count": 4
    }
   ],
@@ -611,10 +612,10 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-19T09:47:51Z",
+  "generated": "2026-12-19T10:17:48Z",
   "7": {
-   "stories": 53,
-   "incidents": 18,
+   "stories": 52,
+   "incidents": 17,
    "incident_started": {
     "1e657bd7a23353be": "2026-12-18T18:47:52Z",
     "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
@@ -633,8 +634,7 @@
     "1c194a70cdcf98fe": "2026-12-16T05:48:21Z",
     "b89b333e4f1f443e": "2026-12-15T14:35:47Z",
     "e049037578a11bf8": "2026-12-14T14:50:46Z",
-    "0f5f1dfc2b1e0b64": "2026-12-14T09:38:02Z",
-    "c65f00274c351e21": "2026-12-12T10:07:33Z"
+    "0f5f1dfc2b1e0b64": "2026-12-14T09:38:02Z"
    },
    "official": 3,
    "incident_stories": [
@@ -655,8 +655,7 @@
     "1c194a70cdcf98fe",
     "b89b333e4f1f443e",
     "e049037578a11bf8",
-    "0f5f1dfc2b1e0b64",
-    "c65f00274c351e21"
+    "0f5f1dfc2b1e0b64"
    ],
    "places": [
     {
