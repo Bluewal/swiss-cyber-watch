@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T07:47:50Z",
+ "generated": "2026-12-19T08:17:48Z",
  "sources": [
   {
    "id": "admin-ch",
@@ -12,7 +12,7 @@
    "entries": 499,
    "kept": 11,
    "error": null,
-   "checked": "2026-12-19T07:47:50Z"
+   "checked": "2026-12-19T08:17:48Z"
   },
   {
    "id": "20min-fr",
@@ -25,7 +25,7 @@
    "entries": 121,
    "kept": 6,
    "error": null,
-   "checked": "2026-12-19T07:47:50Z"
+   "checked": "2026-12-19T08:17:48Z"
   },
   {
    "id": "blick-fr",
@@ -38,31 +38,33 @@
    "entries": 50,
    "kept": 1,
    "error": null,
-   "checked": "2026-12-19T07:47:50Z"
+   "checked": "2026-12-19T08:17:48Z"
   },
   {
    "id": "ictjournal-articles",
    "name": "ICTjournal (articles)",
    "kind": "press",
+   "lang": "fr",
    "verified": true,
    "ok": true,
    "url": "https://www.ictjournal.ch/taxonomy/term/404/feed",
    "entries": 20,
    "kept": 2,
    "error": null,
-   "checked": "2026-12-19T06:17:50Z"
+   "checked": "2026-12-19T08:17:48Z"
   },
   {
    "id": "ictjournal",
    "name": "ICTjournal (news)",
    "kind": "press",
+   "lang": "fr",
    "verified": true,
    "ok": true,
    "url": "https://www.ictjournal.ch/taxonomy/term/31/feed",
    "entries": 20,
    "kept": 5,
    "error": null,
-   "checked": "2026-12-19T06:17:50Z"
+   "checked": "2026-12-19T08:17:48Z"
   },
   {
    "id": "lenouvelliste",
@@ -75,7 +77,7 @@
    "entries": 32,
    "kept": 2,
    "error": null,
-   "checked": "2026-12-19T07:47:50Z"
+   "checked": "2026-12-19T08:17:48Z"
   },
   {
    "id": "letemps-cyber",
@@ -88,7 +90,7 @@
    "entries": 21,
    "kept": 6,
    "error": null,
-   "checked": "2026-12-19T07:47:50Z"
+   "checked": "2026-12-19T08:17:48Z"
   },
   {
    "id": "lfm",
@@ -101,7 +103,7 @@
    "entries": 100,
    "kept": 5,
    "error": null,
-   "checked": "2026-12-19T07:47:50Z"
+   "checked": "2026-12-19T08:17:48Z"
   },
   {
    "id": "rts-tech",
@@ -114,7 +116,7 @@
    "entries": 75,
    "kept": 6,
    "error": null,
-   "checked": "2026-12-19T07:47:50Z"
+   "checked": "2026-12-19T08:17:48Z"
   },
   {
    "id": "watson-fr",
@@ -127,7 +129,7 @@
    "entries": 126,
    "kept": 0,
    "error": null,
-   "checked": "2026-12-19T07:47:50Z"
+   "checked": "2026-12-19T08:17:48Z"
   },
   {
    "id": "20min-de",
@@ -140,7 +142,7 @@
    "entries": 279,
    "kept": 22,
    "error": null,
-   "checked": "2026-12-19T07:47:50Z"
+   "checked": "2026-12-19T08:17:48Z"
   },
   {
    "id": "blick-de",
@@ -150,10 +152,10 @@
    "verified": true,
    "ok": true,
    "url": "https://www.blick.ch/rss.xml",
-   "entries": 41,
+   "entries": 44,
    "kept": 0,
    "error": null,
-   "checked": "2026-12-19T07:47:50Z"
+   "checked": "2026-12-19T08:17:48Z"
   },
   {
    "id": "inside-it",
@@ -166,19 +168,20 @@
    "entries": 20,
    "kept": 4,
    "error": null,
-   "checked": "2026-12-19T07:47:50Z"
+   "checked": "2026-12-19T08:17:48Z"
   },
   {
    "id": "netzwoche",
    "name": "Netzwoche",
    "kind": "press",
+   "lang": "de",
    "verified": true,
    "ok": true,
    "url": "https://www.netzwoche.ch/taxonomy/term/31/feed",
    "entries": 20,
    "kept": 5,
    "error": null,
-   "checked": "2026-12-19T06:17:50Z"
+   "checked": "2026-12-19T08:17:48Z"
   },
   {
    "id": "nzz-tech",
@@ -191,7 +194,7 @@
    "entries": 99,
    "kept": 8,
    "error": null,
-   "checked": "2026-12-19T07:47:50Z"
+   "checked": "2026-12-19T08:17:48Z"
   },
   {
    "id": "srf",
@@ -204,31 +207,33 @@
    "entries": 92,
    "kept": 4,
    "error": null,
-   "checked": "2026-12-19T07:47:50Z"
+   "checked": "2026-12-19T08:17:48Z"
   },
   {
    "id": "itmagazine",
    "name": "Swiss IT Magazine",
    "kind": "press",
+   "lang": "de",
    "verified": true,
    "ok": true,
    "url": "https://www.itmagazine.ch/rss/news.xml",
    "entries": 25,
    "kept": 5,
    "error": null,
-   "checked": "2026-12-19T06:17:50Z"
+   "checked": "2026-12-19T08:17:48Z"
   },
   {
    "id": "swisscybersecurity",
    "name": "Swisscybersecurity.net",
    "kind": "press",
+   "lang": "de",
    "verified": true,
    "ok": true,
    "url": "https://www.swisscybersecurity.net/rss.xml",
    "entries": 20,
    "kept": 9,
    "error": null,
-   "checked": "2026-12-19T06:17:50Z"
+   "checked": "2026-12-19T08:17:48Z"
   },
   {
    "id": "tio-ticino",
@@ -241,7 +246,7 @@
    "entries": 40,
    "kept": 0,
    "error": null,
-   "checked": "2026-12-19T07:47:50Z"
+   "checked": "2026-12-19T08:17:48Z"
   },
   {
    "id": "swissinfo",
@@ -254,19 +259,20 @@
    "entries": 32,
    "kept": 2,
    "error": null,
-   "checked": "2026-12-19T07:47:50Z"
+   "checked": "2026-12-19T08:17:48Z"
   },
   {
    "id": "thelocal",
    "name": "The Local Switzerland",
    "kind": "press",
+   "lang": "en",
    "verified": true,
    "ok": true,
    "url": "https://feeds.thelocal.com/rss/ch",
    "entries": 20,
    "kept": 0,
    "error": null,
-   "checked": "2026-12-19T06:17:50Z"
+   "checked": "2026-12-19T08:17:48Z"
   },
   {
    "id": "ransomware-live",
@@ -278,7 +284,7 @@
    "entries": 136,
    "kept": 0,
    "error": null,
-   "checked": "2026-12-19T06:17:50Z"
+   "checked": "2026-12-19T08:17:48Z"
   },
   {
    "id": "cloudflare-radar",
@@ -290,7 +296,7 @@
    "entries": 2,
    "kept": 0,
    "error": null,
-   "checked": "2026-12-19T06:17:50Z"
+   "checked": "2026-12-19T08:17:48Z"
   }
  ],
  "ai": {
