@@ -17,6 +17,7 @@
     "https://www.tio.ch/svizzera/attualita/1969381/attacco-gastrosuisse-clienti-associazione-invita": {"organisation": "Aleno", "same_as": "https://www.20min.ch/story/cyberangriff-achtung-betrugsfalle-gastro-reservationssystem-gehackt-103686923", "note": "GastroSuisse was not attacked: it warns restaurants and guests after the attack on the reservation system Aleno (the headline reads as if it were hit)"},
     "https://www.lfm.ch/actualite/suisse/cyberattaques-gastrosuisse-appelle-les-restaurants-a-la-vigilance/": {"same_as": "https://www.20min.ch/story/cyberangriff-achtung-betrugsfalle-gastro-reservationssystem-gehackt-103686923", "note": "GastroSuisse's advice after the attack on the reservation system Aleno: same event"},
     "https://www.srf.ch/radio-srf-musikwelle/datensicherheit-1985-vier-einsen-genuegten-als-hacker-die-schweiz-knackten": {"category": "other", "note": "an SRF archive story on a hack in 1985 (history), not a current incident"},
-    "https://www.20min.ch/story/daten-von-spendern-hacker-greifen-kinderhilfswerk-terre-des-hommes-an-103686161": {"organisation": "Terre des hommes", "note": "nom sans Kinderhilfswerk (#185)"}
+    "https://www.20min.ch/story/daten-von-spendern-hacker-greifen-kinderhilfswerk-terre-des-hommes-an-103686161": {"organisation": "Terre des hommes", "note": "nom sans Kinderhilfswerk (#185)"},
+    "https://www.blick.ch/fr/suisse/cyberattaque-une-fuite-de-donnees-frappe-rolex/x8cw1sf": {"same_as": "https://www.20min.ch/fr/story/securite-rolex-derniere-victime-en-date-de-la-vague-de-cyberattaques-103688266", "note": "Same incident (#219)"}
   }
 }
