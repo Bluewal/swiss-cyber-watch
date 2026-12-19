@@ -6,7 +6,7 @@
   const KEY = "scw-theme";
   const root = document.documentElement;
   const device = matchMedia("(prefers-color-scheme: light)");
-  const paint = { dark: "#0A0E17", light: "#F1F3F6" };
+  const paint = { dark: "#0A0E17", light: "#EEF2F8" };
   const meta = () => document.querySelector('meta[name="theme-color"]');
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) { /* storage off: dark */ }
