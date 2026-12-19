@@ -25,12 +25,18 @@
 (() => {
   const group = document.querySelector(".theme-pref .seg");
   if (!group || !window.SCWTheme) return;
-  const show = () => group.querySelectorAll("button").forEach((b) => {
-    const on = b.dataset.mode === window.SCWTheme.mode();
-    b.classList.toggle("active", on);
-    b.setAttribute("aria-checked", String(on));
-  });
+  const note = document.getElementById("device-state");
+  const show = () => {
+    group.querySelectorAll("button").forEach((b) => {
+      const on = b.dataset.mode === window.SCWTheme.mode();
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-checked", String(on));
+    });
+    // What the device asks for, so "follow device" can be seen to work even when it changes nothing.
+    if (note) note.textContent = `your device: ${window.SCWTheme.device()}`;
+  };
   group.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { window.SCWTheme.choose(b.dataset.mode, b); show(); }));
   document.addEventListener("themechange", show);
+  document.addEventListener("devicechange", show);
   show();
 })();
