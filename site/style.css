@@ -610,7 +610,7 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
   --blue: #1E5BC6;
   --blue-deep: #17489E;
   --ok: #1D7A36;
-  --warn: #935F00;
+  --warn: #C2500A;
   --crit: #BE3418;
   --border: rgba(30, 42, 64, .13);
   --border-bright: rgba(30, 91, 198, .4);
