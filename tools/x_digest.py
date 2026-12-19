@@ -10,10 +10,17 @@ so it points to the link in the profile. It always fits in 280 characters as X c
 left out, from the least important, never cut in the middle.
 
   python3 tools/x_digest.py            # prints the post (dry run)
-  python3 tools/x_digest.py --post     # posts it (needs X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET)
+  python3 tools/x_digest.py --post     # posts it (see "Posting" below)
   python3 tools/x_digest.py --day 2026-12-18 [--to 2026-12-20]
+  python3 tools/x_digest.py --authorize  # once, on your own computer: gets the first refresh token
 
-Standard library only. Posting uses the X API v2 (POST /2/tweets), signed with OAuth 1.0a (user context).
+Posting: X API v2 (POST /2/tweets) with OAuth 2.0 user context (X retires OAuth 1.0a: apps created since
+1 December 2026 have OAuth 2.0 only). An access token lasts two hours and each refresh gives a new refresh
+token, so the current refresh token is kept in Workers KV (key "x/refresh-token", which the Pages Function
+never serves: it serves data/*.json and the feeds only). The first one comes from --authorize and is given
+once as the secret X_REFRESH_TOKEN; after the first run the KV copy is used.
+Environment: X_CLIENT_ID, X_CLIENT_SECRET, X_REFRESH_TOKEN (first run), CLOUDFLARE_API_TOKEN (Workers KV
+Storage > Edit), CLOUDFLARE_ACCOUNT_ID, KV_NAMESPACE_ID. Standard library only.
 """
 from __future__ import annotations
 
@@ -21,13 +28,11 @@ import argparse
 import base64
 import datetime as dt
 import hashlib
-import hmac
 import json
 import os
 import re
 import secrets
 import sys
-import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -41,6 +46,12 @@ ZURICH = ZoneInfo("Europe/Zurich")
 LIMIT = 280
 LANG_RANK = {"fr": 0, "en": 1, "de": 2, "it": 3}
 POST_URL = "https://api.x.com/2/tweets"
+TOKEN_URL = "https://api.x.com/2/oauth2/token"
+AUTHORIZE_URL = "https://x.com/i/oauth2/authorize"
+SCOPES = "tweet.read tweet.write users.read offline.access"  # tweet.write needs the two read scopes
+REDIRECT_URI = "https://swisscyberwat.ch/"  # must be listed in the app's callback URLs
+KV_KEY = "x/refresh-token"
+KV_API = "https://api.cloudflare.com/client/v4/accounts/{account}/storage/kv/namespaces/{namespace}/values/"
 USER_AGENT = "swiss-cyber-watch/1.0 (+https://swisscyberwat.ch; daily digest)"
 
 # The post's own emoji, each counted 2 by X (an emoji counts 2 with its modifiers).
@@ -190,33 +201,107 @@ def load_items() -> list[dict]:
         return json.loads(LOCAL_DATA.read_text("utf-8"))
 
 
-def oauth_header(method: str, url: str, keys: dict[str, str]) -> str:
-    """OAuth 1.0a (HMAC-SHA1). A JSON body is not part of the signature (RFC 5849, 3.4.1.3)."""
-    q = lambda s: urllib.parse.quote(s, safe="~")  # noqa: E731
-    params = {"oauth_consumer_key": keys["api_key"], "oauth_nonce": secrets.token_hex(16),
-              "oauth_signature_method": "HMAC-SHA1", "oauth_timestamp": str(int(time.time())),
-              "oauth_token": keys["access_token"], "oauth_version": "1.0"}
-    base = "&".join([method, q(url), q("&".join(f"{q(k)}={q(v)}" for k, v in sorted(params.items())))])
-    key = f"{q(keys['api_secret'])}&{q(keys['access_secret'])}"
-    params["oauth_signature"] = base64.b64encode(hmac.new(key.encode(), base.encode(), hashlib.sha1).digest()).decode()
-    return "OAuth " + ", ".join(f'{q(k)}="{q(v)}"' for k, v in sorted(params.items()))
+def http(url: str, data: bytes | None = None, headers: dict | None = None, method: str | None = None) -> bytes:
+    req = urllib.request.Request(url, data=data, method=method, headers={"User-Agent": USER_AGENT, **(headers or {})})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read()
+
+
+def basic_auth() -> str:
+    cid, secret = os.environ.get("X_CLIENT_ID", ""), os.environ.get("X_CLIENT_SECRET", "")
+    if not cid or not secret:
+        raise SystemExit("missing X_CLIENT_ID or X_CLIENT_SECRET")
+    return "Basic " + base64.b64encode(f"{cid}:{secret}".encode()).decode()
+
+
+def token_request(fields: dict[str, str]) -> dict:
+    """The token endpoint, as a confidential client (client id and secret in Basic auth)."""
+    try:
+        return json.loads(http(TOKEN_URL, urllib.parse.urlencode(fields).encode(),
+                               {"Authorization": basic_auth(), "Content-Type": "application/x-www-form-urlencoded"}))
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f"X token endpoint: HTTP {e.code} {e.read()[:300].decode(errors='replace')}"
+                         " (refresh token used or revoked? run --authorize again)")
+
+
+def kv_url() -> str | None:
+    env = {k: os.environ.get(k, "").strip() for k in ("CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID", "KV_NAMESPACE_ID")}
+    if not all(env.values()):
+        return None
+    return KV_API.format(account=env["CLOUDFLARE_ACCOUNT_ID"], namespace=env["KV_NAMESPACE_ID"]) + urllib.parse.quote(KV_KEY, safe="")
+
+
+def kv_auth() -> dict:
+    return {"Authorization": f"Bearer {os.environ['CLOUDFLARE_API_TOKEN'].strip()}"}
+
+
+def stored_refresh_token() -> str:
+    url = kv_url()
+    if url:
+        try:
+            value = http(url, headers=kv_auth()).decode().strip()
+            if value:
+                return value
+        except urllib.error.HTTPError as e:
+            if e.code != 404:
+                raise SystemExit(f"KV read failed: HTTP {e.code}")
+    value = os.environ.get("X_REFRESH_TOKEN", "").strip()
+    if not value:
+        raise SystemExit("no refresh token: run --authorize, then set the secret X_REFRESH_TOKEN")
+    return value
+
+
+def store_refresh_token(value: str) -> None:
+    url = kv_url()
+    if not url:
+        raise SystemExit("cannot keep the new refresh token: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, KV_NAMESPACE_ID needed")
+    for attempt in range(3):
+        try:
+            http(url, value.encode(), {**kv_auth(), "Content-Type": "text/plain"}, method="PUT")
+            return
+        except urllib.error.URLError as e:
+            last = e
+    raise SystemExit(f"KV write failed ({last}): the next run will need --authorize again")
+
+
+def access_token() -> str:
+    """A fresh access token. The refresh token is single-use: the new one is stored before anything else."""
+    tokens = token_request({"grant_type": "refresh_token", "refresh_token": stored_refresh_token()})
+    if tokens.get("refresh_token"):
+        store_refresh_token(tokens["refresh_token"])
+    return tokens["access_token"]
 
 
 def post(text: str) -> str:
-    keys = {"api_key": os.environ.get("X_API_KEY", ""), "api_secret": os.environ.get("X_API_SECRET", ""),
-            "access_token": os.environ.get("X_ACCESS_TOKEN", ""), "access_secret": os.environ.get("X_ACCESS_SECRET", "")}
-    missing = [k for k, v in keys.items() if not v]
-    if missing:
-        raise SystemExit(f"missing secrets: {', '.join(missing)}")
-    req = urllib.request.Request(POST_URL, data=json.dumps({"text": text}).encode(), method="POST",
-                                 headers={"Authorization": oauth_header("POST", POST_URL, keys),
-                                          "Content-Type": "application/json", "User-Agent": USER_AGENT})
+    token = access_token()
     try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return json.load(r)["data"]["id"]
+        out = http(POST_URL, json.dumps({"text": text}).encode(),
+                   {"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
+        return json.loads(out)["data"]["id"]
     except urllib.error.HTTPError as e:
         # X refuses a post identical to a recent one (403, duplicate content): a run started twice posts once.
         raise SystemExit(f"X refused the post: HTTP {e.code} {e.read()[:300].decode(errors='replace')}")
+
+
+def authorize() -> None:
+    """Once, on your own computer, signed in to X as @SwissCyberWatch: prints the first refresh token."""
+    verifier = secrets.token_urlsafe(64)
+    challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
+    state = secrets.token_urlsafe(16)
+    params = {"response_type": "code", "client_id": os.environ.get("X_CLIENT_ID", ""), "redirect_uri": REDIRECT_URI,
+              "scope": SCOPES, "state": state, "code_challenge": challenge, "code_challenge_method": "S256"}
+    if not params["client_id"]:
+        raise SystemExit("set X_CLIENT_ID and X_CLIENT_SECRET first")
+    print("1. Open this address in a browser signed in to X as @SwissCyberWatch, and authorize the app:\n")
+    print(f"{AUTHORIZE_URL}?{urllib.parse.urlencode(params, quote_via=urllib.parse.quote)}\n")
+    print(f"2. X then opens {REDIRECT_URI}?state=...&code=... : copy that whole address from the address bar.")
+    back = urllib.parse.parse_qs(urllib.parse.urlparse(input("\nPaste it here: ").strip()).query)
+    if back.get("state", [""])[0] != state:
+        raise SystemExit("the state does not match: start again")
+    tokens = token_request({"grant_type": "authorization_code", "code": back.get("code", [""])[0],
+                            "redirect_uri": REDIRECT_URI, "code_verifier": verifier})
+    print("\n3. Add this as the secret X_REFRESH_TOKEN (GitHub, environment cloudflare). It is used once:\n")
+    print(tokens["refresh_token"])
 
 
 def main() -> None:
@@ -224,7 +309,11 @@ def main() -> None:
     ap.add_argument("--post", action="store_true", help="post it on X (default: print only)")
     ap.add_argument("--day", help="first day, YYYY-MM-DD (default: yesterday)")
     ap.add_argument("--to", help="last day, YYYY-MM-DD (default: --day)")
+    ap.add_argument("--authorize", action="store_true", help="get the first refresh token (once, interactive)")
     args = ap.parse_args()
+    if args.authorize:
+        authorize()
+        return
     today = dt.datetime.now(ZURICH).date()
     if args.day:
         first = dt.date.fromisoformat(args.day)

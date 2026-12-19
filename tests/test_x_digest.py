@@ -62,13 +62,39 @@ class Digest(unittest.TestCase):
     def test_quiet_day(self):
         self.assertIn("No new incident reported", X.compose(X.digest_data([], [D(2026, 12, 18)])))
 
-    def test_oauth_header(self):
-        h = X.oauth_header("POST", X.POST_URL, {"api_key": "k", "api_secret": "s", "access_token": "t", "access_secret": "a"})
-        self.assertTrue(h.startswith("OAuth "))
-        for field in ("oauth_consumer_key=\"k\"", "oauth_token=\"t\"", "oauth_signature_method=\"HMAC-SHA1\"", "oauth_signature="):
-            self.assertIn(field, h)
-        self.assertNotIn("\"s\"", h)  # the secrets sign, they are never sent
+    def test_refresh_token_is_stored_before_posting(self):
+        calls = []
+        def fake_http(url, data=None, headers=None, method=None):
+            calls.append(url if method != "PUT" else f"PUT {url} {data.decode()}")
+            if url == X.TOKEN_URL:
+                return b'{"access_token": "A", "refresh_token": "R2"}'
+            if url == X.POST_URL:
+                self.assertEqual(headers["Authorization"], "Bearer A")
+                return b'{"data": {"id": "1"}}'
+            if method == "PUT":
+                return b"{}"
+            return b"R1"  # KV read
+        env = {"X_CLIENT_ID": "c", "X_CLIENT_SECRET": "s", "CLOUDFLARE_API_TOKEN": "t",
+               "CLOUDFLARE_ACCOUNT_ID": "a", "KV_NAMESPACE_ID": "n"}
+        old_http, old_env = X.http, dict(X.os.environ)
+        try:
+            X.http = fake_http
+            X.os.environ.update(env)
+            self.assertEqual(X.post("hello"), "1")
+        finally:
+            X.http = old_http
+            X.os.environ.clear()
+            X.os.environ.update(old_env)
+        self.assertEqual(calls[1], X.TOKEN_URL)
+        self.assertTrue(calls[2].startswith("PUT ") and calls[2].endswith(" R2"), calls)
+        self.assertEqual(calls[3], X.POST_URL)
+        self.assertIn("x%2Frefresh-token", calls[0])
 
+    def test_key_never_served(self):
+        # The Pages Function serves only data/*.json and the two feeds.
+        fn = (Path(__file__).resolve().parent.parent / "functions" / "[[path]].js").read_text("utf-8")
+        self.assertIn(r"/^(data\/[a-z0-9-]+\.json|feed\.xml|feed-incidents\.xml)$/", fn)
+        self.assertFalse(X.KV_KEY.startswith("data/") or X.KV_KEY.endswith(".xml"))
 
 if __name__ == "__main__":
     unittest.main()
