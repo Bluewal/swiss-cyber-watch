@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-19T11:38:33Z</updated>
+  <updated>2026-12-19T12:23:33Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:88eeb3a255885f49</id>
+    <title>Rolex alerte ses clients contre de possibles tentatives d'hameçonnage</title>
+    <link rel="alternate" href="https://www.blick.ch/fr/suisse/cyberattaque-une-fuite-de-donnees-frappe-rolex/x8cw1sf"/>
+    <published>2026-12-19T12:23:33Z</published>
+    <updated>2026-12-19T12:23:33Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · Blick Romandie</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:b713db85dd5836ef</id>
     <title>Rolex, dernière victime en date de la vague de cyberattaques</title>
@@ -447,14 +456,5 @@
     <updated>2026-12-14T11:40:19Z</updated>
     <category term="other"/>
     <summary>Other · Inside IT</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:1e74896ea6e4ebe9</id>
-    <title>Nidwalden revidiert sein Datenschutzgesetz</title>
-    <link rel="alternate" href="https://www.inside-it.ch/nidwalden-revidiert-sein-datenschutzgesetz-20261214"/>
-    <published>2026-12-14T10:54:32Z</published>
-    <updated>2026-12-14T10:54:32Z</updated>
-    <category term="policy"/>
-    <summary>Policy · Inside IT</summary>
   </entry>
 </feed>

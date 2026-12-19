@@ -1,5 +1,27 @@
 [
  {
+  "id": "88eeb3a255885f49",
+  "title": "Rolex alerte ses clients contre de possibles tentatives d'hameçonnage",
+  "link": "https://www.blick.ch/fr/suisse/cyberattaque-une-fuite-de-donnees-frappe-rolex/x8cw1sf",
+  "source": "blick-fr",
+  "source_name": "Blick Romandie",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-19T12:23:33Z",
+  "category": "advisory",
+  "swiss": true,
+  "ai_category": "advisory",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-19T12:47:50Z",
+  "cluster": "88eeb3a255885f49",
+  "places": [
+   "Geneva"
+  ]
+ },
+ {
   "id": "b713db85dd5836ef",
   "title": "Rolex, dernière victime en date de la vague de cyberattaques",
   "link": "https://www.20min.ch/fr/story/securite-rolex-derniere-victime-en-date-de-la-vague-de-cyberattaques-103688266",
