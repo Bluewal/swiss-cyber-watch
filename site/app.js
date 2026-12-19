@@ -528,9 +528,10 @@ function renderStatus() {
   $("p-status").textContent = stale ? "stale" : degraded ? "degraded" : "operational";
   lamp.className = "st " + (stale || degraded ? "warn" : "ok");
   $("p-sources").textContent = `${ok}/${total} up`;
-  // The sources pill opens the sources table (sourcesLink): amber when one is down, its names on hover.
+  // The sources pill opens the sources table (sourcesLink), the names of those not working on hover. Its
+  // lamp follows the status rule above: one outlet down for a while is normal, not a warning.
   const down = sources.filter((s) => !s.ok).map((s) => s.name);
-  $("p-sources-lamp").className = "st " + (down.length ? "warn" : "on");
+  $("p-sources-lamp").className = "st " + (degraded ? "warn" : "on");
   $("p-sources-link").title = down.length ? `Not working: ${down.join(", ")}. Click for the sources table.` : "All sources working. Click for the sources table.";
   $("p-updated").textContent = updatedLabel(META.generated);
   $("p-next").textContent = nextLabel(nextUpdate(META.generated));
