@@ -2,7 +2,15 @@
    All feed text goes through textContent: nothing from a feed is ever parsed as HTML. */
 "use strict";
 document.documentElement.classList.add("js");
-const C = { blue: "#5AA2FF", crit: "#F0563A", warn: "#D9A441" };
+// Chart colours come from the theme's CSS variables, read again when the reader switches theme.
+const C = {};
+function readColors() {
+  const css = getComputedStyle(document.documentElement);
+  const v = (name, fallback) => css.getPropertyValue(name).trim() || fallback;
+  Object.assign(C, { blue: v("--blue", "#5AA2FF"), crit: v("--crit", "#F0563A"), warn: v("--warn", "#D9A441"),
+                     line: v("--chart-line", "#c9d4e5"), dim: v("--chart-dim", C.dim) });
+}
+readColors();
 
 const CATS = [
   ["all", "All"], ["incident", "Incidents"], ["law", "Law enforcement"],
@@ -1155,7 +1163,7 @@ function shareBars(values, typical, odd) {
   });
   if (typical > 0) {
     const y = (H - (typical / max) * H).toFixed(1);
-    root.append(svg("line", { x1: 0, x2: W, y1: y, y2: y, stroke: C.text || "#c9d4e5", "stroke-width": 1,
+    root.append(svg("line", { x1: 0, x2: W, y1: y, y2: y, stroke: C.line, "stroke-width": 1,
       "stroke-dasharray": "3 3", "vector-effect": "non-scaling-stroke", opacity: 0.7, class: "typical" }));
   }
   return root;
@@ -1248,7 +1256,7 @@ function renderBrief() {
   tiles.push(
     // Stories: the bars are the Swiss articles per day (their sum is the "from N articles"), since a story
     // spans several days and has no single day to be counted on.
-    tile("k-sto", "dim", "stories", F.stories || 0, dayBars(byDay(swissArticles.map((i) => i.published)), "#8FA3C7", null, dim),
+    tile("k-sto", "dim", "stories", F.stories || 0, dayBars(byDay(swissArticles.map((i) => i.published)), C.dim, null, dim),
       `from ${swissArticles.length} articles, by day`, "h-daily"));
   $("brief").replaceChildren(...tiles);
 }
@@ -1415,6 +1423,8 @@ async function init() {
       renderRansomware(); renderRadar(); renderDaily(inPeriod(ITEMS)); renderIncidents(inPeriod(ITEMS));
     }, 200);
   });
+  // Theme switch (theme.js): charts are drawn with the theme's colours, so they are drawn again.
+  document.addEventListener("themechange", () => { readColors(); settle(); renderRansomware(); render(); });
 }
 
 document.addEventListener("DOMContentLoaded", init);
