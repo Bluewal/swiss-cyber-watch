@@ -25,7 +25,7 @@ function refilter(control) {
   const shift = control.getBoundingClientRect().top - before;
   if (Math.abs(shift) > 1) window.scrollBy(0, shift);
 }
-const state = { days: 30, cat: "all", swiss: true, source: "", q: "", shown: PAGE, place: null, incOpen: false, day: null,
+const state = { days: 7, cat: "all", swiss: true, source: "", q: "", shown: PAGE, place: null, incOpen: false, day: null,
                 target: null, targetAt: 0 };
 let ITEMS = [], STATS = {}, META = {}, RADAR = null;
 // The opening animations (map, bars, sparklines, counters) play once, on the first render. After that,
@@ -484,7 +484,10 @@ function placeLabels(entries, W, H) {
   const points = entries.map((e) => ({ x0: e.cx - e.size - 2, y0: e.cy - e.size - 2, x1: e.cx + e.size + 2, y1: e.cy + e.size + 2 }));
   const free = (b) => b.x0 >= 0 && b.y0 >= 0 && b.x1 <= W && b.y1 <= H
     && ![...points, ...placed].some((o) => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0);
-  for (const e of [...entries].sort((a, b) => b.stories - a.stories || a.name.localeCompare(b.name))) {
+  // Recent places first (by the day of their latest incident), then the busiest: on a full map, yesterday's
+  // incident keeps its name rather than a place with more, older ones.
+  const daysAgo = (e) => Math.floor((Date.now() - e.newest) / 86400e3);
+  for (const e of [...entries].sort((a, b) => daysAgo(a) - daysAgo(b) || b.stories - a.stories || a.name.localeCompare(b.name))) {
     const w = e.name.length * CHAR, d = e.size + 4, { cx, cy } = e;
     const spots = [
       { x: cx + d, y: cy + 5, anchor: "start", box: { x0: cx + d, y0: cy - 10, x1: cx + d + w, y1: cy + 7 } },
@@ -583,7 +586,7 @@ function renderMap(period) {
     }
     if (row.incidents) g.append(svg("circle", { cx, cy, r: size + 2, class: "ring" }));
     g.append(svg("circle", { cx, cy, r: size, class: "city" + (row.incidents ? " inc" : "") }));
-    labels.push({ g, name, cx, cy, size, stories: row.stories });
+    labels.push({ g, name, cx, cy, size, stories: row.stories, newest: row.newest });
     root.append(g);
   }
   placeLabels(labels, W, H);
@@ -1272,12 +1275,16 @@ function incidentSet() {
   return new Set(F && F.incident_stories ? F.incident_stories : []);
 }
 
-// Leak-site claims in the period, from the daily counts (the 30-day figure as the collector counts it).
+// Leak-site claims are counted over 30 days at least: they are posted in bursts, often weeks after the attack,
+// so a week says little (as on the ransomware panel). 7 and 30 days: 30; 90 days: 90.
+const claimDays = () => Math.max(30, state.days);
+
+// Leak-site claims over claimDays(), from the daily counts (the 30-day figure as the collector counts it).
 function claimsInPeriod() {
   const rw = STATS.ransomware;
   if (!rw) return null;
-  if (state.days === 30 && rw.last30 != null) return rw.last30;
-  const since = new Date(dataTime() - state.days * 86400e3).toISOString().slice(0, 10);
+  if (claimDays() === 30 && rw.last30 != null) return rw.last30;
+  const since = new Date(dataTime() - claimDays() * 86400e3).toISOString().slice(0, 10);
   return Object.entries(rw.daily90 || {}).filter(([d]) => d > since).reduce((n, [, c]) => n + c, 0);
 }
 
@@ -1349,7 +1356,7 @@ function renderBrief() {
       t.addEventListener("click", (e) => { e.preventDefault(); goTo(go, source); });
     }
     // Ransomware and web attacks keep their own history: their period is complete whatever the collection start.
-    t.querySelector(".k-win").textContent = full ? `${state.days}d` : win;
+    t.querySelector(".k-win").textContent = typeof full === "string" ? full : full ? `${state.days}d` : win;
     countUp(t.querySelector(".num"), value);
     t.querySelector(".spark").replaceChildren(bars);
     // sub: a string, or [words shown on narrow screens only, words].
@@ -1370,11 +1377,13 @@ function renderBrief() {
   if (claims != null) {
     const rw = rwData.daily90 || {};
     // The most active group, where the collector gives it for the period (30 and 90 days): a group, never a victim.
-    const top = state.days === 30 ? rwData.top_group_30d : state.days === 90 ? (rwData.top_groups_90d || [])[0] : null;
-    // Claims are known for 90 days whatever the collection start: ransomware.live keeps them.
-    const sinceDay = new Date(since).toISOString().slice(0, 10);
-    tiles.push(tile("k-rw", "warn", "ransomware", claims, dayBars(days.map((d) => (d.day > sinceDay ? rw[d.day] || 0 : 0)), C.warn),
-      top ? `claims · top: ${top.name} (${top.count})` : "leak-site claims, not confirmed", "h-rw", null, true));
+    const n = claimDays(), top = n === 30 ? rwData.top_group_30d : (rwData.top_groups_90d || [])[0];
+    // Claims are known for 90 days whatever the collection start: ransomware.live keeps them. Its days are
+    // calendar dates (UTC); one bar per day over claimDays(), so the bars add up to the figure.
+    const rwKeys = [];
+    for (let k = n - 1; k >= 0; k--) rwKeys.push(new Date(dataTime() - k * 86400e3).toISOString().slice(0, 10));
+    tiles.push(tile("k-rw", "warn", "ransomware", claims, dayBars(rwKeys.map((d) => rw[d] || 0), C.warn),
+      top ? `claims · top: ${top.name} (${top.count})` : "leak-site claims, not confirmed", "h-rw", null, `${n}d`));
   }
   // Web attacks (Cloudflare Radar): Switzerland's median rank among targeted countries over the period, and
   // its daily share; a day over twice the 90-day median is unusual, in red (same rule as the Radar panel).
