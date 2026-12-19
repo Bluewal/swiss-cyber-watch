@@ -40,7 +40,27 @@
   "ai_swiss": "yes",
   "ai_place": "",
   "first_seen": "2026-12-19T15:47:51Z",
-  "cluster": "f4c7f9d3a0e89717",
+  "cluster": "b443bc1941266b4f",
+  "places": []
+ },
+ {
+  "id": "b443bc1941266b4f",
+  "title": "Sonne, Schnee und Cybercrime",
+  "link": "https://www.blick.ch/schweiz/bern/buchungsplattform-von-feratel-gehackt-touristiker-im-cyber-stress/7j4ly2t",
+  "source": "blick-de",
+  "source_name": "Blick",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-19T15:32:15Z",
+  "category": "other",
+  "swiss": true,
+  "ai_category": "other",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-19T16:47:51Z",
+  "cluster": "b443bc1941266b4f",
   "places": []
  },
  {
