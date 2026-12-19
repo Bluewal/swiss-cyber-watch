@@ -728,6 +728,14 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 :root[data-theme="light"] .inc-row.recent.update .dot { --lamp: var(--warn); background: var(--vivid-warn); box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--vivid-warn) 22%, transparent), 0 0 8px color-mix(in srgb, var(--vivid-warn) 60%, transparent); }
 :root[data-theme="light"] body { background-image: radial-gradient(900px 420px at 18% -8%, color-mix(in srgb, var(--vivid-blue) 10%, transparent), transparent 70%),
   radial-gradient(700px 380px at 90% 0%, color-mix(in srgb, var(--vivid-warn) 7%, transparent), transparent 70%); background-repeat: no-repeat; }
+/* Light theme, map: an older place fades by its colour, towards the panel's white, not by transparency
+   (on white, a transparent point let the grey grid show through it and its name). --fade comes from
+   app.js: 100 % in the last 24 hours, down to 35 %. Hovered or picked, a place is at full strength. */
+:root[data-theme="light"] .map .city-g { opacity: 1 !important; }
+:root[data-theme="light"] .map .city-g circle.city { fill: color-mix(in srgb, var(--blue) var(--fade, 100%), var(--bg-panel)); }
+:root[data-theme="light"] .map .city-g circle.city.inc { fill: color-mix(in srgb, var(--vivid-crit) var(--fade, 100%), var(--bg-panel)); }
+:root[data-theme="light"] .map .city-g text { fill: color-mix(in srgb, var(--fg) var(--fade, 100%), var(--bg-panel)); }
+:root[data-theme="light"] .map .city-g:is(:hover, :focus-visible, .active) { --fade: 100%; }
 :root[data-theme="light"] .map text { paint-order: stroke; stroke: var(--bg-elevated); stroke-width: 4px; stroke-linejoin: round; }
 /* Phones: the switch needs room in the top bar. The title right below already names the site,
    so the brand keeps its dot and its text is kept for screen readers only. */

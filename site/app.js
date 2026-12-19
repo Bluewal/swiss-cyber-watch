@@ -534,7 +534,10 @@ function renderMap(period) {
     // share of 30 or 90 days left every point bright.
     const horizon = Math.min(state.days, 14);
     const age = Math.max(0, (Date.now() - row.newest) / 86400e3 - 1) / Math.max(1, horizon - 1);
-    g.style.opacity = (1 - 0.65 * Math.min(1, age)).toFixed(2);
+    const strength = (1 - 0.65 * Math.min(1, age)).toFixed(2);
+    g.style.opacity = strength;
+    // The light theme fades the colours instead (style.css): a transparent point let the grey grid show through.
+    g.style.setProperty("--fade", `${Math.round(strength * 100)}%`);
     // A new incident brought by a live update: one ripple, once.
     if (ARRIVED.has(name)) g.append(svg("circle", { cx, cy, r: size + 2, class: "arrive" }));
     if (row.fresh) {
