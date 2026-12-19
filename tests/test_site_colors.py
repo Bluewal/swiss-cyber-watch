@@ -25,10 +25,7 @@ class ColoursComeFromTheTheme(unittest.TestCase):
 
     def test_charts(self):
         text = (SITE / "app.js").read_text("utf-8")
-        start = text.index("function readColors()")
-        end = text.index("readColors();", start)
-        outside = text[:start] + text[end:]
-        found = [m.group(0) for m in re.finditer(r"[\"']#[0-9A-Fa-f]{3,8}[\"']|rgba?\(", outside)]
+        found = [m.group(0) for m in re.finditer(r"[\"']#[0-9A-Fa-f]{3,8}[\"']|rgba?\(", text)]
         self.assertEqual(found, [], "colour written straight into app.js: read it from the theme (C.*)")
 
     def test_every_page_has_the_switch(self):

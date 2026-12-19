@@ -439,30 +439,12 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
 .incidents .inc-place { display: inline-flex; width: auto; gap: 6px; margin: 0 0 10px; }
 .incidents .inc-follow { color: var(--fg-dim); font-size: 12px; margin: 0 0 8px; }
 @media (max-width: 600px) { .tagline { display: none; } }
-/* Key figures: one sentence; each figure leads to its panel. */
-.brief { font-size: 17px; line-height: 1.5; color: var(--fg); margin: 6px 0 14px; padding: 14px 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-elevated); }
-.brief a { color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
-.brief a:hover, .brief a:focus-visible { border-bottom-style: solid; }
-.brief a b { font-weight: 600; }
-.brief .b-when { color: var(--fg-dim); }
-.brief .b-inc { color: var(--crit); }
-.brief .b-rw { color: var(--warn); }
-.brief .b-off { color: var(--blue); }
 /* Incidents first, the map beside them. */
 .grid.board { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 /* The place list under the map: on a phone only (the points are small to tap there); on a wide screen the
    points and their card do the same. */
 @media (min-width: 961px) { .grid.board .places { display: none; } }
 @media (max-width: 960px) { .grid.board { grid-template-columns: 1fr; } }
-/* On a phone: three figures side by side, the period above them. */
-@media (max-width: 600px) {
-  .brief { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 8px; padding: 12px 14px; font-size: 14px; }
-  .brief .b-when { grid-column: 1 / -1; font-size: 12px; }
-  .brief .sep, .brief .ctx { display: none; }
-  .brief a { display: flex; flex-direction: column; border-bottom: 0; }
-  .brief a b { font-size: 30px; line-height: 1.1; }
-  .brief a .w { font-size: 11.5px; line-height: 1.3; color: var(--fg-dim); }
-}
 
 /* Web attacks: a line (the share moves little; bars made a flat wall). */
 .chart rect.odd-band { fill: var(--crit); opacity: .08; }
@@ -481,14 +463,6 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
 .panel h2 { margin-bottom: 14px; }
 .panel-foot { color: var(--fg-dim); font-size: 11.5px; margin: 14px 0 0; opacity: .8; }
 .panel-foot .ping-inline { margin-right: 4px; }
-/* Key figures: three large numbers on every screen, the period first. */
-.brief { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 34px; padding: 18px 26px; margin: 10px 0 8px; font-size: 14px; }
-.brief .sep, .brief .ctx { display: none; }
-.brief .b-when { font-size: 12px; text-transform: lowercase; margin-right: 6px; }
-.brief a { display: inline-flex; align-items: baseline; gap: 8px; border-bottom: 0; }
-.brief a b { font-family: var(--display); font-size: 32px; line-height: 1; letter-spacing: -.02em; }
-.brief a .w { color: var(--fg-dim); font-size: 13px; }
-.brief a:hover .w { color: var(--fg); text-decoration: underline; }
 .coverage-note { font-size: 11px; margin: 0 0 18px 2px; opacity: .75; }
 /* Incident log: headlines in a reading font, more space between stories. */
 .inc-day { padding: 14px 0 8px; font-size: 11px; letter-spacing: .04em; }
@@ -497,17 +471,7 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
 .inc-row .m { font-size: 11.5px; margin-top: 0; }
 .inc-row .dot { margin-top: 7px; }
 .feed .title { font-family: var(--read); font-size: 15px; letter-spacing: 0; }
-/* Below 1000 px the three figures do not fit on one line beside the period: period on top, then three columns. */
-@media (max-width: 1000px) {
-  .brief { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 16px; }
-  .brief .b-when { grid-column: 1 / -1; }
-}
 @media (max-width: 600px) {
-  .brief { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 8px; padding: 14px 16px; }
-  .brief .b-when { grid-column: 1 / -1; }
-  .brief a { flex-direction: column; gap: 2px; }
-  .brief a b { font-size: 30px; }
-  .brief a .w { font-size: 11.5px; line-height: 1.3; }
   .panel { padding: 20px 18px; }
   .inc-row .t { font-size: 16px; }
 }
@@ -573,6 +537,13 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) { .glow > summary, .feed li.glow, .glow .new-pill, .inc-new .st { animation: none; } }
 .visit-pref .more { display: inline-block; margin: 0 10px 0 0; }
 .visit-pref .muted { color: var(--fg-dim); font-size: 12.5px; }
+.theme-pref { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.theme-pref .muted { color: var(--fg-dim); font-size: 12.5px; }
+.seg { display: inline-flex; border: 1px solid var(--border-bright); border-radius: 8px; padding: 2px; background: var(--tint); }
+.seg button { font: inherit; font-size: 12.5px; color: var(--fg-dim); background: none; border: 0; border-radius: 6px; padding: 4px 11px; cursor: pointer;
+  transition: color .2s, background-color .2s; }
+.seg button:hover { color: var(--fg-strong); }
+.seg button.active { color: var(--fg-strong); background: color-mix(in srgb, var(--blue) 22%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 45%, transparent); }
 
 /* Incident meta: pieces kept whole; a known story's new articles in the accent, beside its sources. */
 .inc-row .m .seg { white-space: nowrap; }
@@ -660,17 +631,25 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 :root[data-theme="light"] .cursor { background: var(--fg-strong); }
 :root[data-theme="light"] ::selection { color: var(--fg-strong); }
 
-/* Colours ease across on a switch (not on load). */
-.theming, .theming *, .theming *::before, .theming *::after {
-  transition: background-color .35s ease, color .35s ease, border-color .35s ease, fill .35s ease, stroke .35s ease !important;
+/* Theme switch: the browser takes a picture of the page before and after, and the new theme opens as
+   a circle from the switch (theme.js sets the centre and radius). The knob has its own name, so it
+   slides across on its own instead of being uncovered. Nothing else is animated: smooth on any phone. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: theme-reveal .65s cubic-bezier(.45, 0, .2, 1); }
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--vt-x, 100%) var(--vt-y, 0)); }
+  to { clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 100%) var(--vt-y, 0)); }
 }
+.theme-switch .knob { view-transition-name: theme-knob; }
+::view-transition-group(theme-knob) { animation-duration: .5s; animation-timing-function: cubic-bezier(.3, 1.35, .45, 1); z-index: 2; }
+::view-transition-old(theme-knob), ::view-transition-new(theme-knob) { animation-duration: .35s; }
 
 /* Theme switch: a small track, the knob slides and turns from a moon into a sun. */
 .theme-switch { position: relative; width: 46px; height: 24px; flex: none; border: 1px solid var(--border-bright); border-radius: 999px;
   background: var(--tint); padding: 0; cursor: pointer; color: var(--fg-dim); }
 .theme-switch:hover { color: var(--fg-strong); border-color: var(--blue); }
 .theme-switch .knob { position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: var(--bg-panel);
-  border: 1px solid var(--border-bright); display: grid; place-items: center; transition: transform .45s cubic-bezier(.65, -0.3, .3, 1.35); }
+  border: 1px solid var(--border-bright); display: grid; place-items: center; transition: transform .45s cubic-bezier(.3, 1.35, .45, 1); will-change: transform; }
 .theme-switch svg { width: 12px; height: 12px; overflow: visible; transition: transform .55s cubic-bezier(.65, -0.3, .3, 1.35); }
 .theme-switch .core { fill: currentColor; transform-box: fill-box; transform-origin: center; transition: transform .45s ease; }
 .theme-switch .bite { transition: transform .45s ease; }
@@ -685,6 +664,29 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
   .theme-switch .knob, .theme-switch svg, .theme-switch .rays, .theme-switch .core, .theme-switch .bite { transition: none; }
 }
 @media (max-width: 600px) { .topnav { gap: 14px; } }
+/* Light theme: a blurred glow vanishes on white, so lamps get a crisp halo, and the ones that pulse
+   send out a ring instead of fading. --lamp is each lamp's own colour. */
+:root[data-theme="light"] .dot { --lamp: var(--ok); }
+:root[data-theme="light"] .svc .st.ok { --lamp: var(--ok); }
+:root[data-theme="light"] .svc .st.on, :root[data-theme="light"] .lamp-inline.on, :root[data-theme="light"] .inc-new .st { --lamp: var(--blue); }
+:root[data-theme="light"] .svc .st.warn, :root[data-theme="light"] .inc-row.recent.update .dot { --lamp: var(--warn); }
+:root[data-theme="light"] .lamp-inline.crit, :root[data-theme="light"] .inc-row.recent .dot { --lamp: var(--crit); }
+:root[data-theme="light"] :is(.dot, .svc .st.ok, .svc .st.on, .svc .st.warn, .lamp-inline.crit, .lamp-inline.on, .inc-new .st) {
+  box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--lamp) 20%, transparent); }
+:root[data-theme="light"] :is(.dot, .inc-new .st) { animation: halo 2.4s ease-out infinite; }
+:root[data-theme="light"] .inc-row .dot { box-shadow: none; animation: none; }
+:root[data-theme="light"] .inc-row.recent .dot { box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--lamp) 20%, transparent); animation: halo 2.4s ease-out infinite; }
+:root[data-theme="light"] .js .statusbar.boot .svc.now .st { animation: halo 2.4s ease-out .8s infinite; }
+@keyframes halo {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--lamp) 55%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--lamp) 0%, transparent); }
+}
+:root[data-theme="light"] .map .city { stroke: color-mix(in srgb, var(--blue) 22%, transparent); stroke-width: 3px; paint-order: stroke; }
+:root[data-theme="light"] .map .city.inc { stroke: color-mix(in srgb, var(--crit) 22%, transparent); }
+:root[data-theme="light"] .map .ping { stroke-width: 2; }
+:root[data-theme="light"] .map .arrive { stroke-width: 2.6; }
+:root[data-theme="light"] .ping-inline::after { border-width: 2px; }
+@media (prefers-reduced-motion: reduce) { :root[data-theme="light"] :is(.dot, .inc-new .st, .inc-row.recent .dot) { animation: none; } }
 :root[data-theme="light"] .map text { paint-order: stroke; stroke: var(--bg-elevated); stroke-width: 4px; stroke-linejoin: round; }
 /* Phones: the switch needs room in the top bar. The title right below already names the site,
    so the brand keeps its dot and its text is kept for screen readers only. */

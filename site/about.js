@@ -20,3 +20,17 @@
   });
   show();
 })();
+
+// About page: appearance. Dark is the default; light, or follow the device (theme.js does the work).
+(() => {
+  const group = document.querySelector(".theme-pref .seg");
+  if (!group || !window.SCWTheme) return;
+  const show = () => group.querySelectorAll("button").forEach((b) => {
+    const on = b.dataset.mode === window.SCWTheme.mode();
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-checked", String(on));
+  });
+  group.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { window.SCWTheme.choose(b.dataset.mode, b); show(); }));
+  document.addEventListener("themechange", show);
+  show();
+})();
