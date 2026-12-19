@@ -6,7 +6,7 @@
 <title>About · Swiss Cyber Watch</title>
 <meta name="description" content="How Swiss Cyber Watch collects, groups and labels Swiss cyber news, what it does not do, and how to report an error.">
 <meta name="referrer" content="no-referrer">
-<meta name="color-scheme" content="dark light">
+<meta name="color-scheme" content="dark">
 <meta property="og:title" content="About · Swiss Cyber Watch">
 <meta property="og:description" content="Method, limits and corrections policy of Swiss Cyber Watch.">
 <meta property="og:image" content="https://swisscyberwat.ch/og.png">
@@ -16,13 +16,12 @@
 <meta name="theme-color" content="#0A0E17">
 <meta name="apple-mobile-web-app-title" content="Cyber Watch CH">
 <link rel="stylesheet" href="style.css">
-<script src="theme.js"></script>
 </head>
 <body>
 <header class="top">
   <div class="wrap topbar">
     <a class="brand" href="./"><span class="dot" aria-hidden="true"></span><span class="brand-text">swiss-cyber-watch</span></a>
-    <div class="topnav"><nav class="periods" aria-label="Pages"><a class="navlink" href="./">dashboard</a><a class="navlink active" href="about.html" aria-current="page">about</a></nav><button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="Light theme"><span class="knob"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><defs><mask id="moon-bite"><rect width="12" height="12" fill="#fff"/><circle class="bite" cx="9.6" cy="2.6" r="4.1" fill="#000"/></mask></defs><g class="rays"><line x1="10.30" y1="6.00" x2="11.90" y2="6.00"/><line x1="9.04" y1="9.04" x2="10.17" y2="10.17"/><line x1="6.00" y1="10.30" x2="6.00" y2="11.90"/><line x1="2.96" y1="9.04" x2="1.83" y2="10.17"/><line x1="1.70" y1="6.00" x2="0.10" y2="6.00"/><line x1="2.96" y1="2.96" x2="1.83" y2="1.83"/><line x1="6.00" y1="1.70" x2="6.00" y2="0.10"/><line x1="9.04" y1="2.96" x2="10.17" y2="1.83"/></g><circle class="core" cx="6" cy="6" r="5" mask="url(#moon-bite)"/></svg></span></button></div>
+    <div class="topnav"><nav class="periods" aria-label="Pages"><a class="navlink" href="./">dashboard</a><a class="navlink active" href="about.html" aria-current="page">about</a></nav></div>
   </div>
 </header>
 
@@ -75,12 +74,8 @@
 
   <section class="panel" id="privacy">
     <h2>Privacy</h2>
-    <p>No cookies, no analytics, no tracking, no third-party scripts, fonts or images. A few small things are kept in your browser, and none ever leaves it: a session flag, so the opening animation plays once per visit (gone when you close the tab), the time of your previous visit, so the dashboard can mark what is new since then, and your theme, if you pick one. The site learns nothing from any of them. It is hosted on Cloudflare Pages, which keeps standard server logs. Links to articles are opened without sending a referrer.</p>
+    <p>No cookies, no analytics, no tracking, no third-party scripts, fonts or images. A few small things are kept in your browser, and none ever leaves it: a session flag, so the opening animation plays once per visit (gone when you close the tab), the time of your previous visit, so the dashboard can mark what is new since then. The site learns nothing from any of them. It is hosted on Cloudflare Pages, which keeps standard server logs. Links to articles are opened without sending a referrer.</p>
     <p class="visit-pref"><button type="button" id="visit-toggle" class="more" hidden></button> <span id="visit-state" class="muted"></span></p>
-    <p class="theme-pref"><span class="muted">Appearance</span>
-      <span class="seg-ctl" role="group" aria-label="Appearance">
-        <button type="button" data-mode="dark">dark</button><button type="button" data-mode="light">light</button><button type="button" data-mode="system">follow device</button>
-      </span> <span id="device-state" class="muted"></span></p>
     <h2 class="h2-spaced">Credits</h2>
     <p>Titles and articles belong to their publishers. Ransomware figures — Source: <a href="https://ransomware.live/" rel="noopener noreferrer">Ransomware.live</a>. Web attack shares — Source: <a href="https://radar.cloudflare.com/" rel="noopener noreferrer">Cloudflare Radar</a> (CC BY-NC 4.0). Swiss municipalities — Source: swisstopo (swissBOUNDARIES3D). Fonts: JetBrains Mono and Space Mono (SIL Open Font License 1.1). Code under the MIT licence.</p>
   </section>

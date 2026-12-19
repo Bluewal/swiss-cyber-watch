@@ -2,8 +2,8 @@
    All feed text goes through textContent: nothing from a feed is ever parsed as HTML. */
 "use strict";
 document.documentElement.classList.add("js");
-// Chart colours are the theme's CSS variables themselves, so a theme switch recolours the charts with
-// no redrawing (svg() sets them as style properties: an SVG attribute cannot hold var()).
+// Chart colours are the palette's CSS variables themselves, so every colour lives in style.css
+// (svg() sets them as style properties: an SVG attribute cannot hold var()).
 const C = { blue: "var(--blue)", crit: "var(--crit)", warn: "var(--warn)", line: "var(--chart-line)", dim: "var(--chart-dim)" };
 
 const CATS = [
@@ -1621,8 +1621,9 @@ async function init() {
       renderRansomware(); renderRadar(); renderDaily(inPeriod(ITEMS)); renderIncidents(inPeriod(ITEMS));
     }, 200);
   });
-  // Theme switch (theme.js): charts are drawn with the theme's colours, so they are drawn again.
-  // Theme switch (theme.js): the charts follow by themselves (their colours are CSS variables).
 }
+
+// The light theme was removed on 19.12.2026: forget a choice a reader had kept (nothing else used it).
+try { localStorage.removeItem("scw-theme"); } catch (e) { /* storage off */ }
 
 document.addEventListener("DOMContentLoaded", init);
