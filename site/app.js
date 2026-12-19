@@ -21,7 +21,8 @@ const TAG_LABEL = { incident: "Incident", law: "Law", advisory: "Advisory", poli
 const PAGE = window.matchMedia("(max-width: 600px)").matches ? 10 : 20;
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const state = { days: 30, cat: "all", swiss: true, source: "", q: "", shown: PAGE, place: null, incOpen: false, day: null };
+const state = { days: 30, cat: "all", swiss: true, source: "", q: "", shown: PAGE, place: null, incOpen: false, day: null,
+                target: null, targetAt: 0 };
 let ITEMS = [], STATS = {}, META = {}, RADAR = null;
 // The opening animations (map, bars, sparklines, counters) play once, on the first render. After that,
 // a period switch, a filter or a resize updates the page calmly instead of replaying them.
@@ -322,6 +323,96 @@ function placeFromHash() {
   if (!m) return null;
   const hit = PLACES.find(([name]) => placeSlug(name) === m[1]);
   return hit ? hit[0] : null;
+}
+
+/* Link to one incident: #incident-<organisation>-<id>. The id is the start of one of its articles' ids,
+   so a link keeps working when the story gains articles or is regrouped; the name is only for reading. */
+const TARGET_MS = 3200;
+const idSlug = (text) => String(text || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+  .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40).replace(/-+$/, "");
+const storyOrg = (c) => [c.latest, ...c.items].map((i) => i.ai_target).find(Boolean);
+
+function incidentHash(c) {
+  const org = idSlug(storyOrg(c));
+  return `#incident-${org ? org + "-" : ""}${c.items[0].id.slice(0, 8)}`;
+}
+
+function incidentFromHash() {
+  const m = /^#incident-(?:[a-z0-9-]*-)?([0-9a-f]{8})$/.exec(location.hash || "");
+  return m ? m[1] : null;
+}
+
+// A short message at the bottom of the screen, in the console's style; gone after a few seconds.
+function toast(text) {
+  document.querySelectorAll(".toast").forEach((t) => t.remove());
+  const t = el("div", { class: "toast", role: "status" }, el("span", { class: "p", text: ">" }), " ", text);
+  document.body.append(t);
+  setTimeout(() => t.classList.add("out"), 4200);
+  setTimeout(() => t.remove(), 4800);
+}
+
+// Opened from a link: the incident's period is chosen, the list opened at it, the story opened and
+// locked on (style.css, .inc-row.target), and its places answer on the map.
+function focusIncident(id8, scroll = true) {
+  const item = ITEMS.find((i) => i.id.startsWith(id8));
+  if (!item) { toast("this incident is no longer on the site: articles are kept 120 days"); return; }
+  const newest = Math.max(...ITEMS.filter((i) => i.cluster === item.cluster).map((i) => Date.parse(i.published)));
+  const age = (dataTime() - newest) / 86400e3;
+  if (age > state.days) {
+    const days = [7, 30, 90].find((d) => d >= age);
+    if (!days) { toast("this incident is older than 90 days, the longest period shown"); return; }
+    state.days = days;
+  }
+  state.place = null;
+  state.target = id8;
+  state.targetAt = Date.now();
+  render();
+  let row = document.querySelector(`.inc-row[data-ids~="${id8}"]`);
+  if (!row) { state.incOpen = true; renderIncidents(inPeriod(ITEMS)); row = document.querySelector(`.inc-row[data-ids~="${id8}"]`); }
+  if (!row) { toast("this story is not listed as a Swiss incident any more"); state.target = null; return; }
+  // A short story is centred; a long one (many articles) starts at its title, below the top bar.
+  if (scroll) row.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: row.offsetHeight > innerHeight * 0.55 ? "start" : "center" });
+  // Its places answer on the map with the same ripple as a new incident.
+  const places = new Set(ITEMS.filter((i) => i.cluster === item.cluster).flatMap((i) => i.places || []));
+  document.querySelectorAll(".map .city-g").forEach((g) => {
+    if (!places.has(g.dataset.place)) return;
+    const dot = g.querySelector("circle.city");
+    const ring = svg("circle", { cx: dot.getAttribute("cx"), cy: dot.getAttribute("cy"), r: Number(dot.getAttribute("r")) + 2, class: "arrive" });
+    g.append(ring);
+    setTimeout(() => ring.remove(), 4600);
+  });
+}
+
+// Shares the link: the phone's share sheet where there is one, else the clipboard. The address bar
+// shows the link too, so it can always be copied from there.
+async function shareIncident(c, button) {
+  const url = location.origin + location.pathname + incidentHash(c);
+  try { history.replaceState(null, "", incidentHash(c)); } catch (e) { /* sandboxed frames */ }
+  const org = storyOrg(c);
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+    try { await navigator.share({ title: org ? `${org}: ${c.latest.title}` : c.latest.title, url }); } catch (e) { /* closed */ }
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    button.classList.remove("done"); void button.offsetWidth; button.classList.add("done");
+    button.querySelector(".share-t").textContent = "link copied";
+    clearTimeout(button._t);
+    button._t = setTimeout(() => { button.classList.remove("done"); button.querySelector(".share-t").textContent = "copy link"; }, 2200);
+  } catch (e) {
+    toast("copy the link from the address bar");
+  }
+}
+
+function shareButton(c) {
+  const icon = svg("svg", { viewBox: "0 0 24 24", class: "share-ic", "aria-hidden": "true" });
+  icon.append(svg("path", { class: "chain", d: "M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" }),
+              svg("path", { class: "chain", d: "M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" }),
+              svg("path", { class: "check", d: "M5 12.5l4.5 4.5L19 7.5" }));
+  const b = el("button", { type: "button", class: "share", title: "Link to this incident, with all its sources" },
+    icon, el("span", { class: "share-t", text: "copy link" }));
+  b.addEventListener("click", (e) => { e.preventDefault(); shareIncident(c, b); });
+  return b;
 }
 
 function inside(x, y, poly) {
@@ -631,7 +722,8 @@ function incidentLine(c, started) {
   // The organisation hit, as written in a headline of the story (collector: ai_target), in bold first:
   // who was hit, readable whatever the headline's language.
   const org = [c.latest, ...c.items].map((i) => i.ai_target).find(Boolean);
-  const row = el("details", { class: "inc-row" + (recent ? " recent" : "") + (since ? " update" : "") + (fresh ? " fresh" : "") },
+  const row = el("details", { class: "inc-row" + (recent ? " recent" : "") + (since ? " update" : "") + (fresh ? " fresh" : ""),
+                              "data-ids": c.items.map((i) => i.id.slice(0, 8)).join(" ") },
     el("summary", {},
       el("span", { class: "dot", "aria-hidden": "true" }),
       // The fact only (first reported on an earlier day), not a claim that the new article brings news.
@@ -648,7 +740,15 @@ function incidentLine(c, started) {
   if (c.items.some((i) => i.ai_group && c.items.some((o) => o.id === i.ai_group))) {
     ul.append(el("li", { class: "info", text: "grouped by the AI model, from the titles" }));
   }
+  ul.append(el("li", { class: "share-li" }, shareButton(c)));
   row.append(ul);
+  // The incident a link pointed to: kept open, and locked on for a moment (resumed, not replayed, when
+  // the list is drawn again).
+  if (state.target && c.items.some((i) => i.id.startsWith(state.target))) {
+    row.open = true;
+    const elapsed = Date.now() - state.targetAt;
+    if (elapsed < TARGET_MS) { row.classList.add("target"); row.style.setProperty("--target-delay", `${-elapsed}ms`); }
+  }
   return row;
 }
 
@@ -1399,7 +1499,10 @@ async function init() {
   ]);
   setPlaces(placesData);
   state.place = placeFromHash();
-  window.addEventListener("hashchange", () => selectPlace(placeFromHash(), true));
+  window.addEventListener("hashchange", () => {
+    const id8 = incidentFromHash();
+    if (id8) focusIncident(id8); else selectPlace(placeFromHash(), true);
+  });
   if (!Array.isArray(ITEMS)) ITEMS = [];
   renderStatus();
   renderSources();
@@ -1412,6 +1515,9 @@ async function init() {
   watchForUpdates();
   // The incident list is fitted to the map's height: measured again once the web fonts are in.
   if (document.fonts) document.fonts.ready.then(() => renderIncidents(inPeriod(ITEMS)));
+  // A link to one incident: opened once the list has its final layout (fonts in).
+  const linked = incidentFromHash();
+  if (linked) (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => focusIncident(linked));
   // Redraw charts only when the width really changes (mobile browsers fire resize while scrolling).
   let resize, lastWidth = window.innerWidth;
   window.addEventListener("resize", () => {
