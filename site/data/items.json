@@ -16,14 +16,15 @@
   "ai_model": "deepseek-v4.1-flash-1214",
   "ai_rev": "2026-12-18",
   "ai_swiss": "yes",
-  "ai_place": "",
-  "ai_target": "",
-  "ai_same": "",
+  "ai_place": "Valais",
+  "ai_target": "FMEP",
+  "ai_same": "abee10c6c94d2bd8",
   "first_seen": "2026-12-20T14:47:49Z",
-  "cluster": "d58f2a6e2e5a2b2b",
+  "cluster": "abee10c6c94d2bd8",
   "places": [
    "Sion"
-  ]
+  ],
+  "ai2": "2026-12-20"
  },
  {
   "id": "04d84161daa34bc2",
@@ -1210,13 +1211,14 @@
   "ai_category": "incident",
   "ai_swiss": "yes",
   "ai_place": "",
-  "ai_target": "",
-  "ai_same": "",
+  "ai_target": "Galaxus",
+  "ai_same": "e7675c513ead23bc",
   "first_seen": "2026-12-18T13:17:55Z",
   "cluster": "2709bbc9814dc983",
   "places": [
    "Zurich"
-  ]
+  ],
+  "ai2": "2026-12-20"
  },
  {
   "id": "8d4808deda74e829",
@@ -1411,14 +1413,17 @@
   "ai_seat_q": 1,
   "ai_category": "incident",
   "ai_swiss": "yes",
-  "ai_place": "",
-  "ai_target": "",
-  "ai_same": "",
+  "ai_place": "Zurich",
+  "ai_target": "Aleno",
+  "ai_same": "b48e3ba219ee9b73",
   "first_seen": "2026-12-17T20:47:50Z",
   "cluster": "1b40abcdce9832c5",
-  "places": [],
+  "places": [
+   "Zurich"
+  ],
   "same_as": "https://www.20min.ch/story/cyberangriff-achtung-betrugsfalle-gastro-reservationssystem-gehackt-103686923",
-  "corrected": true
+  "corrected": true,
+  "ai2": "2026-12-20"
  },
  {
   "id": "2709bbc9814dc983",
@@ -1848,7 +1853,10 @@
   "cluster": "1b40abcdce9832c5",
   "places": [],
   "same_as": "https://www.20min.ch/story/cyberangriff-achtung-betrugsfalle-gastro-reservationssystem-gehackt-103686923",
-  "corrected": true
+  "corrected": true,
+  "ai2": "2026-12-20",
+  "ai_target": "Aleno",
+  "ai_same": "b48e3ba219ee9b73"
  },
  {
   "id": "1b40abcdce9832c5",
@@ -1907,12 +1915,17 @@
   "swiss": true,
   "ai_category": "advisory",
   "ai_swiss": "unsure",
-  "ai_place": "",
+  "ai_place": "Zurich",
   "first_seen": "2026-12-17T07:18:09Z",
   "cluster": "00e67c4e5efc4c12",
-  "places": [],
+  "places": [
+   "Zurich"
+  ],
   "corrected": true,
-  "same_as": "https://www.20min.ch/story/scam-versuche-hacking-welle-trifft-tausende-hotels-das-musst-du-jetzt-wissen-103686546"
+  "same_as": "https://www.20min.ch/story/scam-versuche-hacking-welle-trifft-tausende-hotels-das-musst-du-jetzt-wissen-103686546",
+  "ai2": "2026-12-20",
+  "ai_target": "Dolder Grand",
+  "ai_same": "00e67c4e5efc4c12"
  },
  {
   "id": "8de68ba7b245f461",
@@ -2537,13 +2550,14 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-15T16:17:15Z",
-  "cluster": "b89b333e4f1f443e",
+  "cluster": "634bae013d6902b9",
   "places": [],
   "ai_category": "incident",
   "ai_group": "",
   "ai_target": "Fischerei- und Jagdverwaltung",
   "ai_seat": "",
-  "ai_seat_q": 1
+  "ai_seat_q": 1,
+  "ai2": "2026-12-20"
  },
  {
   "id": "61ab1cf4e8b4a10e",
@@ -2622,12 +2636,18 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-15T12:17:12Z",
-  "cluster": "b89b333e4f1f443e",
-  "places": [],
+  "cluster": "634bae013d6902b9",
+  "places": [
+   "St. Gallen"
+  ],
   "ai_category": "incident",
   "ai_swiss": "unsure",
   "same_as": "https://www.inside-it.ch/kantone-nehmen-nach-cyberangriff-fischerei-und-jagdverwaltung-vom-netz-20261215",
-  "corrected": true
+  "corrected": true,
+  "ai2": "2026-12-20",
+  "ai_target": "Fischerei- und Jagdverwaltung",
+  "ai_place": "St. Gallen",
+  "ai_same": "b89b333e4f1f443e"
  },
  {
   "id": "552ba42371c39142",
@@ -3219,7 +3239,8 @@
   "cluster": "c65f00274c351e21",
   "places": [],
   "ai_category": "incident",
-  "ai_target": ""
+  "ai_target": "",
+  "ai2": "2026-12-20"
  },
  {
   "id": "6e9998b0d516b7a1",
