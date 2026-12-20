@@ -583,7 +583,9 @@ class PipelineTests(unittest.TestCase):
             "Swica à son tour victime d'une cyberattaque": ["Winterthur"],
             "Berner Gemeinde von Hackern angegriffen": ["Bern"],
             "Im Zuge der Ermittlungen wurden Server beschlagnahmt": [],  # not Zug
-            "Bernese Oberland: phishing wave": [],  # exact words unless a * says otherwise
+            "Bernina Express: phishing wave": [],  # exact words unless a * says otherwise (not Bern)
+            "Bernese Oberland: phishing wave": ["Bern"],
+            "Données de fonctionnaires valaisans dérobées": ["Sion"],  # plural of valaisan*
         }
         for title, expected in cases.items():
             self.assertEqual(collect.places_in(title, patterns), expected, title)
