@@ -8,22 +8,13 @@
   <updated>2026-12-20T12:50:41Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:260422f1d47aef44</id>
-    <title>Cyberattackers steal data of Swiss canton civil servants</title>
-    <link rel="alternate" href="https://www.swissinfo.ch/eng/various/cyberattack-data-on-valais-civil-servants-stolen/92574455"/>
-    <published>2026-12-20T12:50:41Z</published>
-    <updated>2026-12-20T12:50:41Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Swissinfo</summary>
-  </entry>
-  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:abee10c6c94d2bd8</id>
     <title>Les données de fonctionnaires valaisans dérobées dans une cyberattaque</title>
     <link rel="alternate" href="https://www.blick.ch/fr/suisse/romande/valais-les-donnees-de-fonctionnaires-derobees-dans-une-cyberattaque/he87kx6"/>
     <published>2026-12-20T08:41:50Z</published>
-    <updated>2026-12-20T10:40:45Z</updated>
+    <updated>2026-12-20T12:50:41Z</updated>
     <category term="incident"/>
-    <summary>Incident · SRF News, Blick Romandie, tio.ch, LFM · 4 articles</summary>
+    <summary>Incident · Swissinfo, SRF News, Blick Romandie, tio.ch, LFM · 5 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:90cbc76e283f33e8</id>
@@ -456,5 +447,14 @@
     <updated>2026-12-14T13:27:20Z</updated>
     <category term="other"/>
     <summary>Other · 20 Minuten, SRF News · 2 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:87c5429624186df0</id>
+    <title>Schweizer Energieversorger gründen Energy Cyber Security Center</title>
+    <link rel="alternate" href="https://www.itmagazine.ch/artikel/88715/Schweizer_Energieversorger_gruenden_Energy_Cyber_Security_Center.html"/>
+    <published>2026-12-14T10:05:45Z</published>
+    <updated>2026-12-14T13:00:20Z</updated>
+    <category term="policy"/>
+    <summary>Policy · Swiss IT Magazine, Swisscybersecurity.net, Inside IT, Netzwoche · 4 articles</summary>
   </entry>
 </feed>

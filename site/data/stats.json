@@ -243,7 +243,7 @@
   {
    "day": "2026-11-09",
    "incident": 0,
-   "other": 0
+   "other": 1
   },
   {
    "day": "2026-11-10",
@@ -288,7 +288,7 @@
   {
    "day": "2026-11-18",
    "incident": 0,
-   "other": 0
+   "other": 1
   },
   {
    "day": "2026-11-19",
@@ -447,7 +447,7 @@
   },
   {
    "day": "2026-12-20",
-   "incident": 2,
+   "incident": 1,
    "other": 0
   }
  ],
@@ -686,10 +686,9 @@
  "periods": {
   "generated": "2026-12-20T13:31:29Z",
   "7": {
-   "stories": 56,
-   "incidents": 21,
+   "stories": 55,
+   "incidents": 20,
    "incident_started": {
-    "260422f1d47aef44": "2026-12-20T12:50:41Z",
     "abee10c6c94d2bd8": "2026-12-20T08:41:50Z",
     "f4c7f9d3a0e89717": "2026-12-19T15:32:15Z",
     "b713db85dd5836ef": "2026-12-19T11:38:33Z",
@@ -714,7 +713,6 @@
    },
    "official": 3,
    "incident_stories": [
-    "260422f1d47aef44",
     "abee10c6c94d2bd8",
     "f4c7f9d3a0e89717",
     "b713db85dd5836ef",
@@ -827,7 +825,7 @@
      "stories": 1,
      "incidents": 1,
      "last": "abee10c6c94d2bd8",
-     "newest": "2026-12-20T10:40:45Z"
+     "newest": "2026-12-20T12:50:41Z"
     },
     {
      "name": "Vevey",
@@ -846,10 +844,9 @@
    ]
   },
   "30": {
-   "stories": 78,
-   "incidents": 31,
+   "stories": 77,
+   "incidents": 30,
    "incident_started": {
-    "260422f1d47aef44": "2026-12-20T12:50:41Z",
     "abee10c6c94d2bd8": "2026-12-20T08:41:50Z",
     "f4c7f9d3a0e89717": "2026-12-19T15:32:15Z",
     "b713db85dd5836ef": "2026-12-19T11:38:33Z",
@@ -883,7 +880,6 @@
    },
    "official": 9,
    "incident_stories": [
-    "260422f1d47aef44",
     "abee10c6c94d2bd8",
     "f4c7f9d3a0e89717",
     "b713db85dd5836ef",
@@ -1033,7 +1029,7 @@
      "stories": 1,
      "incidents": 1,
      "last": "abee10c6c94d2bd8",
-     "newest": "2026-12-20T10:40:45Z"
+     "newest": "2026-12-20T12:50:41Z"
     },
     {
      "name": "Winterthur",
@@ -1045,10 +1041,9 @@
    ]
   },
   "90": {
-   "stories": 86,
-   "incidents": 32,
+   "stories": 87,
+   "incidents": 31,
    "incident_started": {
-    "260422f1d47aef44": "2026-12-20T12:50:41Z",
     "abee10c6c94d2bd8": "2026-12-20T08:41:50Z",
     "f4c7f9d3a0e89717": "2026-12-19T15:32:15Z",
     "b713db85dd5836ef": "2026-12-19T11:38:33Z",
@@ -1081,9 +1076,8 @@
     "7d79eb46e7c5af1c": "2026-12-09T10:19:34Z",
     "6c27ce00c86f3140": "2026-10-08T05:46:13Z"
    },
-   "official": 16,
+   "official": 18,
    "incident_stories": [
-    "260422f1d47aef44",
     "abee10c6c94d2bd8",
     "f4c7f9d3a0e89717",
     "b713db85dd5836ef",
@@ -1234,7 +1228,7 @@
      "stories": 1,
      "incidents": 1,
      "last": "abee10c6c94d2bd8",
-     "newest": "2026-12-20T10:40:45Z"
+     "newest": "2026-12-20T12:50:41Z"
     },
     {
      "name": "Winterthur",
