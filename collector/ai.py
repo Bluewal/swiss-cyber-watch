@@ -115,6 +115,20 @@ graubunden grisons grigioni jura luzern lucerne lucerna neuchatel neuenburg nidw
 schaffhausen schaffhouse sciaffusa schwyz schwytz svitto solothurn soleure soletta st. gallen st.gallen
 saint-gall san gallo thurgau thurgovie turgovia ticino tessin uri vaud waadt valais wallis vallese zug zoug
 zugo zurich zurigo""".split())
+# Words that name no specific organisation (20.12.2026: "l'État" for the Valais civil servants' data): never kept
+# as the organisation hit, like a canton's bare name. An authority with its name ("État du Valais") is kept.
+GENERIC_ORGS = frozenset("""etat staat stato state canton kanton cantone confederation bund confederazione
+commune gemeinde comune city stadt ville citta administration verwaltung amministrazione government regierung
+gouvernement governo authorities autorites behorden autorita police polizei polizia""".split())
+_ARTICLE = re.compile(r"^(?:l'|le |la |les |der |die |das |lo |il |the )", re.I)
+
+
+def generic_org(name: str | None) -> bool:
+    """True for a name that is no specific organisation: "l'État", "der Staat", "the canton"."""
+    plain = _ARTICLE.sub("", fold_name(name or "").replace("’", "'"))
+    return bool(plain) and plain in GENERIC_ORGS
+
+
 SUPPLIER_TEXT = (" An organisation whose data (or its clients' or staff's data) was stolen through a supplier or service"
                  " provider that is not named counts as the one attacked: give it (data of a staff federation stolen at an"
                  " unnamed IT provider: the federation).")
@@ -375,7 +389,7 @@ def unified(items: list[dict], name_in, poster=None, known: list[tuple[str, str]
         if category == "incident":
             if "ai_target" not in item:
                 org = written(answer.get("org"))
-                item["ai_target"] = "" if fold_name(org) in CANTONS else org
+                item["ai_target"] = "" if fold_name(org) in CANTONS or generic_org(org) else org
             same = same_index(answer.get("same"), len(known))
             item["ai_same"] = known[same][1] if same is not None else ""
         status["labelled"] += 1
@@ -414,7 +428,8 @@ def second(items: list[dict], teasers: dict[str, str], sources: dict[str, dict],
         status["error"] = "not configured"
         return status
     pending = [i for i in items if i.get("category") == "incident" and i.get("swiss") and not i.get("ai2")
-               and (not i.get("ai_target") or not (i.get("places") or i.get("ai_place") or i.get("ai_seat")))]
+               and (not i.get("ai_target") or generic_org(i.get("ai_target"))
+                    or not (i.get("places") or i.get("ai_place") or i.get("ai_seat")))]
     pending = sorted(pending, key=lambda i: i["published"], reverse=True)[:SECOND_MAX]
     if not pending:
         return status
@@ -447,7 +462,8 @@ def second(items: list[dict], teasers: dict[str, str], sources: dict[str, dict],
             item["ai2"] = SECOND_REV
             status["asked"] += 1
             org = written(answer.get("org"))
-            if org and not item.get("ai_target") and fold_name(org) not in CANTONS:
+            if org and (not item.get("ai_target") or generic_org(item["ai_target"])) \
+                    and fold_name(org) not in CANTONS and not generic_org(org):
                 item["ai_target"] = org
                 status["org"] += 1
             place = written(answer.get("place"))

@@ -498,6 +498,10 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     # Then the place the AI model read, for the headlines that name none; new ones are added to the map.
     # The second question, for the Swiss incidents left with no organisation or no place: more context (the start of
     # the article where its outlet allows it), once each. Timed runs only, like the first.
+    # A name that is no specific organisation, stored before it was refused (ai.generic_org): no organisation.
+    for item in items:
+        if ai.generic_org(item.get("ai_target")) and not item.get("corrected"):
+            item["ai_target"] = ""
     if not offline:
         second = ai.second(items, teasers, known, known_incidents(items, now), in_title, lead=lambda link: pages.lead(link, fetcher))
         print(f"[{'ok ' if not second['error'] or second['error'] == 'not configured' else 'ERR'}] ai second question: "

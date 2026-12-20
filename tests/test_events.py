@@ -281,3 +281,12 @@ class SecondQuestion(unittest.TestCase):
         self.assertEqual(status["asked"], 2)
         # Asked once: never again.
         self.assertEqual(ai.second(items, {}, {}, [], collect.in_title, poster=poster)["asked"], 0)
+
+
+class GenericNames(unittest.TestCase):
+    def test_generic(self):
+        import ai
+        for n in ("l'État", "l’État", "der Staat", "le canton", "the state", "Kanton", "Polizei"):
+            self.assertTrue(ai.generic_org(n), n)
+        for n in ("État du Valais", "Kanton Bern", "FMEP", "Stadt Biel", "Kantonspolizei Zürich"):
+            self.assertFalse(ai.generic_org(n), n)
