@@ -1,11 +1,6 @@
 {
  "daily": [
   {
-   "day": "2026-09-21",
-   "incident": 0,
-   "other": 0
-  },
-  {
    "day": "2026-09-22",
    "incident": 0,
    "other": 0
@@ -449,15 +444,20 @@
    "day": "2026-12-19",
    "incident": 1,
    "other": 1
+  },
+  {
+   "day": "2026-12-20",
+   "incident": 0,
+   "other": 0
   }
  ],
  "ransomware": {
-  "last30": 48,
-  "ytd": 143,
+  "last30": 49,
+  "ytd": 144,
   "year": 2026,
   "top_group_30d": {
    "name": "ven0m",
-   "count": 23
+   "count": 24
   },
   "weekly": [
    {
@@ -510,7 +510,7 @@
    },
    {
     "week": "2026-12-14",
-    "count": 15
+    "count": 16
    }
   ],
   "daily90": {
@@ -545,12 +545,12 @@
    "2026-12-14": 5,
    "2026-12-16": 2,
    "2026-12-17": 1,
-   "2026-12-19": 7
+   "2026-12-19": 8
   },
   "top_groups_90d": [
    {
     "name": "ven0m",
-    "count": 23
+    "count": 24
    },
    {
     "name": "thegentlemen",
@@ -587,12 +587,12 @@
     "count": 8
    },
    {
-    "name": "Retail & E-Commerce",
+    "name": "Other",
     "count": 7
    },
    {
-    "name": "Other",
-    "count": 6
+    "name": "Retail & E-Commerce",
+    "count": 7
    },
    {
     "name": "Energy & Utilities",
@@ -611,7 +611,7 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-19T23:47:51Z",
+  "generated": "2026-12-20T00:17:50Z",
   "7": {
    "stories": 53,
    "incidents": 18,
@@ -760,7 +760,7 @@
    ]
   },
   "30": {
-   "stories": 78,
+   "stories": 77,
    "incidents": 28,
    "incident_started": {
     "b713db85dd5836ef": "2026-12-19T11:38:33Z",
@@ -792,7 +792,7 @@
     "7d79eb46e7c5af1c": "2026-12-09T10:19:34Z",
     "75f29816e141dba4": "2026-12-07T14:40:29Z"
    },
-   "official": 10,
+   "official": 9,
    "incident_stories": [
     "b713db85dd5836ef",
     "1e657bd7a23353be",
