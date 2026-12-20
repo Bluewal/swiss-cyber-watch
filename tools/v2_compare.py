@@ -1,5 +1,6 @@
-"""Compare the grouping of the site (v1) with the event grouping (collector/events.py, v2) on the expected
-answers of tests/gold.json. Offline, changes nothing.
+"""Compare the former grouping (v1: stories.py, until 20.12.2026) with the event grouping (v2:
+collector/events.py, live since 20.12.2026) on the expected answers of tests/gold.json. Offline, changes
+nothing. A test of the grouping on real data: python3 tools/v2_compare.py.
 
 Both get the same AI answers (those stored with each article) and the same Swiss flags and categories, so
 the difference is the grouping alone. Each is run with the corrections by hand (as on the site) and
@@ -71,7 +72,8 @@ def run_v2(items, ambiguous, hand=True):
     if not hand:
         strip_grouping(items)
     answers = answers_from_v1(items, hand)
-    reg = ev.Registry(ambiguous=ambiguous)
+    # The aliases confirmed by hand, as the collector reads them.
+    reg = ev.Registry(load_json(ROOT / "collector" / "entities.json", {}).get("entities"), ambiguous)
     events = ev.build_events(items, answers, reg)
     return {i["id"]: set(i["events"]) or {i["cluster"]} for i in items}, events, reg
 
@@ -114,7 +116,7 @@ def main() -> int:
     items, gold, ambiguous = load()
     site = {i["id"]: {i["cluster"]} for i in items}
     results = {
-        "site (v1, as published)": score(site, gold, items),
+        "site (as published)": score(site, gold, items),
         "v1 rerun, with corrections": score(run_v1(items, ambiguous, True), gold, items),
         "v1 rerun, without grouping corrections": score(run_v1(items, ambiguous, False), gold, items),
         "v2, with corrections": score(run_v2(items, ambiguous, True)[0], gold, items),

@@ -1,11 +1,14 @@
 """Stories: articles about the same event grouped together.
 
-Order of the steps (collect.run):
+Since 20.12.2026, Swiss incidents are grouped as events, one organisation within FOLLOW_UP_DAYS
+(collector/events.py); this file groups every other article (collect.run, through events.group):
 1. assign_clusters: near-identical headlines, and shared rare names for articles the AI model gave
-   no organisation (merge, at every run).
+   no organisation.
 2. apply_groups: corrections by hand (same_as) and the former same-incident answers (ai_group).
-3. apply_follow_ups: one incident = one organisation hit; later articles on the same organisation
-   within FOLLOW_UP_DAYS join it.
+It also holds what both use (org_key, same_org, the windows), the check of the stories after every run
+(check_stories) and the list of recent incidents given to the AI model (known_incidents).
+apply_follow_ups, the former incident grouping, is kept until the new one has run a week (20.12.2026), for
+tools/v2_compare.py: remove it then, with its tests.
 """
 from __future__ import annotations
 
