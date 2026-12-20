@@ -148,7 +148,7 @@
   {
    "day": "2026-10-21",
    "incident": 0,
-   "other": 0
+   "other": 1
   },
   {
    "day": "2026-10-22",
@@ -228,7 +228,7 @@
   {
    "day": "2026-11-06",
    "incident": 0,
-   "other": 0
+   "other": 1
   },
   {
    "day": "2026-11-07",
@@ -248,7 +248,7 @@
   {
    "day": "2026-11-10",
    "incident": 0,
-   "other": 1
+   "other": 2
   },
   {
    "day": "2026-11-11",
@@ -283,7 +283,7 @@
   {
    "day": "2026-11-17",
    "incident": 0,
-   "other": 0
+   "other": 1
   },
   {
    "day": "2026-11-18",
@@ -684,7 +684,7 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-20T13:18:03Z",
+  "generated": "2026-12-20T13:31:29Z",
   "7": {
    "stories": 56,
    "incidents": 21,
@@ -1045,7 +1045,7 @@
    ]
   },
   "90": {
-   "stories": 82,
+   "stories": 86,
    "incidents": 32,
    "incident_started": {
     "260422f1d47aef44": "2026-12-20T12:50:41Z",
@@ -1081,7 +1081,7 @@
     "7d79eb46e7c5af1c": "2026-12-09T10:19:34Z",
     "6c27ce00c86f3140": "2026-10-08T05:46:13Z"
    },
-   "official": 12,
+   "official": 16,
    "incident_stories": [
     "260422f1d47aef44",
     "abee10c6c94d2bd8",
