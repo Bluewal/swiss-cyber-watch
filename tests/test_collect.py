@@ -125,12 +125,25 @@ class ClusterTests(unittest.TestCase):
         self.assertNotEqual(items[0]["cluster"], items[1]["cluster"])
         self.assertEqual(items[1]["cluster"], items[2]["cluster"], "same name, same event")
 
-    def test_srf_ticker_kicker_does_not_group(self):
-        from stories import grouping_title
-        a = {"source": "srf", "title": "Cyberangriffe und Datenlecks – Hacker erbeuten Daten von Walliser Staatsangestellten"}
-        self.assertEqual(grouping_title(a), "Hacker erbeuten Daten von Walliser Staatsangestellten")
-        b = {"source": "20min-de", "title": "Cyberattacken im Stundentakt – «Staat muss aktiver werden»"}
-        self.assertEqual(grouping_title(b), b["title"], "only the sources with a running kicker")
+    def test_running_kicker_found_from_the_data(self):
+        from stories import find_kickers, grouping_title
+        items = [{"source": "srf", "title": "Cyberangriffe und Datenlecks – Erneuter Datendiebstahl bei Galaxus"},
+                 {"source": "srf", "title": "Cyberangriffe und Datenlecks – Hacker erbeuten Daten von Walliser Staatsangestellten"},
+                 {"source": "20min-de", "title": "Cyberattacken im Stundentakt – «Staat muss aktiver werden»"},
+                 {"source": "blick", "title": "Cyber-Alarm in der Schweiz – niemand ist mehr sicher!"},
+                 {"source": "blick", "title": "Cyber-Alarm in der Schweiz – niemand ist mehr sicher!"}]
+        kickers = find_kickers(items)
+        self.assertEqual(grouping_title(items[1], kickers), "Hacker erbeuten Daten von Walliser Staatsangestellten")
+        self.assertEqual(grouping_title(items[2], kickers), items[2]["title"], "used once: not a kicker")
+        self.assertEqual(grouping_title(items[3], kickers), items[3]["title"], "the same headline twice: not a kicker")
+        self.assertEqual(grouping_title({"source": "nzz", "title": items[1]["title"]}, kickers), items[1]["title"],
+                         "a kicker belongs to its source")
+        pair = [{"id": "a", "source": "srf", "title": "Anstieg wegen KI-Agenten – Cybervorfälle bei kritischer Infrastruktur auf Rekordhoch",
+                 "published": "2026-12-17T13:24:00Z", "category": "other", "swiss": True},
+                {"id": "b", "source": "srf", "title": "Anstieg wegen KI-Agenten – Erneuter Datendiebstahl bei Galaxus-Servicepartner",
+                 "published": "2026-12-18T08:31:00Z", "category": "incident", "swiss": True}]
+        collect.assign_clusters(pair)
+        self.assertNotEqual(pair[0]["cluster"], pair[1]["cluster"], "the shared kicker no longer ties them (18.12.2026)")
 
     def test_two_organisations_are_two_stories(self):
         # Seen 17.12.2026: "Le Zoo de Zurich victime à son tour d'une cyberattaque" joined the Swica story
@@ -167,10 +180,11 @@ class ClusterTests(unittest.TestCase):
     def test_separate_keeps_an_article_out_of_every_grouping(self):
         # Seen 18.12.2026: the SRF kicker "Anstieg wegen KI-Agenten –" tied a Galaxus article to another story
         # by its headline; "separate" only undid the former AI grouping, not the headline one.
-        items = [{"id": "s1", "title": "Anstieg wegen KI-Agenten – Cybervorfälle bei kritischer Infrastruktur auf Rekordhoch",
+        # (Since 20.12.2026 a running kicker no longer groups at all: test_running_kicker_found_from_the_data.)
+        items = [{"id": "s1", "title": "Cybervorfälle bei kritischer Infrastruktur auf Rekordhoch",
                   "published": "2026-12-16T08:00:00Z", "category": "other", "swiss": True},
-                 {"id": "s2", "title": "Anstieg wegen KI-Agenten – Erneuter Datendiebstahl bei Galaxus-Servicepartner",
-                  "published": "2026-12-18T08:31:00Z", "category": "incident", "swiss": True}]
+                 {"id": "s2", "title": "Cybervorfälle bei kritischer Infrastruktur im Rekordhoch",
+                  "published": "2026-12-18T08:31:00Z", "category": "other", "swiss": True}]
         collect.assign_clusters(items)
         self.assertEqual(items[0]["cluster"], items[1]["cluster"], "alike headlines: one story without the correction")
         items[1]["separate"] = True

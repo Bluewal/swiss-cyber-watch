@@ -53,19 +53,36 @@ def merge(existing: list[dict], new: list[dict], now: dt.datetime, ambiguous: fr
     return items[:MAX_ITEMS]
 
 
-# Sources whose headlines start with a running kicker shared by unrelated articles: SRF's live tickers
-# ("Cyberangriffe und Datenlecks – Hacker erbeuten Daten von Walliser Staatsangestellten", 20.12.2026, joined
-# the Galaxus story through "Datenlecks"; "Anstieg wegen KI-Agenten – …" tied Galaxus to the BACS report on
-# 18.12.2026). For grouping, the headline is read after the kicker.
-KICKER_SOURCES = frozenset({"srf"})
+# A running kicker: the words before " – " that one source puts in front of several different headlines
+# (SRF live tickers: "Cyberangriffe und Datenlecks – Hacker erbeuten Daten von Walliser Staatsangestellten",
+# 20.12.2026, joined the Galaxus story through "Datenlecks"; "Anstieg wegen KI-Agenten – …" tied Galaxus to
+# the BACS report on 18.12.2026). Found from the data, for any source: a prefix that the same source puts
+# before at least two different headlines. For grouping only, the headline is read after it; the AI model
+# still gets the whole headline.
 KICKER_SEP = " – "
 
 
-def grouping_title(item: dict) -> str:
-    title = item["title"]
-    if item.get("source") in KICKER_SOURCES and KICKER_SEP in title:
-        return title.split(KICKER_SEP, 1)[1]
-    return title
+def split_kicker(title: str) -> tuple[str, str] | None:
+    if KICKER_SEP not in title:
+        return None
+    head, rest = title.split(KICKER_SEP, 1)
+    return (" ".join(head.lower().split()), rest) if head.strip() and rest.strip() else None
+
+
+def find_kickers(items: list[dict]) -> frozenset:
+    rests: dict[tuple, set] = {}
+    for item in items:
+        parts = split_kicker(item["title"])
+        if parts:
+            rests.setdefault((item.get("source"), parts[0]), set()).add(" ".join(parts[1].lower().split()))
+    return frozenset(key for key, seen in rests.items() if len(seen) >= 2)
+
+
+def grouping_title(item: dict, kickers: frozenset) -> str:
+    parts = split_kicker(item["title"])
+    if parts and (item.get("source"), parts[0]) in kickers:
+        return parts[1]
+    return item["title"]
 
 
 def apart(a: dict, b: dict) -> bool:
@@ -93,10 +110,11 @@ def assign_clusters(items: list[dict], ambiguous: frozenset = frozenset()) -> No
     Two incidents on different organisations are never joined, nor an article corrected "separate" (apart()).
     """
     window = dt.timedelta(days=CLUSTER_WINDOW_DAYS)
+    kickers = find_kickers(items)
     heads: list[tuple[dt.datetime, set[str], str, dict]] = []
     for item in items:
         when = parse_iso(item["published"])
-        words = tokens(grouping_title(item))
+        words = tokens(grouping_title(item, kickers))
         best, best_score = None, 0.0
         for head_when, head_words, cluster, head in heads:
             if abs(when - head_when) > window or apart(item, head):
@@ -111,7 +129,7 @@ def assign_clusters(items: list[dict], ambiguous: frozenset = frozenset()) -> No
             heads.append((when, words, item["id"], item))
 
     # Pass 2: rare shared names, any category, any language.
-    df = Counter(w for item in items for w in tokens(grouping_title(item)))
+    df = Counter(w for item in items for w in tokens(grouping_title(item, kickers)))
     parent: dict[str, str] = {}
 
     def find(x):
@@ -130,7 +148,7 @@ def assign_clusters(items: list[dict], ambiguous: frozenset = frozenset()) -> No
 
     incidents = items  # all categories; the list is sorted oldest first
     for a_idx, a in enumerate(incidents):
-        a_words = names(grouping_title(a))
+        a_words = names(grouping_title(a, kickers))
         # A roundup ("En bref: Nestlé, Bedag, Helsana…") names several events: it must not bridge them.
         if not a_words or ROUNDUP_RE.search(a["title"]) or a.get("ai_target") or a.get("separate"):
             continue
@@ -139,7 +157,7 @@ def assign_clusters(items: list[dict], ambiguous: frozenset = frozenset()) -> No
             if parse_iso(b["published"]) - a_when > window:
                 break
             if (not ROUNDUP_RE.search(b["title"]) and not b.get("ai_target") and not b.get("separate")
-                    and a_words & names(grouping_title(b))):
+                    and a_words & names(grouping_title(b, kickers))):
                 ra, rb = find(a["cluster"]), find(b["cluster"])
                 if ra != rb:
                     parent[rb] = ra
