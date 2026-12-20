@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "collector"))
 import ai  # noqa: E402
 
 MODEL = ai.UNIFIED_MODELS[0]
-GATEWAY = "default"
+GATEWAY = os.environ.get("CF_AIG_GATEWAY") or "default"
 
 
 def call(url: str, headers: dict, model: str) -> str:

@@ -60,6 +60,7 @@ jobs:
         env:
           CF_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CF_AIG_TOKEN: ${{ secrets.CF_AIG_TOKEN }}
+          CF_AIG_GATEWAY: ${{ vars.CF_AIG_GATEWAY }}
           RANSOMWARE_LIVE_TOKEN: ${{ secrets.RANSOMWARE_LIVE_TOKEN }}
           RADAR_API_TOKEN: ${{ secrets.RADAR_API_TOKEN }}
           MODELS: ${{ inputs.models }}

@@ -63,6 +63,9 @@ jobs:
           # Gateway "default" (prepaid credits, no top-up). Without it, or when the models fail, the
           # keyword rules label the articles. Never used by a code push.
           CF_AIG_TOKEN: ${{ secrets.CF_AIG_TOKEN }}
+          # Another gateway than "default" (repository variable; empty: "default"). 20.12.2026: a spend limit of
+          # 3 USD left on "default" by a policy edited after creation kept blocking the main model.
+          CF_AIG_GATEWAY: ${{ vars.CF_AIG_GATEWAY }}
           # ransomware.live PRO API token (free, my.ransomware.live): fresher ransomware figures. Without it,
           # or when the PRO API fails, the legacy public API is read.
           RANSOMWARE_LIVE_TOKEN: ${{ secrets.RANSOMWARE_LIVE_TOKEN }}
