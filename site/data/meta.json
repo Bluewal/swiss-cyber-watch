@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T18:17:50Z",
+ "generated": "2026-12-20T18:48:05Z",
  "sources": [
   {
    "id": "admin-ch",
@@ -12,7 +12,7 @@
    "entries": 499,
    "kept": 11,
    "error": null,
-   "checked": "2026-12-20T18:17:50Z"
+   "checked": "2026-12-20T18:48:05Z"
   },
   {
    "id": "ofcs",
@@ -38,7 +38,7 @@
    "entries": 121,
    "kept": 5,
    "error": null,
-   "checked": "2026-12-20T18:17:50Z"
+   "checked": "2026-12-20T18:48:05Z"
   },
   {
    "id": "blick-fr",
@@ -51,7 +51,7 @@
    "entries": 48,
    "kept": 3,
    "error": null,
-   "checked": "2026-12-20T18:17:50Z"
+   "checked": "2026-12-20T18:48:05Z"
   },
   {
    "id": "ictjournal-articles",
@@ -90,7 +90,7 @@
    "entries": 34,
    "kept": 1,
    "error": null,
-   "checked": "2026-12-20T18:17:50Z"
+   "checked": "2026-12-20T18:48:05Z"
   },
   {
    "id": "letemps-cyber",
@@ -103,7 +103,7 @@
    "entries": 21,
    "kept": 5,
    "error": null,
-   "checked": "2026-12-20T18:17:50Z"
+   "checked": "2026-12-20T18:48:05Z"
   },
   {
    "id": "lfm",
@@ -116,7 +116,7 @@
    "entries": 100,
    "kept": 8,
    "error": null,
-   "checked": "2026-12-20T18:17:50Z"
+   "checked": "2026-12-20T18:48:05Z"
   },
   {
    "id": "rts-tech",
@@ -129,7 +129,7 @@
    "entries": 75,
    "kept": 5,
    "error": null,
-   "checked": "2026-12-20T18:17:50Z"
+   "checked": "2026-12-20T18:48:05Z"
   },
   {
    "id": "watson-fr",
@@ -142,7 +142,7 @@
    "entries": 126,
    "kept": 0,
    "error": null,
-   "checked": "2026-12-20T18:17:50Z"
+   "checked": "2026-12-20T18:48:05Z"
   },
   {
    "id": "20min-de",
@@ -155,7 +155,7 @@
    "entries": 279,
    "kept": 23,
    "error": null,
-   "checked": "2026-12-20T18:17:50Z"
+   "checked": "2026-12-20T18:48:05Z"
   },
   {
    "id": "blick-de",
@@ -165,10 +165,10 @@
    "verified": true,
    "ok": true,
    "url": "https://www.blick.ch/rss.xml",
-   "entries": 36,
+   "entries": 37,
    "kept": 0,
    "error": null,
-   "checked": "2026-12-20T18:17:50Z"
+   "checked": "2026-12-20T18:48:05Z"
   },
   {
    "id": "inside-it",
@@ -181,7 +181,7 @@
    "entries": 20,
    "kept": 4,
    "error": null,
-   "checked": "2026-12-20T18:17:50Z"
+   "checked": "2026-12-20T18:48:05Z"
   },
   {
    "id": "netzwoche",
@@ -207,7 +207,7 @@
    "entries": 100,
    "kept": 8,
    "error": null,
-   "checked": "2026-12-20T18:17:50Z"
+   "checked": "2026-12-20T18:48:05Z"
   },
   {
    "id": "srf",
@@ -220,7 +220,7 @@
    "entries": 86,
    "kept": 2,
    "error": null,
-   "checked": "2026-12-20T18:17:50Z"
+   "checked": "2026-12-20T18:48:05Z"
   },
   {
    "id": "itmagazine",
@@ -259,7 +259,7 @@
    "entries": 40,
    "kept": 2,
    "error": null,
-   "checked": "2026-12-20T18:17:50Z"
+   "checked": "2026-12-20T18:48:05Z"
   },
   {
    "id": "swissinfo",
@@ -272,7 +272,7 @@
    "entries": 11,
    "kept": 1,
    "error": null,
-   "checked": "2026-12-20T18:17:50Z"
+   "checked": "2026-12-20T18:48:05Z"
   },
   {
    "id": "thelocal",
@@ -313,15 +313,14 @@
   }
  ],
  "ai": {
-  "model": "@cf/openai/gpt-oss-120b",
+  "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
   "ok": true,
   "error": null,
-  "labelled": 2,
-  "fallback": true,
-  "handover": "@cf/deepseek-ai/deepseek-v4.1-flash-1214: HTTP 429 Spending limit exceeded",
+  "labelled": 0,
+  "fallback": false,
   "second": {
-   "asked": 2,
-   "org": 1,
+   "asked": 0,
+   "org": 0,
    "place": 0,
    "same": 0,
    "error": null
