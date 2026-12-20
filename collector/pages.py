@@ -11,9 +11,10 @@ shows as failing (healthchecks.io after 48 h) instead of going quiet.
 from __future__ import annotations
 
 import urllib.parse
+import urllib.robotparser
 from html.parser import HTMLParser
 
-from common import FeedError, clean_text
+from common import FeedError, clean_text, fetch
 
 MONTHS = {  # French, German, Italian, English: the four versions of the page
     "janvier": 1, "fevrier": 2, "février": 2, "mars": 3, "avril": 4, "mai": 5, "juin": 6, "juillet": 7, "aout": 8,
@@ -110,3 +111,65 @@ def parse_ofcs_cards(data: bytes, url: str) -> list[dict]:
 
 
 PARSERS = {"ofcs-cards": parse_ofcs_cards}
+
+
+# The start of an article, for the second AI question (ai.second), read only at the outlets marked "pages" in
+# sources.json (robots.txt allows us, no TDM reservation, no noai, no AI crawler refused: tools/rights_probe.py),
+# and only if robots.txt allows the article. Given to the model, never stored or shown.
+class _Paragraphs(HTMLParser):
+    """The text of the page's paragraphs (<p>), and its og:description."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.paras, self.cur, self.in_p, self.skip, self.desc = [], [], 0, 0, ""
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag in ("script", "style", "nav", "footer", "header", "aside"):
+            self.skip += 1
+        if tag == "meta" and a.get("property") == "og:description":
+            self.desc = a.get("content") or ""
+        if tag == "p" and not self.skip:
+            self.in_p += 1
+            self.cur = []
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "nav", "footer", "header", "aside") and self.skip:
+            self.skip -= 1
+        if tag == "p" and self.in_p:
+            self.in_p -= 1
+            text = " ".join("".join(self.cur).split())
+            if len(text) >= 60:
+                self.paras.append(text)
+
+    def handle_data(self, data):
+        if self.in_p and not self.skip:
+            self.cur.append(data)
+
+
+_robots: dict[str, urllib.robotparser.RobotFileParser] = {}
+
+
+def lead(link: str, fetcher=fetch) -> str:
+    """The start of the article (about 900 characters), if robots.txt allows our User-Agent; "" otherwise."""
+    p = urllib.parse.urlparse(link)
+    root = f"{p.scheme}://{p.netloc}"
+    if root not in _robots:
+        rp = urllib.robotparser.RobotFileParser()
+        try:
+            rp.parse(fetcher(root + "/robots.txt").decode("utf-8", "replace").splitlines())
+        except FeedError:
+            rp.parse([])
+        _robots[root] = rp
+    if not _robots[root].can_fetch("swiss-cyber-watch", link):
+        return ""
+    try:
+        page = fetcher(link).decode("utf-8", "replace")
+    except FeedError:
+        return ""
+    parser = _Paragraphs()
+    parser.feed(page)
+    text = " ".join([parser.desc] + parser.paras[:4]).strip()
+    return text[:900]
+
+
