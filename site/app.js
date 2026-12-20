@@ -1483,9 +1483,25 @@ function renderAlert() {
   $("p-alert-text").textContent = `${shortDate(latest.published.slice(0, 10))} · ${latest.title}`;
 }
 
+// The latest OFCS alerts under the map (the OFCS allows it: source named, link to its site). Hidden when the
+// OFCS has published none in ALERTS_DAYS: the panel then ends at the map's legend, as before.
+const ALERTS_DAYS = 90, ALERTS_MAX = 3;
+function renderAlerts() {
+  const box = $("alerts");
+  if (!box) return;
+  const since = Date.now() - ALERTS_DAYS * 86400e3;
+  const list = ITEMS.filter((i) => i.source === "ofcs" && Date.parse(i.published) >= since && safeHref(i.link))
+    .sort((x, y) => y.published.localeCompare(x.published)).slice(0, ALERTS_MAX);
+  box.hidden = !list.length;
+  $("alerts-list").replaceChildren(...list.map((i) => el("li", {},
+    el("span", { class: "d", text: shortDate(i.published.slice(0, 10)) }),
+    el("a", { href: safeHref(i.link), rel: "noopener noreferrer", class: "t", text: i.title, title: i.title }))));
+}
+
 function render() {
   if (RENDERED) settle();
   renderAlert();
+  renderAlerts();
   const period = inPeriod(ITEMS);
   document.querySelectorAll(".periods button").forEach((b) => b.classList.toggle("active", Number(b.dataset.days) === state.days));
   const partial = partialPeriod();

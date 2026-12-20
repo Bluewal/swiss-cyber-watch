@@ -757,3 +757,15 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 /* The sources pill keeps the outline of the status pills beside it, by choice: it reads as one of them; the
    hover outline and the pointer say it opens the sources table. */
 .chip.active { border-color: var(--blue); }
+
+/* OFCS alerts under the map: fills the room a long incident log leaves at the bottom of the map panel. */
+.alerts { margin-top: 26px; }
+.alerts .src { text-transform: none; }  /* named as the OFCS asks: « OFCS » */
+.alerts-list { list-style: none; margin: 0; padding: 0; }
+.alerts-list li { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 10px; align-items: baseline;
+  padding: 9px 0; border-bottom: 1px solid var(--border); }
+.alerts-list .d { color: var(--fg-dim); font-size: 11.5px; white-space: nowrap; }
+.alerts-list .t { font-family: var(--read); font-size: 14.5px; line-height: 1.4; color: var(--fg); text-decoration: none;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.alerts-list .t:hover { color: var(--blue); }
+.alerts .panel-foot a { color: inherit; }
