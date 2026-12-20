@@ -71,7 +71,8 @@
   "ai_same": "",
   "first_seen": "2026-12-20T14:17:49Z",
   "cluster": "83d3e1a878049c4d",
-  "places": []
+  "places": [],
+  "ai2": "2026-12-20"
  },
  {
   "id": "260422f1d47aef44",
@@ -90,14 +91,17 @@
   "ai_model": "deepseek-v4.1-flash-1214",
   "ai_rev": "2026-12-18",
   "ai_swiss": "yes",
-  "ai_place": "",
+  "ai_place": "Valais",
   "ai_target": "",
-  "ai_same": "",
+  "ai_same": "abee10c6c94d2bd8",
   "first_seen": "2026-12-20T13:18:03Z",
   "cluster": "abee10c6c94d2bd8",
-  "places": [],
+  "places": [
+   "Sion"
+  ],
   "same_as": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/",
-  "corrected": true
+  "corrected": true,
+  "ai2": "2026-12-20"
  },
  {
   "id": "941248659e6e2afc",
@@ -118,14 +122,15 @@
   "ai_swiss": "yes",
   "ai_place": "",
   "ai_target": "",
-  "ai_same": "",
+  "ai_same": "abee10c6c94d2bd8",
   "first_seen": "2026-12-20T10:47:50Z",
   "cluster": "abee10c6c94d2bd8",
   "places": [
    "Sion"
   ],
   "same_as": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/",
-  "corrected": true
+  "corrected": true,
+  "ai2": "2026-12-20"
  },
  {
   "id": "b4ec1d3c254f7772",
@@ -144,14 +149,15 @@
   "ai_model": "deepseek-v4.1-flash-1214",
   "ai_rev": "2026-12-18",
   "ai_swiss": "yes",
-  "ai_place": "",
-  "ai_target": "",
-  "ai_same": "",
+  "ai_place": "Valais",
+  "ai_target": "FMEP",
+  "ai_same": "abee10c6c94d2bd8",
   "first_seen": "2026-12-20T09:47:49Z",
   "cluster": "abee10c6c94d2bd8",
   "places": [
    "Sion"
-  ]
+  ],
+  "ai2": "2026-12-20"
  },
  {
   "id": "733993ada9c516b8",
@@ -170,16 +176,17 @@
   "ai_model": "deepseek-v4.1-flash-1214",
   "ai_rev": "2026-12-18",
   "ai_swiss": "yes",
-  "ai_place": "",
-  "ai_target": "",
-  "ai_same": "",
+  "ai_place": "Vallese",
+  "ai_target": "FMEP",
+  "ai_same": "abee10c6c94d2bd8",
   "first_seen": "2026-12-20T09:47:49Z",
   "cluster": "abee10c6c94d2bd8",
   "places": [
    "Sion"
   ],
   "same_as": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/",
-  "corrected": true
+  "corrected": true,
+  "ai2": "2026-12-20"
  },
  {
   "id": "abee10c6c94d2bd8",
@@ -296,7 +303,8 @@
   "cluster": "f4c7f9d3a0e89717",
   "places": [],
   "ai_target": "Feratel",
-  "corrected": true
+  "corrected": true,
+  "ai2": "2026-12-20"
  },
  {
   "id": "5e011bbb1e9c6998",
@@ -485,7 +493,8 @@
   "ai_same": "1b40abcdce9832c5",
   "first_seen": "2026-12-18T19:17:48Z",
   "cluster": "1b40abcdce9832c5",
-  "places": []
+  "places": [],
+  "ai2": "2026-12-20"
  },
  {
   "id": "303ec69a34bace4f",
@@ -705,7 +714,8 @@
   "ai_same": "1b40abcdce9832c5",
   "first_seen": "2026-12-18T14:47:55Z",
   "cluster": "1b40abcdce9832c5",
-  "places": []
+  "places": [],
+  "ai2": "2026-12-20"
  },
  {
   "id": "a80ca53622cd9771",
