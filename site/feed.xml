@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-20T09:44:34Z</updated>
+  <updated>2026-12-20T10:40:45Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:2709bbc9814dc983</id>
+    <title>Galaxus subit un chantage par des cybercriminels après le vol de 450'000 données</title>
+    <link rel="alternate" href="https://www.rts.ch/info/economie/2026/article/galaxus-victime-de-chantage-apres-le-vol-de-450-000-donnees-29452659.html?rts_source=rss_t"/>
+    <published>2026-12-17T18:59:43Z</published>
+    <updated>2026-12-20T10:40:45Z</updated>
+    <category term="incident"/>
+    <summary>Incident · SRF News, RTS, Le Nouvelliste, Blick Romandie, LFM, Swisscybersecurity.net, Inside IT, Netzwoche, Swiss IT Magazine, 20 minutes, Blick · 13 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:abee10c6c94d2bd8</id>
     <title>Les données de fonctionnaires valaisans dérobées dans une cyberattaque</title>
@@ -87,15 +96,6 @@
     <updated>2026-12-18T15:59:48Z</updated>
     <category term="advisory"/>
     <summary>Advisory · Blick</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:2709bbc9814dc983</id>
-    <title>Galaxus subit un chantage par des cybercriminels après le vol de 450'000 données</title>
-    <link rel="alternate" href="https://www.rts.ch/info/economie/2026/article/galaxus-victime-de-chantage-apres-le-vol-de-450-000-donnees-29452659.html?rts_source=rss_t"/>
-    <published>2026-12-17T18:59:43Z</published>
-    <updated>2026-12-18T15:45:57Z</updated>
-    <category term="incident"/>
-    <summary>Incident · RTS, Le Nouvelliste, Blick Romandie, LFM, Swisscybersecurity.net, Inside IT, Netzwoche, SRF News, Swiss IT Magazine, 20 minutes, Blick · 12 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:af2a8ffd6d8713fb</id>
