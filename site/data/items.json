@@ -427,7 +427,7 @@
   "ai_model": "deepseek-v4.1-flash-1214",
   "ai_rev": "2026-12-18",
   "ai_swiss": "yes",
-  "ai_place": "",
+  "ai_place": "Saanen",
   "first_seen": "2026-12-19T15:47:51Z",
   "cluster": "f4c7f9d3a0e89717",
   "places": [
@@ -436,8 +436,7 @@
   "ai_target": "Feratel",
   "corrected": true,
   "ai2": "2026-12-20",
-  "ai_seat": "Saanen",
-  "place_seat": true
+  "ai_seat": ""
  },
  {
   "id": "5e011bbb1e9c6998",
