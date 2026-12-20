@@ -9,8 +9,8 @@ body:
         Only the site owner's corrections are applied. To report a mistake, open a blank issue instead.
         **Value** by choice: *Not an incident*: other (default), advisory, law or policy · *Change the category*
         and *Put back*: incident, law, advisory, policy or other · *Missed incident*: the organisation hit (optional)
-        · *Wrong organisation*: the name as written in the article, or none · *Wrong place*: the municipality
-        (Zürich, Biel/Bienne) · *Join an incident*: the organisation shown on the site, or another article's link
+        · *Wrong organisation*: the name as written in the article, or none · *Wrong place*: the Swiss municipality
+        (Zürich, Biel/Bienne, Saanen for Gstaad): where it hit (a Swiss customer of a foreign company), or the head office · *Join an incident*: the organisation shown on the site, or another article's link
         · otherwise empty.
   - type: input
     id: link
@@ -29,6 +29,7 @@ body:
         - Change the category
         - Missed incident
         - Wrong organisation
+        - "Wrong place: where the incident hit"
         - "Wrong place: the organisation's head office"
         - "Swiss: yes"
         - "Swiss: no"

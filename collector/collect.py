@@ -295,6 +295,11 @@ def apply_corrections(items: list[dict], corrections: dict) -> list[dict]:
         # Where the organisation is based, by hand, when the AI model was not sure: placed as a head office.
         if isinstance(fix.get("seat"), str):
             item["ai_seat"] = fix["seat"].strip()
+        # Where the incident hit, by hand (a Swiss resort hit through a foreign supplier): placed as reported,
+        # never as a head office.
+        if isinstance(fix.get("place"), str):
+            item["ai_place"] = fix["place"].strip()
+            item["ai_seat"] = ""
         if fix.get("separate") is True:
             item["ai_group"] = ""
             item["separate"] = True

@@ -421,3 +421,32 @@ class WeekSummary(unittest.TestCase):
         self.assertEqual(week["counts"]["incidents"], stats["periods"]["7"]["incidents"])
         self.assertEqual(sum(d["incidents"] for d in week["daily"]), week["counts"]["incidents"])
         self.assertLessEqual(len(week["incidents"]), 4)
+
+
+class PlaceByHand(unittest.TestCase):
+    def test_where_it_hit_is_a_place_not_a_head_office(self):
+        import collect
+        item = {"id": "f", "title": "Sonne, Schnee und Cybercrime", "link": "https://e.ch/f", "category": "incident",
+                "swiss": True, "places": [], "ai_seat": "Innsbruck", "published": "2026-12-19T15:00:00Z"}
+        fixed = collect.apply_corrections([item], {"items": {"https://e.ch/f": {"place": "Saanen"}}})[0]
+        self.assertEqual(fixed["ai_place"], "Saanen")
+        self.assertEqual(fixed["ai_seat"], "")
+        communes = collect.load_json(collect.COLLECTOR / "communes.json", {})
+        collect.ai_places([fixed], {"places": []}, [], communes)
+        self.assertEqual(fixed["places"], ["Saanen"])
+        self.assertNotIn("place_seat", fixed)  # shown as the place reported, not "(head office)"
+
+    def test_form_choice_writes_place_and_clears_seat(self):
+        import sys
+        import pathlib
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "tools"))
+        import apply_correction
+        import collect
+        items = [{"link": "https://e.ch/f", "title": "x", "cluster": "c1", "swiss": True}]
+        communes = collect.load_json(collect.COLLECTOR / "communes.json", {})
+        form = {"link": "https://e.ch/f", "what": "Wrong place: where the incident hit", "value": "Saanen", "note": "", "now": ""}
+        link, fix = apply_correction.build(form, items, [], communes)
+        self.assertEqual(fix, {"place": "Saanen", "seat": None})
+        form["value"] = "Innsbruck"
+        with self.assertRaises(apply_correction.Refused):
+            apply_correction.build(form, items, [], communes)

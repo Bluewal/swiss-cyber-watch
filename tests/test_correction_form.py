@@ -49,7 +49,7 @@ class FormTests(unittest.TestCase):
                          {"category": "incident", "organisation": "Aleno"})
         self.assertEqual(self.build("https://x.ch/aleno", "Wrong organisation", "none")[1], {"organisation": ""})
         self.assertEqual(self.build("https://x.ch/aleno", "Wrong place: the organisation's head office", "zurich")[1],
-                         {"seat": "Zürich"})
+                         {"seat": "Zürich", "place": None})  # a head office replaces a place by hand
         self.assertEqual(self.build("https://x.ch/aleno", "Swiss: no")[1], {"swiss": False})
         self.assertEqual(self.build("https://x.ch/aleno", "Separate: a story of its own")[1], {"separate": True})
         self.assertEqual(self.build("https://x.ch/wawrinka", "Put back an article dropped as off topic", "other")[1],
