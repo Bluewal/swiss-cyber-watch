@@ -76,7 +76,7 @@
   "kind": "press",
   "lang": "de",
   "published": "2026-12-19T15:32:15Z",
-  "category": "other",
+  "category": "incident",
   "swiss": true,
   "ai_category": "other",
   "ai_model": "deepseek-v4.1-flash-1214",
@@ -85,7 +85,9 @@
   "ai_place": "",
   "first_seen": "2026-12-19T15:47:51Z",
   "cluster": "800c16650a375dd7",
-  "places": []
+  "places": [],
+  "ai_target": "Feratel",
+  "corrected": true
  },
  {
   "id": "b443bc1941266b4f",
@@ -96,7 +98,7 @@
   "kind": "press",
   "lang": "de",
   "published": "2026-12-19T15:32:15Z",
-  "category": "other",
+  "category": "incident",
   "swiss": true,
   "ai_category": "other",
   "ai_model": "deepseek-v4.1-flash-1214",
@@ -105,7 +107,9 @@
   "ai_place": "",
   "first_seen": "2026-12-19T16:47:51Z",
   "cluster": "800c16650a375dd7",
-  "places": []
+  "places": [],
+  "ai_target": "Feratel",
+  "corrected": true
  },
  {
   "id": "800c16650a375dd7",
@@ -116,7 +120,7 @@
   "kind": "press",
   "lang": "de",
   "published": "2026-12-19T15:32:15Z",
-  "category": "other",
+  "category": "incident",
   "swiss": true,
   "ai_category": "other",
   "ai_model": "deepseek-v4.1-flash-1214",
@@ -125,7 +129,9 @@
   "ai_place": "",
   "first_seen": "2026-12-19T17:18:03Z",
   "cluster": "800c16650a375dd7",
-  "places": []
+  "places": [],
+  "ai_target": "Feratel",
+  "corrected": true
  },
  {
   "id": "5e011bbb1e9c6998",
@@ -382,7 +388,7 @@
   "lang": "de",
   "published": "2026-12-18T15:59:48Z",
   "category": "advisory",
-  "swiss": false,
+  "swiss": true,
   "ai_category": "advisory",
   "ai_model": "deepseek-v4.1-flash-1214",
   "ai_rev": "2026-12-18",
@@ -390,7 +396,8 @@
   "ai_place": "",
   "first_seen": "2026-12-18T16:17:52Z",
   "cluster": "39caef6fc0a98194",
-  "places": []
+  "places": [],
+  "corrected": true
  },
  {
   "id": "85c210fc8499e342",
@@ -506,13 +513,14 @@
   "lang": "de",
   "published": "2026-12-18T14:20:26Z",
   "category": "advisory",
-  "swiss": false,
+  "swiss": true,
   "ai_category": "advisory",
   "ai_swiss": "unsure",
   "ai_place": "",
   "first_seen": "2026-12-18T14:47:55Z",
   "cluster": "10c8e6d1859aa537",
-  "places": []
+  "places": [],
+  "corrected": true
  },
  {
   "id": "aa50866d80c3c037",
@@ -1107,8 +1115,10 @@
   "ai_swiss": "yes",
   "ai_place": "",
   "first_seen": "2026-12-18T08:47:49Z",
-  "cluster": "ddc85f20d6932168",
-  "places": []
+  "cluster": "8de68ba7b245f461",
+  "places": [],
+  "same_as": "https://www.admin.ch/fr/newnsb/VaLWfFh2UncK",
+  "corrected": true
  },
  {
   "id": "bdc1dd2e9e5b2ae5",
@@ -1486,8 +1496,12 @@
   "ai_swiss": "yes",
   "ai_place": "",
   "first_seen": "2026-12-17T15:17:49Z",
-  "cluster": "655c2cc7e247e7af",
-  "places": []
+  "cluster": "8de68ba7b245f461",
+  "places": [],
+  "ai_group": "",
+  "separate": true,
+  "same_as": "https://www.admin.ch/fr/newnsb/VaLWfFh2UncK",
+  "corrected": true
  },
  {
   "id": "343aa01d8713e49d",
@@ -1546,10 +1560,12 @@
   "ai_swiss": "yes",
   "ai_place": "Bellinzona",
   "first_seen": "2026-12-17T15:17:49Z",
-  "cluster": "b0b5edbe71b5605f",
+  "cluster": "8de68ba7b245f461",
   "places": [
    "Bellinzona"
-  ]
+  ],
+  "same_as": "https://www.admin.ch/fr/newnsb/VaLWfFh2UncK",
+  "corrected": true
  },
  {
   "id": "c72c64f6b4b34947",
@@ -1561,13 +1577,14 @@
   "lang": "de",
   "published": "2026-12-17T13:24:20Z",
   "category": "other",
-  "swiss": false,
+  "swiss": true,
   "ai_category": "other",
   "ai_swiss": "unsure",
   "ai_place": "",
   "first_seen": "2026-12-17T14:47:47Z",
   "cluster": "655c2cc7e247e7af",
-  "places": []
+  "places": [],
+  "corrected": true
  },
  {
   "id": "ac4e0a10123e67df",
@@ -1579,13 +1596,14 @@
   "lang": "de",
   "published": "2026-12-17T13:24:20Z",
   "category": "other",
-  "swiss": false,
+  "swiss": true,
   "ai_category": "other",
   "ai_swiss": "no",
   "ai_place": "",
   "first_seen": "2026-12-17T13:47:45Z",
   "cluster": "655c2cc7e247e7af",
-  "places": []
+  "places": [],
+  "corrected": true
  },
  {
   "id": "655c2cc7e247e7af",
@@ -1597,13 +1615,14 @@
   "lang": "de",
   "published": "2026-12-17T13:24:20Z",
   "category": "other",
-  "swiss": false,
+  "swiss": true,
   "ai_category": "other",
   "ai_swiss": "unsure",
   "ai_place": "",
   "first_seen": "2026-12-17T14:17:46Z",
   "cluster": "655c2cc7e247e7af",
-  "places": []
+  "places": [],
+  "corrected": true
  },
  {
   "id": "4c770bd04acf5c87",
@@ -1925,13 +1944,14 @@
   "kind": "press",
   "lang": "fr",
   "published": "2026-12-16T17:00:37Z",
-  "category": "incident",
-  "swiss": false,
+  "category": "advisory",
+  "swiss": true,
   "ai_category": "incident",
   "ai_swiss": "no",
   "first_seen": "2026-12-16T17:17:47Z",
   "cluster": "725ad18c5bfd8826",
-  "places": []
+  "places": [],
+  "corrected": true
  },
  {
   "id": "d1b65af682b97617",
@@ -2027,12 +2047,13 @@
   "lang": "de",
   "published": "2026-12-16T15:30:13Z",
   "category": "other",
-  "swiss": false,
+  "swiss": true,
   "ai_category": "other",
   "ai_swiss": "no",
   "first_seen": "2026-12-16T15:47:49Z",
   "cluster": "90cbc76e283f33e8",
-  "places": []
+  "places": [],
+  "corrected": true
  },
  {
   "id": "e4f3cae6e599bde7",
@@ -2161,12 +2182,13 @@
   "lang": "fr",
   "published": "2026-12-16T11:00:24Z",
   "category": "other",
-  "swiss": false,
+  "swiss": true,
   "ai_category": "other",
   "ai_swiss": "no",
   "first_seen": "2026-12-16T12:17:45Z",
   "cluster": "454e3d4b59f95725",
-  "places": []
+  "places": [],
+  "corrected": true
  },
  {
   "id": "6f7d0aa246f68747",
@@ -2220,12 +2242,13 @@
   "lang": "de",
   "published": "2026-12-16T10:39:56Z",
   "category": "other",
-  "swiss": false,
+  "swiss": true,
   "ai_category": "other",
   "ai_swiss": "no",
   "first_seen": "2026-12-16T12:17:45Z",
   "cluster": "63073fa4dc895284",
-  "places": []
+  "places": [],
+  "corrected": true
  },
  {
   "id": "b0fec320ba4dc845",
@@ -2430,7 +2453,7 @@
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-15T16:17:15Z",
-  "cluster": "b89b333e4f1f443e",
+  "cluster": "634bae013d6902b9",
   "places": [],
   "ai_category": "incident",
   "ai_group": "",
@@ -2513,12 +2536,14 @@
   "lang": "de",
   "published": "2026-12-15T10:37:46Z",
   "category": "incident",
-  "swiss": false,
+  "swiss": true,
   "first_seen": "2026-12-15T12:17:12Z",
   "cluster": "634bae013d6902b9",
   "places": [],
   "ai_category": "incident",
-  "ai_swiss": "unsure"
+  "ai_swiss": "unsure",
+  "same_as": "https://www.inside-it.ch/kantone-nehmen-nach-cyberangriff-fischerei-und-jagdverwaltung-vom-netz-20261215",
+  "corrected": true
  },
  {
   "id": "552ba42371c39142",
@@ -3021,12 +3046,13 @@
   "lang": "fr",
   "published": "2026-12-14T05:23:10Z",
   "category": "other",
-  "swiss": false,
+  "swiss": true,
   "first_seen": "2026-12-14T12:36:49Z",
   "cluster": "6ec875ef6d9a268b",
   "places": [],
   "ai_category": "other",
-  "ai_swiss": "unsure"
+  "ai_swiss": "unsure",
+  "corrected": true
  },
  {
   "id": "f0a2f522f4c7fbd4",

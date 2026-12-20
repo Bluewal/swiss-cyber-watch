@@ -11,10 +11,10 @@
     <id>tag:watch.lucienpannatier.ch,2026:90cbc76e283f33e8</id>
     <title>Cyberattacken im Stundentakt – «Staat muss aktiver werden»</title>
     <link rel="alternate" href="https://www.20min.ch/story/cybersicherheit-staat-muss-aktiver-werden-politik-fordert-reaktion-auf-hacks-103688277"/>
-    <published>2026-12-17T23:28:00Z</published>
+    <published>2026-12-16T15:30:13Z</published>
     <updated>2026-12-20T03:23:20Z</updated>
     <category term="policy"/>
-    <summary>Policy · 20 Minuten, Blick · 2 articles</summary>
+    <summary>Policy · 20 Minuten, Blick, SRF News · 3 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:800c16650a375dd7</id>
@@ -22,8 +22,8 @@
     <link rel="alternate" href="https://www.blick.ch/wirtschaft/buchungsplattform-von-feratel-gehackt-touristiker-im-cyber-stress/4nq15f5"/>
     <published>2026-12-19T15:32:15Z</published>
     <updated>2026-12-19T15:32:15Z</updated>
-    <category term="other"/>
-    <summary>Other · Blick · 3 articles</summary>
+    <category term="incident"/>
+    <summary>Incident · Blick · 3 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:b713db85dd5836ef</id>
@@ -71,6 +71,15 @@
     <summary>Incident · LFM, 20 minutes, Swisscybersecurity.net, Netzwoche, Inside IT, ICTjournal (news), Blick Romandie · 8 articles</summary>
   </entry>
   <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:39caef6fc0a98194</id>
+    <title>Das sind die fiesesten Betrugsmaschen des Jahres</title>
+    <link rel="alternate" href="https://www.blick.ch/digital/betrug-2026-von-bookingcom-bis-zur-geklonten-ki-stimme/w9pq0fw"/>
+    <published>2026-12-18T15:59:48Z</published>
+    <updated>2026-12-18T15:59:48Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · Blick</summary>
+  </entry>
+  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:2709bbc9814dc983</id>
     <title>Galaxus subit un chantage par des cybercriminels après le vol de 450'000 données</title>
     <link rel="alternate" href="https://www.rts.ch/info/economie/2026/article/galaxus-victime-de-chantage-apres-le-vol-de-450-000-donnees-29452659.html?rts_source=rss_t"/>
@@ -96,6 +105,15 @@
     <updated>2026-12-18T14:57:19Z</updated>
     <category term="advisory"/>
     <summary>Advisory · SRF News</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:10c8e6d1859aa537</id>
+    <title>Dieses Mal greifen Betrüger zu einem besonders gemeinen Trick</title>
+    <link rel="alternate" href="https://www.blick.ch/schweiz/betrugsmasche-domain-squatting-polizei-warnt/ekz9z6k"/>
+    <published>2026-12-18T14:20:26Z</published>
+    <updated>2026-12-18T14:20:26Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · Blick</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:df7787f8bc534db1</id>
@@ -170,13 +188,13 @@
     <summary>Incident · Swissinfo</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:ddc85f20d6932168</id>
-    <title>Swiss prosecutors charge suspected Russian hackers</title>
-    <link rel="alternate" href="https://www.swissinfo.ch/eng/various/federal-public-prosecutors-office-charges-two-suspected-russian-hackers/92564841"/>
-    <published>2026-12-18T07:50:38Z</published>
+    <id>tag:watch.lucienpannatier.ch,2026:8de68ba7b245f461</id>
+    <title>Des pirates russes rançonnaient des sociétés suisses en cryptomonnaie</title>
+    <link rel="alternate" href="https://www.blick.ch/fr/suisse/cryptomonnaie-des-pirates-russes-ranconnaient-des-societes-suisses/3yzsgnc"/>
+    <published>2026-12-17T00:00:00Z</published>
     <updated>2026-12-18T07:50:38Z</updated>
     <category term="law"/>
-    <summary>Law enforcement · Swissinfo</summary>
+    <summary>Law enforcement · Swissinfo, 20 Minuten, Blick Romandie, tio.ch, Swiss Federal Administration · 5 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:655c2cc7e247e7af</id>
@@ -185,7 +203,7 @@
     <published>2026-12-11T21:23:14Z</published>
     <updated>2026-12-18T05:05:57Z</updated>
     <category term="other"/>
-    <summary>Other · SRF News, 20 Minuten, Swisscybersecurity.net, Netzwoche, NZZ, Inside IT · 15 articles</summary>
+    <summary>Other · SRF News, Swisscybersecurity.net, Netzwoche, NZZ, Inside IT, 20 Minuten · 17 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:12bf050e1e039de4</id>
@@ -233,24 +251,6 @@
     <summary>Other · ICTjournal (news)</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:8de68ba7b245f461</id>
-    <title>Des pirates russes rançonnaient des sociétés suisses en cryptomonnaie</title>
-    <link rel="alternate" href="https://www.blick.ch/fr/suisse/cryptomonnaie-des-pirates-russes-ranconnaient-des-societes-suisses/3yzsgnc"/>
-    <published>2026-12-17T00:00:00Z</published>
-    <updated>2026-12-17T13:37:10Z</updated>
-    <category term="law"/>
-    <summary>Law enforcement · Blick Romandie, Swiss Federal Administration · 2 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:b0b5edbe71b5605f</id>
-    <title>Attacchi hacker contro aziende svizzere, due russi a processo a Bellinzona</title>
-    <link rel="alternate" href="https://www.tio.ch/svizzera/cronaca/1969238/due-mpc-aziende-indagini-russi-attacchi-bellinzona"/>
-    <published>2026-12-17T13:28:24Z</published>
-    <updated>2026-12-17T13:28:24Z</updated>
-    <category term="law"/>
-    <summary>Law enforcement · tio.ch</summary>
-  </entry>
-  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:e4f3cae6e599bde7</id>
     <title>Axpo victime d'une cyberattaque, ses infrastructures énergétiques fonctionnent normalement</title>
     <link rel="alternate" href="https://www.rts.ch/info/economie/2026/article/axpo-victime-d-une-cyberattaque-29450533.html?rts_source=rss_t"/>
@@ -296,6 +296,15 @@
     <summary>Advisory · Le Temps (Cyber)</summary>
   </entry>
   <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:725ad18c5bfd8826</id>
+    <title>cyberattaque ia</title>
+    <link rel="alternate" href="https://www.lenouvelliste.ch/suisse/les-agents-dia-aggravent-la-cybermenace-en-suisse-1525830"/>
+    <published>2026-12-16T17:00:37Z</published>
+    <updated>2026-12-16T17:00:37Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · Le Nouvelliste</summary>
+  </entry>
+  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:4a8e103dd780ac92</id>
     <title>Abacus Research fait face à une cyberattaque assistée par l’IA</title>
     <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-10/abacus-research-fait-face-a-une-cyberattaque-assistee-par-lia"/>
@@ -332,6 +341,15 @@
     <summary>Advisory · 20 minutes</summary>
   </entry>
   <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:454e3d4b59f95725</id>
+    <title>Les cyberattaques menées par des agents IA deviennent la norme</title>
+    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/les-cyberattaques-menees-par-des-agents-ia-deviennent-la-norme/"/>
+    <published>2026-12-16T11:00:24Z</published>
+    <updated>2026-12-16T11:00:24Z</updated>
+    <category term="other"/>
+    <summary>Other · LFM</summary>
+  </entry>
+  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:6f7d0aa246f68747</id>
     <title>Cyberangriff trifft Galliker (Update)</title>
     <link rel="alternate" href="https://www.inside-it.ch/cyberangriff-trifft-galliker-20261216"/>
@@ -348,6 +366,15 @@
     <updated>2026-12-16T10:47:54Z</updated>
     <category term="incident"/>
     <summary>Incident · Inside IT</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:63073fa4dc895284</id>
+    <title>Zahl der Cybervorfälle hat sich innert Wochen mehr als verdoppelt</title>
+    <link rel="alternate" href="https://www.20min.ch/story/schweiz-101-meldepflichtige-cybervorfaelle-in-zwei-wochen-103686331"/>
+    <published>2026-12-16T10:39:56Z</published>
+    <updated>2026-12-16T10:39:56Z</updated>
+    <category term="other"/>
+    <summary>Other · 20 Minuten</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:1c194a70cdcf98fe</id>
@@ -386,13 +413,13 @@
     <summary>Other · Le Temps (Cyber)</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:b89b333e4f1f443e</id>
+    <id>tag:watch.lucienpannatier.ch,2026:634bae013d6902b9</id>
     <title>Kantone nehmen nach Cyberangriff Fischerei- und Jagdverwaltung vom Netz</title>
     <link rel="alternate" href="https://www.inside-it.ch/kantone-nehmen-nach-cyberangriff-fischerei-und-jagdverwaltung-vom-netz-20261215"/>
-    <published>2026-12-15T14:35:47Z</published>
+    <published>2026-12-15T10:37:46Z</published>
     <updated>2026-12-15T14:35:47Z</updated>
     <category term="incident"/>
-    <summary>Incident · Inside IT</summary>
+    <summary>Incident · Inside IT, 20 Minuten · 2 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:552ba42371c39142</id>
@@ -429,32 +456,5 @@
     <updated>2026-12-14T13:27:20Z</updated>
     <category term="other"/>
     <summary>Other · 20 Minuten, SRF News · 2 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:87c5429624186df0</id>
-    <title>Schweizer Energieversorger gründen Energy Cyber Security Center</title>
-    <link rel="alternate" href="https://www.itmagazine.ch/artikel/88715/Schweizer_Energieversorger_gruenden_Energy_Cyber_Security_Center.html"/>
-    <published>2026-12-14T10:05:45Z</published>
-    <updated>2026-12-14T13:00:20Z</updated>
-    <category term="policy"/>
-    <summary>Policy · Swiss IT Magazine, Swisscybersecurity.net, Inside IT, Netzwoche · 4 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:89d08ba6464dec0f</id>
-    <title>Bundesrat will Datenschutzrecht stärken</title>
-    <link rel="alternate" href="https://www.swisscybersecurity.net/news/2026-12-14/bundesrat-will-datenschutzrecht-staerken"/>
-    <published>2026-12-14T10:55:47Z</published>
-    <updated>2026-12-14T11:55:14Z</updated>
-    <category term="policy"/>
-    <summary>Policy · Swisscybersecurity.net, Netzwoche · 2 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:204ff78bc597094e</id>
-    <title>Zurich-Chef wittert Wachstumspotenzial bei Cyberversicherungen</title>
-    <link rel="alternate" href="https://www.inside-it.ch/zurich-chef-wittert-wachstumspotenzial-bei-cyberversicherungen-20261214"/>
-    <published>2026-12-14T11:40:19Z</published>
-    <updated>2026-12-14T11:40:19Z</updated>
-    <category term="other"/>
-    <summary>Other · Inside IT</summary>
   </entry>
 </feed>

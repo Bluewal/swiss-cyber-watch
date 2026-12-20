@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed-incidents.xml"/>
-  <updated>2026-12-19T12:23:33Z</updated>
+  <updated>2026-12-19T15:32:15Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:800c16650a375dd7</id>
+    <title>Sonne, Schnee und Cybercrime</title>
+    <link rel="alternate" href="https://www.blick.ch/wirtschaft/buchungsplattform-von-feratel-gehackt-touristiker-im-cyber-stress/4nq15f5"/>
+    <published>2026-12-19T15:32:15Z</published>
+    <updated>2026-12-19T15:32:15Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Blick · 3 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:b713db85dd5836ef</id>
     <title>Rolex, dernière victime en date de la vague de cyberattaques</title>
@@ -152,13 +161,13 @@
     <summary>Incident · Inside IT, 20 Minuten · 2 articles</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:b89b333e4f1f443e</id>
+    <id>tag:watch.lucienpannatier.ch,2026:634bae013d6902b9</id>
     <title>Kantone nehmen nach Cyberangriff Fischerei- und Jagdverwaltung vom Netz</title>
     <link rel="alternate" href="https://www.inside-it.ch/kantone-nehmen-nach-cyberangriff-fischerei-und-jagdverwaltung-vom-netz-20261215"/>
-    <published>2026-12-15T14:35:47Z</published>
+    <published>2026-12-15T10:37:46Z</published>
     <updated>2026-12-15T14:35:47Z</updated>
     <category term="incident"/>
-    <summary>Incident · Inside IT</summary>
+    <summary>Incident · Inside IT, 20 Minuten · 2 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:e049037578a11bf8</id>
