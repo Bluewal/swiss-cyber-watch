@@ -242,3 +242,42 @@ class OfficialNotices(unittest.TestCase):
         items.sort(key=lambda i: i["published"])
         collect.assign_clusters(items)
         self.assertEqual(len({i["cluster"] for i in items}), 4)
+
+
+class SecondQuestion(unittest.TestCase):
+    def test_fills_only_empty_fields_and_written_names(self):
+        import json
+        import os
+        import ai
+        import collect
+        from unittest import mock
+        env = mock.patch.dict(os.environ, {"CLOUDFLARE_ACCOUNT_ID": "x", "CF_AIG_TOKEN": "y"})
+        env.start()
+        self.addCleanup(env.stop)
+        items = [
+            {"id": "a", "title": "Cyberattackers steal data of Swiss canton civil servants", "category": "incident",
+             "swiss": True, "places": [], "published": "2026-12-20T10:00:00Z", "source": "swissinfo",
+             "link": "https://www.swissinfo.ch/eng/various/cyberattack-data-on-valais-civil-servants-stolen/1"},
+            {"id": "b", "title": "Sonne, Schnee und Cybercrime", "category": "incident", "swiss": True, "places": [],
+             "published": "2026-12-19T10:00:00Z", "source": "blick-de", "link": "https://www.blick.ch/x/feratel-1"},
+            {"id": "c", "title": "Axpo victime d'une cyberattaque", "category": "incident", "swiss": True,
+             "places": ["Baden"], "ai_target": "Axpo", "published": "2026-12-16T10:00:00Z", "source": "lfm",
+             "link": "https://www.lfm.ch/axpo"},
+        ]
+
+        def poster(url, token, payload):
+            answers = [{"i": 0, "org": "Canton of Geneva", "place": "Valais", "swiss": "yes", "same": "K0"},
+                       {"i": 1, "org": "Feratel", "place": None, "swiss": "no", "same": None}]
+            return {"choices": [{"message": {"content": json.dumps({"items": answers})}}]}
+        status = ai.second(items, {"b": "Die Buchungsplattform von Feratel wurde gehackt."},
+                           {"blick-de": {"pages": True}}, [("FMEP", "lfm1")], collect.in_title,
+                           lead=lambda link: "", poster=poster)
+        a, b, c = items
+        self.assertEqual(a.get("ai_target"), None)  # "Canton of Geneva" is written nowhere: dropped
+        self.assertEqual(a["ai_place"], "Valais")  # written in the address
+        self.assertEqual(a["ai_same"], "lfm1")
+        self.assertEqual(b["ai_target"], "Feratel")  # written in the teaser
+        self.assertNotIn("ai2", c)  # named and placed: not asked
+        self.assertEqual(status["asked"], 2)
+        # Asked once: never again.
+        self.assertEqual(ai.second(items, {}, {}, [], collect.in_title, poster=poster)["asked"], 0)

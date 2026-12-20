@@ -474,6 +474,8 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
         print(f"[{'ok ' if ai_status['ok'] is not False else 'ERR'}] ai {ai_status['model']}: "
               f"{ai_status['labelled']} labelled" + (f" - {ai_status['error']}" if ai_status["error"] else "")
               + (f" (handover: {ai_status['handover']})" if ai_status.get("handover") else ""), file=sys.stderr)
+    # The teasers of this run, kept for the second question (ai.second) below, never stored.
+    teasers = {item["id"]: item["teaser"] for item in new_items if item.get("teaser")}
     for item in new_items:
         item.pop("teaser", None)  # never stored
     for item in existing + new_items:
@@ -494,6 +496,15 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
         item["places"] = headline_places(item["title"], patterns)
         item.pop("place_seat", None)  # set again below if still placed by the head office
     # Then the place the AI model read, for the headlines that name none; new ones are added to the map.
+    # The second question, for the Swiss incidents left with no organisation or no place: more context (the start of
+    # the article where its outlet allows it), once each. Timed runs only, like the first.
+    if not offline:
+        second = ai.second(items, teasers, known, known_incidents(items, now), in_title, lead=lambda link: pages.lead(link, fetcher))
+        print(f"[{'ok ' if not second['error'] or second['error'] == 'not configured' else 'ERR'}] ai second question: "
+              f"{second['asked']} asked, {second['org']} organisations, {second['place']} places, {second['same']} joined"
+              + (f" - {second['error']}" if second["error"] else ""), file=sys.stderr)
+        if ai_status:
+            ai_status["second"] = second
     extra_places = ai_places(items, places_cfg, patterns, load_json(COLLECTOR / "communes.json", {}))
     places_cfg = {**places_cfg, "places": places_cfg.get("places", []) + extra_places}
     patterns = place_patterns(places_cfg)
