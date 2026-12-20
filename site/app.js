@@ -870,6 +870,14 @@ function glow(node, id) {
   return node;
 }
 
+// An article about several incidents (a roundup, an overview, a live ticker), marked by the collector
+// (collector/events.py, is_recap): said, so it does not read as one more attack.
+function recapPill(item) {
+  return item && item.recap
+    ? el("span", { class: "recap-pill", title: "a recap: this article reports several incidents", text: "recap" })
+    : null;
+}
+
 function statusPill(st) {
   if (!st) return null;
   return st.kind === "new"
@@ -906,18 +914,14 @@ function incidentLine(c, started) {
     el("summary", {},
       el("span", { class: "dot", "aria-hidden": "true" }),
       // The fact only (first reported on an earlier day), not a claim that the new article brings news.
-      el("span", { class: "t" }, fresh ? statusPill(st) : null, since ? el("span", { class: "upd", text: `since ${since}` }) : null, link(c.latest.link, c.latest.title)),
+      el("span", { class: "t" }, fresh ? statusPill(st) : null, since ? el("span", { class: "upd", text: `since ${since}` }) : null, recapPill(c.latest), link(c.latest.link, c.latest.title)),
       el("span", { class: "m" }, org ? el("strong", { class: "org", text: org }) : null, org ? " " : null, ...rest)));
   if (fresh) glow(row, c.items[0].cluster);
   const ul = el("ul");
   for (const item of ordered) {
     // Opened, the story shows which of its articles came since the previous visit.
-    ul.append(el("li", st && isNewItem(item) ? { class: "new-art", title: "since your previous visit" } : {}, link(item.link, item.title), " ",
+    ul.append(el("li", st && isNewItem(item) ? { class: "new-art", title: "since your previous visit" } : {}, recapPill(item), link(item.link, item.title), " ",
       el("span", { class: "info", text: `· ${item.source_name} · ${ago(item.published)}` })));
-  }
-  // Said openly when the AI model joined articles the keyword grouping had kept apart.
-  if (c.items.some((i) => i.ai_group && c.items.some((o) => o.id === i.ai_group))) {
-    ul.append(el("li", { class: "info", text: "grouped by the AI model, from the titles" }));
   }
   ul.append(el("li", { class: "share-li" }, shareButton(c)));
   row.append(ul);
@@ -1414,7 +1418,7 @@ function renderFeed(period) {
     const li = el("li", { class: [seen ? "old" : "", fresh ? "fresh" : ""].join(" ").trim() || undefined },
       el("span", { class: `cat ${item.category}`, text: TAG_LABEL[item.category] || item.category }),
       el("div", {},
-        el("div", { class: "title" }, statusPill(st), link(item.link, item.title)),
+        el("div", { class: "title" }, statusPill(st), recapPill(item), link(item.link, item.title)),
         el("div", { class: "info" },
           el("span", { class: "lang", text: (item.lang || "").toUpperCase() }),
           // The source and the time of the article shown; the story's latest article, if another, after it.

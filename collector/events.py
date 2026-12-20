@@ -37,6 +37,18 @@ def clean_title(title: str, source: str) -> str:
     return rx.sub("", title, count=1) if rx else title
 
 
+LEAD_RE = re.compile(r"^(?:en bref|in kürze|kurz gemeldet|news)\b", re.I)
+
+
+def is_recap(title: str, registry: "Registry") -> bool:
+    """An article about several incidents, labelled "recap" on the page: a live ticker, an overview, a roundup
+    announced as such ("En bref: …"), or a list of names of which at least two are organisations of the registry.
+    A list of plain words ("Winter, Cyberangriffe, Krieg: Bist du gerüstet?") is not one."""
+    if TICKER_RE.search(title) or OVERVIEW_RE.search(title) or LEAD_RE.search(title):
+        return True
+    return bool(ROUNDUP_RE.search(title)) and len(registry.named_in(title)) >= 2
+
+
 def title_format(title: str) -> str:
     if TICKER_RE.search(title):
         return "ticker"
@@ -243,6 +255,11 @@ def group(items: list[dict], ambiguous: frozenset = frozenset(), entities: dict 
     assign_clusters(rest, ambiguous)
     apply_groups(rest)
     for item in items:
+        # Shown as "recap" on the page (site/app.js): stored only when true.
+        if is_recap(item["clean_title"], registry):
+            item["recap"] = True
+        else:
+            item.pop("recap", None)
         item.pop("clean_title", None)
         item.pop("events", None)
     return registry

@@ -133,6 +133,23 @@ class Recaps(unittest.TestCase):
         self.assertTrue(all(gold[k]["swiss"] != "yes" for k in wrong), [gold[k]["title"] for k in wrong])
 
 
+class RecapLabel(unittest.TestCase):
+    def test_label(self):
+        reg = ev.Registry({"axpo": {"name": "Axpo"}, "swica": {"name": "Swica"}, "nestle": {"name": "Nestlé"},
+                           "bedag": {"name": "Bedag"}})
+        for title in ("En bref: Omega, Axpo, Swica… nouvelle série noire sur le front cyber suisse",
+                      "Der Überblick: Diese Firmen wurden von Hackern angegriffen",
+                      "Die grosse Hacker-Übersicht für die Schweiz",
+                      "Datendiebstahl bei Uni Basel +++ Galaxus bestätigt Cyberangriff",
+                      "Nestlé, Bedag, Helsana, Manor: la Suisse face à une déferlante"):
+            self.assertTrue(ev.is_recap(title, reg), title)
+        for title in ("Winter, Cyberangriffe, Krieg: Bist du für den Ernstfall gerüstet?",
+                      "Hiver, cyberattaques, guerre: êtes-vous prêt en cas de crise?",
+                      "Hacking-Welle trifft Tausende Hotels: Das musst du jetzt wissen",
+                      "Rolex, dernière victime en date de la vague de cyberattaques"):
+            self.assertFalse(ev.is_recap(title, reg), title)
+
+
 class TickerPlaces(unittest.TestCase):
     def test_ticker_gives_no_place(self):
         import collect
