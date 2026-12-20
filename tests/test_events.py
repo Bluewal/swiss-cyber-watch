@@ -290,3 +290,30 @@ class GenericNames(unittest.TestCase):
             self.assertTrue(ai.generic_org(n), n)
         for n in ("État du Valais", "Kanton Bern", "FMEP", "Stadt Biel", "Kantonspolizei Zürich"):
             self.assertFalse(ai.generic_org(n), n)
+
+
+class SecondQuestionUnsure(unittest.TestCase):
+    def test_unsure_incident_tied_to_a_swiss_one_becomes_swiss(self):
+        import json
+        import os
+        from unittest import mock
+        import ai
+        import collect
+        env = mock.patch.dict(os.environ, {"CLOUDFLARE_ACCOUNT_ID": "x", "CF_AIG_TOKEN": "y"})
+        env.start()
+        self.addCleanup(env.stop)
+        items = [{"id": "d", "title": "Hacker stehlen tausende Daten von Polizisten und Richtern", "category": "incident",
+                  "swiss": False, "ai_swiss": "unsure", "places": [], "published": "2026-12-20T14:00:00Z",
+                  "source": "20min-de", "link": "https://www.20min.ch/story/cyberangriff-im-wallis-1"},
+                 {"id": "e", "title": "Ryanair hit by data leak", "category": "incident", "swiss": False,
+                  "ai_swiss": "no", "places": [], "published": "2026-12-20T14:00:00Z", "source": "thelocal",
+                  "link": "https://x/ryanair"}]
+
+        def poster(url, token, payload):
+            return {"choices": [{"message": {"content": json.dumps(
+                {"items": [{"i": 0, "org": None, "place": "Wallis", "swiss": "yes", "same": "K0"}]})}}]}
+        status = ai.second(items, {}, {}, [("FMEP", "lfm1")], collect.in_title, poster=poster)
+        self.assertEqual(status["asked"], 1)  # the foreign one ("no") is not asked
+        self.assertTrue(items[0]["swiss"])
+        self.assertEqual(items[0]["ai_same"], "lfm1")
+        self.assertNotIn("ai2", items[1])
