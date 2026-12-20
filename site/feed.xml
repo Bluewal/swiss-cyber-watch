@@ -17,13 +17,13 @@
     <summary>Policy · 20 Minuten, Blick, SRF News · 3 articles</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:800c16650a375dd7</id>
+    <id>tag:watch.lucienpannatier.ch,2026:f4c7f9d3a0e89717</id>
     <title>Sonne, Schnee und Cybercrime</title>
     <link rel="alternate" href="https://www.blick.ch/wirtschaft/buchungsplattform-von-feratel-gehackt-touristiker-im-cyber-stress/4nq15f5"/>
     <published>2026-12-19T15:32:15Z</published>
     <updated>2026-12-19T15:32:15Z</updated>
     <category term="incident"/>
-    <summary>Incident · Blick · 3 articles</summary>
+    <summary>Incident · Blick</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:b713db85dd5836ef</id>
@@ -86,7 +86,7 @@
     <published>2026-12-17T18:59:43Z</published>
     <updated>2026-12-18T15:45:57Z</updated>
     <category term="incident"/>
-    <summary>Incident · RTS, Le Nouvelliste, Blick Romandie, LFM, Swisscybersecurity.net, Inside IT, Netzwoche, SRF News, Swiss IT Magazine, 20 minutes, Blick · 13 articles</summary>
+    <summary>Incident · RTS, Le Nouvelliste, Blick Romandie, LFM, Swisscybersecurity.net, Inside IT, Netzwoche, SRF News, Swiss IT Magazine, 20 minutes, Blick · 12 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:af2a8ffd6d8713fb</id>
@@ -125,22 +125,22 @@
     <summary>Advisory · Le Nouvelliste</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:a0e9d6b123f0dff3</id>
+    <id>tag:watch.lucienpannatier.ch,2026:db8c6947615798e7</id>
     <title>Vaud présente son plan contre les cyberattaques</title>
     <link rel="alternate" href="https://www.letemps.ch/cyber/cybersecurite/vaud-presente-son-plan-contre-les-cyberattaques"/>
     <published>2026-12-18T12:03:40Z</published>
     <updated>2026-12-18T13:45:20Z</updated>
     <category term="policy"/>
-    <summary>Policy · Le Temps (Cyber), LFM · 3 articles</summary>
+    <summary>Policy · Le Temps (Cyber), LFM · 2 articles</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:eddb96bcadf0c8c0</id>
+    <id>tag:watch.lucienpannatier.ch,2026:7d7f6cb8dc51ce91</id>
     <title>Die grosse Hacker-Übersicht für die Schweiz</title>
     <link rel="alternate" href="https://www.blick.ch/wirtschaft/hacker-angriffe-grosse-uebersicht-fuer-die-schweiz/mwqgl64"/>
-    <published>2026-12-18T12:05:20Z</published>
+    <published>2026-12-18T12:05:21Z</published>
     <updated>2026-12-18T12:05:21Z</updated>
     <category term="other"/>
-    <summary>Other · Blick · 2 articles</summary>
+    <summary>Other · Blick</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:ac773ae2a7afd92c</id>
@@ -198,21 +198,21 @@
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:655c2cc7e247e7af</id>
-    <title>Cyberangriffe mit KI-Agenten – Wie verwundbar sind Schweizer Firmen über die Festtage?</title>
-    <link rel="alternate" href="https://www.srf.ch/news/schweiz/cyberangriffe-mit-ki-agenten-wie-verwundbar-sind-schweizer-firmen-ueber-die-festtage"/>
+    <title>Des centaines de serveurs du groupe de cybercriminels Akira ont été saisis lors d'une opération internationale suite à un mandat suisse</title>
+    <link rel="alternate" href="https://www.letemps.ch/cyber/des-centaines-de-serveurs-du-groupe-de-cybercriminels-akira-ont-ete-saisis-lors-d-une-operation-internationale-suite-a-un-mandat-suisse"/>
     <published>2026-12-11T21:23:14Z</published>
     <updated>2026-12-18T05:05:57Z</updated>
-    <category term="other"/>
-    <summary>Other · SRF News, Swisscybersecurity.net, Netzwoche, NZZ, Inside IT, 20 Minuten · 17 articles</summary>
+    <category term="law"/>
+    <summary>Law enforcement · SRF News, Swisscybersecurity.net, Netzwoche, NZZ, Inside IT, Le Temps (Cyber), 20 Minuten, Swiss Federal Administration · 18 articles</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:12bf050e1e039de4</id>
+    <id>tag:watch.lucienpannatier.ch,2026:a44c69087a0a7500</id>
     <title>Cyber-Alarm in der Schweiz – niemand ist mehr sicher!</title>
     <link rel="alternate" href="https://www.blick.ch/digital/cyber-alarm-in-der-schweiz-diese-branchen-sind-betroffen/v35yrsz"/>
-    <published>2026-12-17T23:28:03Z</published>
+    <published>2026-12-17T23:28:04Z</published>
     <updated>2026-12-17T23:28:04Z</updated>
     <category term="other"/>
-    <summary>Other · Blick · 3 articles</summary>
+    <summary>Other · Blick</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:d645492270fd17ee</id>
@@ -440,15 +440,6 @@
     <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT, LFM · 4 articles</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:1efa2f8b41ace299</id>
-    <title>Des centaines de serveurs du groupe de cybercriminels Akira ont été saisis lors d'une opération internationale suite à un mandat suisse</title>
-    <link rel="alternate" href="https://www.letemps.ch/cyber/des-centaines-de-serveurs-du-groupe-de-cybercriminels-akira-ont-ete-saisis-lors-d-une-operation-internationale-suite-a-un-mandat-suisse"/>
-    <published>2026-12-14T15:25:32Z</published>
-    <updated>2026-12-14T15:25:32Z</updated>
-    <category term="law"/>
-    <summary>Law enforcement · Le Temps (Cyber)</summary>
-  </entry>
-  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:13a35ed774e3f7cc</id>
     <title>Brack will 1000 Fr. von Rentner – er nennt sich «Betrugsopfer»</title>
     <link rel="alternate" href="https://www.20min.ch/story/online-bestellung-brack-will-1000-fr-von-rentner-er-nennt-sich-betrugsopfer-103685218"/>
@@ -456,5 +447,14 @@
     <updated>2026-12-14T13:27:20Z</updated>
     <category term="other"/>
     <summary>Other · 20 Minuten, SRF News · 2 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:87c5429624186df0</id>
+    <title>Schweizer Energieversorger gründen Energy Cyber Security Center</title>
+    <link rel="alternate" href="https://www.itmagazine.ch/artikel/88715/Schweizer_Energieversorger_gruenden_Energy_Cyber_Security_Center.html"/>
+    <published>2026-12-14T10:05:45Z</published>
+    <updated>2026-12-14T13:00:20Z</updated>
+    <category term="policy"/>
+    <summary>Policy · Swiss IT Magazine, Swisscybersecurity.net, Inside IT, Netzwoche · 4 articles</summary>
   </entry>
 </feed>

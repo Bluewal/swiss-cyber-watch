@@ -84,51 +84,7 @@
   "ai_swiss": "yes",
   "ai_place": "",
   "first_seen": "2026-12-19T15:47:51Z",
-  "cluster": "800c16650a375dd7",
-  "places": [],
-  "ai_target": "Feratel",
-  "corrected": true
- },
- {
-  "id": "b443bc1941266b4f",
-  "title": "Sonne, Schnee und Cybercrime",
-  "link": "https://www.blick.ch/schweiz/bern/buchungsplattform-von-feratel-gehackt-touristiker-im-cyber-stress/7j4ly2t",
-  "source": "blick-de",
-  "source_name": "Blick",
-  "kind": "press",
-  "lang": "de",
-  "published": "2026-12-19T15:32:15Z",
-  "category": "incident",
-  "swiss": true,
-  "ai_category": "other",
-  "ai_model": "deepseek-v4.1-flash-1214",
-  "ai_rev": "2026-12-18",
-  "ai_swiss": "yes",
-  "ai_place": "",
-  "first_seen": "2026-12-19T16:47:51Z",
-  "cluster": "800c16650a375dd7",
-  "places": [],
-  "ai_target": "Feratel",
-  "corrected": true
- },
- {
-  "id": "800c16650a375dd7",
-  "title": "Sonne, Schnee und Cybercrime",
-  "link": "https://www.blick.ch/schweiz/westschweiz/wallis/buchungsplattform-von-feratel-gehackt-touristiker-im-cyber-stress/n4dh3mp",
-  "source": "blick-de",
-  "source_name": "Blick",
-  "kind": "press",
-  "lang": "de",
-  "published": "2026-12-19T15:32:15Z",
-  "category": "incident",
-  "swiss": true,
-  "ai_category": "other",
-  "ai_model": "deepseek-v4.1-flash-1214",
-  "ai_rev": "2026-12-18",
-  "ai_swiss": "yes",
-  "ai_place": "",
-  "first_seen": "2026-12-19T17:18:03Z",
-  "cluster": "800c16650a375dd7",
+  "cluster": "f4c7f9d3a0e89717",
   "places": [],
   "ai_target": "Feratel",
   "corrected": true
@@ -601,7 +557,7 @@
   "ai_swiss": "yes",
   "ai_place": "Vaud",
   "first_seen": "2026-12-18T13:47:50Z",
-  "cluster": "a0e9d6b123f0dff3",
+  "cluster": "db8c6947615798e7",
   "places": [
    "Lausanne"
   ]
@@ -669,25 +625,7 @@
   "ai_swiss": "yes",
   "ai_place": "",
   "first_seen": "2026-12-18T12:17:52Z",
-  "cluster": "eddb96bcadf0c8c0",
-  "places": []
- },
- {
-  "id": "eddb96bcadf0c8c0",
-  "title": "Die grosse Hacker-Übersicht für die Schweiz",
-  "link": "https://www.blick.ch/schweiz/hacker-angriffe-grosse-uebersicht-fuer-die-schweiz/nw1g1c7",
-  "source": "blick-de",
-  "source_name": "Blick",
-  "kind": "press",
-  "lang": "de",
-  "published": "2026-12-18T12:05:20Z",
-  "category": "other",
-  "swiss": true,
-  "ai_category": "other",
-  "ai_swiss": "yes",
-  "ai_place": "",
-  "first_seen": "2026-12-18T13:22:05Z",
-  "cluster": "eddb96bcadf0c8c0",
+  "cluster": "7d7f6cb8dc51ce91",
   "places": []
  },
  {
@@ -705,29 +643,7 @@
   "ai_swiss": "yes",
   "ai_place": "",
   "first_seen": "2026-12-18T12:17:52Z",
-  "cluster": "a0e9d6b123f0dff3",
-  "places": [
-   "Lausanne"
-  ]
- },
- {
-  "id": "a0e9d6b123f0dff3",
-  "title": "Vaud présente son plan contre les cyberattaques",
-  "link": "https://www.lfm.ch/actualite/suisse/romandie/vaud/vaud-presente-son-plan-contre-les-cyberattaques/",
-  "source": "lfm",
-  "source_name": "LFM",
-  "kind": "press",
-  "lang": "fr",
-  "published": "2026-12-18T12:03:40Z",
-  "category": "policy",
-  "swiss": true,
-  "ai_category": "policy",
-  "ai_model": "deepseek-v4.1-flash-1214",
-  "ai_rev": "2026-12-18",
-  "ai_swiss": "yes",
-  "ai_place": "Vaud",
-  "first_seen": "2026-12-18T15:47:50Z",
-  "cluster": "a0e9d6b123f0dff3",
+  "cluster": "db8c6947615798e7",
   "places": [
    "Lausanne"
   ]
@@ -1219,43 +1135,7 @@
   "ai_swiss": "yes",
   "ai_place": "",
   "first_seen": "2026-12-17T23:47:46Z",
-  "cluster": "12bf050e1e039de4",
-  "places": []
- },
- {
-  "id": "1fc13d4c1d33e4f9",
-  "title": "Cyber-Alarm in der Schweiz – niemand ist mehr sicher!",
-  "link": "https://www.blick.ch/life/reisen/cyber-alarm-in-der-schweiz-diese-branchen-sind-betroffen/fx1de88",
-  "source": "blick-de",
-  "source_name": "Blick",
-  "kind": "press",
-  "lang": "de",
-  "published": "2026-12-17T23:28:04Z",
-  "category": "other",
-  "swiss": true,
-  "ai_category": "other",
-  "ai_swiss": "yes",
-  "ai_place": "",
-  "first_seen": "2026-12-18T00:17:51Z",
-  "cluster": "12bf050e1e039de4",
-  "places": []
- },
- {
-  "id": "12bf050e1e039de4",
-  "title": "Cyber-Alarm in der Schweiz – niemand ist mehr sicher!",
-  "link": "https://www.blick.ch/wirtschaft/cyber-alarm-in-der-schweiz-diese-branchen-sind-betroffen/rp3p588",
-  "source": "blick-de",
-  "source_name": "Blick",
-  "kind": "press",
-  "lang": "de",
-  "published": "2026-12-17T23:28:03Z",
-  "category": "other",
-  "swiss": true,
-  "ai_category": "other",
-  "ai_swiss": "yes",
-  "ai_place": "",
-  "first_seen": "2026-12-18T01:47:47Z",
-  "cluster": "12bf050e1e039de4",
+  "cluster": "a44c69087a0a7500",
   "places": []
  },
  {
@@ -1319,30 +1199,6 @@
   "places": [],
   "same_as": "https://www.20min.ch/story/cyberangriff-achtung-betrugsfalle-gastro-reservationssystem-gehackt-103686923",
   "corrected": true
- },
- {
-  "id": "e2ebf095b8517e2f",
-  "title": "Hacker melden Mega-Angriff auf Galaxus",
-  "link": "https://www.blick.ch/schweiz/zuerich/zoo-zuerich-hack-bei-aleno-gefaehrdet-besucherdaten/gbw4p5d",
-  "source": "blick-de",
-  "source_name": "Blick",
-  "kind": "press",
-  "lang": "de",
-  "published": "2026-12-17T18:59:43Z",
-  "category": "incident",
-  "swiss": true,
-  "ai_seat": "Zürich",
-  "ai_seat_q": 1,
-  "ai_category": "incident",
-  "ai_swiss": "yes",
-  "ai_place": "",
-  "ai_target": "Galaxus",
-  "ai_same": "2709bbc9814dc983",
-  "first_seen": "2026-12-17T21:17:46Z",
-  "cluster": "2709bbc9814dc983",
-  "places": [
-   "Zurich"
-  ]
  },
  {
   "id": "2709bbc9814dc983",
@@ -2700,7 +2556,7 @@
   "swiss": true,
   "ai_category": "law",
   "first_seen": "2026-12-15T19:49:25Z",
-  "cluster": "1efa2f8b41ace299",
+  "cluster": "655c2cc7e247e7af",
   "places": []
  },
  {
@@ -2723,24 +2579,6 @@
   "ai_group": "",
   "ai_target": "Swica",
   "ai_seat": "Winterthur"
- },
- {
-  "id": "c33d7bac5a8f8658",
-  "title": "Über 200 Schweizer Firmen angegriffen: Schlag gegen Akira-Hacker",
-  "link": "https://www.20min.ch/story/hackergruppe-akira-ermittler-legen-ueber-300-server-und-domains-still-103685378",
-  "source": "20min-de",
-  "source_name": "20 Minuten",
-  "kind": "press",
-  "lang": "de",
-  "published": "2026-12-14T14:56:04Z",
-  "category": "law",
-  "swiss": true,
-  "ai_category": "law",
-  "ai_swiss": "yes",
-  "ai_place": "",
-  "first_seen": "2026-12-17T10:17:52Z",
-  "cluster": "655c2cc7e247e7af",
-  "places": []
  },
  {
   "id": "6ef10db3266062e5",
@@ -3083,7 +2921,7 @@
   "category": "law",
   "swiss": true,
   "first_seen": "2026-12-14T14:10:36Z",
-  "cluster": "2ebd07458067264b",
+  "cluster": "655c2cc7e247e7af",
   "places": [],
   "ai_category": "law"
  },
