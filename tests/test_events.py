@@ -317,3 +317,50 @@ class SecondQuestionUnsure(unittest.TestCase):
         self.assertTrue(items[0]["swiss"])
         self.assertEqual(items[0]["ai_same"], "lfm1")
         self.assertNotIn("ai2", items[1])
+
+
+class SecondQuestionSwissAddress(unittest.TestCase):
+    def test_foreign_answer_with_a_swiss_address_is_asked(self):
+        import json
+        import os
+        from unittest import mock
+        import ai
+        import collect
+        env = mock.patch.dict(os.environ, {"CLOUDFLARE_ACCOUNT_ID": "x", "CF_AIG_TOKEN": "y"})
+        env.start()
+        self.addCleanup(env.stop)
+        items = [{"id": "d", "title": "Hacker stehlen tausende Daten von Polizisten und Richtern", "category": "incident",
+                  "swiss": False, "ai_swiss": "no", "places": [], "published": "2026-12-20T14:00:00Z",
+                  "source": "20min-de", "link": "https://www.20min.ch/story/cyberangriff-im-wallis-hacker-1"},
+                 {"id": "e", "title": "Ryanair hit by data leak", "category": "incident", "swiss": False,
+                  "ai_swiss": "no", "places": [], "published": "2026-12-20T14:00:00Z", "source": "thelocal",
+                  "link": "https://x/ryanair-data-leak"}]
+        swiss_url = lambda link: "wallis" in ai.url_words(link)
+
+        def poster(url, token, payload):
+            return {"choices": [{"message": {"content": json.dumps(
+                {"items": [{"i": 0, "org": None, "place": "Wallis", "swiss": "yes", "same": "K0"}]})}}]}
+        status = ai.second(items, {}, {}, [("FMEP", "lfm1")], collect.in_title, poster=poster, swiss_url=swiss_url)
+        self.assertEqual(status["asked"], 1)
+        self.assertTrue(items[0]["swiss"])
+        self.assertEqual(items[0]["ai_same"], "lfm1")
+        self.assertNotIn("ai2", items[1])
+
+    def test_foreign_answer_not_tied_stays_foreign(self):
+        import json
+        import os
+        from unittest import mock
+        import ai
+        import collect
+        env = mock.patch.dict(os.environ, {"CLOUDFLARE_ACCOUNT_ID": "x", "CF_AIG_TOKEN": "y"})
+        env.start()
+        self.addCleanup(env.stop)
+        items = [{"id": "d", "title": "Hacker greifen Spital an", "category": "incident", "swiss": False,
+                  "ai_swiss": "no", "places": [], "published": "2026-12-20T14:00:00Z", "source": "20min-de",
+                  "link": "https://www.20min.ch/story/schweiz-spital-1"}]
+
+        def poster(url, token, payload):
+            return {"choices": [{"message": {"content": json.dumps(
+                {"items": [{"i": 0, "org": None, "place": None, "swiss": "yes", "same": None}]})}}]}
+        ai.second(items, {}, {}, [("FMEP", "lfm1")], collect.in_title, poster=poster, swiss_url=lambda l: True)
+        self.assertFalse(items[0]["swiss"])  # its own "yes" is not used
