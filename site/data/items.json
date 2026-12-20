@@ -1,5 +1,25 @@
 [
  {
+  "id": "86deb553e5a23fd5",
+  "title": "Votre réservation de ski pourrait servir à vous arnaquer sur WhatsApp",
+  "link": "https://www.blick.ch/fr/suisse/ski-votre-reservation-pourrait-servir-a-vous-arnaquer-sur-whatsapp/wh842nw",
+  "source": "blick-fr",
+  "source_name": "Blick Romandie",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-20T20:06:13Z",
+  "category": "advisory",
+  "swiss": true,
+  "ai_category": "advisory",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-20T20:17:49Z",
+  "places": [],
+  "cluster": "86deb553e5a23fd5"
+ },
+ {
   "id": "a2c77db970b2c774",
   "title": "Cyberattacchi e truffe su Twint: come reagire prima, durante e dopo",
   "link": "https://www.tio.ch/svizzera/attualita/1969415/essere-dati-bacs-possono-attacchi-informatici-privati-fare",

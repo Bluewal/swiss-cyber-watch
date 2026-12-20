@@ -448,7 +448,7 @@
   {
    "day": "2026-12-20",
    "incident": 1,
-   "other": 1
+   "other": 2
   }
  ],
  "ransomware": {
@@ -684,9 +684,9 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-20T19:47:51Z",
+  "generated": "2026-12-20T20:17:49Z",
   "7": {
-   "stories": 56,
+   "stories": 57,
    "incidents": 20,
    "incident_started": {
     "abee10c6c94d2bd8": "2026-12-20T08:41:50Z",
@@ -853,7 +853,7 @@
    ]
   },
   "30": {
-   "stories": 77,
+   "stories": 78,
    "incidents": 30,
    "incident_started": {
     "abee10c6c94d2bd8": "2026-12-20T08:41:50Z",
@@ -1057,7 +1057,7 @@
    ]
   },
   "90": {
-   "stories": 87,
+   "stories": 88,
    "incidents": 31,
    "incident_started": {
     "abee10c6c94d2bd8": "2026-12-20T08:41:50Z",
