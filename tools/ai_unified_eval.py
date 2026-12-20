@@ -25,6 +25,8 @@ import collect  # noqa: E402
 ai.CALL_BUDGET = 10**6  # a manual test, not a collector run
 if os.environ.get("VICTIM") == "true":  # the rule on who the organisation is (ai.VICTIM), to test it
     ai.VICTIM = True
+if os.environ.get("SUPPLIER") == "true":  # the supplier rule (ai.SUPPLIER), to test it
+    ai.SUPPLIER = True
 if os.environ.get("SEAT") == "0":  # the question without the seat line, to compare
     ai.SEAT = False
 
