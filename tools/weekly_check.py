@@ -181,14 +181,22 @@ def main() -> int:
               and i["swiss"] and not i.get("corrected") and i["cluster"] not in counted]
     not_swiss = [i for i in recent if i["category"] == "incident" and not i["swiss"] and not i.get("corrected")
                  and (rules.is_swiss(i["title"]) or i.get("ai_swiss") == "unsure") and i["cluster"] not in counted]
+    # The model named an attacked organisation (from the teaser) but kept the category from a vague headline
+    # (19.12.2026: Blick "Sonne, Schnee und Cybercrime", the Feratel hack).
+    named = [i for i in recent if i.get("ai_target") and i.get("ai_category") not in (None, "incident")
+             and not i.get("corrected") and i["cluster"] not in counted]
+    details.append(f"\nAn organisation named as attacked by the AI, but no incident ({len(named)}): a vague headline "
+                   "over a real attack?")
+    details += [f"- {i['category']}: [{i['title']}]({i['link']}) ({i.get('source_name')}, organisation: {i['ai_target']})"
+                for i in named] or ["- none"]
     details.append(f"\nSwiss, an advisory for the AI, an incident for the keyword rules ({len(missed)}): an attack "
                    "taken for a warning, or a rightful warning (by an authority, a scam)?")
     details += [f"- {i['category']}: [{i['title']}]({i['link']}) ({i.get('source_name')})" for i in missed] or ["- none"]
     details.append(f"\nAn incident marked not Swiss although the rules or the AI see a doubt ({len(not_swiss)}): "
                    "a missed Swiss incident?")
     details += [f"- [{i['title']}]({i['link']}) ({i.get('source_name')}, AI swiss: {i.get('ai_swiss')})" for i in not_swiss] or ["- none"]
-    if missed or not_swiss:
-        problems.append(f"{len(missed) + len(not_swiss)} articles to judge (a correction line each if wrong)")
+    if missed or not_swiss or named:
+        problems.append(f"{len(missed) + len(not_swiss) + len(named)} articles to judge (a correction line each if wrong)")
     r.section("Possibly missed incidents", problems, details)
 
     # 5. Stories: big non-incident stories (unrelated articles chained by a shared word).
