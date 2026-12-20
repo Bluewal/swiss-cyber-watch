@@ -10,7 +10,7 @@ exact lines, and waits for Lucien's yes.
    - *Collection and AI*: last collection under 2 h ago, AI fallback never used, every article answered by the AI, no consistency problem (the story check included).
    - *Sources*: failed runs per source, and what each brings (stories and Swiss incidents only it has, first on an incident). A source failing in more than a quarter of the runs is a LOOK.
    - *Incidents*: every Swiss incident story started in the period, to read once: one organisation each, none twice, each a real attack. Two stories whose organisations share a word are a LOOK.
-   - *Possibly missed incidents*: attacks the AI may have taken for a warning, incidents marked not Swiss with a doubt.
+   - *Possibly missed incidents*: attacks the AI may have taken for a warning, incidents marked not Swiss with a doubt, and articles where the AI named an attacked organisation (from the teaser) under a headline too vague to be an incident.
    - *Large non-incident stories*: known weakness, changes no incident figure; note it, nothing more.
    - *Ransomware and Radar*: a good read in the last 30 h; no victim name.
    - *Dropped as off topic*: articles the AI found not about cyber at all (`site/data/offtopic.json`): read each title. A real cyber article there is wrong: put it back with a correction that gives its category.
