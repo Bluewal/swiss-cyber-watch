@@ -1280,13 +1280,17 @@ function renderRansomware() {
   alert.hidden = !recent.length;
   if (recent.length) {
     const total = recent.reduce((sum, w) => sum + w.count, 0), groups = new Map();
-    for (const w of recent) for (const [g, n] of Object.entries(w.groups || {})) groups.set(g, (groups.get(g) || 0) + n);
+    // The groups are known for the weeks of the last 30 days: the share is said of those weeks' claims only.
+    const known = recent.filter((w) => w.groups), knownTotal = known.reduce((sum, w) => sum + w.count, 0);
+    for (const w of known) for (const [g, n] of Object.entries(w.groups)) groups.set(g, (groups.get(g) || 0) + n);
     const [top, count] = [...groups.entries()].sort((a, b) => b[1] - a[1])[0] || [];
     const span = recent.length === 1 ? "this week" : `in ${recent.length} weeks`;
-    alert.replaceChildren(el("span", { class: "ping-inline inc", "aria-hidden": "true" }), el("b", { text: "Unusual: " }),
-      `${total} claims ${span}, usually ~${Math.round(median)} a week`,
-      ...(top && count / total >= 0.4 ? [" · mostly ", el("span", { class: "g", text: top }), " ",
-        el("a", { href: `https://www.ransomware.live/group/${encodeURIComponent(top)}`, rel: "noopener noreferrer", text: "profile ↗" })] : []));
+    // Factual and short: the rule, the claims, the median week, the leading group's count (named from 40 %).
+    alert.replaceChildren(el("span", { class: "ping-inline inc", "aria-hidden": "true" }), el("b", { text: `Over 2× the median (${Math.round(median)}/week): ` }),
+      `${total} claims ${span}`,
+      ...(top && count / knownTotal >= 0.4 ? [` · ${count}${knownTotal === total ? "" : " in 30 days"} by `,
+        el("a", { class: "g", href: `https://www.ransomware.live/group/${encodeURIComponent(top)}`, rel: "noopener noreferrer",
+          title: `${top}'s profile on ransomware.live`, text: `${top} ↗` })] : []));
   }
 
   // link(name): the group's profile on ransomware.live (background, techniques, exploited flaws).
