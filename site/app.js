@@ -512,6 +512,24 @@ function placeLabels(entries, W, H, font = 15) {
 }
 
 let mapSwept = false, mapSweep = null;
+// A period picked by the reader replays the sweep once more, if the map is on screen (bind(), the periods).
+let sweepAgain = false, sweepTimers = [];
+function runSweep(box, turn) {
+  sweepTimers.forEach(clearTimeout);
+  box.classList.remove("sweep-wait", "settling");
+  box.classList.add("sweeping");
+  // The ending: as the needle completes its turn, the heat around the places warms up (style.css,
+  // .settling); then the needle, rings and echoes leave the page.
+  sweepTimers = [setTimeout(() => box.classList.add("settling"), turn * 0.85),
+    setTimeout(() => {
+      box.classList.remove("sweeping", "settling");
+      box.querySelectorAll(".sweep, .blip").forEach((n) => n.remove());
+    }, turn + 1000)];
+}
+function onScreen(node) {
+  const r = node.getBoundingClientRect();
+  return r.bottom > 0 && r.top < (window.innerHeight || document.documentElement.clientHeight);
+}
 
 // The incident log and the map answer each other on hover (a mouse only; on touch, a tap filters): an
 // incident lights its places, a place lights its incidents.
@@ -547,7 +565,10 @@ function renderMap(period) {
   const root = svg("svg", { viewBox: `0 0 ${W} ${H}` });
   // The radar sweep's centre (below) and the time its needle takes for one turn.
   const SX = W / 2, SY = H / 2, TURN = 1300;
-  const sweep = !mapSwept && !REDUCED && "IntersectionObserver" in window;
+  // Again on a period switch, over the grid already drawn (it does not disappear), when the map is in view.
+  const again = sweepAgain && mapSwept && onScreen(box);
+  sweepAgain = false;
+  const sweep = (!mapSwept || again) && !REDUCED && "IntersectionObserver" in window;
   const grid = dots.map(([x, y]) => {
     const c = svg("circle", { cx: sx(x).toFixed(1), cy: sy(y).toFixed(1), r: r.toFixed(2), class: "px" });
     // Swept: each dot appears as the needle passes it (its angle from north, clockwise); otherwise west to east.
@@ -561,7 +582,7 @@ function renderMap(period) {
   // country, as in the logo, and the grid appears behind it. Not on a phone scrolled past, not twice, not
   // with reduced motion. The same dots and animation as before, plus one turning shape: no cost.
   if (sweep) {
-    box.classList.add("sweep-wait");
+    if (!again) box.classList.add("sweep-wait");
     // The needle and its fading trail: a 50° wedge, bright at its leading edge (style.css, .sweep).
     const R = Math.hypot(W, H) / 2 + 10, wedge = (deg) => {
       const a = (deg * Math.PI) / 180;
@@ -580,14 +601,7 @@ function renderMap(period) {
         if (!entries.some((e) => e.isIntersecting)) return;
         mapSweep.disconnect();
         mapSwept = true;
-        box.classList.replace("sweep-wait", "sweeping");
-        // The ending: as the needle completes its turn, the heat around the places warms up (style.css,
-        // .settling); then the needle, rings and echoes leave the page.
-        setTimeout(() => box.classList.add("settling"), TURN * 0.85);
-        setTimeout(() => {
-          box.classList.remove("sweeping", "settling");
-          box.querySelectorAll(".sweep, .blip").forEach((n) => n.remove());
-        }, TURN + 1000);
+        runSweep(box, TURN);
       }, { threshold: 0.35 });
       mapSweep.observe(box);
     }
@@ -699,6 +713,7 @@ function renderMap(period) {
   }
   if (!ranked.length) list.append(el("li", {}, el("span", { text: "No place named yet" })));
   box.replaceChildren(root, card);
+  if (again) runSweep(box, TURN);
   box.onkeydown = (e) => { if (e.key === "Escape") hideCard(); };
   box.onclick = (e) => { if (!e.target.closest(".city-g")) hideCard(); };
 }
@@ -1639,7 +1654,9 @@ function goTo(id, source) {
 function bind() {
   document.querySelectorAll(".periods button").forEach((b) =>
     b.addEventListener("click", () => {
+      const was = state.days;
       state.days = Number(b.dataset.days); state.shown = PAGE;
+      sweepAgain = state.days !== was;
       // A period picked by the reader: the charts and the map ease into the new period (style.css, .switch).
       // Live updates stay still (body.calm only).
       document.body.classList.remove("switch");
