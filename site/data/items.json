@@ -294,7 +294,8 @@
   "ai_same": "1e657bd7a23353be",
   "first_seen": "2026-12-19T10:48:31Z",
   "cluster": "2709bbc9814dc983",
-  "places": []
+  "places": [],
+  "recap": true
  },
  {
   "id": "484e755e632afb03",
@@ -732,7 +733,8 @@
   "ai_place": "",
   "first_seen": "2026-12-18T12:17:52Z",
   "places": [],
-  "cluster": "7d7f6cb8dc51ce91"
+  "cluster": "7d7f6cb8dc51ce91",
+  "recap": true
  },
  {
   "id": "db8c6947615798e7",
@@ -1417,7 +1419,8 @@
   "places": [
    "Biel"
   ],
-  "place_seat": true
+  "place_seat": true,
+  "recap": true
  },
  {
   "id": "1d99da91277e1148",
@@ -3070,7 +3073,8 @@
   "places": [],
   "ai_category": "other",
   "ai_swiss": "yes",
-  "cluster": "655c2cc7e247e7af"
+  "cluster": "655c2cc7e247e7af",
+  "recap": true
  },
  {
   "id": "5eda45e681719b53",
@@ -3241,7 +3245,8 @@
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "75f29816e141dba4",
   "places": [],
-  "ai_category": "other"
+  "ai_category": "other",
+  "recap": true
  },
  {
   "id": "ea6f196ecc340e7b",
