@@ -1,5 +1,29 @@
 [
  {
+  "id": "260422f1d47aef44",
+  "title": "Cyberattackers steal data of Swiss canton civil servants",
+  "link": "https://www.swissinfo.ch/eng/various/cyberattack-data-on-valais-civil-servants-stolen/92574455",
+  "source": "swissinfo",
+  "source_name": "Swissinfo",
+  "kind": "press",
+  "lang": "en",
+  "published": "2026-12-20T12:50:41Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "",
+  "ai_same": "",
+  "first_seen": "2026-12-20T13:18:03Z",
+  "cluster": "260422f1d47aef44",
+  "places": []
+ },
+ {
   "id": "941248659e6e2afc",
   "title": "Cyberangriffe und Datenlecks – Hacker erbeuten Daten von Walliser Staatsangestellten",
   "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-hacker-erbeuten-daten-von-walliser-staatsangestellten",
@@ -733,8 +757,8 @@
   "ai_place": "",
   "first_seen": "2026-12-18T12:17:52Z",
   "places": [],
-  "cluster": "7d7f6cb8dc51ce91",
-  "recap": true
+  "recap": true,
+  "cluster": "7d7f6cb8dc51ce91"
  },
  {
   "id": "db8c6947615798e7",
@@ -1419,8 +1443,8 @@
   "places": [
    "Biel"
   ],
-  "place_seat": true,
-  "recap": true
+  "recap": true,
+  "place_seat": true
  },
  {
   "id": "1d99da91277e1148",
@@ -3073,8 +3097,8 @@
   "places": [],
   "ai_category": "other",
   "ai_swiss": "yes",
-  "cluster": "655c2cc7e247e7af",
-  "recap": true
+  "recap": true,
+  "cluster": "655c2cc7e247e7af"
  },
  {
   "id": "5eda45e681719b53",

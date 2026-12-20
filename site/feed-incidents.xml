@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed-incidents.xml"/>
-  <updated>2026-12-20T10:40:45Z</updated>
+  <updated>2026-12-20T12:50:41Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:260422f1d47aef44</id>
+    <title>Cyberattackers steal data of Swiss canton civil servants</title>
+    <link rel="alternate" href="https://www.swissinfo.ch/eng/various/cyberattack-data-on-valais-civil-servants-stolen/92574455"/>
+    <published>2026-12-20T12:50:41Z</published>
+    <updated>2026-12-20T12:50:41Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swissinfo</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:abee10c6c94d2bd8</id>
     <title>Les données de fonctionnaires valaisans dérobées dans une cyberattaque</title>
