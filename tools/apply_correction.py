@@ -31,6 +31,7 @@ KINDS = {
     "Change the category": "category",
     "Missed incident": "missed",
     "Wrong organisation": "organisation",
+    "Wrong place: where the incident hit": "place",
     "Wrong place: the organisation's head office": "seat",
     "Swiss: yes": "swiss_yes",
     "Swiss: no": "swiss_no",
@@ -119,12 +120,15 @@ def build(form: dict, items: list[dict], dropped: list[dict], communes: dict) ->
         if not value:
             raise Refused("value: the organisation hit, as written in the article (\"none\" for no organisation)")
         return link, {"organisation": "" if value.lower() == "none" else value}
-    if kind == "seat":
+    if kind in ("seat", "place"):
         index = collect.commune_index(communes)
         hit = index.get(collect.fold(value))
         if not hit:
-            raise Refused(f"{value!r} is not a Swiss municipality as officially written (e.g. Zürich, Biel/Bienne)")
-        return link, {"seat": hit[0]}
+            raise Refused(f"{value!r} is not a Swiss municipality as officially written (e.g. Zürich, Biel/Bienne,"
+                          " Saanen for Gstaad); the map shows Switzerland only")
+        # "place": where it hit, shown as a place (20.12.2026: Feratel, Innsbruck, hit Swiss resorts such as
+        # Gstaad); "seat": where the organisation is based, shown "(head office)". The other one is cleared.
+        return link, ({"place": hit[0], "seat": None} if kind == "place" else {"seat": hit[0], "place": None})
     if kind in ("swiss_yes", "swiss_no"):
         return link, {"swiss": kind == "swiss_yes"}
     if kind == "join":
@@ -184,13 +188,15 @@ def main() -> int:
             story_wide = KINDS.get(form["what"].strip()) in ("not_incident", "organisation")
             links = story_links(link, items) if story_wide else [link]
             for each in links:
-                entry = {**corrections["items"].get(each, {}), **fix}
+                # A field set to None by the fix is taken out (a place by hand replaces a head office, and back).
+                entry = {k: v for k, v in {**corrections["items"].get(each, {}), **fix}.items() if v is not None}
                 entry["note"] = f"{note} {tag}"
                 corrections["items"][each] = entry
             now = "[x]" in form["now"].lower()
             when = "now (a collection run starts)" if now else "at the next collection, within 30 minutes"
             more = f" and the {len(links) - 1} other article(s) of its story" if len(links) > 1 else ""
-            message = (f"Written: `{json.dumps(fix, ensure_ascii=False)}` for {link}{more}. Applied {when}. "
+            shown = {k: v for k, v in fix.items() if v is not None}
+            message = (f"Written: `{json.dumps(shown, ensure_ascii=False)}` for {link}{more}. Applied {when}. "
                        "Reopen this issue to undo.")
             changed = True
     except Refused as exc:
