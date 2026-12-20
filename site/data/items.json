@@ -17,11 +17,14 @@
   "ai_rev": "2026-12-18",
   "ai_swiss": "yes",
   "ai_place": "",
-  "ai_target": "",
+  "ai_target": "FMEP",
   "ai_same": "",
   "first_seen": "2026-12-20T08:47:48Z",
   "cluster": "abee10c6c94d2bd8",
-  "places": []
+  "places": [
+   "Sion"
+  ],
+  "corrected": true
  },
  {
   "id": "80013f64a82cded7",
