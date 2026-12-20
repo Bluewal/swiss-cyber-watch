@@ -758,13 +758,6 @@
      "newest": "2026-12-18T16:29:18Z"
     },
     {
-     "name": "Basel",
-     "stories": 2,
-     "incidents": 2,
-     "last": "2709bbc9814dc983",
-     "newest": "2026-12-19T10:27:10Z"
-    },
-    {
      "name": "Biel",
      "stories": 2,
      "incidents": 1,
@@ -791,6 +784,13 @@
      "incidents": 1,
      "last": "e4f3cae6e599bde7",
      "newest": "2026-12-17T12:29:23Z"
+    },
+    {
+     "name": "Basel",
+     "stories": 1,
+     "incidents": 1,
+     "last": "1e657bd7a23353be",
+     "newest": "2026-12-18T18:47:52Z"
     },
     {
      "name": "Bellinzona",
@@ -941,13 +941,6 @@
      "newest": "2026-12-18T16:29:18Z"
     },
     {
-     "name": "Basel",
-     "stories": 2,
-     "incidents": 2,
-     "last": "2709bbc9814dc983",
-     "newest": "2026-12-19T10:27:10Z"
-    },
-    {
      "name": "Biel",
      "stories": 2,
      "incidents": 1,
@@ -981,6 +974,13 @@
      "incidents": 1,
      "last": "e4f3cae6e599bde7",
      "newest": "2026-12-17T12:29:23Z"
+    },
+    {
+     "name": "Basel",
+     "stories": 1,
+     "incidents": 1,
+     "last": "1e657bd7a23353be",
+     "newest": "2026-12-18T18:47:52Z"
     },
     {
      "name": "Bellinzona",
@@ -1140,13 +1140,6 @@
      "newest": "2026-12-18T16:29:18Z"
     },
     {
-     "name": "Basel",
-     "stories": 2,
-     "incidents": 2,
-     "last": "2709bbc9814dc983",
-     "newest": "2026-12-19T10:27:10Z"
-    },
-    {
      "name": "Biel",
      "stories": 2,
      "incidents": 1,
@@ -1180,6 +1173,13 @@
      "incidents": 1,
      "last": "e4f3cae6e599bde7",
      "newest": "2026-12-17T12:29:23Z"
+    },
+    {
+     "name": "Basel",
+     "stories": 1,
+     "incidents": 1,
+     "last": "1e657bd7a23353be",
+     "newest": "2026-12-18T18:47:52Z"
     },
     {
      "name": "Bellinzona",
