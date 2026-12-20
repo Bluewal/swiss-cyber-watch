@@ -570,7 +570,7 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
 @media (max-width: 600px) { .tagline { display: none; } }
 /* Incidents first, the map beside them. */
 /* The map takes the wider column: Switzerland is 1.6 times wider than tall, so its size is its width. */
-.grid.board { grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr); }
+.grid.board { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
 /* The place list under the map: on a phone only (the points are small to tap there); on a wide screen the
    points and their card do the same. */
 @media (max-width: 960px) { .grid.board { grid-template-columns: 1fr; } }
