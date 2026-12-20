@@ -511,7 +511,11 @@
     "groups": {
      "thegentlemen": 2,
      "m3rx": 2,
-     "emperador": 1
+     "emperador": 1,
+     "bravox": 1,
+     "Inception": 1,
+     "Booba Project": 1,
+     "Kotik": 1
     }
    },
    {
@@ -520,7 +524,12 @@
     "groups": {
      "ven0m": 12,
      "incransom": 2,
-     "bravox": 1
+     "bravox": 1,
+     "Onslaught": 1,
+     "2027 Dataleaks": 1,
+     "thegentlemen": 1,
+     "Booba Project": 1,
+     "TheCabal": 1
     }
    },
    {
@@ -529,7 +538,9 @@
     "groups": {
      "ven0m": 12,
      "Falcon": 1,
-     "Syntax": 1
+     "Syntax": 1,
+     "Memory Hole": 1,
+     "2027 Dataleaks": 1
     }
    }
   ],
@@ -673,7 +684,7 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-20T06:47:48Z",
+  "generated": "2026-12-20T06:57:13Z",
   "7": {
    "stories": 53,
    "incidents": 18,
