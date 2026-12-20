@@ -227,3 +227,18 @@ class OfcsPage(unittest.TestCase):
         self.assertEqual(len(items), 2)
         self.assertTrue(all(i["swiss"] and i["source_name"] == "OFCS" and i["kind"] == "official" for i in items))
         self.assertTrue(items[0]["teaser"])
+
+
+class OfficialNotices(unittest.TestCase):
+    def test_two_notices_of_one_official_source_stay_apart(self):
+        import collect
+        base = {"source": "ofcs", "kind": "official", "category": "advisory", "swiss": True}
+        items = [{**base, "id": "a", "title": "Hameçonnage au nom de l’Administration fédérale des contributions (AFC)",
+                  "published": "2026-11-09T00:00:00Z"},
+                 {**base, "id": "b", "title": "Hameçonnage au nom du registre de commerce (OFRC)",
+                  "published": "2026-11-09T01:00:00Z"},
+                 {**base, "id": "c", "title": "Java4Shell : faille critique dans Java", "published": "2026-11-18T00:00:00Z"},
+                 {**base, "id": "d", "title": "Mises à jour de sécurité pour Java annoncées", "published": "2026-11-17T00:00:00Z"}]
+        items.sort(key=lambda i: i["published"])
+        collect.assign_clusters(items)
+        self.assertEqual(len({i["cluster"] for i in items}), 4)

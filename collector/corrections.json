@@ -39,6 +39,7 @@
     "https://www.20min.ch/story/daten-von-spendern-hacker-greifen-kinderhilfswerk-terre-des-hommes-an-103686161": {"organisation": "Terre des hommes", "note": "nom sans Kinderhilfswerk (#185)"},
     "https://www.blick.ch/fr/suisse/cyberattaque-une-fuite-de-donnees-frappe-rolex/x8cw1sf": {"same_as": "https://www.20min.ch/fr/story/securite-rolex-derniere-victime-en-date-de-la-vague-de-cyberattaques-103688266", "note": "Same incident (#219)"},
     "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-hacker-erbeuten-daten-von-walliser-staatsangestellten": {"same_as": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/", "note": "same theft of Valais civil servants' data (FMEP); the SRF kicker word Datenlecks had tied it to Galaxus (audit 20.12.2026)"},
-    "https://www.20min.ch/story/hackerangriff-auf-axpo-groesster-stromversorger-der-schweiz-im-visier-103686501": {"organisation": "Axpo", "note": "the headline says only the largest power supplier: Axpo (link)"}
+    "https://www.20min.ch/story/hackerangriff-auf-axpo-groesster-stromversorger-der-schweiz-im-visier-103686501": {"organisation": "Axpo", "note": "the headline says only the largest power supplier: Axpo (link)"},
+    "https://www.swissinfo.ch/eng/various/cyberattack-data-on-valais-civil-servants-stolen/92574455": {"same_as": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/", "note": "same theft of Valais civil servants' data (FMEP), in English; no organisation in the headline"}
   }
 }
