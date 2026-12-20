@@ -7,8 +7,6 @@ body:
     attributes:
       value: |
         Only the site owner's corrections are applied; to report a mistake, open a blank issue instead.
-        Tip: open the dashboard once with `?edit` at the end of its address; every article then has a ✎ link
-        that opens this form with its link already filled in.
   - type: input
     id: link
     attributes:
