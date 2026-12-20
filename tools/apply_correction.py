@@ -192,7 +192,9 @@ def main() -> int:
                 entry = {k: v for k, v in {**corrections["items"].get(each, {}), **fix}.items() if v is not None}
                 entry["note"] = f"{note} {tag}"
                 corrections["items"][each] = entry
-            now = "[x]" in form["now"].lower()
+            # At once by default since 20.12.2026 (the box asks to wait); an older form's box asked to apply now.
+            when_text = form["now"].lower()
+            now = ("[x]" not in when_text) if "wait" in when_text else ("[x]" in when_text)
             when = "now (a collection run starts)" if now else "at the next collection, within 30 minutes"
             more = f" and the {len(links) - 1} other article(s) of its story" if len(links) > 1 else ""
             shown = {k: v for k, v in fix.items() if v is not None}

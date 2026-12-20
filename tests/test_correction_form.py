@@ -86,6 +86,21 @@ class RunTests(unittest.TestCase):
             ac.main()
         return out.call_args[0][0], result.read_text()
 
+    def test_applied_at_once_unless_asked_to_wait(self):
+        for wait, expected in ((False, "changed now"), (True, "changed")):
+            with tempfile.TemporaryDirectory() as tmp:
+                data = Path(tmp) / "data"
+                data.mkdir()
+                (data / "items.json").write_text(json.dumps(ITEMS))
+                (data / "offtopic.json").write_text(json.dumps(DROPPED))
+                corr = Path(tmp) / "corrections.json"
+                corr.write_text(json.dumps({"_comment": "c", "items": {}}))
+                text = body("https://x.ch/gastro", "Join an incident", "Aleno").replace(
+                    "- [ ] Apply now (…)", f"- [{'X' if wait else ' '}] Wait for the next collection run instead (within 30 minutes)")
+                with mock.patch.object(ac, "CORRECTIONS", corr), mock.patch.object(ac, "DATA", data):
+                    status, _ = self.run_issue(tmp, text, 9)
+                self.assertEqual(status, expected)
+
     def test_write_then_undo_keeps_the_file_valid(self):
         with tempfile.TemporaryDirectory() as tmp:
             data = Path(tmp) / "data"

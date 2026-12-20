@@ -6,12 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Only the site owner's corrections are applied. To report a mistake, open a blank issue instead.
-        **Value** by choice: *Not an incident*: other (default), advisory, law or policy · *Change the category*
-        and *Put back*: incident, law, advisory, policy or other · *Missed incident*: the organisation hit (optional)
-        · *Wrong organisation*: the name as written in the article, or none · *Wrong place*: the Swiss municipality
-        (Zürich, Biel/Bienne, Saanen for Gstaad): where it hit (a Swiss customer of a foreign company), or the head office · *Join an incident*: the organisation shown on the site, or another article's link
-        · otherwise empty.
+        Only the site owner's corrections are applied; to report a mistake, open a blank issue instead.
   - type: input
     id: link
     attributes:
@@ -23,18 +18,19 @@ body:
     id: what
     attributes:
       label: What is wrong
+      description: Most used first.
       options:
+        - Join an incident
+        - "Swiss: yes"
+        - "Swiss: no"
         - Not an incident
-        - "Off topic: hide it"
-        - Change the category
         - Missed incident
         - Wrong organisation
         - "Wrong place: where the incident hit"
         - "Wrong place: the organisation's head office"
-        - "Swiss: yes"
-        - "Swiss: no"
-        - Join an incident
         - "Separate: a story of its own"
+        - Change the category
+        - "Off topic: hide it"
         - Put back an article dropped as off topic
     validations:
       required: true
@@ -42,14 +38,23 @@ body:
     id: value
     attributes:
       label: Value
+      description: >-
+        Join → the organisation shown on the site (FMEP), or another article's link ·
+        Not an incident → empty (context), or advisory, law, policy ·
+        Missed incident → the organisation hit (optional) ·
+        Wrong organisation → the name as written, or none ·
+        Wrong place → a Swiss municipality (Zürich, Biel/Bienne, Saanen for Gstaad) ·
+        Change the category / Put back → incident, law, advisory, policy or other ·
+        otherwise empty.
   - type: textarea
     id: note
     attributes:
-      label: Why
+      label: Why (optional)
       description: Kept in the public history of the corrections.
   - type: checkboxes
     id: now
     attributes:
       label: When
+      description: Applied at once by default (a normal collection run starts, no deploy).
       options:
-        - label: Apply now (a normal collection run, no deploy); otherwise at the next one, within 30 minutes
+        - label: Wait for the next collection run instead (within 30 minutes)
