@@ -266,6 +266,24 @@ def post(url: str, token: str, payload: dict) -> dict:
         raise AIError(type(exc).__name__) from None
 
 
+def probe(poster=None) -> dict:
+    """One tiny call through the gateway (a few tokens, about 0.0001 USD), for a run that asked the model
+    nothing: a blocked gateway (spend limit, token, model) must not stay silent on a quiet day (20.12.2026:
+    a spend limit left at 3 USD blocked every call for hours, unseen). {"ok": bool, "error": str | None}."""
+    account, token = os.environ.get("CLOUDFLARE_ACCOUNT_ID"), os.environ.get("CF_AIG_TOKEN")
+    if not account or not token:
+        return {"ok": None, "error": "not configured"}
+    payload = {"model": UNIFIED_MODELS[0], "temperature": 0, "max_tokens": 50, "reasoning_effort": REASONING,
+               "messages": [{"role": "user", "content": 'Answer with JSON only: {"ok": true}'}]}
+    try:
+        (poster or post)(URL.format(account=account, gateway=os.environ.get("CF_AIG_GATEWAY") or GATEWAY), token, payload)
+    except AIError as exc:
+        return {"ok": False, "error": str(exc)}
+    except Exception as exc:  # noqa: BLE001 - a check never breaks the run
+        return {"ok": False, "error": type(exc).__name__}
+    return {"ok": True, "error": None}
+
+
 def entries_of(text: str, count: int, key: str = "items") -> dict[int, dict]:
     """{index: entry} for the numbered entries of the model's answer; anything else is ignored."""
     found = re.search(r"\{.*\}", text or "", re.S)

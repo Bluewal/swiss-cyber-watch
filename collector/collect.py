@@ -315,6 +315,26 @@ def headline_places(title: str, patterns) -> list[str]:
 
 DUPLICATE_WINDOW = dt.timedelta(hours=48)
 FAILING_ALERT = dt.timedelta(hours=48)
+GATEWAY_CHECK = dt.timedelta(hours=24)  # a run that called no model checks the AI gateway at most this often
+
+
+def gateway_health(status: dict, previous: dict | None, now: dt.datetime, probe=None) -> dict:
+    """{"ok", "error", "checked"} for the AI gateway. A run that called the model tells it (an HTTP error of
+    either question means blocked); a run that called nothing keeps the previous check, renewed by one
+    tiny call (ai.probe) when it is older than GATEWAY_CHECK or was not ok."""
+    if status.get("error") == "not configured":
+        return {"ok": None, "error": "not configured", "checked": iso(now)}
+    errors = [e for e in (status.get("error"), (status.get("second") or {}).get("error"))
+              if e and e != "not configured" and str(e).startswith("HTTP")]
+    if errors:
+        return {"ok": False, "error": errors[0], "checked": iso(now)}
+    if ai.calls or status.get("labelled") or (status.get("second") or {}).get("asked"):
+        return {"ok": True, "error": None, "checked": iso(now)}
+    previous = previous if isinstance(previous, dict) else {}
+    checked = previous.get("checked")
+    if previous.get("ok") and checked and now - parse_iso(checked) < GATEWAY_CHECK:
+        return previous
+    return {**(probe or ai.probe)(), "checked": iso(now)}
 
 
 def title_key(title: str) -> str:
@@ -508,6 +528,10 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
               + (f" - {second['error']}" if second["error"] else ""), file=sys.stderr)
         if ai_status:
             ai_status["second"] = second
+        # The gateway's health: from this run's calls, or, when the run asked nothing, from one tiny call
+        # once a day (GATEWAY_CHECK), so that a blocked gateway is reported even on a day without news.
+        if ai_status:
+            ai_status["gateway"] = gateway_health(ai_status, (previous_meta.get("ai") or {}).get("gateway"), now)
     extra_places = ai_places(items, places_cfg, patterns, load_json(COLLECTOR / "communes.json", {}))
     places_cfg = {**places_cfg, "places": places_cfg.get("places", []) + extra_places}
     patterns = place_patterns(places_cfg)
@@ -587,6 +611,11 @@ def health_problems(meta: dict, radar: dict | None, now: dt.datetime) -> list[st
     if feeds and working * 2 < len(feeds):
         problems.append(f"only {working}/{len(feeds)} news sources working")
     model = meta.get("ai") or {}
+    gateway = model.get("gateway") or {}
+    if gateway.get("ok") is False:
+        hint = ("the spend limit is reached: check AI Gateway -> default -> Policies"
+                if "spending limit" in str(gateway.get("error")).lower() else "check the AI Gateway (credits, token, model)")
+        problems.append(f"AI gateway blocked ({gateway.get('error')}): {hint}; articles fall back to keyword rules")
     if model.get("ok") is False:
         problems.append(f"AI labels failed ({model.get('error')}): keyword rules used instead")
     if model.get("fallback"):
