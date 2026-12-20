@@ -64,6 +64,10 @@ def apart(a: dict, b: dict) -> bool:
     # A correction "separate": the article is a story of its own (only a "same_as" by hand joins it).
     if a.get("separate") or b.get("separate"):
         return True
+    # Two publications of one official source are two notices, however alike their titles (20.12.2026: the OFCS
+    # warnings on phishing in the name of the tax administration and of the commercial register).
+    if a.get("kind") == "official" and a.get("source") == b.get("source"):
+        return True
     ka, kb = org_key(a.get("ai_target") or ""), org_key(b.get("ai_target") or "")
     return bool(ka and kb) and not same_org(ka, kb)
 
@@ -127,6 +131,7 @@ def assign_clusters(items: list[dict], ambiguous: frozenset = frozenset()) -> No
             if parse_iso(b["published"]) - a_when > window:
                 break
             if (not ROUNDUP_RE.search(b["title"]) and not b.get("ai_target") and not b.get("separate")
+                    and not (a.get("kind") == "official" and a.get("source") == b.get("source"))
                     and a_words & names(b["title"])):
                 ra, rb = find(a["cluster"]), find(b["cluster"])
                 if ra != rb:
