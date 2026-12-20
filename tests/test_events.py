@@ -118,6 +118,21 @@ class Grouping(unittest.TestCase):
         self.assertEqual(events, {})
 
 
+class Recaps(unittest.TestCase):
+    def test_recaps_of_the_gold_set(self):
+        """The 5 recaps of 7-20.12.2026 (roundups, overviews, a ticker) found by their headline; the only
+        headlines taken for one wrongly are lists of words that are not Swiss ("Winter, Cyberangriffe, Krieg")."""
+        import json
+        root = Path(__file__).resolve().parent.parent
+        gold = json.loads((root / "tests" / "gold.json").read_text(encoding="utf-8"))["items"]
+        found = {k: ev.title_format(ev.clean_title(g["title"], "")) != "article" for k, g in gold.items()}
+        expected = {k for k, g in gold.items() if g["format"] != "article"}
+        self.assertEqual(len(expected), 5)
+        self.assertTrue(expected <= {k for k, f in found.items() if f})
+        wrong = {k for k, f in found.items() if f} - expected
+        self.assertTrue(all(gold[k]["swiss"] != "yes" for k in wrong), [gold[k]["title"] for k in wrong])
+
+
 class TickerPlaces(unittest.TestCase):
     def test_ticker_gives_no_place(self):
         import collect

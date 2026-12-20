@@ -63,7 +63,7 @@ def ask(model: str, entries: list[dict], known: list[str]) -> tuple[dict[int, di
                "messages": [{"role": "system", "content": ai.unified_prompt()},
                             {"role": "user", "content": ai.user_message(entries, known)}]}
     if "gpt-oss" in model or "qwen3" in model or "deepseek" in model:  # reasoning: low is enough, far cheaper
-        payload["reasoning_effort"] = "low"
+        payload["reasoning_effort"] = ai.REASONING  # "low" in the collector; the reference test can ask more
     data = ai.post(ai.URL.format(account=os.environ["CF_ACCOUNT_ID"], gateway=ai.GATEWAY),
                    os.environ["CF_AIG_TOKEN"], payload)
     text = data["choices"][0]["message"].get("content") or ""
@@ -89,7 +89,8 @@ def checked(answer: dict | None, entry: dict) -> dict | None:
     return {"category": cat, "swiss": swiss, "org": org if cat == "incident" else None, "place": place,
             "same": ai.same_index(answer.get("same"), len(entry.get("known") or [])) if cat == "incident" else None,
             "dropped": [k for k in ("org", "place") if answer.get(k) and not {"org": org, "place": place}[k]],
-            "seat": answer.get("seat") if cat == "incident" and isinstance(answer.get("seat"), str) else None}
+            "seat": answer.get("seat") if cat == "incident" and isinstance(answer.get("seat"), str) else None,
+            "recap": answer.get("recap") if isinstance(answer.get("recap"), bool) else None}
 
 
 def run(model: str, entries: list[dict], items: list[dict] | None = None) -> tuple[list, dict, list, float]:
