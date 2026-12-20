@@ -125,6 +125,13 @@ class ClusterTests(unittest.TestCase):
         self.assertNotEqual(items[0]["cluster"], items[1]["cluster"])
         self.assertEqual(items[1]["cluster"], items[2]["cluster"], "same name, same event")
 
+    def test_srf_ticker_kicker_does_not_group(self):
+        from stories import grouping_title
+        a = {"source": "srf", "title": "Cyberangriffe und Datenlecks – Hacker erbeuten Daten von Walliser Staatsangestellten"}
+        self.assertEqual(grouping_title(a), "Hacker erbeuten Daten von Walliser Staatsangestellten")
+        b = {"source": "20min-de", "title": "Cyberattacken im Stundentakt – «Staat muss aktiver werden»"}
+        self.assertEqual(grouping_title(b), b["title"], "only the sources with a running kicker")
+
     def test_two_organisations_are_two_stories(self):
         # Seen 17.12.2026: "Le Zoo de Zurich victime à son tour d'une cyberattaque" joined the Swica story
         # (alike headlines) and an article on the insurer Zurich (the name "Zurich").

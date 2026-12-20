@@ -53,6 +53,21 @@ def merge(existing: list[dict], new: list[dict], now: dt.datetime, ambiguous: fr
     return items[:MAX_ITEMS]
 
 
+# Sources whose headlines start with a running kicker shared by unrelated articles: SRF's live tickers
+# ("Cyberangriffe und Datenlecks – Hacker erbeuten Daten von Walliser Staatsangestellten", 20.12.2026, joined
+# the Galaxus story through "Datenlecks"; "Anstieg wegen KI-Agenten – …" tied Galaxus to the BACS report on
+# 18.12.2026). For grouping, the headline is read after the kicker.
+KICKER_SOURCES = frozenset({"srf"})
+KICKER_SEP = " – "
+
+
+def grouping_title(item: dict) -> str:
+    title = item["title"]
+    if item.get("source") in KICKER_SOURCES and KICKER_SEP in title:
+        return title.split(KICKER_SEP, 1)[1]
+    return title
+
+
 def apart(a: dict, b: dict) -> bool:
     """Two incidents on different organisations (ai_target) are never one story, however alike their
     headlines: "Swica à son tour victime d'une cyberattaque" and "Le Zoo de Zurich victime à son tour…".
@@ -81,7 +96,7 @@ def assign_clusters(items: list[dict], ambiguous: frozenset = frozenset()) -> No
     heads: list[tuple[dt.datetime, set[str], str, dict]] = []
     for item in items:
         when = parse_iso(item["published"])
-        words = tokens(item["title"])
+        words = tokens(grouping_title(item))
         best, best_score = None, 0.0
         for head_when, head_words, cluster, head in heads:
             if abs(when - head_when) > window or apart(item, head):
@@ -96,7 +111,7 @@ def assign_clusters(items: list[dict], ambiguous: frozenset = frozenset()) -> No
             heads.append((when, words, item["id"], item))
 
     # Pass 2: rare shared names, any category, any language.
-    df = Counter(w for item in items for w in tokens(item["title"]))
+    df = Counter(w for item in items for w in tokens(grouping_title(item)))
     parent: dict[str, str] = {}
 
     def find(x):
@@ -115,7 +130,7 @@ def assign_clusters(items: list[dict], ambiguous: frozenset = frozenset()) -> No
 
     incidents = items  # all categories; the list is sorted oldest first
     for a_idx, a in enumerate(incidents):
-        a_words = names(a["title"])
+        a_words = names(grouping_title(a))
         # A roundup ("En bref: Nestlé, Bedag, Helsana…") names several events: it must not bridge them.
         if not a_words or ROUNDUP_RE.search(a["title"]) or a.get("ai_target") or a.get("separate"):
             continue
@@ -124,7 +139,7 @@ def assign_clusters(items: list[dict], ambiguous: frozenset = frozenset()) -> No
             if parse_iso(b["published"]) - a_when > window:
                 break
             if (not ROUNDUP_RE.search(b["title"]) and not b.get("ai_target") and not b.get("separate")
-                    and a_words & names(b["title"])):
+                    and a_words & names(grouping_title(b))):
                 ra, rb = find(a["cluster"]), find(b["cluster"])
                 if ra != rb:
                     parent[rb] = ra
