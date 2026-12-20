@@ -1,6 +1,6 @@
 // Pages Function: serves the dashboard's data live from Workers KV.
 //
-// The collector's files (site/data/*.json, feed.xml, feed-incidents.xml) are copied to KV after every
+// The collector's files (site/data/*.json, feed.xml, feed-incidents.xml, feed-claims.xml) are copied to KV after every
 // collection (tools/kv_sync.py), so new data is on the site without a Pages deploy. This Function runs
 // only for those paths (site/_routes.json); every other file is served by Pages as before.
 //
@@ -8,7 +8,7 @@
 // copy of the file included in the last deploy is served instead: older, never broken. The response
 // header X-Data-Source says which one ("kv" or "deploy").
 
-const KEY = /^(data\/[a-z0-9-]+\.json|feed\.xml|feed-incidents\.xml)$/;
+const KEY = /^(data\/[a-z0-9-]+\.json|feed\.xml|feed-incidents\.xml|feed-claims\.xml)$/;
 
 const TYPES = {
   json: "application/json; charset=utf-8",

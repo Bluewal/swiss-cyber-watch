@@ -93,7 +93,7 @@ class Digest(unittest.TestCase):
     def test_key_never_served(self):
         # The Pages Function serves only data/*.json and the two feeds.
         fn = (Path(__file__).resolve().parent.parent / "functions" / "[[path]].js").read_text("utf-8")
-        self.assertIn(r"/^(data\/[a-z0-9-]+\.json|feed\.xml|feed-incidents\.xml)$/", fn)
+        self.assertIn(r"/^(data\/[a-z0-9-]+\.json|feed\.xml|feed-incidents\.xml|feed-claims\.xml)$/", fn)
         self.assertFalse(X.KV_KEY.startswith("data/") or X.KV_KEY.endswith(".xml"))
 
 if __name__ == "__main__":

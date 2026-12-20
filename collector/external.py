@@ -21,7 +21,7 @@ def ransomware_aggregates(payload, now: dt.datetime) -> dict:
     if not isinstance(records, list):
         raise FeedError("unexpected ransomware payload")
 
-    dates, groups, sectors, groups30 = [], Counter(), Counter(), Counter()
+    dates, groups, sectors, groups30, claims30 = [], Counter(), Counter(), Counter(), []
     for record in records:
         if not isinstance(record, dict):
             continue
@@ -37,6 +37,12 @@ def ransomware_aggregates(payload, now: dt.datetime) -> dict:
         group_name = str(record.get("group") or record.get("group_name") or "unknown").strip()[:40] or "unknown"
         if now - when <= dt.timedelta(days=30):
             groups30[group_name] += 1
+            # Each claim of the last 30 days, for "new" claims and the latest ones: when it was posted, the
+            # group and the sector. Never the victim, its website or the source's link (whose id encodes it).
+            sector30 = str(record.get("activity") or record.get("sector") or "").strip()[:40]
+            if sector30.lower() in ("not found", "unknown", "n/a"):
+                sector30 = ""
+            claims30.append({"at": iso(when), "group": group_name, "sector": sector30})
         if now - when <= dt.timedelta(days=90):
             group = str(record.get("group") or record.get("group_name") or "unknown").strip()[:40]
             sector = str(record.get("activity") or record.get("sector") or "").strip()[:40]
@@ -69,6 +75,7 @@ def ransomware_aggregates(payload, now: dt.datetime) -> dict:
         "daily90": dict(sorted(daily.items())),
         "top_groups_90d": [{"name": g, "count": c} for g, c in groups.most_common(8)],
         "top_sectors_90d": [{"name": s, "count": c} for s, c in sectors.most_common(6)],
+        "claims30": sorted(claims30, key=lambda c: c["at"], reverse=True),
     }
 
 
@@ -175,7 +182,8 @@ def collect_radar(previous: dict | None, now: dt.datetime, token: str | None,
 
 
 RANSOMWARE_FIELDS = {"last30", "ytd", "year", "top_group_30d", "weekly", "daily90",
-                     "top_groups_90d", "top_sectors_90d", "attribution"}
+                     "top_groups_90d", "top_sectors_90d", "attribution", "claims30"}
+CLAIM_FIELDS = {"at", "group", "sector"}
 
 
 def assert_no_victim_names(ransomware: dict | None) -> None:
@@ -185,3 +193,6 @@ def assert_no_victim_names(ransomware: dict | None) -> None:
     extra = set(ransomware) - RANSOMWARE_FIELDS
     if extra:
         raise SystemExit(f"refusing to write unexpected ransomware fields: {sorted(extra)}")
+    for claim in ransomware.get("claims30") or []:
+        if not isinstance(claim, dict) or set(claim) - CLAIM_FIELDS:
+            raise SystemExit("refusing to write a claim with fields other than its date, group and sector")

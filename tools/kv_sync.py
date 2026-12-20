@@ -2,7 +2,7 @@
 """Copy the dashboard's data files to Cloudflare Workers KV, where the site reads them live.
 
 The site (HTML, CSS, JS) is deployed to Cloudflare Pages only when its code changes. The data the
-collector writes (site/data/*.json and the two Atom feeds) goes to a KV namespace instead, after every
+collector writes (site/data/*.json and the three Atom feeds) goes to a KV namespace instead, after every
 run, and a Pages Function (functions/[[path]].js) serves it at the same URLs: a new article is on the
 site within a minute of the run, without a deploy.
 
@@ -40,7 +40,7 @@ class SyncError(Exception):
 def served_files(site: Path = SITE) -> dict[str, bytes]:
     """The files the Pages Function serves from KV, by key (their path on the site, without the slash)."""
     files = {f"data/{p.name}": p for p in sorted((site / "data").glob("*.json"))}
-    for name in ("feed.xml", "feed-incidents.xml"):
+    for name in ("feed.xml", "feed-incidents.xml", "feed-claims.xml"):
         if (site / name).exists():
             files[name] = site / name
     out = {}
