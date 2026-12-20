@@ -1,5 +1,29 @@
 [
  {
+  "id": "be2e5a9b084c2ed7",
+  "title": "Eurostar: des données de voyageurs menacées après une cyberattaque",
+  "link": "https://www.lenouvelliste.ch/monde/eurostar-des-donnees-de-voyageurs-menacees-apres-une-cyberattaque-1526314",
+  "source": "lenouvelliste",
+  "source_name": "Le Nouvelliste",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-20T16:29:00Z",
+  "category": "incident",
+  "swiss": false,
+  "ai_seat": "",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "no",
+  "ai_place": "",
+  "ai_target": "Eurostar",
+  "ai_same": "",
+  "first_seen": "2026-12-20T16:47:49Z",
+  "places": [],
+  "cluster": "be2e5a9b084c2ed7"
+ },
+ {
   "id": "d58f2a6e2e5a2b2b",
   "title": "Le dark web sait presque tout des fonctionnaires valaisans",
   "link": "https://www.20min.ch/fr/story/cyberattaque-le-dark-web-sait-presque-tout-des-fonctionnaires-valaisans-103688727",
@@ -43,11 +67,14 @@
   "ai_model": "deepseek-v4.1-flash-1214",
   "ai_rev": "2026-12-18",
   "ai_swiss": "no",
-  "ai_place": "",
-  "ai_target": "",
+  "ai_place": "Kanton Wallis",
+  "ai_target": "ZMLP",
   "ai_same": "",
   "first_seen": "2026-12-20T14:47:49Z",
-  "places": [],
+  "places": [
+   "Sion"
+  ],
+  "ai2": "2026-12-20",
   "cluster": "04d84161daa34bc2"
  },
  {
@@ -1493,6 +1520,7 @@
   "ai_same": "",
   "first_seen": "2026-12-17T16:51:04Z",
   "places": [],
+  "ai2": "2026-12-20",
   "cluster": "e04a9f4dd1eda417"
  },
  {
