@@ -5,16 +5,25 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-20T08:41:50Z</updated>
+  <updated>2026-12-20T09:44:34Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:abee10c6c94d2bd8</id>
-    <title>Cyberattaque: données de fonctionnaires valaisans dérobées</title>
-    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/"/>
+    <title>Les données de fonctionnaires valaisans dérobées dans une cyberattaque</title>
+    <link rel="alternate" href="https://www.blick.ch/fr/suisse/romande/valais-les-donnees-de-fonctionnaires-derobees-dans-une-cyberattaque/he87kx6"/>
     <published>2026-12-20T08:41:50Z</published>
-    <updated>2026-12-20T08:41:50Z</updated>
+    <updated>2026-12-20T09:44:34Z</updated>
     <category term="incident"/>
-    <summary>Incident · LFM</summary>
+    <summary>Incident · Blick Romandie, LFM · 2 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:733993ada9c516b8</id>
+    <title>Un altro ciberattacco: rubati i dati di migliaia di funzionari vallesani</title>
+    <link rel="alternate" href="https://www.tio.ch/svizzera/cronaca/1969665/dati-attacco-vallesani-ciberattacco-funzionari-migliaia"/>
+    <published>2026-12-20T09:21:49Z</published>
+    <updated>2026-12-20T09:21:49Z</updated>
+    <category term="incident"/>
+    <summary>Incident · tio.ch</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:90cbc76e283f33e8</id>
@@ -447,14 +456,5 @@
     <updated>2026-12-15T09:20:49Z</updated>
     <category term="incident"/>
     <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT, LFM · 4 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:13a35ed774e3f7cc</id>
-    <title>Brack will 1000 Fr. von Rentner – er nennt sich «Betrugsopfer»</title>
-    <link rel="alternate" href="https://www.20min.ch/story/online-bestellung-brack-will-1000-fr-von-rentner-er-nennt-sich-betrugsopfer-103685218"/>
-    <published>2026-12-14T07:32:27Z</published>
-    <updated>2026-12-14T13:27:20Z</updated>
-    <category term="other"/>
-    <summary>Other · 20 Minuten, SRF News · 2 articles</summary>
   </entry>
 </feed>

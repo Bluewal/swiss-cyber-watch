@@ -1,5 +1,57 @@
 [
  {
+  "id": "b4ec1d3c254f7772",
+  "title": "Les données de fonctionnaires valaisans dérobées dans une cyberattaque",
+  "link": "https://www.blick.ch/fr/suisse/romande/valais-les-donnees-de-fonctionnaires-derobees-dans-une-cyberattaque/he87kx6",
+  "source": "blick-fr",
+  "source_name": "Blick Romandie",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-20T09:44:34Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "",
+  "ai_same": "",
+  "first_seen": "2026-12-20T09:47:49Z",
+  "cluster": "abee10c6c94d2bd8",
+  "places": [
+   "Sion"
+  ]
+ },
+ {
+  "id": "733993ada9c516b8",
+  "title": "Un altro ciberattacco: rubati i dati di migliaia di funzionari vallesani",
+  "link": "https://www.tio.ch/svizzera/cronaca/1969665/dati-attacco-vallesani-ciberattacco-funzionari-migliaia",
+  "source": "tio-ticino",
+  "source_name": "tio.ch",
+  "kind": "press",
+  "lang": "it",
+  "published": "2026-12-20T09:21:49Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "",
+  "ai_same": "",
+  "first_seen": "2026-12-20T09:47:49Z",
+  "cluster": "733993ada9c516b8",
+  "places": [
+   "Sion"
+  ]
+ },
+ {
   "id": "abee10c6c94d2bd8",
   "title": "Cyberattaque: données de fonctionnaires valaisans dérobées",
   "link": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/",
