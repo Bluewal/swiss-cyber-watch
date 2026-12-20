@@ -17,7 +17,7 @@
   "ai_rev": "2026-12-18",
   "ai_swiss": "yes",
   "ai_place": "",
-  "ai_target": "l'État",
+  "ai_target": "",
   "ai_same": "",
   "first_seen": "2026-12-20T14:47:49Z",
   "cluster": "d58f2a6e2e5a2b2b",
@@ -70,9 +70,11 @@
   "ai_target": "",
   "ai_same": "",
   "first_seen": "2026-12-20T14:17:49Z",
-  "cluster": "83d3e1a878049c4d",
+  "cluster": "abee10c6c94d2bd8",
   "places": [],
-  "ai2": "2026-12-20"
+  "ai2": "2026-12-20",
+  "same_as": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/",
+  "corrected": true
  },
  {
   "id": "260422f1d47aef44",
