@@ -388,7 +388,7 @@
   {
    "day": "2026-12-08",
    "incident": 0,
-   "other": 2
+   "other": 1
   },
   {
    "day": "2026-12-09",
@@ -835,7 +835,7 @@
    ]
   },
   "30": {
-   "stories": 81,
+   "stories": 80,
    "incidents": 29,
    "incident_started": {
     "800c16650a375dd7": "2026-12-19T15:32:15Z",
@@ -930,13 +930,6 @@
      "newest": "2026-12-18T16:29:18Z"
     },
     {
-     "name": "Vevey",
-     "stories": 3,
-     "incidents": 1,
-     "last": "603a1f9d11f4cabf",
-     "newest": "2026-12-15T19:57:00Z"
-    },
-    {
      "name": "Biel",
      "stories": 2,
      "incidents": 1,
@@ -949,6 +942,13 @@
      "incidents": 2,
      "last": "4a8e103dd780ac92",
      "newest": "2026-12-16T12:40:08Z"
+    },
+    {
+     "name": "Vevey",
+     "stories": 2,
+     "incidents": 1,
+     "last": "603a1f9d11f4cabf",
+     "newest": "2026-12-15T19:57:00Z"
     },
     {
      "name": "Altishofen",
@@ -1023,7 +1023,7 @@
    ]
   },
   "90": {
-   "stories": 85,
+   "stories": 84,
    "incidents": 30,
    "incident_started": {
     "800c16650a375dd7": "2026-12-19T15:32:15Z",
@@ -1120,13 +1120,6 @@
      "newest": "2026-12-18T16:29:18Z"
     },
     {
-     "name": "Vevey",
-     "stories": 3,
-     "incidents": 1,
-     "last": "603a1f9d11f4cabf",
-     "newest": "2026-12-15T19:57:00Z"
-    },
-    {
      "name": "Biel",
      "stories": 2,
      "incidents": 1,
@@ -1139,6 +1132,13 @@
      "incidents": 2,
      "last": "4a8e103dd780ac92",
      "newest": "2026-12-16T12:40:08Z"
+    },
+    {
+     "name": "Vevey",
+     "stories": 2,
+     "incidents": 1,
+     "last": "603a1f9d11f4cabf",
+     "newest": "2026-12-15T19:57:00Z"
     },
     {
      "name": "Altishofen",
