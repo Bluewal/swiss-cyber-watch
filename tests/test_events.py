@@ -118,6 +118,18 @@ class Grouping(unittest.TestCase):
         self.assertEqual(events, {})
 
 
+class TickerPlaces(unittest.TestCase):
+    def test_ticker_gives_no_place(self):
+        import collect
+        cfg = {"places": [{"name": "Basel", "lon": 7.6, "lat": 47.6, "words": ["basel"]},
+                          {"name": "Zurich", "lon": 8.5, "lat": 47.4, "words": ["zurich", "galaxus"]}]}
+        title = "Cyberangriffe und Datenlecks – Datendiebstahl bei Uni Basel +++ Galaxus bestätigt Cyberangriff"
+        self.assertEqual(collect.headline_places(title, collect.place_patterns(cfg)), [])
+        item = {"title": title, "places": [], "ai_place": "Basel"}
+        collect.ai_places([item], cfg, collect.place_patterns(cfg), {})
+        self.assertEqual(item["places"], [])
+
+
 class Files(unittest.TestCase):
     def test_no_duplicate_keys(self):
         """A key twice in a JSON object: the second silently wins (20.12.2026: a correction lost its category)."""

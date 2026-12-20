@@ -1,4 +1,4 @@
-"""Incidents as events (prototype, 20.12.2026; not wired into collect.py yet).
+"""Stories of Swiss incidents as events (since 20.12.2026; called by collect.run through group()).
 
 One incident = one organisation attacked (an entity of the registry) within FOLLOW_UP_DAYS. Every article
 that names that organisation as attacked belongs to it; a roundup or a live ticker names several and
@@ -7,8 +7,9 @@ belongs to each of them, but leads none. Grouping is a look-up in the registry, 
 Steps:
 1. clean_title: the outlet's kicker off ("Cyberangriffe und Datenlecks – …" at SRF), the format read
    (article, roundup, ticker "+++").
-2. Registry.resolve: the organisation's name, however written, to one entity (aliases learned from the
-   AI model's "same" answers and from corrections, kept in entities.json).
+2. Registry.resolve: the organisation's name, however written, to one entity: the names the AI model gave,
+   merged when its "same" answer joins two names that share a word or a correction (same_as) joins them;
+   other pairs only when confirmed by hand in collector/entities.json (listed by the weekly check).
 3. build_events: entity + time window -> event; articles of another category join the event whose
    organisation their headline names (one only, within CLUSTER_WINDOW_DAYS).
 """

@@ -307,7 +307,8 @@ def headline_places(title: str, patterns) -> list[str]:
     """The places a headline names. A roundup ("En bref: Omega, Axpo, Swica…") names several events: its
     places are theirs, not its own (17.12.2026: Omega shown at Baden and Winterthur, Axpo's and Swica's
     head offices); it is placed like a headline naming none (place read by the AI model, head office)."""
-    return [] if ROUNDUP_RE.search(title) else places_in(title, patterns)
+    # A live ticker ("Uni Basel +++ Galaxus", SRF 19.12.2026) too: Galaxus was shown at Basel.
+    return [] if ROUNDUP_RE.search(title) or "+++" in title else places_in(title, patterns)
 
 
 DUPLICATE_WINDOW = dt.timedelta(hours=48)

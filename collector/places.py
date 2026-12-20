@@ -69,7 +69,9 @@ def ai_places(items: list[dict], places_cfg: dict, patterns, communes: dict) -> 
     for item in items:
         # The place written in the headline or teaser, else where the organisation hit is based (ai_seat).
         where = item.get("ai_place") or item.get("ai_seat")
-        if item["places"] or not where:
+        # A live ticker ("Uni Basel +++ Galaxus") joins several events; it is shown under one of them, whose
+        # place it would give wrongly (20.12.2026: Galaxus at Basel). Its stories are placed by their other articles.
+        if item["places"] or not where or "+++" in item["title"]:
             continue
         named = places_in(where, patterns)
         if not named:
