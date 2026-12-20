@@ -406,3 +406,18 @@ class GatewayHealth(unittest.TestCase):
         g = collect.gateway_health({"ok": True, "error": None, "second": {"error": None}}, None, now,
                                    probe=lambda: self.fail("calls were made"))
         self.assertIs(g["ok"], True)
+
+
+class WeekSummary(unittest.TestCase):
+    def test_week_block_agrees_with_the_page(self):
+        import json
+        import pathlib
+        root = pathlib.Path(__file__).resolve().parent.parent / "site" / "data"
+        stats = json.loads((root / "stats.json").read_text(encoding="utf-8"))
+        latest = json.loads((root / "latest.json").read_text(encoding="utf-8"))
+        week = latest["summary"].get("week")
+        if not week:  # data written before the week block: nothing to compare yet
+            self.skipTest("no week block in the committed data")
+        self.assertEqual(week["counts"]["incidents"], stats["periods"]["7"]["incidents"])
+        self.assertEqual(sum(d["incidents"] for d in week["daily"]), week["counts"]["incidents"])
+        self.assertLessEqual(len(week["incidents"]), 4)
