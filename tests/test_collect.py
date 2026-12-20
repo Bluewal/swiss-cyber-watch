@@ -853,6 +853,15 @@ class AITests(unittest.TestCase):
         with mock.patch.dict(os.environ, self.ENV):
             self.assertEqual(collect.ai.unified(items, collect.in_title, model)["labelled"], 0, "asked once")
 
+    def test_canton_given_as_organisation_is_dropped(self):
+        items = [{"title": "Cyberattaque: données de fonctionnaires valaisans dérobées",
+                  "teaser": "Des données du personnel du Valais ont été volées chez un prestataire.",
+                  "published": "2026-12-20T08:00:00Z"}]
+        model = fake_model("incident", swiss="yes", orgs={"fonctionnaires": "Valais"})
+        with mock.patch.dict(os.environ, self.ENV):
+            collect.ai.unified(items, collect.in_title, model)
+        self.assertEqual(items[0]["ai_target"], "", "a canton's bare name is not an organisation")
+
     def test_place_and_same_organisation(self):
         item = {"title": "Les transports publics lausannois victimes", "teaser": "A Lausanne, le réseau ...",
                 "published": "2026-12-16T05:00:00Z"}
@@ -997,6 +1006,12 @@ class AITests(unittest.TestCase):
         self.assertEqual(collect.ai.unified_prompt(victim=False, offtopic=False, history=False, swiss_reports=False), collect.ai.UNIFIED_PROMPT)
         on = collect.ai.unified_prompt(victim=True)
         self.assertIn("the target is a person." + collect.ai.VICTIM_TEXT, on)
+
+    def test_a_canton_name_is_never_the_organisation(self):
+        for name in ("Valais", "Genève", "Zürich", "Basel-Stadt"):
+            self.assertIn(collect.ai.fold_name(name), collect.ai.CANTONS, name)
+        for name in ("Kanton Bern", "État du Valais", "Stadt Biel", "Liddes", "FMEP", "Zurich Insurance"):
+            self.assertNotIn(collect.ai.fold_name(name), collect.ai.CANTONS, name)
 
     def test_supplier_rule_off_by_default_and_after_the_victim_rule(self):
         self.assertFalse(collect.ai.SUPPLIER, "off until the manual tests show no loss")
