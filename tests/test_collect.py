@@ -987,14 +987,14 @@ class AITests(unittest.TestCase):
             self.assertEqual(meta.get("consistency") or [], [])
 
     def test_offtopic_off_leaves_the_question_unchanged(self):
-        self.assertEqual(collect.ai.unified_prompt(offtopic=False, victim=False, history=False), collect.ai.UNIFIED_PROMPT)
+        self.assertEqual(collect.ai.unified_prompt(offtopic=False, victim=False, history=False, swiss_reports=False), collect.ai.UNIFIED_PROMPT)
         self.assertNotIn("offtopic", collect.ai.categories(False))
         on = collect.ai.unified_prompt(offtopic=True)
         self.assertIn("other, offtopic (definitions below)", on)
         self.assertIn(collect.ai.OFFTOPIC_LINE, on)
 
     def test_victim_rule_off_leaves_the_question_unchanged(self):
-        self.assertEqual(collect.ai.unified_prompt(victim=False, offtopic=False, history=False), collect.ai.UNIFIED_PROMPT)
+        self.assertEqual(collect.ai.unified_prompt(victim=False, offtopic=False, history=False, swiss_reports=False), collect.ai.UNIFIED_PROMPT)
         on = collect.ai.unified_prompt(victim=True)
         self.assertIn("the target is a person." + collect.ai.VICTIM_TEXT, on)
 
@@ -1008,18 +1008,17 @@ class AITests(unittest.TestCase):
             collect.ai.SUPPLIER = False
         self.assertIn(collect.ai.VICTIM_TEXT + collect.ai.SUPPLIER_TEXT, on)
 
-    def test_swiss_reports_rule_off_by_default(self):
-        self.assertFalse(collect.ai.SWISS_REPORTS, "off until the manual tests show no false incident")
-        self.assertNotIn(collect.ai.SWISS_REPORTS_TEXT, collect.ai.unified_prompt())
-        collect.ai.SWISS_REPORTS = True
+    def test_swiss_reports_rule(self):
+        self.assertTrue(collect.ai.SWISS_REPORTS, "on since 20.12.2026")
+        self.assertIn(collect.ai.SWISS_ANCHOR + collect.ai.SWISS_REPORTS_TEXT, collect.ai.unified_prompt())
+        collect.ai.SWISS_REPORTS = False
         try:
-            on = collect.ai.unified_prompt()
+            self.assertNotIn(collect.ai.SWISS_REPORTS_TEXT, collect.ai.unified_prompt())
         finally:
-            collect.ai.SWISS_REPORTS = False
-        self.assertIn(collect.ai.SWISS_ANCHOR + collect.ai.SWISS_REPORTS_TEXT, on)
+            collect.ai.SWISS_REPORTS = True
 
     def test_history_rule_off_leaves_the_question_unchanged(self):
-        both_off = dict(offtopic=False, victim=False)
+        both_off = dict(offtopic=False, victim=False, swiss_reports=False)
         self.assertEqual(collect.ai.unified_prompt(history=False, **both_off), collect.ai.UNIFIED_PROMPT)
         self.assertIn(collect.ai.HISTORY_TEXT, collect.ai.unified_prompt(history=True))
 

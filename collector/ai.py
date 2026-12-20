@@ -110,7 +110,8 @@ SUPPLIER_TEXT = (" An organisation whose data (or its clients' or staff's data) 
 # situation in Switzerland (BACS figures, a cantonal police warning) is Swiss even when the headline does not
 # say so (20.12.2026: 10 of 13 corrections still needed were such articles). Incidents keep the strict rule.
 # Off until the manual tests ask it on (ai-eval.yml, swiss) and show no false incident.
-SWISS_REPORTS = False
+SWISS_REPORTS = True  # on since 20.12.2026: reference 92/105 over 3 runs (92.3 off), unified: 4 more Swiss articles
+# (reports and warnings, all non-incident), no incident added or removed
 SWISS_REPORTS_TEXT = (' For an article that is not an incident (a report, figures, a warning, advice, law or policy), "yes" also'
                       ' when the headline or teaser shows it is about the situation in Switzerland: figures or a report of a'
                       ' Swiss authority (BACS, OFCS, NCSC, fedpol, a cantonal police, the Federal Council), Swiss victims or'
@@ -135,7 +136,7 @@ def categories(offtopic: bool | None = None) -> tuple:
 
 
 def unified_prompt(seat: bool | None = None, offtopic: bool | None = None, victim: bool | None = None,
-                   history: bool | None = None) -> str:
+                   history: bool | None = None, swiss_reports: bool | None = None) -> str:
     """The question, with the seat line when seat (default SEAT) is on, the offtopic answer when offtopic
     (default OFFTOPIC) is on, and the rule on who the organisation is when victim (default VICTIM) is on."""
     prompt = UNIFIED_PROMPT
@@ -146,7 +147,7 @@ def unified_prompt(seat: bool | None = None, offtopic: bool | None = None, victi
         anchor = VICTIM_TEXT if VICTIM_TEXT in prompt else "the target is a person."
         prompt = prompt.replace(anchor, anchor + SUPPLIER_TEXT, 1)
         assert SUPPLIER_TEXT in prompt
-    if SWISS_REPORTS:
+    if SWISS_REPORTS if swiss_reports is None else swiss_reports:
         prompt = prompt.replace(SWISS_ANCHOR, SWISS_ANCHOR + SWISS_REPORTS_TEXT, 1)
         assert SWISS_REPORTS_TEXT in prompt
     if OFFTOPIC if offtopic is None else offtopic:
