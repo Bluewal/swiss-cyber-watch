@@ -1067,9 +1067,12 @@ function barChart(container, series, opts) {
     if (opts.partial < series.length) {
       root.append(svg("line", { x1: padL + pw, x2: padL + pw, y1: padT, y2: H - padB, class: "partial-edge" }));
     }
-    if (pw > 90) {
+    // The label inside the shaded zone only: the long one where it fits, a short one in a single narrow
+    // column (7 days: one day before the start), none below that.
+    const label = pw > 250 ? "incomplete · collection starts here →" : pw > 84 ? "incomplete →" : "";
+    if (label) {
       const t = svg("text", { x: padL + pw - 6, y: padT + 14, "text-anchor": "end", class: "partial-label" });
-      t.textContent = "incomplete · collection starts here →";
+      t.textContent = label;
       root.append(t);
     }
   }
@@ -1220,6 +1223,16 @@ function renderRadar() {
   parts.push(odd ? `${odd} unusual ${odd > 1 ? "days" : "day"} (in red)` : "no unusual day");
   const text = parts.join(" · ") + ".";
   sum.textContent = text;
+  // The answer first, in words, above the chart: the bars of a quiet week look alike, so the chart alone
+  // does not say whether anything happened. Rank, then the verdict for the period.
+  const head = $("radar-head");
+  if (head) {
+    head.replaceChildren(
+      el("b", { class: "rank", text: rank ? ordinal(rank) : "–" }),
+      el("span", { text: rank ? " most targeted country" : " outside the top 100" }),
+      el("span", { class: `verdict ${odd ? "odd" : "calm"}`,
+        text: odd ? `${odd} unusual ${odd > 1 ? "days" : "day"}` : `normal ${state.days === 7 ? "week" : "period"}` }));
+  }
 }
 
 function renderDaily(period) {

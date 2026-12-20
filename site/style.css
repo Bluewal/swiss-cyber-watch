@@ -758,3 +758,10 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 /* The sources pill keeps the outline of the status pills beside it, by choice: it reads as one of them; the
    hover outline and the pointer say it opens the sources table. */
 .chip.active { border-color: var(--blue); }
+
+/* Web attacks: the answer in words above the chart (rank, then the verdict for the period). */
+.radar-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin: 4px 0 10px; color: var(--fg-dim); font-size: 13px; }
+.radar-head .rank { font-family: var(--display, inherit); font-size: 26px; color: var(--blue); line-height: 1; }
+.radar-head .verdict { margin-left: auto; font-size: 11.5px; padding: 3px 9px; border-radius: 999px; border: 1px solid currentColor; }
+.radar-head .verdict.calm { color: var(--ok, #3fb950); }
+.radar-head .verdict.odd { color: var(--crit); }
