@@ -149,7 +149,7 @@
     <published>2026-12-18T12:05:21Z</published>
     <updated>2026-12-18T12:05:21Z</updated>
     <category term="other"/>
-    <summary>Other · Blick</summary>
+    <summary>Context · Blick</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:ac773ae2a7afd92c</id>
@@ -158,7 +158,7 @@
     <published>2026-12-18T11:06:20Z</published>
     <updated>2026-12-18T11:06:20Z</updated>
     <category term="other"/>
-    <summary>Other · SRF News</summary>
+    <summary>Context · SRF News</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:c0eae7fbccdffdf7</id>
@@ -167,7 +167,7 @@
     <published>2026-12-18T10:51:05Z</published>
     <updated>2026-12-18T10:51:05Z</updated>
     <category term="other"/>
-    <summary>Other · Blick Romandie</summary>
+    <summary>Context · Blick Romandie</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:3383e483883ed5b0</id>
@@ -176,7 +176,7 @@
     <published>2026-12-18T10:51:03Z</published>
     <updated>2026-12-18T10:51:03Z</updated>
     <category term="other"/>
-    <summary>Other · Blick Romandie</summary>
+    <summary>Context · Blick Romandie</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:80b178ee6a3f47ef</id>
@@ -221,7 +221,7 @@
     <published>2026-12-17T23:28:04Z</published>
     <updated>2026-12-17T23:28:04Z</updated>
     <category term="other"/>
-    <summary>Other · Blick</summary>
+    <summary>Context · Blick</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:d645492270fd17ee</id>
@@ -257,7 +257,7 @@
     <published>2026-12-17T13:57:07Z</published>
     <updated>2026-12-17T13:57:07Z</updated>
     <category term="other"/>
-    <summary>Other · ICTjournal (news)</summary>
+    <summary>Context · ICTjournal (news)</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:e4f3cae6e599bde7</id>
@@ -347,7 +347,7 @@
     <published>2026-12-16T11:00:24Z</published>
     <updated>2026-12-16T11:00:24Z</updated>
     <category term="other"/>
-    <summary>Other · LFM</summary>
+    <summary>Context · LFM</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:6f7d0aa246f68747</id>
@@ -374,7 +374,7 @@
     <published>2026-12-16T10:39:56Z</published>
     <updated>2026-12-16T10:39:56Z</updated>
     <category term="other"/>
-    <summary>Other · 20 Minuten</summary>
+    <summary>Context · 20 Minuten</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:1c194a70cdcf98fe</id>
@@ -404,13 +404,13 @@
     <summary>Advisory · Swiss Federal Administration</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:603a1f9d11f4cabf</id>
+    <id>tag:watch.lucienpannatier.ch,2026:eef7ac5e27b895bf</id>
     <title>Le piratage de Nestlé prend une nouvelle dimension avec les premières actions en justice aux Etats-Unis</title>
     <link rel="alternate" href="https://www.letemps.ch/cyber/cybersecurite/le-piratage-de-nestle-prend-une-nouvelle-dimension-avec-les-premieres-actions-en-justice-aux-etats-unis"/>
-    <published>2026-12-15T19:57:00Z</published>
+    <published>2026-12-07T19:21:33Z</published>
     <updated>2026-12-15T19:57:00Z</updated>
-    <category term="other"/>
-    <summary>Other · Le Temps (Cyber)</summary>
+    <category term="incident"/>
+    <summary>Incident · Le Temps (Cyber), The Local Switzerland, Swisscybersecurity.net, Netzwoche, RTS, 20 Minuten · 8 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:634bae013d6902b9</id>
@@ -446,7 +446,7 @@
     <published>2026-12-14T07:32:27Z</published>
     <updated>2026-12-14T13:27:20Z</updated>
     <category term="other"/>
-    <summary>Other · 20 Minuten, SRF News · 2 articles</summary>
+    <summary>Context · 20 Minuten, SRF News · 2 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:87c5429624186df0</id>

@@ -2574,7 +2574,7 @@
   "kind": "press",
   "lang": "fr",
   "published": "2026-12-15T19:57:00Z",
-  "category": "other",
+  "category": "incident",
   "swiss": true,
   "ai_category": "law",
   "first_seen": "2026-12-15T20:17:11Z",
@@ -2582,7 +2582,8 @@
    "Vevey"
   ],
   "corrected": true,
-  "cluster": "603a1f9d11f4cabf"
+  "cluster": "eef7ac5e27b895bf",
+  "same_as": "https://www.letemps.ch/cyber/cybersecurite/cyberattaque-nestle-serait-victime-d-une-tentative-d-extorsion-de-80-millions-de-dollars"
  },
  {
   "id": "46d4facfbc3398a4",

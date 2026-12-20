@@ -170,6 +170,15 @@
     <summary>Incident · Inside IT, 20 Minuten · 2 articles</summary>
   </entry>
   <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:eef7ac5e27b895bf</id>
+    <title>Le piratage de Nestlé prend une nouvelle dimension avec les premières actions en justice aux Etats-Unis</title>
+    <link rel="alternate" href="https://www.letemps.ch/cyber/cybersecurite/le-piratage-de-nestle-prend-une-nouvelle-dimension-avec-les-premieres-actions-en-justice-aux-etats-unis"/>
+    <published>2026-12-07T19:21:33Z</published>
+    <updated>2026-12-15T19:57:00Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Le Temps (Cyber), The Local Switzerland, Swisscybersecurity.net, Netzwoche, RTS, 20 Minuten · 8 articles</summary>
+  </entry>
+  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:634bae013d6902b9</id>
     <title>Kantone nehmen nach Cyberangriff Fischerei- und Jagdverwaltung vom Netz</title>
     <link rel="alternate" href="https://www.inside-it.ch/kantone-nehmen-nach-cyberangriff-fischerei-und-jagdverwaltung-vom-netz-20261215"/>
@@ -249,15 +258,6 @@
     <updated>2026-12-11T09:36:43Z</updated>
     <category term="incident"/>
     <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT · 3 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:eef7ac5e27b895bf</id>
-    <title>Des pirates informatiques affirment avoir volé des données à Nestlé et réclament une rançon</title>
-    <link rel="alternate" href="https://www.rts.ch/info/economie/2026/article/possible-cyberattaque-chez-nestle-80-millions-reclames-29440694.html?rts_source=rss_t"/>
-    <published>2026-12-07T19:21:33Z</published>
-    <updated>2026-12-10T13:39:42Z</updated>
-    <category term="incident"/>
-    <summary>Incident · The Local Switzerland, Swisscybersecurity.net, Netzwoche, Le Temps (Cyber), RTS, 20 Minuten · 7 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:60b5bb6d5b156684</id>
