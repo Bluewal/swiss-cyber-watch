@@ -1,0 +1,32 @@
+{
+ "_comment": "Organisations known under several names, confirmed by hand (collector/events.py). The AI model's answer that two names are one organisation is applied by itself only when the names share a word (Abacus / Abacus Research); other pairs are listed by the weekly check, and a yes is written here once, for every article past and future. Key: any short id; name: the name shown; aliases: the other names, as written in articles.",
+ "entities": {
+  "tl": {
+   "name": "Transports publics lausannois",
+   "aliases": [
+    "tl",
+    "TL",
+    "Les transports publics lausannois",
+    "Lausanner Verkehrsbetriebe"
+   ],
+   "note": "Lausanne public transport (tl), 16.12.2026"
+  },
+  "publica": {
+   "name": "Publica",
+   "aliases": [
+    "Pensionskasse des Bundes",
+    "Caisse fédérale de pensions"
+   ],
+   "note": "federal pension fund, attack at its supplier, 8.10.2026"
+  },
+  "uni-basel": {
+   "name": "Universität Basel",
+   "aliases": [
+    "Uni Basel",
+    "Université de Bâle",
+    "Universität Basel"
+   ],
+   "note": "university of Basel, 18.12.2026 (the AI model's answer, confirmed)"
+  }
+ }
+}

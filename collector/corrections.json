@@ -26,7 +26,6 @@
     "https://www.20min.ch/story/scam-versuche-hacking-welle-trifft-tausende-hotels-das-musst-du-jetzt-wissen-103686546": {"swiss": true, "note": "the teaser names Swiss hotels hit (German version of the 20 minutes article)"},
     "https://www.lfm.ch/actualite/suisse/romandie/vaud/lausanne/lausanne-une-cyberattaque-perturbe-linformatique-des-tl/": {"swiss": true, "note": "tl: the Lausanne public transport operator"},
     "https://www.ictjournal.ch/articles/2026-09-08/kyos-plus-de-vingt-ans-devolution-portes-par-la-cybersecurite-et-le-collectif": {"swiss": true, "note": "Kyos: a company based in Geneva"},
-    "https://www.20min.ch/fr/story/tentatives-d-escroquerie-gare-a-vous-une-vague-de-piratage-frappe-des-milliers-d-hotels-103686687": {"swiss": true, "note": "the teaser and the article name Swiss hotels hit (Dolder Grand, Zurich); the headline does not"},
     "https://www.letemps.ch/cyber/cybersecurite/le-piratage-de-nestle-prend-une-nouvelle-dimension-avec-les-premieres-actions-en-justice-aux-etats-unis": {"category": "other", "note": "civil lawsuits against Nestlé, not police or justice action against the attackers"},
     "https://www.inside-it.ch/hilfswerk-terre-des-hommes-erleidet-datenabfluss-20261216": {"organisation": "Terre des hommes", "note": "name without the descriptive word Hilfswerk"},
     "https://www.20min.ch/story/cyberangriff-achtung-betrugsfalle-gastro-reservationssystem-gehackt-103686923": {"swiss": true, "seat": "Zürich", "note": "the reservation system Aleno, used by Swiss restaurants (the Kronenhalle in Zurich), was hacked; the headline names no country. aleno AG is based in Zurich"},
@@ -38,6 +37,8 @@
     "https://www.lfm.ch/actualite/suisse/cyberattaques-gastrosuisse-appelle-les-restaurants-a-la-vigilance/": {"same_as": "https://www.20min.ch/story/cyberangriff-achtung-betrugsfalle-gastro-reservationssystem-gehackt-103686923", "note": "GastroSuisse's advice after the attack on the reservation system Aleno: same event"},
     "https://www.srf.ch/radio-srf-musikwelle/datensicherheit-1985-vier-einsen-genuegten-als-hacker-die-schweiz-knackten": {"category": "other", "note": "an SRF archive story on a hack in 1985 (history), not a current incident"},
     "https://www.20min.ch/story/daten-von-spendern-hacker-greifen-kinderhilfswerk-terre-des-hommes-an-103686161": {"organisation": "Terre des hommes", "note": "nom sans Kinderhilfswerk (#185)"},
-    "https://www.blick.ch/fr/suisse/cyberattaque-une-fuite-de-donnees-frappe-rolex/x8cw1sf": {"same_as": "https://www.20min.ch/fr/story/securite-rolex-derniere-victime-en-date-de-la-vague-de-cyberattaques-103688266", "note": "Same incident (#219)"}
+    "https://www.blick.ch/fr/suisse/cyberattaque-une-fuite-de-donnees-frappe-rolex/x8cw1sf": {"same_as": "https://www.20min.ch/fr/story/securite-rolex-derniere-victime-en-date-de-la-vague-de-cyberattaques-103688266", "note": "Same incident (#219)"},
+    "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-hacker-erbeuten-daten-von-walliser-staatsangestellten": {"same_as": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/", "note": "same theft of Valais civil servants' data (FMEP); the SRF kicker word Datenlecks had tied it to Galaxus (audit 20.12.2026)"},
+    "https://www.20min.ch/story/hackerangriff-auf-axpo-groesster-stromversorger-der-schweiz-im-visier-103686501": {"organisation": "Axpo", "note": "the headline says only the largest power supplier: Axpo (link)"}
   }
 }

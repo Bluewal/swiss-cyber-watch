@@ -26,6 +26,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import ai
+import events
 from common import (  # noqa: F401  re-exported: collect.X keeps working for the tests and tools
     ROOT, COLLECTOR, DATA, USER_AGENT, TIMEOUT, MAX_BYTES, KEEP_DAYS, MAX_ITEMS, UTC, STOPWORDS, fold,
     TAG_RE, SPACE_RE, clean_text, safe_link, tokens, jaccard, iso, parse_iso, parse_date, FeedError,
@@ -491,8 +492,12 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     extra_places = ai_places(items, places_cfg, patterns, load_json(COLLECTOR / "communes.json", {}))
     places_cfg = {**places_cfg, "places": places_cfg.get("places", []) + extra_places}
     patterns = place_patterns(places_cfg)
-    apply_groups(items)
-    apply_follow_ups(items, place_words(places_cfg))
+    # Stories: a Swiss incident is one organisation attacked, within FOLLOW_UP_DAYS (collector/events.py, the
+    # registry of organisations and the aliases confirmed by hand in entities.json); every other article as before.
+    registry = events.group(items, place_words(places_cfg), load_json(COLLECTOR / "entities.json", {}).get("entities"))
+    for link in registry.pending:
+        print(f"[info] same organisation? {link['name']!r} / {link['same_as']!r} (AI answer not applied: "
+              "confirm in collector/entities.json)", file=sys.stderr)
     stats = build_stats(items, now)
     stats["ransomware"] = ransomware
     # Feeds only list their latest items, so days before the first run are incomplete.
