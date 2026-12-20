@@ -1,7 +1,31 @@
 [
  {
+  "id": "80013f64a82cded7",
+  "title": "Australie: le ministère de l'Intérieur visé par une cyberattaque",
+  "link": "https://www.lfm.ch/actualite/international/australie-le-ministere-de-linterieur-vise-par-une-cyberattaque/",
+  "source": "lfm",
+  "source_name": "LFM",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-20T05:55:42Z",
+  "category": "incident",
+  "swiss": false,
+  "ai_seat": "",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "no",
+  "ai_place": "",
+  "ai_target": "ministère de l'Intérieur australien",
+  "ai_same": "",
+  "first_seen": "2026-12-20T06:17:51Z",
+  "cluster": "80013f64a82cded7",
+  "places": []
+ },
+ {
   "id": "6fac807508b6a43b",
-  "title": "«Staat muss aktiver werden»: Politik fordert Reaktion auf Hacks",
+  "title": "Cyberattacken im Stundentakt – «Staat muss aktiver werden»",
   "link": "https://www.20min.ch/story/cybersicherheit-staat-muss-aktiver-werden-politik-fordert-reaktion-auf-hacks-103688277",
   "source": "20min-de",
   "source_name": "20 Minuten",
@@ -16,7 +40,7 @@
   "ai_swiss": "yes",
   "ai_place": "",
   "first_seen": "2026-12-20T03:47:51Z",
-  "cluster": "6fac807508b6a43b",
+  "cluster": "90cbc76e283f33e8",
   "places": []
  },
  {

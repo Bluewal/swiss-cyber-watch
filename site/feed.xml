@@ -8,13 +8,13 @@
   <updated>2026-12-20T03:23:20Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:6fac807508b6a43b</id>
-    <title>«Staat muss aktiver werden»: Politik fordert Reaktion auf Hacks</title>
+    <id>tag:watch.lucienpannatier.ch,2026:90cbc76e283f33e8</id>
+    <title>Cyberattacken im Stundentakt – «Staat muss aktiver werden»</title>
     <link rel="alternate" href="https://www.20min.ch/story/cybersicherheit-staat-muss-aktiver-werden-politik-fordert-reaktion-auf-hacks-103688277"/>
-    <published>2026-12-20T03:23:20Z</published>
+    <published>2026-12-17T23:28:00Z</published>
     <updated>2026-12-20T03:23:20Z</updated>
     <category term="policy"/>
-    <summary>Policy · 20 Minuten</summary>
+    <summary>Policy · 20 Minuten, Blick · 2 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:800c16650a375dd7</id>
@@ -195,15 +195,6 @@
     <updated>2026-12-17T23:28:04Z</updated>
     <category term="other"/>
     <summary>Other · Blick · 3 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:90cbc76e283f33e8</id>
-    <title>Cyberattacken verunsichern die Bevölkerung</title>
-    <link rel="alternate" href="https://www.blick.ch/video/aktuell/cyberattacken-haeufen-sich-was-denken-schweizer-darueber/zbpbc12"/>
-    <published>2026-12-17T23:28:00Z</published>
-    <updated>2026-12-17T23:28:00Z</updated>
-    <category term="other"/>
-    <summary>Other · Blick</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:d645492270fd17ee</id>
@@ -456,5 +447,14 @@
     <updated>2026-12-14T11:55:14Z</updated>
     <category term="policy"/>
     <summary>Policy · Swisscybersecurity.net, Netzwoche · 2 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:204ff78bc597094e</id>
+    <title>Zurich-Chef wittert Wachstumspotenzial bei Cyberversicherungen</title>
+    <link rel="alternate" href="https://www.inside-it.ch/zurich-chef-wittert-wachstumspotenzial-bei-cyberversicherungen-20261214"/>
+    <published>2026-12-14T11:40:19Z</published>
+    <updated>2026-12-14T11:40:19Z</updated>
+    <category term="other"/>
+    <summary>Other · Inside IT</summary>
   </entry>
 </feed>
