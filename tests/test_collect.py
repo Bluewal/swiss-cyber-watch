@@ -998,6 +998,16 @@ class AITests(unittest.TestCase):
         on = collect.ai.unified_prompt(victim=True)
         self.assertIn("the target is a person." + collect.ai.VICTIM_TEXT, on)
 
+    def test_supplier_rule_off_by_default_and_after_the_victim_rule(self):
+        self.assertFalse(collect.ai.SUPPLIER, "off until the manual tests show no loss")
+        self.assertNotIn(collect.ai.SUPPLIER_TEXT, collect.ai.unified_prompt())
+        collect.ai.SUPPLIER = True
+        try:
+            on = collect.ai.unified_prompt(victim=True)
+        finally:
+            collect.ai.SUPPLIER = False
+        self.assertIn(collect.ai.VICTIM_TEXT + collect.ai.SUPPLIER_TEXT, on)
+
     def test_history_rule_off_leaves_the_question_unchanged(self):
         both_off = dict(offtopic=False, victim=False)
         self.assertEqual(collect.ai.unified_prompt(history=False, **both_off), collect.ai.UNIFIED_PROMPT)

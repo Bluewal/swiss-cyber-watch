@@ -24,6 +24,10 @@ on:
         description: "Reference and unified tests: ask with the rule on who the organisation is (the one attacked, not one that warns)"
         type: boolean
         default: false
+      supplier:
+        description: "Reference, unified and cases tests: ask with the supplier rule (data stolen at an unnamed supplier counts for the organisation it belongs to)"
+        type: boolean
+        default: false
       offtopic:
         description: "Reference test: ask with the offtopic answer (not about cyber at all), to test it before it is turned on"
         type: boolean
@@ -48,6 +52,7 @@ jobs:
           MODELS: ${{ inputs.models }}
           OFFTOPIC: ${{ inputs.offtopic }}
           VICTIM: ${{ inputs.victim }}
+          SUPPLIER: ${{ inputs.supplier }}
           HISTORY: ${{ inputs.history }}
           REPEATS: ${{ inputs.repeats }}
           TEST: ${{ inputs.test }}

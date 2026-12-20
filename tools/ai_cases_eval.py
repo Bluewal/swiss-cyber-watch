@@ -76,7 +76,7 @@ def main() -> int:
     lines = cases()
     found = uni.teasers()
     entries = [{"title": c["title"], "teaser": found.get(c["link"], ""), "published": c["published"]} for c in lines]
-    rules = [n for n, on in (("offtopic", ai.OFFTOPIC), ("victim", ai.VICTIM), ("history", ai.HISTORY)) if on]
+    rules = [n for n, on in (("offtopic", ai.OFFTOPIC), ("victim", ai.VICTIM), ("history", ai.HISTORY), ("supplier", ai.SUPPLIER)) if on]
     md = [f"# Corrected articles asked again: shadow test\n\nModel {model}, today's question (rules on: "
           f"{', '.join(rules) or 'none'}). {len(lines)} corrected articles still stored, "
           f"{sum(1 for e in entries if e['teaser'])} with a teaser today; {repeats} runs.\n",
