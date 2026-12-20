@@ -199,6 +199,17 @@ def main() -> int:
         problems.append(f"{len(missed) + len(not_swiss) + len(named)} articles to judge (a correction line each if wrong)")
     r.section("Possibly missed incidents", problems, details)
 
+    # 4b. Same organisation? The AI model said two names with no word in common are one organisation: not
+    #     applied by the collector (collector/events.py), listed here. Yes: add the alias to collector/entities.json.
+    import copy
+    import events
+    registry = events.group(copy.deepcopy(items), collect.place_words(places_cfg),
+                            collect.load_json(collect.COLLECTOR / "entities.json", {}).get("entities"))
+    pending = [f"{p['name']!r} = {p['same_as']!r}?" for p in registry.pending]
+    r.section("Same organisation? (to confirm)", [f"{len(pending)} name pairs to confirm"] if pending else [],
+              [f"- {p}" for p in pending] + ["- Yes: add the name to the entity in collector/entities.json (once, for all"
+                                             " articles). No: nothing to do, the two stay apart."])
+
     # 5. Stories: big non-incident stories (unrelated articles chained by a shared word).
     problems, details = [], []
     for story in stories.values():

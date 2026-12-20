@@ -46,8 +46,15 @@ class Registry:
     any language). Resolution by name words (org_key), the same rule as the follow-ups."""
 
     def __init__(self, data: dict | None = None, ambiguous: frozenset = frozenset()):
-        self.entities: dict[str, dict] = {k: dict(v) for k, v in (data or {}).items()}
+        self.entities: dict[str, dict] = {k: {"name": v["name"], "aliases": list(v.get("aliases", []))}
+                                          for k, v in (data or {}).items() if isinstance(v, dict) and v.get("name")}
         self.ambiguous = ambiguous
+        # "same" answers of the AI model between two names with no word in common: not applied, listed for the
+        # weekly check (tools/weekly_check.py); a yes adds the alias to collector/entities.json.
+        self.pending: list[dict] = []
+
+    def words(self, key: str) -> frozenset:
+        return frozenset().union(*self._keys(key)) if key in self.entities else frozenset()
 
     def _keys(self, key: str):
         e = self.entities[key]
@@ -109,12 +116,21 @@ def build_events(items: list[dict], answers: dict[str, dict], registry: Registry
     for item in items:
         if concerned(item):
             first[item["id"]] = {registry.add(n) for n in answers.get(item["id"], {}).get("victims") or []}
+    # One wrong "same" would merge two organisations and all their articles (20.12.2026 test: Feldschlösschen
+    # inside the tl): the model's answer merges only names that share a word (Abacus / Abacus Research); a
+    # "same_as" by hand always does. Other pairs wait for a yes (Registry.pending).
     for item in items:
-        same = answers.get(item["id"], {}).get("same")
+        a = answers.get(item["id"], {})
+        same = a.get("same")
         if item["id"] in first and same in first and len(first[item["id"]]) == 1 and len(first[same]) == 1:
             keep, gone = next(iter(first[same])), next(iter(first[item["id"]]))
-            if keep in registry.entities and gone in registry.entities:
+            if keep not in registry.entities or gone not in registry.entities or keep == gone:
+                continue
+            if a.get("hand") or registry.words(keep) & registry.words(gone):
                 registry.merge(keep, gone)
+            else:
+                registry.pending.append({"id": item["id"], "name": registry.entities[gone]["name"],
+                                         "same_as": registry.entities[keep]["name"], "of": same})
     # 2. Who was attacked, as registry entities.
     for item in items:
         if not concerned(item):
@@ -154,8 +170,11 @@ def build_events(items: list[dict], answers: dict[str, dict], registry: Registry
             for e in item["events"]:
                 events[e]["items"].append(item["id"])
             continue
-        best = max(((jaccard(tokens(item["clean_title"]), tokens(o["clean_title"])), o) for o in anonymous[:n]
-                    if parse_iso(item["published"]) - parse_iso(o["published"]) <= near and o.get("events")),
+        # Near-identical headline (the same news in another outlet) of any Swiss incident article already placed,
+        # named or not, within CLUSTER_WINDOW_DAYS: one event only.
+        placed = [o for o in items if o is not item and o.get("events") and len(o["events"]) == 1 and o["swiss"]
+                  and abs(parse_iso(item["published"]) - parse_iso(o["published"])) <= near]
+        best = max(((jaccard(tokens(item["clean_title"]), tokens(o["clean_title"])), o) for o in placed),
                    default=(0, None), key=lambda t: t[0])
         if best[1] is not None and best[0] >= 0.5:
             item["events"] = list(best[1]["events"])
@@ -184,5 +203,42 @@ def build_events(items: list[dict], answers: dict[str, dict], registry: Registry
             item["events"] = [hits.pop()]
             events[item["events"][0]]["items"].append(item["id"])
     for item in items:
-        item["cluster"] = item["events"][0] if len(item["events"]) == 1 else item["id"]
+        # A roundup or ticker belongs to several: shown under the one it started (Omega, known only from a
+        # roundup), else the earliest. Never a story of its own: it would count as one more incident.
+        evs = item["events"]
+        own = [e for e in evs if e == item["id"]]
+        item["cluster"] = (own or sorted(evs, key=lambda e: (events[e]["start"], e)) or [item["id"]])[0]
     return events
+
+
+def answers_from_items(items: list[dict]) -> dict[str, dict]:
+    """The stored AI answers (and corrections by hand) in the form build_events reads."""
+    by_link = {i["link"]: i["id"] for i in items}
+    out = {}
+    for i in items:
+        fmt = title_format(i["clean_title"])
+        hand = by_link.get(i.get("same_as") or "")
+        victims = [i["ai_target"]] if i.get("ai_target") and (i["category"] == "incident" or fmt != "article") else []
+        out[i["id"]] = {"category": i["category"], "format": fmt, "victims": victims,
+                        "same": hand or i.get("ai_same") or None, "hand": bool(hand)}
+    return out
+
+
+def group(items: list[dict], ambiguous: frozenset = frozenset(), entities: dict | None = None) -> Registry:
+    """The stories of a collector run: Swiss incidents as events (one organisation within FOLLOW_UP_DAYS),
+    every other article grouped as before (stories.assign_clusters, then the corrections same_as).
+    Sets item["cluster"]; returns the registry (its pending links for the weekly check)."""
+    from stories import apply_groups, assign_clusters  # noqa: PLC0415 (stories imports nothing from here)
+    for item in items:
+        item["clean_title"] = clean_title(item["title"], item["source"])
+    registry = Registry(entities, ambiguous)
+    build_events(items, answers_from_items(items), registry)
+    rest = sorted((i for i in items if not i["events"]), key=lambda i: (i["published"], i["id"]))
+    for item in rest:
+        item.pop("cluster", None)
+    assign_clusters(rest, ambiguous)
+    apply_groups(rest)
+    for item in items:
+        item.pop("clean_title", None)
+        item.pop("events", None)
+    return registry

@@ -36,13 +36,40 @@ class Grouping(unittest.TestCase):
         return events, reg
 
     def test_names_in_any_order_one_incident(self):
-        """'tl' read before the model ties it to 'Transports publics lausannois': still one incident."""
-        items = [item("a", "Les transports publics lausannois victimes", "2026-12-16T08:00:00Z"),
-                 item("b", "Une cyberattaque perturbe l'informatique des tl", "2026-12-16T09:00:00Z"),
-                 item("c", "Cyberattaque au tl: des données volées", "2026-12-18T09:00:00Z")]
+        """'tl' read before 'Transports publics lausannois': one incident once the alias is confirmed
+        (entities.json); the model's "same" alone does not merge names with no word in common: listed instead."""
+        def items_():
+            return [item("a", "Les transports publics lausannois victimes", "2026-12-16T08:00:00Z"),
+                    item("b", "Une cyberattaque perturbe l'informatique des tl", "2026-12-16T09:00:00Z"),
+                    item("c", "Cyberattaque au tl: des données volées", "2026-12-18T09:00:00Z")]
         answers = {"a": {"category": "incident", "victims": ["Les transports publics lausannois"]},
                    "b": {"category": "incident", "victims": ["tl"]},
                    "c": {"category": "incident", "victims": ["tl"], "same": "a"}}
+        reg = ev.Registry()
+        events = ev.build_events(items_(), answers, reg)
+        self.assertEqual(len(events), 2)
+        self.assertEqual([(p["name"], p["same_as"]) for p in reg.pending], [("tl", "Les transports publics lausannois")])
+        confirmed = ev.Registry({"tl": {"name": "Transports publics lausannois",
+                                        "aliases": ["tl", "Les transports publics lausannois"]}})
+        self.assertEqual(len(ev.build_events(items_(), answers, confirmed)), 1)
+
+    def test_wrong_same_never_merges_organisations(self):
+        """20.12.2026 test: one wrong "same" put Feldschlösschen inside the tl."""
+        items = [item("a", "Cyberangriff trifft Lausanner Verkehrsbetriebe", "2026-12-16T08:00:00Z"),
+                 item("b", "Hacker erbeuten Daten von 4850 Feldschlösschen-Geschäftskunden", "2026-12-16T09:00:00Z"),
+                 item("c", "Feldschlösschen: Daten abgeflossen", "2026-12-17T09:00:00Z")]
+        answers = {"a": {"category": "incident", "victims": ["Lausanner Verkehrsbetriebe"]},
+                   "b": {"category": "incident", "victims": ["Feldschlösschen"], "same": "a"},
+                   "c": {"category": "incident", "victims": ["Feldschlösschen"]}}
+        events, _ = self.run_events(items, answers)
+        self.assertEqual(len(events), 2)
+        self.assertEqual(items[1]["events"], items[2]["events"])
+
+    def test_same_by_hand_merges(self):
+        items = [item("a", "Cyberangriff auf Pensionskasse des Bundes", "2026-10-08T08:00:00Z"),
+                 item("b", "Publica: externe Untersuchung", "2026-11-19T08:00:00Z")]
+        answers = {"a": {"category": "incident", "victims": ["Pensionskasse des Bundes"]},
+                   "b": {"category": "incident", "victims": ["Publica"], "same": "a", "hand": True}}
         events, _ = self.run_events(items, answers)
         self.assertEqual(len(events), 1)
 
@@ -89,6 +116,21 @@ class Grouping(unittest.TestCase):
         items = [item("a", "Ryanair hit by data leak", "2026-12-12T08:00:00Z", swiss=False)]
         events, _ = self.run_events(items, {"a": {"category": "incident", "victims": ["Ryanair"]}})
         self.assertEqual(events, {})
+
+
+class Files(unittest.TestCase):
+    def test_no_duplicate_keys(self):
+        """A key twice in a JSON object: the second silently wins (20.12.2026: a correction lost its category)."""
+        import json
+
+        def refuse(pairs):
+            keys = [k for k, _ in pairs]
+            dup = {k for k in keys if keys.count(k) > 1}
+            self.assertFalse(dup, f"duplicate keys: {dup}")
+            return dict(pairs)
+        root = Path(__file__).resolve().parent.parent / "collector"
+        for name in ("corrections.json", "entities.json", "sources.json", "keywords.json"):
+            json.loads((root / name).read_text(encoding="utf-8"), object_pairs_hook=refuse)
 
 
 if __name__ == "__main__":
