@@ -32,6 +32,11 @@ on:
         description: "Reference, unified and cases tests: ask with the supplier rule (data stolen at an unnamed supplier counts for the organisation it belongs to)"
         type: boolean
         default: false
+      reasoning:
+        description: "Reference test: how long the model thinks before it answers (low = the collector today)"
+        type: choice
+        options: [low, medium, high]
+        default: low
       offtopic:
         description: "Reference test: ask with the offtopic answer (not about cyber at all), to test it before it is turned on"
         type: boolean
@@ -58,6 +63,7 @@ jobs:
           VICTIM: ${{ inputs.victim }}
           SUPPLIER: ${{ inputs.supplier }}
           SWISS_REPORTS: ${{ inputs.swiss }}
+          REASONING: ${{ inputs.reasoning }}
           HISTORY: ${{ inputs.history }}
           REPEATS: ${{ inputs.repeats }}
           TEST: ${{ inputs.test }}

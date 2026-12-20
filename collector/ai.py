@@ -37,6 +37,9 @@ BATCH = 20
 MAX_PER_RUN = 60    # articles per run, newest first; the rest waits for the next run
 CALL_BUDGET = 25    # model calls per run, all questions together: a bug can never loop on the paid models
 GATEWAY = "default"
+# How long the model thinks before it answers: "low" since the start; the tests can ask "medium" or "high"
+# (ai-eval.yml, reasoning) to compare before it changes here.
+REASONING = "low"
 TIMEOUT = 90
 # The gateway's own Workers AI endpoint, authenticated by a token with "AI Gateway Run" only: that token
 # cannot call Workers AI directly (uncapped standard billing), only through the gateway (prepaid credits).
@@ -253,7 +256,7 @@ def ask_unified(entries: list[dict], account: str, token: str, poster=post,
     start = 0
     while start < len(entries):
         chunk = entries[start:start + BATCH]
-        payload = {"model": models[0], "temperature": 0, "max_tokens": 12000, "reasoning_effort": "low",
+        payload = {"model": models[0], "temperature": 0, "max_tokens": 12000, "reasoning_effort": REASONING,
                    "messages": [{"role": "system", "content": unified_prompt()},
                                 {"role": "user", "content": user_message(chunk, known or [])}]}
         try:
