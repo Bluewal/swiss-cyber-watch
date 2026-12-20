@@ -29,28 +29,26 @@ import ai
 import events
 import pages
 from common import (  # noqa: F401  re-exported: collect.X keeps working for the tests and tools
-    ROOT, COLLECTOR, DATA, USER_AGENT, TIMEOUT, MAX_BYTES, KEEP_DAYS, MAX_ITEMS, UTC, STOPWORDS, fold,
-    TAG_RE, SPACE_RE, clean_text, safe_link, tokens, jaccard, iso, parse_iso, parse_date, FeedError,
+    ROOT, COLLECTOR, DATA, KEEP_DAYS, UTC, fold,
+    clean_text, safe_link, iso, parse_iso, parse_date, FeedError,
     fetch, write_json, load_json,
 )
 from stories import (  # noqa: F401  re-exported: collect.X keeps working for the tests and tools
-    CLUSTER_WINDOW_DAYS, CLUSTER_THRESHOLD, NAME_ALIASES, ROUNDUP_RE, RARE_WORD_MAX, GENERIC_WORDS,
-    merge, apart, assign_clusters, story_starts, KNOWN_MAX, known_incidents, stories_by_cluster,
-    story_places, places_differ, apply_groups, FOLLOW_UP_DAYS, ORG_STOP, org_key, same_org, place_words,
+    ROUNDUP_RE, merge, assign_clusters, known_incidents, stories_by_cluster,
+    apply_groups, FOLLOW_UP_DAYS, org_key, same_org, place_words,
     apply_follow_ups, check_stories,
 )
 from places import (  # noqa: F401  re-exported: collect.X keeps working for the tests and tools
-    place_patterns, places_in, COMMUNE_KM, commune_index, CANTON_PREFIX, km, ai_places, in_title,
+    place_patterns, places_in, commune_index, ai_places, in_title,
 )
 from external import (  # noqa: F401  re-exported: collect.X keeps working for the tests and tools
     ransomware_aggregates, collect_ransomware,
-    RADAR_URL, RADAR_DAYS, RADAR_SETTLE_DAYS, RADAR_MAX_CALLS, radar_fetch, radar_day, collect_radar,
+    RADAR_DAYS, RADAR_SETTLE_DAYS, radar_day, collect_radar,
     RANSOMWARE_FIELDS, assert_no_victim_names,
 )
 from outputs import (  # noqa: F401  re-exported: collect.X keeps working for the tests and tools
-    LATEST_COUNT, CATEGORIES, build_stats, build_latest, MAP_W, MAP_H, MAP_STEP, _inside, month_start,
-    next_month, build_history, PERIODS, period_figures, check_periods, build_periods, build_summary,
-    FEED_COUNT, SITE, FEED_ID_BASE, LANG_RANK, lead_item, CATEGORY_LABEL, FEEDS, build_atom,
+    build_stats, build_latest, build_history, period_figures, check_periods, build_periods, build_summary,
+    SITE, lead_item, FEEDS, build_atom,
 )
 
 # Collection schedule: the clock (tools/cron-worker) starts a run every SLOT_MIN minutes. A source is read

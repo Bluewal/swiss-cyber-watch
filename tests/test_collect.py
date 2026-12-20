@@ -1,7 +1,6 @@
 """Offline tests for the collector. Run with: python3 -m unittest discover -s tests"""
 import datetime as dt
 import json
-import xml.etree.ElementTree as ET
 import os
 import re
 import sys
