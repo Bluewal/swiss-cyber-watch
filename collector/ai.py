@@ -137,8 +137,14 @@ SWISS_ANCHOR = '"auch Schweizer Firmen betroffen").'
 # Off, the question is unchanged; the tests ask it on first (ai-eval.yml, test cases-url / unified-url).
 URLS = False
 URL_TEXT = (" When an entry gives its web address (url), its words often name the subject the headline leaves out"
-            " (\".../cyberattack-data-on-valais-civil-servants-stolen\"): use them like the teaser, never for the category.")
+            " (\"/eng/various/cyberattack-data-on-valais-civil-servants-stolen\"): use them like the teaser, never for the category.")
 URL_ANCHOR = "Use the teaser to find the exact name of the organisation and the place, and for swiss as said below."
+
+
+def url_path(link: str) -> str:
+    """The path of an article's address, without its domain: "/eng/various/cyberattack-data-on-valais/9257"."""
+    import urllib.parse
+    return urllib.parse.urlparse(link).path
 
 
 def url_words(link: str | None) -> str:
@@ -260,7 +266,8 @@ def user_message(chunk: list[dict], known: list[str]) -> str:
     # A stored incident asked again for its seat has no teaser any more (never stored): the organisation
     # found the first time is given instead, as "organisation".
     lines = [f"{n}. " + json.dumps({"headline": e["title"], "teaser": e.get("teaser") or None,
-                                    **({"url": e["link"]} if URLS and e.get("link") else {}),
+                                    # The address's path only: its domain (.ch) made foreign news Swiss (test of 20.12.2026).
+                                    **({"url": url_path(e["link"])} if URLS and e.get("link") else {}),
                                     **({"organisation": e["ai_target"]} if e.get("ai_category") and e.get("ai_target") else {})},
                                    ensure_ascii=False)
              for n, e in enumerate(chunk)]
