@@ -259,6 +259,7 @@ def build_summary(items: list[dict], stats: dict, places_cfg: dict, now: dt.date
 
     rw = stats.get("ransomware") or {}
     return {
+        "week": week_summary(items, stats, places_cfg, now, sx, sy, k),
         "window_days": 30,
         "collection_start": stats.get("collection_start"),
         "counts": counts,
@@ -266,6 +267,48 @@ def build_summary(items: list[dict], stats: dict, places_cfg: dict, now: dt.date
         "ransomware_top_group_30d": rw.get("top_group_30d"),
         "map": {"w": MAP_W, "h": MAP_H, "dots": dots,
                 "places": sorted(marks.values(), key=lambda r: (-r["stories"], r["name"]))},
+    }
+
+
+def week_summary(items: list[dict], stats: dict, places_cfg: dict, now: dt.datetime, sx, sy, k) -> dict:
+    """The last 7 days for the lucienpannatier.ch section, as the dashboard shows them by default (20.12.2026):
+    its figures, incidents and ransomware claims per day, the places hit (with their newest article, for the
+    map's heat and its 24-hour pings) and the latest incident stories. Counted in period_figures, as the page."""
+    fig = (stats.get("periods") or {}).get("7") or period_figures(items, place_patterns(places_cfg), now, 7)
+    days = [(now - dt.timedelta(days=n)).date().isoformat() for n in range(6, -1, -1)]
+    since = now - dt.timedelta(days=7)
+    started = [s for s in (fig.get("incident_started") or {}).values() if parse_iso(s) >= since]
+    daily90 = (stats.get("ransomware") or {}).get("daily90") or {}
+    where = {p["name"]: p for p in places_cfg.get("places", [])}
+    places = [{"name": r["name"], "x": sx(where[r["name"]]["lon"] * k), "y": sy(where[r["name"]]["lat"]),
+               "incidents": r["incidents"], "newest": r["newest"]}
+              for r in fig["places"] if r["name"] in where and r["incidents"]]
+    groups: dict[str, list[dict]] = {}
+    for item in items:
+        if item["swiss"]:
+            groups.setdefault(item["cluster"], []).append(item)
+    latest = []
+    for cid in (fig.get("incident_stories") or [])[:4]:
+        group = [i for i in groups.get(cid, []) if parse_iso(i["published"]) >= since] or groups.get(cid, [])
+        if not group:
+            continue
+        lead = lead_item(group)
+        named = [p for i in group for p in i.get("places") or []]
+        start = (fig.get("incident_started") or {}).get(cid)
+        latest.append({"title": lead["title"], "link": lead["link"], "source_name": lead["source_name"],
+                       "lang": lead["lang"], "org": next((i["ai_target"] for i in [lead, *group] if i.get("ai_target")), ""),
+                       "place": named[0] if named else "", "sources": len({i["source_name"] for i in group}),
+                       "newest": max(i["published"] for i in group),
+                       # First reported on an earlier day than its latest article: shown "since <day>", as on the page.
+                       "since": start if start and start[:10] < max(i["published"] for i in group)[:10] else None})
+    return {
+        "days": 7,
+        "counts": {"stories": fig["stories"], "incidents": fig["incidents"]},
+        "daily": [{"day": d, "incidents": sum(1 for s in started if s[:10] == d), "ransomware": int(daily90.get(d, 0))}
+                  for d in days],
+        "ransomware": sum(int(daily90.get(d, 0)) for d in days),
+        "places": sorted(places, key=lambda r: (-r["incidents"], r["name"])),
+        "incidents": latest,
     }
 
 
