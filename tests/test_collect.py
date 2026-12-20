@@ -1,6 +1,7 @@
 """Offline tests for the collector. Run with: python3 -m unittest discover -s tests"""
 import datetime as dt
 import json
+import xml.etree.ElementTree as ET
 import os
 import re
 import sys
@@ -649,6 +650,21 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(agg["top_groups_90d"][0]["count"], 1)
         self.assertNotIn("last30_prev_year", agg)
         self.assertEqual(agg["top_group_30d"]["count"], 1)
+
+    def test_latest_claims_have_no_victim(self):
+        agg = collect.ransomware_aggregates(RANSOM, NOW)
+        claims = agg["latest_claims"]
+        self.assertEqual(len(claims), agg["last30"])
+        self.assertLessEqual(len(claims), 8)  # the latest few only: the source's terms forbid republishing its data
+        self.assertTrue(all(set(c) == {"at", "group", "sector"} for c in claims))
+        self.assertEqual(claims, sorted(claims, key=lambda c: c["at"], reverse=True))  # newest first
+        dumped = json.dumps(agg)
+        for record in RANSOM:
+            self.assertNotIn(record["victim"], dumped)
+        # The weeks name their groups as counts, for the page's alert.
+        self.assertEqual(sum(sum(w.get("groups", {}).values()) for w in agg["weekly"]), agg["last30"])
+        with self.assertRaises(SystemExit):  # a claim carrying anything else, a name for one, is refused
+            collect.assert_no_victim_names({"latest_claims": [{"at": "x", "group": "g", "sector": "s", "victim": "v"}]})
 
     def test_ransomware_pro_api_then_legacy(self):
         config = {"id": "ransomware-live", "name": "ransomware.live", "enabled": True,

@@ -1250,14 +1250,44 @@ function renderDaily(period) {
   barChart($("daily-chart"), series, { height: 190, labels: state.days === 7 ? series.length : weekly ? 7 : 10, partial });
 }
 
+// Weeks of claims over twice the median week (and at least 5): an unusual stretch, as the Radar's days.
+function unusualWeeks(weekly) {
+  const counts = weekly.map((w) => w.count).sort((a, b) => a - b), n = counts.length;
+  const median = n ? (n % 2 ? counts[(n - 1) / 2] : (counts[n / 2 - 1] + counts[n / 2]) / 2) : 0;
+  return { median, odd: weekly.map((w) => w.count >= 5 && w.count > 2 * median) };
+}
+
+// Claims posted since the reader's previous visit (none on a first visit, as for stories), among the latest
+// eight the collector keeps: "8+" beyond.
+const newClaims = (rw) => (VISIT.prev ? (rw.latest_claims || []).filter((c) => Date.parse(c.at) > VISIT.prev).length : 0);
+
 function renderRansomware() {
   const rw = STATS.ransomware;
   const chart = $("rw-chart");
   if (!rw) { chart.replaceChildren(el("p", { class: "empty", text: "No data yet." })); return; }
-  barChart(chart, rw.weekly.map((w) => ({
-    label: `Week of ${shortDate(w.week)}`, short: shortDate(w.week),
-    values: [{ key: "claims", value: w.count, color: C.warn }],
+  const { median, odd } = unusualWeeks(rw.weekly);
+  barChart(chart, rw.weekly.map((w, k) => ({
+    label: `Week of ${shortDate(w.week)}${odd[k] ? " · unusual" : ""}`, short: shortDate(w.week),
+    values: [{ key: "claims", value: w.count, color: odd[k] ? C.crit : C.warn }],
   })), { height: 150, labels: 7 });
+
+  // The alert: the last weeks are unusual. How many claims, the usual week, and the group behind most of
+  // them (with its profile), when one group posted at least 40 % of them.
+  const alert = $("rw-alert");
+  let k = odd.length;
+  while (k > 0 && odd[k - 1]) k--;
+  const recent = rw.weekly.slice(k);
+  alert.hidden = !recent.length;
+  if (recent.length) {
+    const total = recent.reduce((sum, w) => sum + w.count, 0), groups = new Map();
+    for (const w of recent) for (const [g, n] of Object.entries(w.groups || {})) groups.set(g, (groups.get(g) || 0) + n);
+    const [top, count] = [...groups.entries()].sort((a, b) => b[1] - a[1])[0] || [];
+    const span = recent.length === 1 ? "this week" : `in ${recent.length} weeks`;
+    alert.replaceChildren(el("span", { class: "ping-inline inc", "aria-hidden": "true" }), el("b", { text: "Unusual: " }),
+      `${total} claims ${span}, usually ~${Math.round(median)} a week`,
+      ...(top && count / total >= 0.4 ? [" · mostly ", el("span", { class: "g", text: top }), " ",
+        el("a", { href: `https://www.ransomware.live/group/${encodeURIComponent(top)}`, rel: "noopener noreferrer", text: "profile ↗" })] : []));
+  }
 
   // link(name): the group's profile on ransomware.live (background, techniques, exploited flaws).
   const fill = (id, rows, link) => {
@@ -1277,7 +1307,27 @@ function renderRansomware() {
     }
   };
   fill("rw-groups", rw.top_groups_90d || [], (g) => `https://www.ransomware.live/group/${encodeURIComponent(g)}`);
-  fill("rw-sectors", rw.top_sectors_90d || []);
+  // The latest claims: date, group, sector, and the group's page at the source, which lists them with the
+  // victims' names. None here: the site names no victim of a claim. Before the first collection that keeps
+  // them, the sectors as before.
+  const claims = (rw.latest_claims || []).slice(0, 5);
+  $("rw-right-head").textContent = claims.length ? "latest claims · not confirmed" : "sectors · 90d";
+  if (!claims.length) fill("rw-sectors", rw.top_sectors_90d || []);
+  else {
+    $("rw-sectors").classList.add("claims");
+    $("rw-sectors").replaceChildren(...claims.map((c, k) => {
+      const isNew = VISIT.prev && Date.parse(c.at) > VISIT.prev;
+      const li = el("li", { class: `${isNew ? "new" : ""}${isNew && VISIT.started ? " glow" : ""}` },
+        isNew ? el("span", { class: "new-pill", text: "new" }) : null,
+        el("span", { class: "d", text: shortDate(c.at) }),
+        el("span", { class: "g", text: c.group }),
+        el("span", { class: "s", text: c.sector || "sector not given" }),
+        el("a", { href: `https://www.ransomware.live/group/${encodeURIComponent(c.group)}`, rel: "noopener noreferrer",
+          title: `${c.group}'s claims on ransomware.live`, "aria-label": `${c.group}'s claims on ransomware.live`, text: "↗" }));
+      li.style.setProperty("--i", k);  // rows come in one after another (style.css)
+      return li;
+    }));
+  }
   const attr = safeHref(rw.attribution);
   if (attr) $("rw-attr").href = attr;
 }
@@ -1533,8 +1583,14 @@ function renderBrief() {
     // calendar dates (UTC); one bar per day over claimDays(), so the bars add up to the figure.
     const rwKeys = [];
     for (let k = n - 1; k >= 0; k--) rwKeys.push(new Date(dataTime() - k * 86400e3).toISOString().slice(0, 10));
-    tiles.push(tile("k-rw", "warn", "ransomware", claims, dayBars(rwKeys.map((d) => rw[d] || 0), C.warn),
-      top ? `claims · top: ${top.name} (${top.count})` : "leak-site claims, not confirmed", "h-rw", null, `${n}d`));
+    const rwTile = tile("k-rw", "warn", "ransomware", claims, dayBars(rwKeys.map((d) => rw[d] || 0), C.warn),
+      top ? `claims · top: ${top.name} (${top.count})` : "leak-site claims, not confirmed", "h-rw", null, `${n}d`);
+    // Claims posted since the previous visit: "+2 new", beside the figure.
+    const fresh = newClaims(rwData);
+    const num = rwTile.querySelector(".num");
+    num.querySelector(".rw-new")?.remove();
+    if (fresh) num.append(el("span", { class: `new-pill rw-new${VISIT.started ? " glow" : ""}`, title: "claims posted since your previous visit", text: fresh >= 8 ? "8+ new" : `+${fresh} new` }));
+    tiles.push(rwTile);
   }
   // Web attacks (Cloudflare Radar): Switzerland's median rank among targeted countries over the period, and
   // its daily share; a day over twice the 90-day median is unusual, in red (same rule as the Radar panel).

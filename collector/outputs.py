@@ -296,6 +296,13 @@ FEEDS = {  # file -> (title, subtitle, keep only stories whose lead item is in t
 }
 
 
+def group_page(group: str) -> str:
+    """The group's page at ransomware.live: its profile and latest claims. Not the claim's own page, whose
+    address encodes the victim's name."""
+    from urllib.parse import quote
+    return f"https://www.ransomware.live/group/{quote(group, safe='')}"  # as the page links it
+
+
 def build_atom(items: list[dict], name: str = "feed.xml") -> str:
     """Atom feed: one entry per story (Swiss-related), linking to the original article. The incidents feed
     keeps the stories counted as incidents on the dashboard (lead item in the incident category)."""
