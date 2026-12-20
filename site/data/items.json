@@ -1,5 +1,52 @@
 [
  {
+  "id": "a2c77db970b2c774",
+  "title": "Cyberattacchi e truffe su Twint: come reagire prima, durante e dopo",
+  "link": "https://www.tio.ch/svizzera/attualita/1969415/essere-dati-bacs-possono-attacchi-informatici-privati-fare",
+  "source": "tio-ticino",
+  "source_name": "tio.ch",
+  "kind": "press",
+  "lang": "it",
+  "published": "2026-12-20T18:00:00Z",
+  "category": "advisory",
+  "swiss": true,
+  "ai_category": "advisory",
+  "ai_model": "gpt-oss-120b",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-20T18:17:50Z",
+  "places": [],
+  "cluster": "a2c77db970b2c774"
+ },
+ {
+  "id": "685aebc9e2a67353",
+  "title": "«Hacker können sich besser als Polizisten oder Behörde ausgeben»",
+  "link": "https://www.20min.ch/story/datenklau-im-wallis-hacker-koennen-sich-besser-als-polizisten-oder-behoerde-ausgeben-103688954",
+  "source": "20min-de",
+  "source_name": "20 Minuten",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-20T17:54:21Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "gpt-oss-120b",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "Wallis",
+  "ai_target": "",
+  "ai_same": "",
+  "first_seen": "2026-12-20T18:17:50Z",
+  "cluster": "685aebc9e2a67353",
+  "places": [
+   "Sion"
+  ],
+  "ai2": "2026-12-20"
+ },
+ {
   "id": "0434c5046b164747",
   "title": "Leclerc victime d'une cyberattaque: ses clients appelés à «la plus grande vigilance»",
   "link": "https://www.blick.ch/fr/monde/france/e-leclerc-une-cyberattaque-menace-les-donnees-clients/wx4yd7k",
@@ -2583,7 +2630,9 @@
   ],
   "corrected": true,
   "cluster": "eef7ac5e27b895bf",
-  "same_as": "https://www.letemps.ch/cyber/cybersecurite/cyberattaque-nestle-serait-victime-d-une-tentative-d-extorsion-de-80-millions-de-dollars"
+  "same_as": "https://www.letemps.ch/cyber/cybersecurite/cyberattaque-nestle-serait-victime-d-une-tentative-d-extorsion-de-80-millions-de-dollars",
+  "ai2": "2026-12-20",
+  "ai_target": "Nestlé"
  },
  {
   "id": "46d4facfbc3398a4",

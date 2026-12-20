@@ -5,8 +5,26 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-20T14:24:48Z</updated>
+  <updated>2026-12-20T18:00:00Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:a2c77db970b2c774</id>
+    <title>Cyberattacchi e truffe su Twint: come reagire prima, durante e dopo</title>
+    <link rel="alternate" href="https://www.tio.ch/svizzera/attualita/1969415/essere-dati-bacs-possono-attacchi-informatici-privati-fare"/>
+    <published>2026-12-20T18:00:00Z</published>
+    <updated>2026-12-20T18:00:00Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · tio.ch</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:685aebc9e2a67353</id>
+    <title>«Hacker können sich besser als Polizisten oder Behörde ausgeben»</title>
+    <link rel="alternate" href="https://www.20min.ch/story/datenklau-im-wallis-hacker-koennen-sich-besser-als-polizisten-oder-behoerde-ausgeben-103688954"/>
+    <published>2026-12-20T17:54:21Z</published>
+    <updated>2026-12-20T17:54:21Z</updated>
+    <category term="incident"/>
+    <summary>Incident · 20 Minuten</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:abee10c6c94d2bd8</id>
     <title>Le dark web sait presque tout des fonctionnaires valaisans</title>
@@ -438,23 +456,5 @@
     <updated>2026-12-15T09:20:49Z</updated>
     <category term="incident"/>
     <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT, LFM · 4 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:13a35ed774e3f7cc</id>
-    <title>Brack will 1000 Fr. von Rentner – er nennt sich «Betrugsopfer»</title>
-    <link rel="alternate" href="https://www.20min.ch/story/online-bestellung-brack-will-1000-fr-von-rentner-er-nennt-sich-betrugsopfer-103685218"/>
-    <published>2026-12-14T07:32:27Z</published>
-    <updated>2026-12-14T13:27:20Z</updated>
-    <category term="other"/>
-    <summary>Context · 20 Minuten, SRF News · 2 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:87c5429624186df0</id>
-    <title>Schweizer Energieversorger gründen Energy Cyber Security Center</title>
-    <link rel="alternate" href="https://www.itmagazine.ch/artikel/88715/Schweizer_Energieversorger_gruenden_Energy_Cyber_Security_Center.html"/>
-    <published>2026-12-14T10:05:45Z</published>
-    <updated>2026-12-14T13:00:20Z</updated>
-    <category term="policy"/>
-    <summary>Policy · Swiss IT Magazine, Swisscybersecurity.net, Inside IT, Netzwoche · 4 articles</summary>
   </entry>
 </feed>
