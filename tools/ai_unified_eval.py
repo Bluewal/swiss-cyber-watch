@@ -29,6 +29,8 @@ if os.environ.get("SUPPLIER") == "true":  # the supplier rule (ai.SUPPLIER), to 
     ai.SUPPLIER = True
 if os.environ.get("SWISS_REPORTS") == "true":  # the wider Swiss rule (ai.SWISS_REPORTS), to test it
     ai.SWISS_REPORTS = True
+if os.environ.get("URLS") == "true":  # the article's web address given to the model (ai.URLS), to test it
+    ai.URLS = True
 if os.environ.get("SEAT") == "0":  # the question without the seat line, to compare
     ai.SEAT = False
 
@@ -81,7 +83,7 @@ def checked(answer: dict | None, entry: dict) -> dict | None:
     """The answer as the collector would keep it: org and place only if written in the text."""
     if not answer:
         return None
-    text = entry["title"] + " " + (entry.get("teaser") or "")
+    text = entry["title"] + " " + (entry.get("teaser") or "") + (" " + ai.url_words(entry.get("link")) if ai.URLS else "")
     cat = answer.get("category") if answer.get("category") in ai.categories() else None
     swiss = answer.get("swiss") if answer.get("swiss") in ai.SWISS_ANSWERS else None
     org = answer.get("org") if isinstance(answer.get("org"), str) and collect.in_title(answer["org"], text) else None
