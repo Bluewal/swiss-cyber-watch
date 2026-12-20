@@ -103,6 +103,15 @@ VICTIM_TEXT = (" The organisation is the one actually attacked or breached: an a
 # given; the site shows the client, as for Galaxus and Publica). Off until the manual tests ask it on
 # (ai-eval.yml, supplier) and show no loss.
 SUPPLIER = False
+# A canton's bare name is never the organisation (20.12.2026, supplier rule test: "Valais" given for data stolen at
+# an unnamed IT provider, the State not attacked): the answer is dropped and the incident shows no name. An
+# authority is written with its kind ("Kanton Bern", "État du Valais", "Stadt Biel") and is kept.
+CANTONS = frozenset("""aargau argovie argovia appenzell ausserrhoden innerrhoden basel bale basilea basel-stadt
+basel-landschaft bern berne berna fribourg freiburg friburgo geneve genf ginevra geneva glarus glaris glarona
+graubunden grisons grigioni jura luzern lucerne lucerna neuchatel neuenburg nidwalden nidwald obwalden obwald
+schaffhausen schaffhouse sciaffusa schwyz schwytz svitto solothurn soleure soletta st. gallen st.gallen
+saint-gall san gallo thurgau thurgovie turgovia ticino tessin uri vaud waadt valais wallis vallese zug zoug
+zugo zurich zurigo""".split())
 SUPPLIER_TEXT = (" An organisation whose data (or its clients' or staff's data) was stolen through a supplier or service"
                  " provider that is not named counts as the one attacked: give it (data of a staff federation stolen at an"
                  " unnamed IT provider: the federation).")
@@ -273,6 +282,13 @@ def seat_of(answer: dict) -> str:
             and answer.get("_model") == UNIFIED_MODELS[0] else "")
 
 
+def fold_name(name: str) -> str:
+    """Lower case, accents off, spaces squeezed: "Genève" -> "geneve"."""
+    import unicodedata
+    plain = "".join(c for c in unicodedata.normalize("NFKD", name or "") if not unicodedata.combining(c))
+    return " ".join(plain.lower().split())
+
+
 def unified(items: list[dict], name_in, poster=None, known: list[tuple[str, str]] = ()) -> dict:
     """Ask the articles that have no ai_category yet (newest first, at most MAX_PER_RUN) and store
     ai_category, ai_swiss, ai_place (the place, kept only if name_in(place, text) finds it written in the
@@ -316,7 +332,8 @@ def unified(items: list[dict], name_in, poster=None, known: list[tuple[str, str]
         item["ai_place"] = written(answer.get("place"))
         if category == "incident":
             if "ai_target" not in item:
-                item["ai_target"] = written(answer.get("org"))
+                org = written(answer.get("org"))
+                item["ai_target"] = "" if fold_name(org) in CANTONS else org
             same = same_index(answer.get("same"), len(known))
             item["ai_same"] = known[same][1] if same is not None else ""
         status["labelled"] += 1
