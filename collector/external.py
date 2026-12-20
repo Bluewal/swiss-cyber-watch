@@ -37,7 +37,7 @@ def ransomware_aggregates(payload, now: dt.datetime) -> dict:
         group_name = str(record.get("group") or record.get("group_name") or "unknown").strip()[:40] or "unknown"
         if now - when <= dt.timedelta(days=30):
             groups30[group_name] += 1
-            # Each claim of the last 30 days, for "new" claims and the latest ones: when it was posted, the
+            # The claims of the last 30 days, for the latest ones shown on the page: when each was posted, the
             # group and the sector. Never the victim, its website or the source's link (whose id encodes it).
             sector30 = str(record.get("activity") or record.get("sector") or "").strip()[:40]
             if sector30.lower() in ("not found", "unknown", "n/a"):
@@ -64,7 +64,13 @@ def ransomware_aggregates(payload, now: dt.datetime) -> dict:
     weeks = []
     for w in range(12, -1, -1):
         start = (now - dt.timedelta(days=now.weekday(), weeks=w)).replace(hour=0, minute=0, second=0, microsecond=0)
-        weeks.append({"week": start.date().isoformat(), "count": between(start, start + dt.timedelta(days=7))})
+        week = {"week": start.date().isoformat(), "count": between(start, start + dt.timedelta(days=7))}
+        # The groups behind the week's claims (the three most active, as counts): the page names the group
+        # behind an unusual stretch.
+        week_groups = Counter(c["group"] for c in claims30 if start <= parse_date(c["at"]) < start + dt.timedelta(days=7))
+        if week_groups:
+            week["groups"] = dict(week_groups.most_common(3))
+        weeks.append(week)
 
     return {
         "last30": last30,
@@ -75,7 +81,9 @@ def ransomware_aggregates(payload, now: dt.datetime) -> dict:
         "daily90": dict(sorted(daily.items())),
         "top_groups_90d": [{"name": g, "count": c} for g, c in groups.most_common(8)],
         "top_sectors_90d": [{"name": s, "count": c} for s, c in sectors.most_common(6)],
-        "claims30": sorted(claims30, key=lambda c: c["at"], reverse=True),
+        # Only the latest few, as shown on the page: Ransomware.live's terms do not allow republishing its
+        # data as a list or a feed; counts by week, group and sector are aggregates.
+        "latest_claims": sorted(claims30, key=lambda c: c["at"], reverse=True)[:LATEST_CLAIMS],
     }
 
 
@@ -182,7 +190,8 @@ def collect_radar(previous: dict | None, now: dt.datetime, token: str | None,
 
 
 RANSOMWARE_FIELDS = {"last30", "ytd", "year", "top_group_30d", "weekly", "daily90",
-                     "top_groups_90d", "top_sectors_90d", "attribution", "claims30"}
+                     "top_groups_90d", "top_sectors_90d", "attribution", "latest_claims"}
+LATEST_CLAIMS = 8  # shown: 5; kept: 8, so "+N new" can count up to 8 ("8+")
 CLAIM_FIELDS = {"at", "group", "sector"}
 
 
@@ -193,6 +202,6 @@ def assert_no_victim_names(ransomware: dict | None) -> None:
     extra = set(ransomware) - RANSOMWARE_FIELDS
     if extra:
         raise SystemExit(f"refusing to write unexpected ransomware fields: {sorted(extra)}")
-    for claim in ransomware.get("claims30") or []:
+    for claim in ransomware.get("latest_claims") or []:
         if not isinstance(claim, dict) or set(claim) - CLAIM_FIELDS:
             raise SystemExit("refusing to write a claim with fields other than its date, group and sector")

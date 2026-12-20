@@ -296,47 +296,11 @@ FEEDS = {  # file -> (title, subtitle, keep only stories whose lead item is in t
 }
 
 
-CLAIMS_FEED = "feed-claims.xml"
-
-
 def group_page(group: str) -> str:
     """The group's page at ransomware.live: its profile and latest claims. Not the claim's own page, whose
     address encodes the victim's name."""
     from urllib.parse import quote
     return f"https://www.ransomware.live/group/{quote(group, safe='')}"  # as the page links it
-
-
-def build_claims_atom(ransomware: dict | None) -> str:
-    """Atom feed of the ransomware claims against Swiss organisations of the last 30 days: when, which group,
-    which sector. No victim: each entry links to the group's page at the source, which lists its claims."""
-    import hashlib
-    from xml.sax.saxutils import escape, quoteattr
-    claims = (ransomware or {}).get("claims30") or []
-    entries = []
-    for claim in claims[:FEED_COUNT]:
-        group, sector = claim["group"], claim["sector"] or "sector not given"
-        key = hashlib.sha1(f"{claim['at']}|{group}|{claim['sector']}".encode()).hexdigest()[:16]
-        entries.append(
-            "  <entry>\n"
-            f"    <id>tag:watch.lucienpannatier.ch,2026:claim-{key}</id>\n"
-            f"    <title>{escape(f'Ransomware claim in Switzerland: {group} · {sector}')}</title>\n"
-            f"    <link rel=\"alternate\" href={quoteattr(group_page(group))}/>\n"
-            f"    <published>{claim['at']}</published>\n"
-            f"    <updated>{claim['at']}</updated>\n"
-            f"    <summary>{escape(f'Posted by {group} on its leak site. Claimed by a criminal group, not a confirmed incident. No victim names here; the source lists them.')}</summary>\n"
-            "  </entry>")
-    updated = claims[0]["at"] if claims else "2026-12-14T00:00:00Z"
-    return ("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n"
-            "<feed xmlns=\"http://www.w3.org/2005/Atom\" xml:lang=\"en\">\n"
-            "  <title>Swiss Cyber Watch: ransomware claims</title>\n"
-            "  <subtitle>Leak-site claims against Swiss organisations (ransomware.live): when, which group, which sector. "
-            "Not confirmed incidents; no victim names.</subtitle>\n"
-            f"  <id>{FEED_ID_BASE}/{CLAIMS_FEED}</id>\n"
-            f"  <link rel=\"alternate\" href=\"{SITE}/\"/>\n"
-            f"  <link rel=\"self\" href=\"{SITE}/{CLAIMS_FEED}\"/>\n"
-            f"  <updated>{updated}</updated>\n"
-            "  <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>\n"
-            + "\n".join(entries) + ("\n" if entries else "") + "</feed>\n")
 
 
 def build_atom(items: list[dict], name: str = "feed.xml") -> str:

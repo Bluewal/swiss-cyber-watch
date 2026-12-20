@@ -49,7 +49,6 @@ from outputs import (  # noqa: F401  re-exported: collect.X keeps working for th
     LATEST_COUNT, CATEGORIES, build_stats, build_latest, MAP_W, MAP_H, MAP_STEP, _inside, month_start,
     next_month, build_history, PERIODS, period_figures, check_periods, build_periods, build_summary,
     FEED_COUNT, SITE, FEED_ID_BASE, LANG_RANK, lead_item, CATEGORY_LABEL, FEEDS, build_atom,
-    CLAIMS_FEED, build_claims_atom, group_page,
 )
 
 # Collection schedule: the clock (tools/cron-worker) starts a run every SLOT_MIN minutes. A source is read
@@ -500,7 +499,6 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     write_json(data_dir / "meta.json", meta)
     for name in FEEDS:
         (data_dir.parent / name).write_text(build_atom(items, name), encoding="utf-8")
-    (data_dir.parent / CLAIMS_FEED).write_text(build_claims_atom(ransomware), encoding="utf-8")
 
     working = sum(1 for h in health if h["ok"])
     print(f"{len(items)} items stored, {working}/{len(health)} sources working", file=sys.stderr)

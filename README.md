@@ -78,7 +78,7 @@ Every week, a read-only check of everything worth looking at: [`docs/CHECKS.md`]
 
 The Cloudflare Pages project is **not** connected to this repository: the workflow uploads the `site` folder and the `functions` folder itself (Direct Upload). So data commits trigger no Git build.
 
-`site/feed.xml` is an Atom feed of the latest 50 Swiss-related stories (one entry per story, linking to the original article), at https://swisscyberwat.ch/feed.xml. Each entry has `published`, when the story began, and `updated`, its latest article: a reader can tell a new story from news on an earlier one. `site/feed-incidents.xml` keeps the incident stories only. `site/feed-claims.xml` lists the ransomware claims against Swiss organisations of the last 30 days, without victims: when, which group, which sector, a link to the group's page at the source.
+`site/feed.xml` is an Atom feed of the latest 50 Swiss-related stories (one entry per story, linking to the original article), at https://swisscyberwat.ch/feed.xml. Each entry has `published`, when the story began, and `updated`, its latest article: a reader can tell a new story from news on an earlier one. `site/feed-incidents.xml` keeps the incident stories only.
 
 `site/data/latest.json` holds the five most recent Swiss stories for the widget on [lucienpannatier.ch](https://lucienpannatier.ch). It is the only file served with a CORS header, for that origin only.
 

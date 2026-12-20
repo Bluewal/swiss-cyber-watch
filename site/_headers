@@ -48,9 +48,6 @@
 /feed-incidents.xml
   Cache-Control: public, max-age=900
 
-/feed-claims.xml
-  Cache-Control: public, max-age=900
-
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 

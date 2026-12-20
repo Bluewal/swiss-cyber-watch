@@ -651,27 +651,20 @@ class PipelineTests(unittest.TestCase):
         self.assertNotIn("last30_prev_year", agg)
         self.assertEqual(agg["top_group_30d"]["count"], 1)
 
-    def test_latest_claims_and_their_feed_have_no_victim(self):
+    def test_latest_claims_have_no_victim(self):
         agg = collect.ransomware_aggregates(RANSOM, NOW)
-        claims = agg["claims30"]
+        claims = agg["latest_claims"]
         self.assertEqual(len(claims), agg["last30"])
+        self.assertLessEqual(len(claims), 8)  # the latest few only: the source's terms forbid republishing its data
         self.assertTrue(all(set(c) == {"at", "group", "sector"} for c in claims))
         self.assertEqual(claims, sorted(claims, key=lambda c: c["at"], reverse=True))  # newest first
-        feed = collect.build_claims_atom(agg)
-        for record in RANSOM:  # nothing of the victim: not its name, nor the source's link to it
-            self.assertNotIn(record["victim"], feed)
-            self.assertNotIn(record["victim"], json.dumps(agg))
-        self.assertNotIn("/id/", feed)
-        root = ET.fromstring(feed)
-        ns = {"a": "http://www.w3.org/2005/Atom"}
-        entries = root.findall("a:entry", ns)
-        self.assertEqual(len(entries), len(claims))
-        self.assertTrue(entries[0].find("a:link", ns).get("href").startswith("https://www.ransomware.live/group/"))
-        self.assertIn("not a confirmed incident", entries[0].find("a:summary", ns).text)
-        # The guard refuses a claim carrying anything else, a name for one.
-        with self.assertRaises(SystemExit):
-            collect.assert_no_victim_names({"claims30": [{"at": "x", "group": "g", "sector": "s", "victim": "v"}]})
-        ET.fromstring(collect.build_claims_atom(None))  # no data: an empty, valid feed
+        dumped = json.dumps(agg)
+        for record in RANSOM:
+            self.assertNotIn(record["victim"], dumped)
+        # The weeks name their groups as counts, for the page's alert.
+        self.assertEqual(sum(sum(w.get("groups", {}).values()) for w in agg["weekly"]), agg["last30"])
+        with self.assertRaises(SystemExit):  # a claim carrying anything else, a name for one, is refused
+            collect.assert_no_victim_names({"latest_claims": [{"at": "x", "group": "g", "sector": "s", "victim": "v"}]})
 
     def test_ransomware_pro_api_then_legacy(self):
         config = {"id": "ransomware-live", "name": "ransomware.live", "enabled": True,

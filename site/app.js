@@ -1257,8 +1257,9 @@ function unusualWeeks(weekly) {
   return { median, odd: weekly.map((w) => w.count >= 5 && w.count > 2 * median) };
 }
 
-// Claims posted since the reader's previous visit (none on a first visit, as for stories).
-const newClaims = (rw) => (VISIT.prev ? (rw.claims30 || []).filter((c) => Date.parse(c.at) > VISIT.prev).length : 0);
+// Claims posted since the reader's previous visit (none on a first visit, as for stories), among the latest
+// eight the collector keeps: "8+" beyond.
+const newClaims = (rw) => (VISIT.prev ? (rw.latest_claims || []).filter((c) => Date.parse(c.at) > VISIT.prev).length : 0);
 
 function renderRansomware() {
   const rw = STATS.ransomware;
@@ -1278,9 +1279,8 @@ function renderRansomware() {
   const recent = rw.weekly.slice(k);
   alert.hidden = !recent.length;
   if (recent.length) {
-    const total = recent.reduce((sum, w) => sum + w.count, 0), since = Date.parse(recent[0].week);
-    const groups = new Map();
-    for (const c of rw.claims30 || []) if (Date.parse(c.at) >= since) groups.set(c.group, (groups.get(c.group) || 0) + 1);
+    const total = recent.reduce((sum, w) => sum + w.count, 0), groups = new Map();
+    for (const w of recent) for (const [g, n] of Object.entries(w.groups || {})) groups.set(g, (groups.get(g) || 0) + n);
     const [top, count] = [...groups.entries()].sort((a, b) => b[1] - a[1])[0] || [];
     const span = recent.length === 1 ? "this week" : `in ${recent.length} weeks`;
     alert.replaceChildren(el("span", { class: "ping-inline inc", "aria-hidden": "true" }), el("b", { text: "Unusual: " }),
@@ -1310,7 +1310,7 @@ function renderRansomware() {
   // The latest claims: date, group, sector, and the group's page at the source, which lists them with the
   // victims' names. None here: the site names no victim of a claim. Before the first collection that keeps
   // them, the sectors as before.
-  const claims = (rw.claims30 || []).slice(0, 5);
+  const claims = (rw.latest_claims || []).slice(0, 5);
   $("rw-right-head").textContent = claims.length ? "latest claims · not confirmed" : "sectors · 90d";
   if (!claims.length) fill("rw-sectors", rw.top_sectors_90d || []);
   else {
@@ -1589,7 +1589,7 @@ function renderBrief() {
     const fresh = newClaims(rwData);
     const num = rwTile.querySelector(".num");
     num.querySelector(".rw-new")?.remove();
-    if (fresh) num.append(el("span", { class: `new-pill rw-new${VISIT.started ? " glow" : ""}`, title: "claims posted since your previous visit", text: `+${fresh} new` }));
+    if (fresh) num.append(el("span", { class: `new-pill rw-new${VISIT.started ? " glow" : ""}`, title: "claims posted since your previous visit", text: fresh >= 8 ? "8+ new" : `+${fresh} new` }));
     tiles.push(rwTile);
   }
   // Web attacks (Cloudflare Radar): Switzerland's median rank among targeted countries over the period, and
