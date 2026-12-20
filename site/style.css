@@ -42,11 +42,9 @@
 }
 * { box-sizing: border-box; }
 html { background: var(--bg); scrollbar-color: color-mix(in srgb, var(--fg-dim) 60%, transparent) var(--bg); }
-/* Native controls and scrollbars take the theme from body, not from the root: a colour scheme declared on
-   the root also changes what Safari reports as the device's preference (prefers-color-scheme), which
-   would stop "follow device" from seeing a light device. */
-body { color-scheme: dark; }
-:root[data-theme="light"] body { color-scheme: light; }
+/* The site is dark only: native controls and scrollbars too. */
+:root { color-scheme: dark; }
+
 body {
   margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.6 var(--mono);
   -webkit-font-smoothing: antialiased; overflow-x: hidden;
@@ -171,6 +169,27 @@ a.svc:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .js .statusbar .svc.i1 { transition-delay: 180ms; }
 .js .statusbar .svc.i2 { transition-delay: 360ms; }
 .js .statusbar.boot .svc.now .st { animation: pulse 2.4s ease-in-out .8s infinite; }
+/* The run gauge (app.js, runGauge): a hairline along the foot of the "updated" pill, filling from the last
+   collection to the next, in the accent with its glow. Due: full, breathing until the new data arrives. */
+.svc.now { position: relative; }
+.run-gauge { position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px; border-radius: 1px; overflow: hidden; pointer-events: none;
+  background: color-mix(in srgb, var(--blue) 12%, transparent); }
+.run-gauge i { display: block; height: 100%; width: var(--now, 0%); border-radius: inherit;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--blue) 35%, transparent), var(--blue));
+  box-shadow: 0 0 6px color-mix(in srgb, var(--blue) 70%, transparent);
+  animation: run-fill linear both; }
+@keyframes run-fill { from { width: var(--from, 0%); } to { width: 100%; } }
+.run-gauge.due i { width: 100%; animation: run-due 1.8s ease-in-out infinite; }
+@keyframes run-due { 50% { opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .run-gauge i { animation: none; } .run-gauge.due i { animation: none; } }
+/* Key-figure bars rise one after another when drawn (not on live updates: body.calm). */
+.spark rect { transform-box: fill-box; transform-origin: bottom; animation: rise .55s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 22ms + 120ms); }
+@keyframes rise { from { transform: scaleY(0); } }
+.calm .spark rect { animation: none; }
+@media (prefers-reduced-motion: reduce) { .spark rect { animation: none; } }
+/* Charts: under the mouse, one day stays bright and the others step back. */
+.chart svg.focusing rect.bar { transition: opacity .18s; opacity: .42; }
+.chart svg.focusing rect.bar.on-focus { opacity: 1; }
 
 /* KPI cards, built like the site's cards */
 /* A panel reached from a key figure or a place stops below the sticky top bar, not under it. */
@@ -255,6 +274,51 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
   filter: drop-shadow(0 0 5px color-mix(in srgb, var(--crit) calc(var(--fade, 100%) * .8), transparent)); }
 .map .city-g text { fill: color-mix(in srgb, var(--fg-dim) var(--fade, 100%), var(--bg-elevated)); }
 .map .city-g:is(:hover, :focus-visible, .active) { --fade: 100%; }
+/* The grid lit around each place hit (app.js, renderMap): --lit from 0 to 1, by distance and age. */
+.map { --lit-max: 85%; }
+.map .px.lit { fill: color-mix(in srgb, var(--crit) calc(var(--lit) * var(--lit-max)), var(--map-px)); }
+/* The radar sweep (app.js, renderMap): the grid waits, unseen, until the map comes into view; then a needle
+   turns once around the middle of the country, a fading trail behind it, and each dot appears as it passes
+   (its delay is its angle). One rotating group: composited, nothing else moves. */
+.map.sweep-wait .px { animation-play-state: paused; }
+.map .sweep { display: none; pointer-events: none; }
+.map.sweeping .sweep { display: inline; transform-box: view-box; transform-origin: 320px 200px; animation: radar var(--turn, 1.3s) linear both; }
+.map .sweep-trail { fill: var(--blue); opacity: .07; }
+.map .sweep-needle { stroke: var(--blue); stroke-width: 1.5; opacity: .8; filter: drop-shadow(0 0 4px var(--blue)); }
+@keyframes radar { from { transform: rotate(0deg); opacity: 0; } 6% { opacity: 1; } 82% { opacity: 1; } to { transform: rotate(360deg); opacity: 0; } }
+/* Range rings, as on the logo: they come with the needle and fade with it (they do not turn). */
+.map.sweeping .sweep-rings { transform-box: view-box; transform-origin: 320px 200px; animation: rings calc(var(--turn, 1.3s) + .45s) ease-out both; }
+.map .sweep-rings circle { fill: none; stroke: var(--blue); stroke-width: 1; opacity: .16; }
+@keyframes rings { from { opacity: 0; transform: scale(.96); } 12% { opacity: 1; } 70% { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.06); } }
+/* The ending: while the grid is swept it stays plain; as the needle completes its turn, the heat around the
+   places warms up, so the scan ends on what it found. */
+.map.sweeping .px.lit { fill: var(--map-px); transition: fill .9s ease-out; }
+.map.sweeping.settling .px.lit { fill: color-mix(in srgb, var(--crit) calc(var(--lit) * var(--lit-max)), var(--map-px)); }
+/* The echo: a place hit answers once as the needle passes it, a ring opening from the point. */
+.map .blip { display: none; }
+.map.sweeping .blip { display: block; fill: none; stroke: var(--crit); stroke-width: 1.6; opacity: 0; pointer-events: none;
+  transform-box: fill-box; transform-origin: center; animation: blip .9s ease-out both; }
+@keyframes blip { 0% { opacity: .95; transform: scale(.7); } 100% { opacity: 0; transform: scale(3.4); } }
+/* Hovering an incident lights its places; hovering a place lights its incidents in the log. */
+.map .city-g.hot { --fade: 100%; }
+.map .city-g circle.city { transform-box: fill-box; transform-origin: center; transition: transform .2s ease-out; }
+.map .city-g.hot circle.city { transform: scale(1.6); }
+/* A point over the lit grid: a thin ring in the panel's colour around it, so its edge stays round (without
+   it, the grid's dots showing at its rim drew a hexagon on a large point). */
+.map .city-g circle.city { stroke: var(--bg-elevated); stroke-width: 1.6px; paint-order: stroke; }
+/* Hovering an incident: its places stand out, the others step back. */
+.map .city-g { transition: opacity .2s; }
+.map.hovering .city-g:not(.hot) { opacity: .35 !important; }
+.map .city-g.hot circle.city.inc { filter: drop-shadow(0 0 9px var(--crit)); }
+.map .city-g.hot .ring { opacity: 1; stroke-width: 2; }
+.map .city-g.hot text { fill: var(--fg-strong); }
+.inc-row > summary { transition: background-color .2s; border-radius: 6px; }
+.inc-row.hot > summary { background-color: color-mix(in srgb, var(--crit) 12%, transparent); }
+/* The legend of the map's heat: a small gradient from a place hit today to one hit two weeks ago. */
+.heat-scale { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; }
+.heat-scale i { display: inline-block; width: 56px; height: 6px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--crit), color-mix(in srgb, var(--crit) 35%, var(--map-px)) 70%, var(--map-px)); }
+
 /* Names are outlined in the panel's colour, so the grid does not run through their letters. */
 .map text { paint-order: stroke; stroke: var(--bg-elevated); stroke-width: 4px; stroke-linejoin: round; }
 .map { position: relative; }
@@ -267,7 +331,7 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .map-card .mc-counts .crit { color: var(--crit); }
 .map-card .mc-title { color: var(--fg-strong); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .map-card .mc-meta, .map-card .mc-hint { color: var(--fg-dim); font-size: 11px; margin-top: 4px; }
-.map text { fill: var(--fg-dim); font: 15px var(--mono); }
+.map text { fill: var(--fg-dim); font: var(--label, 15px) var(--mono); }
 .map .city-g:hover text { fill: var(--fg-strong); }
 .places { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
 .places li { display: flex; }
@@ -328,13 +392,46 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .chart rect.bar:hover { filter: brightness(1.25); }
 @keyframes grow { from { transform: scaleY(0); } }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+/* Ransomware: an unusual stretch of claims, as one line above the chart (app.js, renderRansomware). */
+.rw-alert { margin: 2px 0 12px; padding: 7px 12px; border-radius: 6px; font-size: 12.5px; color: var(--fg);
+  background: color-mix(in srgb, var(--crit) 10%, transparent); border: 1px solid color-mix(in srgb, var(--crit) 35%, transparent); }
+.rw-alert b { color: var(--crit); }
+.rw-alert .g { color: var(--warn); font-weight: 700; font-family: var(--mono); }
+.rw-alert a { color: var(--blue); text-decoration: none; }
+.rw-alert a.g { color: var(--warn); }
+.rw-alert a:hover { text-decoration: underline; }
+/* The latest claims: one line each, no victim; the arrow opens the group's claims at the source. */
+.bars.claims li { display: flex; gap: 8px; align-items: baseline; padding: 4px 8px 6px; white-space: nowrap; background: var(--tint); }
+.bars.claims .d { color: var(--fg-dim); }
+.bars.claims .g { color: var(--warn); font-weight: 700; }
+.bars.claims .s { color: var(--fg-dim); overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
+.bars.claims a { margin-left: auto; color: var(--blue); text-decoration: none; padding: 0 2px; }
+.bars.claims .new-pill, .new-pill.rw-new { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 55%, transparent); }
+/* Finish, as elsewhere: the alert's ping says "now"; the rows come in one after another; a new claim's
+   row is warmer and its tag pops when a visit opens (like new stories); the whole row opens the source
+   (its arrow stretched over it), lit on hover. */
+.rw-alert .ping-inline { margin: 0 8px 0 0; vertical-align: 1px; }
+.bars.claims li { position: relative; transition: background-color .18s; animation: claim-in .45s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 60ms + 150ms); }
+@keyframes claim-in { from { opacity: 0; transform: translateY(4px); } }
+.bars.claims li.new { background: color-mix(in srgb, var(--warn) 8%, var(--tint)); }
+.bars.claims a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.bars.claims li:hover { background: color-mix(in srgb, var(--warn) 13%, var(--tint)); }
+.bars.claims li:hover a { transform: translate(1px, -1px); }
+.bars.claims a { transition: transform .18s; }
+.bars.claims a:focus-visible { outline: none; }
+.bars.claims li:has(a:focus-visible) { outline: 2px solid var(--blue); outline-offset: 1px; }
+.glow.new-pill, li.glow .new-pill { animation: pop .45s cubic-bezier(.2, .8, .2, 1) .3s both; }
+.calm .bars.claims li { animation: none; }
+@media (prefers-reduced-motion: reduce) { .bars.claims li, .glow.new-pill, li.glow .new-pill { animation: none; } .bars.claims a { transition: none; } }
+.new-pill.rw-new { margin-left: 10px; vertical-align: middle; font-size: 11px; background: color-mix(in srgb, var(--warn) 12%, transparent); }
 @media (max-width: 520px) { .split { grid-template-columns: 1fr; } }
 .bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; font-size: 12.5px; position: relative; padding: 3px 8px; border-radius: 4px; overflow: hidden; border: 1px solid var(--border); }
+/* Ranked lists: the name and count on a faint row, the share as a thin bar along its foot. */
+.bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; font-size: 12.5px; position: relative; padding: 4px 8px 6px; border-radius: 4px; overflow: hidden; background: var(--tint); }
 .bars li span, .bars li a { position: relative; z-index: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bars li a { color: inherit; text-decoration: underline dotted; text-underline-offset: 2px; }
 .bars li b { position: relative; z-index: 1; color: var(--warn); }
-.bars li i { pointer-events: none; position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--warn) 13%, transparent); transform-origin: left; animation: widen .8s cubic-bezier(.2, .8, .2, 1) both; }
+.bars li i { pointer-events: none; position: absolute; inset: auto auto 0 0; height: 2px; border-radius: 0 2px 2px 0; background: color-mix(in srgb, var(--warn) 80%, transparent); transform-origin: left; animation: widen .8s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes widen { from { transform: scaleX(0); } }
 .source-note { color: var(--fg-dim); font-size: 12px; margin: 14px 0 0; }
 .radar-sum { color: var(--fg); font-size: 12.5px; margin: 12px 0 0; }
@@ -378,6 +475,8 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .feed .title a { color: var(--fg-strong); }
 .feed .title a:hover { color: var(--blue); }
 .feed .info { color: var(--fg-dim); font-size: 11.5px; margin-top: 3px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+/* A dot between the pieces after the language tag: "20 minutes · 4 h ago" does not read as a duration. */
+.feed .info > span:not(.lang) + span::before { content: "·"; margin-right: 10px; opacity: .7; }
 .cat { font-weight: 700; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; padding: 1px 6px; border-radius: 4px; border: 1px solid currentColor; align-self: start; justify-self: start; margin-top: 3px; color: var(--fg-dim); }
 .cat.incident { color: var(--crit); }
 /* "other" means not classified, not less important: same label, no frame, so the sure categories stand out. */
@@ -426,6 +525,7 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
   /* status pills become one quiet line */
   .idblock .statusbar { margin-top: 10px; gap: 4px 16px; }
   .svc { border: 0; padding: 0; background: none; gap: 6px; font-size: 12px; }
+  .run-gauge { left: 14px; right: 0; bottom: -5px; }
 
   .coverage-note { font-size: 11px; }
 
@@ -435,6 +535,9 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
   .lede { font-size: 12px; margin: 4px 0 12px; }
   .grid.even .chart-panel .chart.tall { min-height: 220px; }
   .split { grid-template-columns: 1fr 1fr; gap: 10px; }
+  /* The latest claims need the width: on a phone they come first, the groups below. */
+  .rw-split { grid-template-columns: 1fr; gap: 14px; }
+  .rw-split .rw-right { order: -1; }
   .bars li { font-size: 11.5px; padding: 2px 6px; }
 
   /* feed: the category tag sits in front of the title instead of on its own line */
@@ -463,7 +566,6 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
 .grid.board { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 /* The place list under the map: on a phone only (the points are small to tap there); on a wide screen the
    points and their card do the same. */
-@media (min-width: 961px) { .grid.board .places { display: none; } }
 @media (max-width: 960px) { .grid.board { grid-template-columns: 1fr; } }
 
 /* Web attacks: a line (the share moves little; bars made a flat wall). */
@@ -475,15 +577,17 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
 
 /* Prototype: more air, less small print in the first sections. */
 .idblock .tagline { max-width: none; }
-.map-panel .map { margin-block: auto 0; }
-.map-panel .panel-foot { margin-bottom: auto; }
+/* The map right under its title, then its places and the legend: a long incident log beside it leaves room
+   at the bottom of the panel, not a gap above the map. */
+.map-panel .map { margin-block: 6px 0; }
+.map-panel .panel-foot { margin-bottom: 0; }
 .hero { padding: 14px 0 6px; }
 .grid { gap: 20px; margin-bottom: 20px; }
 .panel { padding: 24px 26px; margin-bottom: 20px; }
 .panel h2 { margin-bottom: 14px; }
-.panel-foot { color: var(--fg-dim); font-size: 11.5px; margin: 14px 0 0; opacity: .8; }
+.panel-foot { color: var(--fg-dim); font-size: 11.5px; margin: 14px 0 0; }  /* no opacity: small print keeps 4.5:1 (WCAG AA) */
 .panel-foot .ping-inline { margin-right: 4px; }
-.coverage-note { font-size: 11px; margin: 0 0 18px 2px; opacity: .75; }
+.coverage-note { font-size: 11px; margin: 0 0 18px 2px; }
 /* Incident log: headlines in a reading font, more space between stories. */
 .inc-day { padding: 14px 0 8px; font-size: 11px; letter-spacing: .04em; }
 .inc-row summary { padding: 13px 0; row-gap: 6px; }
@@ -493,6 +597,16 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
 .feed .title { font-family: var(--read); font-size: 15px; letter-spacing: 0; }
 @media (max-width: 600px) {
   .panel { padding: 20px 18px; }
+  /* The map runs to the screen's edges on a phone, past the panel's padding and border: Switzerland is
+     wide, so its size is the screen's width (18 px padding + 1 px border + 14 px page margin each side). */
+  .map-panel .map { margin-inline: -33px; width: calc(100% + 66px); }
+  /* Its places on one line that slides sideways, from edge to edge, as filters do in an app: the map keeps
+     the panel's height. The edges fade so the row says it goes on. */
+  .map-panel .places { flex-wrap: nowrap; overflow-x: auto; margin-inline: -33px; padding: 2px 33px 4px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-padding-inline: 33px;
+    mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
+  .map-panel .places::-webkit-scrollbar { display: none; }
+  .map-panel .places li { flex: none; }
   .inc-row .t { font-size: 16px; }
 }
 @media (max-width: 600px) { .console-top { display: none; } .coverage-note { font-size: 10.5px; } }
@@ -549,7 +663,6 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
 h1, h2, h3 { text-wrap: balance; }
 p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 
-
 /* New since the previous visit: a summary line in the incidents panel, a NEW tag (new story, with a glow
    when it first appears) or a +n tag (known story with n new articles), a dot on those articles. */
 .inc-new { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 12px; color: var(--blue); cursor: help; width: max-content; max-width: 100%; }
@@ -565,13 +678,6 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) { .glow > summary, .feed li.glow, .glow .new-pill, .inc-new .st { animation: none; } }
 .visit-pref .more { display: inline-block; margin: 0 10px 0 0; }
 .visit-pref .muted { color: var(--fg-dim); font-size: 12.5px; }
-.theme-pref { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.theme-pref .muted { color: var(--fg-dim); font-size: 12.5px; }
-.seg-ctl { display: inline-flex; border: 1px solid var(--border-bright); border-radius: 8px; padding: 2px; background: var(--tint); }
-.seg-ctl button { font: inherit; font-size: 12.5px; color: var(--fg-dim); background: none; border: 0; border-radius: 6px; padding: 4px 11px; cursor: pointer;
-  transition: color .2s, background-color .2s; }
-.seg-ctl button:hover { color: var(--fg-strong); }
-.seg-ctl button.active { color: var(--fg-strong); background: color-mix(in srgb, var(--blue) 22%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 45%, transparent); }
 
 /* Incident meta: pieces kept whole; a known story's new articles in the accent, beside its sources. */
 .inc-row .m .seg { white-space: nowrap; }
@@ -620,145 +726,25 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
   .inc-row.target { animation: none; background-color: color-mix(in srgb, var(--blue) 10%, transparent); }
 }
 
-/* Light theme: ink on a cool off-white, panels in white, the same monospace console, crisp borders
-   instead of glows. Chosen with the switch in the top bar; dark stays the default. */
-:root[data-theme="light"] {
-  --bg: #EEF2F8;
-  --bg-elevated: #FFFFFF;
-  --bg-panel: #FFFFFF;
-  --fg: #2A3142;
-  --fg-strong: #0E1524;
-  --fg-dim: #5E6677;
-  --fg-faint: #ADB3BD;
-  --blue: #1E5BC6;
-  --blue-deep: #17489E;
-  --ok: #1D7A36;
-  --warn: #C2500A;
-  --crit: #BE3418;
-  --border: rgba(30, 42, 64, .13);
-  --border-bright: rgba(30, 91, 198, .4);
-  --glow: rgba(30, 91, 198, .07);
-  --top-bg: rgba(238, 242, 248, .86);
-  --ticker-bg: rgba(255, 255, 255, .8);
-  --tint: rgba(30, 42, 64, .025);
-  --inner-light: rgba(255, 255, 255, .9);
-  --shadow: rgba(30, 42, 64, .24);
-  --tip-shadow: rgba(30, 42, 64, .16);
-  --partial: rgba(30, 42, 64, .05);
-  --map-px: #C4CCD8;
-  --org-fg: #A62E15;
-  --law: #6B3FC4;
-  --chart-line: #5E6677;
-  --chart-dim: #687182;
-  --selection: #CBDCF7;
-}
-:root[data-theme="light"] .console-top { background: #EAEEF3; }
-:root[data-theme="light"] .cursor { background: var(--fg-strong); }
-:root[data-theme="light"] ::selection { color: var(--fg-strong); }
-
-/* Theme switch: the browser takes a picture of the page before and after, and the new theme opens as
-   a circle from the switch (theme.js sets the centre and radius). The switch is kept
-   out of the picture (below). Nothing else is animated: smooth on any phone. */
-::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-::view-transition-new(root) { animation: theme-reveal .65s cubic-bezier(.45, 0, .2, 1); }
-@keyframes theme-reveal {
-  from { clip-path: circle(0 at var(--vt-x, 100%) var(--vt-y, 0)); }
-  to { clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 100%) var(--vt-y, 0)); }
-}
-/* The whole switch has its own name: during the switch it is shown live above the page, so the knob
-   slides by its own transition, inside the track. (Naming the knob alone made the browser move it too,
-   and in Safari both moves added up: the knob left the track.) */
-.theme-switch { view-transition-name: theme-switch; }
-::view-transition-group(theme-switch) { animation: none; z-index: 2; }
-::view-transition-old(theme-switch) { display: none; }
-::view-transition-new(theme-switch) { animation: none; }
-
-/* Theme switch: a small track, the knob slides and turns from a moon into a sun. */
-.theme-switch { position: relative; width: 46px; height: 24px; flex: none; border: 1px solid var(--border-bright); border-radius: 999px;
-  background: var(--tint); padding: 0; cursor: pointer; color: var(--fg-dim); }
-.theme-switch:hover { color: var(--fg-strong); border-color: var(--blue); }
-.theme-switch .knob { position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: var(--bg-panel);
-  border: 1px solid var(--border-bright); display: grid; place-items: center; transition: transform .4s cubic-bezier(.4, 0, .2, 1); will-change: transform; }
-.theme-switch svg { width: 12px; height: 12px; overflow: visible; transition: transform .4s cubic-bezier(.4, 0, .2, 1); }
-.theme-switch .core { fill: currentColor; transform-box: fill-box; transform-origin: center; transition: transform .45s ease; }
-.theme-switch .bite { transition: transform .45s ease; }
-.theme-switch .rays { stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; transform-origin: 6px 6px; transform: scale(0) rotate(-90deg); opacity: 0;
-  transition: transform .4s cubic-bezier(.4, 0, .2, 1), opacity .3s ease; }
-:root[data-theme="light"] .theme-switch .knob { transform: translateX(22px); }
-:root[data-theme="light"] .theme-switch .knob svg { transform: rotate(180deg); color: var(--warn); }
-:root[data-theme="light"] .theme-switch .core { transform: scale(.52); }
-:root[data-theme="light"] .theme-switch .bite { transform: translate(8px, -8px); }
-:root[data-theme="light"] .theme-switch .rays { transform: scale(1) rotate(0deg); opacity: 1; }
-@media (prefers-reduced-motion: reduce) {
-  .theme-switch .knob, .theme-switch svg, .theme-switch .rays, .theme-switch .core, .theme-switch .bite { transition: none; }
-}
 @media (max-width: 600px) { .topnav { gap: 14px; } }
-/* Light theme: a blurred glow vanishes on white, so lamps get a crisp halo, and the ones that pulse
-   send out a ring instead of fading. --lamp is each lamp's own colour. */
-:root[data-theme="light"] .dot { --lamp: var(--ok); }
-:root[data-theme="light"] .svc .st.ok { --lamp: var(--ok); }
-:root[data-theme="light"] .svc .st.on, :root[data-theme="light"] .lamp-inline.on, :root[data-theme="light"] .inc-new .st { --lamp: var(--blue); }
-:root[data-theme="light"] .svc .st.warn, :root[data-theme="light"] .inc-row.recent.update .dot { --lamp: var(--warn); }
-:root[data-theme="light"] .lamp-inline.crit, :root[data-theme="light"] .inc-row.recent .dot { --lamp: var(--crit); }
-:root[data-theme="light"] :is(.dot, .svc .st.ok, .svc .st.on, .svc .st.warn, .lamp-inline.crit, .lamp-inline.on, .inc-new .st) {
-  box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--lamp) 20%, transparent); }
-:root[data-theme="light"] :is(.dot, .inc-new .st) { animation: halo 2.4s ease-out infinite; }
-:root[data-theme="light"] .inc-row .dot { box-shadow: none; animation: none; }
-:root[data-theme="light"] .inc-row.recent .dot { animation: halo 2.4s ease-out infinite; }
-:root[data-theme="light"] .js .statusbar.boot .svc.now .st { animation: halo 2.4s ease-out .8s infinite; }
+
 @keyframes halo {
   0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--lamp) 55%, transparent); }
   70%, 100% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--lamp) 0%, transparent); }
 }
-:root[data-theme="light"] .map .city { stroke: color-mix(in srgb, var(--blue) 22%, transparent); stroke-width: 3px; paint-order: stroke; }
-:root[data-theme="light"] .map .city.inc { stroke: color-mix(in srgb, var(--crit) 22%, transparent); }
-:root[data-theme="light"] .map .ping { stroke-width: 2; }
-:root[data-theme="light"] .map .arrive { stroke-width: 2.6; }
-:root[data-theme="light"] .ping-inline::after { border-width: 2px; }
-@media (prefers-reduced-motion: reduce) { :root[data-theme="light"] :is(.dot, .inc-new .st, .inc-row.recent .dot) { animation: none; } }
-/* Light theme, contrast: the outline colour of what can be clicked (see "Controls" at the end), and the
-   small markers ("new", "+2", "since 17 Dec") get a tinted fill so they stand out at a glance. */
-:root[data-theme="light"] { --control-line: #7A8394; }
-:root[data-theme="light"] .theme-switch .knob { border-color: var(--control-line); }
-:root[data-theme="light"] .new-pill { background: color-mix(in srgb, var(--blue) 10%, transparent); border-color: color-mix(in srgb, var(--blue) 70%, transparent); }
-:root[data-theme="light"] .upd-pill { color: var(--blue-deep); background: color-mix(in srgb, var(--blue) 9%, transparent); border-color: color-mix(in srgb, var(--blue) 75%, transparent); }
-:root[data-theme="light"] .inc-row .upd { background: color-mix(in srgb, var(--warn) 9%, transparent); border-color: color-mix(in srgb, var(--warn) 55%, transparent); }
-:root[data-theme="light"] .inc-row .m .added { font-weight: 600; }
-/* Light theme, light: on white a colour cannot glow, so the large figures take vivid colours (3:1 is
-   enough for text this size; small text keeps the darker shades), each tile casts a soft light of its
-   colour, lamps and map points get a soft halo back, and a faint wash of colour sits behind the header. */
-:root[data-theme="light"] { --vivid-crit: #E2382A; --vivid-warn: #E06A10; --vivid-blue: #2B6FF0; }
-:root[data-theme="light"] .kpi.crit .num { color: var(--vivid-crit); }
-:root[data-theme="light"] .kpi.warn .num { color: var(--vivid-warn); }
-:root[data-theme="light"] .kpi .num { color: var(--vivid-blue); }
-:root[data-theme="light"] .kpi.dim .num { color: var(--fg-strong); }
-:root[data-theme="light"] :is(.kpi, .chart) svg { --crit: var(--vivid-crit); --warn: var(--vivid-warn); --blue: var(--vivid-blue); }
-:root[data-theme="light"] .bars li i { background: color-mix(in srgb, var(--vivid-warn) 14%, transparent); }
-:root[data-theme="light"] .kpi { box-shadow: 0 12px 30px -18px color-mix(in srgb, var(--vivid-blue) 55%, transparent), inset 0 1px 0 #fff; }
-:root[data-theme="light"] .kpi.crit { box-shadow: 0 12px 30px -18px color-mix(in srgb, var(--vivid-crit) 55%, transparent), inset 0 1px 0 #fff; }
-:root[data-theme="light"] .kpi.warn { box-shadow: 0 12px 30px -18px color-mix(in srgb, var(--vivid-warn) 55%, transparent), inset 0 1px 0 #fff; }
-:root[data-theme="light"] .kpi.dim { box-shadow: 0 10px 28px -18px rgba(30, 60, 120, .45), inset 0 1px 0 #fff; }
-:root[data-theme="light"] .panel, :root[data-theme="light"] .console { box-shadow: 0 14px 34px -24px rgba(30, 60, 120, .45); }
-:root[data-theme="light"] .map .city-g circle.city { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--vivid-blue) calc(var(--fade, 100%) * .55), transparent)); }
-:root[data-theme="light"] .map .city-g circle.city.inc { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--vivid-crit) calc(var(--fade, 100%) * .6), transparent)); }
-:root[data-theme="light"] .inc-row.recent .dot { background: var(--vivid-crit); box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--vivid-crit) 22%, transparent), 0 0 8px color-mix(in srgb, var(--vivid-crit) 60%, transparent); }
-:root[data-theme="light"] .inc-row.recent.update .dot { --lamp: var(--warn); background: var(--vivid-warn); box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--vivid-warn) 22%, transparent), 0 0 8px color-mix(in srgb, var(--vivid-warn) 60%, transparent); }
-:root[data-theme="light"] body { background-image: radial-gradient(900px 420px at 18% -8%, color-mix(in srgb, var(--vivid-blue) 10%, transparent), transparent 70%),
-  radial-gradient(700px 380px at 90% 0%, color-mix(in srgb, var(--vivid-warn) 7%, transparent), transparent 70%); background-repeat: no-repeat; }
-/* Light theme, map: the fading (see .map .city-g) in the vivid red, and names in the darker text colour. */
-:root[data-theme="light"] .map .city-g circle.city.inc { fill: color-mix(in srgb, var(--vivid-crit) var(--fade, 100%), var(--bg-elevated)); }
-:root[data-theme="light"] .map .city-g text { fill: color-mix(in srgb, var(--fg) var(--fade, 100%), var(--bg-elevated)); }
-/* The "$" of the console buttons: a thin glyph in a dark green almost vanished on white. */
-:root[data-theme="light"] .more::before { color: #15803D; font-weight: 700; }
 
-/* Phones: the switch needs room in the top bar. The title right below already names the site,
+/* Small phones: the periods need the room in the top bar. The title right below already names the site,
    so the brand keeps its dot and its text is kept for screen readers only. */
 @media (max-width: 460px) {
-  .brand-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .topnav, .periods { gap: 14px; }
 }
+@media (max-width: 385px) {
+  .brand-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 
-/* Controls: what can be clicked has an outline of at least 3:1 against what is around it, in both themes
+/* Controls: what can be clicked has an outline of at least 3:1 against what is around it
    (WCAG 1.4.11). Hover and selected states keep their own, brighter colour. */
-:is(.more, .share, .chip, select, input[type="search"], .seg-ctl, .theme-switch, a.svc, .place-btn) { border-color: var(--control-line); }
+:is(.more, .share, .chip, select, input[type="search"], .place-btn) { border-color: var(--control-line); }
+/* The sources pill keeps the outline of the status pills beside it, by choice: it reads as one of them; the
+   hover outline and the pointer say it opens the sources table. */
 .chip.active { border-color: var(--blue); }

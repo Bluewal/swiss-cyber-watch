@@ -5,34 +5,34 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-19T15:32:15Z</updated>
+  <updated>2026-12-20T03:23:20Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:f4c7f9d3a0e89717</id>
+    <id>tag:watch.lucienpannatier.ch,2026:90cbc76e283f33e8</id>
+    <title>Cyberattacken im Stundentakt – «Staat muss aktiver werden»</title>
+    <link rel="alternate" href="https://www.20min.ch/story/cybersicherheit-staat-muss-aktiver-werden-politik-fordert-reaktion-auf-hacks-103688277"/>
+    <published>2026-12-17T23:28:00Z</published>
+    <updated>2026-12-20T03:23:20Z</updated>
+    <category term="policy"/>
+    <summary>Policy · 20 Minuten, Blick · 2 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:800c16650a375dd7</id>
     <title>Sonne, Schnee und Cybercrime</title>
     <link rel="alternate" href="https://www.blick.ch/wirtschaft/buchungsplattform-von-feratel-gehackt-touristiker-im-cyber-stress/4nq15f5"/>
     <published>2026-12-19T15:32:15Z</published>
     <updated>2026-12-19T15:32:15Z</updated>
     <category term="other"/>
-    <summary>Other · Blick</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:88eeb3a255885f49</id>
-    <title>Rolex alerte ses clients contre de possibles tentatives d'hameçonnage</title>
-    <link rel="alternate" href="https://www.blick.ch/fr/suisse/cyberattaque-une-fuite-de-donnees-frappe-rolex/x8cw1sf"/>
-    <published>2026-12-19T12:23:33Z</published>
-    <updated>2026-12-19T12:23:33Z</updated>
-    <category term="advisory"/>
-    <summary>Advisory · Blick Romandie</summary>
+    <summary>Other · Blick · 3 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:b713db85dd5836ef</id>
     <title>Rolex, dernière victime en date de la vague de cyberattaques</title>
     <link rel="alternate" href="https://www.20min.ch/fr/story/securite-rolex-derniere-victime-en-date-de-la-vague-de-cyberattaques-103688266"/>
     <published>2026-12-19T11:38:33Z</published>
-    <updated>2026-12-19T11:38:33Z</updated>
+    <updated>2026-12-19T12:23:33Z</updated>
     <category term="incident"/>
-    <summary>Incident · 20 minutes</summary>
+    <summary>Incident · Blick Romandie, 20 minutes · 2 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:1e657bd7a23353be</id>
@@ -195,15 +195,6 @@
     <updated>2026-12-17T23:28:04Z</updated>
     <category term="other"/>
     <summary>Other · Blick · 3 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:90cbc76e283f33e8</id>
-    <title>Cyberattacken verunsichern die Bevölkerung</title>
-    <link rel="alternate" href="https://www.blick.ch/video/aktuell/cyberattacken-haeufen-sich-was-denken-schweizer-darueber/zbpbc12"/>
-    <published>2026-12-17T23:28:00Z</published>
-    <updated>2026-12-17T23:28:00Z</updated>
-    <category term="other"/>
-    <summary>Other · Blick</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:d645492270fd17ee</id>
@@ -456,5 +447,14 @@
     <updated>2026-12-14T11:55:14Z</updated>
     <category term="policy"/>
     <summary>Policy · Swisscybersecurity.net, Netzwoche · 2 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:204ff78bc597094e</id>
+    <title>Zurich-Chef wittert Wachstumspotenzial bei Cyberversicherungen</title>
+    <link rel="alternate" href="https://www.inside-it.ch/zurich-chef-wittert-wachstumspotenzial-bei-cyberversicherungen-20261214"/>
+    <published>2026-12-14T11:40:19Z</published>
+    <updated>2026-12-14T11:40:19Z</updated>
+    <category term="other"/>
+    <summary>Other · Inside IT</summary>
   </entry>
 </feed>

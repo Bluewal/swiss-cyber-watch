@@ -1,11 +1,6 @@
 {
  "daily": [
   {
-   "day": "2026-09-21",
-   "incident": 0,
-   "other": 0
-  },
-  {
    "day": "2026-09-22",
    "incident": 0,
    "other": 0
@@ -448,16 +443,21 @@
   {
    "day": "2026-12-19",
    "incident": 1,
-   "other": 2
+   "other": 1
+  },
+  {
+   "day": "2026-12-20",
+   "incident": 0,
+   "other": 0
   }
  ],
  "ransomware": {
-  "last30": 43,
-  "ytd": 138,
+  "last30": 48,
+  "ytd": 144,
   "year": 2026,
   "top_group_30d": {
    "name": "ven0m",
-   "count": 18
+   "count": 24
   },
   "weekly": [
    {
@@ -498,19 +498,50 @@
    },
    {
     "week": "2026-11-23",
-    "count": 3
+    "count": 3,
+    "groups": {
+     "bravox": 1,
+     "qilin": 1,
+     "play": 1
+    }
    },
    {
     "week": "2026-11-30",
-    "count": 9
+    "count": 9,
+    "groups": {
+     "thegentlemen": 2,
+     "m3rx": 2,
+     "emperador": 1,
+     "bravox": 1,
+     "Inception": 1,
+     "Booba Project": 1,
+     "Kotik": 1
+    }
    },
    {
     "week": "2026-12-07",
-    "count": 20
+    "count": 20,
+    "groups": {
+     "ven0m": 12,
+     "incransom": 2,
+     "bravox": 1,
+     "Onslaught": 1,
+     "2027 Dataleaks": 1,
+     "thegentlemen": 1,
+     "Booba Project": 1,
+     "TheCabal": 1
+    }
    },
    {
     "week": "2026-12-14",
-    "count": 10
+    "count": 16,
+    "groups": {
+     "ven0m": 12,
+     "Falcon": 1,
+     "Syntax": 1,
+     "Memory Hole": 1,
+     "2027 Dataleaks": 1
+    }
    }
   ],
   "daily90": {
@@ -545,12 +576,12 @@
    "2026-12-14": 5,
    "2026-12-16": 2,
    "2026-12-17": 1,
-   "2026-12-19": 2
+   "2026-12-19": 8
   },
   "top_groups_90d": [
    {
     "name": "ven0m",
-    "count": 18
+    "count": 24
    },
    {
     "name": "thegentlemen",
@@ -587,12 +618,12 @@
     "count": 8
    },
    {
-    "name": "Retail & E-Commerce",
+    "name": "Other",
     "count": 7
    },
    {
-    "name": "Other",
-    "count": 6
+    "name": "Retail & E-Commerce",
+    "count": 7
    },
    {
     "name": "Energy & Utilities",
@@ -603,17 +634,59 @@
     "count": 5
    },
    {
-    "name": "Professional Services",
+    "name": "Transportation",
     "count": 4
+   }
+  ],
+  "latest_claims": [
+   {
+    "at": "2026-12-19T22:15:26Z",
+    "group": "ven0m",
+    "sector": "Other"
+   },
+   {
+    "at": "2026-12-19T21:18:59Z",
+    "group": "ven0m",
+    "sector": "Transportation"
+   },
+   {
+    "at": "2026-12-19T21:18:38Z",
+    "group": "ven0m",
+    "sector": "Technology"
+   },
+   {
+    "at": "2026-12-19T21:18:18Z",
+    "group": "ven0m",
+    "sector": "Government & Defense"
+   },
+   {
+    "at": "2026-12-19T21:17:58Z",
+    "group": "ven0m",
+    "sector": "Government & Defense"
+   },
+   {
+    "at": "2026-12-19T20:36:27Z",
+    "group": "ven0m",
+    "sector": "Hospitality"
+   },
+   {
+    "at": "2026-12-19T15:13:53Z",
+    "group": "ven0m",
+    "sector": ""
+   },
+   {
+    "at": "2026-12-19T09:23:55Z",
+    "group": "Falcon",
+    "sector": "Energy & Utilities"
    }
   ],
   "attribution": "https://ransomware.live/"
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-19T16:17:48Z",
+  "generated": "2026-12-20T08:17:52Z",
   "7": {
-   "stories": 54,
+   "stories": 53,
    "incidents": 18,
    "incident_started": {
     "b713db85dd5836ef": "2026-12-19T11:38:33Z",
@@ -668,9 +741,9 @@
     },
     {
      "name": "Geneva",
-     "stories": 4,
+     "stories": 3,
      "incidents": 2,
-     "last": "88eeb3a255885f49",
+     "last": "b713db85dd5836ef",
      "newest": "2026-12-19T12:23:33Z"
     },
     {
@@ -760,7 +833,7 @@
    ]
   },
   "30": {
-   "stories": 79,
+   "stories": 77,
    "incidents": 28,
    "incident_started": {
     "b713db85dd5836ef": "2026-12-19T11:38:33Z",
@@ -792,7 +865,7 @@
     "7d79eb46e7c5af1c": "2026-12-09T10:19:34Z",
     "75f29816e141dba4": "2026-12-07T14:40:29Z"
    },
-   "official": 10,
+   "official": 9,
    "incident_stories": [
     "b713db85dd5836ef",
     "1e657bd7a23353be",
@@ -832,18 +905,18 @@
      "newest": "2026-12-19T10:27:10Z"
     },
     {
-     "name": "Geneva",
-     "stories": 5,
-     "incidents": 3,
-     "last": "88eeb3a255885f49",
-     "newest": "2026-12-19T12:23:33Z"
-    },
-    {
      "name": "Bern",
      "stories": 4,
      "incidents": 3,
      "last": "ae3fa81624c33830",
      "newest": "2026-12-16T11:12:43Z"
+    },
+    {
+     "name": "Geneva",
+     "stories": 4,
+     "incidents": 3,
+     "last": "b713db85dd5836ef",
+     "newest": "2026-12-19T12:23:33Z"
     },
     {
      "name": "Lausanne",
@@ -946,7 +1019,7 @@
    ]
   },
   "90": {
-   "stories": 82,
+   "stories": 81,
    "incidents": 29,
    "incident_started": {
     "b713db85dd5836ef": "2026-12-19T11:38:33Z",
@@ -1028,9 +1101,9 @@
     },
     {
      "name": "Geneva",
-     "stories": 5,
+     "stories": 4,
      "incidents": 3,
-     "last": "88eeb3a255885f49",
+     "last": "b713db85dd5836ef",
      "newest": "2026-12-19T12:23:33Z"
     },
     {

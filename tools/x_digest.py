@@ -1,0 +1,340 @@
+"""Morning digest for X (@SwissCyberWatch): the previous day's Swiss incident stories as one post.
+
+Run by .github/workflows/digest.yml every morning at 07:45 Zurich time (the clock is tools/cron-worker),
+weekends included: each post covers the day before. The stories are sorted with the dashboard's rules: a story is an incident when its
+lead article is one (lead_item() in collector/outputs.py), it is new when its first article falls in the
+period, developing when it began before and has new articles in it.
+
+The post has no link: X charges a post with a URL about 13 times more than one without (pay-per-use, 2026),
+so it points to the link in the profile. It always fits in 280 characters as X counts them: whole lines are
+left out, from the least important, never cut in the middle.
+
+  python3 tools/x_digest.py            # prints the post (dry run)
+  python3 tools/x_digest.py --post     # posts it (see "Posting" below)
+  python3 tools/x_digest.py --day 2026-12-18 [--to 2026-12-20]
+  python3 tools/x_digest.py --authorize  # once, on your own computer: gets the first refresh token
+
+Posting: X API v2 (POST /2/tweets) with OAuth 2.0 user context (X retires OAuth 1.0a: apps created since
+1 December 2026 have OAuth 2.0 only). An access token lasts two hours and each refresh gives a new refresh
+token, so the current refresh token is kept in Workers KV (key "x/refresh-token", which the Pages Function
+never serves: it serves data/*.json and the feeds only). The first one comes from --authorize and is given
+once as the secret X_REFRESH_TOKEN; after the first run the KV copy is used.
+Environment: X_CLIENT_ID, X_CLIENT_SECRET, X_REFRESH_TOKEN (first run), CLOUDFLARE_API_TOKEN (Workers KV
+Storage > Edit), CLOUDFLARE_ACCOUNT_ID, KV_NAMESPACE_ID. Standard library only.
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import datetime as dt
+import hashlib
+import json
+import os
+import re
+import secrets
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parent.parent
+LOCAL_DATA = ROOT / "site" / "data" / "items.json"
+LIVE_DATA = "https://swisscyberwat.ch/data/items.json"  # the latest run (KV), fresher than the repository copy
+ZURICH = ZoneInfo("Europe/Zurich")
+LIMIT = 280
+LANG_RANK = {"fr": 0, "en": 1, "de": 2, "it": 3}
+POST_URL = "https://api.x.com/2/tweets"
+TOKEN_URL = "https://api.x.com/2/oauth2/token"
+AUTHORIZE_URL = "https://x.com/i/oauth2/authorize"
+SCOPES = "tweet.read tweet.write users.read offline.access"  # tweet.write needs the two read scopes
+REDIRECT_URI = "https://swisscyberwat.ch/"  # must be listed in the app's callback URLs
+KV_KEY = "x/refresh-token"
+KV_API = "https://api.cloudflare.com/client/v4/accounts/{account}/storage/kv/namespaces/{namespace}/values/"
+USER_AGENT = "swiss-cyber-watch/1.0 (+https://swisscyberwat.ch; daily digest)"
+
+# The post's own emoji, each counted 2 by X (an emoji counts 2 with its modifiers).
+FLAG, NEW, DEV, CALM, PAPER = "🇨🇭", "🔴", "🔄", "🟢", "📰"
+EMOJI = (FLAG, NEW, DEV, CALM, PAPER)
+TAIL = "Sources: link in bio"
+
+
+def day_of(iso: str) -> dt.date:
+    return dt.datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(ZURICH).date()
+
+
+def default_days(today: dt.date) -> list[dt.date]:
+    """The day before, every day of the week."""
+    return [today - dt.timedelta(days=1)]
+
+
+def period_label(days: list[dt.date]) -> str:
+    """'Fri 18 Dec', or 'Fri 18 – Sun 20 Dec' (the month written once when it does not change)."""
+    def one(d: dt.date, month: bool) -> str:
+        return f"{d:%a} {d.day}" + (f" {d:%b}" if month else "")
+    if len(days) == 1:
+        return one(days[0], True)
+    a, b = days[0], days[-1]
+    return f"{one(a, a.month != b.month)} – {one(b, True)}"
+
+
+def lead_item(group: list[dict]) -> dict:
+    """Same rule as lead_item() in collector/outputs.py and clusters() in site/app.js."""
+    return min(group, key=lambda i: (i["category"] != "incident", LANG_RANK.get(i["lang"], 3),
+                                     -dt.datetime.fromisoformat(i["published"].replace("Z", "+00:00")).timestamp()))
+
+
+def digest_data(items: list[dict], days: list[dt.date]) -> dict:
+    period = set(days)
+    stories: dict[str, list[dict]] = {}
+    for i in items:
+        if i.get("swiss"):
+            stories.setdefault(i["cluster"], []).append(i)
+    recent_all = [i for i in items if i.get("swiss") and day_of(i["published"]) in period]
+    fresh, developing = [], []
+    for group in stories.values():
+        lead = lead_item(group)
+        if lead["category"] != "incident":
+            continue
+        recent = [i for i in group if day_of(i["published"]) in period]
+        if not recent:
+            continue
+        start = min(i["published"] for i in group)
+        org = next((i.get("ai_target") for i in [lead, *group] if i.get("ai_target")), "")
+        place = next((p for i in group for p in (i.get("places") or [])), "")
+        story = {"org": org, "place": place, "title": lead["title"], "link": lead["link"], "total": len(group),
+                 "added": len(recent), "sources": list(dict.fromkeys(i["source_name"] for i in group)), "start": start}
+        (fresh if day_of(start) in period else developing).append(story)
+    # Most covered first: the number of outlets says how big a story is.
+    fresh.sort(key=lambda s: (-len(s["sources"]), -s["total"], s["start"]))
+    developing.sort(key=lambda s: (-s["added"], -len(s["sources"]), -s["total"]))
+    return {"days": days, "fresh": fresh, "developing": developing, "articles": len(recent_all),
+            "outlets": len({i["source_name"] for i in recent_all})}
+
+
+def story_name(s: dict, limit: int = 34) -> str:
+    name = s["org"] or s["title"]
+    return name if len(name) <= limit else name[:limit - 1].rstrip() + "…"
+
+
+def story_line(s: dict, kind: str) -> str:
+    where = f" ({s['place']})" if s["place"] and s["place"].lower() not in s["org"].lower() else ""
+    if kind == "new":
+        return f"· {story_name(s)}{where}" + (f" · {len(s['sources'])} outlets" if len(s["sources"]) > 1 else "")
+    return f"· {story_name(s)}{where} · +{s['added']}"
+
+
+URL_RE = re.compile(r"(?:https?://)?(?:[a-z0-9-]+\.)+(?:ch|swiss|com|org|net|io|eu|info)\b(?:/\S*)?", re.I)
+
+
+def x_length(text: str) -> int:
+    """Length as X counts it (twitter-text v3): characters in the light ranges count 1 (Latin, Greek,
+    Cyrillic...), others 2, an emoji 2, a link 23. Emoji in headlines are counted per code point, which can
+    only count more than X does, never less."""
+    n = 0
+    for e in EMOJI:
+        n += 2 * text.count(e)
+        text = text.replace(e, "")
+    n += 23 * len(URL_RE.findall(text))
+    text = URL_RE.sub("", text)
+    for ch in text:
+        c = ord(ch)
+        if c in (0xFE0F, 0x200D):
+            continue
+        n += 1 if c <= 4351 or 8192 <= c <= 8205 or 8208 <= c <= 8223 or 8242 <= c <= 8247 else 2
+    return n
+
+
+def compose(d: dict, limit: int = LIMIT) -> str:
+    head = f"{FLAG} Swiss cyber · {period_label(d['days'])}"
+    stats = (f"{PAPER} {d['articles']} article{'s' if d['articles'] > 1 else ''} from "
+             f"{d['outlets']} outlet{'s' if d['outlets'] > 1 else ''}") if d["articles"] else ""
+    fresh, dev = d["fresh"], d["developing"]
+
+    def build(n_new: int, n_dev: int, with_stats: bool) -> str:
+        parts = [head, ""]
+        if fresh:
+            parts.append(f"{NEW} New incident{'s' if len(fresh) > 1 else ''}")
+            parts += [story_line(s, "new") for s in fresh[:n_new]]
+            if len(fresh) > n_new:
+                parts.append(f"· +{len(fresh) - n_new} more")
+        else:
+            parts.append(f"{CALM} No new incident reported")
+        if dev and not n_dev:
+            parts += ["", f"{DEV} +{len(dev)} developing stor{'ies' if len(dev) > 1 else 'y'}"]
+        elif dev:
+            parts += ["", f"{DEV} Developing (new articles)"]
+            parts += [story_line(s, "dev") for s in dev[:n_dev]]
+            if len(dev) > n_dev:
+                parts.append(f"· +{len(dev) - n_dev} more")
+        parts.append("")
+        if with_stats and stats:
+            parts.append(stats)
+        parts.append(TAIL)
+        return "\n".join(parts)
+
+    n_new, n_dev, with_stats = len(fresh), len(dev), True
+    text = build(n_new, n_dev, with_stats)
+    # Least important first: the article count, then developing stories, then new incidents (never below one).
+    while x_length(text) > limit:
+        if with_stats and stats:
+            with_stats = False
+        elif n_dev:
+            n_dev -= 1
+        elif n_new > 1:
+            n_new -= 1
+        else:
+            break
+        text = build(n_new, n_dev, with_stats)
+    return text
+
+
+def load_items() -> list[dict]:
+    """The live data (the run of the last 30 minutes); the repository copy if the site cannot answer."""
+    try:
+        req = urllib.request.Request(LIVE_DATA, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return json.load(r)
+    except (urllib.error.URLError, TimeoutError, ValueError) as e:
+        print(f"::warning::live data not read ({e}), using the repository copy", file=sys.stderr)
+        return json.loads(LOCAL_DATA.read_text("utf-8"))
+
+
+def http(url: str, data: bytes | None = None, headers: dict | None = None, method: str | None = None) -> bytes:
+    req = urllib.request.Request(url, data=data, method=method, headers={"User-Agent": USER_AGENT, **(headers or {})})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read()
+
+
+def basic_auth() -> str:
+    cid, secret = os.environ.get("X_CLIENT_ID", ""), os.environ.get("X_CLIENT_SECRET", "")
+    if not cid or not secret:
+        raise SystemExit("missing X_CLIENT_ID or X_CLIENT_SECRET")
+    return "Basic " + base64.b64encode(f"{cid}:{secret}".encode()).decode()
+
+
+def token_request(fields: dict[str, str]) -> dict:
+    """The token endpoint, as a confidential client (client id and secret in Basic auth)."""
+    try:
+        return json.loads(http(TOKEN_URL, urllib.parse.urlencode(fields).encode(),
+                               {"Authorization": basic_auth(), "Content-Type": "application/x-www-form-urlencoded"}))
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f"X token endpoint: HTTP {e.code} {e.read()[:300].decode(errors='replace')}"
+                         " (refresh token used or revoked? run --authorize again)")
+
+
+def kv_url() -> str | None:
+    env = {k: os.environ.get(k, "").strip() for k in ("CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID", "KV_NAMESPACE_ID")}
+    if not all(env.values()):
+        return None
+    return KV_API.format(account=env["CLOUDFLARE_ACCOUNT_ID"], namespace=env["KV_NAMESPACE_ID"]) + urllib.parse.quote(KV_KEY, safe="")
+
+
+def kv_auth() -> dict:
+    return {"Authorization": f"Bearer {os.environ['CLOUDFLARE_API_TOKEN'].strip()}"}
+
+
+def stored_refresh_token() -> str:
+    url = kv_url()
+    if url:
+        try:
+            value = http(url, headers=kv_auth()).decode().strip()
+            if value:
+                return value
+        except urllib.error.HTTPError as e:
+            if e.code != 404:
+                raise SystemExit(f"KV read failed: HTTP {e.code}")
+    value = os.environ.get("X_REFRESH_TOKEN", "").strip()
+    if not value:
+        raise SystemExit("no refresh token: run --authorize, then set the secret X_REFRESH_TOKEN")
+    return value
+
+
+def store_refresh_token(value: str) -> None:
+    url = kv_url()
+    if not url:
+        raise SystemExit("cannot keep the new refresh token: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, KV_NAMESPACE_ID needed")
+    for attempt in range(3):
+        try:
+            http(url, value.encode(), {**kv_auth(), "Content-Type": "text/plain"}, method="PUT")
+            return
+        except urllib.error.URLError as e:
+            last = e
+    raise SystemExit(f"KV write failed ({last}): the next run will need --authorize again")
+
+
+def access_token() -> str:
+    """A fresh access token. The refresh token is single-use: the new one is stored before anything else."""
+    tokens = token_request({"grant_type": "refresh_token", "refresh_token": stored_refresh_token()})
+    if tokens.get("refresh_token"):
+        store_refresh_token(tokens["refresh_token"])
+    return tokens["access_token"]
+
+
+def post(text: str) -> str:
+    token = access_token()
+    try:
+        out = http(POST_URL, json.dumps({"text": text}).encode(),
+                   {"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
+        return json.loads(out)["data"]["id"]
+    except urllib.error.HTTPError as e:
+        # X refuses a post identical to a recent one (403, duplicate content): a run started twice posts once.
+        raise SystemExit(f"X refused the post: HTTP {e.code} {e.read()[:300].decode(errors='replace')}")
+
+
+def authorize() -> None:
+    """Once, on your own computer, signed in to X as @SwissCyberWatch: prints the first refresh token."""
+    verifier = secrets.token_urlsafe(64)
+    challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
+    state = secrets.token_urlsafe(16)
+    params = {"response_type": "code", "client_id": os.environ.get("X_CLIENT_ID", ""), "redirect_uri": REDIRECT_URI,
+              "scope": SCOPES, "state": state, "code_challenge": challenge, "code_challenge_method": "S256"}
+    if not params["client_id"]:
+        raise SystemExit("set X_CLIENT_ID and X_CLIENT_SECRET first")
+    print("1. Open this address in a browser signed in to X as @SwissCyberWatch, and authorize the app:\n")
+    print(f"{AUTHORIZE_URL}?{urllib.parse.urlencode(params, quote_via=urllib.parse.quote)}\n")
+    print(f"2. X then opens {REDIRECT_URI}?state=...&code=... : copy that whole address from the address bar.")
+    back = urllib.parse.parse_qs(urllib.parse.urlparse(input("\nPaste it here: ").strip()).query)
+    if back.get("state", [""])[0] != state:
+        raise SystemExit("the state does not match: start again")
+    tokens = token_request({"grant_type": "authorization_code", "code": back.get("code", [""])[0],
+                            "redirect_uri": REDIRECT_URI, "code_verifier": verifier})
+    print("\n3. Add this as the secret X_REFRESH_TOKEN (GitHub, environment cloudflare). It is used once:\n")
+    print(tokens["refresh_token"])
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--post", action="store_true", help="post it on X (default: print only)")
+    ap.add_argument("--day", help="first day, YYYY-MM-DD (default: yesterday)")
+    ap.add_argument("--to", help="last day, YYYY-MM-DD (default: --day)")
+    ap.add_argument("--authorize", action="store_true", help="get the first refresh token (once, interactive)")
+    args = ap.parse_args()
+    if args.authorize:
+        authorize()
+        return
+    today = dt.datetime.now(ZURICH).date()
+    if args.day:
+        first = dt.date.fromisoformat(args.day)
+        last = dt.date.fromisoformat(args.to) if args.to else first
+        days = [first + dt.timedelta(days=n) for n in range((last - first).days + 1)]
+    else:
+        days = default_days(today)
+    text = compose(digest_data(load_items(), days))
+    print(text)
+    print(f"\n[{x_length(text)}/{LIMIT}]")
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write(f"### Digest {'posted' if args.post else '(dry run, not posted)'}\n\n```\n{text}\n```\n\n{x_length(text)}/{LIMIT} characters\n")
+    if args.post:
+        pid = post(text)
+        print(f"posted: https://x.com/SwissCyberWatch/status/{pid}")
+        if summary:
+            with open(summary, "a", encoding="utf-8") as f:
+                f.write(f"\nhttps://x.com/SwissCyberWatch/status/{pid}\n")
+
+
+if __name__ == "__main__":
+    main()

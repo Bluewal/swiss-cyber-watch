@@ -21,22 +21,22 @@
   "2026-12": {
    "complete": false,
    "press": {
-    "stories": 78,
+    "stories": 77,
     "by_category": {
      "incident": 28,
      "law": 5,
-     "advisory": 17,
-     "policy": 11,
-     "other": 17
+     "advisory": 16,
+     "policy": 12,
+     "other": 16
     },
     "official": 9,
     "partial": true
    },
-   "ransomware_claims": 39,
+   "ransomware_claims": 45,
    "radar": {
-    "share_avg": 0.5714,
+    "share_avg": 0.5765,
     "rank_median": 18,
-    "days": 18
+    "days": 19
    }
   }
  },

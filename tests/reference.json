@@ -1,5 +1,5 @@
 {
- "_comment": "Reference answers for the AI question, judged on the headline alone (tools/ai_reference_eval.py). 100 real articles of 1-17.12.2026, reviewed line by line on 17.12.2026: category and swiss list the accepted answers (two for true borderline cases); org, for incidents, the organisation as written in the headline. Add every mistake found on the site as a new line. 4 and 65 accept offtopic (a physical spy bug, a munitions factory explosion: not cyber). 101-102 added on 18.12.2026: a tennis portrait (offtopic: only with the offtopic answer on, a miss otherwise) and the Galaxus service-partner article.",
+ "_comment": "Reference answers for the AI question, judged on the headline alone (tools/ai_reference_eval.py). 100 real articles of 1-17.12.2026, reviewed line by line on 17.12.2026: category and swiss list the accepted answers (two for true borderline cases); org, for incidents, the organisation as written in the headline. Add every mistake found on the site as a new line. 4 and 65 accept offtopic (a physical spy bug, a munitions factory explosion: not cyber). 101-102 added on 18.12.2026: a tennis portrait (offtopic: only with the offtopic answer on, a miss otherwise) and the Galaxus service-partner article. 104-105 added on 20.12.2026 (first weekly review): a two-word feed headline on the OFCS report taken for an attack, and the BACS figures without the word Switzerland.",
  "titles": [
   {"n": 1, "title": "Kyos, plus de vingt ans d’évolution portés par la cybersécurité et le collectif", "category": ["other"], "swiss": ["yes"]},
   {"n": 2, "title": "Q-Day: la cyberrésilience ne peut pas attendre l’ordinateur quantique", "category": ["other"], "swiss": ["no", "unsure"]},
@@ -103,6 +103,8 @@
   {"n": 100, "title": "Londres accuse Moscou d'une cyberattaque sur le secteur énergétique", "category": ["incident"], "swiss": ["no", "unsure"]},
   {"n": 101, "title": "Stan Wawrinka, la force de la vulnérabilité", "category": ["offtopic"], "swiss": ["yes"]},
   {"n": 102, "title": "Anstieg wegen KI-Agenten – Erneuter Datendiebstahl bei Galaxus-Servicepartner", "category": ["incident"], "swiss": ["yes"]},
-  {"n": 103, "title": "Datensicherheit 1985 – Vier Einsen genügten: Als Hacker die Schweiz knackten", "category": ["other"], "swiss": ["yes"]}
+  {"n": 103, "title": "Datensicherheit 1985 – Vier Einsen genügten: Als Hacker die Schweiz knackten", "category": ["other"], "swiss": ["yes"]},
+  {"n": 104, "title": "cyberattaque ia", "category": ["advisory", "other"], "swiss": ["yes", "unsure", "no"]},
+  {"n": 105, "title": "Zahl der Cybervorfälle hat sich innert Wochen mehr als verdoppelt", "category": ["other", "advisory"], "swiss": ["yes", "unsure"]}
  ]
 }

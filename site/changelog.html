@@ -6,7 +6,7 @@
 <title>Changelog · Swiss Cyber Watch</title>
 <meta name="description" content="Changes to Swiss Cyber Watch that affect what you see or how its figures are counted.">
 <meta name="referrer" content="no-referrer">
-<meta name="color-scheme" content="dark light">
+<meta name="color-scheme" content="dark">
 <meta property="og:title" content="Changelog · Swiss Cyber Watch">
 <meta property="og:description" content="Changes to the method, sources and figures of Swiss Cyber Watch.">
 <meta property="og:image" content="https://swisscyberwat.ch/og.png">
@@ -16,13 +16,12 @@
 <meta name="theme-color" content="#0A0E17">
 <meta name="apple-mobile-web-app-title" content="Cyber Watch CH">
 <link rel="stylesheet" href="style.css">
-<script src="theme.js"></script>
 </head>
 <body>
 <header class="top">
   <div class="wrap topbar">
     <a class="brand" href="./"><span class="dot" aria-hidden="true"></span><span class="brand-text">swiss-cyber-watch</span></a>
-    <div class="topnav"><nav class="periods" aria-label="Pages"><a class="navlink" href="./">dashboard</a><a class="navlink" href="about.html">about</a></nav><button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="Light theme"><span class="knob"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><defs><mask id="moon-bite"><rect width="12" height="12" fill="#fff"/><circle class="bite" cx="9.6" cy="2.6" r="4.1" fill="#000"/></mask></defs><g class="rays"><line x1="10.30" y1="6.00" x2="11.90" y2="6.00"/><line x1="9.04" y1="9.04" x2="10.17" y2="10.17"/><line x1="6.00" y1="10.30" x2="6.00" y2="11.90"/><line x1="2.96" y1="9.04" x2="1.83" y2="10.17"/><line x1="1.70" y1="6.00" x2="0.10" y2="6.00"/><line x1="2.96" y1="2.96" x2="1.83" y2="1.83"/><line x1="6.00" y1="1.70" x2="6.00" y2="0.10"/><line x1="9.04" y1="2.96" x2="10.17" y2="1.83"/></g><circle class="core" cx="6" cy="6" r="5" mask="url(#moon-bite)"/></svg></span></button></div>
+    <div class="topnav"><nav class="periods" aria-label="Pages"><a class="navlink" href="./">dashboard</a><a class="navlink" href="about.html">about</a></nav></div>
   </div>
 </header>
 
@@ -33,14 +32,22 @@
   </section>
 
   <section class="panel">
+    <h2>20 December 2026</h2>
+    <ul class="steps changes">
+      <li><span class="tag ok">NEW</span> <strong>New ransomware claims stand out.</strong> The tile says "+N new" since your previous visit. Weeks over twice the median week turn red, and a line above the chart gives the median week, the claims and the leading group, with its profile. The latest five claims are listed by date, group and sector, still without any victim name: the arrow opens the group's claims at Ransomware.live.</li>
+    </ul>
+
     <h2>19 December 2026</h2>
     <ul class="steps changes">
-      <li><span class="tag ok">NEW</span> <strong>A light theme.</strong> The switch in the top bar changes between dark and light. Dark stays the default; the About page also offers "follow device". The choice is kept in your browser only.</li>
+      <li><span class="tag crit">REMOVED</span> <strong>The light theme.</strong> Tried for a day and adjusted several times, it did not reach the readability and finish of the dark theme without changing the layout, which works as it is. The dashboard stays dark only. It will be looked at again if readers ask for it.</li>
+      <li><span class="tag ok">NEW</span> <strong>The map lights up.</strong> The grid glows around each place hit, strongest for an incident of the last 24 hours, fading over the week (two weeks in the 30- and 90-day views); a small gradient in the legend says how. When the map first comes into view, a radar needle turns once, the grid appears behind it and each place hit answers as it passes.</li>
+      <li><span class="tag ok">NEW</span> <strong>The incident log and the map answer each other.</strong> With a mouse, an incident lights its place on the map, and a place lights its incidents in the log.</li>
+      <li><span class="tag ok">NEW</span> <strong>The time to the next collection.</strong> A thin line under "updated" fills until the next run.</li>
       <li><span class="tag ok">NEW</span> <strong>A link to each incident.</strong> Open one, then "copy link" (on a phone, the share sheet). The link opens the page on that incident, with all its sources, and its place answers on the map.</li>
+      <li><span class="tag warn">CHANGED</span> <strong>The page opens on the last 7 days.</strong> What happened this week comes first; 30 and 90 days are one click away. The ransomware figure still counts 30 days at least (90 in the 90-day view): claims come in bursts, often weeks after the attack, so a week says little.</li>
+      <li><span class="tag warn">CHANGED</span> <strong>A finishing pass.</strong> The map sits right under its title, with its places listed below it. Charts name each day of the week in the 7-day view, keep the day under the mouse bright, and the key figures rise as they are drawn. Shorter texts on the ransomware and web attack panels, with every caveat kept. A widely covered story lists three outlets, then how many more. Slimmer ranked lists. On a phone, the map runs from edge to edge of the screen, its names stay readable, and its places sit on one line you slide sideways. With a mouse, hovering an incident brings its places forward and steps the others back.</li>
       <li><span class="tag warn">CHANGED</span> <strong>The sources pill opens the sources table.</strong> The names of the sources not working show on hover, and the table lists them first. The sources are now in order: the federal administration, then the press by language (French, German, Italian, English) and name, then the data sources, each with its language. Why: finding which source was down meant scrolling to the bottom and opening the table.</li>
-      <li><span class="tag warn">CHANGED</span> The light theme is brighter: vivid key figures and charts, ransomware in orange, each tile lit softly in its colour, and the lamps and map points glow again.</li>
-      <li><span class="tag info">FIXED</span> Buttons, filters and the search box have a clearer outline, in both themes, to meet the contrast recommendation for controls (WCAG, 3:1).</li>
-      <li><span class="tag info">FIXED</span> The Appearance setting works in Safari, which had kept an old copy of the script.</li>
+      <li><span class="tag info">FIXED</span> Buttons, filters and the search box have a clearer outline, to meet the contrast recommendation for controls (WCAG, 3:1).</li>
       <li><span class="tag info">FIXED</span> The list of stories eases in every time you change a filter, not only the first time.</li>
       <li><span class="tag info">FIXED</span> A page left open (a tab, or the app on the home screen) starts a new visit when you come back after more than 30 minutes: only what came while you were away is marked new.</li>
       <li><span class="tag info">FIXED</span> The page no longer jumps down while it loads: the room of the key figures and of the incident list is kept until the data arrives.</li>
