@@ -1001,8 +1001,8 @@ function renderIncidents(period) {
   if (fill && rows.length > first) {
     grid.classList.add("inc-measure");
     const room = grid.querySelector(".map-panel").offsetHeight, panel = box.closest(".inc-panel");
-    // Down to 3 lines (all of today's, up to INC_MAX): the log ends with the map, the rest one click away.
-    const floor = Math.max(3, Math.min(today, INC_MAX));
+    // Down to 4 lines (all of today's, up to INC_MAX): the log ends with the map, the rest one click away.
+    const floor = Math.max(4, Math.min(today, INC_MAX));
     while (rows.length > floor && panel.offsetHeight > room) {
       const row = rows.pop(), g = row.parentElement;
       row.remove();
