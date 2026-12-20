@@ -232,7 +232,7 @@
     "genf",
     "ginevra",
     "geneva",
-    "genevois",
+    "genevois*",
     "infomaniak",
     "hopitaux universitaires de geneve",
     "bcge",
@@ -260,10 +260,10 @@
    "lat": 46.52,
    "words": [
     "lausanne",
-    "lausannois",
+    "lausannois*",
     "vaud",
     "waadt",
-    "vaudois",
+    "vaudois*",
     "alpiq",
     "chuv",
     "assura",
@@ -297,7 +297,7 @@
    "words": [
     "fribourg",
     "freiburg",
-    "fribourgeois",
+    "fribourgeois*",
     "friburgo"
    ]
   },
@@ -308,7 +308,7 @@
    "words": [
     "bern",
     "berne",
-    "bernois",
+    "bernois*",
     "berner",
     "bedag",
     "mobiliar",
@@ -357,7 +357,7 @@
    "words": [
     "jura",
     "delemont",
-    "jurassien",
+    "jurassien*",
     "hes-so"
    ]
   },
@@ -370,7 +370,7 @@
     "sitten",
     "valais",
     "wallis",
-    "valaisan",
+    "valaisan*",
     "walliser",
     "bcvs",
     "banque cantonale du valais",
@@ -474,7 +474,7 @@
     "zurich",
     "zuercher",
     "zurcher",
-    "zurichois",
+    "zurichois*",
     "ubs",
     "swiss re",
     "migros",
@@ -577,7 +577,7 @@
     "bellinzona",
     "ticino",
     "tessin",
-    "tessinois",
+    "tessinois*",
     "ticinese",
     "ticinesi"
    ]
