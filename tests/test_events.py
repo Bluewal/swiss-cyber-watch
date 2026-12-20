@@ -364,3 +364,45 @@ class SecondQuestionSwissAddress(unittest.TestCase):
                 {"items": [{"i": 0, "org": None, "place": None, "swiss": "yes", "same": None}]})}}]}
         ai.second(items, {}, {}, [("FMEP", "lfm1")], collect.in_title, poster=poster, swiss_url=lambda l: True)
         self.assertFalse(items[0]["swiss"])  # its own "yes" is not used
+
+
+class GatewayHealth(unittest.TestCase):
+    def setUp(self):
+        import ai
+        self.ai = ai
+        self.calls = ai.calls
+        self.addCleanup(setattr, ai, "calls", self.calls)
+
+    def test_second_question_429_is_blocked_and_reported(self):
+        import datetime as dt
+        import collect
+        now = dt.datetime(2026, 12, 20, 18, 0, tzinfo=dt.timezone.utc)
+        status = {"ok": True, "error": None, "second": {"error": "HTTP 429 Spending limit exceeded"}}
+        g = collect.gateway_health(status, None, now, probe=lambda: self.fail("no probe needed"))
+        self.assertIs(g["ok"], False)
+        problems = collect.health_problems({"ai": {**status, "gateway": g}}, None, now)
+        self.assertTrue(any("spend limit" in p for p in problems), problems)
+
+    def test_quiet_run_probes_once_a_day(self):
+        import datetime as dt
+        import collect
+        self.ai.calls = 0
+        now = dt.datetime(2026, 12, 20, 18, 0, tzinfo=dt.timezone.utc)
+        status = {"ok": True, "error": None, "second": {"error": None}}
+        recent = {"ok": True, "error": None, "checked": "2026-12-20T08:00:00Z"}
+        self.assertEqual(collect.gateway_health(status, recent, now, probe=lambda: self.fail("checked today")), recent)
+        old = {"ok": True, "error": None, "checked": "2026-12-19T12:00:00Z"}
+        g = collect.gateway_health(status, old, now, probe=lambda: {"ok": False, "error": "HTTP 429 Spending limit exceeded"})
+        self.assertIs(g["ok"], False)
+        blocked = {"ok": False, "error": "HTTP 429", "checked": "2026-12-20T17:30:00Z"}
+        g = collect.gateway_health(status, blocked, now, probe=lambda: {"ok": True, "error": None})
+        self.assertIs(g["ok"], True)  # a blocked gateway is checked again on the next run
+
+    def test_run_that_called_the_model_needs_no_probe(self):
+        import datetime as dt
+        import collect
+        self.ai.calls = 3
+        now = dt.datetime(2026, 12, 20, 18, 0, tzinfo=dt.timezone.utc)
+        g = collect.gateway_health({"ok": True, "error": None, "second": {"error": None}}, None, now,
+                                   probe=lambda: self.fail("calls were made"))
+        self.assertIs(g["ok"], True)
