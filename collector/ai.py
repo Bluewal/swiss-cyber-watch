@@ -130,6 +130,23 @@ SWISS_REPORTS_TEXT = (' For an article that is not an incident (a report, figure
                       ' cases, or advice for people in Switzerland ("le BACS a reçu 82 signalements", "Kapo Zürich warnt").'
                       ' An incident keeps the rule above.')
 SWISS_ANCHOR = '"auch Schweizer Firmen betroffen").'
+# URLS = True gives the model the article's web address too: it often names what the headline does not
+# (20.12.2026: Swissinfo "Cyberattackers steal data of Swiss canton civil servants", address
+# ".../cyberattack-data-on-valais-civil-servants-stolen/"). Used like the teaser (organisation, place, Swiss),
+# never for the category; a name or place is kept when written in the headline, the teaser or the address.
+# Off, the question is unchanged; the tests ask it on first (ai-eval.yml, test cases-url / unified-url).
+URLS = False
+URL_TEXT = (" When an entry gives its web address (url), its words often name the subject the headline leaves out"
+            " (\".../cyberattack-data-on-valais-civil-servants-stolen\"): use them like the teaser, never for the category.")
+URL_ANCHOR = "Use the teaser to find the exact name of the organisation and the place, and for swiss as said below."
+
+
+def url_words(link: str | None) -> str:
+    """The words of an article's address path ("/eng/various/cyberattack-data-on-valais/9257" ->
+    "eng various cyberattack data on valais 9257"): where a name or place given by the model may be written."""
+    import urllib.parse
+    path = urllib.parse.urlparse(link or "").path
+    return " ".join(w for w in re.split(r"[/_\-.]+", urllib.parse.unquote(path)) if w)
 # RECAP = True adds one answer, recap: whether the headline reports several separate events (a roundup "En bref:
 # A, B, C…", an overview of the organisations attacked, a live ticker "A +++ B"). Such an article is about no one
 # event: the collector will show it apart, counted nowhere (proposal of 20.12.2026). Off, the question is unchanged;
@@ -182,6 +199,9 @@ def unified_prompt(seat: bool | None = None, offtopic: bool | None = None, victi
         prompt = (prompt.replace("Categories:\n", RECAP_LINE + "Categories:\n", 1)
                   .replace(', "seat": "<municipality>" | null}', ', "seat": "<municipality>" | null, "recap": true | false}', 1))
         assert RECAP_LINE in prompt and '"recap": true | false' in prompt
+    if URLS:
+        prompt = prompt.replace(URL_ANCHOR, URL_ANCHOR + URL_TEXT, 1)
+        assert URL_TEXT in prompt
     if not (SEAT if seat is None else seat):
         prompt = prompt.replace(SEAT_LINE, "").replace(', "seat": "<municipality>" | null}', "}")
     return prompt
@@ -240,6 +260,7 @@ def user_message(chunk: list[dict], known: list[str]) -> str:
     # A stored incident asked again for its seat has no teaser any more (never stored): the organisation
     # found the first time is given instead, as "organisation".
     lines = [f"{n}. " + json.dumps({"headline": e["title"], "teaser": e.get("teaser") or None,
+                                    **({"url": e["link"]} if URLS and e.get("link") else {}),
                                     **({"organisation": e["ai_target"]} if e.get("ai_category") and e.get("ai_target") else {})},
                                    ensure_ascii=False)
              for n, e in enumerate(chunk)]
@@ -341,7 +362,7 @@ def unified(items: list[dict], name_in, poster=None, known: list[tuple[str, str]
         item["ai_rev"] = QUESTION_REV
         if answer.get("swiss") in SWISS_ANSWERS:
             item["ai_swiss"] = answer["swiss"]
-        text = item["title"] + " " + (item.get("teaser") or "")
+        text = item["title"] + " " + (item.get("teaser") or "") + (" " + url_words(item.get("link")) if URLS else "")
         written = lambda v: v.strip() if isinstance(v, str) and len(v.strip()) <= 60 and name_in(v, text) else ""
         item["ai_place"] = written(answer.get("place"))
         if category == "incident":
