@@ -179,3 +179,51 @@ class Files(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OfcsPage(unittest.TestCase):
+    """The OFCS alerts page (collector/pages.py), on a copy of its structure of 20.12.2026."""
+    URL = "https://www.bacs.admin.ch/fr/incidents-actuels"
+
+    def page(self):
+        return (Path(__file__).resolve().parent / "fixtures" / "ofcs_alerts_fr.html").read_bytes()
+
+    def test_cards(self):
+        import pages
+        entries = pages.parse_ofcs_cards(self.page(), self.URL)
+        self.assertEqual(len(entries), 4)
+        first = entries[0]
+        self.assertTrue(first["title"].startswith("Java4Shell : faille critique dans Java"))
+        self.assertEqual(first["link"], "https://www.bacs.admin.ch/fr/warnung-java-2-fr")
+        self.assertEqual(first["date"], "2026-11-18")
+        self.assertIn("d'exécuter du code & plus", first["summary"])
+        self.assertEqual([e["date"] for e in entries], ["2026-11-18", "2026-11-17", "2026-04-06", "2026-08-01"])
+
+    def test_layout_changed(self):
+        import pages
+        from common import FeedError
+        with self.assertRaises(FeedError):
+            pages.parse_ofcs_cards(b"<html><body><h1>Nouveau site</h1></body></html>", self.URL)
+
+    def test_dates(self):
+        import pages
+        self.assertEqual(pages.card_date("18. November 2026"), "2026-11-18")
+        self.assertEqual(pages.card_date("3 dicembre 2026"), "2026-12-03")
+        self.assertIsNone(pages.card_date("Mehr erfahren"))
+
+    def test_collected_as_a_source(self):
+        """Read like a feed: official, Swiss, every alert kept (scope security), the teaser for the AI."""
+        import datetime as dt
+        import json
+        import collect
+        root = Path(__file__).resolve().parent.parent
+        source = next(s for s in json.loads((root / "collector" / "sources.json").read_text("utf-8"))["feeds"]
+                      if s["id"] == "ofcs")
+        rules = collect.Rules(json.loads((root / "collector" / "keywords.json").read_text("utf-8")))
+        now = dt.datetime(2026, 12, 20, 12, tzinfo=dt.timezone.utc)
+        items, health = collect.collect_feed(source, rules, now, fetcher=lambda url: self.page())
+        self.assertTrue(health["ok"])
+        # 6 April and 1 August are older than the 120 days kept.
+        self.assertEqual(len(items), 2)
+        self.assertTrue(all(i["swiss"] and i["source_name"] == "OFCS" and i["kind"] == "official" for i in items))
+        self.assertTrue(items[0]["teaser"])

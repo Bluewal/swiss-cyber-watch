@@ -22,11 +22,14 @@ def main() -> int:
         print("FEED_URL must start with https://")
         return 1
     rules = collect.Rules(json.loads((ROOT / "collector" / "keywords.json").read_text(encoding="utf-8")))
-    known = {u for s in json.loads((ROOT / "collector" / "sources.json").read_text(encoding="utf-8"))["feeds"]
-             for u in s["urls"] + s.get("also", [])}
+    feeds = json.loads((ROOT / "collector" / "sources.json").read_text(encoding="utf-8"))["feeds"]
+    known = {u for s in feeds for u in s["urls"] + s.get("also", [])}
+    # A known source with no feed is read with its page reader (sources.json "format", collector/pages.py).
+    fmt = next((s.get("format") for s in feeds if url in s["urls"] + s.get("also", [])), None)
     md = [f"# Feed check\n\n`{url}`" + (" (already a source)" if url in known else "") + "\n"]
     try:
-        entries = collect.parse_feed(collect.fetch(url))
+        data = collect.fetch(url)
+        entries = collect.pages.PARSERS[fmt](data, url) if fmt else collect.parse_feed(data)
     except collect.FeedError as exc:
         md.append(f"**Not usable: {exc}.** The collector would mark this source as down.")
         return report(md, 1)
@@ -46,7 +49,7 @@ def main() -> int:
     if not cyber:
         md.append("- none")
     md.append("\nFirst entries of the feed, unfiltered:\n")
-    md += [f"- {collect.clean_text(e['title'])}" for e in entries[:10]]
+    md += [f"- {collect.clean_text(e['title'])}" + (f" ({e['date']}, {e['link']})" if fmt else "") for e in entries[:15]]
     return report(md, 0)
 
 

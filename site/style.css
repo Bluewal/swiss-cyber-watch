@@ -164,10 +164,16 @@ a.svc:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 #p-status { display: inline-block; min-width: 11ch; }
 #p-sources { display: inline-block; min-width: 8ch; }
 .svc.i2 .val { display: inline-block; min-width: 27ch; }
+/* The latest OFCS alert (app.js, renderAlert): shown only when there is one of the last 7 days; one line. */
+.svc[hidden] { display: none; }
+.svc.alert { min-width: 0; }
+.svc.alert .lbl { white-space: nowrap; }
+.svc.alert .val { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 52ch; }
 .js .statusbar .svc { opacity: 0; transform: translateY(4px); transition: opacity .35s ease, transform .35s ease; }
 .js .statusbar.boot .svc { opacity: 1; transform: none; }
 .js .statusbar .svc.i1 { transition-delay: 180ms; }
 .js .statusbar .svc.i2 { transition-delay: 360ms; }
+.js .statusbar .svc.i3 { transition-delay: 540ms; }
 .js .statusbar.boot .svc.now .st { animation: pulse 2.4s ease-in-out .8s infinite; }
 /* The run gauge (app.js, runGauge): a hairline along the foot of the "updated" pill, filling from the last
    collection to the next, in the accent with its glow. Due: full, breathing until the new data arrives. */

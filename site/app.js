@@ -1465,8 +1465,27 @@ function renderSources() {
   }
 }
 
+// The latest alert of the OFCS (Federal Office for Cybersecurity) of the last 7 days, in the status bar: the
+// official warning of the moment, at a glance. Its link opens the alert on the OFCS site (source and link
+// asked by the OFCS). None in the last 7 days: the line is not shown.
+const ALERT_DAYS = 7;
+function renderAlert() {
+  const a = $("p-alert");
+  if (!a) return;
+  const since = Date.now() - ALERT_DAYS * 86400e3;
+  const latest = ITEMS.filter((i) => i.source === "ofcs" && Date.parse(i.published) >= since)
+    .sort((x, y) => y.published.localeCompare(x.published))[0];
+  const href = latest && safeHref(latest.link);
+  a.hidden = !href;
+  if (!href) return;
+  a.href = href;
+  a.title = `${latest.title} (OFCS, ${shortDate(latest.published.slice(0, 10))})`;
+  $("p-alert-text").textContent = `${shortDate(latest.published.slice(0, 10))} · ${latest.title}`;
+}
+
 function render() {
   if (RENDERED) settle();
+  renderAlert();
   const period = inPeriod(ITEMS);
   document.querySelectorAll(".periods button").forEach((b) => b.classList.toggle("active", Number(b.dataset.days) === state.days));
   const partial = partialPeriod();
