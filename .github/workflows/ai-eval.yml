@@ -24,6 +24,10 @@ on:
         description: "Reference and unified tests: ask with the rule on who the organisation is (the one attacked, not one that warns)"
         type: boolean
         default: false
+      swiss:
+        description: "Reference, unified and cases tests: ask with the wider Swiss rule for reports and warnings (not incidents)"
+        type: boolean
+        default: false
       supplier:
         description: "Reference, unified and cases tests: ask with the supplier rule (data stolen at an unnamed supplier counts for the organisation it belongs to)"
         type: boolean
@@ -53,6 +57,7 @@ jobs:
           OFFTOPIC: ${{ inputs.offtopic }}
           VICTIM: ${{ inputs.victim }}
           SUPPLIER: ${{ inputs.supplier }}
+          SWISS_REPORTS: ${{ inputs.swiss }}
           HISTORY: ${{ inputs.history }}
           REPEATS: ${{ inputs.repeats }}
           TEST: ${{ inputs.test }}

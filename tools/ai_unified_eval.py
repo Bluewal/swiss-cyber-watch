@@ -27,6 +27,8 @@ if os.environ.get("VICTIM") == "true":  # the rule on who the organisation is (a
     ai.VICTIM = True
 if os.environ.get("SUPPLIER") == "true":  # the supplier rule (ai.SUPPLIER), to test it
     ai.SUPPLIER = True
+if os.environ.get("SWISS_REPORTS") == "true":  # the wider Swiss rule (ai.SWISS_REPORTS), to test it
+    ai.SWISS_REPORTS = True
 if os.environ.get("SEAT") == "0":  # the question without the seat line, to compare
     ai.SEAT = False
 
