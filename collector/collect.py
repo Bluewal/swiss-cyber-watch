@@ -503,7 +503,8 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
         if ai.generic_org(item.get("ai_target")) and not item.get("corrected"):
             item["ai_target"] = ""
     if not offline:
-        second = ai.second(items, teasers, known, known_incidents(items, now), in_title, lead=lambda link: pages.lead(link, fetcher))
+        second = ai.second(items, teasers, known, known_incidents(items, now), in_title, lead=lambda link: pages.lead(link, fetcher),
+                           swiss_url=lambda link: rules.is_swiss(ai.url_words(link)))
         print(f"[{'ok ' if not second['error'] or second['error'] == 'not configured' else 'ERR'}] ai second question: "
               f"{second['asked']} asked, {second['org']} organisations, {second['place']} places, {second['same']} joined"
               + (f" - {second['error']}" if second["error"] else ""), file=sys.stderr)

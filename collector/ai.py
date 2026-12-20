@@ -419,7 +419,7 @@ Answer with JSON only: {"items": [{"i": <number>, "org": "<name>" | null, "place
 
 
 def second(items: list[dict], teasers: dict[str, str], sources: dict[str, dict], known: list[tuple[str, str]],
-           name_in, lead=None, poster=None) -> dict:
+           name_in, lead=None, poster=None, swiss_url=None) -> dict:
     """Ask the second question of the Swiss incidents with no organisation (ai_target) or no place (headline,
     ai_place, ai_seat), once each (ai2). Fills ai_target, ai_place and ai_same where they are empty."""
     account, token = os.environ.get("CLOUDFLARE_ACCOUNT_ID"), os.environ.get("CF_AIG_TOKEN")
@@ -428,11 +428,13 @@ def second(items: list[dict], teasers: dict[str, str], sources: dict[str, dict],
         status["error"] = "not configured"
         return status
     # Swiss incidents with no organisation or no place, and incidents whose Swiss link the first answer left
-    # "unsure" (20.12.2026: 20 Minuten's "Hacker stehlen … Daten von Polizisten und Richtern", the Valais theft).
+    # "unsure", or "no" while their address names a Swiss place (swiss_url): 20.12.2026, 20 Minuten's "Hacker
+    # stehlen … Daten von Polizisten und Richtern" (address "…/cyberangriff-im-wallis-…"), the Valais theft.
     pending = [i for i in items if i.get("category") == "incident" and not i.get("ai2")
                and ((i.get("swiss") and (not i.get("ai_target") or generic_org(i.get("ai_target"))
                                          or not (i.get("places") or i.get("ai_place") or i.get("ai_seat"))))
-                    or (not i.get("swiss") and i.get("ai_swiss") == "unsure"))]
+                    or (not i.get("swiss") and (i.get("ai_swiss") == "unsure"
+                                                or (swiss_url and swiss_url(i.get("link") or "")))))]
     pending = sorted(pending, key=lambda i: i["published"], reverse=True)[:SECOND_MAX]
     if not pending:
         return status
@@ -479,7 +481,7 @@ def second(items: list[dict], teasers: dict[str, str], sources: dict[str, dict],
                 status["same"] += 1
                 # The same incident as a Swiss one (the list holds Swiss incidents only) is Swiss: its own Swiss
                 # answer is not used (2 false "yes" of 13 in the test), its tie to a Swiss incident is (9 of 9).
-                if item.get("ai_swiss") == "unsure":
+                if not item.get("swiss"):
                     item["ai_swiss"] = "yes"
                     item["swiss"] = True
     return status
