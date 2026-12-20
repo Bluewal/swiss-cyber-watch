@@ -438,6 +438,36 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("4 days old", collect.health_problems(good, old, NOW)[0])
         self.assertEqual(collect.health_problems(good, None, NOW), [], "no Radar data yet is not an alarm")
 
+    def test_source_down_for_48_hours(self):
+        def src(since, ok=False):
+            return {"id": "x", "name": "X", "kind": "press", "ok": ok, "error": "HTTP 403", "failing_since": since}
+        others = [{"kind": "press", "ok": True}] * 3
+        recent = {"sources": others + [src(collect.iso(NOW - dt.timedelta(hours=20)))]}
+        self.assertEqual(collect.health_problems(recent, None, NOW), [], "down for less than 48 h")
+        long = {"sources": others + [src(collect.iso(NOW - dt.timedelta(hours=50)))]}
+        self.assertIn("X failing for 50 h", collect.health_problems(long, None, NOW)[0])
+
+    def test_failing_since_kept_until_a_good_read(self):
+        before = collect.iso(NOW - dt.timedelta(hours=30))
+        last = {"x": {"id": "x", "ok": False, "failing_since": before}}
+        health = [{"id": "x", "ok": False}]
+        collect.mark_failing(health, last, NOW)
+        self.assertEqual(health[0]["failing_since"], before)
+        health = [{"id": "x", "ok": False}]
+        collect.mark_failing(health, {"x": {"id": "x", "ok": True}}, NOW)
+        self.assertEqual(health[0]["failing_since"], collect.iso(NOW), "a new run of failures")
+        health = [{"id": "x", "ok": True, "failing_since": before}]
+        collect.mark_failing(health, last, NOW)
+        self.assertNotIn("failing_since", health[0])
+
+    def test_one_article_per_source_and_headline(self):
+        def it(i, source, title, hours):
+            return {"id": i, "source": source, "title": title, "published": collect.iso(NOW - dt.timedelta(hours=hours))}
+        items = [it("a", "blick", "Sonne, Schnee und Cybercrime", 10), it("b", "blick", "Sonne, Schnee und Cybercrime!", 9),
+                 it("c", "srf", "Sonne, Schnee und Cybercrime", 9), it("d", "blick", "Sonne, Schnee und Cybercrime", 100)]
+        self.assertEqual([i["id"] for i in collect.drop_duplicates(items)], ["a", "c", "d"],
+                         "same source and headline within 48 h: one; another source or days later: kept")
+
     def test_history_months(self):
         now = dt.datetime(2026, 12, 15, 8, tzinfo=dt.timezone.utc)
         def it(i, day, cat, swiss=True):

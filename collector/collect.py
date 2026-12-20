@@ -309,6 +309,43 @@ def headline_places(title: str, patterns) -> list[str]:
     return [] if ROUNDUP_RE.search(title) else places_in(title, patterns)
 
 
+DUPLICATE_WINDOW = dt.timedelta(hours=48)
+FAILING_ALERT = dt.timedelta(hours=48)
+
+
+def title_key(title: str) -> str:
+    return re.sub(r"\W+", " ", title.lower()).strip()
+
+
+def drop_duplicates(items: list[dict]) -> list[dict]:
+    """One article per source and headline: the same article listed by its source under several
+    addresses (seen 12.2026: Blick under /schweiz/, /wirtschaft/ and /digital/, LFM under two sections)
+    counted two or three times. The first in the given order is kept; a later one with the same source
+    and the same headline (case and punctuation aside) published within DUPLICATE_WINDOW is dropped."""
+    seen: dict[tuple, list[dt.datetime]] = {}
+    kept = []
+    for item in items:
+        key = (item["source"], title_key(item["title"]))
+        when = parse_iso(item["published"])
+        if any(abs(when - t) <= DUPLICATE_WINDOW for t in seen.get(key, [])):
+            continue
+        seen.setdefault(key, []).append(when)
+        kept.append(item)
+    return kept
+
+
+def mark_failing(health: list[dict], last: dict, now: dt.datetime) -> None:
+    """failing_since: when a source's current run of failures began, kept from run to run and cleared on
+    the first good read, so that a source down for days is told apart from one that fails now and then."""
+    for status in health:
+        if status.get("ok") is False:
+            prev = last.get(status.get("id")) or {}
+            status["failing_since"] = (prev.get("failing_since") or prev.get("checked") or iso(now)) \
+                if prev.get("ok") is False else iso(now)
+        else:
+            status.pop("failing_since", None)
+
+
 def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, offline: bool = False) -> int:
     """Collect, then rebuild every data file. offline=True (after a code change) rebuilds them from
     the stored data with the current code, without a single request: as if the last collection had
@@ -398,6 +435,7 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
         if source["scope"] != "security" and not rules.is_cyber(item["title"]):
             continue
         existing.append(item)
+    existing = drop_duplicates(sorted(existing, key=lambda i: (i.get("first_seen") or i["published"], i["id"])))
     # One AI question per article (collector/ai.py), asked once, timed runs only: category, Swiss (add
     # only) and, for incidents, the organisation hit. The keyword rules for everything it has not answered.
     # A rebuild never calls the model.
@@ -412,6 +450,9 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     offtopic = {o["id"]: o for o in load_json(offtopic_path, [])
                 if parse_iso(o["published"]) >= now - dt.timedelta(days=KEEP_DAYS)}
     new_items = [i for i in new_items if i["id"] not in offtopic or i["link"] in restored]
+    # A new address of an article already stored (or listed twice in this run) is never asked or kept.
+    unseen = {i["id"] for i in drop_duplicates(existing + [i for i in new_items if i["id"] not in stored])}
+    new_items = [i for i in new_items if i["id"] in stored or i["id"] in unseen]
     fresh = []
     for item in new_items:
         if item["id"] in stored:
@@ -493,6 +534,8 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
                                           "dashboard": SITE}, compact=True)
     if offline:  # the source statuses are those of the last real collection
         health = previous_meta.get("sources") or health
+    else:
+        mark_failing(health, last, now)
     meta = {"generated": iso(now), "sources": health}
     if ai_status:
         meta["ai"] = ai_status
@@ -511,8 +554,8 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
 
 def health_problems(meta: dict, radar: dict | None, now: dt.datetime) -> list[str]:
     """Partial failures that a successful run hides, for the healthchecks.io ping:
-    fewer than half of the news sources working, the AI labels failing (keywords used instead),
-    or Cloudflare Radar data older than 3 days
+    fewer than half of the news sources working, a source down without a break for 48 h, the AI labels
+    failing (keywords used instead), or Cloudflare Radar data older than 3 days
     (about a day of failures, since the last 2 days are fetched again on every run)."""
     problems = []
     feeds = [s for s in meta.get("sources", []) if s.get("kind") in ("press", "official")]
@@ -525,6 +568,13 @@ def health_problems(meta: dict, radar: dict | None, now: dt.datetime) -> list[st
     if model.get("fallback"):
         problems.append(f"AI main model failed ({model.get('handover')}), fallback {model.get('model')} used: "
                         "check the AI Gateway credits, or choose a new main model with the AI shadow test")
+    # A source down without a break for FAILING_ALERT (ransomware.live and Radar included); one that
+    # fails now and then, or is simply quiet, is not an alarm.
+    for src in meta.get("sources", []):
+        since = src.get("ok") is False and src.get("failing_since")
+        if since and now - parse_iso(since) >= FAILING_ALERT:
+            hours = int((now - parse_iso(since)).total_seconds() // 3600)
+            problems.append(f"{src.get('name') or src.get('id')} failing for {hours} h ({src.get('error') or 'no detail'})")
     for problem in meta.get("consistency") or []:
         problems.append(f"Figures inconsistent: {problem}")
     days = sorted((radar or {}).get("daily") or {})

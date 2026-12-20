@@ -85,7 +85,7 @@ def main() -> int:
             check(f"{d} stories chart", r["chartInc"] == F.get("incidents") and r["chartInc"] + r["chartOther"] == r["begun"],
                   f"incidents {r['chartInc']} (figure {F.get('incidents')}), stories {r['chartInc'] + r['chartOther']} (begun {r['begun']})")
             if r["web"] is not None:
-                m = re.search(r"Usually the (\d+(?:st|nd|rd|th))", r["radarText"])
+                m = re.search(r"(?:Usually the|Typically) (\d+(?:st|nd|rd|th))", r["radarText"])
                 check(f"{d} web attacks tile", bool(m) and m.group(1) == r["web"],
                       f"tile {r['web']}, Radar panel {m.group(1) if m else 'no rank'}")
         check("page errors", not errors, "; ".join(errors) or "none")
