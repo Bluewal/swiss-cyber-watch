@@ -338,8 +338,12 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     # then clears in one run instead of keeping the badge "degraded" until the source's next slot.
     last = {s.get("id"): s for s in previous_meta.get("sources") or [] if isinstance(s, dict)}
 
-    def skip(source_id: str, every) -> dict | None:
-        if offline or source_id not in last or not last[source_id].get("ok") or due(every, now):
+    # SIDE_NOW (a manual run, collect.yml): the ransomware and Radar data are read now. The news feeds
+    # keep their rhythm, as some outlets limit automated readers.
+    side_now = os.environ.get("SIDE_NOW") == "1"
+
+    def skip(source_id: str, every, side: bool = False) -> dict | None:
+        if offline or source_id not in last or not last[source_id].get("ok") or due(every, now) or (side and side_now):
             return None
         print(f"[ -- ] {source_id}: not due (every {every} min), last status kept", file=sys.stderr)
         return last[source_id]
@@ -360,7 +364,7 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
         print(f"[{'ok ' if status['ok'] else 'ERR'}] {source['id']}: {status['kept']}/{status['entries']} kept"
               + (f" - {status['error']}" if status["error"] else ""), file=sys.stderr)
 
-    kept = skip(sources["ransomware"]["id"], SIDE_EVERY_MIN)
+    kept = skip(sources["ransomware"]["id"], SIDE_EVERY_MIN, side=True)
     if kept:
         ransomware, status = None, kept
     else:
@@ -374,7 +378,7 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     assert_no_victim_names(ransomware)
 
     radar_path = data_dir / "radar.json"
-    kept = skip("cloudflare-radar", SIDE_EVERY_MIN)
+    kept = skip("cloudflare-radar", SIDE_EVERY_MIN, side=True)
     if kept:
         radar, status = load_json(radar_path, None), kept
     else:

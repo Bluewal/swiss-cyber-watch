@@ -5,6 +5,11 @@ on:
   # minutes (cron "17,47 * * * *"): GitHub's own schedule is best-effort and never fired for this
   # repository.
   workflow_dispatch:
+    inputs:
+      side_now:
+        description: "Read ransomware.live and Cloudflare Radar now, whatever their two-hour slot (for a manual run; the news feeds keep their own rhythm)."
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -49,6 +54,8 @@ jobs:
           # to any source. The sources are asked only by the timed runs, each at its own rhythm
           # (collector/sources.json), however many changes are merged.
           MODE: ${{ github.event_name == 'push' && '--rebuild' || '' }}
+          # A manual run asked for it: the ransomware and Radar data are read now, not at their next slot.
+          SIDE_NOW: ${{ inputs.side_now && '1' || '' }}
           # Read-only Cloudflare Radar token (Account > Radar > Read). Without it, the Radar panel
           # keeps its last data and the source shows as not working.
           RADAR_API_TOKEN: ${{ secrets.RADAR_API_TOKEN }}
