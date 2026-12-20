@@ -27,6 +27,7 @@ from pathlib import Path
 
 import ai
 import events
+import pages
 from common import (  # noqa: F401  re-exported: collect.X keeps working for the tests and tools
     ROOT, COLLECTOR, DATA, USER_AGENT, TIMEOUT, MAX_BYTES, KEEP_DAYS, MAX_ITEMS, UTC, STOPWORDS, fold,
     TAG_RE, SPACE_RE, clean_text, safe_link, tokens, jaccard, iso, parse_iso, parse_date, FeedError,
@@ -188,9 +189,12 @@ def collect_feed(source: dict, rules: Rules, now: dt.datetime, fetcher=fetch) ->
               "entries": 0, "kept": 0, "error": None}
     errors = []
     entries = None
+    # A source with no feed is read from its web page (sources.json "format", collector/pages.py).
+    parse = (lambda data, url: pages.PARSERS[source["format"]](data, url)) if source.get("format") \
+        else (lambda data, url: parse_feed(data))
     for url in source["urls"]:
         try:
-            entries = parse_feed(fetcher(url))
+            entries = parse(fetcher(url), url)
             health["url"] = url
             break
         except FeedError as exc:
@@ -205,7 +209,7 @@ def collect_feed(source: dict, rules: Rules, now: dt.datetime, fetcher=fetch) ->
     missed = []
     for url in source.get("also", []):
         try:
-            extra = parse_feed(fetcher(url))
+            extra = parse(fetcher(url), url)
         except FeedError as exc:
             missed.append(f"{url}: {exc}")
             continue
