@@ -684,7 +684,7 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-20T18:48:05Z",
+  "generated": "2026-12-20T19:17:48Z",
   "7": {
    "stories": 56,
    "incidents": 20,
@@ -821,6 +821,13 @@
      "incidents": 1,
      "last": "20a8bc8a94faab04",
      "newest": "2026-12-16T12:02:34Z"
+    },
+    {
+     "name": "Saanen",
+     "stories": 1,
+     "incidents": 1,
+     "last": "f4c7f9d3a0e89717",
+     "newest": "2026-12-19T15:32:15Z"
     },
     {
      "name": "Sion",
@@ -1018,6 +1025,13 @@
      "incidents": 1,
      "last": "20a8bc8a94faab04",
      "newest": "2026-12-16T12:02:34Z"
+    },
+    {
+     "name": "Saanen",
+     "stories": 1,
+     "incidents": 1,
+     "last": "f4c7f9d3a0e89717",
+     "newest": "2026-12-19T15:32:15Z"
     },
     {
      "name": "Sion",
@@ -1219,6 +1233,13 @@
      "newest": "2026-12-16T12:02:34Z"
     },
     {
+     "name": "Saanen",
+     "stories": 1,
+     "incidents": 1,
+     "last": "f4c7f9d3a0e89717",
+     "newest": "2026-12-19T15:32:15Z"
+    },
+    {
      "name": "Sion",
      "stories": 1,
      "incidents": 1,
@@ -1242,5 +1263,11 @@
    ]
   }
  },
- "extra_places": []
+ "extra_places": [
+  {
+   "name": "Saanen",
+   "lon": 7.288,
+   "lat": 46.481
+  }
+ ]
 }
