@@ -253,7 +253,15 @@ def post(url: str, token: str, payload: dict) -> dict:
         with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
             return json.loads(response.read())
     except urllib.error.HTTPError as exc:
-        raise (ModelGone if exc.code in (400, 404, 410) else AIError)(f"HTTP {exc.code}") from None
+        # The gateway's own message ("Spending limit exceeded", a rate limit…) tells a 429 apart: kept, short.
+        try:
+            body = json.loads(exc.read() or b"{}")
+            message = str((body.get("error") or {}).get("message") or body.get("message") or "")[:80] \
+                if isinstance(body, dict) else ""
+        except (ValueError, OSError, AttributeError):
+            message = ""
+        raise (ModelGone if exc.code in (400, 404, 410) else AIError)(
+            f"HTTP {exc.code}" + (f" {message}" if message else "")) from None
     except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
         raise AIError(type(exc).__name__) from None
 
