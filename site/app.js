@@ -8,9 +8,9 @@ const C = { blue: "var(--blue)", crit: "var(--crit)", warn: "var(--warn)", line:
 
 const CATS = [
   ["all", "All"], ["incident", "Incidents"], ["law", "Law enforcement"],
-  ["advisory", "Threats & advisories"], ["policy", "Policy & government"], ["other", "Other"],
+  ["advisory", "Threats & advisories"], ["policy", "Policy & government"], ["other", "Context"],
 ];
-const TAG_LABEL = { incident: "Incident", law: "Law", advisory: "Advisory", policy: "Policy", other: "Other" };
+const TAG_LABEL = { incident: "Incident", law: "Law", advisory: "Advisory", policy: "Policy", other: "Context" };
 // Feed items per page: enough to scan the latest, short enough to reach the sources and footer.
 const PAGE = window.matchMedia("(max-width: 600px)").matches ? 10 : 20;
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1217,10 +1217,9 @@ function renderRadar() {
   const rank = rankOf(now), rankBefore = rankOf(before);
   const odd = now.filter((k) => unusual(daily[k].share)).length;
   // Short, every fact kept: the rank, the share of all attacks blocked, the period before, unusual days.
-  const parts = [rank ? `Typically ${ordinal(rank)} most targeted` : "Outside the top 100 targeted countries",
-    `${avg(now).toFixed(2)} % of attacks blocked worldwide`];
+  // The rank and the verdict lead above the chart; below, only the share and the period before.
+  const parts = [`${avg(now).toFixed(2)} % of the web attacks blocked worldwide`];
   if (before.length >= state.days * 0.8) parts.push(`previous ${state.days} days: ${rankBefore ? `${ordinal(rankBefore)}, ` : ""}${avg(before).toFixed(2)} %`);
-  parts.push(odd ? `${odd} unusual ${odd > 1 ? "days" : "day"} (in red)` : "no unusual day");
   const text = parts.join(" · ") + ".";
   sum.textContent = text;
   // The answer first, in words, above the chart: the bars of a quiet week look alike, so the chart alone
@@ -1383,8 +1382,13 @@ function feedClusters(period) {
 
 function renderFeed(period) {
   const all = feedClusters(period);
-  const counts = { all: all.length };
+  const counts = {};
   for (const c of all) counts[c.latest.category] = (counts[c.latest.category] || 0) + 1;
+  // "All" leaves out the Other stories (context pieces, not news) while nothing is searched or filtered;
+  // they stay one click away under their own chip, and a search or filter shows them again.
+  const browsing = !state.q.trim() && !state.source && !state.place && !state.day;
+  const shown = (c) => !browsing || c.latest.category !== "other";
+  counts.all = all.filter(shown).length;
 
   const chips = $("chips");
   chips.replaceChildren();
@@ -1395,7 +1399,7 @@ function renderFeed(period) {
     chips.append(b);
   }
 
-  const list = all.filter((c) => state.cat === "all" || c.latest.category === state.cat);
+  const list = all.filter((c) => (state.cat === "all" ? shown(c) : c.latest.category === state.cat));
   $("feed-count").textContent = `(${list.length})`;
   const pf = $("place-filter");
   pf.replaceChildren();
