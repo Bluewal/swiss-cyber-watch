@@ -1,0 +1,2288 @@
+{
+ "_comment": "Expected answers for the stored articles of 20.12.2026 (tools/v2_compare.py): category (accepted answers), swiss (yes/no/either), format (article/roundup/ticker), events (the Swiss incidents the article is about, one key per organisation attacked). Reviewed by hand; Omega (watch-maker, data breach declared 16.12.2026) is known on the site only from a roundup.",
+ "items": {
+  "941248659e6e2afc": {
+   "title": "Cyberangriffe und Datenlecks – Hacker erbeuten Daten von Walliser Staatsangestellten",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "fmep"
+   ]
+  },
+  "b4ec1d3c254f7772": {
+   "title": "Les données de fonctionnaires valaisans dérobées dans une cyberattaque",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "fmep"
+   ]
+  },
+  "733993ada9c516b8": {
+   "title": "Un altro ciberattacco: rubati i dati di migliaia di funzionari vallesani",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "fmep"
+   ]
+  },
+  "abee10c6c94d2bd8": {
+   "title": "Cyberattaque: données de fonctionnaires valaisans dérobées",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "fmep"
+   ]
+  },
+  "80013f64a82cded7": {
+   "title": "Australie: le ministère de l'Intérieur visé par une cyberattaque",
+   "category": [
+    "incident"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "6fac807508b6a43b": {
+   "title": "Cyberattacken im Stundentakt – «Staat muss aktiver werden»",
+   "category": [
+    "policy"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "9331523dc1f8ac07": {
+   "title": "Espagne: des cyberattaques visent la compagnie Renfe et GLS",
+   "category": [
+    "incident"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "f4c7f9d3a0e89717": {
+   "title": "Sonne, Schnee und Cybercrime",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "feratel"
+   ]
+  },
+  "5e011bbb1e9c6998": {
+   "title": "La compagnie ferroviaire publique est la cible d’une cyberattaque",
+   "category": [
+    "incident"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "88eeb3a255885f49": {
+   "title": "Rolex alerte ses clients contre de possibles tentatives d'hameçonnage",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "rolex"
+   ]
+  },
+  "b713db85dd5836ef": {
+   "title": "Rolex, dernière victime en date de la vague de cyberattaques",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "rolex"
+   ]
+  },
+  "9f655fa69d40d5a9": {
+   "title": "Cyberangriffe und Datenlecks – Datendiebstahl bei Uni Basel +++ Galaxus bestätigt Cyberangriff",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "ticker",
+   "events": [
+    "uni-basel",
+    "galaxus"
+   ]
+  },
+  "484e755e632afb03": {
+   "title": "Cyberattaques peu avant Noël: «Le timing est calculé»",
+   "category": [
+    "other"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "1e657bd7a23353be": {
+   "title": "L'université de Bâle victime d'une cyberattaque",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "uni-basel"
+   ]
+  },
+  "8c2854c847806bd8": {
+   "title": "Face aux cyberattaques, le Canton veut protéger ses entreprises",
+   "category": [
+    "policy"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "b48e3ba219ee9b73": {
+   "title": "Aleno nimmt nach Hacker-Angriffen Stellung",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "aleno"
+   ]
+  },
+  "303ec69a34bace4f": {
+   "title": "Cyberattaque au tl: des données clients ont été volées",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "tl"
+   ]
+  },
+  "72b48dc11109ff22": {
+   "title": "Des données personnelles volées lors d’une cyberattaque des TL",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "tl"
+   ]
+  },
+  "39caef6fc0a98194": {
+   "title": "Das sind die fiesesten Betrugsmaschen des Jahres",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "85c210fc8499e342": {
+   "title": "Royaume-Uni: année record en vue pour les cyberattaques",
+   "category": [
+    "other"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "e7675c513ead23bc": {
+   "title": "Galaxus subit un chantage par des cybercriminels après le vol de 450'000 données",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "galaxus"
+   ]
+  },
+  "af6bb796aa3ac9bb": {
+   "title": "Cyberangriffe kurz vor Weihnachten: «Das ist Kalkül»",
+   "category": [
+    "other"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "af2a8ffd6d8713fb": {
+   "title": "Cyberangriffe in der Schweiz – Gehackt: Das ist im Ernstfall wichtig",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "266516843ffa0e7b": {
+   "title": "Cyberangriffe in der Schweiz – Was tun, wenn mich digitale Ausfälle und Angriffe betreffen?",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "10c8e6d1859aa537": {
+   "title": "Dieses Mal greifen Betrüger zu einem besonders gemeinen Trick",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "aa50866d80c3c037": {
+   "title": "Cyberangriff auf Gastro-Reservationssystem Aleno",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "aleno"
+   ]
+  },
+  "a80ca53622cd9771": {
+   "title": "Cyberattaque: Galaxus victime de chantage par des pirates informatiques",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "galaxus"
+   ]
+  },
+  "df7787f8bc534db1": {
+   "title": "Comment se protéger des cyberattaques?",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "bbcf9d1d0a189cab": {
+   "title": "Vaud présente son plan contre les cyberattaques",
+   "category": [
+    "policy"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "72eec9b484409cd6": {
+   "title": "Galaxus ciblé par des hackers qui réclament une rançon",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "galaxus"
+   ]
+  },
+  "00c3700a3e9373bf": {
+   "title": "Galaxus victime de chantage par des cybercriminels",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "galaxus"
+   ]
+  },
+  "7d7f6cb8dc51ce91": {
+   "title": "Die grosse Hacker-Übersicht für die Schweiz",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "roundup",
+   "events": []
+  },
+  "db8c6947615798e7": {
+   "title": "Vaud présente son plan contre les cyberattaques",
+   "category": [
+    "policy"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "5f4574215ad73bb3": {
+   "title": "Hackergruppe droht Digitec Galaxus mit Veröffentlichung von Kundendaten",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "galaxus"
+   ]
+  },
+  "ac773ae2a7afd92c": {
+   "title": "Datensicherheit 1985 – Vier Einsen genügten: Als Hacker die Schweiz knackten",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "c0eae7fbccdffdf7": {
+   "title": "Plus aucune entreprise n'est à l'abri des cyberattaques en Suisse",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "3383e483883ed5b0": {
+   "title": "Les cyberattaques inquiètent la population",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "7847e47f91d79cd4": {
+   "title": "Cyberangriff trifft Lausanner Verkehrsbetriebe",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "tl"
+   ]
+  },
+  "061dffdb9fa66bb0": {
+   "title": "Galaxus meldet Cyberangriff auf Servicepartner",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "galaxus"
+   ]
+  },
+  "cb3d443dde338196": {
+   "title": "Hackergruppe droht Digitec Galaxus mit Veröffentlichung von Kundendaten",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "galaxus"
+   ]
+  },
+  "80b178ee6a3f47ef": {
+   "title": "Auch IT-Dienstleister Ti&m von Cyberangriff betroffen",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "tim"
+   ]
+  },
+  "9749cf92f9fa2204": {
+   "title": "Hacker in azione: presa di mira anche GastroSuisse",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "aleno"
+   ]
+  },
+  "196cfa734bcbb1da": {
+   "title": "Cyberattaques: GastroSuisse appelle les restaurants à la vigilance",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "aleno"
+   ]
+  },
+  "a1605fe32f4e0542": {
+   "title": "Cyberangriff trifft Lausanner Verkehrsbetriebe",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "tl"
+   ]
+  },
+  "6483cab8b996c4ec": {
+   "title": "Swiss utilities provider SIG falls victim to cyberattack",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "sig"
+   ]
+  },
+  "77371e3007f31ffb": {
+   "title": "Phishing-Kit nimmt Microsoft-365-Konten ins Visier",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "4ebf976cb97b7bb5": {
+   "title": "Anstieg wegen KI-Agenten – Erneuter Datendiebstahl bei Galaxus-Servicepartner",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "galaxus"
+   ]
+  },
+  "345ffe8ed6b6c51c": {
+   "title": "Cyberangriffe und Datenlecks – Erneuter Datendiebstahl bei Galaxus-Servicepartner",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "galaxus"
+   ]
+  },
+  "8d4808deda74e829": {
+   "title": "Mit Googles neuster KI: Über 100 Sicherheitslücken entdeckt",
+   "category": [
+    "other"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "ddc85f20d6932168": {
+   "title": "Swiss prosecutors charge suspected Russian hackers",
+   "category": [
+    "law"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "bdc1dd2e9e5b2ae5": {
+   "title": "450'000 Datensätze von Digitec Galaxus angeblich in Hackerhand",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "galaxus"
+   ]
+  },
+  "10456e151a42856a": {
+   "title": "Digitec Galaxus victime d'une vaste cyberattaque",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "galaxus"
+   ]
+  },
+  "0d934ff0ce530c77": {
+   "title": "Cyberangriffe mit KI-Agenten – Wie verwundbar sind Schweizer Firmen über die Festtage?",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "5d94ca01e2e0460a": {
+   "title": "In der Operation «Legoland» helfen europäische Geheimdienste der Ukraine – mit Zieldaten und Cyberangriffen",
+   "category": [
+    "other"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "a44c69087a0a7500": {
+   "title": "Cyber-Alarm in der Schweiz – niemand ist mehr sicher!",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "0973a2f5b4f78486": {
+   "title": "Cyberattacken verunsichern die Bevölkerung",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "d645492270fd17ee": {
+   "title": "La police genevoise sensibilise les seniors contre les cyberescroqueries",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "e3c806ff1e968676": {
+   "title": "Une vaste cyberattaque vise les restaurants de toute la Suisse",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "aleno"
+   ]
+  },
+  "2709bbc9814dc983": {
+   "title": "Hacker melden Mega-Angriff auf Galaxus",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "galaxus"
+   ]
+  },
+  "9ca045d87aac6aba": {
+   "title": "Le Zoo de Zurich victime à son tour d'une cyberattaque",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "zoo-zurich"
+   ]
+  },
+  "e04a9f4dd1eda417": {
+   "title": "Le site porno Jacquie et Michel victime d'une fuite de données",
+   "category": [
+    "incident"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "193fb5056a4931aa": {
+   "title": "Gefälschte Banksy-Streetart – Banksy-Fälschungen: Warum der Betrug so gut funktioniert",
+   "category": [
+    "offtopic",
+    "other"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "66a5b122051f97ec": {
+   "title": "En bref: Omega, Axpo, Swica… nouvelle série noire sur le front cyber suisse",
+   "category": [
+    "incident",
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "roundup",
+   "events": [
+    "omega",
+    "axpo",
+    "swica"
+   ]
+  },
+  "1d99da91277e1148": {
+   "title": "Lausanner Verkehrsbetriebe von Cyberangriff ausgebremst",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "tl"
+   ]
+  },
+  "2af0800cbcc82716": {
+   "title": "Cyberangriffe auf Schweizer Firmen: Bund klagt zwei Hacker an",
+   "category": [
+    "law"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "343aa01d8713e49d": {
+   "title": "Record de cyberattaques signalées en Suisse, les agents IA aggravent la menace",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "17a1e31daa197e68": {
+   "title": "Des pirates russes rançonnaient des sociétés suisses en cryptomonnaie",
+   "category": [
+    "law"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "b0b5edbe71b5605f": {
+   "title": "Attacchi hacker contro aziende svizzere, due russi a processo a Bellinzona",
+   "category": [
+    "law"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "c72c64f6b4b34947": {
+   "title": "Anstieg wegen KI-Agenten – Cybervorfälle bei kritischer Infrastruktur auf Rekordhoch",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "ac4e0a10123e67df": {
+   "title": "Neue Herausforderungen – Cybervorfälle bei kritischer Infrastruktur im Rekordhoch",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "655c2cc7e247e7af": {
+   "title": "Neue Herausforderungen – Cybervorfälle bei kritischer Infrastruktur auf Rekordhoch",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "4c770bd04acf5c87": {
+   "title": "Axpo meldet Cyberangriff",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "axpo"
+   ]
+  },
+  "2d4cb40c118488ba": {
+   "title": "Cyberangriff trifft Energiekonzern Axpo",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "axpo"
+   ]
+  },
+  "2d8469f488e48e59": {
+   "title": "Mehr gemeldete Cyberangriffe denn je - KI-Agenten verschärfen die Lage",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "525d3d7760ed47f0": {
+   "title": "Cyberangriff trifft Energiekonzern Axpo",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "axpo"
+   ]
+  },
+  "f136d2df11006c4e": {
+   "title": "Mehr gemeldete Cyberangriffe denn je - KI-Agenten verschärfen die Lage",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "a30a33be04242694": {
+   "title": "Axpo fällt Cyberangreifern zum Opfer",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "axpo"
+   ]
+  },
+  "f742a1e4160a4bbf": {
+   "title": "Mega-Cyberangriff auf Restaurants in der ganzen Schweiz",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "aleno"
+   ]
+  },
+  "1b40abcdce9832c5": {
+   "title": "Achtung, Betrugsfalle: Auch Kronenhalle warnt ihre Gäste",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "aleno"
+   ]
+  },
+  "95477cfc656abd3d": {
+   "title": "Une unité européenne de cybersabotage provoque la colère du Kremlin",
+   "category": [
+    "other"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "8d95ac1342f9b7cc": {
+   "title": "Gare à vous: une vague de piratage frappe des milliers d'hôtels",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "hotels"
+   ]
+  },
+  "8de68ba7b245f461": {
+   "title": "Le MPC met en accusation deux ressortissants russes soupçonnés d’appartenir au groupe de ransomware « 8Base »",
+   "category": [
+    "law"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "6df2a728c52fac57": {
+   "title": "Hacker-Angriffe – Cyber-Chef des Bundes warnt vor automatisierten KI-Attacken",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "00e67c4e5efc4c12": {
+   "title": "Hacking-Welle trifft Tausende Hotels: Das musst du jetzt wissen",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "hotels"
+   ]
+  },
+  "0eca08f7bca79966": {
+   "title": "Axpo victime d'une cyberattaque, ses infrastructures énergétiques fonctionnent normalement",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "axpo"
+   ]
+  },
+  "4c5e0cc74411dcf0": {
+   "title": "«Ne perdez pas une seconde»: face aux cybercriminels, les entreprises suisses doivent agir de toute urgence",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "725ad18c5bfd8826": {
+   "title": "cyberattaque ia",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "d1b65af682b97617": {
+   "title": "Massnahmen eingeleitet – Axpo von Cyberangriff betroffen – Stromversorgung läuft normal",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "axpo"
+   ]
+  },
+  "97b949192af1f0a2": {
+   "title": "Les transports publics lausannois à leur tour victimes d’une cyberattaque",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "tl"
+   ]
+  },
+  "09d26fd1b769fdaf": {
+   "title": "Axpo victime d’une cyberattaque",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "axpo"
+   ]
+  },
+  "4309c9ec547cef9f": {
+   "title": "Axpo victime d'une cyberattaque",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "axpo"
+   ]
+  },
+  "90cbc76e283f33e8": {
+   "title": "Datenleaks und Cyberattacken – «Und wieder flossen meine Daten ab» – was Hackerangriffe auslösen",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "e4f3cae6e599bde7": {
+   "title": "Hackerangriff trifft grössten Stromversorger der Schweiz",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "axpo"
+   ]
+  },
+  "70a28e0b8c765060": {
+   "title": "Kein Lösegeld bezahlt: Abacus schliesst Untersuchung zum Cyberangriff",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "abacus"
+   ]
+  },
+  "a5808125f1392957": {
+   "title": "La Confédération alerte sur les cyberattaques dopées à l'IA et appelle à \"agir vite\" pour se protéger",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "66c7d4e0262a5e22": {
+   "title": "Hacker erbeuten Daten von 4850 Feldschlösschen-Geschäftskunden",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "feldschloesschen"
+   ]
+  },
+  "ae3fa81624c33830": {
+   "title": "Cyberattaques boostées à l'IA: Berne tire la sonnette d'alarme",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "20a8bc8a94faab04": {
+   "title": "Hacker erbeuten Daten von 4850 Feldschlösschen-Geschäftskunden",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "feldschloesschen"
+   ]
+  },
+  "454e3d4b59f95725": {
+   "title": "Les cyberattaques menées par des agents IA deviennent la norme",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "6f7d0aa246f68747": {
+   "title": "Cyberangriff trifft Galliker (Update)",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "galliker"
+   ]
+  },
+  "68d27dc18d18d51e": {
+   "title": "Titlisbahnen melden Cyberangriff",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "titlis"
+   ]
+  },
+  "63073fa4dc895284": {
+   "title": "Zahl der Cybervorfälle hat sich innert Wochen mehr als verdoppelt",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "b0fec320ba4dc845": {
+   "title": "Hilfswerk Terre des hommes erleidet Datenabfluss",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "terre-des-hommes"
+   ]
+  },
+  "7d713a1e9bf58e6b": {
+   "title": "La Suisse lance une alerte rouge face à la multiplication des cyberattaques menées avec l’IA contre ses infrastructures critiques",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "31bf3f09d5094f9d": {
+   "title": "Une cyberattaque perturbe l'informatique des tl",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "tl"
+   ]
+  },
+  "2ed92de7617f1a0c": {
+   "title": "«Die Lage ist angespannt»: Bund warnt vor Cyberangriffen und ruft Unternehmen zu raschem Handeln auf",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "6f4fce817f17fab4": {
+   "title": "Les transports publics lausannois victimes d’une cyberattaque",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "tl"
+   ]
+  },
+  "1c194a70cdcf98fe": {
+   "title": "Hacker greifen Kinderhilfswerk Terre des hommes an",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "terre-des-hommes"
+   ]
+  },
+  "f272edee63a2b053": {
+   "title": "Les cybermenaces bouleversées par les agents IA: l’OFCS enjoint aux entreprises d’agir vite",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "603a1f9d11f4cabf": {
+   "title": "Le piratage de Nestlé prend une nouvelle dimension avec les premières actions en justice aux Etats-Unis",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [],
+   "soft": "Nestlé lawsuits: a follow-up or a story of its own, both fine"
+  },
+  "46d4facfbc3398a4": {
+   "title": "Zunehmender Einsatz von KI – Bund verzeichnet im November Rekord bei den Cyberangriffen",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "4ecc4ad31fa5579b": {
+   "title": "Bacs verzeichnet Rekord bei Meldungen zu Cyberangriffen",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "b89b333e4f1f443e": {
+   "title": "Kantone nehmen nach Cyberangriff Fischerei- und Jagdverwaltung vom Netz",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "efj"
+   ]
+  },
+  "61ab1cf4e8b4a10e": {
+   "title": "Die Polizei geht in einer grossen Aktion gegen die berüchtigte Hackergruppe Akira vor. Auch dank der Schweiz kommt es zu einer Verhaftung",
+   "category": [
+    "law"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "25011d0ac55f4f66": {
+   "title": "Schlag gegen Cyber-Erpresser – Wer steckt hinter der Hackergruppe Akira?",
+   "category": [
+    "other"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "14657b25d502c6fc": {
+   "title": "Schweizer Behörden beteiligen sich an internationalem Schlag gegen Hackergruppe Akira",
+   "category": [
+    "law"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "c5dc4713eac9af38": {
+   "title": "Schweizer Behörden beteiligen sich an internationalem Schlag gegen Hackergruppe Akira",
+   "category": [
+    "law"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "634bae013d6902b9": {
+   "title": "Nach Cyberangriff: Fischer und Jäger müssen wieder Papier zücken",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "efj"
+   ]
+  },
+  "552ba42371c39142": {
+   "title": "Les fournisseurs d'énergie suisses unissent leurs forces contre les cybermenaces",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "82ddc87ab96e1242": {
+   "title": "Swica meldet IT-Sicherheitsvorfall",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "swica"
+   ]
+  },
+  "d5df788ca5c45140": {
+   "title": "Swica meldet IT-Sicherheitsvorfall",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "swica"
+   ]
+  },
+  "87d3f507058a0dd6": {
+   "title": "Explosion in Munitionsfabrik – Rüstungsexperte: «Es zeigt die Vulnerabilität unserer Versorgung»",
+   "category": [
+    "offtopic",
+    "other"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "c15918ffd7f2d2af": {
+   "title": "Une escroquerie aux cryptos démantelée, des milliers de victimes",
+   "category": [
+    "law"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "3ff003533a41b140": {
+   "title": "Gros bug pour les hackers: leur chef de la maintenance arrêté",
+   "category": [
+    "law"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "ab36906a346986a2": {
+   "title": "Londres accuse Moscou de cyberattaque",
+   "category": [
+    "other"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "3031296a465dd707": {
+   "title": "Cyberkriminalität – Internationaler Schlag gegen Akira-Hacker mit Schweizer Hilfe",
+   "category": [
+    "law"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "1efa2f8b41ace299": {
+   "title": "Des centaines de serveurs du groupe de cybercriminels Akira ont été saisis lors d'une opération internationale suite à un mandat suisse",
+   "category": [
+    "law"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "557bb1b9c59793c6": {
+   "title": "Swica meldet Cybervorfall",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "swica"
+   ]
+  },
+  "6ef10db3266062e5": {
+   "title": "Über 200 Schweizer Firmen angegriffen: Schlag gegen Akira-Hacker",
+   "category": [
+    "law"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "e049037578a11bf8": {
+   "title": "Swica à son tour victime d'une cyberattaque",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "swica"
+   ]
+  },
+  "eb7f099567829cc9": {
+   "title": "Brack will 1000 Fr. von Rentner – er nennt sich «Betrugsopfer»",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "70391ebf5c019097": {
+   "title": "Schweizer Energieversorger gründen Energy Cyber Security Center",
+   "category": [
+    "policy"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "2f69a697cc412b1c": {
+   "title": "Abacus-Systeme nach Cybervorfall stabilisiert",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "abacus"
+   ]
+  },
+  "1e638c77d688e7e3": {
+   "title": "Bundesrat will Datenschutzrecht stärken",
+   "category": [
+    "policy"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "204ff78bc597094e": {
+   "title": "Zurich-Chef wittert Wachstumspotenzial bei Cyberversicherungen",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "07a8a38f32b9be81": {
+   "title": "Schwachstellen in Einwanderungssystemen legen Daten von Millionen Reisenden offen",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "16fa0fe17f7a1c07": {
+   "title": "Schweizer Energieversorger schliessen sich gegen Cyberbedrohungen zusammen",
+   "category": [
+    "policy"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "89d08ba6464dec0f": {
+   "title": "Bundesrat will Datenschutzrecht stärken",
+   "category": [
+    "policy"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "1e74896ea6e4ebe9": {
+   "title": "Nidwalden revidiert sein Datenschutzgesetz",
+   "category": [
+    "policy"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "aead28d53b7b312f": {
+   "title": "Schweizer Energieversorger gründen Cybersicherheitszentrum",
+   "category": [
+    "policy"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "212f8ad9019b87ff": {
+   "title": "Schwachstellen in Einwanderungssystemen legen Daten von Millionen Reisenden offen",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "87c5429624186df0": {
+   "title": "Schweizer Energieversorger schliessen sich gegen Cyberbedrohungen zusammen",
+   "category": [
+    "policy"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "0f5f1dfc2b1e0b64": {
+   "title": "Cyberkriminelle greifen Primarschule Wilen an",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "primarschule-wilen"
+   ]
+  },
+  "38accbcce61a5b31": {
+   "title": "Londres accuse Moscou d’une cyberattaque, une première",
+   "category": [
+    "incident"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "13a35ed774e3f7cc": {
+   "title": "Internet-Kriminalität – Onlinehändler Brack verlangt 1000 Franken von Betrugs-Opfer",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "6ec875ef6d9a268b": {
+   "title": "Les règles d'or du patron de la cybersécurité pour repousser les hackers",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "f0a2f522f4c7fbd4": {
+   "title": "A 19 ans, il crée une solution simple anti-cyberarnaques",
+   "category": [
+    "other"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "2ebd07458067264b": {
+   "title": "Cybercriminalité : opération internationale contre le groupe « AKIRA » avec une participation déterminante de la Suisse",
+   "category": [
+    "law"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "86be1be3730b91e9": {
+   "title": "Piratages en série à Bercy: après le fisc, la direction du Trésor",
+   "category": [
+    "incident"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "614b6cba1b8a91f7": {
+   "title": "Der Überblick: Diese Firmen wurden von Hackern angegriffen",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "roundup",
+   "events": []
+  },
+  "5eda45e681719b53": {
+   "title": "Swiss energy firms join forces to tackle cyber threats",
+   "category": [
+    "policy"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "c65f00274c351e21": {
+   "title": "Swiss Foreign Minister Cassis among alleged cyber-attack victims",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "cassis"
+   ]
+  },
+  "6e9998b0d516b7a1": {
+   "title": "Ryanair hit by data leak affecting 500,000 passengers",
+   "category": [
+    "incident"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "5d03a83ef47f3833": {
+   "title": "Hiver, cyberattaques, guerre: êtes-vous prêt en cas de crise?",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "either",
+   "format": "article",
+   "events": []
+  },
+  "674956b82ae4dfce": {
+   "title": "«Déconnectez tout ce qui est possible d’internet»: menace majeure en cybersécurité, l’IA crée un vent de panique qui touche la Suisse",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "2b72860c2cdbff90": {
+   "title": "Cyberattaques à l'IA: Trump donne 90 jours pour traquer les failles",
+   "category": [
+    "other"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "1c2e4ee14ad484c9": {
+   "title": "MELDUNGEN SCHWEIZ - Bundesanwaltschaft erhebt Anklage gegen zwei mutmassliche russische Hacker",
+   "category": [
+    "law",
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "3a968ed29c961295": {
+   "title": "Mobiliar sperrt Kundenportal und App nach Cyberangriff",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "mobiliar"
+   ]
+  },
+  "14046abfb50a005b": {
+   "title": "Escroqueries par des coursiers: la police met en garde les jeunes",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "either",
+   "format": "article",
+   "events": []
+  },
+  "c25c3394778a51ae": {
+   "title": "En bref: Nestlé, Bedag, Helsana, Manor… la Suisse face à une déferlante de cyberincidents",
+   "category": [
+    "other",
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "roundup",
+   "events": [
+    "nestle",
+    "bedag",
+    "helsana"
+   ]
+  },
+  "ea6f196ecc340e7b": {
+   "title": "Mobiliar sperrt Kundenportal und App nach Cyberangriff",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "mobiliar"
+   ]
+  },
+  "d05a184bbf09de05": {
+   "title": "Cyberkriminelle greifen IT-Infrastruktur der Bedag an",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "bedag"
+   ]
+  },
+  "c38a56b6c4f3d2c9": {
+   "title": "Cyberkriminelle greifen IT-Infrastruktur der Bedag an",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "bedag"
+   ]
+  },
+  "ac411abcb766970f": {
+   "title": "Cyberangriff auf Bedag (Update)",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "bedag"
+   ]
+  },
+  "aaacfde5be407f1a": {
+   "title": "Auch Bedag Informatik von Cyberangriff betroffen",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "bedag"
+   ]
+  },
+  "855bf530dac6d303": {
+   "title": "La Mobilière limite ses services après une cyberattaque",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "mobiliar"
+   ]
+  },
+  "37fdf2312734b68c": {
+   "title": "Datenabfluss bei der Mobiliar",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "mobiliar"
+   ]
+  },
+  "a388be8750fc5b35": {
+   "title": "Cyberkriminelle dringen in die Buchungsplattform der Rhätischen Bahn ein",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "rhb"
+   ]
+  },
+  "6fd38ef8d620430f": {
+   "title": "Chocolatier Läderach meldet Abfluss von Kundendaten",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "laderach"
+   ]
+  },
+  "c88f338d8994a08b": {
+   "title": "Update: Abacus kehrt nach Cyberangriff schrittweise zum Normalbetrieb zurück",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "abacus"
+   ]
+  },
+  "18906140e1a1a90b": {
+   "title": "Cyberkriminelle dringen in die Buchungsplattform der Rhätischen Bahn ein",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "rhb"
+   ]
+  },
+  "25d530fcf2bd7cfc": {
+   "title": "Chocolatier Läderach meldet Abfluss von Kundendaten",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "laderach"
+   ]
+  },
+  "29d0b3b98917bfca": {
+   "title": "Update: Abacus kehrt nach Cyberangriff schrittweise zum Normalbetrieb zurück",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "abacus"
+   ]
+  },
+  "7f5e9a897dde7062": {
+   "title": "Die Welle der automatischen Cyberangriffe mit KI ist am Anrollen. Die Abwehr müsse schneller werden, sagt der Experte an der Front",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "either",
+   "format": "article",
+   "events": []
+  },
+  "82ed095dd2be965d": {
+   "title": "Cyberangriff auf Abacus: E-Business- und EDI-Dienste bleiben offline",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "abacus"
+   ]
+  },
+  "e3bf8977bbca6719": {
+   "title": "Les bases légales existantes suffisent pour un appui de l’OFCS par l’armée en cas de cyberincident",
+   "category": [
+    "policy"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "9cab12876cb6282d": {
+   "title": "Ouverture d’une consultation DFJP: Loi fédérale sur la modification de lois fédérales dans le cadre de l’application de l’acquis de Schengen dans le domaine de la protection des données personnelles",
+   "category": [
+    "policy"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "4889d665b1a63a5f": {
+   "title": "Renforcer la protection des données et garantir la reconnaissance à l’étranger du niveau de protection suisse",
+   "category": [
+    "policy"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "32abf5d39b92b8e1": {
+   "title": "Le secteur énergétique suisse crée un centre de cybersécurité",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "b17c1ac28b3b4847": {
+   "title": "Faille critique chez Microsoft: Neuchâtel a suspendu ses services en ligne par précaution",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "22f0e99da66eb979": {
+   "title": "Gefälschte Amavita-E-Mails locken mit Rabatt auf Erste-Hilfe-Sets",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "6dc0bc54d8af8a19": {
+   "title": "Gefälschte Amavita-E-Mails locken mit Rabatt auf Erste-Hilfe-Sets",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "6fa76b776ee1d873": {
+   "title": "Nestle confirms cyberattack after hackers demand $80 million",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "nestle"
+   ]
+  },
+  "6354878cc46cfeb8": {
+   "title": "Kundendaten von Chocolatier Läderach gestohlen",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "laderach"
+   ]
+  },
+  "a9b58d90e4d94b7a": {
+   "title": "Update: Ransomware-Gruppe veröffentlicht mutmassliche Nestlé-Daten",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "nestle"
+   ]
+  },
+  "9553fb5d57148e80": {
+   "title": "Abacus Research fait face à une cyberattaque assistée par l’IA",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "abacus"
+   ]
+  },
+  "a245b41b9055b89f": {
+   "title": "Update: Ransomware-Gruppe veröffentlicht mutmassliche Nestlé-Daten",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "nestle"
+   ]
+  },
+  "436a882118222f6c": {
+   "title": "So schützen Sie sich vor Wohnungs- und Stellenanzeigenbetrug",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "61a8f1e24c4a0dea": {
+   "title": "Cyberangriff trifft Abacus (Update)",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "abacus"
+   ]
+  },
+  "349a241963432b65": {
+   "title": "SAP patcht hochkritische Sicherheitsschwachstellen",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "18894337c68c6cf5": {
+   "title": "Abacus von Hackerangriff betroffen",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "abacus"
+   ]
+  },
+  "4a8e103dd780ac92": {
+   "title": "Server vom Netz: KI-Cyberattacke auf Schweizer Softwarefirma",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "abacus"
+   ]
+  },
+  "ec516974462f87ec": {
+   "title": "Le Conseil fédéral va signer la Convention de l’ONU contre la cybercriminalité (update)",
+   "category": [
+    "policy"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "78a1d7e146acfb78": {
+   "title": "Microsoft warnt vor aktiv ausgenutzter Zero-Day-Lücke in Exchange Server",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "40d5cf8883ec7d2e": {
+   "title": "Whatsapp warnt vor verdächtigen Nachrichten",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "60b5bb6d5b156684": {
+   "title": "Computerschule Bern erleidet Ransomware-Angriff",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "computerschule-bern"
+   ]
+  },
+  "7d79eb46e7c5af1c": {
+   "title": "Cyberangriff auf Backup-Server von Infomaniak",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "infomaniak"
+   ]
+  },
+  "f904a8a6396996cc": {
+   "title": "«L’attaque a l’air très crédible»: Nestlé face au spectre d’un piratage informatique massif",
+   "category": [
+    "incident",
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "nestle"
+   ]
+  },
+  "5ed5d788bd94f343": {
+   "title": "Entre essor de l’IA et dépendances IT, les cyberrisques s’accentuent pour la finance suisse",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "34deeeb0206bf4ef": {
+   "title": "Microsoft alerte sur une faille zero-day exploitée dans Exchange Server",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "c19c6001c920b227": {
+   "title": "Des pirates informatiques affirment avoir volé des données à Nestlé et réclament une rançon",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "nestle"
+   ]
+  },
+  "ac104d606028b64e": {
+   "title": "Cyberangriff auf Nestlé? Hacker fordern Millionen Dollar",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "nestle"
+   ]
+  },
+  "eef7ac5e27b895bf": {
+   "title": "Nestlé enquête sur une possible cyberattaque: des pirates réclament 80 millions de dollars de rançon",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "nestle"
+   ]
+  },
+  "75f29816e141dba4": {
+   "title": "Helsana-Konten während Tagen gesperrt – einige wurden gehackt",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "helsana"
+   ]
+  },
+  "3295b996f3dc98e1": {
+   "title": "Winter, Cyberangriffe, Krieg: Bist du für den Ernstfall gerüstet?",
+   "category": [
+    "other"
+   ],
+   "swiss": "either",
+   "format": "article",
+   "events": []
+  },
+  "dc8e458adc659d1f": {
+   "title": "LG stoppt nach Cyberangriff weltweite Batterieproduktion",
+   "category": [
+    "incident"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "e88627da69a0d8a0": {
+   "title": "Les cyberattaques recourant à l'IA se multiplient en Suisse, 12 cas signalés",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "9795dc90866e1f33": {
+   "title": "Les appareils domestiques sont aussi des cibles potentielles pour les hackers",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "a79d11f6dc2c0a37": {
+   "title": "Le Conseil fédéral a décidé de signer la Convention des Nations Unies contre la cybercriminalité",
+   "category": [
+    "policy"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "797b1e244d400736": {
+   "title": "Londres accuse Moscou d'une cyberattaque sur le secteur énergétique",
+   "category": [
+    "incident"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "31f24069048510d5": {
+   "title": "Mega-Hack: Kriminelle brauchen dein Passwort nun gar nicht mehr",
+   "category": [
+    "other"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "a64d678cc8259c07": {
+   "title": "L’OFCS met à la disposition des organisations deux nouvelles méthodes pour renforcer la cyberrésilience",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "8dc6d2dabc26d799": {
+   "title": "Apple et OpenAI s'accusent mutuellement d'espionnage industriel",
+   "category": [
+    "other"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "152c4c41be970b71": {
+   "title": "Europas Infrastrukturen sind schlecht vor Cyberattacken geschützt. Wenn Russland oder Iran angreifen, kann das zu gefährlichen Ausfällen führen",
+   "category": [
+    "other"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "dc1456a880415221": {
+   "title": "Le commandement Cyber de l’Armée suisse reçoit un prix spécial",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "f91d7aa831923c31": {
+   "title": "Cyberattaque contre un fournisseur de logiciel: Publica soumet sa gestion des données personnelles et ses contrôles de sécurité à un examen externe",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "publica"
+   ]
+  },
+  "e9dc23346092d6f9": {
+   "title": "Dubiose Panzergeschäfte, Sicherheitslücken und kriminelle Machenschaften: Die Ruag und ihre Skandale",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "bc6c6e4306967d50": {
+   "title": "«Hacker können über den Kühlschrank dein Konto plündern»",
+   "category": [
+    "other"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "88bedfe162d0b7ed": {
+   "title": "Russische Aktivistengruppen bekennen sich zum Cyberangriff auf Kühlregale in Europa. Doch stimmt das?",
+   "category": [
+    "other"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "c14361698ba15caf": {
+   "title": "INTERVIEW - PHP-Panne: «Manche werden auch nach dem hundertsten Weckruf nicht wach», sagt ein Experte für Cybersicherheit",
+   "category": [
+    "other"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "97090d6ca7c83e39": {
+   "title": "So betreffen dich die gefährlichen PHP-Sicherheitslücken",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "08a722401eff0559": {
+   "title": "Cyber Commanders Forum: des commandants internationaux du domaine cyber en visite en Suisse",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  },
+  "7449f2c3443ad917": {
+   "title": "Betrüger locken Hotelgäste in die Twint-Falle",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "either",
+   "format": "article",
+   "events": []
+  },
+  "a67e2278730977f1": {
+   "title": "Kritische Schwachstellen in PHP: So reagierst du jetzt",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "cbb15f4ad17b6078": {
+   "title": "Smart Glasses können heimlich filmen – Datenschützer warnen",
+   "category": [
+    "advisory"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "d7bdc16f3926c2f5": {
+   "title": "Wanze in Toilettenpapier eingewickelt: Spionage-Fall bei OpenAI",
+   "category": [
+    "offtopic",
+    "other"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "d4e07ce497f3b7c7": {
+   "title": "«Aus Protest»: Hacker droht, GTA 6 gratis zu veröffentlichen",
+   "category": [
+    "other"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "6c27ce00c86f3140": {
+   "title": "Cyberangriff auf Pensionskasse des Bundes: Daten abgeflossen",
+   "category": [
+    "incident"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": [
+    "publica"
+   ]
+  },
+  "03407ffedb61061d": {
+   "title": "Q-Day: la cyberrésilience ne peut pas attendre l’ordinateur quantique",
+   "category": [
+    "other"
+   ],
+   "swiss": "no",
+   "format": "article",
+   "events": []
+  },
+  "0a4d1c77e19cbc43": {
+   "title": "Kyos, plus de vingt ans d’évolution portés par la cybersécurité et le collectif",
+   "category": [
+    "other"
+   ],
+   "swiss": "yes",
+   "format": "article",
+   "events": []
+  }
+ }
+}
