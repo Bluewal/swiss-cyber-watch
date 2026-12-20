@@ -130,6 +130,13 @@ SWISS_REPORTS_TEXT = (' For an article that is not an incident (a report, figure
                       ' cases, or advice for people in Switzerland ("le BACS a reçu 82 signalements", "Kapo Zürich warnt").'
                       ' An incident keeps the rule above.')
 SWISS_ANCHOR = '"auch Schweizer Firmen betroffen").'
+# RECAP = True adds one answer, recap: whether the headline reports several separate events (a roundup "En bref:
+# A, B, C…", an overview of the organisations attacked, a live ticker "A +++ B"). Such an article is about no one
+# event: the collector will show it apart, counted nowhere (proposal of 20.12.2026). Off, the question is unchanged;
+# the reference test asks it on first (ai-eval.yml, recap), with the reference lines that say recap.
+RECAP = False
+RECAP_LINE = """- recap: true only when the headline reports several separate events at once: a roundup ("En bref: Omega, Axpo, Swica…"), an overview of the organisations attacked ("Diese Firmen wurden angegriffen"), a live ticker joining news ("A +++ B"). false for an article about one event, even a wave of attacks with many victims ("thousands of hotels hacked", "the latest victim of the wave").
+"""
 # HISTORY = True: an attack told as history is not an incident (SRF, 18.12.2026: "Datensicherheit 1985 – …
 # Als Hacker die Schweiz knackten" became an incident on the city of Biel). Off, the question is unchanged.
 HISTORY = True  # on since 18.12.2026: reference 89.7/103 over 3 runs, the 1985 story right each time
@@ -171,6 +178,10 @@ def unified_prompt(seat: bool | None = None, offtopic: bool | None = None, victi
     if HISTORY if history is None else history:
         prompt = prompt.replace("When unsure between incident and something else", HISTORY_TEXT + "When unsure between incident and something else", 1)
         assert HISTORY_TEXT in prompt
+    if RECAP:  # before "Categories:", and its field at the end of the answer
+        prompt = (prompt.replace("Categories:\n", RECAP_LINE + "Categories:\n", 1)
+                  .replace(', "seat": "<municipality>" | null}', ', "seat": "<municipality>" | null, "recap": true | false}', 1))
+        assert RECAP_LINE in prompt and '"recap": true | false' in prompt
     if not (SEAT if seat is None else seat):
         prompt = prompt.replace(SEAT_LINE, "").replace(', "seat": "<municipality>" | null}', "}")
     return prompt

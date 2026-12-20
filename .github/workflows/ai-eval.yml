@@ -37,6 +37,10 @@ on:
         type: choice
         options: [low, medium, high]
         default: low
+      recap:
+        description: "Reference test: ask also whether the headline reports several separate events (a roundup, a ticker)"
+        type: boolean
+        default: false
       offtopic:
         description: "Reference test: ask with the offtopic answer (not about cyber at all), to test it before it is turned on"
         type: boolean
@@ -64,6 +68,7 @@ jobs:
           SUPPLIER: ${{ inputs.supplier }}
           SWISS_REPORTS: ${{ inputs.swiss }}
           REASONING: ${{ inputs.reasoning }}
+          RECAP: ${{ inputs.recap }}
           HISTORY: ${{ inputs.history }}
           REPEATS: ${{ inputs.repeats }}
           TEST: ${{ inputs.test }}

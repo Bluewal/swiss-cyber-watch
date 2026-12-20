@@ -27,6 +27,9 @@ from stories import CLUSTER_WINDOW_DAYS, FOLLOW_UP_DAYS, ROUNDUP_RE, org_key, sa
 KICKER = {"srf": re.compile(r"^[^–]{2,60}\s–\s(?=\S)"),
           "nzz-tech": re.compile(r"^[A-ZÄÖÜ][A-ZÄÖÜ ]{3,40}\s-\s")}
 TICKER_RE = re.compile(r"\+\+\+")
+# An overview of the attacks, in its headline ("Der Überblick: Diese Firmen wurden von Hackern angegriffen",
+# "Die grosse Hacker-Übersicht"): a recap like a roundup.
+OVERVIEW_RE = re.compile(r"\b(?:überblick|übersicht|tour d'horizon)\b|-übersicht\b", re.I)
 
 
 def clean_title(title: str, source: str) -> str:
@@ -37,7 +40,7 @@ def clean_title(title: str, source: str) -> str:
 def title_format(title: str) -> str:
     if TICKER_RE.search(title):
         return "ticker"
-    if ROUNDUP_RE.search(title):
+    if ROUNDUP_RE.search(title) or OVERVIEW_RE.search(title):
         return "roundup"
     return "article"
 

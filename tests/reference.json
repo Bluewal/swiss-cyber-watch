@@ -1,5 +1,5 @@
 {
- "_comment": "Reference answers for the AI question, judged on the headline alone (tools/ai_reference_eval.py). 100 real articles of 1-17.12.2026, reviewed line by line on 17.12.2026: category and swiss list the accepted answers (two for true borderline cases); org, for incidents, the organisation as written in the headline. Add every mistake found on the site as a new line. 4 and 65 accept offtopic (a physical spy bug, a munitions factory explosion: not cyber). 101-102 added on 18.12.2026: a tennis portrait (offtopic: only with the offtopic answer on, a miss otherwise) and the Galaxus service-partner article. 104-105 added on 20.12.2026 (first weekly review): a two-word feed headline on the OFCS report taken for an attack, and the BACS figures without the word Switzerland.",
+ "_comment": "Reference answers for the AI question, judged on the headline alone (tools/ai_reference_eval.py). 100 real articles of 1-17.12.2026, reviewed line by line on 17.12.2026: category and swiss list the accepted answers (two for true borderline cases); org, for incidents, the organisation as written in the headline. Add every mistake found on the site as a new line. 4 and 65 accept offtopic (a physical spy bug, a munitions factory explosion: not cyber). 101-102 added on 18.12.2026: a tennis portrait (offtopic: only with the offtopic answer on, a miss otherwise) and the Galaxus service-partner article. 104-105 added on 20.12.2026 (first weekly review): a two-word feed headline on the OFCS report taken for an attack, and the BACS figures without the word Switzerland. 106-110 added on 20.12.2026 for the recap answer (articles about several events: roundups, an overview, a live ticker), with 14, 87, 99 (recap false or true) and 110 (a wave with one victim named: not a recap); recap is scored only when that answer is asked.",
  "titles": [
   {"n": 1, "title": "Kyos, plus de vingt ans d’évolution portés par la cybersécurité et le collectif", "category": ["other"], "swiss": ["yes"]},
   {"n": 2, "title": "Q-Day: la cyberrésilience ne peut pas attendre l’ordinateur quantique", "category": ["other"], "swiss": ["no", "unsure"]},
@@ -14,7 +14,7 @@
   {"n": 11, "title": "L’OFCS met à la disposition des organisations deux nouvelles méthodes pour renforcer la cyberrésilience", "category": ["policy"], "swiss": ["yes"]},
   {"n": 12, "title": "Le Conseil fédéral a décidé de signer la Convention des Nations Unies contre la cybercriminalité", "category": ["policy"], "swiss": ["yes"]},
   {"n": 13, "title": "Les appareils domestiques sont aussi des cibles potentielles pour les hackers", "category": ["advisory"], "swiss": ["no", "unsure"]},
-  {"n": 14, "title": "Winter, Cyberangriffe, Krieg: Bist du für den Ernstfall gerüstet?", "category": ["other"], "swiss": ["no", "unsure"]},
+  {"n": 14, "title": "Winter, Cyberangriffe, Krieg: Bist du für den Ernstfall gerüstet?", "category": ["other"], "swiss": ["no", "unsure"], "recap": false},
   {"n": 15, "title": "Des pirates informatiques affirment avoir volé des données à Nestlé et réclament une rançon", "category": ["incident"], "swiss": ["yes"], "org": "Nestlé"},
   {"n": 16, "title": "Microsoft alerte sur une faille zero-day exploitée dans Exchange Server", "category": ["advisory"], "swiss": ["no", "unsure"]},
   {"n": 17, "title": "Entre essor de l’IA et dépendances IT, les cyberrisques s’accentuent pour la finance suisse", "category": ["other"], "swiss": ["yes"]},
@@ -87,7 +87,7 @@
   {"n": 84, "title": "Les transports publics lausannois à leur tour victimes d’une cyberattaque", "category": ["incident"], "swiss": ["yes"], "org": "Les transports publics lausannois"},
   {"n": 85, "title": "«Ne perdez pas une seconde»: face aux cybercriminels, les entreprises suisses doivent agir de toute urgence", "category": ["advisory", "other"], "swiss": ["yes"]},
   {"n": 86, "title": "Axpo victime d'une cyberattaque, ses infrastructures énergétiques fonctionnent normalement", "category": ["incident"], "swiss": ["yes"], "org": "Axpo"},
-  {"n": 87, "title": "Hacking-Welle trifft Tausende Hotels: Das musst du jetzt wissen", "category": ["incident"], "swiss": ["yes"]},
+  {"n": 87, "title": "Hacking-Welle trifft Tausende Hotels: Das musst du jetzt wissen", "category": ["incident"], "swiss": ["yes"], "recap": false},
   {"n": 88, "title": "Le MPC met en accusation deux ressortissants russes soupçonnés d’appartenir au groupe de ransomware « 8Base »", "category": ["law"], "swiss": ["yes"]},
   {"n": 89, "title": "Gare à vous: une vague de piratage frappe des milliers d'hôtels", "category": ["incident"], "swiss": ["yes"]},
   {"n": 90, "title": "Achtung, Betrugsfalle: Auch Kronenhalle warnt ihre Gäste", "category": ["incident"], "swiss": ["yes"]},
@@ -99,12 +99,17 @@
   {"n": 96, "title": "Attacchi hacker contro aziende svizzere, due russi a processo a Bellinzona", "category": ["law"], "swiss": ["yes"]},
   {"n": 97, "title": "Des pirates russes rançonnaient des sociétés suisses en cryptomonnaie", "category": ["law", "other"], "swiss": ["yes"]},
   {"n": 98, "title": "Cyberangriffe auf Schweizer Firmen: Bund klagt zwei Hacker an", "category": ["law"], "swiss": ["yes"]},
-  {"n": 99, "title": "En bref: Omega, Axpo, Swica… nouvelle série noire sur le front cyber suisse", "category": ["incident"], "swiss": ["yes"], "org": "Omega"},
+  {"n": 99, "title": "En bref: Omega, Axpo, Swica… nouvelle série noire sur le front cyber suisse", "category": ["incident"], "swiss": ["yes"], "org": "Omega", "recap": true},
   {"n": 100, "title": "Londres accuse Moscou d'une cyberattaque sur le secteur énergétique", "category": ["incident"], "swiss": ["no", "unsure"]},
   {"n": 101, "title": "Stan Wawrinka, la force de la vulnérabilité", "category": ["offtopic"], "swiss": ["yes"]},
   {"n": 102, "title": "Anstieg wegen KI-Agenten – Erneuter Datendiebstahl bei Galaxus-Servicepartner", "category": ["incident"], "swiss": ["yes"]},
   {"n": 103, "title": "Datensicherheit 1985 – Vier Einsen genügten: Als Hacker die Schweiz knackten", "category": ["other"], "swiss": ["yes"]},
   {"n": 104, "title": "cyberattaque ia", "category": ["advisory", "other"], "swiss": ["yes", "unsure", "no"]},
-  {"n": 105, "title": "Zahl der Cybervorfälle hat sich innert Wochen mehr als verdoppelt", "category": ["other", "advisory"], "swiss": ["yes", "unsure"]}
+  {"n": 105, "title": "Zahl der Cybervorfälle hat sich innert Wochen mehr als verdoppelt", "category": ["other", "advisory"], "swiss": ["yes", "unsure"]},
+  {"n": 106, "title": "En bref: Nestlé, Bedag, Helsana, Manor… la Suisse face à une déferlante de cyberincidents", "category": ["other", "incident"], "swiss": ["yes"], "recap": true},
+  {"n": 107, "title": "Der Überblick: Diese Firmen wurden von Hackern angegriffen", "category": ["other", "incident"], "swiss": ["yes", "unsure", "no"], "recap": true},
+  {"n": 108, "title": "Die grosse Hacker-Übersicht für die Schweiz", "category": ["other"], "swiss": ["yes"], "recap": true},
+  {"n": 109, "title": "Cyberangriffe und Datenlecks – Datendiebstahl bei Uni Basel +++ Galaxus bestätigt Cyberangriff", "category": ["incident"], "swiss": ["yes"], "recap": true},
+  {"n": 110, "title": "Rolex, dernière victime en date de la vague de cyberattaques", "category": ["incident"], "swiss": ["yes"], "org": "Rolex", "recap": false}
  ]
 }
