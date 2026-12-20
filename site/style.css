@@ -780,3 +780,7 @@ details.day > summary h2 { display: flex; align-items: baseline; gap: 12px; }
 details.day > summary h2::after { content: "+"; color: var(--fg-dim); font-size: 16px; margin-left: auto; }
 details.day[open] > summary h2::after { content: "–"; }
 details.day .day-n { color: var(--fg-dim); font-size: 12px; font-family: var(--mono); font-weight: 400; }
+
+/* Edit mode (?edit): a small link to the correction form next to each article. */
+a.fix { margin-left: 8px; padding: 0 6px; border: 1px solid var(--border); border-radius: 4px; color: var(--fg-dim); text-decoration: none; font-size: 12px; }
+a.fix:hover, a.fix:focus-visible { color: var(--blue); border-color: var(--blue); }

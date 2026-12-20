@@ -125,6 +125,28 @@ function safeHref(url) {
   return /^https?:\/\//i.test(url || "") ? url : null;
 }
 
+// Edit mode, for the site owner on any device: "?edit" in the address turns it on (kept in this browser),
+// "?edit=off" turns it off. It adds a ✎ link to every article, opening the correction form on GitHub with the
+// article's link filled in. Harmless for anyone else: only the owner's corrections are applied.
+const EDIT = (() => {
+  try {
+    const q = new URLSearchParams(location.search);
+    if (q.has("edit")) {
+      if (q.get("edit") === "off") localStorage.removeItem("scw-edit");
+      else localStorage.setItem("scw-edit", "1");
+    }
+    return localStorage.getItem("scw-edit") === "1";
+  } catch { return false; }
+})();
+const FORM = "https://github.com/Bluewal/swiss-cyber-watch/issues/new?template=correction.yml&link=";
+function fixLink(url) {
+  if (!EDIT || !safeHref(url)) return null;
+  const a = el("a", { class: "fix", href: FORM + encodeURIComponent(url), rel: "noopener noreferrer", target: "_blank",
+    title: "Correct this article", "aria-label": "Correct this article", text: "✎" });
+  a.addEventListener("click", (e) => e.stopPropagation());  // inside an incident's summary: no toggle
+  return a;
+}
+
 function link(url, text) {
   const href = safeHref(url);
   return href ? el("a", { href, rel: "noopener noreferrer", text }) : el("span", { text });
@@ -915,13 +937,13 @@ function incidentLine(c, started) {
       el("span", { class: "dot", "aria-hidden": "true" }),
       // The fact only (first reported on an earlier day), not a claim that the new article brings news.
       el("span", { class: "t" }, fresh ? statusPill(st) : null, since ? el("span", { class: "upd", text: `since ${since}` }) : null, recapPill(c.latest), link(c.latest.link, c.latest.title)),
-      el("span", { class: "m" }, org ? el("strong", { class: "org", text: org }) : null, org ? " " : null, ...rest)));
+      el("span", { class: "m" }, org ? el("strong", { class: "org", text: org }) : null, org ? " " : null, ...rest, fixLink(c.latest.link))));
   if (fresh) glow(row, c.items[0].cluster);
   const ul = el("ul");
   for (const item of ordered) {
     // Opened, the story shows which of its articles came since the previous visit.
     ul.append(el("li", st && isNewItem(item) ? { class: "new-art", title: "since your previous visit" } : {}, recapPill(item), link(item.link, item.title), " ",
-      el("span", { class: "info", text: `· ${item.source_name} · ${ago(item.published)}` })));
+      el("span", { class: "info", text: `· ${item.source_name} · ${ago(item.published)}` }), fixLink(item.link)));
   }
   ul.append(el("li", { class: "share-li" }, shareButton(c)));
   row.append(ul);
@@ -1445,7 +1467,8 @@ function renderFeed(period) {
           el("span", { text: ago(item.published) }),
           c.newest !== item && c.newest.published > item.published ? el("span", { text: `updated ${ago(c.newest.published)}` }) : null,
           // Three outlets, then how many more, on one line; the opened story lists them all.
-          others.length ? el("span", { title: others.join(", "), text: `also: ${others.slice(0, 3).join(", ")}${others.length > 3 ? ` +${others.length - 3}` : ""}` }) : null)));
+          others.length ? el("span", { title: others.join(", "), text: `also: ${others.slice(0, 3).join(", ")}${others.length > 3 ? ` +${others.length - 3}` : ""}` }) : null,
+          fixLink(item.link))));
     if (fresh) glow(li, `feed:${c.items[0].cluster}`);
     feed.append(li);
   }
