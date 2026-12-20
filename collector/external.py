@@ -65,11 +65,11 @@ def ransomware_aggregates(payload, now: dt.datetime) -> dict:
     for w in range(12, -1, -1):
         start = (now - dt.timedelta(days=now.weekday(), weeks=w)).replace(hour=0, minute=0, second=0, microsecond=0)
         week = {"week": start.date().isoformat(), "count": between(start, start + dt.timedelta(days=7))}
-        # The groups behind the week's claims (the three most active, as counts): the page names the group
-        # behind an unusual stretch.
+        # The groups behind the week's claims, all of them, as counts (known for the last 30 days): the page
+        # says which group posted how many of an unusual stretch's claims.
         week_groups = Counter(c["group"] for c in claims30 if start <= parse_date(c["at"]) < start + dt.timedelta(days=7))
         if week_groups:
-            week["groups"] = dict(week_groups.most_common(3))
+            week["groups"] = dict(week_groups.most_common())
         weeks.append(week)
 
     return {
