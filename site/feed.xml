@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-20T13:29:31Z</updated>
+  <updated>2026-12-20T14:24:48Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:d58f2a6e2e5a2b2b</id>
+    <title>Le dark web sait presque tout des fonctionnaires valaisans</title>
+    <link rel="alternate" href="https://www.20min.ch/fr/story/cyberattaque-le-dark-web-sait-presque-tout-des-fonctionnaires-valaisans-103688727"/>
+    <published>2026-12-20T14:24:48Z</published>
+    <updated>2026-12-20T14:24:48Z</updated>
+    <category term="incident"/>
+    <summary>Incident · 20 minutes</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:83d3e1a878049c4d</id>
     <title>Cyberattack steals data on police and judges in Swiss region</title>
@@ -447,14 +456,5 @@
     <updated>2026-12-15T09:20:49Z</updated>
     <category term="incident"/>
     <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT, LFM · 4 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:13a35ed774e3f7cc</id>
-    <title>Brack will 1000 Fr. von Rentner – er nennt sich «Betrugsopfer»</title>
-    <link rel="alternate" href="https://www.20min.ch/story/online-bestellung-brack-will-1000-fr-von-rentner-er-nennt-sich-betrugsopfer-103685218"/>
-    <published>2026-12-14T07:32:27Z</published>
-    <updated>2026-12-14T13:27:20Z</updated>
-    <category term="other"/>
-    <summary>Other · 20 Minuten, SRF News · 2 articles</summary>
   </entry>
 </feed>

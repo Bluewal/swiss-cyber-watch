@@ -447,7 +447,7 @@
   },
   {
    "day": "2026-12-20",
-   "incident": 2,
+   "incident": 3,
    "other": 0
   }
  ],
@@ -684,11 +684,12 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-20T14:17:49Z",
+  "generated": "2026-12-20T14:47:49Z",
   "7": {
-   "stories": 56,
-   "incidents": 21,
+   "stories": 57,
+   "incidents": 22,
    "incident_started": {
+    "d58f2a6e2e5a2b2b": "2026-12-20T14:24:48Z",
     "83d3e1a878049c4d": "2026-12-20T13:29:31Z",
     "abee10c6c94d2bd8": "2026-12-20T08:41:50Z",
     "f4c7f9d3a0e89717": "2026-12-19T15:32:15Z",
@@ -714,6 +715,7 @@
    },
    "official": 3,
    "incident_stories": [
+    "d58f2a6e2e5a2b2b",
     "83d3e1a878049c4d",
     "abee10c6c94d2bd8",
     "f4c7f9d3a0e89717",
@@ -765,6 +767,13 @@
      "incidents": 1,
      "last": "ac773ae2a7afd92c",
      "newest": "2026-12-18T11:06:20Z"
+    },
+    {
+     "name": "Sion",
+     "stories": 2,
+     "incidents": 2,
+     "last": "d58f2a6e2e5a2b2b",
+     "newest": "2026-12-20T14:24:48Z"
     },
     {
      "name": "St. Gallen",
@@ -823,13 +832,6 @@
      "newest": "2026-12-16T12:02:34Z"
     },
     {
-     "name": "Sion",
-     "stories": 1,
-     "incidents": 1,
-     "last": "abee10c6c94d2bd8",
-     "newest": "2026-12-20T12:50:41Z"
-    },
-    {
      "name": "Vevey",
      "stories": 1,
      "incidents": 0,
@@ -846,9 +848,10 @@
    ]
   },
   "30": {
-   "stories": 78,
-   "incidents": 31,
+   "stories": 79,
+   "incidents": 32,
    "incident_started": {
+    "d58f2a6e2e5a2b2b": "2026-12-20T14:24:48Z",
     "83d3e1a878049c4d": "2026-12-20T13:29:31Z",
     "abee10c6c94d2bd8": "2026-12-20T08:41:50Z",
     "f4c7f9d3a0e89717": "2026-12-19T15:32:15Z",
@@ -883,6 +886,7 @@
    },
    "official": 9,
    "incident_stories": [
+    "d58f2a6e2e5a2b2b",
     "83d3e1a878049c4d",
     "abee10c6c94d2bd8",
     "f4c7f9d3a0e89717",
@@ -950,6 +954,13 @@
      "incidents": 1,
      "last": "ac773ae2a7afd92c",
      "newest": "2026-12-18T11:06:20Z"
+    },
+    {
+     "name": "Sion",
+     "stories": 2,
+     "incidents": 2,
+     "last": "d58f2a6e2e5a2b2b",
+     "newest": "2026-12-20T14:24:48Z"
     },
     {
      "name": "St. Gallen",
@@ -1029,13 +1040,6 @@
      "newest": "2026-12-16T12:02:34Z"
     },
     {
-     "name": "Sion",
-     "stories": 1,
-     "incidents": 1,
-     "last": "abee10c6c94d2bd8",
-     "newest": "2026-12-20T12:50:41Z"
-    },
-    {
      "name": "Winterthur",
      "stories": 1,
      "incidents": 1,
@@ -1045,9 +1049,10 @@
    ]
   },
   "90": {
-   "stories": 88,
-   "incidents": 32,
+   "stories": 89,
+   "incidents": 33,
    "incident_started": {
+    "d58f2a6e2e5a2b2b": "2026-12-20T14:24:48Z",
     "83d3e1a878049c4d": "2026-12-20T13:29:31Z",
     "abee10c6c94d2bd8": "2026-12-20T08:41:50Z",
     "f4c7f9d3a0e89717": "2026-12-19T15:32:15Z",
@@ -1083,6 +1088,7 @@
    },
    "official": 18,
    "incident_stories": [
+    "d58f2a6e2e5a2b2b",
     "83d3e1a878049c4d",
     "abee10c6c94d2bd8",
     "f4c7f9d3a0e89717",
@@ -1153,6 +1159,13 @@
      "newest": "2026-12-18T11:06:20Z"
     },
     {
+     "name": "Sion",
+     "stories": 2,
+     "incidents": 2,
+     "last": "d58f2a6e2e5a2b2b",
+     "newest": "2026-12-20T14:24:48Z"
+    },
+    {
      "name": "St. Gallen",
      "stories": 2,
      "incidents": 2,
@@ -1228,13 +1241,6 @@
      "incidents": 1,
      "last": "20a8bc8a94faab04",
      "newest": "2026-12-16T12:02:34Z"
-    },
-    {
-     "name": "Sion",
-     "stories": 1,
-     "incidents": 1,
-     "last": "abee10c6c94d2bd8",
-     "newest": "2026-12-20T12:50:41Z"
     },
     {
      "name": "Winterthur",
