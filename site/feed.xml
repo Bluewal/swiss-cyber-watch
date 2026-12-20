@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-20T03:23:20Z</updated>
+  <updated>2026-12-20T08:41:50Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:abee10c6c94d2bd8</id>
+    <title>Cyberattaque: données de fonctionnaires valaisans dérobées</title>
+    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/"/>
+    <published>2026-12-20T08:41:50Z</published>
+    <updated>2026-12-20T08:41:50Z</updated>
+    <category term="incident"/>
+    <summary>Incident · LFM</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:90cbc76e283f33e8</id>
     <title>Cyberattacken im Stundentakt – «Staat muss aktiver werden»</title>
@@ -447,14 +456,5 @@
     <updated>2026-12-14T13:27:20Z</updated>
     <category term="other"/>
     <summary>Other · 20 Minuten, SRF News · 2 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:87c5429624186df0</id>
-    <title>Schweizer Energieversorger gründen Energy Cyber Security Center</title>
-    <link rel="alternate" href="https://www.itmagazine.ch/artikel/88715/Schweizer_Energieversorger_gruenden_Energy_Cyber_Security_Center.html"/>
-    <published>2026-12-14T10:05:45Z</published>
-    <updated>2026-12-14T13:00:20Z</updated>
-    <category term="policy"/>
-    <summary>Policy · Swiss IT Magazine, Swisscybersecurity.net, Inside IT, Netzwoche · 4 articles</summary>
   </entry>
 </feed>
