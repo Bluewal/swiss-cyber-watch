@@ -398,6 +398,7 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .rw-alert b { color: var(--crit); }
 .rw-alert .g { color: var(--warn); font-weight: 700; font-family: var(--mono); }
 .rw-alert a { color: var(--blue); text-decoration: none; }
+.rw-alert a.g { color: var(--warn); }
 .rw-alert a:hover { text-decoration: underline; }
 /* The latest claims: one line each, no victim; the arrow opens the group's claims at the source. */
 .bars.claims li { display: flex; gap: 8px; align-items: baseline; padding: 4px 8px 6px; white-space: nowrap; background: var(--tint); }
