@@ -1,5 +1,5 @@
 {
-  "_comment": "Each source lists one or more candidate URLs; the first one that returns a valid feed wins (RSS, Atom or a Google News sitemap). 'also': more sections of the same outlet, read every time in addition to the first URL that works, with duplicates merged by link. 'verified' records whether the URL was confirmed by hand. 'scope': 'security' = every item is cyber-related, 'general' = items are kept only if they match the cyber keywords. 'local': true marks a Swiss IT trade outlet, or the Swiss sections of a news outlet (tio.ch Ticino and Svizzera) (general news outlets cover foreign events too); its incident and law-enforcement stories count as Swiss-related even when the title names no Swiss place. 'every' (minutes, a multiple of 30, default 30): how often the source is read; 120 for the outlets that often refuse automated readers, so they are asked no more than before. Curated: a source stays only if it brings Swiss cyber stories that others do not (see the 30-day column on the dashboard). 'format': a source with no feed, read from its web page by a reader of collector/pages.py (ofcs-cards: the OFCS alerts page).",
+  "_comment": "Each source lists one or more candidate URLs; the first one that returns a valid feed wins (RSS, Atom or a Google News sitemap). 'also': more sections of the same outlet, read every time in addition to the first URL that works, with duplicates merged by link. 'verified' records whether the URL was confirmed by hand. 'scope': 'security' = every item is cyber-related, 'general' = items are kept only if they match the cyber keywords. 'local': true marks a Swiss IT trade outlet, or the Swiss sections of a news outlet (tio.ch Ticino and Svizzera) (general news outlets cover foreign events too); its incident and law-enforcement stories count as Swiss-related even when the title names no Swiss place. 'every' (minutes, a multiple of 30, default 30): how often the source is read; 120 for the outlets that often refuse automated readers, so they are asked no more than before. Curated: a source stays only if it brings Swiss cyber stories that others do not (see the 30-day column on the dashboard). 'format': a source with no feed, read from its web page by a reader of collector/pages.py (ofcs-cards: the OFCS alerts page). 'pages': true marks the outlets whose article pages may be read for the AI model (robots.txt allows us, no TDM reservation, no noai, and no AI crawler refused: tools/rights_probe.py, 20.12.2026); an outlet that refuses AI crawlers is not read, by respect for its will, even where it does not bind us.",
   "feeds": [
     {
       "id": "admin-ch",
@@ -40,7 +40,8 @@
       "urls": [
         "https://partner-feeds.20min.ch/rss/20minutes",
         "https://www.20min.ch/fr/rss"
-      ]
+      ],
+      "pages": true
     },
     {
       "id": "blick-fr",
@@ -53,7 +54,8 @@
       "urls": [
         "https://www.blick.ch/fr/rss.xml",
         "https://www.blick.ch/fr/rss"
-      ]
+      ],
+      "pages": true
     },
     {
       "id": "ictjournal-articles",
@@ -66,7 +68,8 @@
       "local": true,
       "urls": [
         "https://www.ictjournal.ch/taxonomy/term/404/feed"
-      ]
+      ],
+      "pages": true
     },
     {
       "id": "ictjournal",
@@ -80,7 +83,8 @@
         "https://www.ictjournal.ch/taxonomy/term/31/feed",
         "https://www.ictjournal.ch/rss.xml"
       ],
-      "local": true
+      "local": true,
+      "pages": true
     },
     {
       "id": "lenouvelliste",
@@ -146,7 +150,8 @@
       "urls": [
         "https://www.watson.ch/fr/api/1.0/rss/index.xml",
         "https://www.watson.ch/fr/rss"
-      ]
+      ],
+      "pages": true
     },
     {
       "id": "20min-de",
@@ -163,7 +168,8 @@
       "also": [
         "https://partner-feeds.20min.ch/rss/20minuten/wirtschaft",
         "https://partner-feeds.20min.ch/rss/20minuten/digital"
-      ]
+      ],
+      "pages": true
     },
     {
       "id": "blick-de",
@@ -175,7 +181,8 @@
       "local": false,
       "urls": [
         "https://www.blick.ch/rss.xml"
-      ]
+      ],
+      "pages": true
     },
     {
       "id": "inside-it",
@@ -187,7 +194,8 @@
       "urls": [
         "https://www.inside-it.ch/rss.xml"
       ],
-      "local": true
+      "local": true,
+      "pages": true
     },
     {
       "id": "netzwoche",
@@ -200,7 +208,8 @@
       "urls": [
         "https://www.netzwoche.ch/taxonomy/term/31/feed"
       ],
-      "local": true
+      "local": true,
+      "pages": true
     },
     {
       "id": "nzz-tech",
@@ -240,7 +249,8 @@
       "urls": [
         "https://www.itmagazine.ch/rss/news.xml"
       ],
-      "local": true
+      "local": true,
+      "pages": true
     },
     {
       "id": "swisscybersecurity",
@@ -254,7 +264,8 @@
         "https://www.swisscybersecurity.net/rss.xml",
         "https://www.swisscybersecurity.net/news/rss"
       ],
-      "local": true
+      "local": true,
+      "pages": true
     },
     {
       "id": "tio-ticino",
@@ -269,7 +280,8 @@
       ],
       "also": [
         "https://media.tio.ch/files/domains/tio.ch/rss/rss_svizzera.xml"
-      ]
+      ],
+      "pages": true
     },
     {
       "id": "swissinfo",
