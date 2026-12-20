@@ -49,11 +49,12 @@ def main() -> int:
     ai.OFFTOPIC = ai.OFFTOPIC or os.environ.get("OFFTOPIC") == "true"
     ai.VICTIM = ai.VICTIM or os.environ.get("VICTIM") == "true"
     ai.SUPPLIER = ai.SUPPLIER or os.environ.get("SUPPLIER") == "true"
+    ai.SWISS_REPORTS = ai.SWISS_REPORTS or os.environ.get("SWISS_REPORTS") == "true"
     ai.HISTORY = ai.HISTORY or os.environ.get("HISTORY") == "true"
     repeats = int(os.environ.get("REPEATS") or 1)
     models = [m.strip() for m in (os.environ.get("MODELS") or ",".join(ai.UNIFIED_MODELS)).split(",") if m.strip()]
     md = [f"# Reference test: {len(lines)} headlines checked by hand"
-          f"{' (offtopic answer on)' if ai.OFFTOPIC else ''}{' (victim rule on)' if ai.VICTIM else ''}{' (history rule on)' if ai.HISTORY else ''}{' (supplier rule on)' if ai.SUPPLIER else ''}\n"]
+          f"{' (offtopic answer on)' if ai.OFFTOPIC else ''}{' (victim rule on)' if ai.VICTIM else ''}{' (history rule on)' if ai.HISTORY else ''}{' (supplier rule on)' if ai.SUPPLIER else ''}{' (Swiss reports rule on)' if ai.SWISS_REPORTS else ''}\n"]
     results = {}
     scores = {}
     for model, r in [(m, r) for m in models for r in range(repeats)]:

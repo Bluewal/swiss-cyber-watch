@@ -106,6 +106,17 @@ SUPPLIER = False
 SUPPLIER_TEXT = (" An organisation whose data (or its clients' or staff's data) was stolen through a supplier or service"
                  " provider that is not named counts as the one attacked: give it (data of a staff federation stolen at an"
                  " unnamed IT provider: the federation).")
+# SWISS_REPORTS = True widens "yes" for articles that are not incidents: a report, warning or advice about the
+# situation in Switzerland (BACS figures, a cantonal police warning) is Swiss even when the headline does not
+# say so (20.12.2026: 10 of 13 corrections still needed were such articles). Incidents keep the strict rule.
+# Off until the manual tests ask it on (ai-eval.yml, swiss) and show no false incident.
+SWISS_REPORTS = False
+SWISS_REPORTS_TEXT = (' For an article that is not an incident (a report, figures, a warning, advice, law or policy), "yes" also'
+                      ' when the headline or teaser shows it is about the situation in Switzerland: figures or a report of a'
+                      ' Swiss authority (BACS, OFCS, NCSC, fedpol, a cantonal police, the Federal Council), Swiss victims or'
+                      ' cases, or advice for people in Switzerland ("le BACS a reçu 82 signalements", "Kapo Zürich warnt").'
+                      ' An incident keeps the rule above.')
+SWISS_ANCHOR = '"auch Schweizer Firmen betroffen").'
 # HISTORY = True: an attack told as history is not an incident (SRF, 18.12.2026: "Datensicherheit 1985 – …
 # Als Hacker die Schweiz knackten" became an incident on the city of Biel). Off, the question is unchanged.
 HISTORY = True  # on since 18.12.2026: reference 89.7/103 over 3 runs, the 1985 story right each time
@@ -135,6 +146,9 @@ def unified_prompt(seat: bool | None = None, offtopic: bool | None = None, victi
         anchor = VICTIM_TEXT if VICTIM_TEXT in prompt else "the target is a person."
         prompt = prompt.replace(anchor, anchor + SUPPLIER_TEXT, 1)
         assert SUPPLIER_TEXT in prompt
+    if SWISS_REPORTS:
+        prompt = prompt.replace(SWISS_ANCHOR, SWISS_ANCHOR + SWISS_REPORTS_TEXT, 1)
+        assert SWISS_REPORTS_TEXT in prompt
     if OFFTOPIC if offtopic is None else offtopic:
         prompt = (prompt.replace("exactly one of incident, law, advisory, policy, other (definitions below)",
                                  "exactly one of incident, law, advisory, policy, other, offtopic (definitions below)")

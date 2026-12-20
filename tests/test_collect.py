@@ -1008,6 +1008,16 @@ class AITests(unittest.TestCase):
             collect.ai.SUPPLIER = False
         self.assertIn(collect.ai.VICTIM_TEXT + collect.ai.SUPPLIER_TEXT, on)
 
+    def test_swiss_reports_rule_off_by_default(self):
+        self.assertFalse(collect.ai.SWISS_REPORTS, "off until the manual tests show no false incident")
+        self.assertNotIn(collect.ai.SWISS_REPORTS_TEXT, collect.ai.unified_prompt())
+        collect.ai.SWISS_REPORTS = True
+        try:
+            on = collect.ai.unified_prompt()
+        finally:
+            collect.ai.SWISS_REPORTS = False
+        self.assertIn(collect.ai.SWISS_ANCHOR + collect.ai.SWISS_REPORTS_TEXT, on)
+
     def test_history_rule_off_leaves_the_question_unchanged(self):
         both_off = dict(offtopic=False, victim=False)
         self.assertEqual(collect.ai.unified_prompt(history=False, **both_off), collect.ai.UNIFIED_PROMPT)
