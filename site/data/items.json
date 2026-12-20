@@ -46,10 +46,12 @@
   "ai_target": "",
   "ai_same": "",
   "first_seen": "2026-12-20T09:47:49Z",
-  "cluster": "733993ada9c516b8",
+  "cluster": "abee10c6c94d2bd8",
   "places": [
    "Sion"
-  ]
+  ],
+  "same_as": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/",
+  "corrected": true
  },
  {
   "id": "abee10c6c94d2bd8",
