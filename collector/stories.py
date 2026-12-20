@@ -280,6 +280,22 @@ def apply_follow_ups(items: list[dict], ambiguous: frozenset = frozenset()) -> N
             if earlier in said[cid] or named or any(same_org(a, b) for a in keys for b in earlier_keys):
                 root[cid] = root.get(earlier, earlier)
                 break
+    # An article of another category whose headline names the whole organisation of one incident that started
+    # within CLUSTER_WINDOW_DAYS joins it (seen 19.12.2026: a company warning its clients of phishing after
+    # its attack, an advisory beside the incident). Only the AI model names organisations, for incidents only,
+    # and a named incident is not grouped by a single rare word: neither rule joined them. One incident only,
+    # never a roundup or a story corrected "separate".
+    near = dt.timedelta(days=CLUSTER_WINDOW_DAYS)
+    for cid, story in stories.items():
+        if (cid in root or any(i["category"] == "incident" or i.get("separate") for i in story)
+                or any(ROUNDUP_RE.search(i["title"]) for i in story)):
+            continue
+        words = frozenset().union(*(org_key(i["title"]) for i in story))
+        start = min(parse_iso(i["published"]) for i in story)
+        hits = {root.get(icid, icid) for istart, icid, keys, _ in incidents
+                if keys and abs(start - parse_iso(istart)) <= near and any(k <= words for k in keys)}
+        if len(hits) == 1:
+            root[cid] = hits.pop()
     for item in items:
         item["cluster"] = root.get(item["cluster"], item["cluster"])
 
