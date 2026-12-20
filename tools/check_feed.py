@@ -5,7 +5,6 @@ from a GitHub runner (where the collector runs), parses it with its parser, and 
 dashboard would keep: entries, dates, cyber-related titles (keyword filter), Swiss-related ones.
 Writes a Markdown report to $GITHUB_STEP_SUMMARY when set, and prints it.
 """
-import datetime as dt
 import json
 import os
 import sys
