@@ -284,7 +284,7 @@ def lead_item(group: list[dict]) -> dict:
 
 
 CATEGORY_LABEL = {"incident": "Incident", "law": "Law enforcement", "advisory": "Advisory",
-                  "policy": "Policy", "other": "Other"}
+                  "policy": "Policy", "other": "Context"}
 
 
 FEEDS = {  # file -> (title, subtitle, keep only stories whose lead item is in this category)

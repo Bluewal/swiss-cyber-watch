@@ -8,9 +8,9 @@ const C = { blue: "var(--blue)", crit: "var(--crit)", warn: "var(--warn)", line:
 
 const CATS = [
   ["all", "All"], ["incident", "Incidents"], ["law", "Law enforcement"],
-  ["advisory", "Threats & advisories"], ["policy", "Policy & government"], ["other", "Other"],
+  ["advisory", "Threats & advisories"], ["policy", "Policy & government"], ["other", "Context"],
 ];
-const TAG_LABEL = { incident: "Incident", law: "Law", advisory: "Advisory", policy: "Policy", other: "Other" };
+const TAG_LABEL = { incident: "Incident", law: "Law", advisory: "Advisory", policy: "Policy", other: "Context" };
 // Feed items per page: enough to scan the latest, short enough to reach the sources and footer.
 const PAGE = window.matchMedia("(max-width: 600px)").matches ? 10 : 20;
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
