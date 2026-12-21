@@ -2,6 +2,27 @@
  "year": 2026,
  "incidents": [
   {
+   "id": "087cb2720537d3c7",
+   "start": "2026-12-21T16:01:44Z",
+   "org": "TCS",
+   "place": "Vernier",
+   "canton": "GE",
+   "head_office": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "087cb2720537d3c7",
+     "published": "2026-12-21T16:01:44Z",
+     "source": "blick-de",
+     "source_name": "Blick",
+     "lang": "de",
+     "category": "incident",
+     "title": "Schon wieder Datenklau bei TCS-Camping-Dienstleister",
+     "link": "https://www.blick.ch/schweiz/tcs-camping-neuer-datenklau-betrifft-14000-kunden/3lm7n8c"
+    }
+   ]
+  },
+  {
    "id": "abee10c6c94d2bd8",
    "start": "2026-12-20T08:41:50Z",
    "org": "FMEP",
@@ -151,6 +172,16 @@
      "category": "advisory",
      "title": "Rolex alerte ses clients contre de possibles tentatives d'hameçonnage",
      "link": "https://www.blick.ch/fr/suisse/cyberattaque-une-fuite-de-donnees-frappe-rolex/x8cw1sf"
+    },
+    {
+     "id": "b5d9d0639ee78ee8",
+     "published": "2026-12-19T12:42:27Z",
+     "source": "letemps-cyber",
+     "source_name": "Le Temps (Cyber)",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Rolex, dernière victime d’une vague de vol de données sans précédent qui ravage la Suisse",
+     "link": "https://www.letemps.ch/cyber/cybersecurite/rolex-derniere-victime-d-une-vague-de-vol-de-donnees-sans-precedent-qui-ravage-la-suisse"
     },
     {
      "id": "5d04d48a14781286",
@@ -528,6 +559,16 @@
      "category": "incident",
      "title": "Aleno nimmt nach Hacker-Angriffen Stellung",
      "link": "https://www.blick.ch/schweiz/cyberangriffe-systembetreiberin-aleno-bezieht-stellung/4mtcz5t"
+    },
+    {
+     "id": "bfdb7f9fb24c8a7d",
+     "published": "2026-12-18T19:20:24Z",
+     "source": "20min-de",
+     "source_name": "20 Minuten",
+     "lang": "de",
+     "category": "incident",
+     "title": "Daten von Restaurantgästen erbeutet: Nun ist das Ausmass bekannt",
+     "link": "https://www.20min.ch/story/cyberangriff-auf-aleno-daten-von-restaurantgaesten-erbeutet-nun-ist-das-ausmass-bekannt-103687996"
     }
    ]
   },
