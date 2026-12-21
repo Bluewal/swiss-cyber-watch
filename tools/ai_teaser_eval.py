@@ -59,6 +59,13 @@ def main() -> int:
         ins = sum(x.get("category") == "incident" and x.get("swiss") == "yes" for x in a)
         rows.append((ins, f"| {ins}/{len(a)} | {e['source']} | {e['title']} | " + "; ".join(f"{x.get('category')}/{x.get('swiss')}/{x.get('org') or '-'}" for x in a) + " |"))
     md += [r for _, r in sorted(rows, key=lambda r: -r[0])]
+    # The seat, asked again three times for the incidents with an organisation and no place (TCS).
+    items = json.loads((ROOT / "site" / "data" / "items.json").read_text(encoding="utf-8"))
+    gaps = [i for i in items if i["swiss"] and i["category"] == "incident" and i.get("ai_target") and (not i["places"] or i["ai_target"] == "TCS")]
+    if gaps:
+        seats = [ai.ask_unified([dict(i) for i in gaps], account, token)[0] for _ in range(3)]
+        md.append("\n## Head office asked again\n")
+        md += [f"- {i['ai_target']}: " + "; ".join(str((r[n] or {}).get("seat")) for r in seats) for n, i in enumerate(gaps)]
     report = "\n".join(md) + "\n"
     print(report)
     Path(os.environ["REPORT_MD"]).write_text(report, encoding="utf-8")

@@ -127,6 +127,18 @@ class Registry:
                 if any(k <= words and not k <= self.ambiguous for k in self._keys(key))}
 
 
+def known_seats(items: list[dict], entities: dict | None, ambiguous: frozenset = frozenset()) -> None:
+    """The head office written by hand in entities.json ("seat"), for an incident on that organisation that the AI
+    model left with no place and no seat (it answers only when certain, and is asked once: TCS, 21.12.2026)."""
+    known = {k: v for k, v in (entities or {}).items() if isinstance(v, dict) and v.get("seat")}
+    registry = Registry(known, ambiguous)
+    for item in items:
+        if item["category"] == "incident" and item.get("ai_target") and not item.get("ai_place") and not item.get("ai_seat"):
+            key = registry.resolve(item["ai_target"])
+            if key:
+                item["ai_seat"] = known[key]["seat"]
+
+
 def build_events(items: list[dict], answers: dict[str, dict], registry: Registry) -> dict[str, dict]:
     """answers[id]: {"category", "format", "victims": [names attacked], "same": id of an earlier article on
     the same organisation or None}. Sets item["events"] (event ids) and item["cluster"]; returns the events
