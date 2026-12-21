@@ -1912,6 +1912,9 @@ async function applyUpdate() {
       .filter((c) => c.latest.category === "incident" && !before.has(c.items[0].cluster)).length;
     if (hiddenArrivals) document.title = `(${hiddenArrivals}) ${BASE_TITLE}`;
   }
+  // A page open on screen all day (a wall display) never reloads nor comes back to its tab: its visit is
+  // renewed here, at the quiet moment new data is shown, once it is over (resumeVisit).
+  if (!document.hidden) resumeVisit();
   renderStatus();
   renderSources();
   renderRansomware();
