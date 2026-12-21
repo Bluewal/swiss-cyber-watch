@@ -500,6 +500,11 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .calm .bars.claims li { animation: none; }
 @media (prefers-reduced-motion: reduce) { .bars.claims li, .glow.new-pill, li.glow .new-pill { animation: none; } .bars.claims a { transition: none; } }
 .new-pill.rw-new { margin-left: 10px; vertical-align: middle; font-size: 11px; background: color-mix(in srgb, var(--warn) 12%, transparent); }
+/* A claim of the last 24 hours: the map's ping, in the claims' colour, before its age. */
+.ping-inline.warn { background: var(--warn); }
+.ping-inline.warn::after { border-color: var(--warn); }
+.bars.claims .ping-inline { margin: 0 2px 0 0; align-self: center; flex: none; }
+.bars.claims li.new .d { color: var(--fg-strong); }
 @media (max-width: 520px) { .split { grid-template-columns: 1fr; } }
 .bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 /* Ranked lists: the name and count on a faint row, the share as a thin bar along its foot. */
