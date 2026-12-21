@@ -263,8 +263,10 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
    transitions), and one ring spreads from the radar's centre, as a new scan. Live updates stay still. */
 .map .map-grid-old { position: absolute; inset: 0; pointer-events: none; animation: grid-out .5s ease-out both; }
 @keyframes grid-out { to { opacity: 0; } }
-.map .scan { fill: none; stroke: var(--blue); stroke-width: 1.5; transform-box: view-box; transform-origin: 50% 50%; animation: scan .9s ease-out both; }
-@keyframes scan { from { transform: scale(.05); opacity: .7; } to { transform: scale(1.25); opacity: 0; } }
+.map .scan { fill: none; stroke: var(--blue); stroke-width: 2.5; transform-box: view-box; transform-origin: 50% 50%; animation: scan .9s ease-out both; }
+/* The ring stays inside the map (r = 377 map units: half its height at scale .53), fading before any edge
+   could cut it into arcs. */
+@keyframes scan { from { transform: scale(.04); opacity: .8; } to { transform: scale(.53); opacity: 0; } }
 /* Three layers, one over the other: the grid, the places and their names, the pings. */
 .map .map-grid { position: absolute; inset: 0; }
 /* Drawn without a sweep: the grid fades in once (app.js adds .grid-in). Never by default: the default would
@@ -520,10 +522,9 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .calm .map .map-grid.grid-in, .calm .chart rect.bar, .calm .bars li i { animation: none; }
 /* A period picked by the reader: bars rise from a third of their height and the map points fade in, briefly. */
 .calm.switch .chart rect.bar { animation: shift .45s cubic-bezier(.2, .8, .2, 1) both; }
-.calm.switch .map .city-g { transform-box: fill-box; transform-origin: center; animation: pointin .3s ease-out both; }
 @keyframes shift { from { transform: scaleY(.3); opacity: .35; } }
 @keyframes pointin { from { transform: scale(.6); } }  /* by scale: a place's opacity is held at full */
-@media (prefers-reduced-motion: reduce) { .calm.switch .chart rect.bar, .calm.switch .map .city-g, .map .scan, .map .map-grid-old { animation: none; } .map .map-grid-old { display: none; } }
+@media (prefers-reduced-motion: reduce) { .calm.switch .chart rect.bar, .map .scan, .map .map-grid-old { animation: none; } .map .map-grid-old { display: none; } }
 .feed li:first-child { border-top: 0; }
 .feed .title a { color: var(--fg-strong); }
 .feed .title a:hover { color: var(--blue); }
