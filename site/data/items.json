@@ -996,7 +996,7 @@
   "category": "incident",
   "swiss": true,
   "ai_seat": "",
-  "ai_seat_q": 1,
+  "ai_seat_q": 2,
   "ai_category": "incident",
   "ai_model": "deepseek-v4.1-flash-1214",
   "ai_rev": "2026-12-18",
@@ -1219,7 +1219,7 @@
   "category": "incident",
   "swiss": true,
   "ai_seat": "",
-  "ai_seat_q": 1,
+  "ai_seat_q": 2,
   "ai_category": "incident",
   "ai_swiss": "yes",
   "ai_place": "",
@@ -3070,7 +3070,7 @@
   "ai_group": "",
   "ai_target": "Fischerei- und Jagdverwaltung",
   "ai_seat": "",
-  "ai_seat_q": 1,
+  "ai_seat_q": 2,
   "ai2": "2026-12-20"
  },
  {
