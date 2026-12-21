@@ -1754,12 +1754,14 @@ function renderBrief() {
         el("div", { class: "k-top" }, Array.isArray(label)
           ? el("span", { class: "k-lbl" }, el("span", { class: "k-wide", text: label[0] }), label[1])
           : el("span", { class: "k-lbl", text: label }), el("span", { class: "k-win" })),
-        el("b", { class: "num" }), el("div", { class: "spark" }), el("div", { class: "k-meta" }));
+        el("b", { class: "num" }, el("span", { class: "v" })), el("div", { class: "spark" }), el("div", { class: "k-meta" }));
       t.addEventListener("click", (e) => { e.preventDefault(); goTo(go, source); });
     }
     // Ransomware and web attacks keep their own history: their period is complete whatever the collection start.
     t.querySelector(".k-win").textContent = typeof full === "string" ? full : full ? `${state.days}d` : win;
-    countUp(t.querySelector(".num"), value);
+    // The figure in its own span: counting up rewrites its text, and took with it the "+N new" beside it
+    // (21.12.2026: never seen on the ransomware tile, except with reduced motion, where nothing counts).
+    countUp(t.querySelector(".num .v"), value);
     // A period picked by the reader: the bars of a tile whose figures changed ease in, as the charts do
     // (style.css, .switch .spark.moved); a tile the period does not change (ransomware, 7 to 30 days) stays.
     const spark = t.querySelector(".spark"), sig = `${value}|${bars.outerHTML.length}|${bars.querySelectorAll("rect").length}`;
@@ -1814,7 +1816,7 @@ function renderBrief() {
     // share dashed, so a reader sees at once whether the period was quiet.
     const t = tile("k-web", "", "web attacks", 0, shareBars(shares, typical, odd),
       `typical rank · ${n ? `${n} unusual ${n > 1 ? "days" : "day"}` : "no unusual day"}`, "h-radar", null, true);
-    const num = t.querySelector(".num");
+    const num = t.querySelector(".num .v");
     num.dataset.v = ""; num.textContent = rank ? ordinal(rank) : "100+";
     tiles.push(t);
   }
