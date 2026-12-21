@@ -51,6 +51,8 @@ from outputs import (  # noqa: F401  re-exported: collect.X keeps working for th
     SITE, lead_item, FEEDS, build_atom,
 )
 
+from register import RegisterError, check_register, load_register, update_register, write_register
+
 # Collection schedule: the clock (tools/cron-worker) starts a run every SLOT_MIN minutes. A source is read
 # on every run unless sources.json gives it a longer "every" (a multiple of SLOT_MIN): outlets that refuse
 # automated readers too often are asked less often. Ransomware.live and Cloudflare Radar change
@@ -594,6 +596,16 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
         meta["ai"] = ai_status
     consistency = (check_periods(stats["periods"]) + check_stories(items, place_words(places_cfg))
                    + check_week(summary.get("week")))
+    # The register keeps every incident for good (collector/register.py). A problem there never stops the
+    # collection: its files stay as they were and healthchecks.io says why.
+    try:
+        stored = load_register(data_dir)
+        register = update_register(stored, items, registry, places_cfg, load_json(COLLECTOR / "communes.json", {}),
+                                   corrections, offtopic)
+        write_register(data_dir, register)
+        consistency += check_register(register, items, stored)
+    except RegisterError as e:
+        consistency.append(f"register: {e}")
     if consistency:
         meta["consistency"] = consistency
         print("[ERR] figures: " + "; ".join(consistency), file=sys.stderr)
