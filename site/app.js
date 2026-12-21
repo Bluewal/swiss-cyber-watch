@@ -527,6 +527,7 @@ let sweepTimers = [];
 // The grid is drawn once per page and kept: a period switch only redraws the places and relights the grid
 // (21.12.2026: replaying the sweep on a switch made the places vanish and pop back).
 let GRID = null;
+let MAP_SCAN = false;  // set by a period switch (bind): the next map drawing sends one scan ring
 function runSweep(box, turn, reveal = false) {
   sweepTimers.forEach(clearTimeout);
   // First time: the grid is revealed under the needle by one rotating mask (style.css, .reveal), not 1,300
@@ -602,11 +603,24 @@ function renderMap(period) {
     }) };
   }
   const gridLayer = GRID.layer, grid = GRID.cells;
+  // A period switch: a copy of the grid as it was, faded out over the new glow (style.css, .map-grid-old).
+  const oldGlow = MAP_SCAN && !REDUCED && mapSwept && !firstGrid ? gridLayer.cloneNode(true) : null;
+  if (oldGlow) {
+    oldGlow.setAttribute("class", "map-grid-old");
+    oldGlow.addEventListener("animationend", () => oldGlow.remove());
+  }
   for (const d of grid) if (d.c.classList.contains("lit")) { d.c.classList.remove("lit"); d.c.style.removeProperty("--lit"); }
   // The sonar pings, over the map in a layer of their own (style.css, .map-fx).
   const fx = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "map-fx", "aria-hidden": "true" });
   // The radar sweep's centre (below) and the time its needle takes for one turn.
   const SX = W / 2, SY = H / 2, TURN = 1300;
+  // A period switch: one ring from the centre, as a new scan (style.css, .scan); removed when done.
+  if (MAP_SCAN && !REDUCED && mapSwept) {
+    const ring = svg("circle", { cx: SX, cy: SY, r: Math.hypot(W, H) / 2, class: "scan" });
+    ring.addEventListener("animationend", () => ring.remove());
+    fx.append(ring);
+  }
+  MAP_SCAN = false;
   // Once per visit, never on a period switch.
   const sweep = !mapSwept && !REDUCED && "IntersectionObserver" in window;
   if (!sweep && firstGrid) gridLayer.classList.add("grid-in");
@@ -749,7 +763,7 @@ function renderMap(period) {
     list.append(el("li", { class: row.incidents ? "inc" : "" }, btn));
   }
   if (!ranked.length) list.append(el("li", {}, el("span", { text: "No place named yet" })));
-  box.replaceChildren(gridLayer, root, fx, card);
+  box.replaceChildren(...[gridLayer, oldGlow, root, fx, card].filter(Boolean));
   box.onkeydown = (e) => { if (e.key === "Escape") hideCard(); };
   box.onclick = (e) => { if (!e.target.closest(".city-g")) hideCard(); };
 }
@@ -1766,13 +1780,14 @@ function goTo(id, source) {
 function bind() {
   document.querySelectorAll(".periods button").forEach((b) =>
     b.addEventListener("click", () => {
+      if (Number(b.dataset.days) !== state.days) MAP_SCAN = true;
       state.days = Number(b.dataset.days); state.shown = PAGE;
       // A period picked by the reader: the charts and the map ease into the new period (style.css, .switch).
       // Live updates stay still (body.calm only).
-      document.body.classList.remove("switch");
-      render();
-      void document.body.offsetWidth;  // restart the transition on a quick second click
+      // .switch before drawing: the charts and places drawn anew animate, and the grid's glow (kept, not
+      // redrawn) eases from the old period to the new one (style.css).
       document.body.classList.add("switch");
+      render();
       clearTimeout(switchTimer);
       switchTimer = setTimeout(() => document.body.classList.remove("switch"), 700);
     }));
