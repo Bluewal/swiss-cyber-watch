@@ -1,5 +1,25 @@
 [
  {
+  "id": "1e08208d159e78a3",
+  "title": "Face aux cyberattaques, la BCE conseille de garder un peu d'argent liquide chez soi",
+  "link": "https://www.rts.ch/info/economie/2026/article/cybersecurite-la-bce-conseille-de-garder-de-l-argent-liquide-29455926.html?rts_source=rss_t",
+  "source": "rts-tech",
+  "source_name": "RTS",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-21T16:02:29Z",
+  "category": "advisory",
+  "swiss": false,
+  "ai_category": "advisory",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "no",
+  "ai_place": "",
+  "first_seen": "2026-12-21T16:17:52Z",
+  "places": [],
+  "cluster": "8c2854c847806bd8"
+ },
+ {
   "id": "2df4979bb1efaf83",
   "title": "Cyberangriffe und Datenlecks – Galaxus: Hacker erbeuten weniger Kundendaten als angenommen",
   "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-galaxus-hacker-erbeuten-weniger-kundendaten-als-angenommen",
