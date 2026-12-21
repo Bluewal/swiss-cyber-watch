@@ -26,6 +26,26 @@
   ]
  },
  {
+  "id": "fda2024acd2e0f5e",
+  "title": "Le PFPDT et privatim actualisent le guide relatif à la protection des données lors des élections et votations et abordent l'IA et les deepfakes",
+  "link": "https://www.admin.ch/fr/newnsb/3oLj6tiON-Eh",
+  "source": "admin-ch",
+  "source_name": "Swiss Federal Administration",
+  "kind": "official",
+  "lang": "fr",
+  "published": "2026-12-21T00:00:00Z",
+  "category": "policy",
+  "swiss": true,
+  "ai_category": "policy",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-21T10:17:49Z",
+  "places": [],
+  "cluster": "fda2024acd2e0f5e"
+ },
+ {
   "id": "86deb553e5a23fd5",
   "title": "Votre réservation de ski pourrait servir à vous arnaquer sur WhatsApp",
   "link": "https://www.blick.ch/fr/suisse/ski-votre-reservation-pourrait-servir-a-vous-arnaquer-sur-whatsapp/wh842nw",

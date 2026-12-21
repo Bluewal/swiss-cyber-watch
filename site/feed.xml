@@ -17,6 +17,15 @@
     <summary>Incident · LFM, Blick Romandie, 20 minutes · 3 articles</summary>
   </entry>
   <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:fda2024acd2e0f5e</id>
+    <title>Le PFPDT et privatim actualisent le guide relatif à la protection des données lors des élections et votations et abordent l'IA et les deepfakes</title>
+    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/3oLj6tiON-Eh"/>
+    <published>2026-12-21T00:00:00Z</published>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <category term="policy"/>
+    <summary>Policy · Swiss Federal Administration</summary>
+  </entry>
+  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:86deb553e5a23fd5</id>
     <title>Votre réservation de ski pourrait servir à vous arnaquer sur WhatsApp</title>
     <link rel="alternate" href="https://www.blick.ch/fr/suisse/ski-votre-reservation-pourrait-servir-a-vous-arnaquer-sur-whatsapp/wh842nw"/>
@@ -447,14 +456,5 @@
     <updated>2026-12-15T10:26:25Z</updated>
     <category term="advisory"/>
     <summary>Advisory · ICTjournal (news)</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:e049037578a11bf8</id>
-    <title>Swica à son tour victime d'une cyberattaque</title>
-    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/swica-a-son-tour-victime-dune-cyberattaque/"/>
-    <published>2026-12-14T14:50:46Z</published>
-    <updated>2026-12-15T09:20:49Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT, LFM · 4 articles</summary>
   </entry>
 </feed>
