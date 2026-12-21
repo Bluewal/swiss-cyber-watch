@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-21T14:57:02Z</updated>
+  <updated>2026-12-21T16:01:44Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:087cb2720537d3c7</id>
+    <title>Schon wieder Datenklau bei TCS-Camping-Dienstleister</title>
+    <link rel="alternate" href="https://www.blick.ch/schweiz/tcs-camping-neuer-datenklau-betrifft-14000-kunden/3lm7n8c"/>
+    <published>2026-12-21T16:01:44Z</published>
+    <updated>2026-12-21T16:01:44Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Blick</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:2709bbc9814dc983</id>
     <title>Galaxus: fuite de données moins importante qu'initialement estimée</title>
@@ -50,7 +59,7 @@
     <published>2026-12-19T11:38:33Z</published>
     <updated>2026-12-21T10:20:02Z</updated>
     <category term="incident"/>
-    <summary>Incident · RTS, LFM, Blick Romandie, 20 minutes · 4 articles</summary>
+    <summary>Incident · RTS, LFM, Le Temps (Cyber), Blick Romandie, 20 minutes · 5 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:fda2024acd2e0f5e</id>
@@ -107,6 +116,15 @@
     <summary>Incident · Blick</summary>
   </entry>
   <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:1b40abcdce9832c5</id>
+    <title>Une vaste cyberattaque vise les restaurants de toute la Suisse</title>
+    <link rel="alternate" href="https://www.blick.ch/fr/suisse/police-une-cyberattaque-vise-les-restaurants-de-toute-la-suisse/sm3666c"/>
+    <published>2026-12-17T08:53:47Z</published>
+    <updated>2026-12-18T19:20:24Z</updated>
+    <category term="incident"/>
+    <summary>Incident · 20 Minuten, Blick, Inside IT, tio.ch, LFM, Blick Romandie · 8 articles</summary>
+  </entry>
+  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:1e657bd7a23353be</id>
     <title>L'université de Bâle victime d'une cyberattaque</title>
     <link rel="alternate" href="https://www.blick.ch/fr/suisse/universite-de-bale-54000-enregistrements-derobes/1jcmdlk"/>
@@ -123,15 +141,6 @@
     <updated>2026-12-18T18:42:23Z</updated>
     <category term="policy"/>
     <summary>Policy · 20 minutes</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:1b40abcdce9832c5</id>
-    <title>Une vaste cyberattaque vise les restaurants de toute la Suisse</title>
-    <link rel="alternate" href="https://www.blick.ch/fr/suisse/police-une-cyberattaque-vise-les-restaurants-de-toute-la-suisse/sm3666c"/>
-    <published>2026-12-17T08:53:47Z</published>
-    <updated>2026-12-18T18:36:16Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Blick, Inside IT, tio.ch, LFM, Blick Romandie, 20 Minuten · 7 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:6f4fce817f17fab4</id>
@@ -447,14 +456,5 @@
     <updated>2026-12-16T00:00:00Z</updated>
     <category term="advisory"/>
     <summary>Advisory · Swiss Federal Administration</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:eef7ac5e27b895bf</id>
-    <title>Le piratage de Nestlé prend une nouvelle dimension avec les premières actions en justice aux Etats-Unis</title>
-    <link rel="alternate" href="https://www.letemps.ch/cyber/cybersecurite/le-piratage-de-nestle-prend-une-nouvelle-dimension-avec-les-premieres-actions-en-justice-aux-etats-unis"/>
-    <published>2026-12-07T19:21:33Z</published>
-    <updated>2026-12-15T19:57:00Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Le Temps (Cyber), The Local Switzerland, Swisscybersecurity.net, Netzwoche, RTS, 20 Minuten · 8 articles</summary>
   </entry>
 </feed>

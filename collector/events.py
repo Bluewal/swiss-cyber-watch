@@ -49,6 +49,19 @@ def is_recap(title: str, registry: "Registry") -> bool:
     return bool(ROUNDUP_RE.search(title)) and len(registry.named_in(title)) >= 2
 
 
+# Words that announce another attack on an organisation already hit ("Schon wieder Datenklau bei TCS-Camping-
+# Dienstleister"). Never applied alone, a follow-up can use them too: the weekly check lists such articles joined
+# to an earlier incident, and a "separate" correction splits them.
+AGAIN_RE = re.compile(r"\berneut|\bschon wieder|\bzum (?:zweiten|dritten) mal|\b(?:zweite|dritte)\w* .{0,25}(?:angriff|attacke|hack|daten)"
+                      r"|\bneue\w* .{0,20}(?:angriff|attacke)|\b(?:de|a) nouveau|\bnouve(?:l|lle|au) .{0,20}(?:attaque|cyber|piratage|vol|fuite)"
+                      r"|\b(?:deuxieme|seconde?|troisieme) .{0,20}(?:attaque|cyber|piratage|vol|fuite)|\bdi nuovo"
+                      r"|\b(?:nuovo|nuova|secondo|seconda) .{0,20}(?:attacco|ciber)|\b(?:second|another|new) (?:cyber|attack|hack|data|breach)|\bhit again")
+
+
+def announces_another(title: str) -> bool:
+    return bool(AGAIN_RE.search(fold(title)))
+
+
 def title_format(title: str) -> str:
     if TICKER_RE.search(title):
         return "ticker"
@@ -114,6 +127,18 @@ class Registry:
                 if any(k <= words and not k <= self.ambiguous for k in self._keys(key))}
 
 
+def known_seats(items: list[dict], entities: dict | None, ambiguous: frozenset = frozenset()) -> None:
+    """The head office written by hand in entities.json ("seat"), for an incident on that organisation that the AI
+    model left with no place and no seat (it answers only when certain, and is asked once: TCS, 21.12.2026)."""
+    known = {k: v for k, v in (entities or {}).items() if isinstance(v, dict) and v.get("seat")}
+    registry = Registry(known, ambiguous)
+    for item in items:
+        if item["category"] == "incident" and item.get("ai_target") and not item.get("ai_place") and not item.get("ai_seat"):
+            key = registry.resolve(item["ai_target"])
+            if key:
+                item["ai_seat"] = known[key]["seat"]
+
+
 def build_events(items: list[dict], answers: dict[str, dict], registry: Registry) -> dict[str, dict]:
     """answers[id]: {"category", "format", "victims": [names attacked], "same": id of an earlier article on
     the same organisation or None}. Sets item["events"] (event ids) and item["cluster"]; returns the events
@@ -169,7 +194,10 @@ def build_events(items: list[dict], answers: dict[str, dict], registry: Registry
         item["events"] = []
         for ent in sorted(entity_of.get(item["id"], ())):
             eid = current.get(ent)
-            if eid is None or parse_iso(item["published"]) - parse_iso(events[eid]["last"]) > window:
+            # "separate" by hand: another attack on the same organisation within the window (TCS Camping, October and
+            # December 2026) starts an incident of its own; the later articles follow the latest one.
+            if (eid is None or item.get("separate")
+                    or parse_iso(item["published"]) - parse_iso(events[eid]["last"]) > window):
                 eid = item["id"]
                 events[eid] = {"entity": ent, "start": item["published"], "items": []}
                 current[ent] = eid
