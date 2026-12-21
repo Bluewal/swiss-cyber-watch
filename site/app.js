@@ -501,9 +501,11 @@ function mapDots() {
 // font: the labels' size in map units (15 on a wide map, more on a phone, so a name stays about 11 px on
 // screen); boxes and offsets scale with it. A larger font leaves room for fewer names: the most recent first.
 function placeLabels(entries, W, H, font = 15) {
-  const f = font / 15, CHAR = 9.1 * f, placed = [];
+  // A margin from the map's sides: on a phone the map runs to the screen's edges, and a name ending on
+  // them was cut (21.12.2026: "usanne"). Widths a little generous for the same reason (the outline).
+  const f = font / 15, CHAR = 9.4 * f, M = 8 * f, placed = [];
   const points = entries.map((e) => ({ x0: e.cx - e.size - 2, y0: e.cy - e.size - 2, x1: e.cx + e.size + 2, y1: e.cy + e.size + 2 }));
-  const free = (b) => b.x0 >= 0 && b.y0 >= 0 && b.x1 <= W && b.y1 <= H
+  const free = (b) => b.x0 >= M && b.y0 >= 0 && b.x1 <= W - M && b.y1 <= H
     && ![...points, ...placed].some((o) => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0);
   // Recent places first (by the day of their latest incident), then the busiest: on a full map, yesterday's
   // incident keeps its name rather than a place with more, older ones.
