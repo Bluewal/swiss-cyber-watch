@@ -183,7 +183,9 @@ def item_id(link: str) -> str:
     return hashlib.sha1(link.encode("utf-8")).hexdigest()[:16]
 
 
-def collect_feed(source: dict, rules: Rules, now: dt.datetime, fetcher=fetch) -> tuple[list[dict], dict]:
+def collect_feed(source: dict, rules: Rules, now: dt.datetime, fetcher=fetch, refused: list | None = None) -> tuple[list[dict], dict]:
+    """The source's articles about cyber, and its status. refused: receives the articles whose headline has no cyber
+    word, for the triage by the AI model (triage_refused)."""
     health = {"id": source["id"], "name": source["name"], "kind": source["kind"],
               "lang": source.get("lang"), "verified": source.get("verified", False), "ok": False, "url": None,
               "entries": 0, "kept": 0, "error": None}
@@ -227,7 +229,8 @@ def collect_feed(source: dict, rules: Rules, now: dt.datetime, fetcher=fetch) ->
         link = safe_link(entry["link"])
         if not title or not link:
             continue
-        if source["scope"] != "security" and not rules.is_cyber(title):
+        cyber = source["scope"] == "security" or rules.is_cyber(title)
+        if not cyber and refused is None:
             continue
         published = parse_date(entry["date"]) or now
         if published > now + dt.timedelta(days=1):
@@ -239,7 +242,7 @@ def collect_feed(source: dict, rules: Rules, now: dt.datetime, fetcher=fetch) ->
         # stories count as Swiss-related even when the title names only the company.
         swiss = (source["kind"] == "official" or rules.is_swiss(title)
                  or (source.get("local", False) and category in ("incident", "law") and not rules.is_foreign(title)))
-        items.append({
+        (items if cyber else refused).append({
             "id": item_id(link),
             "title": title,
             "link": link,
@@ -252,9 +255,47 @@ def collect_feed(source: dict, rules: Rules, now: dt.datetime, fetcher=fetch) ->
             "swiss": swiss,
         })
         if entry.get("summary"):  # the outlet's teaser: read by the AI model in this run, never stored
-            items[-1]["teaser"] = entry["summary"]
+            (items if cyber else refused)[-1]["teaser"] = entry["summary"]
     health["kept"] = len(items)
     return items, health
+
+
+TRIAGE_WINDOW = dt.timedelta(days=3)  # older articles still listed by a feed are not read
+
+
+def triage_refused(refused: list[dict], known_ids: set, now: dt.datetime, name_in, known, path: str | None,
+                   poster=None) -> tuple[list[dict], dict | None]:
+    """The articles whose headline has no cyber word, read once each by the AI model (ai.triage); those about cyber get
+    the usual question, and only a Swiss incident comes in, marked "via": "ai" (the word filter is not applied to it
+    again). path (TRIAGE_STATE): the memory between two runs, the ids read and the articles let in, kept outside the
+    repository (it changes at every run); let in again if a run was lost before its commit. No path: no triage."""
+    if not path:
+        return [], None
+    state = load_json(Path(path), {})
+    state = state if isinstance(state, dict) else {}
+    seen = {k: v for k, v in (state.get("seen") or {}).items() if parse_iso(v) >= now - 2 * TRIAGE_WINDOW}
+    kept = [i for i in state.get("kept") or [] if parse_iso(i["published"]) >= now - 2 * TRIAGE_WINDOW]
+    todo = {i["id"]: i for i in refused if i["id"] not in seen and i["id"] not in known_ids
+            and parse_iso(i["published"]) >= now - TRIAGE_WINDOW}
+    batch = sorted(todo.values(), key=lambda i: i["published"], reverse=True)[:ai.TRIAGE_MAX]
+    read, picked, error = ai.triage(batch, poster)
+    status = {"waiting": len(todo) - len(read), "read": len(read), "picked": len(picked), "kept": 0, "error": error}
+    if picked:
+        answered = ai.unified(picked, name_in, poster, known=known)
+        status["error"] = error = error or answered["error"]
+    for item in read:
+        if item in picked and not item.get("ai_category"):
+            continue  # no answer: read again at the next run
+        seen[item["id"]] = iso(now)
+    for item in picked:
+        item.pop("teaser", None)  # never stored
+        if item.get("ai_category") == "incident" and item.get("ai_swiss") == "yes":
+            kept.append({**item, "via": "ai"})
+            status["kept"] += 1
+        elif item.get("ai_category"):
+            print(f"[info] triage, not published ({item['ai_category']}, Swiss: {item.get('ai_swiss')}): {item['title']}", file=sys.stderr)
+    write_json(Path(path), {"seen": seen, "kept": kept})
+    return [dict(i) for i in kept if i["id"] not in known_ids], status
 
 
 def set_labels(item: dict, source: dict, rules: "Rules") -> None:
@@ -331,7 +372,8 @@ def gateway_health(status: dict, previous: dict | None, now: dt.datetime, probe=
     tiny call (ai.probe) when it is older than GATEWAY_CHECK or was not ok."""
     if status.get("error") == "not configured":
         return {"ok": None, "error": "not configured", "checked": iso(now)}
-    errors = [e for e in (status.get("error"), (status.get("second") or {}).get("error"))
+    errors = [e for e in (status.get("error"), (status.get("second") or {}).get("error"),
+                          (status.get("triage") or {}).get("error"))
               if e and e != "not configured" and str(e).startswith("HTTP")]
     if errors:
         return {"ok": False, "error": errors[0], "checked": iso(now)}
@@ -421,12 +463,13 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
         return status
 
     new_items, health = [], []
+    refused: list[dict] = []  # headlines with no cyber word, for the triage by the AI model
     for source in ([] if offline else sources["feeds"]):
         kept = skip(source["id"], source.get("every", SLOT_MIN))
         if kept:
             health.append(kept)
             continue
-        items, status = collect_feed(source, rules, now, fetcher)
+        items, status = collect_feed(source, rules, now, fetcher, refused)
         new_items.extend(items)
         health.append(read(status))
         print(f"[{'ok ' if status['ok'] else 'ERR'}] {source['id']}: {status['kept']}/{status['entries']} kept"
@@ -463,7 +506,7 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
         source = known.get(item.get("source"))
         if not source:
             continue
-        if source["scope"] != "security" and not rules.is_cyber(item["title"]):
+        if source["scope"] != "security" and item.get("via") != "ai" and not rules.is_cyber(item["title"]):
             continue
         existing.append(item)
     existing = drop_duplicates(sorted(existing, key=lambda i: (i.get("first_seen") or i["published"], i["id"])))
@@ -499,6 +542,16 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
         print(f"[{'ok ' if ai_status['ok'] is not False else 'ERR'}] ai {ai_status['model']}: "
               f"{ai_status['labelled']} labelled" + (f" - {ai_status['error']}" if ai_status["error"] else "")
               + (f" (handover: {ai_status['handover']})" if ai_status.get("handover") else ""), file=sys.stderr)
+        # Then the headlines with no cyber word (triage_refused): last, so that they never use up the calls of the others.
+        known_ids = {i["id"] for i in existing + new_items} | set(offtopic)
+        found, triaged = triage_refused(refused, known_ids, now, in_title, known_incidents(existing, now),
+                                        os.environ.get("TRIAGE_STATE"))
+        if triaged:
+            ai_status["triage"] = triaged
+            print(f"[{'ok ' if not triaged['error'] else 'ERR'}] ai triage: {triaged['read']} read, {triaged['picked']} about cyber, "
+                  f"{triaged['kept']} let in, {triaged['waiting']} waiting" + (f" - {triaged['error']}" if triaged["error"] else ""), file=sys.stderr)
+            pool = {i["id"] for i in drop_duplicates(existing + new_items + found)}
+            new_items += [i for i in found if i["id"] in pool and i["source"] in known]
     # The teasers of this run, kept for the second question (ai.second) below, never stored.
     teasers = {item["id"]: item["teaser"] for item in new_items if item.get("teaser")}
     for item in new_items:
@@ -539,12 +592,14 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
         # once a day (GATEWAY_CHECK), so that a blocked gateway is reported even on a day without news.
         if ai_status:
             ai_status["gateway"] = gateway_health(ai_status, (previous_meta.get("ai") or {}).get("gateway"), now)
+    entities = load_json(COLLECTOR / "entities.json", {}).get("entities")
+    events.known_seats(items, entities)
     extra_places = ai_places(items, places_cfg, patterns, load_json(COLLECTOR / "communes.json", {}))
     places_cfg = {**places_cfg, "places": places_cfg.get("places", []) + extra_places}
     patterns = place_patterns(places_cfg)
     # Stories: a Swiss incident is one organisation attacked, within FOLLOW_UP_DAYS (collector/events.py, the
     # registry of organisations and the aliases confirmed by hand in entities.json); every other article as before.
-    registry = events.group(items, place_words(places_cfg), load_json(COLLECTOR / "entities.json", {}).get("entities"))
+    registry = events.group(items, place_words(places_cfg), entities)
     for link in registry.pending:
         print(f"[info] same organisation? {link['name']!r} / {link['same_as']!r} (AI answer not applied: "
               "confirm in collector/entities.json)", file=sys.stderr)

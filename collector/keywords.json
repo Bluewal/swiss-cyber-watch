@@ -92,7 +92,22 @@
     "violazione dei dati",
     "fall\\w* (?:informatic|di sicurezza)",
     "software malevol",
-    "virus informatic"
+    "virus informatic",
+    "datenklau",
+    "datenraub",
+    "datendieb",
+    "(?:daten|datensatze) .{0,45}(?:gestohlen|erbeutet|entwendet|abgeflossen)",
+    "\\blosegeld",
+    "computersystem\\w* .{0,30}(?:lahm|angriff)",
+    "\\bvols? (?:\\w+ )?(?:massif )?de donnees",
+    "donnees .{0,45}(?:volees|derobees|piratees|dans la nature)",
+    "attaques? informatiques?",
+    "systemes? informatiques? .{0,30}(?:paralys|bloque)",
+    "attaques? .{0,20}agents? (?:d')?ia\\b",
+    "dati .{0,45}(?:rubati|trafugati|sottratti)",
+    "rubat\\w* .{0,20}\\bdati\\b",
+    "stolen data",
+    "data theft"
   ],
   "_comment_cyber_exclude": "Words that contain a cyber term but are not about security (product names, sales). They are removed from a title before the cyber test, so 'Cyberangriff auf Tesla' still counts. Each case is in tests/titles.json.",
   "cyber_exclude": [
