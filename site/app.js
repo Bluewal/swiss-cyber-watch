@@ -34,30 +34,37 @@ let RENDERED = false;
 function settle() { document.body.classList.add("calm"); }
 let switchTimer = null;
 /* "New since your last visit". The browser keeps one record, the time of the visit before this one, and
-   nothing else; it is never sent anywhere. A visit ends after 30 minutes away, so a reload keeps the marks.
+   nothing else; it is never sent anywhere. A visit ends after 30 minutes away, so a reload keeps the marks;
+   it also ends an hour after it began, so a page kept open and used all day does not keep marking what came
+   since the morning (21.12.2026: "since your visit at 14:01" still shown at 16:51, after many reloads).
    The about page has a button that turns it off and forgets the record. */
-const VISIT_KEY = "scw-visit", VISIT_OFF_KEY = "scw-new-off", VISIT_GAP_MS = 30 * 60e3;
+const VISIT_KEY = "scw-visit", VISIT_OFF_KEY = "scw-new-off", VISIT_GAP_MS = 30 * 60e3, VISIT_MAX_MS = 60 * 60e3;
 const VISIT = (() => {
-  const out = { prev: null, off: false, touched: 0, started: false };
+  const out = { prev: null, off: false, touched: 0, start: 0, started: false };
   try {
     out.off = localStorage.getItem(VISIT_OFF_KEY) === "1";
     if (out.off) { localStorage.removeItem(VISIT_KEY); return out; }
     const now = Date.now(), rec = JSON.parse(localStorage.getItem(VISIT_KEY) || "null");
-    // First visit: nothing is new. A visit started more than 30 minutes after the last activity: what came
-    // after that activity is new. Otherwise the same visit goes on, with the same mark.
-    out.started = !!(rec && rec.last && now - rec.last > VISIT_GAP_MS);  // this load opens a new visit
+    // First visit: nothing is new. A visit started more than 30 minutes after the last activity, or more
+    // than an hour after the previous one began (a record without its start is from before this rule:
+    // treated as over): what came after that last activity is new. Otherwise the same visit goes on, with
+    // the same mark.
+    out.started = !!(rec && rec.last && (now - rec.last > VISIT_GAP_MS || !rec.start || now - rec.start > VISIT_MAX_MS));
     if (rec && rec.last) out.prev = out.started ? rec.last : rec.prev || null;
-    localStorage.setItem(VISIT_KEY, JSON.stringify({ prev: out.prev, last: now }));
+    out.start = out.started || !rec || !rec.start ? now : rec.start;
+    localStorage.setItem(VISIT_KEY, JSON.stringify({ prev: out.prev, last: now, start: out.start }));
     out.touched = now;
   } catch (e) { /* storage blocked: no marks */ }
   return out;
 })();
-// Back on a page left open (a tab, or the app on the home screen) after more than 30 minutes away: a new
-// visit starts, as if the page had been reloaded. What came while the reader was away is new; what they
-// had already seen loses its mark. Returns true when the marks changed.
+// Back on a page left open (a tab, or the app on the home screen) after more than 30 minutes away, or an
+// hour after the visit began: a new visit starts, as if the page had been reloaded. What came while the
+// reader was away is new; what they had already seen loses its mark. Returns true when the marks changed.
 function resumeVisit() {
-  if (VISIT.off || !VISIT.touched || Date.now() - VISIT.touched <= VISIT_GAP_MS) return false;
+  const now = Date.now();
+  if (VISIT.off || !VISIT.touched || (now - VISIT.touched <= VISIT_GAP_MS && now - VISIT.start <= VISIT_MAX_MS)) return false;
   VISIT.prev = VISIT.touched;
+  VISIT.start = now;
   VISIT.started = true;
   VISIT.touched = 0;  // so touchVisit writes the new visit at once
   touchVisit();
@@ -67,7 +74,7 @@ function resumeVisit() {
 function touchVisit() {
   if (VISIT.off || Date.now() - VISIT.touched < 60e3) return;
   VISIT.touched = Date.now();
-  try { localStorage.setItem(VISIT_KEY, JSON.stringify({ prev: VISIT.prev, last: VISIT.touched })); } catch (e) { /* blocked */ }
+  try { localStorage.setItem(VISIT_KEY, JSON.stringify({ prev: VISIT.prev, last: VISIT.touched, start: VISIT.start })); } catch (e) { /* blocked */ }
 }
 const isNewItem = (i) => VISIT.prev !== null && Date.parse(i.first_seen || i.published) > VISIT.prev;
 // A story is "new" when its first article came after the previous visit, "updated" (+n) when it was known
@@ -1905,6 +1912,9 @@ async function applyUpdate() {
       .filter((c) => c.latest.category === "incident" && !before.has(c.items[0].cluster)).length;
     if (hiddenArrivals) document.title = `(${hiddenArrivals}) ${BASE_TITLE}`;
   }
+  // A page open on screen all day (a wall display) never reloads nor comes back to its tab: its visit is
+  // renewed here, at the quiet moment new data is shown, once it is over (resumeVisit).
+  if (!document.hidden) resumeVisit();
   renderStatus();
   renderSources();
   renderRansomware();
