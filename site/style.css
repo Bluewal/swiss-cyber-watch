@@ -817,3 +817,6 @@ details.day .day-n { color: var(--fg-dim); font-size: 12px; font-family: var(--m
 /* Under the incident log: a missing incident can be reported (about.html#corrections). */
 .missed { display: inline-block; margin-top: 8px; font-size: 12px; color: var(--blue); text-decoration: none; }
 .missed:hover, .missed:focus-visible { text-decoration: underline; }
+/* No pill to show (nothing new since the last visit, no recent OFCS alert): the status line alone, centred
+   beside the name, without the empty row's gap below it. */
+.id-acts:not(:has(> .pill:not([hidden]))) { display: none; }
