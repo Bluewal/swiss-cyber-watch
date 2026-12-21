@@ -499,11 +499,12 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .glow.new-pill, li.glow .new-pill { animation: pop .45s cubic-bezier(.2, .8, .2, 1) .3s both; }
 .calm .bars.claims li { animation: none; }
 @media (prefers-reduced-motion: reduce) { .bars.claims li, .glow.new-pill, li.glow .new-pill { animation: none; } .bars.claims a { transition: none; } }
-.new-pill.rw-new { margin-left: 10px; vertical-align: middle; font-size: 12px; padding: 2px 8px; background: color-mix(in srgb, var(--warn) 14%, transparent); }
-/* "+2 · 24 h": a time, not a word in capitals. */
-.new-pill.rw-new, .bars.claims .new-pill { text-transform: none; letter-spacing: .02em; }
-/* A claim of the last 24 hours stands out: an amber edge and a warmer ground. */
-.bars.claims li.new { background: color-mix(in srgb, var(--warn) 12%, var(--tint)); box-shadow: inset 2px 0 0 var(--warn); }
+.new-pill.rw-new { margin-left: 10px; vertical-align: middle; font-size: 11px; background: color-mix(in srgb, var(--warn) 12%, transparent); }
+/* A claim of the last 24 hours: the map's ping, in the claims' colour, before its age. */
+.ping-inline.warn { background: var(--warn); }
+.ping-inline.warn::after { border-color: var(--warn); }
+.bars.claims .ping-inline { margin: 0 2px 0 0; align-self: center; flex: none; }
+.bars.claims li.new .d { color: var(--fg-strong); }
 @media (max-width: 520px) { .split { grid-template-columns: 1fr; } }
 .bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 /* Ranked lists: the name and count on a faint row, the share as a thin bar along its foot. */

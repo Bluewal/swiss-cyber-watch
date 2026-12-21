@@ -1470,17 +1470,16 @@ function renderRansomware() {
   // victims' names. None here: the site names no victim of a claim. Before the first collection that keeps
   // them, the sectors as before.
   const claims = (rw.latest_claims || []).slice(0, 5);
-  const fresh = newClaims(rw);
-  $("rw-right-head").textContent = !claims.length ? "sectors · 90d"
-    : fresh ? `latest claims · ${fresh >= 8 ? "8+" : fresh} in the last 24 h · not confirmed` : "latest claims · not confirmed";
+  $("rw-right-head").textContent = claims.length ? "latest claims · not confirmed" : "sectors · 90d";
   if (!claims.length) fill("rw-sectors", rw.top_sectors_90d || []);
   else {
     $("rw-sectors").classList.add("claims");
     $("rw-sectors").replaceChildren(...claims.map((c, k) => {
       const isNew = freshClaim(c);
+      // New: the map's ping and the time since it was posted ("3 h ago"), instead of its date.
       const li = el("li", { class: isNew ? "new" : "", title: isNew ? "posted in the last 24 hours" : null },
-        isNew ? el("span", { class: "new-pill", text: "24 h" }) : null,
-        el("span", { class: "d", text: shortDate(c.at) }),
+        isNew ? el("span", { class: "ping-inline warn", "aria-hidden": "true" }) : null,
+        el("span", { class: "d", text: isNew ? ago(c.at) : shortDate(c.at) }),
         el("span", { class: "g", text: c.group }),
         el("span", { class: "s", text: c.sector || "sector not given" }),
         el("a", { href: `https://www.ransomware.live/group/${encodeURIComponent(c.group)}`, rel: "noopener noreferrer",
@@ -1796,7 +1795,7 @@ function renderBrief() {
     const fresh = newClaims(rwData);
     const num = rwTile.querySelector(".num");
     num.querySelector(".rw-new")?.remove();
-    if (fresh) num.append(el("span", { class: "new-pill rw-new", title: "claims posted in the last 24 hours", text: `+${fresh >= 8 ? "8+" : fresh} · 24 h` }));
+    if (fresh) num.append(el("span", { class: "new-pill rw-new", title: "claims posted in the last 24 hours", text: fresh >= 8 ? "8+ new" : `+${fresh} new` }));
     tiles.push(rwTile);
   }
   // Web attacks (Cloudflare Radar): Switzerland's median rank among targeted countries over the period, and
