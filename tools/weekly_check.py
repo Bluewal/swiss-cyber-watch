@@ -210,6 +210,13 @@ def main() -> int:
               [f"- {p}" for p in pending] + ["- Yes: add the name to the entity in collector/entities.json (once, for all"
                                              " articles). No: nothing to do, the two stay apart."])
 
+    # 4c. Another attack on an organisation already hit? Within 90 days it joins the first incident.
+    again = [i for i in recent if i["swiss"] and i["category"] == "incident" and not i.get("corrected")
+             and i["cluster"] != i["id"] and events.announces_another(i["title"])]
+    r.section("A new attack on the same organisation?", [f"{len(again)} articles to judge"] if again else [],
+              [f"- [{i['title']}]({i['link']}) ({i.get('source_name')}, organisation: {i.get('ai_target') or '?'})" for i in again]
+              + ['- Another attack: "separate": true in corrections.json on its first article. A follow-up: nothing to do.'])
+
     # 5. Stories: big non-incident stories (unrelated articles chained by a shared word).
     problems, details = [], []
     for story in stories.values():
