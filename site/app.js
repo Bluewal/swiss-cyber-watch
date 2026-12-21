@@ -524,6 +524,15 @@ function runSweep(box, turn, reveal = false) {
   box.classList.toggle("reveal", reveal);
   box.classList.toggle("masked", reveal && MASK_TURNS);
   box.style.setProperty("--turn", `${turn}ms`);
+  // The afterglow: a bright copy of the grid, seen only in a band just behind the needle, so the dots light
+  // up as it passes and fade back, as on a radar screen. One more mask, gone after the turn (style.css).
+  box.querySelectorAll(".map-glow").forEach((n) => n.remove());
+  const base = box.querySelector(".map-grid");
+  if (reveal && MASK_TURNS && base) {
+    const glow = base.cloneNode(true);
+    glow.setAttribute("class", "map-glow");
+    base.after(glow);
+  }
   box.classList.remove("sweep-wait", "settling");
   box.classList.add("sweeping");
   // The ending: as the needle completes its turn, the heat around the places warms up (style.css,
@@ -531,6 +540,7 @@ function runSweep(box, turn, reveal = false) {
   sweepTimers = [setTimeout(() => box.classList.add("settling"), turn * 0.85),
     setTimeout(() => {
       box.classList.remove("sweeping", "settling", "reveal", "masked");
+      box.querySelectorAll(".map-glow").forEach((n) => n.remove());
       box.querySelectorAll(".sweep, .blip").forEach((n) => n.remove());
     }, turn + 1000)];
 }
