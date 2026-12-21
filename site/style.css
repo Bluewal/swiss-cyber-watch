@@ -180,12 +180,14 @@ a.svc:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .svc.now { position: relative; }
 .run-gauge { position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px; border-radius: 1px; overflow: hidden; pointer-events: none;
   background: color-mix(in srgb, var(--blue) 12%, transparent); }
-.run-gauge i { display: block; height: 100%; width: var(--now, 0%); border-radius: inherit;
+/* Filled with transform, never width: a width animated for half an hour laid the whole page out about
+   30 times a second (a quarter of the main thread, idle, measured 21.12.2026: laggy on Windows). */
+.run-gauge i { display: block; height: 100%; width: 100%; transform: scaleX(var(--now, 0)); transform-origin: left; border-radius: inherit;
   background: linear-gradient(90deg, color-mix(in srgb, var(--blue) 35%, transparent), var(--blue));
   box-shadow: 0 0 6px color-mix(in srgb, var(--blue) 70%, transparent);
   animation: run-fill linear both; }
-@keyframes run-fill { from { width: var(--from, 0%); } to { width: 100%; } }
-.run-gauge.due i { width: 100%; animation: run-due 1.8s ease-in-out infinite; }
+@keyframes run-fill { from { transform: scaleX(var(--from, 0)); } to { transform: scaleX(1); } }
+.run-gauge.due i { transform: none; animation: run-due 1.8s ease-in-out infinite; }
 @keyframes run-due { 50% { opacity: .4; } }
 @media (prefers-reduced-motion: reduce) { .run-gauge i { animation: none; } .run-gauge.due i { animation: none; } }
 /* Key-figure bars rise one after another when drawn (not on live updates: body.calm). */
@@ -261,6 +263,9 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .map .city.inc { fill: var(--crit); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--crit) 80%, transparent)); }
 .map .ring { fill: none; stroke: var(--crit); stroke-width: 1.2; opacity: .7; }
 /* Sonar ping: only places with a story in the last 24 hours. */
+/* In a layer of their own over the map (app.js, .map-fx): a ring animated in the map's own drawing repainted
+   its 1,300 dots and glows every frame. */
+.map .map-fx { position: absolute; inset: 0; pointer-events: none; will-change: transform; }
 .map .ping { fill: none; stroke: var(--blue); stroke-width: 1.4; opacity: 0; transform-box: fill-box; transform-origin: center; animation: sonar 3.5s ease-out infinite; }
 .map .ping.inc { stroke: var(--crit); }
 @keyframes sonar { 0% { opacity: .9; transform: scale(.8); } 70%, 100% { opacity: 0; transform: scale(3.2); } }
@@ -286,7 +291,10 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 /* The radar sweep (app.js, renderMap): the grid waits, unseen, until the map comes into view; then a needle
    turns once around the middle of the country, a fading trail behind it, and each dot appears as it passes
    (its delay is its angle). One rotating group: composited, nothing else moves. */
-.map.sweep-wait .px { animation-play-state: paused; }
+/* Waiting for the sweep: hidden without an animation on hold, and none left once the grid is drawn
+   (.grid-done): 1,300 animations kept alive slowed every scroll and hover (21.12.2026, Windows). */
+.map.sweep-wait .px { animation: none; opacity: 0; }
+.map.grid-done .px { animation: none; }
 .map .sweep { display: none; pointer-events: none; }
 .map.sweeping .sweep { display: inline; transform-box: view-box; transform-origin: 320px 200px; animation: radar var(--turn, 1.3s) linear both; }
 .map .sweep-trail { fill: var(--blue); opacity: .07; }
