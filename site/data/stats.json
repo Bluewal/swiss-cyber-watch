@@ -452,8 +452,8 @@
   }
  ],
  "ransomware": {
-  "last30": 49,
-  "ytd": 145,
+  "last30": 50,
+  "ytd": 146,
   "year": 2026,
   "top_group_30d": {
    "name": "ven0m",
@@ -541,9 +541,9 @@
    },
    {
     "week": "2026-12-21",
-    "count": 1,
+    "count": 2,
     "groups": {
-     "2027 Dataleaks": 1
+     "2027 Dataleaks": 2
     }
    }
   ],
@@ -580,7 +580,7 @@
    "2026-12-16": 2,
    "2026-12-17": 1,
    "2026-12-19": 8,
-   "2026-12-21": 1
+   "2026-12-21": 2
   },
   "top_groups_90d": [
    {
@@ -597,7 +597,7 @@
    },
    {
     "name": "2027 Dataleaks",
-    "count": 3
+    "count": 4
    },
    {
     "name": "bravox",
@@ -630,19 +630,24 @@
     "count": 7
    },
    {
+    "name": "Healthcare",
+    "count": 6
+   },
+   {
     "name": "Professional Services",
     "count": 5
    },
    {
     "name": "Energy & Utilities",
     "count": 5
-   },
-   {
-    "name": "Healthcare",
-    "count": 5
    }
   ],
   "latest_claims": [
+   {
+    "at": "2026-12-21T18:55:21Z",
+    "group": "2027 Dataleaks",
+    "sector": "Healthcare"
+   },
    {
     "at": "2026-12-21T17:57:07Z",
     "group": "2027 Dataleaks",
@@ -677,18 +682,13 @@
     "at": "2026-12-19T20:36:27Z",
     "group": "ven0m",
     "sector": "Hospitality"
-   },
-   {
-    "at": "2026-12-19T15:13:53Z",
-    "group": "ven0m",
-    "sector": ""
    }
   ],
   "attribution": "https://ransomware.live/"
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-21T19:47:48Z",
+  "generated": "2026-12-21T20:17:51Z",
   "7": {
    "stories": 53,
    "incidents": 18,
