@@ -684,7 +684,7 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-21T10:17:49Z",
+  "generated": "2026-12-21T10:47:50Z",
   "7": {
    "stories": 56,
    "incidents": 19,
@@ -749,7 +749,7 @@
      "stories": 3,
      "incidents": 2,
      "last": "b713db85dd5836ef",
-     "newest": "2026-12-21T09:45:59Z",
+     "newest": "2026-12-21T10:20:02Z",
      "started": "2026-12-19T11:38:33Z"
     },
     {
@@ -956,7 +956,7 @@
      "stories": 4,
      "incidents": 3,
      "last": "b713db85dd5836ef",
-     "newest": "2026-12-21T09:45:59Z",
+     "newest": "2026-12-21T10:20:02Z",
      "started": "2026-12-19T11:38:33Z"
     },
     {
@@ -1181,7 +1181,7 @@
      "stories": 4,
      "incidents": 3,
      "last": "b713db85dd5836ef",
-     "newest": "2026-12-21T09:45:59Z",
+     "newest": "2026-12-21T10:20:02Z",
      "started": "2026-12-19T11:38:33Z"
     },
     {
