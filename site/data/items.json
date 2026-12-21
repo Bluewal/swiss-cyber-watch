@@ -1,5 +1,31 @@
 [
  {
+  "id": "5d04d48a14781286",
+  "title": "Rolex victime d'une cyberattaque",
+  "link": "https://www.lfm.ch/actualite/suisse/rolex-victime-dune-cyberattaque/",
+  "source": "lfm",
+  "source_name": "LFM",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-21T09:45:59Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Genève",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Rolex",
+  "ai_same": "b713db85dd5836ef",
+  "first_seen": "2026-12-21T09:47:49Z",
+  "cluster": "b713db85dd5836ef",
+  "places": [
+   "Geneva"
+  ]
+ },
+ {
   "id": "86deb553e5a23fd5",
   "title": "Votre réservation de ski pourrait servir à vous arnaquer sur WhatsApp",
   "link": "https://www.blick.ch/fr/suisse/ski-votre-reservation-pourrait-servir-a-vous-arnaquer-sur-whatsapp/wh842nw",
