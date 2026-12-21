@@ -827,6 +827,89 @@ def fake_model(category="other", fail_from=None, swiss="no", orgs=None):
     return poster
 
 
+class TriageTests(unittest.TestCase):
+    """The headlines with no cyber word, read by the AI model (collect.triage_refused)."""
+    ENV = {"CLOUDFLARE_ACCOUNT_ID": "acc", "CF_AIG_TOKEN": "tok"}
+    FEED = """<rss><channel>
+      <item><title>Neuer Angriff trifft Musterfirma</title><link>https://www.inside-it.ch/a</link><pubDate>{d}</pubDate><description>Hacker, sagt die Musterfirma</description></item>
+      <item><title>Angriff in Australien</title><link>https://www.inside-it.ch/b</link><pubDate>{d}</pubDate><description>Hacker</description></item>
+      <item><title>Wetter bleibt schön</title><link>https://www.inside-it.ch/c</link><pubDate>{d}</pubDate></item>
+      <item><title>Alter Angriff</title><link>https://www.inside-it.ch/d</link><pubDate>{old}</pubDate></item>
+    </channel></rss>"""
+
+    def fetcher(self, url):
+        if "inside-it" in url:
+            day = lambda n: (NOW - collect.dt.timedelta(days=n)).strftime("%a, %d %b %Y %H:%M:%S +0000")
+            return self.FEED.format(d=day(1), old=day(5)).encode()
+        raise collect.FeedError("offline")
+
+    def model(self, broken=()):
+        def poster(url, token, payload):
+            system, user = payload["messages"][0]["content"], payload["messages"][1]["content"]
+            kind = "triage" if system == collect.ai.TRIAGE_PROMPT else "question"
+            poster.calls.append((kind, user))
+            if kind in broken:
+                raise collect.ai.AIError("HTTP 429")
+            lines = [l for l in user.splitlines() if l[:1].isdigit()]
+            if kind == "triage":
+                items = [{"i": n} for n, l in enumerate(lines) if "Angriff" in l]
+            else:
+                items = [{"i": n, "category": "incident", "swiss": "no" if "Australien" in l else "yes", "place": None,
+                          "org": "Musterfirma" if "Musterfirma" in l else None} for n, l in enumerate(lines)]
+            return {"choices": [{"message": {"content": json.dumps({"items": items})}}]}
+        poster.calls = []
+        return poster
+
+    def collect(self, out, model, state=True, data="data"):
+        env = {**self.ENV, **({"TRIAGE_STATE": str(out / "mem" / "state.json")} if state else {})}
+        with mock.patch.dict(os.environ, env), mock.patch.object(collect.ai, "post", model):
+            self.assertEqual(collect.run(NOW, self.fetcher, out / data), 0)
+        read = lambda name: json.loads((out / data / name).read_text())
+        return [i["title"] for i in read("items.json")], read("meta.json")["ai"], read("items.json")
+
+    def test_a_swiss_incident_comes_in_and_is_read_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out, model = Path(tmp), self.model()
+            titles, status, items = self.collect(out, model)
+            self.assertEqual(titles, ["Neuer Angriff trifft Musterfirma"], "neither the foreign one nor the weather")
+            self.assertEqual({k: status["triage"][k] for k in ("read", "picked", "kept", "waiting")},
+                             {"read": 3, "picked": 2, "kept": 1, "waiting": 0}, "the article of 5 days ago is not read")
+            self.assertNotIn("teaser", items[0])
+            self.assertEqual((items[0]["via"], items[0]["swiss"], items[0]["category"]), ("ai", True, "incident"))
+            self.assertNotIn("Hacker, sagt", (out / "mem" / "state.json").read_text(), "no teaser in the memory either")
+            # The next run: still there although its headline has no cyber word, and nothing is read again.
+            first = len([c for c in model.calls if c[0] == "triage"])
+            titles, status, _ = self.collect(out, model)
+            self.assertEqual((titles, status["triage"]["read"]), (["Neuer Angriff trifft Musterfirma"], 0))
+            self.assertEqual(len([c for c in model.calls if c[0] == "triage"]), first)
+            # A run lost before its commit (the data as they were): the article comes in again, not asked again.
+            titles, _, _ = self.collect(out, model, data="lost")
+            self.assertEqual(titles, ["Neuer Angriff trifft Musterfirma"])
+
+    def test_model_down_nothing_lost(self):
+        for broken in (("triage",), ("question",)):
+            with self.subTest(broken=broken), tempfile.TemporaryDirectory() as tmp:
+                out = Path(tmp)
+                titles, status, _ = self.collect(out, self.model(broken))
+                self.assertEqual(titles, [])
+                self.assertIn("HTTP 429", status["triage"]["error"])
+                titles, _, _ = self.collect(out, self.model())
+                self.assertEqual(titles, ["Neuer Angriff trifft Musterfirma"], "asked again once the model is back")
+
+    def test_no_memory_no_triage(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            model = self.model()
+            titles, status, _ = self.collect(Path(tmp), model, state=False)
+            self.assertEqual((titles, model.calls), ([], []))
+            self.assertNotIn("triage", status)
+
+    def test_odd_answer_is_an_error(self):
+        with mock.patch.dict(os.environ, self.ENV):
+            for text in ("sorry", '{"items": "x"}', "", "{broken}"):
+                read, picked, error = collect.ai.triage([{"title": "t"}], lambda *a: {"choices": [{"message": {"content": text}}]})
+                self.assertEqual((read, picked, error), ([], [], "unusable answer"), text)
+
+
 class AITests(unittest.TestCase):
     ENV = {"CLOUDFLARE_ACCOUNT_ID": "acc", "CF_AIG_TOKEN": "tok"}
 
@@ -864,6 +947,8 @@ class AITests(unittest.TestCase):
                          {(collect.ai.UNIFIED_MODELS[0].rsplit("/", 1)[-1], collect.ai.QUESTION_REV)},
                          "each answer records the model and the question revision that gave it")
         with mock.patch.dict(os.environ, self.ENV):
+            # The incident with an organisation and no place is asked again once, for its seat; then never.
+            self.assertEqual(collect.ai.unified(items, collect.in_title, model)["labelled"], 1, "the seat, once more")
             self.assertEqual(collect.ai.unified(items, collect.in_title, model)["labelled"], 0, "asked once")
 
     def test_canton_given_as_organisation_is_dropped(self):
@@ -946,6 +1031,16 @@ class AITests(unittest.TestCase):
             collect.ai.unified([early], collect.in_title, model)
             collect.ai.unified([early], collect.in_title, model)
         self.assertEqual((early["ai_seat"], len(model.calls)), ("Zürich", 1), "asked once more, with the organisation")
+
+    def test_seat_gets_one_second_chance(self):
+        base = {"title": "Schon wieder Datenklau bei TCS", "published": "2026-12-21T16:00:00Z", "ai_category": "incident",
+                "ai_target": "TCS", "ai_place": "", "ai_seat": "", "ai_seat_q": 1, "swiss": True}
+        placed, foreign = {**base, "places": ["Geneva"]}, {**base, "swiss": False}
+        model = self.seat_model(None)
+        with mock.patch.dict(os.environ, self.ENV), mock.patch.object(collect.ai, "SEAT", True):
+            for _ in range(3):
+                collect.ai.unified([base, placed, foreign], collect.in_title, model)
+        self.assertEqual((len(model.calls), base["ai_seat_q"], placed["ai_seat_q"], foreign["ai_seat_q"]), (1, 2, 1, 1))
 
     def test_failure_keeps_answered_batches(self):
         items = self.items(25)
