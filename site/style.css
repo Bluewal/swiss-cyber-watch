@@ -107,6 +107,7 @@ button, select, input { font: inherit; color: inherit; }
 .ticker-track a b, .ticker-track span b { font-weight: 700; font-size: 10.5px; letter-spacing: .08em; margin-right: 8px; color: var(--crit); }
 .ticker-track .adv b { color: var(--warn); }
 .ticker-track .pol b { color: var(--blue); }
+.ticker-track .law b { color: var(--law); }
 @keyframes ticker { to { transform: translateX(-100%); } }
 
 main { padding-bottom: 40px; }
