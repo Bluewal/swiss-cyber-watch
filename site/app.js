@@ -802,7 +802,7 @@ function renderTicker() {
   const sig = recent.map((c) => c.latest.link + c.latest.title).join("|");
   if (track.dataset.sig === sig) return;
   track.dataset.sig = sig;
-  const cls = { incident: "", law: "", advisory: "adv", policy: "pol" };
+  const cls = { incident: "", law: "law", advisory: "adv", policy: "pol" };
   for (const c of recent) {
     const href = safeHref(c.latest.link);
     const node = href ? el("a", { href, rel: "noopener noreferrer", class: cls[c.latest.category] || "" })
