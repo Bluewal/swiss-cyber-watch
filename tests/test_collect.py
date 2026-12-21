@@ -78,6 +78,15 @@ class RuleTests(unittest.TestCase):
     def test_cyber_filter(self):
         self.assertTrue(RULES.is_cyber("Datenleck bei Zürcher Spital"))
         self.assertTrue(RULES.is_cyber("Faille critique dans Exchange"))
+        # Refused until 21.12.2026, found by reading what the filter threw away.
+        for title in ("Schon wieder Datenklau bei TCS-Camping-Dienstleister",
+                      "Daten von Restaurantgästen erbeutet: Nun ist das Ausmass bekannt",
+                      "Rolex, dernière victime d’une vague de vol de données sans précédent qui ravage la Suisse",
+                      "Le bilan des attaques d'agents IA autonomes sur des systèmes suisses double en une semaine",
+                      "La commune paralysée par une attaque informatique"):
+            self.assertTrue(RULES.is_cyber(title), title)
+        self.assertFalse(RULES.is_cyber("Neue Daten zur Inflation veröffentlicht"))
+        self.assertFalse(RULES.is_cyber("IT-Panne sorgt für OP-Chaos am Unispital"))
         self.assertFalse(RULES.is_cyber("Hackathon de l'EPFL ce week-end"))
         self.assertFalse(RULES.is_cyber("Le Conseil fédéral adopte le budget"))
         self.assertFalse(RULES.is_cyber("Schweizer Ärztin warnt vor Hype um koreanische Beautyprodukte"))

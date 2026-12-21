@@ -29,6 +29,27 @@ class Titles(unittest.TestCase):
         self.assertEqual(ev.title_format("Axpo victime d'une cyberattaque"), "article")
 
 
+class AnotherAttack(unittest.TestCase):
+    def test_announced(self):
+        self.assertTrue(ev.announces_another("Schon wieder Datenklau bei TCS-Camping-Dienstleister"))
+        self.assertTrue(ev.announces_another("Swica: nouvelle cyberattaque"))
+        self.assertFalse(ev.announces_another("Galaxus: fuite de données moins importante qu'initialement estimée"))
+
+    def test_separate_starts_a_new_incident(self):
+        """Within 90 days: one incident, unless a correction says it is another attack; later articles follow it."""
+        def grouped(separate):
+            items = [item("a", "TCS Camping gehackt", "2026-10-26T08:00:00Z"),
+                     item("b", "Schon wieder Datenklau bei TCS", "2026-12-21T15:00:00Z"),
+                     item("c", "TCS informiert Kunden", "2026-12-22T08:00:00Z")]
+            if separate:
+                items[1]["separate"] = True
+            answers = {i["id"]: {"category": "incident", "format": "article", "victims": ["TCS"]} for i in items}
+            ev.build_events(items, answers, ev.Registry())
+            return [i["cluster"] for i in items]
+        self.assertEqual(grouped(False), ["a", "a", "a"])
+        self.assertEqual(grouped(True), ["a", "b", "b"])
+
+
 class Grouping(unittest.TestCase):
     def run_events(self, items, answers, ambiguous=frozenset({"zurich"})):
         reg = ev.Registry(ambiguous=ambiguous)
