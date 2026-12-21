@@ -523,7 +523,10 @@ let mapSwept = false, mapSweep = null;
 const MASK_TURNS = !!(window.CSS && CSS.supports && CSS.registerProperty
   && (CSS.supports("mask-image", "conic-gradient(#000, #000)") || CSS.supports("-webkit-mask-image", "conic-gradient(#000, #000)")));
 // A period picked by the reader replays the sweep once more, if the map is on screen (bind(), the periods).
-let sweepAgain = false, sweepTimers = [];
+let sweepTimers = [];
+// The grid is drawn once per page and kept: a period switch only redraws the places and relights the grid
+// (21.12.2026: replaying the sweep on a switch made the places vanish and pop back).
+let GRID = null;
 function runSweep(box, turn, reveal = false) {
   sweepTimers.forEach(clearTimeout);
   // First time: the grid is revealed under the needle by one rotating mask (style.css, .reveal), not 1,300
@@ -589,27 +592,30 @@ function renderMap(period) {
   const r = Math.min(W / ((x1 - x0) / 0.05), H / ((y0 - y1) / 0.05)) * 0.36;
   const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "map-main" });
   // The grid, in a layer of its own under the places: revealed by one mask on the first sweep (style.css).
-  const gridLayer = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "map-grid", "aria-hidden": "true" });
+  const firstGrid = !GRID;
+  if (firstGrid) {
+    const layer = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "map-grid", "aria-hidden": "true" });
+    GRID = { layer, cells: dots.map(([x, y]) => {
+      const c = svg("circle", { cx: sx(x).toFixed(1), cy: sy(y).toFixed(1), r: r.toFixed(2), class: "px" });
+      layer.append(c);
+      return { c, x: sx(x), y: sy(y) };
+    }) };
+  }
+  const gridLayer = GRID.layer, grid = GRID.cells;
+  for (const d of grid) if (d.c.classList.contains("lit")) { d.c.classList.remove("lit"); d.c.style.removeProperty("--lit"); }
   // The sonar pings, over the map in a layer of their own (style.css, .map-fx).
   const fx = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "map-fx", "aria-hidden": "true" });
   // The radar sweep's centre (below) and the time its needle takes for one turn.
   const SX = W / 2, SY = H / 2, TURN = 1300;
-  // Again on a period switch, over the grid already drawn (it does not disappear), when the map is in view.
-  const again = sweepAgain && mapSwept && onScreen(box);
-  sweepAgain = false;
-  const sweep = (!mapSwept || again) && !REDUCED && "IntersectionObserver" in window;
-  if (!sweep) gridLayer.classList.add("grid-in");
-  const grid = dots.map(([x, y]) => {
-    const c = svg("circle", { cx: sx(x).toFixed(1), cy: sy(y).toFixed(1), r: r.toFixed(2), class: "px" });
-    gridLayer.append(c);
-    return { c, x: sx(x), y: sy(y) };
-  });
+  // Once per visit, never on a period switch.
+  const sweep = !mapSwept && !REDUCED && "IntersectionObserver" in window;
+  if (!sweep && firstGrid) gridLayer.classList.add("grid-in");
   const hit = [];  // the places drawn: where the grid lights up
   // Once per visit, when the map first comes into view: a radar needle turns once around the middle of the
   // country, as in the logo, and the grid appears behind it. Not on a phone scrolled past, not twice, not
   // with reduced motion. The same dots and animation as before, plus one turning shape: no cost.
   if (sweep) {
-    if (!again) box.classList.add("sweep-wait");
+    box.classList.add("sweep-wait");
     // The needle and its fading trail: a 50° wedge, bright at its leading edge (style.css, .sweep).
     const R = Math.hypot(W, H) / 2 + 10, wedge = (deg) => {
       const a = (deg * Math.PI) / 180;
@@ -744,7 +750,6 @@ function renderMap(period) {
   }
   if (!ranked.length) list.append(el("li", {}, el("span", { text: "No place named yet" })));
   box.replaceChildren(gridLayer, root, fx, card);
-  if (again) runSweep(box, TURN);
   box.onkeydown = (e) => { if (e.key === "Escape") hideCard(); };
   box.onclick = (e) => { if (!e.target.closest(".city-g")) hideCard(); };
 }
@@ -1761,9 +1766,7 @@ function goTo(id, source) {
 function bind() {
   document.querySelectorAll(".periods button").forEach((b) =>
     b.addEventListener("click", () => {
-      const was = state.days;
       state.days = Number(b.dataset.days); state.shown = PAGE;
-      sweepAgain = state.days !== was;
       // A period picked by the reader: the charts and the map ease into the new period (style.css, .switch).
       // Live updates stay still (body.calm only).
       document.body.classList.remove("switch");
