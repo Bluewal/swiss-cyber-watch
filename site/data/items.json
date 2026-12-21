@@ -1,5 +1,31 @@
 [
  {
+  "id": "9bdaf9613cc0c32e",
+  "title": "Cyberangriffe und Datenlecks – Hackerangriff bei Galaxus betrifft weniger Kundendaten",
+  "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-hackerangriff-bei-galaxus-betrifft-weniger-kundendaten",
+  "source": "srf",
+  "source_name": "SRF News",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-21T12:36:21Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Zürich",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Galaxus",
+  "ai_same": "2709bbc9814dc983",
+  "first_seen": "2026-12-21T12:47:49Z",
+  "cluster": "2709bbc9814dc983",
+  "places": [
+   "Zurich"
+  ]
+ },
+ {
   "id": "a2842bd998055888",
   "title": "Galaxus: fuite de données moins importante qu'initialement estimée",
   "link": "https://www.lfm.ch/actualite/suisse/galaxus-fuite-de-donnees-moins-importante-quinitialement-estimee/",
