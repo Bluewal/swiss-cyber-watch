@@ -543,9 +543,10 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .calm .map .map-grid.grid-in, .calm .chart rect.bar, .calm .bars li i { animation: none; }
 /* A period picked by the reader: bars rise from a third of their height and the map points fade in, briefly. */
 .calm.switch .chart rect.bar { animation: shift .45s cubic-bezier(.2, .8, .2, 1) both; }
+.calm.switch .spark.moved rect { animation: shift .45s cubic-bezier(.2, .8, .2, 1) both; animation-delay: 0s; }
 @keyframes shift { from { transform: scaleY(.3); opacity: .35; } }
 @keyframes pointin { from { transform: scale(.6); } }  /* by scale: a place's opacity is held at full */
-@media (prefers-reduced-motion: reduce) { .calm.switch .chart rect.bar, .map .scan, .map .echo, .map .map-grid-old { animation: none; } .map .echo { display: none; } .map .map-grid-old { display: none; } }
+@media (prefers-reduced-motion: reduce) { .calm.switch .chart rect.bar, .calm.switch .spark.moved rect, .map .scan, .map .echo, .map .map-grid-old { animation: none; } .map .echo { display: none; } .map .map-grid-old { display: none; } }
 .feed li:first-child { border-top: 0; }
 .feed .title a { color: var(--fg-strong); }
 .feed .title a:hover { color: var(--blue); }

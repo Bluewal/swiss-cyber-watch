@@ -1754,7 +1754,12 @@ function renderBrief() {
     // Ransomware and web attacks keep their own history: their period is complete whatever the collection start.
     t.querySelector(".k-win").textContent = typeof full === "string" ? full : full ? `${state.days}d` : win;
     countUp(t.querySelector(".num"), value);
-    t.querySelector(".spark").replaceChildren(bars);
+    // A period picked by the reader: the bars of a tile whose figures changed ease in, as the charts do
+    // (style.css, .switch .spark.moved); a tile the period does not change (ransomware, 7 to 30 days) stays.
+    const spark = t.querySelector(".spark"), sig = `${value}|${bars.outerHTML.length}|${bars.querySelectorAll("rect").length}`;
+    spark.classList.toggle("moved", spark.dataset.sig !== undefined && spark.dataset.sig !== sig);
+    spark.dataset.sig = sig;
+    spark.replaceChildren(bars);
     // sub: a string, or [words shown on narrow screens only, words].
     if (Array.isArray(sub)) t.querySelector(".k-meta").replaceChildren(el("span", { class: "k-narrow", text: sub[0] }), sub[1]);
     else t.querySelector(".k-meta").textContent = sub;
