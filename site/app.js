@@ -651,6 +651,8 @@ function renderMap(period) {
     const cx = sx(lon * k), cy = sy(lat);
     const g = svg("g", { class: "city-g" + (state.place === name ? " active" : ""), role: "button", tabindex: "0",
       "aria-label": `${name}: show its stories`, "data-place": name });
+    // Swept: the place and its name appear as the needle reaches them, not before (style.css, .sweeping .city-g).
+    if (sweep) g.style.setProperty("--at", `${Math.round((((Math.atan2(cx - SX, SY - cy) / (2 * Math.PI)) + 1) % 1) * TURN)}ms`);
     // Touch has no hover: the first tap shows the card, a second tap on the same place filters.
     let pointer = "mouse";
     g.addEventListener("pointerdown", (e) => { pointer = e.pointerType; });
@@ -727,7 +729,21 @@ function renderMap(period) {
 
 /* ---------------------------------------------------------------- ticker and sparklines */
 
+// On a touch screen, the ticker stops while a finger rests on it and for 3 seconds after, to read a title
+// (on a mouse, hover does it: style.css). Text that moves for more than 5 seconds can be paused (WCAG 2.2.2).
+let tickerTimer = 0;
+function tickerTouch() {
+  const box = document.querySelector(".ticker");
+  if (!box || box.dataset.touch) return;
+  box.dataset.touch = "1";
+  box.addEventListener("touchstart", () => { clearTimeout(tickerTimer); box.classList.add("held"); }, { passive: true });
+  const release = () => { clearTimeout(tickerTimer); tickerTimer = setTimeout(() => box.classList.remove("held"), 3000); };
+  box.addEventListener("touchend", release, { passive: true });
+  box.addEventListener("touchcancel", release, { passive: true });
+}
+
 function renderTicker() {
+  tickerTouch();
   const track = $("ticker");
   track.replaceChildren();
   const recent = clusters(ITEMS.filter((i) => i.swiss && i.category !== "other"))
@@ -826,11 +842,14 @@ function boot() {
   const typed = $("typed"), id = $("idblock"), bar = $("statusbar");
   // The title shows at once; only the command line types, quickly. The status pills follow it.
   id.classList.add("show");
-  const done = () => setTimeout(() => bar.classList.add("boot"), 120);
+  // The cursor blinks a few times, then rests, as a terminal whose command has finished (style.css, .rest).
+  const cursor = document.querySelector(".cmdline .cursor");
+  const rest = () => setTimeout(() => cursor && cursor.classList.add("rest"), 4200);
+  const done = () => { setTimeout(() => bar.classList.add("boot"), 120); rest(); };
   // Typed once per visit: a reload or a return from the About page shows everything at once.
   let seen = false;
   try { seen = sessionStorage.getItem("scw-booted") === "1"; sessionStorage.setItem("scw-booted", "1"); } catch (e) { /* storage blocked */ }
-  if (REDUCED || seen) { bar.classList.add("boot"); return; }
+  if (REDUCED || seen) { bar.classList.add("boot"); rest(); return; }
   const text = typed.textContent;
   typed.textContent = "";
   let i = 0;
@@ -1526,7 +1545,24 @@ function render() {
   renderRadar();
   renderDaily(period);
   renderFeed(period);
+  if (!RENDERED) holdUntilSeen();
   RENDERED = true;
+}
+
+// The charts below the fold grow when they come into view, once, instead of at load where nobody sees them
+// (style.css, .wait-view). Not with reduced motion, nor without IntersectionObserver.
+function holdUntilSeen() {
+  if (REDUCED || !("IntersectionObserver" in window)) return;
+  const panels = [...document.querySelectorAll(".chart-panel, section[aria-labelledby='h-rw']")].filter((p) => !onScreen(p));
+  if (!panels.length) return;
+  const seen = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.remove("wait-view");
+      seen.unobserve(e.target);
+    }
+  }, { threshold: 0.3 });
+  panels.forEach((p) => { p.classList.add("wait-view"); seen.observe(p); });
 }
 
 
