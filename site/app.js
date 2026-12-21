@@ -567,8 +567,10 @@ function runSweep(box, turn, reveal = false) {
   let masked = false;
   if (reveal && MASK_TURNS && base) {
     const css = getComputedStyle(box);
-    const cv = gridCanvas(base, css.getPropertyValue("--map-px").trim() || "#202e4d");
-    const glow = cv && gridCanvas(base, css.getPropertyValue("--blue").trim() || "#5AA2FF");
+    // The palette's own colours (style.css); without them, the grid fades in instead (no picture).
+    const px = css.getPropertyValue("--map-px").trim(), blue = css.getPropertyValue("--blue").trim();
+    const cv = px && blue ? gridCanvas(base, px) : null;
+    const glow = cv && gridCanvas(base, blue);
     if (cv && glow) {
       cv.className = "map-cv";
       glow.className = "map-glow";
