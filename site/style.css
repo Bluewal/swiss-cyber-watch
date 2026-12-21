@@ -147,6 +147,9 @@ main { padding-bottom: 40px; }
 @media (max-width: 600px) { .id-st .src:hover, .id-st .src:focus-visible { border-bottom-color: currentColor; } }
 .id-st .now { display: inline-block; position: relative; padding-bottom: 7px; color: var(--fg-dim); }
 .id-st .now #p-updated { color: var(--fg-strong); }
+/* A live lamp, in the accent, breathing slowly: the page keeps itself up to date. */
+.id-st .now .live { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 8px; vertical-align: 1px;
+  background: var(--blue); box-shadow: 0 0 8px var(--blue); animation: pulse 2.4s ease-in-out infinite; }
 /* Room for the final text from the first paint, so nothing below moves when the data arrives. */
 #p-status { display: inline-block; min-width: 11ch; }
 .id-st .now .next { display: inline-block; min-width: 18ch; white-space: pre; }
@@ -187,7 +190,7 @@ main { padding-bottom: 40px; }
   .id-mark { width: 40px; height: 40px; }
   .tagline { display: none; }
   .id-st { gap: 4px 14px; font-size: 12px; }
-  .id-st .now .next { display: none; }
+  .id-st .now .next, .id-st .now .live { display: none; }
   .pill .v-long { display: none; }
 }
 /* The run gauge (app.js, runGauge): a hairline under "updated … · next in …", filling from the last
@@ -847,6 +850,7 @@ details.day .day-n { color: var(--fg-dim); font-size: 12px; font-family: var(--m
   .id-st { gap: 8px; }
   .id-st .it { border: 1px solid var(--border); border-radius: 8px; padding: 7px 12px; background: var(--tint); transition: border-color .2s; }
   .id-st a.it:hover, .id-st a.it:focus-visible { border-color: var(--border-bright); }
-  .id-st .now { padding-bottom: 8px; }
-  .id-st .now .run-gauge { left: 12px; right: 12px; bottom: 3px; }
+  /* The gauge runs along the frame's foot, as a progress edge. */
+  .id-st .now { padding-bottom: 7px; overflow: hidden; }
+  .id-st .now .run-gauge { left: 0; right: 0; bottom: 0; border-radius: 0; }
 }
