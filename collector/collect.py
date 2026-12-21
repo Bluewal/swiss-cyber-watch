@@ -47,7 +47,7 @@ from external import (  # noqa: F401  re-exported: collect.X keeps working for t
     RANSOMWARE_FIELDS, assert_no_victim_names,
 )
 from outputs import (  # noqa: F401  re-exported: collect.X keeps working for the tests and tools
-    build_stats, build_latest, build_history, period_figures, check_periods, build_periods, build_summary,
+    build_stats, build_latest, build_history, period_figures, check_periods, check_week, build_periods, build_summary,
     SITE, lead_item, FEEDS, build_atom,
 )
 
@@ -582,8 +582,8 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     if radar:
         write_json(radar_path, radar)
     # No timestamp here on purpose: an unchanged file means no commit and no Pages build.
-    write_json(data_dir / "latest.json", {"items": build_latest(items),
-                                          "summary": build_summary(items, stats, places_cfg, now),
+    summary = build_summary(items, stats, places_cfg, now)
+    write_json(data_dir / "latest.json", {"items": build_latest(items), "summary": summary,
                                           "dashboard": SITE}, compact=True)
     if offline:  # the source statuses are those of the last real collection
         health = previous_meta.get("sources") or health
@@ -592,7 +592,8 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     meta = {"generated": iso(now), "sources": health}
     if ai_status:
         meta["ai"] = ai_status
-    consistency = check_periods(stats["periods"]) + check_stories(items, place_words(places_cfg))
+    consistency = (check_periods(stats["periods"]) + check_stories(items, place_words(places_cfg))
+                   + check_week(summary.get("week")))
     if consistency:
         meta["consistency"] = consistency
         print("[ERR] figures: " + "; ".join(consistency), file=sys.stderr)
@@ -643,6 +644,19 @@ def health_problems(meta: dict, radar: dict | None, now: dt.datetime) -> list[st
     return problems
 
 
+def security_txt_problems(text: str, now: dt.datetime) -> list[str]:
+    """RFC 9116: a security.txt must not be used after its Expires date. Reported to healthchecks.io a month
+    ahead (an e-mail), never by a failing test: the tests run before each collection, and a date in a test
+    would stop the collection on the day it passes (21.12.2026)."""
+    found = re.search(r"^Expires: (\S+)$", text, re.M)
+    if not found:
+        return ["site/.well-known/security.txt has no Expires line"]
+    left = parse_iso(found.group(1)) - now
+    if left < dt.timedelta(days=30):
+        return [f"site/.well-known/security.txt expires in {max(left.days, 0)} days: renew its Expires date"]
+    return []
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--rebuild", action="store_true",
@@ -651,8 +665,9 @@ def main() -> int:
                         help="report partial failures of the last run (exit 1 if any), without collecting")
     args = parser.parse_args()
     if args.check:
-        problems = health_problems(load_json(DATA / "meta.json", {}), load_json(DATA / "radar.json", None),
-                                   dt.datetime.now(UTC))
+        now = dt.datetime.now(UTC)
+        problems = health_problems(load_json(DATA / "meta.json", {}), load_json(DATA / "radar.json", None), now)
+        problems += security_txt_problems((ROOT / "site" / ".well-known" / "security.txt").read_text("utf-8"), now)
         print("; ".join(problems) or "all good")
         return 1 if problems else 0
     return run(offline=args.rebuild)

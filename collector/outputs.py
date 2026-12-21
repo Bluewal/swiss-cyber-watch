@@ -220,6 +220,16 @@ def check_periods(periods: dict) -> list[str]:
     return problems
 
 
+def check_week(week: dict | None) -> list[str]:
+    """The week block of latest.json (lucienpannatier.ch): its daily bars add up to its headline figure."""
+    if not week:
+        return []
+    bars = sum(d["incidents"] for d in week.get("daily", []))
+    if bars != week["counts"]["incidents"]:
+        return [f"week block: daily bars add up to {bars} incidents, the headline says {week['counts']['incidents']}"]
+    return []
+
+
 def build_periods(items: list[dict], places_cfg: dict, now: dt.datetime) -> dict:
     patterns = place_patterns(places_cfg)
     periods = {"generated": iso(now)}

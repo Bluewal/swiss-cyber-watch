@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import apply_correction as ac  # noqa: E402
 
-RECENT = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+RECENT = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%SZ") # clock: relative
 ITEMS = [
     {"id": "a", "link": "https://x.ch/aleno", "title": "Aleno gehackt", "published": RECENT, "category": "incident",
      "ai_target": "Aleno", "cluster": "a"},

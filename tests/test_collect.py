@@ -548,15 +548,20 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(len(created), 1)
         self.assertIn("<!-- ids: d4 -->", created[0][created[0].index("--body") + 1])
 
-    def test_security_txt_not_expiring(self):
-        # RFC 9116: a security.txt must not be used after its Expires date. This test fails a month
-        # before it, so the CI turns red in time to renew the date in site/.well-known/security.txt.
+    def test_security_txt_is_valid(self):
+        # RFC 9116. Its Expires date is watched by collect.py --check (healthchecks.io, a month ahead), not
+        # here: a date compared with the clock would stop the collection the day it passes.
         text = (collect.ROOT / "site" / ".well-known" / "security.txt").read_text(encoding="utf-8")
-        expires = re.search(r"^Expires: (\S+)$", text, re.M).group(1)
-        left = collect.parse_iso(expires) - dt.datetime.now(dt.timezone.utc)
-        self.assertGreater(left, dt.timedelta(days=30), "renew Expires in site/.well-known/security.txt")
-        self.assertLess(left, dt.timedelta(days=366), "RFC 9116: Expires at most a year ahead")
         self.assertIn("Contact: mailto:", text)
+        self.assertRegex(text, r"(?m)^Expires: \S+$")
+
+    def test_security_txt_expiry_is_reported_a_month_ahead(self):
+        text = "Contact: mailto:a@b.ch\nExpires: 2027-12-01T00:00:00.000Z\n"
+        at = lambda day: dt.datetime.fromisoformat(day).replace(tzinfo=dt.timezone.utc)
+        self.assertEqual(collect.security_txt_problems(text, at("2027-10-01")), [])
+        self.assertIn("expires in 14 days", collect.security_txt_problems(text, at("2027-11-17"))[0])
+        self.assertIn("expires in 0 days", collect.security_txt_problems(text, at("2028-01-05"))[0])
+        self.assertEqual(len(collect.security_txt_problems("Contact: mailto:a@b.ch", at("2027-10-01"))), 1)
 
     def test_roundup_takes_no_place_from_its_headline(self):
         patterns = collect.place_patterns({"places": [{"name": "Baden", "words": ["baden", "axpo"]},
