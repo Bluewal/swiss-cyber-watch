@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-21T10:20:02Z</updated>
+  <updated>2026-12-21T11:10:40Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:8de68ba7b245f461</id>
+    <title>Des pirates russes rançonnaient des sociétés suisses en cryptomonnaie</title>
+    <link rel="alternate" href="https://www.blick.ch/fr/suisse/cryptomonnaie-des-pirates-russes-ranconnaient-des-societes-suisses/3yzsgnc"/>
+    <published>2026-12-17T00:00:00Z</published>
+    <updated>2026-12-21T11:10:40Z</updated>
+    <category term="law"/>
+    <summary>Law enforcement · tio.ch, Swissinfo, 20 Minuten, Blick Romandie, Swiss Federal Administration · 6 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:b713db85dd5836ef</id>
     <title>L'horloger Rolex victime d'une cyberattaque</title>
@@ -222,15 +231,6 @@
     <updated>2026-12-18T08:50:01Z</updated>
     <category term="incident"/>
     <summary>Incident · Swissinfo</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:8de68ba7b245f461</id>
-    <title>Des pirates russes rançonnaient des sociétés suisses en cryptomonnaie</title>
-    <link rel="alternate" href="https://www.blick.ch/fr/suisse/cryptomonnaie-des-pirates-russes-ranconnaient-des-societes-suisses/3yzsgnc"/>
-    <published>2026-12-17T00:00:00Z</published>
-    <updated>2026-12-18T07:50:38Z</updated>
-    <category term="law"/>
-    <summary>Law enforcement · Swissinfo, 20 Minuten, Blick Romandie, tio.ch, Swiss Federal Administration · 5 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:655c2cc7e247e7af</id>
