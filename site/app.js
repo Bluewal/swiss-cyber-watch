@@ -1409,7 +1409,12 @@ function unusualWeeks(weekly) {
 
 // Claims posted since the reader's previous visit (none on a first visit, as for stories), among the latest
 // eight the collector keeps: "8+" beyond.
-const newClaims = (rw) => (VISIT.prev ? (rw.latest_claims || []).filter((c) => Date.parse(c.at) > VISIT.prev).length : 0);
+// Claims of the last 24 hours: marked on the tile and in the list, the same for every reader (the map's rule
+// for incidents). Not "since your visit": a claim is read every two hours, often after a visit that came
+// later than its time, and was then never marked (21.12.2026: a Swiss claim at 18:57, unseen).
+const CLAIM_FRESH_MS = 24 * 3600e3;
+const freshClaim = (c) => Date.now() - Date.parse(c.at) <= CLAIM_FRESH_MS;
+const newClaims = (rw) => (rw.latest_claims || []).filter(freshClaim).length;
 
 function renderRansomware() {
   const rw = STATS.ransomware;
@@ -1465,14 +1470,16 @@ function renderRansomware() {
   // victims' names. None here: the site names no victim of a claim. Before the first collection that keeps
   // them, the sectors as before.
   const claims = (rw.latest_claims || []).slice(0, 5);
-  $("rw-right-head").textContent = claims.length ? "latest claims · not confirmed" : "sectors · 90d";
+  const fresh = newClaims(rw);
+  $("rw-right-head").textContent = !claims.length ? "sectors · 90d"
+    : fresh ? `latest claims · ${fresh >= 8 ? "8+" : fresh} in the last 24 h · not confirmed` : "latest claims · not confirmed";
   if (!claims.length) fill("rw-sectors", rw.top_sectors_90d || []);
   else {
     $("rw-sectors").classList.add("claims");
     $("rw-sectors").replaceChildren(...claims.map((c, k) => {
-      const isNew = VISIT.prev && Date.parse(c.at) > VISIT.prev;
-      const li = el("li", { class: `${isNew ? "new" : ""}${isNew && VISIT.started ? " glow" : ""}` },
-        isNew ? el("span", { class: "new-pill", text: "new" }) : null,
+      const isNew = freshClaim(c);
+      const li = el("li", { class: isNew ? "new" : "", title: isNew ? "posted in the last 24 hours" : null },
+        isNew ? el("span", { class: "new-pill", text: "24 h" }) : null,
         el("span", { class: "d", text: shortDate(c.at) }),
         el("span", { class: "g", text: c.group }),
         el("span", { class: "s", text: c.sector || "sector not given" }),
@@ -1789,7 +1796,7 @@ function renderBrief() {
     const fresh = newClaims(rwData);
     const num = rwTile.querySelector(".num");
     num.querySelector(".rw-new")?.remove();
-    if (fresh) num.append(el("span", { class: `new-pill rw-new${VISIT.started ? " glow" : ""}`, title: "claims posted since your previous visit", text: fresh >= 8 ? "8+ new" : `+${fresh} new` }));
+    if (fresh) num.append(el("span", { class: "new-pill rw-new", title: "claims posted in the last 24 hours", text: `+${fresh >= 8 ? "8+" : fresh} · 24 h` }));
     tiles.push(rwTile);
   }
   // Web attacks (Cloudflare Radar): Switzerland's median rank among targeted countries over the period, and
