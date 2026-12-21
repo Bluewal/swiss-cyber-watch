@@ -1,5 +1,31 @@
 [
  {
+  "id": "a2842bd998055888",
+  "title": "Galaxus: fuite de données moins importante qu'initialement estimée",
+  "link": "https://www.lfm.ch/actualite/suisse/galaxus-fuite-de-donnees-moins-importante-quinitialement-estimee/",
+  "source": "lfm",
+  "source_name": "LFM",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-21T11:52:08Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Zürich",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Galaxus",
+  "ai_same": "2709bbc9814dc983",
+  "first_seen": "2026-12-21T12:17:48Z",
+  "cluster": "2709bbc9814dc983",
+  "places": [
+   "Zurich"
+  ]
+ },
+ {
   "id": "136423a3fb1a0f50",
   "title": "Attacchi informatici in aumento, l'IA per difendere i dati dei ticinesi",
   "link": "https://www.tio.ch/ticino/politica/1969809/attacchi-informatici-in-aumento-l-ia-per-difendere-i-dati-dei-ticinesi",

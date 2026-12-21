@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-21T11:10:40Z</updated>
+  <updated>2026-12-21T11:52:08Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:2709bbc9814dc983</id>
+    <title>Galaxus: fuite de données moins importante qu'initialement estimée</title>
+    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/galaxus-fuite-de-donnees-moins-importante-quinitialement-estimee/"/>
+    <published>2026-12-17T18:59:43Z</published>
+    <updated>2026-12-21T11:52:08Z</updated>
+    <category term="incident"/>
+    <summary>Incident · LFM, SRF News, RTS, Le Nouvelliste, Blick Romandie, Swisscybersecurity.net, Inside IT, Netzwoche, Swiss IT Magazine, 20 minutes, Blick · 14 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:8de68ba7b245f461</id>
     <title>Des pirates russes rançonnaient des sociétés suisses en cryptomonnaie</title>
@@ -78,15 +87,6 @@
     <updated>2026-12-19T15:32:15Z</updated>
     <category term="incident"/>
     <summary>Incident · Blick</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:2709bbc9814dc983</id>
-    <title>Galaxus subit un chantage par des cybercriminels après le vol de 450'000 données</title>
-    <link rel="alternate" href="https://www.rts.ch/info/economie/2026/article/galaxus-victime-de-chantage-apres-le-vol-de-450-000-donnees-29452659.html?rts_source=rss_t"/>
-    <published>2026-12-17T18:59:43Z</published>
-    <updated>2026-12-19T10:27:10Z</updated>
-    <category term="incident"/>
-    <summary>Incident · SRF News, RTS, Le Nouvelliste, Blick Romandie, LFM, Swisscybersecurity.net, Inside IT, Netzwoche, Swiss IT Magazine, 20 minutes, Blick · 13 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:1e657bd7a23353be</id>
