@@ -1,5 +1,31 @@
 [
  {
+  "id": "2df4979bb1efaf83",
+  "title": "Cyberangriffe und Datenlecks – Galaxus: Hacker erbeuten weniger Kundendaten als angenommen",
+  "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-galaxus-hacker-erbeuten-weniger-kundendaten-als-angenommen",
+  "source": "srf",
+  "source_name": "SRF News",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-21T14:57:02Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Zürich",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Galaxus",
+  "ai_same": "2709bbc9814dc983",
+  "first_seen": "2026-12-21T15:17:50Z",
+  "cluster": "2709bbc9814dc983",
+  "places": [
+   "Zurich"
+  ]
+ },
+ {
   "id": "c0320ce171c76785",
   "title": "Cyberattaque chez Ikea: les données de clients exposées dans plusieurs pays",
   "link": "https://www.blick.ch/fr/monde/ikea-des-donnees-clients-exposees-apres-une-cyberattaque/1773q0s",
