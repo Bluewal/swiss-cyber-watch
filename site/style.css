@@ -370,6 +370,7 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
   font: 12px/1.45 var(--mono); color: var(--fg); box-shadow: 0 8px 24px var(--tip-shadow); pointer-events: none; }
 .map-card .mc-head { display: flex; gap: 8px; align-items: baseline; color: var(--fg-strong); }
 .map-card .mc-new { color: var(--blue); font-size: 10.5px; }
+.map-card .mc-again { color: var(--fg-dim); font-size: 10.5px; }
 .map-card .mc-counts { display: flex; gap: 12px; color: var(--fg-dim); margin: 2px 0 6px; }
 .map-card .mc-counts .crit { color: var(--crit); }
 .map-card .mc-title { color: var(--fg-strong); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -513,9 +514,9 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .calm .map .map-grid.grid-in, .calm .chart rect.bar, .calm .bars li i { animation: none; }
 /* A period picked by the reader: bars rise from a third of their height and the map points fade in, briefly. */
 .calm.switch .chart rect.bar { animation: shift .45s cubic-bezier(.2, .8, .2, 1) both; }
-.calm.switch .map .city-g { animation: pointin .35s ease-out both; }
+.calm.switch .map .city-g { transform-box: fill-box; transform-origin: center; animation: pointin .3s ease-out both; }
 @keyframes shift { from { transform: scaleY(.3); opacity: .35; } }
-@keyframes pointin { from { opacity: 0; } }
+@keyframes pointin { from { transform: scale(.6); } }  /* by scale: a place's opacity is held at full */
 @media (prefers-reduced-motion: reduce) { .calm.switch .chart rect.bar, .calm.switch .map .city-g { animation: none; } }
 .feed li:first-child { border-top: 0; }
 .feed .title a { color: var(--fg-strong); }

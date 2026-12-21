@@ -302,20 +302,27 @@ const storyPlaces = (c) => new Set(c.items.flatMap((i) => i.places || []));
 
 // The map: incident stories only, by place, with the organisations hit there (newest first).
 function incidentPlaces(period) {
-  const inc = incidentSet(), counts = new Map();
+  const inc = incidentSet(), counts = new Map(), F = figures();
   for (const c of clusters(period.filter((i) => inc.has(i.cluster)))) {
     const org = [c.latest, ...c.items].map((i) => i.ai_target).find(Boolean);  // as in the incident log
     for (const name of storyPlaces(c)) {
-      const row = counts.get(name) || { stories: 0, incidents: 0, last: null, orgs: [] };
+      const row = counts.get(name) || { stories: 0, incidents: 0, last: null, orgs: [], started: 0 };
       row.stories++; row.incidents++;
+      // When its latest incident began (first article), not when it was last covered: the map says where
+      // and when it hit; a late repeat by another outlet must not look like a new attack (21.12.2026, Rolex).
+      const begun = Date.parse((F && F.incident_started && F.incident_started[c.items[0].cluster])
+        || c.items.reduce((a, i) => (i.published < a ? i.published : a), c.items[0].published));
+      if (begun > row.started) row.started = begun;
+      if (!row.started) row.started = Date.parse(c.newest.published);
       row.orgs.push({ org, at: c.newest.published });
-      if (!row.last || c.newest.published > row.last.newest.published) row.last = c;
+      if (!row.last || c.newest.published > row.last.newest.published) { row.last = c; row.lastBegun = begun; }
       counts.set(name, row);
     }
   }
   for (const row of counts.values()) {
     row.newest = Date.parse(row.last.newest.published);
-    row.fresh = Date.now() - row.newest < 86400e3;
+    row.fresh = Date.now() - row.started < 86400e3;            // a new incident: pings, "new · 24 h"
+    row.again = !row.fresh && Date.now() - row.newest < 86400e3;  // an older one covered again today
     row.orgs = [...new Set(row.orgs.sort((a, b) => b.at.localeCompare(a.at)).map((o) => o.org).filter(Boolean))];
   }
   return counts;
@@ -516,7 +523,10 @@ let mapSwept = false, mapSweep = null;
 const MASK_TURNS = !!(window.CSS && CSS.supports && CSS.registerProperty
   && (CSS.supports("mask-image", "conic-gradient(#000, #000)") || CSS.supports("-webkit-mask-image", "conic-gradient(#000, #000)")));
 // A period picked by the reader replays the sweep once more, if the map is on screen (bind(), the periods).
-let sweepAgain = false, sweepTimers = [];
+let sweepTimers = [];
+// The grid is drawn once per page and kept: a period switch only redraws the places and relights the grid
+// (21.12.2026: replaying the sweep on a switch made the places vanish and pop back).
+let GRID = null;
 function runSweep(box, turn, reveal = false) {
   sweepTimers.forEach(clearTimeout);
   // First time: the grid is revealed under the needle by one rotating mask (style.css, .reveal), not 1,300
@@ -582,27 +592,30 @@ function renderMap(period) {
   const r = Math.min(W / ((x1 - x0) / 0.05), H / ((y0 - y1) / 0.05)) * 0.36;
   const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "map-main" });
   // The grid, in a layer of its own under the places: revealed by one mask on the first sweep (style.css).
-  const gridLayer = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "map-grid", "aria-hidden": "true" });
+  const firstGrid = !GRID;
+  if (firstGrid) {
+    const layer = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "map-grid", "aria-hidden": "true" });
+    GRID = { layer, cells: dots.map(([x, y]) => {
+      const c = svg("circle", { cx: sx(x).toFixed(1), cy: sy(y).toFixed(1), r: r.toFixed(2), class: "px" });
+      layer.append(c);
+      return { c, x: sx(x), y: sy(y) };
+    }) };
+  }
+  const gridLayer = GRID.layer, grid = GRID.cells;
+  for (const d of grid) if (d.c.classList.contains("lit")) { d.c.classList.remove("lit"); d.c.style.removeProperty("--lit"); }
   // The sonar pings, over the map in a layer of their own (style.css, .map-fx).
   const fx = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "map-fx", "aria-hidden": "true" });
   // The radar sweep's centre (below) and the time its needle takes for one turn.
   const SX = W / 2, SY = H / 2, TURN = 1300;
-  // Again on a period switch, over the grid already drawn (it does not disappear), when the map is in view.
-  const again = sweepAgain && mapSwept && onScreen(box);
-  sweepAgain = false;
-  const sweep = (!mapSwept || again) && !REDUCED && "IntersectionObserver" in window;
-  if (!sweep) gridLayer.classList.add("grid-in");
-  const grid = dots.map(([x, y]) => {
-    const c = svg("circle", { cx: sx(x).toFixed(1), cy: sy(y).toFixed(1), r: r.toFixed(2), class: "px" });
-    gridLayer.append(c);
-    return { c, x: sx(x), y: sy(y) };
-  });
+  // Once per visit, never on a period switch.
+  const sweep = !mapSwept && !REDUCED && "IntersectionObserver" in window;
+  if (!sweep && firstGrid) gridLayer.classList.add("grid-in");
   const hit = [];  // the places drawn: where the grid lights up
   // Once per visit, when the map first comes into view: a radar needle turns once around the middle of the
   // country, as in the logo, and the grid appears behind it. Not on a phone scrolled past, not twice, not
   // with reduced motion. The same dots and animation as before, plus one turning shape: no cost.
   if (sweep) {
-    if (!again) box.classList.add("sweep-wait");
+    box.classList.add("sweep-wait");
     // The needle and its fading trail: a 50° wedge, bright at its leading edge (style.css, .sweep).
     const R = Math.hypot(W, H) / 2 + 10, wedge = (deg) => {
       const a = (deg * Math.PI) / 180;
@@ -634,12 +647,14 @@ function renderMap(period) {
     const lead = row.last.latest;
     card.replaceChildren(
       el("div", { class: "mc-head" }, el("b", { text: name }),
-        row.fresh ? el("span", { class: "mc-new", text: "new · 24 h" }) : null),
+        row.fresh ? el("span", { class: "mc-new", text: "new · 24 h" })
+          : row.again ? el("span", { class: "mc-again", text: "covered again · 24 h" }) : null),
       el("div", { class: "mc-counts" },
         el("span", { class: "crit", text: `${row.incidents} incident${row.incidents === 1 ? "" : "s"}` })),
       row.orgs.length ? el("div", { class: "mc-orgs", text: row.orgs.slice(0, 4).join(" · ") + (row.orgs.length > 4 ? ` · +${row.orgs.length - 4}` : "") }) : null,
       el("div", { class: "mc-title", text: lead.title }),
-      el("div", { class: "mc-meta", text: `${lead.source_name} · ${ago(row.last.newest.published)}` }),
+      el("div", { class: "mc-meta", text: `${lead.source_name} · ${ago(row.last.newest.published)}`
+        + (row.lastBegun && dayKey(row.lastBegun) !== dayKey(row.newest) ? ` · first reported ${new Date(row.lastBegun).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}` : "") }),
       el("div", { class: "mc-hint", text: touch ? "tap again to see its stories" : "click to see its stories" }));
     card.dataset.for = name;
     card.hidden = false;
@@ -684,7 +699,8 @@ function renderMap(period) {
     // the start of a shorter period). Counted in days, not as a share of the period: with incidents only, a
     // share of 30 or 90 days left every point bright.
     const horizon = Math.min(state.days, 14);
-    const age = Math.max(0, (Date.now() - row.newest) / 86400e3 - 1) / Math.max(1, horizon - 1);
+    // The heat fades from the start of the place's latest incident, as its pings (incidentPlaces).
+    const age = Math.max(0, (Date.now() - row.started) / 86400e3 - 1) / Math.max(1, horizon - 1);
     // Fades by colour, not transparency (style.css, .map .city-g): the grid would show through.
     const fade = 1 - 0.65 * Math.min(1, age);
     g.style.setProperty("--fade", `${Math.round(fade * 100)}%`);
@@ -734,7 +750,6 @@ function renderMap(period) {
   }
   if (!ranked.length) list.append(el("li", {}, el("span", { text: "No place named yet" })));
   box.replaceChildren(gridLayer, root, fx, card);
-  if (again) runSweep(box, TURN);
   box.onkeydown = (e) => { if (e.key === "Escape") hideCard(); };
   box.onclick = (e) => { if (!e.target.closest(".city-g")) hideCard(); };
 }
@@ -1751,9 +1766,7 @@ function goTo(id, source) {
 function bind() {
   document.querySelectorAll(".periods button").forEach((b) =>
     b.addEventListener("click", () => {
-      const was = state.days;
       state.days = Number(b.dataset.days); state.shown = PAGE;
-      sweepAgain = state.days !== was;
       // A period picked by the reader: the charts and the map ease into the new period (style.css, .switch).
       // Live updates stay still (body.calm only).
       document.body.classList.remove("switch");
