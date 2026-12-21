@@ -307,6 +307,12 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
   mask-image: conic-gradient(from 0deg at 50% 50%, #000 calc(var(--sweep) - 14deg), transparent var(--sweep));
   animation: reveal var(--turn, 1.3s) linear both; }
 @keyframes reveal { from { --sweep: 0deg; } to { --sweep: 374deg; } }
+/* The afterglow (app.js, runSweep): the dots just behind the needle bright, fading over 50 degrees. */
+.map .map-glow { position: absolute; inset: 0; pointer-events: none;
+  -webkit-mask-image: conic-gradient(from 0deg at 50% 50%, transparent calc(var(--sweep) - 50deg), #000 calc(var(--sweep) - 2deg), transparent var(--sweep));
+  mask-image: conic-gradient(from 0deg at 50% 50%, transparent calc(var(--sweep) - 50deg), #000 calc(var(--sweep) - 2deg), transparent var(--sweep));
+  animation: reveal var(--turn, 1.3s) linear both; }
+.map .map-glow .px { fill: var(--blue); }
 /* Swept: a place and its name appear as the needle reaches them (app.js sets --at), its rings after the turn.
    By scale, not opacity: a place's opacity is held at full (below). */
 .map.sweep-wait .city-g { transform: scale(0); }
