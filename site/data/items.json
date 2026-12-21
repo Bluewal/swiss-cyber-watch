@@ -54,7 +54,7 @@
   "published": "2026-12-21T16:01:44Z",
   "category": "incident",
   "swiss": true,
-  "ai_seat": "",
+  "ai_seat": "Vernier",
   "ai_seat_q": 1,
   "ai_category": "incident",
   "ai_model": "deepseek-v4.1-flash-1214",
@@ -65,8 +65,11 @@
   "ai_same": "",
   "first_seen": "2026-12-21T21:15:29Z",
   "cluster": "087cb2720537d3c7",
-  "places": [],
-  "ai2": "2026-12-20"
+  "places": [
+   "Geneva"
+  ],
+  "ai2": "2026-12-20",
+  "place_seat": true
  },
  {
   "id": "2df4979bb1efaf83",
