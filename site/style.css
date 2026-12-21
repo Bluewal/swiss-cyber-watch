@@ -300,7 +300,7 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
    By scale, not opacity: a place's opacity is held at full (below). */
 .map.sweep-wait .city-g { transform: scale(0); }
 .map.sweeping .city-g { transform-box: fill-box; transform-origin: center; animation: appear .3s ease-out var(--at, 0ms) both; }
-@keyframes appear { from { transform: scale(.4); } to { transform: scale(1); } }
+@keyframes appear { 0% { transform: scale(0); } 1% { transform: scale(.4); } 100% { transform: scale(1); } }
 .map.sweep-wait .map-fx, .map.sweeping .map-fx { visibility: hidden; }
 .map .sweep { display: none; pointer-events: none; }
 .map.sweeping .sweep { display: inline; transform-box: view-box; transform-origin: 320px 200px; animation: radar var(--turn, 1.3s) linear both; }
