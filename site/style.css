@@ -101,7 +101,7 @@ button, select, input { font: inherit; color: inherit; }
 /* Ticker */
 .ticker { position: relative; z-index: 1; overflow: hidden; height: 32px; display: flex; align-items: center; border-bottom: 1px solid var(--border); background: var(--ticker-bg); }
 .ticker-track { display: flex; gap: 40px; white-space: nowrap; padding-left: 100%; animation: ticker 90s linear infinite; font-size: 12px; color: var(--fg-dim); }
-.ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
+.ticker:hover .ticker-track, .ticker:focus-within .ticker-track, .ticker.held .ticker-track { animation-play-state: paused; }
 .ticker-track a { color: var(--fg-dim); }
 .ticker-track a:hover, .ticker-track a:focus-visible { color: var(--fg-strong); }
 .ticker-track a b, .ticker-track span b { font-weight: 700; font-size: 10.5px; letter-spacing: .08em; margin-right: 8px; color: var(--crit); }
@@ -126,6 +126,7 @@ main { padding-bottom: 40px; }
 #typed { color: var(--fg-strong); }
 .cursor { display: inline-block; width: 9px; height: 1.05em; background: var(--blue); vertical-align: text-bottom; margin-left: 2px; animation: blink 1.05s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
+.cursor.rest { animation: none; }
 /* The mark (site/mark.svg) marks the title: about the height of its capitals, the tagline below it,
    the same layout on every width. */
 .idblock { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; }
@@ -295,6 +296,12 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
    (.grid-done): 1,300 animations kept alive slowed every scroll and hover (21.12.2026, Windows). */
 .map.sweep-wait .px { animation: none; opacity: 0; }
 .map.grid-done .px { animation: none; }
+/* Swept: a place and its name appear as the needle reaches them (app.js sets --at), its rings after the turn.
+   By scale, not opacity: a place's opacity is held at full (below). */
+.map.sweep-wait .city-g { transform: scale(0); }
+.map.sweeping .city-g { transform-box: fill-box; transform-origin: center; animation: appear .35s cubic-bezier(.2, .8, .2, 1) var(--at, 0ms) both; }
+@keyframes appear { from { transform: scale(0); } 60% { transform: scale(1.15); } to { transform: scale(1); } }
+.map.sweep-wait .map-fx, .map.sweeping .map-fx { visibility: hidden; }
 .map .sweep { display: none; pointer-events: none; }
 .map.sweeping .sweep { display: inline; transform-box: view-box; transform-origin: 320px 200px; animation: radar var(--turn, 1.3s) linear both; }
 .map .sweep-trail { fill: var(--blue); opacity: .07; }
@@ -405,6 +412,9 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .chart rect.bar { transform-box: fill-box; transform-origin: bottom; animation: grow .7s cubic-bezier(.2, .8, .2, 1) both; }
 .chart rect.bar:hover { filter: brightness(1.25); }
 @keyframes grow { from { transform: scaleY(0); } }
+/* Below the fold until seen (app.js, holdUntilSeen): bars and lists wait, then grow in view. */
+.wait-view .chart rect.bar, .wait-view .bars li i { animation: none; transform: scale(0); }
+.wait-view .bars.claims li { animation: none; opacity: 0; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 /* Ransomware: an unusual stretch of claims, as one line above the chart (app.js, renderRansomware). */
 .rw-alert { margin: 2px 0 12px; padding: 7px 12px; border-radius: 6px; font-size: 12.5px; color: var(--fg);
