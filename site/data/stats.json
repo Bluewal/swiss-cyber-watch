@@ -1,11 +1,6 @@
 {
  "daily": [
   {
-   "day": "2026-09-22",
-   "incident": 0,
-   "other": 0
-  },
-  {
    "day": "2026-09-23",
    "incident": 0,
    "other": 0
@@ -449,6 +444,11 @@
    "day": "2026-12-20",
    "incident": 1,
    "other": 2
+  },
+  {
+   "day": "2026-12-21",
+   "incident": 0,
+   "other": 0
   }
  ],
  "ransomware": {
@@ -460,10 +460,6 @@
    "count": 24
   },
   "weekly": [
-   {
-    "week": "2026-09-21",
-    "count": 0
-   },
    {
     "week": "2026-09-28",
     "count": 3
@@ -542,6 +538,10 @@
      "Memory Hole": 1,
      "2027 Dataleaks": 1
     }
+   },
+   {
+    "week": "2026-12-21",
+    "count": 0
    }
   ],
   "daily90": {
@@ -684,7 +684,7 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-20T23:47:50Z",
+  "generated": "2026-12-21T00:17:48Z",
   "7": {
    "stories": 57,
    "incidents": 20,
@@ -712,7 +712,7 @@
     "e049037578a11bf8": "2026-12-14T14:50:46Z",
     "0f5f1dfc2b1e0b64": "2026-12-14T09:38:02Z"
    },
-   "official": 3,
+   "official": 2,
    "incident_stories": [
     "abee10c6c94d2bd8",
     "f4c7f9d3a0e89717",
