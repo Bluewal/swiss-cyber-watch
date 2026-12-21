@@ -50,6 +50,16 @@ class AnotherAttack(unittest.TestCase):
         self.assertEqual(grouped(True), ["a", "b", "b"])
 
 
+class KnownSeats(unittest.TestCase):
+    def test_seat_by_hand_fills_a_gap_only(self):
+        entities = {"tcs": {"name": "TCS", "aliases": ["Touring Club Schweiz"], "seat": "Vernier"}, "tl": {"name": "tl"}}
+        items = [{"category": "incident", "ai_target": "TCS"}, {"category": "incident", "ai_target": "Touring Club Schweiz"},
+                 {"category": "incident", "ai_target": "TCS", "ai_place": "Solothurn"}, {"category": "incident", "ai_target": "tl"},
+                 {"category": "advisory", "ai_target": "TCS"}]
+        ev.known_seats(items, entities)
+        self.assertEqual([i.get("ai_seat") for i in items], ["Vernier", "Vernier", None, None, None])
+
+
 class Grouping(unittest.TestCase):
     def run_events(self, items, answers, ambiguous=frozenset({"zurich"})):
         reg = ev.Registry(ambiguous=ambiguous)

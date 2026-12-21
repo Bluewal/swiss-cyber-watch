@@ -537,12 +537,14 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
         # once a day (GATEWAY_CHECK), so that a blocked gateway is reported even on a day without news.
         if ai_status:
             ai_status["gateway"] = gateway_health(ai_status, (previous_meta.get("ai") or {}).get("gateway"), now)
+    entities = load_json(COLLECTOR / "entities.json", {}).get("entities")
+    events.known_seats(items, entities)
     extra_places = ai_places(items, places_cfg, patterns, load_json(COLLECTOR / "communes.json", {}))
     places_cfg = {**places_cfg, "places": places_cfg.get("places", []) + extra_places}
     patterns = place_patterns(places_cfg)
     # Stories: a Swiss incident is one organisation attacked, within FOLLOW_UP_DAYS (collector/events.py, the
     # registry of organisations and the aliases confirmed by hand in entities.json); every other article as before.
-    registry = events.group(items, place_words(places_cfg), load_json(COLLECTOR / "entities.json", {}).get("entities"))
+    registry = events.group(items, place_words(places_cfg), entities)
     for link in registry.pending:
         print(f"[info] same organisation? {link['name']!r} / {link['same_as']!r} (AI answer not applied: "
               "confirm in collector/entities.json)", file=sys.stderr)
