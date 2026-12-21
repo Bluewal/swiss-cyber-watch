@@ -631,6 +631,8 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
 .panel h2 { margin-bottom: 14px; }
 .panel-foot { color: var(--fg-dim); font-size: 11.5px; margin: 14px 0 0; }  /* no opacity: small print keeps 4.5:1 (WCAG AA) */
 .panel-foot .ping-inline { margin-right: 4px; }
+/* At the start of a legend, the dot lines up with the text below it (it was 10 px in, on a phone). */
+.panel-foot > .ping-inline:first-child { margin-left: 0; }
 .coverage-note { font-size: 11px; margin: 0 0 18px 2px; }
 /* Incident log: headlines in a reading font, more space between stories. */
 .inc-day { padding: 14px 0 8px; font-size: 11px; letter-spacing: .04em; }
