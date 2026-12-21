@@ -255,7 +255,7 @@ def group(items: list[dict], ambiguous: frozenset = frozenset(), entities: dict 
     assign_clusters(rest, ambiguous)
     apply_groups(rest)
     for item in items:
-        # Shown as "recap" on the page (site/app.js): stored only when true.
+        # Shown as "recap" on the page (site/js/incidents.js): stored only when true.
         if is_recap(item["clean_title"], registry):
             item["recap"] = True
         else:

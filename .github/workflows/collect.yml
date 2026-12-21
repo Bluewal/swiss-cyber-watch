@@ -166,21 +166,26 @@ jobs:
           fi
           # Creates the project on the first run; fails harmlessly once it exists.
           npx --yes "wrangler@${WRANGLER_VERSION}" pages project create "$PAGES_PROJECT" --production-branch=main >/dev/null 2>&1 || true
-          # Cache busting: deploy a copy where style.css and app.js carry a content hash, so a
+          # Cache busting: deploy a copy where style.css and the scripts carry a content hash, so a
           # browser that kept an old copy loads the new one right after a deploy.
           rm -rf /tmp/out && cp -r site /tmp/out
           css=$(sha256sum site/style.css | cut -c1-10)
-          js=$(sha256sum site/app.js | cut -c1-10)
           # about.js too: Safari kept an old script after a deploy, so a new setting did nothing.
           ab=$(sha256sum site/about.js | cut -c1-10)
           # Every page of the site, so a new page cannot be forgotten.
-          sed -i "s#href=\"style.css\"#href=\"style.css?v=${css}\"#; s#href=\"/style.css\"#href=\"/style.css?v=${css}\"#; s#src=\"app.js\"#src=\"app.js?v=${js}\"#" /tmp/out/*.html
+          sed -i "s#href=\"style.css\"#href=\"style.css?v=${css}\"#; s#href=\"/style.css\"#href=\"/style.css?v=${css}\"#" /tmp/out/*.html
           sed -i "s#src=\"about.js\"#src=\"about.js?v=${ab}\"#" /tmp/out/about.html
-          # app.js and style.css are cached for good (_headers): every page must link them with the hash.
+          # The page's scripts (site/js/), each with its own hash; each must be linked from index.html.
+          for f in site/js/*.js; do
+            name=$(basename "$f"); h=$(sha256sum "$f" | cut -c1-10)
+            sed -i "s#src=\"js/${name}\"#src=\"js/${name}?v=${h}\"#" /tmp/out/index.html
+            grep -q "js/${name}?v=${h}" /tmp/out/index.html || { echo "::error::index.html links js/${name} without its hash"; exit 1; }
+          done
+          # The scripts and style.css are cached for good (_headers): every page must link them with the hash.
           for page in /tmp/out/*.html; do
             grep -q "style.css?v=${css}" "$page" || { echo "::error::$page links style.css without its hash"; exit 1; }
           done
-          grep -q "app.js?v=${js}" /tmp/out/index.html || { echo "::error::index.html links app.js without its hash"; exit 1; }
+          grep -q 'src="js/[^"?]*"' /tmp/out/index.html && { echo "::error::index.html links a script without its hash"; exit 1; }
           grep -q "about.js?v=${ab}" /tmp/out/about.html || { echo "::error::about.html links about.js without its hash"; exit 1; }
           npx --yes "wrangler@${WRANGLER_VERSION}" pages deploy /tmp/out \
             --project-name="$PAGES_PROJECT" --branch=main --commit-dirty=true

@@ -1,5 +1,5 @@
 """Do the figures and the lists of the page say the same thing, on the live data? Manual test (ai-eval.yml,
-test "figures"). Reads the public data of swisscyberwat.ch and redoes, in Python, what site/app.js does with it:
+test "figures"). Reads the public data of swisscyberwat.ch and redoes, in Python, what the page (site/js/) does with it:
 the incident log, the "Stories per day" chart, the incident tile and the map. Prints counts only, never a
 title or an organisation: the run logs of the repository are public.
 """
@@ -41,7 +41,7 @@ def main():
         lines.append(f"- {'ok' if ok else '**PROBLEM**'}: {text}")
 
     # Story starts: the earliest Swiss-related article of each story, whatever the period (story_starts,
-    # storyStarts in app.js).
+    # storyStarts in js/top.js).
     starts = {}
     for i in items:
         if i["swiss"] and (i["cluster"] not in starts or i["published"] < starts[i["cluster"]]):
@@ -88,7 +88,7 @@ def main():
         coll = {r["name"]: r["incidents"] for r in F["places"] if r["incidents"]}
         diff = sum(1 for p in set(coll) | set(swiss_map) if coll.get(p, 0) != swiss_map[p])
         check(diff == 0, f"map: places where the collector's count differs from the map's: {diff}")
-        # Day of a story: the page counts by the reader's calendar day (localDay in app.js, since 19.12.2026),
+        # Day of a story: the page counts by the reader's calendar day (localDay in js/core.js, since 19.12.2026),
         # like the log's day headings; before, the charts counted by UTC day and moved these to the day before.
         begun = [ts(starts[c]) for c in swiss if ts(starts[c]) >= since]
         shifted = sum(1 for t in begun if t.date() != t.astimezone(ZURICH).date())

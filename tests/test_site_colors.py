@@ -23,9 +23,10 @@ class ColoursComeFromThePalette(unittest.TestCase):
         self.assertEqual(bad, [], "colour written straight into a rule: use a palette variable")
 
     def test_charts(self):
-        text = (SITE / "app.js").read_text("utf-8")
-        found = [m.group(0) for m in re.finditer(r"[\"']#[0-9A-Fa-f]{3,8}[\"']|rgba?\(", text)]
-        self.assertEqual(found, [], "colour written straight into app.js: read it from the palette (C.*)")
+        for script in sorted((SITE / "js").glob("*.js")):
+            text = script.read_text("utf-8")
+            found = [m.group(0) for m in re.finditer(r"[\"']#[0-9A-Fa-f]{3,8}[\"']|rgba?\(", text)]
+            self.assertEqual(found, [], f"colour written straight into js/{script.name}: read it from the palette (C.*)")
 
     def test_dark_only(self):
         for page in ("index.html", "about.html", "changelog.html", "404.html"):
