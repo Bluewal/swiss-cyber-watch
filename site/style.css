@@ -1,4 +1,4 @@
-/* Visual language shared with lucienpannatier.ch: console, lamps, mono type, quiet borders. */
+/* Its own visual language (first drawn from lucienpannatier.ch): lamps, mono type, quiet borders. */
 @font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: swap; src: url("fonts/JetBrainsMono-Regular.woff2") format("woff2"); }
 @font-face { font-family: "JetBrains Mono"; font-weight: 500; font-display: swap; src: url("fonts/JetBrainsMono-Medium.woff2") format("woff2"); }
 @font-face { font-family: "JetBrains Mono"; font-weight: 700; font-display: swap; src: url("fonts/JetBrainsMono-Bold.woff2") format("woff2"); }
@@ -111,75 +111,72 @@ button, select, input { font: inherit; color: inherit; }
 
 main { padding-bottom: 40px; }
 
-/* Hero console */
-.hero { position: relative; padding: 22px 0 16px; }
-.hero-glow { position: absolute; top: -140px; left: 50%; transform: translateX(-50%); width: 900px; height: 520px; max-width: 100vw; background: radial-gradient(ellipse at center, var(--glow), transparent 68%); pointer-events: none; }
-.console { position: relative; border: 1px solid var(--border); border-radius: 12px; background: linear-gradient(180deg, var(--bg-elevated), var(--bg)); box-shadow: 0 24px 60px -30px var(--shadow), inset 0 1px 0 var(--inner-light); overflow: hidden; }
-.console-top { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--tint); }
-.console-top .lamp { width: 11px; height: 11px; border-radius: 50%; background: var(--fg-faint); }
-.console-top .lamp.b { background: var(--blue); }
-/* The command line lives in the title bar: one line instead of two. */
-.console-top .cmdline { margin-left: 8px; min-width: 0; color: var(--fg-dim); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: clip; }
-.console-body { padding: 14px 24px 16px; }
-.cmdline .u { color: var(--ok); }
-.cmdline .p { color: var(--blue); }
-#typed { color: var(--fg-strong); }
-.cursor { display: inline-block; width: 9px; height: 1.05em; background: var(--blue); vertical-align: text-bottom; margin-left: 2px; animation: blink 1.05s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
-.cursor.rest { animation: none; }
-/* The mark (site/mark.svg) marks the title: about the height of its capitals, the tagline below it,
-   the same layout on every width. */
-.idblock { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; }
-.idblock .mark { grid-column: 1; grid-row: 1; width: 48px; height: 48px; }
-.idblock .name { grid-column: 2; grid-row: 1; }
-.idblock .tagline { grid-column: 1 / 3; grid-row: 2; }
-.idblock .statusbar { grid-column: 3; grid-row: 1 / span 2; align-self: end; margin-top: 0; justify-content: flex-end; }
-/* Up to 1300 px the tagline beside the status bar would wrap mid-sentence (iPad landscape): status bar below. */
-@media (max-width: 1300px) {
-  .idblock { grid-template-columns: auto minmax(0, 1fr); }
-  .idblock .statusbar { grid-column: 1 / -1; grid-row: auto; justify-content: flex-start; margin-top: 12px; }
-}
-@media (max-width: 860px) {
-  .idblock { grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; }
-  .idblock .mark { width: 36px; height: 36px; }
-  .idblock .statusbar { grid-column: 1 / -1; grid-row: auto; justify-content: flex-start; margin-top: 12px; }
-}
-.js .idblock { opacity: 0; transform: translateY(6px); transition: opacity .5s ease, transform .5s ease; }
-.js .idblock.show { opacity: 1; transform: none; }
-.name { font-family: var(--display); font-size: clamp(1.45rem, 3.4vw, 2rem); line-height: 1.02; color: var(--fg-strong); font-weight: 700; letter-spacing: -.02em; }
-.tagline { margin: 6px 0 0; color: var(--fg-dim); max-width: 72ch; font-size: 13px; }
-.statusbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.svc { display: flex; align-items: center; gap: 9px; border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 12.5px; background: var(--tint); max-width: 100%; }
-a.svc { color: inherit; text-decoration: none; cursor: pointer; transition: border-color .2s; }
-a.svc:hover, a.svc:focus-visible { border-color: var(--border-bright); }
-a.svc:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-.svc .st { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--fg-faint); }
-.svc .st.ok { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
-.svc .st.on { background: var(--blue); box-shadow: 0 0 8px var(--blue); }
-.svc .st.warn { background: var(--warn); box-shadow: 0 0 8px var(--warn); }
-.svc .lbl { color: var(--fg-dim); }
-.svc .val { color: var(--fg-strong); }
-.svc .val .next { color: var(--fg-dim); }
-/* Room for the final text from the first paint, so nothing below moves when the data arrives
-   (Lighthouse measured the status bar pushing the page down). Monospace: ch is exact. */
+/* Identity band: who the site is for on the left (mark, name, what it does), the state of the collection on
+   the right (one status lamp, the sources, the last and next run with the run gauge), then what is new since
+   the reader's previous visit and the latest OFCS alert, as two pills shown only when there is something. */
+.idband { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 32px; margin: 18px 0 14px; padding: 18px 24px;
+  border: 1px solid var(--border); border-radius: 14px;
+  background: radial-gradient(110% 160% at 0% 0%, color-mix(in srgb, var(--blue) 11%, transparent), transparent 55%), var(--bg-elevated);
+  box-shadow: 0 24px 60px -30px var(--shadow), inset 0 1px 0 var(--inner-light); }
+.id-l { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.id-mark { width: 52px; height: 52px; flex: none; filter: drop-shadow(0 0 14px color-mix(in srgb, var(--blue) 28%, transparent)); }
+.id-txt { min-width: 0; }
+.id-cmd { margin: 0 0 3px; font-size: 11.5px; color: var(--blue); opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.name { font-family: var(--display); font-size: clamp(1.4rem, 2.6vw, 1.75rem); line-height: 1.08; color: var(--fg-strong); font-weight: 700; letter-spacing: -.02em; margin: 0; }
+.tagline { margin: 6px 0 0; color: var(--fg-dim); font-family: var(--read); font-size: 13.5px; line-height: 1.45; }
+.id-r { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; min-width: 0; }
+.id-st { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 6px 18px; font-size: 12.5px; color: var(--fg); }
+.id-st .it { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; padding-bottom: 7px; }
+.id-st .st { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--fg-faint); }
+.id-st .st.ok { background: var(--ok); box-shadow: 0 0 9px var(--ok); }
+.id-st .st.warn { background: var(--warn); box-shadow: 0 0 9px var(--warn); }
+.id-st .warn { color: var(--warn); }
+.id-st .src { color: inherit; text-decoration: none; border-bottom: 1px dotted transparent; }
+.id-st .src.warn { color: var(--warn); }
+.id-st .src:hover, .id-st .src:focus-visible { border-bottom-color: currentColor; }
+.id-st .now { display: inline-block; position: relative; padding-bottom: 7px; color: var(--fg-dim); }
+.id-st .now #p-updated { color: var(--fg-strong); }
+/* Room for the final text from the first paint, so nothing below moves when the data arrives. */
 #p-status { display: inline-block; min-width: 11ch; }
-#p-sources { display: inline-block; min-width: 8ch; }
-.svc.i2 .val { display: inline-block; min-width: 27ch; }
-/* The latest OFCS alert (app.js, renderAlert): shown only when there is one of the last 7 days; one line. */
-.svc[hidden] { display: none; }
-.svc.alert { min-width: 0; }
-.svc.alert .lbl { white-space: nowrap; }
-.svc.alert .val { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 52ch; }
-.js .statusbar .svc { opacity: 0; transform: translateY(4px); transition: opacity .35s ease, transform .35s ease; }
-.js .statusbar.boot .svc { opacity: 1; transform: none; }
-.js .statusbar .svc.i1 { transition-delay: 180ms; }
-.js .statusbar .svc.i2 { transition-delay: 360ms; }
-.js .statusbar .svc.i3 { transition-delay: 540ms; }
-.js .statusbar.boot .svc.now .st { animation: pulse 2.4s ease-in-out .8s infinite; }
-/* The run gauge (app.js, runGauge): a hairline along the foot of the "updated" pill, filling from the last
+.id-st .now .next { display: inline-block; min-width: 18ch; white-space: pre; }
+.id-acts { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; max-width: 100%; }
+.pill { display: inline-flex; align-items: center; gap: 8px; max-width: min(100%, 480px); padding: 5px 12px; border-radius: 999px;
+  font-size: 12px; text-decoration: none; transition: border-color .2s, background-color .2s; }
+.pill[hidden] { display: none; }
+.pill .d { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.pill .lbl { white-space: nowrap; }
+.pill .txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pill.visit { color: var(--blue); border: 1px solid color-mix(in srgb, var(--blue) 38%, transparent); background: color-mix(in srgb, var(--blue) 8%, transparent); }
+.pill.visit .d { background: var(--blue); box-shadow: 0 0 6px var(--blue); animation: pulse 2.4s ease-in-out 1s 3; }
+.pill.ofcs { color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent); background: color-mix(in srgb, var(--warn) 9%, transparent); }
+.pill.ofcs .d { background: var(--warn); }
+.pill.ofcs .lbl::after { content: " ·"; }
+.pill.visit:hover, .pill.visit:focus-visible { border-color: var(--blue); }
+.pill.ofcs:hover, .pill.ofcs:focus-visible { border-color: var(--warn); }
+.pill:focus-visible, .id-st .src:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+/* Fades in once per visit (app.js, boot). */
+.js .idband { opacity: 0; transform: translateY(6px); transition: opacity .5s ease, transform .5s ease; }
+.js .idband.show { opacity: 1; transform: none; }
+.js .idband.still { transition: none; }
+/* Under 1100 px the status goes below the name, left-aligned. */
+@media (max-width: 1100px) {
+  .idband { grid-template-columns: 1fr; gap: 14px; }
+  .id-r, .id-acts { align-items: flex-start; }
+  .id-st { justify-content: flex-start; }
+}
+@media (max-width: 600px) {
+  .idband { margin: 12px 0 10px; padding: 14px 16px; }
+  .id-l { gap: 12px; align-items: flex-start; }
+  .id-mark { width: 40px; height: 40px; margin-top: 2px; }
+  .id-cmd { display: none; }
+  .tagline { font-size: 13px; }
+  .id-st { gap: 4px 14px; font-size: 12px; }
+  .id-st .now .next { display: none; }
+  .pill .v-long { display: none; }
+}
+/* The run gauge (app.js, runGauge): a hairline under "updated … · next in …", filling from the last
    collection to the next, in the accent with its glow. Due: full, breathing until the new data arrives. */
-.svc.now { position: relative; }
-.run-gauge { position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px; border-radius: 1px; overflow: hidden; pointer-events: none;
+.run-gauge { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 1px; overflow: hidden; pointer-events: none;
   background: color-mix(in srgb, var(--blue) 12%, transparent); }
 /* Filled with transform, never width: a width animated for half an hour laid the whole page out about
    30 times a second (a quarter of the main thread, idle, measured 21.12.2026: laggy on Windows). */
@@ -572,17 +569,6 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
   .periods { gap: 10px; }
   .periods button, .navlink { font-size: 12.5px; }
 
-  .hero { padding: 14px 0 12px; }
-  .console-top { padding: 10px 12px; gap: 6px; }
-  .console-top .lamp { width: 9px; height: 9px; }
-  .console-top .cmdline { font-size: 12px; margin-left: 6px; }
-  .cmdline .host { display: none; }
-  .console-body { padding: 12px 14px 14px; }
-  .tagline { font-size: 12px; line-height: 1.5; }
-  /* status pills become one quiet line */
-  .idblock .statusbar { margin-top: 10px; gap: 4px 16px; }
-  .svc { border: 0; padding: 0; background: none; gap: 6px; font-size: 12px; }
-  .run-gauge { left: 14px; right: 0; bottom: -5px; }
 
   .coverage-note { font-size: 11px; }
 
@@ -610,7 +596,6 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .ticker { overflow-x: auto; }
   .ticker-track { padding-left: 16px; }
-  .js .idblock, .js .statusbar .svc { opacity: 1; transform: none; }
   .map .ping { opacity: .55; transform: scale(1.6); stroke-dasharray: 2 3; }
   .ping-inline::after { opacity: .55; transform: scale(1.7); border-style: dashed; }
 }
@@ -618,7 +603,6 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
 .map-card .mc-orgs { color: var(--fg-strong); font-size: 12.5px; margin: 4px 0 2px; }
 .incidents .inc-place { display: inline-flex; width: auto; gap: 6px; margin: 0 0 10px; }
 .incidents .inc-follow { color: var(--fg-dim); font-size: 12px; margin: 0 0 8px; }
-@media (max-width: 600px) { .tagline { display: none; } }
 /* Incidents first, the map beside them. */
 /* The map takes the wider column: Switzerland is 1.6 times wider than tall, so its size is its width. */
 .grid.board { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
@@ -634,12 +618,10 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
 .dot-inline { display: inline-block; width: 18px; border-top: 2px dotted var(--crit); margin: 0 5px 0 10px; vertical-align: middle; opacity: .8; }
 
 /* Prototype: more air, less small print in the first sections. */
-.idblock .tagline { max-width: none; }
 /* The map right under its title, then its places and the legend: a long incident log beside it leaves room
    at the bottom of the panel, not a gap above the map. */
 .map-panel .map { margin-block: 6px 0; }
 .map-panel .panel-foot { margin-bottom: 0; }
-.hero { padding: 14px 0 6px; }
 .grid { gap: 20px; margin-bottom: 20px; }
 .panel { padding: 24px 26px; margin-bottom: 20px; }
 .panel h2 { margin-bottom: 14px; }
@@ -667,7 +649,7 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
   .map-panel .places li { flex: none; }
   .inc-row .t { font-size: 16px; }
 }
-@media (max-width: 600px) { .console-top { display: none; } .coverage-note { font-size: 10.5px; } }
+@media (max-width: 600px) { .coverage-note { font-size: 10.5px; } }
 
 /* Prototype: key figures as instrument tiles. */
 .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 10px 0 8px; }
@@ -706,7 +688,6 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
   .spark { height: 22px; margin-bottom: 7px; }
   .k-meta { font-size: 11px; }
 }
-.tagline .tl-2 { display: block; }  /* the promise on its own line, never cut in two */
 .k-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }  /* one line in every tile */
 @media (max-width: 600px) { .k-meta { white-space: normal; } }
 /* Key figure words that depend on the width (see tile() in app.js). */
@@ -831,3 +812,7 @@ details.day > summary h2 { display: flex; align-items: baseline; gap: 12px; }
 details.day > summary h2::after { content: "+"; color: var(--fg-dim); font-size: 16px; margin-left: auto; }
 details.day[open] > summary h2::after { content: "–"; }
 details.day .day-n { color: var(--fg-dim); font-size: 12px; font-family: var(--mono); font-weight: 400; }
+
+/* Under the incident log: a missing incident can be reported (about.html#corrections). */
+.missed { display: inline-block; margin-top: 8px; font-size: 12px; color: var(--blue); text-decoration: none; }
+.missed:hover, .missed:focus-visible { text-decoration: underline; }

@@ -853,11 +853,13 @@ function renderStatus() {
   const degraded = ok < total * OPERATIONAL_SHARE || official.some((s) => !s.ok);
   $("p-status").textContent = stale ? "stale" : degraded ? "degraded" : "operational";
   lamp.className = "st " + (stale || degraded ? "warn" : "ok");
-  $("p-sources").textContent = `${ok}/${total} up`;
+  $("p-status-item").classList.toggle("warn", stale || degraded);
+  // "24 sources" when all work; "23/24 sources" when some do not, in amber only when the site is degraded.
+  $("p-sources").textContent = ok === total ? `${total} sources` : `${ok}/${total} sources`;
   // The sources pill opens the sources table (sourcesLink), the names of those not working on hover. Its
   // lamp follows the status rule above: one outlet down for a while is normal, not a warning.
   const down = sources.filter((s) => !s.ok).map((s) => s.name);
-  $("p-sources-lamp").className = "st " + (degraded ? "warn" : "on");
+  $("p-sources-link").classList.toggle("warn", degraded);
   $("p-sources-link").title = down.length ? `Not working: ${down.join(", ")}. Click for the sources table.` : "All sources working. Click for the sources table.";
   $("p-updated").textContent = updatedLabel(META.generated);
   const due = nextUpdate(META.generated);
@@ -865,11 +867,11 @@ function renderStatus() {
   runGauge(Date.parse(META.generated), due);
 }
 
-// The time to the next collection, as a thin line along the foot of the "updated" pill: it fills from the
+// The time to the next collection, as a thin line under "updated … · next in …": it fills from the
 // last run to the next one. Drawn by a CSS animation started once per run (smooth, no timer); with reduced
 // motion, set once a minute by renderStatus. Hidden when no run is announced (late or failed).
 function runGauge(gen, due) {
-  const pill = document.querySelector(".svc.now");
+  const pill = document.querySelector(".id-st .now");
   if (!pill) return;
   let bar = pill.querySelector(".run-gauge");
   if (!bar) { bar = el("span", { class: "run-gauge", "aria-hidden": "true" }, el("i")); pill.append(bar); }
@@ -889,26 +891,12 @@ function runGauge(gen, due) {
 }
 
 function boot() {
-  const typed = $("typed"), id = $("idblock"), bar = $("statusbar");
-  // The title shows at once; only the command line types, quickly. The status pills follow it.
-  id.classList.add("show");
-  // The cursor blinks a few times, then rests, as a terminal whose command has finished (style.css, .rest).
-  const cursor = document.querySelector(".cmdline .cursor");
-  const rest = () => setTimeout(() => cursor && cursor.classList.add("rest"), 4200);
-  const done = () => { setTimeout(() => bar.classList.add("boot"), 120); rest(); };
-  // Typed once per visit: a reload or a return from the About page shows everything at once.
+  // The band fades in once per visit; a reload or a return from the About page shows it at once.
   let seen = false;
   try { seen = sessionStorage.getItem("scw-booted") === "1"; sessionStorage.setItem("scw-booted", "1"); } catch (e) { /* storage blocked */ }
-  if (REDUCED || seen) { bar.classList.add("boot"); rest(); return; }
-  const text = typed.textContent;
-  typed.textContent = "";
-  let i = 0;
-  const tick = () => {
-    typed.textContent = text.slice(0, ++i);
-    if (i < text.length) setTimeout(tick, 10 + Math.random() * 14);
-    else done();
-  };
-  setTimeout(tick, 80);
+  const band = $("idband");
+  if (REDUCED || seen) band.classList.add("still");
+  band.classList.add("show");
 }
 
 // The incident log: one line per story, grouped by the day of its latest article (today, yesterday, a
@@ -1028,15 +1016,18 @@ function renderIncidents(period) {
   if (followUps > 0) {
     box.append(el("p", { class: "inc-follow", text: `${F.incidents} new · ${followUps} follow-up${followUps > 1 ? "s" : ""} of earlier incidents` }));
   }
-  // Since the previous visit: new incidents and known ones with new articles, said once above the list.
-  if (VISIT.prev !== null) {
+  // Since the previous visit: new incidents and known ones with new articles, said once in the band at the
+  // top (index.html, #p-visit); it leads to this log.
+  if (VISIT.prev !== null && !state.place) {
     const sts = all.map(storyStatus).filter(Boolean);
     const nNew = sts.filter((x) => x.kind === "new").length, nUpd = sts.length - nNew;
-    if (sts.length) {
-      const parts = [nNew ? `${nNew} new incident${nNew > 1 ? "s" : ""}` : "", nUpd ? `${nUpd} updated` : ""].filter(Boolean);
-      box.append(el("p", { class: "inc-new", title: "Marked since your previous visit. Only your browser keeps that time; it can be turned off on the About page." },
-        el("span", { class: "st", "aria-hidden": "true" }), `${parts.join(" · ")} since ${visitLabel(VISIT.prev)}`));
-    }
+    const s = (n) => (n > 1 ? "s" : "");
+    const what = nNew && nUpd ? `${nNew} new · ${nUpd} updated incident${s(nUpd)}`
+      : nNew ? `${nNew} new incident${s(nNew)}` : `${nUpd} incident${s(nUpd)} updated`;
+    // "since your visit at 10:23", shortened on a phone to "since 10:23" (style.css, .v-long).
+    const when = visitLabel(VISIT.prev), prep = /^\d/.test(when) ? (when.includes(":") ? "at " : "on ") : "";
+    $("p-visit-text").replaceChildren(`${what} since `, el("span", { class: "v-long", text: `your visit ${prep}` }), when);
+    $("p-visit").hidden = !sts.length;
   }
   if (state.place) {
     const clear = el("button", { type: "button", class: "chip active inc-place", "aria-label": `Remove the ${state.place} filter` },

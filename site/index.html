@@ -46,24 +46,24 @@
 <div class="ticker" role="region" aria-label="Latest headlines"><div class="ticker-track" id="ticker"></div></div>
 
 <main class="wrap">
-  <section class="hero">
-    <div class="hero-glow" aria-hidden="true"></div>
-    <div class="console">
-      <div class="console-top"><span class="lamp"></span><span class="lamp"></span><span class="lamp b"></span>
-        <div class="cmdline"><span class="host"><span class="u">blueteam</span>@<span class="p">swisscyberwat.ch</span>:~</span>$ <span id="typed">watch -n 1800 cyber --country CH</span><span class="cursor" aria-hidden="true"></span></div>
+  <section class="idband" id="idband">
+    <div class="id-l">
+      <img class="id-mark" src="mark.svg" width="52" height="52" alt="">
+      <div class="id-txt">
+        <p class="id-cmd" aria-hidden="true">$ watch -n 1800 cyber --country CH</p>
+        <h1 class="name">Swiss Cyber Watch</h1>
+        <p class="tagline">Swiss cyber incidents from the press: who was hit, where and when.</p>
       </div>
-      <div class="console-body">
-        <div class="idblock" id="idblock">
-          <img class="mark" src="mark.svg" width="64" height="64" alt="">
-          <h1 class="name">Swiss Cyber Watch</h1>
-          <p class="tagline">Swiss cyber news turned into incidents: who was hit, where, and how often. <span class="tl-2">Every item links to its source.</span></p>
-          <div class="statusbar" id="statusbar">
-            <div class="svc i0"><span class="st" id="p-status-lamp"></span><span class="lbl">status</span><span class="val" id="p-status">loading</span></div>
-            <a class="svc i1" href="#sources-panel" id="p-sources-link"><span class="st on" id="p-sources-lamp"></span><span class="lbl">sources</span><span class="val" id="p-sources">–</span></a>
-            <div class="svc i2 now"><span class="st on"></span><span class="lbl">updated</span><span class="val"><span id="p-updated">–</span><span class="next" id="p-next"></span></span></div>
-            <a class="svc i3 alert" id="p-alert" hidden rel="noopener noreferrer"><span class="st warn"></span><span class="lbl">OFCS alert</span><span class="val" id="p-alert-text"></span></a>
-          </div>
-        </div>
+    </div>
+    <div class="id-r">
+      <div class="id-st" id="statusbar">
+        <span class="it" id="p-status-item"><span class="st" id="p-status-lamp"></span><span id="p-status">loading</span></span>
+        <a class="it src" href="#sources-panel" id="p-sources-link"><span id="p-sources">–</span></a>
+        <span class="it now"><span class="lbl">updated</span>&nbsp;<span id="p-updated">–</span><span class="next" id="p-next"></span></span>
+      </div>
+      <div class="id-acts">
+        <a class="pill visit" id="p-visit" href="#h-incidents" hidden title="Marked since your previous visit. Only your browser keeps that time; it can be turned off on the About page."><span class="d" aria-hidden="true"></span><span class="txt" id="p-visit-text"></span><span aria-hidden="true">→</span></a>
+        <a class="pill ofcs" id="p-alert" hidden rel="noopener noreferrer"><span class="d" aria-hidden="true"></span><span class="lbl">OFCS alert</span><span class="txt" id="p-alert-text"></span><span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
@@ -78,6 +78,7 @@
       <div id="incidents" class="incidents"><p class="empty">Nothing yet.</p></div>
       <button type="button" id="inc-more" class="more" hidden>show more</button>
       <p class="panel-foot">As reported in the press, grouped across outlets. Not verified by this site.</p>
+      <a class="missed" href="about.html#corrections">An incident missing? Report it →</a>
     </section>
     <section class="panel map-panel" aria-labelledby="h-map">
       <h2 id="h-map">Where in Switzerland</h2>
