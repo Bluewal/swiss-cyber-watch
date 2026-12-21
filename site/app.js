@@ -615,7 +615,8 @@ function renderMap(period) {
   // The radar sweep's centre (below) and the time its needle takes for one turn.
   const SX = W / 2, SY = H / 2, TURN = 1300;
   // A period switch: one ring from the centre, as a new scan (style.css, .scan); removed when done.
-  if (MAP_SCAN && !REDUCED && mapSwept) {
+  const scanning = MAP_SCAN && !REDUCED && mapSwept;
+  if (scanning) {
     const ring = svg("circle", { cx: SX, cy: SY, r: Math.hypot(W, H) / 2, class: "scan" });
     ring.addEventListener("animationend", () => ring.remove());
     fx.append(ring);
@@ -731,6 +732,14 @@ function renderMap(period) {
       const ping = svg("circle", { cx, cy, r: size + 2, class: "ping" + (row.incidents ? " inc" : "") });
       ping.style.animationDelay = `${(pings++ % 5) * 0.7}s`;
       fx.append(ping);
+    }
+    // A period switch: the place answers as the scan ring (radius 377 x .04 -> .53 in 1 s) reaches it.
+    if (scanning) {
+      const echo = svg("circle", { cx, cy, r: size + 2, class: "echo" });
+      const t = Math.min(1, Math.max(0, (Math.hypot(cx - SX, cy - SY) / 377 - 0.04) / 0.49));
+      echo.style.animationDelay = `${Math.round(t * 1000)}ms`;
+      echo.addEventListener("animationend", () => echo.remove());
+      fx.append(echo);
     }
     if (row.incidents) g.append(svg("circle", { cx, cy, r: size + 2, class: "ring" }));
     g.append(svg("circle", { cx, cy, r: size, class: "city" + (row.incidents ? " inc" : "") }));
