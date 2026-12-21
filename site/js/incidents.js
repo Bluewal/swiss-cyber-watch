@@ -101,6 +101,51 @@ function incidentLine(c, started) {
   return row;
 }
 
+// A quiet period: fewer than QUIET_MIN incidents in the log (one more beside the map, where there is room).
+// It is then completed with the latest ones before
+// the period, under their own heading, so the log is never an empty box and never passes them off as recent.
+const QUIET_MIN = NARROW ? 3 : 4;
+function earlierIncidents(shown, n) {
+  const ids = new Set(shown.map((c) => c.items[0].cluster)), since = dataTime() - state.days * 86400e3;
+  return clusters(ITEMS.filter((i) => i.swiss))
+    .filter((c) => c.latest.category === "incident" && !ids.has(c.items[0].cluster) && Date.parse(c.newest.published) < since)
+    .sort((a, b) => b.newest.published.localeCompare(a.newest.published)).slice(0, n);
+}
+
+// Under "no incident": the sources did answer, and when they were last read. A calm week and a site that
+// stopped collecting must not look the same (renderStatus keeps it up to date).
+function quietSources() {
+  const node = $("quiet-src");
+  if (!node || !META.generated) return;
+  if (Date.now() - Date.parse(META.generated) > STALE_MS) { node.textContent = `last collection ${updatedLabel(META.generated)}`; return; }
+  const sources = META.sources || [], ok = sources.filter((s) => s.ok).length;
+  node.replaceChildren(el("span", { class: "seg", text: `${ok === sources.length ? ok : `${ok} of ${sources.length}`} sources working` }),
+    " · ", el("span", { class: "seg", text: `collected ${updatedLabel(META.generated)}` }));
+}
+
+// No incident at all in the period: said plainly, with the next longer period drawn day by day (when was the
+// last one, how busy was it before) and one click away. A fact, no praise: a quiet press is not a safe country.
+function quietBlock() {
+  const late = !META.generated || Date.now() - Date.parse(META.generated) > STALE_MS;
+  const block = el("div", { class: "quiet" },
+    el("p", { class: "quiet-t", text: late ? "The data is late: no recent incident to show" : `No Swiss incident reported in the last ${state.days} days` }),
+    el("p", { class: "quiet-s", id: "quiet-src" }));
+  const wider = { 7: 30, 30: 90 }[state.days], F = wider && (STATS.periods || {})[String(wider)];
+  if (F && F.incidents) {
+    const end = dataTime(), start = coverageStart(), first = start === null ? "" : localDay(start);
+    const days = localDays(end - wider * 86400e3, end), count = new Map();
+    for (const t of Object.values(F.incident_started || {})) if (Date.parse(t) >= end - wider * 86400e3) count.set(localDay(t), (count.get(localDay(t)) || 0) + 1);
+    const go = el("button", { type: "button", class: "quiet-go", title: `Show the last ${wider} days` },
+      dayBars(days.map((d) => count.get(d) || 0), C.crit, null, days.map((d) => d < first)),
+      el("span", { class: "quiet-ax" }, el("span", { text: shortDate(days[0]) }),
+        el("b", { text: `${F.incidents} in the last ${wider} days →` }), el("span", { text: late ? shortDate(days[days.length - 1]) : "today" })));
+    go.addEventListener("click", () => document.querySelector(`.periods button[data-days="${wider}"]`).click());
+    block.append(go);
+    if (days[0] < first) block.append(el("p", { class: "quiet-s", text: `Paler days: before the collection started on ${shortDate(first)}, incomplete.` }));
+  }
+  return block;
+}
+
 function renderIncidents(period) {
   const box = $("incidents");
   // Same definition as the "incidents" key figure: Swiss-related stories whose headline reports an
@@ -116,7 +161,7 @@ function renderIncidents(period) {
   // ones (marked "since …"). Said here, so the log and the figure never seem to disagree.
   const followUps = F && !state.place ? all.length - (F.incidents || 0) : 0;
   if (followUps > 0) {
-    box.append(el("p", { class: "inc-follow", text: `${F.incidents} new · ${followUps} follow-up${followUps > 1 ? "s" : ""} of earlier incidents` }));
+    box.append(el("p", { class: "inc-follow", text: `${F.incidents ? `${F.incidents} new` : "No new incident"} · ${followUps} follow-up${followUps > 1 ? "s" : ""} of earlier ${F.incidents ? "incidents" : "ones"}` }));
   }
   // Since the previous visit: new incidents and known ones with new articles, said once in the band at the
   // top (index.html, #p-visit); it leads to this log.
@@ -143,10 +188,10 @@ function renderIncidents(period) {
   const grid = box.closest(".grid");
   // Opened on purpose, the list may run longer than the map beside it: the map panel then keeps its own height.
   grid.classList.toggle("inc-open", state.incOpen && list.length > first);
+  const earlier = state.place || list.length >= QUIET_MIN ? [] : earlierIncidents(list, list.length ? QUIET_MIN - list.length : 3);
   if (!list.length) {
-    more.hidden = true;
-    box.append(el("p", { class: "empty", text: "no Swiss incident story in this period" }));
-    return;
+    if (state.place) box.append(el("p", { class: "empty", text: `no incident here in the last ${state.days} days` }));
+    else { box.append(quietBlock()); quietSources(); }
   }
   // Beside the map (wide screens), older stories fill the room left under today's, up to INC_MAX lines,
   // as long as the list stays within the map's own height.
@@ -166,6 +211,11 @@ function renderIncidents(period) {
     const row = incidentLine(c, F && F.incident_started ? F.incident_started[c.items[0].cluster] : null);
     group.append(row);
     rows.push(row);
+  }
+  if (earlier.length) {
+    const shown90 = ((STATS.periods || {})["90"] || {}).incident_started || {};
+    box.append(el("div", { class: "inc-day" }, el("span", { text: "earlier" }), el("span", { text: `before the last ${state.days} days` })),
+      el("div", { class: "inc-group" }, ...earlier.map((c) => incidentLine(c, shown90[c.items[0].cluster] || null))));
   }
   if (fill && rows.length > first) {
     grid.classList.add("inc-measure");
