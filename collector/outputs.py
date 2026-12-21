@@ -186,10 +186,13 @@ def period_figures(items: list[dict], patterns, now: dt.datetime, days: int) -> 
             if place["name"] not in named:
                 continue
             row = places.setdefault(place["name"], {"name": place["name"], "stories": 0, "incidents": 0,
-                                                    "last": cid, "newest": newest(group)})
+                                                    "last": cid, "newest": newest(group), "started": ""})
             row["stories"] += 1
             if lead_item(group)["category"] == "incident":
                 row["incidents"] += 1
+                # When the latest incident there began (its first article), not when it was last covered:
+                # a map says where and when it hit; a late repeat by another outlet is not a new attack.
+                row["started"] = max(row["started"], starts.get(cid) or min(i["published"] for i in group))
             if newest(group) > row["newest"]:
                 row["last"], row["newest"] = cid, newest(group)
     # The key figure counts incidents first reported in the period; the list also shows the follow-ups
@@ -282,8 +285,8 @@ def build_summary(items: list[dict], stats: dict, places_cfg: dict, now: dt.date
 
 def week_summary(items: list[dict], stats: dict, places_cfg: dict, now: dt.datetime, sx, sy, k) -> dict:
     """The last 7 days for the lucienpannatier.ch section, as the dashboard shows them by default (20.12.2026):
-    its figures, incidents and ransomware claims per day, the places hit (with their newest article, for the
-    map's heat and its 24-hour pings) and the latest incident stories. Counted in period_figures, as the page."""
+    its figures, incidents and ransomware claims per day, the places hit (with the start of their latest
+    incident, for the map's heat and its 24-hour pings, and their newest article) and the latest incident stories. Counted in period_figures, as the page."""
     fig = (stats.get("periods") or {}).get("7") or period_figures(items, place_patterns(places_cfg), now, 7)
     since = now - dt.timedelta(days=7)
     # Every calendar day the rolling 7 days touch (8 unless it is exactly midnight UTC), so that the bars
@@ -293,7 +296,7 @@ def week_summary(items: list[dict], stats: dict, places_cfg: dict, now: dt.datet
     daily90 = (stats.get("ransomware") or {}).get("daily90") or {}
     where = {p["name"]: p for p in places_cfg.get("places", [])}
     places = [{"name": r["name"], "x": sx(where[r["name"]]["lon"] * k), "y": sy(where[r["name"]]["lat"]),
-               "incidents": r["incidents"], "newest": r["newest"]}
+               "incidents": r["incidents"], "newest": r["newest"], "started": r.get("started") or r["newest"]}
               for r in fig["places"] if r["name"] in where and r["incidents"]]
     groups: dict[str, list[dict]] = {}
     for item in items:

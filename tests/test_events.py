@@ -435,6 +435,25 @@ class WeekSummary(unittest.TestCase):
                 self.assertEqual(week["daily"][-1]["day"], now.date().isoformat())
                 self.assertLessEqual(len(week["incidents"]), 4)
 
+    def test_places_carry_the_start_of_their_latest_incident(self):
+        # 21.12.2026: a late repeat (LFM on Rolex, two days on) made Geneva ping as new on the map.
+        import datetime as dt
+        import json
+        import pathlib
+        import outputs
+        root = pathlib.Path(__file__).resolve().parent / "fixtures"
+        items = json.loads((root / "week_items.json").read_text(encoding="utf-8"))
+        places = json.loads((root / "week_places.json").read_text(encoding="utf-8"))
+        newest = max(outputs.parse_iso(i["published"]) for i in items)
+        fig = outputs.period_figures(items, outputs.place_patterns(places), newest, 7)
+        rows = [r for r in fig["places"] if r["incidents"]]
+        self.assertTrue(rows)
+        for r in rows:
+            self.assertTrue(r["started"])
+            self.assertLessEqual(r["started"], r["newest"])
+        week = outputs.week_summary(items, {"periods": {"7": fig}}, places, newest, lambda x: x, lambda y: y, 1)
+        self.assertTrue(all(p["started"] for p in week["places"]))
+
     def test_check_week_reports_bars_that_do_not_add_up(self):
         import outputs
         week = {"counts": {"incidents": 20}, "daily": [{"day": "2026-12-21", "incidents": 18}]}

@@ -370,6 +370,7 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
   font: 12px/1.45 var(--mono); color: var(--fg); box-shadow: 0 8px 24px var(--tip-shadow); pointer-events: none; }
 .map-card .mc-head { display: flex; gap: 8px; align-items: baseline; color: var(--fg-strong); }
 .map-card .mc-new { color: var(--blue); font-size: 10.5px; }
+.map-card .mc-again { color: var(--fg-dim); font-size: 10.5px; }
 .map-card .mc-counts { display: flex; gap: 12px; color: var(--fg-dim); margin: 2px 0 6px; }
 .map-card .mc-counts .crit { color: var(--crit); }
 .map-card .mc-title { color: var(--fg-strong); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }

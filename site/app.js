@@ -302,20 +302,27 @@ const storyPlaces = (c) => new Set(c.items.flatMap((i) => i.places || []));
 
 // The map: incident stories only, by place, with the organisations hit there (newest first).
 function incidentPlaces(period) {
-  const inc = incidentSet(), counts = new Map();
+  const inc = incidentSet(), counts = new Map(), F = figures();
   for (const c of clusters(period.filter((i) => inc.has(i.cluster)))) {
     const org = [c.latest, ...c.items].map((i) => i.ai_target).find(Boolean);  // as in the incident log
     for (const name of storyPlaces(c)) {
-      const row = counts.get(name) || { stories: 0, incidents: 0, last: null, orgs: [] };
+      const row = counts.get(name) || { stories: 0, incidents: 0, last: null, orgs: [], started: 0 };
       row.stories++; row.incidents++;
+      // When its latest incident began (first article), not when it was last covered: the map says where
+      // and when it hit; a late repeat by another outlet must not look like a new attack (21.12.2026, Rolex).
+      const begun = Date.parse((F && F.incident_started && F.incident_started[c.items[0].cluster])
+        || c.items.reduce((a, i) => (i.published < a ? i.published : a), c.items[0].published));
+      if (begun > row.started) row.started = begun;
+      if (!row.started) row.started = Date.parse(c.newest.published);
       row.orgs.push({ org, at: c.newest.published });
-      if (!row.last || c.newest.published > row.last.newest.published) row.last = c;
+      if (!row.last || c.newest.published > row.last.newest.published) { row.last = c; row.lastBegun = begun; }
       counts.set(name, row);
     }
   }
   for (const row of counts.values()) {
     row.newest = Date.parse(row.last.newest.published);
-    row.fresh = Date.now() - row.newest < 86400e3;
+    row.fresh = Date.now() - row.started < 86400e3;            // a new incident: pings, "new · 24 h"
+    row.again = !row.fresh && Date.now() - row.newest < 86400e3;  // an older one covered again today
     row.orgs = [...new Set(row.orgs.sort((a, b) => b.at.localeCompare(a.at)).map((o) => o.org).filter(Boolean))];
   }
   return counts;
@@ -634,12 +641,14 @@ function renderMap(period) {
     const lead = row.last.latest;
     card.replaceChildren(
       el("div", { class: "mc-head" }, el("b", { text: name }),
-        row.fresh ? el("span", { class: "mc-new", text: "new · 24 h" }) : null),
+        row.fresh ? el("span", { class: "mc-new", text: "new · 24 h" })
+          : row.again ? el("span", { class: "mc-again", text: "covered again · 24 h" }) : null),
       el("div", { class: "mc-counts" },
         el("span", { class: "crit", text: `${row.incidents} incident${row.incidents === 1 ? "" : "s"}` })),
       row.orgs.length ? el("div", { class: "mc-orgs", text: row.orgs.slice(0, 4).join(" · ") + (row.orgs.length > 4 ? ` · +${row.orgs.length - 4}` : "") }) : null,
       el("div", { class: "mc-title", text: lead.title }),
-      el("div", { class: "mc-meta", text: `${lead.source_name} · ${ago(row.last.newest.published)}` }),
+      el("div", { class: "mc-meta", text: `${lead.source_name} · ${ago(row.last.newest.published)}`
+        + (row.lastBegun && dayKey(row.lastBegun) !== dayKey(row.newest) ? ` · first reported ${new Date(row.lastBegun).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}` : "") }),
       el("div", { class: "mc-hint", text: touch ? "tap again to see its stories" : "click to see its stories" }));
     card.dataset.for = name;
     card.hidden = false;
@@ -684,7 +693,8 @@ function renderMap(period) {
     // the start of a shorter period). Counted in days, not as a share of the period: with incidents only, a
     // share of 30 or 90 days left every point bright.
     const horizon = Math.min(state.days, 14);
-    const age = Math.max(0, (Date.now() - row.newest) / 86400e3 - 1) / Math.max(1, horizon - 1);
+    // The heat fades from the start of the place's latest incident, as its pings (incidentPlaces).
+    const age = Math.max(0, (Date.now() - row.started) / 86400e3 - 1) / Math.max(1, horizon - 1);
     // Fades by colour, not transparency (style.css, .map .city-g): the grid would show through.
     const fade = 1 - 0.65 * Math.min(1, age);
     g.style.setProperty("--fade", `${Math.round(fade * 100)}%`);
