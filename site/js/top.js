@@ -85,6 +85,7 @@ function renderStatus() {
   const due = nextUpdate(META.generated);
   $("p-next").textContent = nextLabel(due);
   runGauge(Date.parse(META.generated), due);
+  quietSources();
 }
 
 // The time to the next collection, as a thin line under "updated … · next in …": it fills from the

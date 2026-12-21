@@ -539,7 +539,10 @@ function renderMap(period) {
     btn.addEventListener("click", () => selectPlace(state.place === name ? null : name));
     list.append(el("li", { class: row.incidents ? "inc" : "" }, btn));
   }
-  if (!ranked.length) list.append(el("li", {}, el("span", { text: "No place named yet" })));
+  // Nothing to place: said, and the legend of what is not there goes (style.css, .no-hits).
+  const F = figures(), none = F ? !F.incident_stories.length : true;
+  if (!ranked.length) list.append(el("li", { class: "no-place", text: none ? `No incident to place in the last ${state.days} days` : "No place known for these incidents yet" }));
+  box.closest(".map-panel").classList.toggle("no-hits", !ranked.length);
   box.replaceChildren(...[gridLayer, oldGlow, root, fx, card].filter(Boolean));
   box.onkeydown = (e) => { if (e.key === "Escape") hideCard(); };
   box.onclick = (e) => { if (!e.target.closest(".city-g")) hideCard(); };

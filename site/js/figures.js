@@ -111,7 +111,9 @@ function renderBrief() {
   };
   // Incidents: the newest one's start, so the tile says how fresh the log is.
   const starts = Object.values(F.incident_started || {}).sort();
-  const latest = starts.length ? `latest ${ago(starts[starts.length - 1])}` : "none in the period";
+  // None in the period: when the last one was, further back. The zero is not in the alert colour (.nil).
+  const past = Object.values(((STATS.periods || {})["90"] || {}).incident_started || {}).sort();
+  const latest = starts.length ? `latest ${ago(starts[starts.length - 1])}` : past.length ? `latest ${ago(past[past.length - 1])}` : "none in 90 days";
   const tiles = [
     // "Reported": counted from press and official reports, not every incident in Switzerland. On a phone the
     // word moves from the label (it would wrap) to the line below.
@@ -119,6 +121,7 @@ function renderBrief() {
       ["reported · ", `new · ${latest}`], "h-incidents"),
   ];
   const rwData = STATS.ransomware || {};
+  tiles[0].classList.toggle("nil", !F.incidents);
   if (claims != null) {
     const rw = rwData.daily90 || {};
     // The most active group, where the collector gives it for the period (30 and 90 days): a group, never a victim.

@@ -81,7 +81,7 @@
   <div class="grid board">
     <section class="panel inc-panel" aria-labelledby="h-incidents">
       <h2 id="h-incidents">Reported incidents</h2>
-      <div id="incidents" class="incidents"><p class="empty">Nothing yet.</p></div>
+      <div id="incidents" class="incidents"><p class="empty loading">Nothing yet.</p></div>
       <button type="button" id="inc-more" class="more" hidden>show more</button>
       <p class="panel-foot">As reported in the press, grouped across outlets. Not verified by this site.</p>
       <a class="missed" href="about.html#corrections">An incident missing? Report it →</a>
@@ -90,13 +90,13 @@
       <h2 id="h-map">Where in Switzerland</h2>
       <div id="map" class="map" role="group" aria-label="Map of Switzerland: places named in cyber stories, or the head office of an organisation named"></div>
       <ol id="places" class="places"></ol>
-      <p class="panel-foot"><span class="ping-inline inc"></span>new in the last 24 h · <span class="heat-scale">today <i></i> <span id="heat-end">2 weeks</span></span> · click to filter · incidents only, place reported or head office.</p>
+      <p class="panel-foot"><span class="ping-inline inc"></span>new in the last 24 h · <span class="lg"><span class="heat-scale">today <i></i> <span id="heat-end">2 weeks</span></span>&nbsp;·</span> click to filter&nbsp;· incidents only, place reported or head office.</p>
     </section>
   </div>
 
   <section class="panel chart-panel" aria-labelledby="h-daily">
     <h2 id="h-daily">Stories per day</h2>
-    <p class="lede">Swiss-related stories, <span id="daily-unit">on the day of their first article.</span> <span class="lamp-inline crit"></span>incidents <span class="lamp-inline on"></span>other cyber stories</p>
+    <p class="lede">Swiss-related stories, <span id="daily-unit">on the day of their first article.</span> <span class="lg"><span class="lamp-inline crit"></span>incidents</span> <span class="lg"><span class="lamp-inline on"></span>other cyber stories</span></p>
     <div id="daily-chart" class="chart tall" role="img" aria-label="Cyber stories per day"></div>
   </section>
 
@@ -114,7 +114,7 @@
     </section>
     <section class="panel chart-panel" aria-labelledby="h-radar">
       <h2 id="h-radar">Web attacks on Swiss sites</h2>
-      <p class="lede">Switzerland's daily share of web attacks blocked by Cloudflare (sites billed in Switzerland). <strong>A share, not a count.</strong> <span class="bar-inline"></span>unusual: over <span class="dot-inline"></span>twice the <span class="dash-inline"></span>90‑day median. Click a day for its news.</p>
+      <p class="lede">Switzerland's daily share of web attacks blocked by Cloudflare (sites billed in Switzerland). <strong>A share, not a count.</strong> <span class="lg"><span class="bar-inline"></span>unusual: over</span> <span class="lg"><span class="dot-inline"></span>twice the</span> <span class="lg"><span class="dash-inline"></span>90‑day median.</span> Click a day for its news.</p>
       <p class="radar-head" id="radar-head" aria-live="polite"></p>
       <div id="radar-chart" class="chart tall" role="group" aria-label="Switzerland's daily share of web attacks mitigated by Cloudflare"></div>
       <p class="radar-sum" id="radar-sum"></p>
