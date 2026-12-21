@@ -275,8 +275,10 @@ def week_summary(items: list[dict], stats: dict, places_cfg: dict, now: dt.datet
     its figures, incidents and ransomware claims per day, the places hit (with their newest article, for the
     map's heat and its 24-hour pings) and the latest incident stories. Counted in period_figures, as the page."""
     fig = (stats.get("periods") or {}).get("7") or period_figures(items, place_patterns(places_cfg), now, 7)
-    days = [(now - dt.timedelta(days=n)).date().isoformat() for n in range(6, -1, -1)]
     since = now - dt.timedelta(days=7)
+    # Every calendar day the rolling 7 days touch (8 unless it is exactly midnight UTC), so that the bars
+    # add up to the headline figure: an incident first reported 6 days and 20 hours ago still has its day.
+    days = [(since.date() + dt.timedelta(days=n)).isoformat() for n in range((now.date() - since.date()).days + 1)]
     started = [s for s in (fig.get("incident_started") or {}).values() if parse_iso(s) >= since]
     daily90 = (stats.get("ransomware") or {}).get("daily90") or {}
     where = {p["name"]: p for p in places_cfg.get("places", [])}
