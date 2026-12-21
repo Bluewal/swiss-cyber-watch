@@ -164,6 +164,26 @@
   "cluster": "8de68ba7b245f461"
  },
  {
+  "id": "52818bfccfa3e112",
+  "title": "Les HUG perturbés par une panne informatique, la cyberattaque écartée",
+  "link": "https://www.blick.ch/fr/suisse/romande/hug-une-panne-informatique-perturbe-les-blocs-operatoires/yxcz558",
+  "source": "blick-fr",
+  "source_name": "Blick Romandie",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-21T10:57:37Z",
+  "category": "other",
+  "swiss": true,
+  "ai_category": "other",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-21T16:47:49Z",
+  "places": [],
+  "cluster": "52818bfccfa3e112"
+ },
+ {
   "id": "d65e633ac402e83e",
   "title": "L'horloger Rolex victime d'une cyberattaque",
   "link": "https://www.rts.ch/info/economie/2026/article/rolex-des-donnees-clients-derobees-lors-d-une-cyberattaque-29455031.html?rts_source=rss_t",

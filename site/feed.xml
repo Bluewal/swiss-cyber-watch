@@ -35,6 +35,15 @@
     <summary>Law enforcement · tio.ch, Swissinfo, 20 Minuten, Blick Romandie, Swiss Federal Administration · 6 articles</summary>
   </entry>
   <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:52818bfccfa3e112</id>
+    <title>Les HUG perturbés par une panne informatique, la cyberattaque écartée</title>
+    <link rel="alternate" href="https://www.blick.ch/fr/suisse/romande/hug-une-panne-informatique-perturbe-les-blocs-operatoires/yxcz558"/>
+    <published>2026-12-21T10:57:37Z</published>
+    <updated>2026-12-21T10:57:37Z</updated>
+    <category term="other"/>
+    <summary>Context · Blick Romandie</summary>
+  </entry>
+  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:b713db85dd5836ef</id>
     <title>L'horloger Rolex victime d'une cyberattaque</title>
     <link rel="alternate" href="https://www.rts.ch/info/economie/2026/article/rolex-des-donnees-clients-derobees-lors-d-une-cyberattaque-29455031.html?rts_source=rss_t"/>
@@ -447,14 +456,5 @@
     <updated>2026-12-15T19:57:00Z</updated>
     <category term="incident"/>
     <summary>Incident · Le Temps (Cyber), The Local Switzerland, Swisscybersecurity.net, Netzwoche, RTS, 20 Minuten · 8 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:634bae013d6902b9</id>
-    <title>Kantone nehmen nach Cyberangriff Fischerei- und Jagdverwaltung vom Netz</title>
-    <link rel="alternate" href="https://www.inside-it.ch/kantone-nehmen-nach-cyberangriff-fischerei-und-jagdverwaltung-vom-netz-20261215"/>
-    <published>2026-12-15T10:37:46Z</published>
-    <updated>2026-12-15T14:35:47Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Inside IT, 20 Minuten · 2 articles</summary>
   </entry>
 </feed>
