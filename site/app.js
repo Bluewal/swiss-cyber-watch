@@ -528,30 +528,69 @@ let sweepTimers = [];
 // (21.12.2026: replaying the sweep on a switch made the places vanish and pop back).
 let GRID = null;
 let MAP_SCAN = false;  // set by a period switch (bind): the next map drawing sends one scan ring
+// The grid as one picture, for the sweep: a canvas with the same dots. A mask turning over the grid's 1,300
+// circles made the browser recompute the style of every circle on every frame (a custom property changing on
+// their parent: 25 ms a frame on a mid-range PC, measured 21.12.2026), and repaint them all: jerky on Edge,
+// above all while scrolling. One canvas has no children: the mask turns over a single picture.
+function gridCanvas(base, color) {
+  const w = base.clientWidth, h = base.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+  if (!w || !h) return null;
+  const cv = document.createElement("canvas");
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  cv.setAttribute("aria-hidden", "true");
+  const ctx = cv.getContext("2d");
+  if (!ctx) return null;
+  const vb = base.viewBox.baseVal, k = Math.min(cv.width / vb.width, cv.height / vb.height);
+  const ox = (cv.width - vb.width * k) / 2, oy = (cv.height - vb.height * k) / 2;
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  for (const c of base.querySelectorAll("circle")) {
+    const x = ox + c.cx.baseVal.value * k, y = oy + c.cy.baseVal.value * k, r = c.r.baseVal.value * k;
+    ctx.moveTo(x + r, y);
+    ctx.arc(x, y, r, 0, 2 * Math.PI);
+  }
+  ctx.fill();
+  return cv;
+}
+
 function runSweep(box, turn, reveal = false) {
   sweepTimers.forEach(clearTimeout);
   // First time: the grid is revealed under the needle by one rotating mask (style.css, .reveal), not 1,300
   // dot animations. Where masks cannot turn (older browsers), it fades in during the turn instead.
   box.classList.toggle("reveal", reveal);
-  box.classList.toggle("masked", reveal && MASK_TURNS);
   box.style.setProperty("--turn", `${turn}ms`);
-  // The afterglow: a bright copy of the grid, seen only in a band just behind the needle, so the dots light
-  // up as it passes and fade back, as on a radar screen. One more mask, gone after the turn (style.css).
-  box.querySelectorAll(".map-glow").forEach((n) => n.remove());
+  // The mask turns over a picture of the grid (gridCanvas), the grid itself hidden until the turn is done.
+  // The afterglow: a bright copy of it, seen only in a band just behind the needle, so the dots light up as
+  // it passes and fade back, as on a radar screen. One more mask, gone after the turn (style.css).
+  box.querySelectorAll(".map-cv, .map-glow").forEach((n) => n.remove());
   const base = box.querySelector(".map-grid");
+  let masked = false;
   if (reveal && MASK_TURNS && base) {
-    const glow = base.cloneNode(true);
-    glow.setAttribute("class", "map-glow");
-    base.after(glow);
+    const css = getComputedStyle(box);
+    const cv = gridCanvas(base, css.getPropertyValue("--map-px").trim() || "#202e4d");
+    const glow = cv && gridCanvas(base, css.getPropertyValue("--blue").trim() || "#5AA2FF");
+    if (cv && glow) {
+      cv.className = "map-cv";
+      glow.className = "map-glow";
+      base.after(cv, glow);
+      masked = true;
+    }
   }
-  box.classList.remove("sweep-wait", "settling");
+  box.classList.toggle("masked", masked);
+  box.classList.remove("sweep-wait");
   box.classList.add("sweeping");
-  // The ending: as the needle completes its turn, the heat around the places warms up (style.css,
-  // .settling); then the needle, rings and echoes leave the page.
-  sweepTimers = [setTimeout(() => box.classList.add("settling"), turn * 0.85),
+  // The ending: as the needle completes its turn, the grid takes the picture's place with the heat around
+  // the places already drawn, and the plain picture fades out over it (style.css, .map-cv.out): the heat
+  // warms up with one fading picture, not 600 dots changing colour frame by frame. Then the needle, rings
+  // and echoes leave.
+  sweepTimers = [setTimeout(() => {
+      if (!masked) return;
+      box.classList.remove("reveal", "masked");
+      box.querySelectorAll(".map-cv").forEach((n) => n.classList.add("out"));
+    }, turn),
     setTimeout(() => {
-      box.classList.remove("sweeping", "settling", "reveal", "masked");
-      box.querySelectorAll(".map-glow").forEach((n) => n.remove());
+      box.classList.remove("sweeping", "reveal", "masked");
+      box.querySelectorAll(".map-cv, .map-glow").forEach((n) => n.remove());
       box.querySelectorAll(".sweep, .blip").forEach((n) => n.remove());
     }, turn + 1000)];
 }
