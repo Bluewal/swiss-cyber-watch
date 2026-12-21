@@ -1,5 +1,25 @@
 [
  {
+  "id": "00974dcc418df7a5",
+  "title": "Ukrainer (22) wollte ältere Frau (90) betrügen",
+  "link": "https://www.blick.ch/schweiz/zentralschweiz/luzern/telefonbetrug-in-luzern-geldabholer-festgenommen/kf9fz3t",
+  "source": "blick-de",
+  "source_name": "Blick",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-21T12:39:00Z",
+  "category": "law",
+  "swiss": true,
+  "ai_category": "law",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-21T13:17:51Z",
+  "places": [],
+  "cluster": "00974dcc418df7a5"
+ },
+ {
   "id": "9bdaf9613cc0c32e",
   "title": "Cyberangriffe und Datenlecks – Hackerangriff bei Galaxus betrifft weniger Kundendaten",
   "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-hackerangriff-bei-galaxus-betrifft-weniger-kundendaten",

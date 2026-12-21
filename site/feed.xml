@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-21T12:36:21Z</updated>
+  <updated>2026-12-21T12:39:00Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:00974dcc418df7a5</id>
+    <title>Ukrainer (22) wollte ältere Frau (90) betrügen</title>
+    <link rel="alternate" href="https://www.blick.ch/schweiz/zentralschweiz/luzern/telefonbetrug-in-luzern-geldabholer-festgenommen/kf9fz3t"/>
+    <published>2026-12-21T12:39:00Z</published>
+    <updated>2026-12-21T12:39:00Z</updated>
+    <category term="law"/>
+    <summary>Law enforcement · Blick</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:2709bbc9814dc983</id>
     <title>Galaxus: fuite de données moins importante qu'initialement estimée</title>
@@ -447,14 +456,5 @@
     <updated>2026-12-15T14:35:47Z</updated>
     <category term="incident"/>
     <summary>Incident · Inside IT, 20 Minuten · 2 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:552ba42371c39142</id>
-    <title>Les fournisseurs d'énergie suisses unissent leurs forces contre les cybermenaces</title>
-    <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-15/les-fournisseurs-denergie-suisses-unissent-leurs-forces-contre-les-cybermenaces"/>
-    <published>2026-12-15T10:26:25Z</published>
-    <updated>2026-12-15T10:26:25Z</updated>
-    <category term="advisory"/>
-    <summary>Advisory · ICTjournal (news)</summary>
   </entry>
 </feed>
