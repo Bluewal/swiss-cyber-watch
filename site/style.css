@@ -820,3 +820,6 @@ details.day .day-n { color: var(--fg-dim); font-size: 12px; font-family: var(--m
 /* No pill to show (nothing new since the last visit, no recent OFCS alert): the status line alone, centred
    beside the name, without the empty row's gap below it. */
 .id-acts:not(:has(> .pill:not([hidden]))) { display: none; }
+/* Then the status text sits level with the name, the gauge just below it (it was centred with the gauge,
+   so the text read a little high). */
+@media (min-width: 1101px) { .idband:not(:has(.id-acts .pill:not([hidden]))) .id-r { transform: translateY(5px); } }
