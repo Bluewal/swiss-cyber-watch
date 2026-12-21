@@ -17,7 +17,7 @@ class ColoursComeFromThePalette(unittest.TestCase):
             if not LITERAL.search(code):
                 continue
             # A mask only uses opacity, not colour: black in a mask means "shown", in any theme.
-            if code.startswith("--") or code.startswith("mask"):
+            if code.startswith(("--", "mask", "-webkit-mask")):
                 continue
             bad.append(f"style.css:{n}: {code[:100]}")
         self.assertEqual(bad, [], "colour written straight into a rule: use a palette variable")

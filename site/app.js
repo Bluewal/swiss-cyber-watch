@@ -511,19 +511,26 @@ function placeLabels(entries, W, H, font = 15) {
   }
 }
 
-let mapSwept = false, mapSweep = null, gridTimer = 0;
+let mapSwept = false, mapSweep = null;
+// A conic mask whose angle can be animated (@property): the grid's reveal under the radar needle.
+const MASK_TURNS = !!(window.CSS && CSS.supports && CSS.registerProperty
+  && (CSS.supports("mask-image", "conic-gradient(#000, #000)") || CSS.supports("-webkit-mask-image", "conic-gradient(#000, #000)")));
 // A period picked by the reader replays the sweep once more, if the map is on screen (bind(), the periods).
 let sweepAgain = false, sweepTimers = [];
-function runSweep(box, turn) {
+function runSweep(box, turn, reveal = false) {
   sweepTimers.forEach(clearTimeout);
+  // First time: the grid is revealed under the needle by one rotating mask (style.css, .reveal), not 1,300
+  // dot animations. Where masks cannot turn (older browsers), it fades in during the turn instead.
+  box.classList.toggle("reveal", reveal);
+  box.classList.toggle("masked", reveal && MASK_TURNS);
+  box.style.setProperty("--turn", `${turn}ms`);
   box.classList.remove("sweep-wait", "settling");
   box.classList.add("sweeping");
   // The ending: as the needle completes its turn, the heat around the places warms up (style.css,
   // .settling); then the needle, rings and echoes leave the page.
   sweepTimers = [setTimeout(() => box.classList.add("settling"), turn * 0.85),
     setTimeout(() => {
-      box.classList.remove("sweeping", "settling");
-      box.classList.add("grid-done");
+      box.classList.remove("sweeping", "settling", "reveal", "masked");
       box.querySelectorAll(".sweep, .blip").forEach((n) => n.remove());
     }, turn + 1000)];
 }
@@ -563,7 +570,9 @@ function renderMap(period) {
   const sx = (x) => ((x - x0) / (x1 - x0)) * W;
   const sy = (y) => ((y0 - y) / (y0 - y1)) * H;
   const r = Math.min(W / ((x1 - x0) / 0.05), H / ((y0 - y1) / 0.05)) * 0.36;
-  const root = svg("svg", { viewBox: `0 0 ${W} ${H}` });
+  const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "map-main" });
+  // The grid, in a layer of its own under the places: revealed by one mask on the first sweep (style.css).
+  const gridLayer = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "map-grid", "aria-hidden": "true" });
   // The sonar pings, over the map in a layer of their own (style.css, .map-fx).
   const fx = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "map-fx", "aria-hidden": "true" });
   // The radar sweep's centre (below) and the time its needle takes for one turn.
@@ -574,17 +583,10 @@ function renderMap(period) {
   const sweep = (!mapSwept || again) && !REDUCED && "IntersectionObserver" in window;
   const grid = dots.map(([x, y]) => {
     const c = svg("circle", { cx: sx(x).toFixed(1), cy: sy(y).toFixed(1), r: r.toFixed(2), class: "px" });
-    // Swept: each dot appears as the needle passes it (its angle from north, clockwise); otherwise west to east.
-    const turn = ((Math.atan2(sx(x) - SX, SY - sy(y)) / (2 * Math.PI)) + 1) % 1;
-    c.style.animationDelay = `${Math.round(sweep ? turn * TURN : sx(x) * 1.2)}ms`;
-    root.append(c);
+    gridLayer.append(c);
     return { c, x: sx(x), y: sy(y) };
   });
   const hit = [];  // the places drawn: where the grid lights up
-  // Once the grid is drawn, its dots drop their animation (style.css, .grid-done); a sweep does it at its end.
-  clearTimeout(gridTimer);
-  box.classList.remove("grid-done");
-  if (!sweep) gridTimer = setTimeout(() => box.classList.add("grid-done"), Math.round(W * 1.2) + 700);
   // Once per visit, when the map first comes into view: a radar needle turns once around the middle of the
   // country, as in the logo, and the grid appears behind it. Not on a phone scrolled past, not twice, not
   // with reduced motion. The same dots and animation as before, plus one turning shape: no cost.
@@ -598,7 +600,6 @@ function renderMap(period) {
     const g = svg("g", { class: "sweep" });
     g.append(svg("path", { d: wedge(50), class: "sweep-trail" }), svg("path", { d: wedge(12), class: "sweep-trail" }),
       svg("line", { x1: SX, y1: SY, x2: SX, y2: SY - R, class: "sweep-needle" }));
-    g.style.setProperty("--turn", `${TURN}ms`);
     // Range rings around the centre, as on the logo: shown with the needle, gone with it.
     const rings = svg("g", { class: "sweep sweep-rings" });
     for (const k of [0.3, 0.6, 0.9]) rings.append(svg("circle", { cx: SX, cy: SY, r: (R * k).toFixed(1) }));
@@ -608,7 +609,7 @@ function renderMap(period) {
         if (!entries.some((e) => e.isIntersecting)) return;
         mapSweep.disconnect();
         mapSwept = true;
-        runSweep(box, TURN);
+        runSweep(box, TURN, true);
       }, { threshold: 0.35 });
       mapSweep.observe(box);
     }
@@ -721,7 +722,7 @@ function renderMap(period) {
     list.append(el("li", { class: row.incidents ? "inc" : "" }, btn));
   }
   if (!ranked.length) list.append(el("li", {}, el("span", { text: "No place named yet" })));
-  box.replaceChildren(root, fx, card);
+  box.replaceChildren(gridLayer, root, fx, card);
   if (again) runSweep(box, TURN);
   box.onkeydown = (e) => { if (e.key === "Escape") hideCard(); };
   box.onclick = (e) => { if (!e.target.closest(".city-g")) hideCard(); };
