@@ -511,7 +511,7 @@ function placeLabels(entries, W, H, font = 15) {
   }
 }
 
-let mapSwept = false, mapSweep = null;
+let mapSwept = false, mapSweep = null, gridTimer = 0;
 // A period picked by the reader replays the sweep once more, if the map is on screen (bind(), the periods).
 let sweepAgain = false, sweepTimers = [];
 function runSweep(box, turn) {
@@ -523,6 +523,7 @@ function runSweep(box, turn) {
   sweepTimers = [setTimeout(() => box.classList.add("settling"), turn * 0.85),
     setTimeout(() => {
       box.classList.remove("sweeping", "settling");
+      box.classList.add("grid-done");
       box.querySelectorAll(".sweep, .blip").forEach((n) => n.remove());
     }, turn + 1000)];
 }
@@ -563,6 +564,8 @@ function renderMap(period) {
   const sy = (y) => ((y0 - y) / (y0 - y1)) * H;
   const r = Math.min(W / ((x1 - x0) / 0.05), H / ((y0 - y1) / 0.05)) * 0.36;
   const root = svg("svg", { viewBox: `0 0 ${W} ${H}` });
+  // The sonar pings, over the map in a layer of their own (style.css, .map-fx).
+  const fx = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "map-fx", "aria-hidden": "true" });
   // The radar sweep's centre (below) and the time its needle takes for one turn.
   const SX = W / 2, SY = H / 2, TURN = 1300;
   // Again on a period switch, over the grid already drawn (it does not disappear), when the map is in view.
@@ -578,6 +581,10 @@ function renderMap(period) {
     return { c, x: sx(x), y: sy(y) };
   });
   const hit = [];  // the places drawn: where the grid lights up
+  // Once the grid is drawn, its dots drop their animation (style.css, .grid-done); a sweep does it at its end.
+  clearTimeout(gridTimer);
+  box.classList.remove("grid-done");
+  if (!sweep) gridTimer = setTimeout(() => box.classList.add("grid-done"), Math.round(W * 1.2) + 700);
   // Once per visit, when the map first comes into view: a radar needle turns once around the middle of the
   // country, as in the logo, and the grid appears behind it. Not on a phone scrolled past, not twice, not
   // with reduced motion. The same dots and animation as before, plus one turning shape: no cost.
@@ -679,7 +686,7 @@ function renderMap(period) {
     if (row.fresh) {
       const ping = svg("circle", { cx, cy, r: size + 2, class: "ping" + (row.incidents ? " inc" : "") });
       ping.style.animationDelay = `${(pings++ % 5) * 0.7}s`;
-      g.append(ping);
+      fx.append(ping);
     }
     if (row.incidents) g.append(svg("circle", { cx, cy, r: size + 2, class: "ring" }));
     g.append(svg("circle", { cx, cy, r: size, class: "city" + (row.incidents ? " inc" : "") }));
@@ -712,7 +719,7 @@ function renderMap(period) {
     list.append(el("li", { class: row.incidents ? "inc" : "" }, btn));
   }
   if (!ranked.length) list.append(el("li", {}, el("span", { text: "No place named yet" })));
-  box.replaceChildren(root, card);
+  box.replaceChildren(root, fx, card);
   if (again) runSweep(box, TURN);
   box.onkeydown = (e) => { if (e.key === "Escape") hideCard(); };
   box.onclick = (e) => { if (!e.target.closest(".city-g")) hideCard(); };
@@ -804,11 +811,11 @@ function runGauge(gen, due) {
   if (due === null) return;
   const now = Date.now(), done = Math.min(1, Math.max(0, (now - gen) / Math.max(1, due - gen)));
   bar.classList.toggle("due", now >= due);
-  bar.style.setProperty("--now", `${(done * 100).toFixed(1)}%`);
+  bar.style.setProperty("--now", done.toFixed(3));
   if (bar.dataset.due === String(due)) return;
   bar.dataset.due = String(due);
   const fill = bar.firstChild;
-  fill.style.setProperty("--from", `${(done * 100).toFixed(1)}%`);
+  fill.style.setProperty("--from", done.toFixed(3));
   fill.style.animationDuration = `${Math.max(0, due - now)}ms`;
   fill.style.animationName = "none";
   void fill.offsetWidth;  // restart from the new run
