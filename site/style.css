@@ -260,7 +260,10 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .map svg { width: 100%; height: 100%; }
 .map .px { fill: var(--map-px); }
 /* Three layers, one over the other: the grid, the places and their names, the pings. */
-.map .map-grid { position: absolute; inset: 0; animation: fadein-grid .6s ease-out both; }
+.map .map-grid { position: absolute; inset: 0; }
+/* Drawn without a sweep: the grid fades in once (app.js adds .grid-in). Never by default: the default would
+   replay the fade when the sweep's classes leave, the grid vanishing and coming back (21.12.2026). */
+.map .map-grid.grid-in { animation: fadein-grid .6s ease-out both; }
 .map .map-main { position: relative; }
 @keyframes fadein-grid { from { opacity: 0; } }
 @keyframes pop { from { opacity: 0; transform: scale(.2); } }
@@ -311,7 +314,9 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .map .map-glow { position: absolute; inset: 0; pointer-events: none;
   -webkit-mask-image: conic-gradient(from 0deg at 50% 50%, transparent calc(var(--sweep) - 50deg), #000 calc(var(--sweep) - 2deg), transparent var(--sweep));
   mask-image: conic-gradient(from 0deg at 50% 50%, transparent calc(var(--sweep) - 50deg), #000 calc(var(--sweep) - 2deg), transparent var(--sweep));
-  animation: reveal var(--turn, 1.3s) linear both; }
+  animation: glow-pass calc(var(--turn, 1.3s) * 430 / 374) linear both; }
+/* Same speed as the needle, but on past north, so the glowing band leaves the map instead of stopping there. */
+@keyframes glow-pass { from { --sweep: 0deg; } to { --sweep: 430deg; } }
 .map .map-glow .px { fill: var(--blue); }
 /* Swept: a place and its name appear as the needle reaches them (app.js sets --at), its rings after the turn.
    By scale, not opacity: a place's opacity is held at full (below). */
@@ -505,7 +510,7 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 @keyframes refilter { from { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .feed.refilter li { animation: none; } }
 /* After the first render (body.calm), updates do not replay the opening animations. */
-.calm .map .map-grid, .calm .chart rect.bar, .calm .bars li i { animation: none; }
+.calm .map .map-grid.grid-in, .calm .chart rect.bar, .calm .bars li i { animation: none; }
 /* A period picked by the reader: bars rise from a third of their height and the map points fade in, briefly. */
 .calm.switch .chart rect.bar { animation: shift .45s cubic-bezier(.2, .8, .2, 1) both; }
 .calm.switch .map .city-g { animation: pointin .35s ease-out both; }

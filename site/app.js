@@ -591,6 +591,7 @@ function renderMap(period) {
   const again = sweepAgain && mapSwept && onScreen(box);
   sweepAgain = false;
   const sweep = (!mapSwept || again) && !REDUCED && "IntersectionObserver" in window;
+  if (!sweep) gridLayer.classList.add("grid-in");
   const grid = dots.map(([x, y]) => {
     const c = svg("circle", { cx: sx(x).toFixed(1), cy: sy(y).toFixed(1), r: r.toFixed(2), class: "px" });
     gridLayer.append(c);
