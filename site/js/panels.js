@@ -1,0 +1,529 @@
+/* Swiss Cyber Watch: the panels below: charts, web attacks, stories per day, ransomware, the feed, sources, the OFCS alert, render(). */
+"use strict";
+
+function barChart(container, series, opts) {
+  // series: [{label, values: [{key, value, color}]}] stacked
+  container.replaceChildren();
+  // Draw at the container's real width so axis text is never stretched.
+  const W = Math.max(280, Math.round(container.clientWidth || 600)), H = Math.round(container.clientHeight) || opts.height || 150, padL = opts.padL || 26, padB = 18, padT = 6;
+  const total = series.map((s) => s.values.reduce((a, v) => a + v.value, 0));
+  // Counts: whole steps, at least 4. Shares (opts.unit): a round step such as 0.25 or 0.5.
+  const step = opts.unit ? niceStep(Math.max(...total, 1e-6) / 4) : Math.ceil(Math.max(4, ...total) / 4);
+  // Shares: only as many gridlines as the highest value needs (1.28 % stops at 1.5 %, not 2 %), so the
+  // line fills the chart. Counts keep four steps.
+  const ticks = opts.unit ? Math.max(2, Math.ceil(Math.max(...total, 1e-6) / step - 1e-9)) : 4;
+  const nice = step * ticks;
+  const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H });
+  for (let i = 0; i <= ticks; i++) {
+    const y = padT + (H - padT - padB) * (1 - i / ticks);
+    root.append(svg("line", { x1: padL, x2: W, y1: y, y2: y, class: "gridline" }));
+    const t = svg("text", { x: padL - 6, y: y + 3, "text-anchor": "end", class: "axis" });
+    t.textContent = opts.unit ? `${+(step * i).toFixed(2)}${opts.unit}` : String(step * i);
+    root.append(t);
+  }
+  const overlay = [];
+  if (opts.baseline) {
+    // Reference level (e.g. the usual value), dashed across the chart over the bars, with a label.
+    const y = padT + (H - padT - padB) * (1 - Math.min(opts.baseline.value, nice) / nice);
+    const line = svg("line", { x1: padL, x2: W, y1: y, y2: y, class: "baseline" });
+    const tip = svg("title");
+    tip.textContent = opts.baseline.label;
+    line.append(tip);
+    overlay.push(line);
+  }
+  if (opts.threshold && opts.threshold.value <= nice) {
+    // The level above which a day counts as unusual: a thin dotted red line, only when it fits the scale
+    // (a quiet period keeps its own scale instead of being squashed under a line nobody reaches).
+    const y = padT + (H - padT - padB) * (1 - opts.threshold.value / nice);
+    const line = svg("line", { x1: padL, x2: W, y1: y, y2: y, class: "threshold" });
+    const tip = svg("title");
+    tip.textContent = opts.threshold.label;
+    line.append(tip);
+    overlay.push(line);
+  }
+  const slot = (W - padL) / series.length, bw = Math.max(1, slot * 0.72);
+  if (opts.partial) {
+    // Days before collection started: shaded and labelled, so nobody reads them as a trend.
+    // A shaded zone (no frame, which read as the chart's border) and a marker where collection starts.
+    const pw = opts.partial * slot;
+    root.append(svg("rect", { x: padL, y: padT, width: pw, height: H - padT - padB, class: "partial" }));
+    if (opts.partial < series.length) {
+      root.append(svg("line", { x1: padL + pw, x2: padL + pw, y1: padT, y2: H - padB, class: "partial-edge" }));
+    }
+    // The label inside the shaded zone only: the long one where it fits, a short one in a single narrow
+    // column (7 days: one day before the start), none below that.
+    const label = pw > 250 ? "incomplete · collection starts here →" : pw > 84 ? "incomplete →" : "";
+    if (label) {
+      const t = svg("text", { x: padL + pw - 6, y: padT + 14, "text-anchor": "end", class: "partial-label" });
+      t.textContent = label;
+      root.append(t);
+    }
+  }
+  // No more date labels than the width can hold (about 56 px each), so they never overlap on a phone.
+  const fit = Math.max(2, Math.floor((W - padL) / 56));
+  const every = Math.ceil(series.length / Math.min(opts.labels || 8, fit));
+  const tops = [], cols = [];
+  series.forEach((s, idx) => {
+    cols[idx] = [];
+    let y = H - padB;
+    const x = padL + idx * slot + (slot - bw) / 2;
+    for (const v of s.values) {
+      if (!v.value) continue;
+      const h = ((H - padT - padB) * v.value) / nice;
+      y -= h;
+      const r = svg("rect", { x, y, width: bw, height: h, rx: 1.5, fill: v.color, class: "bar" });
+      r.style.animationDelay = `${idx * 8}ms`;
+      const tip = svg("title");
+      tip.textContent = v.tip || `${s.label}: ${v.value} ${v.key}`;
+      r.append(tip);
+      root.append(r);
+      cols[idx].push(r);
+    }
+    if (opts.oddBands) tops.push({ x: padL + idx * slot + slot / 2, y, v: s.values[0] });
+    if (idx % every === 0) {
+      const t = svg("text", { x: x + bw / 2, y: H - 4, "text-anchor": "middle", class: "axis" });
+      t.textContent = s.short || s.label;
+      root.append(t);
+    }
+  });
+  if (tops.length) {
+    // Unusual days (bars in red): a soft band behind each run, with its dates on top, as on the line chart.
+    let run = [];
+    const flush = () => {
+      if (run.length) {
+        const x0 = run[0].x - slot / 2, x1 = run[run.length - 1].x + slot / 2;
+        root.insertBefore(svg("rect", { x: x0, y: padT, width: x1 - x0, height: H - padT - padB, class: "odd-band" }), root.firstChild.nextSibling);
+        const a = run[0].v.day, b = run[run.length - 1].v.day;
+        const t = svg("text", { x: Math.min(W - 30, Math.max(padL + 30, (x0 + x1) / 2)), y: Math.max(padT + 10, Math.min(...run.map((p) => p.y)) - 6),
+          "text-anchor": "middle", class: "odd-label" });
+        const sameMonth = a.slice(0, 7) === b.slice(0, 7);
+        t.textContent = a === b ? shortDate(a) : sameMonth ? `${Number(a.slice(8))}–${shortDate(b)}` : `${shortDate(a)} – ${shortDate(b)}`;
+        root.append(t);
+      }
+      run = [];
+    };
+    tops.forEach((p) => { if (p.v.color === C.crit) run.push(p); else flush(); });
+    flush();
+  }
+  overlay.forEach((n) => root.append(n));
+  // A mouse over the chart: the day under it stays bright, the others step back (style.css, .focusing).
+  // The same numbers as before, in the same tooltips.
+  let focused = -1;
+  const focus = (idx) => {
+    if (idx === focused) return;
+    if (cols[focused]) cols[focused].forEach((r) => r.classList.remove("on-focus"));
+    focused = idx;
+    root.classList.toggle("focusing", idx >= 0);
+    if (cols[idx]) cols[idx].forEach((r) => r.classList.add("on-focus"));
+  };
+  root.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch") return;
+    const box = root.getBoundingClientRect(), x = ((e.clientX - box.left) / box.width) * W;
+    const idx = Math.floor((x - padL) / slot);
+    focus(x >= padL && idx < series.length && cols[idx] && cols[idx].length ? idx : -1);
+  });
+  root.addEventListener("pointerleave", () => focus(-1));
+  if (opts.onPick) {
+    // One invisible target per day, full height: easier to hit than a thin bar, and keyboard reachable.
+    series.forEach((s, idx) => {
+      const hit = svg("rect", { x: padL + idx * slot, y: padT, width: slot, height: H - padT - padB, class: "hit",
+        tabindex: "0", role: "button", "aria-label": s.pickLabel || s.label });
+      const tip = svg("title");
+      tip.textContent = s.pickLabel || s.label;
+      hit.append(tip);
+      hit.addEventListener("click", () => opts.onPick(s));
+      hit.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); opts.onPick(s); } });
+      root.append(hit);
+    });
+  }
+  container.append(root);
+}
+
+function ordinal(n) {
+  const s = n % 100 >= 11 && n % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" })[n % 10] || "th";
+  return `${n}${s}`;
+}
+
+function niceStep(x) {
+  const p = 10 ** Math.floor(Math.log10(x)), m = x / p;
+  return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p;
+}
+
+/* Cloudflare Radar: Switzerland's share of the web attacks Cloudflare mitigated worldwide, per day.
+   A share of a total, not a count; the target is the billing country of the site under attack. */
+function renderRadar() {
+  const box = $("radar-chart"), sum = $("radar-sum");
+  const daily = (RADAR && RADAR.daily) || {};
+  const days = Object.keys(daily).sort();
+  if (!days.length) {
+    box.replaceChildren(el("p", { class: "empty", text: "No data yet." }));
+    sum.textContent = "";
+    return;
+  }
+  const last = days[days.length - 1];
+  // Usual level: the median over the whole stored history (up to 90 days). A day above twice that
+  // level is marked as unusual.
+  const shares = days.map((d) => daily[d].share).sort((a, b) => a - b);
+  const typical = shares[Math.floor(shares.length / 2)];
+  const unusual = (v) => typical > 0 && v > 2 * typical;
+  const series = [];
+  for (let i = state.days - 1; i >= 0; i--) {
+    const key = new Date(Date.parse(last) - i * 86400e3).toISOString().slice(0, 10);
+    const row = daily[key];
+    const share = row ? row.share : 0;
+    series.push({
+      key, label: shortDate(key), short: state.days === 7 ? weekdayDate(key) : shortDate(key),
+      pickLabel: (row ? `${shortDate(key)}: ${row.rank ? `rank ${row.rank}` : "not in the top 100"} · ${share.toFixed(2)} %`
+                      + (unusual(share) ? " · unusual" : "") : `${shortDate(key)}: no data`) + " · click to see the news around this day",
+      values: [{ key: "share", day: key, value: share, color: unusual(share) ? C.crit : C.blue,
+        tip: row ? `${shortDate(key)}: ${row.rank ? `rank ${row.rank}` : "not in the top 100"} · ${share.toFixed(2)} % of mitigated web attacks`
+                   + (unusual(share) ? ` · unusual (over twice the typical ${typical.toFixed(2)} %)` : "")
+                 : `${shortDate(key)}: no data` }],
+    });
+  }
+  // One bar per day: the chart is read day by day (unusual days in red, a click shows that day's news).
+  barChart(box, series, { height: 190, labels: state.days === 7 ? 7 : 10, unit: " %", padL: 40, oddBands: true,
+    baseline: { value: typical, label: `typical level: ${typical.toFixed(2)} % (90-day median)` },
+    threshold: { value: 2 * typical, label: `unusual above ${(2 * typical).toFixed(2)} % (twice the 90-day median)` },
+    onPick: (s) => selectDay(s.key) });
+
+  // Average over the period, typical rank, and the period before when the history covers it.
+  const avg = (keys) => keys.reduce((a, k) => a + daily[k].share, 0) / keys.length;
+  const span = (from, n) => days.filter((d) => d <= from && Date.parse(from) - Date.parse(d) < n * 86400e3);
+  const now = span(last, state.days);
+  const before = span(new Date(Date.parse(last) - state.days * 86400e3).toISOString().slice(0, 10), state.days);
+  // The rank reads better than a share: it leads, the share follows.
+  const rankOf = (keys) => {
+    const r = keys.map((k) => daily[k].rank).filter(Boolean).sort((a, b) => a - b);
+    return r.length ? r[Math.floor(r.length / 2)] : null;
+  };
+  const rank = rankOf(now), rankBefore = rankOf(before);
+  const odd = now.filter((k) => unusual(daily[k].share)).length;
+  // Short, every fact kept: the rank, the share of all attacks blocked, the period before, unusual days.
+  // The rank and the verdict lead above the chart; below, only the share and the period before.
+  const parts = [`${avg(now).toFixed(2)} % of the web attacks blocked worldwide`];
+  if (before.length >= state.days * 0.8) parts.push(`previous ${state.days} days: ${rankBefore ? `${ordinal(rankBefore)}, ` : ""}${avg(before).toFixed(2)} %`);
+  const text = parts.join(" · ") + ".";
+  sum.textContent = text;
+  // The answer first, in words, above the chart: the bars of a quiet week look alike, so the chart alone
+  // does not say whether anything happened. Rank, then the verdict for the period.
+  const head = $("radar-head");
+  if (head) {
+    head.replaceChildren(
+      el("b", { class: "rank", text: rank ? ordinal(rank) : "–" }),
+      el("span", { text: rank ? " most targeted country" : " outside the top 100" }),
+      el("span", { class: `verdict ${odd ? "odd" : "calm"}`,
+        text: odd ? `${odd} unusual ${odd > 1 ? "days" : "day"}` : `normal ${state.days === 7 ? "week" : "period"}` }));
+  }
+}
+
+function renderDaily(period) {
+  // Swiss-related stories that began in the period, on the day of their first article (as the figures).
+  const byDay = new Map();
+  const starts = storyStarts((i) => i.swiss);
+  const since = dataTime() - state.days * 86400e3;
+  for (const c of clusters(period.filter((i) => i.swiss))) {
+    const begun = starts.get(c.items[0].cluster);
+    if (begun < since) continue;  // a continuing story: counted on the day it began, before the period
+    const day = localDay(begun);
+    const row = byDay.get(day) || { incident: 0, other: 0 };
+    row[c.latest.category === "incident" ? "incident" : "other"]++;
+    byDay.set(day, row);
+  }
+  // 7 and 30 days: one bar per day. 90 days: one bar per week (blocks of 7 days ending today), since 90
+  // bars of a few pixels on counts of 0 to 15 only make a nervous comb.
+  const span = state.days >= 90 ? 7 : 1;
+  const weekly = span > 1;
+  $("h-daily").textContent = weekly ? "Stories per week" : "Stories per day";
+  $("daily-unit").textContent = weekly ? "by week of their first article (7-day blocks ending today)." : "on the day of their first article.";
+  $("daily-chart").setAttribute("aria-label", weekly ? "Cyber stories per week" : "Cyber stories per day");
+  const start = coverageStart();
+  const startDay = start === null ? "" : localDay(start);
+  const series = [];
+  let partial = 0;
+  // The period is a rolling window (like the figures): it reaches into the day it starts, so that day
+  // has its bar too, or the chart would miss the stories begun early in the window.
+  const all = localDays(since, dataTime()), nDays = all.length;
+  for (let end = 0; end < nDays; end += span) {  // offsets in days back from the data's day, newest block first
+    const first = Math.min(nDays - 1, end + span - 1);  // the oldest block may be shorter
+    const days = all.slice(nDays - 1 - first, nDays - end);
+    const row = { incident: 0, other: 0 };
+    for (const key of days) { const r = byDay.get(key); if (r) { row.incident += r.incident; row.other += r.other; } }
+    const from = days[0], to = days[days.length - 1];
+    // Shaded part: whole blocks before the collection start, plus the share of the block it starts in.
+    partial += days.filter((k) => k < startDay).length / days.length;
+    series.unshift({
+      key: to,
+      label: weekly ? `${shortDate(from)} – ${shortDate(to)}` : shortDate(to),
+      // A week: every day, by its weekday ("Mon 14"), as a week is thought of.
+      short: weekly ? shortDate(from) : state.days === 7 ? weekdayDate(to) : shortDate(to),
+      values: [
+        { key: "other stories", value: row.other, color: C.blue },
+        { key: "incidents", value: row.incident, color: C.crit },
+      ],
+    });
+  }
+  barChart($("daily-chart"), series, { height: 190, labels: state.days === 7 ? series.length : weekly ? 7 : 10, partial });
+}
+
+// Weeks of claims over twice the median week (and at least 5): an unusual stretch, as the Radar's days.
+function unusualWeeks(weekly) {
+  const counts = weekly.map((w) => w.count).sort((a, b) => a - b), n = counts.length;
+  const median = n ? (n % 2 ? counts[(n - 1) / 2] : (counts[n / 2 - 1] + counts[n / 2]) / 2) : 0;
+  return { median, odd: weekly.map((w) => w.count >= 5 && w.count > 2 * median) };
+}
+
+// Claims posted since the reader's previous visit (none on a first visit, as for stories), among the latest
+// eight the collector keeps: "8+" beyond.
+// Claims of the last 24 hours: marked on the tile and in the list, the same for every reader (the map's rule
+// for incidents). Not "since your visit": a claim is read every two hours, often after a visit that came
+// later than its time, and was then never marked (21.12.2026: a Swiss claim at 18:57, unseen).
+const CLAIM_FRESH_MS = 24 * 3600e3;
+const freshClaim = (c) => Date.now() - Date.parse(c.at) <= CLAIM_FRESH_MS;
+const newClaims = (rw) => (rw.latest_claims || []).filter(freshClaim).length;
+
+function renderRansomware() {
+  const rw = STATS.ransomware;
+  const chart = $("rw-chart");
+  if (!rw) { chart.replaceChildren(el("p", { class: "empty", text: "No data yet." })); return; }
+  const { median, odd } = unusualWeeks(rw.weekly);
+  barChart(chart, rw.weekly.map((w, k) => ({
+    label: `Week of ${shortDate(w.week)}${odd[k] ? " · unusual" : ""}`, short: shortDate(w.week),
+    values: [{ key: "claims", value: w.count, color: odd[k] ? C.crit : C.warn }],
+  })), { height: 150, labels: 7 });
+
+  // The alert: the last weeks are unusual. How many claims, the usual week, and the group behind most of
+  // them (with its profile), when one group posted at least 40 % of them.
+  const alert = $("rw-alert");
+  let k = odd.length;
+  while (k > 0 && odd[k - 1]) k--;
+  const recent = rw.weekly.slice(k);
+  alert.hidden = !recent.length;
+  if (recent.length) {
+    const total = recent.reduce((sum, w) => sum + w.count, 0), groups = new Map();
+    // The groups are known for the weeks of the last 30 days: the share is said of those weeks' claims only.
+    const known = recent.filter((w) => w.groups), knownTotal = known.reduce((sum, w) => sum + w.count, 0);
+    for (const w of known) for (const [g, n] of Object.entries(w.groups)) groups.set(g, (groups.get(g) || 0) + n);
+    const [top, count] = [...groups.entries()].sort((a, b) => b[1] - a[1])[0] || [];
+    const span = recent.length === 1 ? "this week" : `in ${recent.length} weeks`;
+    // Factual and short: the rule, the claims, the median week, the leading group's count (named from 40 %).
+    alert.replaceChildren(el("span", { class: "ping-inline inc", "aria-hidden": "true" }), el("b", { text: `Over 2× the median (${Math.round(median)}/week): ` }),
+      `${total} claims ${span}`,
+      ...(top && count / knownTotal >= 0.4 ? [` · ${count}${knownTotal === total ? "" : " in 30 days"} by `,
+        el("a", { class: "g", href: `https://www.ransomware.live/group/${encodeURIComponent(top)}`, rel: "noopener noreferrer",
+          title: `${top}'s profile on ransomware.live`, text: `${top} ↗` })] : []));
+  }
+
+  // link(name): the group's profile on ransomware.live (background, techniques, exploited flaws).
+  const fill = (id, rows, link) => {
+    // The five largest, and any tied with the fifth (no cut between equal counts); the rest is on ransomware.live.
+    const cut = rows.length > 5 ? rows[4].count : 0;
+    rows = rows.filter((r, i) => i < 5 || r.count === cut);
+    const box = $(id), max = Math.max(1, ...rows.map((r) => r.count));
+    box.replaceChildren();
+    if (!rows.length) { box.append(el("li", {}, el("span", { text: "–" }))); return; }
+    for (const r of rows) {
+      const bar = el("i");
+      bar.style.width = `${(100 * r.count) / max}%`;
+      const name = link && r.name !== "unknown"
+        ? el("a", { href: link(r.name), rel: "noopener noreferrer", title: `${r.name} on ransomware.live`, text: r.name })
+        : el("span", { text: r.name });
+      box.append(el("li", {}, bar, name, el("b", { text: String(r.count) })));
+    }
+  };
+  fill("rw-groups", rw.top_groups_90d || [], (g) => `https://www.ransomware.live/group/${encodeURIComponent(g)}`);
+  // The latest claims: date, group, sector, and the group's page at the source, which lists them with the
+  // victims' names. None here: the site names no victim of a claim. Before the first collection that keeps
+  // them, the sectors as before.
+  const claims = (rw.latest_claims || []).slice(0, 5);
+  $("rw-right-head").textContent = claims.length ? "latest claims · not confirmed" : "sectors · 90d";
+  if (!claims.length) fill("rw-sectors", rw.top_sectors_90d || []);
+  else {
+    $("rw-sectors").classList.add("claims");
+    $("rw-sectors").replaceChildren(...claims.map((c, k) => {
+      const isNew = freshClaim(c);
+      // New: the map's ping and the time since it was posted ("3 h ago"), instead of its date.
+      const li = el("li", { class: isNew ? "new" : "", title: isNew ? "posted in the last 24 hours" : null },
+        isNew ? el("span", { class: "ping-inline warn", "aria-hidden": "true" }) : null,
+        el("span", { class: "d", text: isNew ? ago(c.at) : shortDate(c.at) }),
+        el("span", { class: "g", text: c.group }),
+        el("span", { class: "s", text: c.sector || "sector not given" }),
+        el("a", { href: `https://www.ransomware.live/group/${encodeURIComponent(c.group)}`, rel: "noopener noreferrer",
+          title: `${c.group}'s claims on ransomware.live`, "aria-label": `${c.group}'s claims on ransomware.live`, text: "↗" }));
+      li.style.setProperty("--i", k);  // rows come in one after another (style.css)
+      return li;
+    }));
+  }
+  const attr = safeHref(rw.attribution);
+  if (attr) $("rw-attr").href = attr;
+}
+
+function feedClusters(period) {
+  const q = state.q.trim().toLowerCase();
+  return clusters(period.filter((i) =>
+    (!state.swiss || i.swiss) &&
+    (!state.source || i.source === state.source) &&
+    (!q || i.title.toLowerCase().includes(q))))
+    .filter((c) => !state.place || clusterInPlace(c, state.place))
+    .filter((c) => !state.day || c.items.some((i) => nearDay(i.published, state.day)))
+    .sort((a, b) => b.newest.published.localeCompare(a.newest.published));
+}
+
+function renderFeed(period) {
+  const all = feedClusters(period);
+  const counts = {};
+  for (const c of all) counts[c.latest.category] = (counts[c.latest.category] || 0) + 1;
+  // "All" leaves out the Other stories (context pieces, not news) while nothing is searched or filtered;
+  // they stay one click away under their own chip, and a search or filter shows them again.
+  const browsing = !state.q.trim() && !state.source && !state.place && !state.day;
+  const shown = (c) => !browsing || c.latest.category !== "other";
+  counts.all = all.filter(shown).length;
+
+  const chips = $("chips");
+  chips.replaceChildren();
+  for (const [key, label] of CATS) {
+    const b = el("button", { type: "button", class: "chip" + (state.cat === key ? " active" : ""), "aria-pressed": String(state.cat === key) },
+      label, el("b", { text: String(counts[key] || 0) }));
+    b.addEventListener("click", () => { state.cat = key; state.shown = PAGE; refilter($("chips")); });
+    chips.append(b);
+  }
+
+  const list = all.filter((c) => (state.cat === "all" ? shown(c) : c.latest.category === state.cat));
+  $("feed-count").textContent = `(${list.length})`;
+  const pf = $("place-filter");
+  pf.replaceChildren();
+  if (state.place) {
+    const clear = el("button", { type: "button", class: "chip active", "aria-label": `Remove the ${state.place} filter` },
+      `place: ${state.place}`, el("b", { text: "✕" }));
+    clear.addEventListener("click", () => selectPlace(null, false));
+    pf.append(clear);
+  }
+  if (state.day) {
+    const clear = el("button", { type: "button", class: "chip active", "aria-label": `Remove the ${shortDate(state.day)} filter` },
+      `around ${shortDate(state.day)}`, el("b", { text: "✕" }));
+    clear.addEventListener("click", () => selectDay(null));
+    pf.append(clear);
+  }
+  const feed = $("feed");
+  feed.replaceChildren();
+  // A filter picked by the reader: the whole list eases in, every time (items already seen do not
+  // animate on their own, so a second toggle used to change the list without any motion).
+  if (FEED_REFILTER) {
+    FEED_REFILTER = false;
+    feed.classList.remove("refilter");
+    void feed.offsetWidth;
+    feed.classList.add("refilter");
+  } else {
+    feed.classList.remove("refilter");  // a live update: only the stories new to the list ease in
+  }
+  if (!list.length) feed.append(el("li", {}, el("span"), el("p", { class: "empty", text: "nothing matches these filters" })));
+  for (const c of list.slice(0, state.shown)) {
+    const item = c.latest;
+    const others = [...c.sources].filter((s) => s !== item.source_name);
+    const seen = FEED_SEEN.has(item.link);
+    FEED_SEEN.add(item.link);
+    const st = storyStatus(c), fresh = st && st.kind === "new";
+    const li = el("li", { class: [seen ? "old" : "", fresh ? "fresh" : ""].join(" ").trim() || undefined },
+      el("span", { class: `cat ${item.category}`, text: TAG_LABEL[item.category] || item.category }),
+      el("div", {},
+        el("div", { class: "title" }, statusPill(st), recapPill(item), link(item.link, item.title)),
+        el("div", { class: "info" },
+          el("span", { class: "lang", text: (item.lang || "").toUpperCase() }),
+          // The source and the time of the article shown; the story's latest article, if another, after it.
+          el("span", { class: "src", text: item.source_name }),
+          el("span", { text: ago(item.published) }),
+          c.newest !== item && c.newest.published > item.published ? el("span", { text: `updated ${ago(c.newest.published)}` }) : null,
+          // Three outlets, then how many more, on one line; the opened story lists them all.
+          others.length ? el("span", { title: others.join(", "), text: `also: ${others.slice(0, 3).join(", ")}${others.length > 3 ? ` +${others.length - 3}` : ""}` }) : null)));
+    if (fresh) glow(li, `feed:${c.items[0].cluster}`);
+    feed.append(li);
+  }
+  const more = $("more");
+  more.hidden = list.length <= state.shown;
+}
+
+// The sources pill at the top opens the sources table at the bottom, and scrolls to it.
+function sourcesLink() {
+  const panel = $("sources-panel");
+  // Straight to the table (the method text above it is long on a phone).
+  const open = () => { panel.open = true; panel.querySelector("table").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" }); };
+  $("p-sources-link").addEventListener("click", (e) => { e.preventDefault(); open(); history.replaceState(null, "", "#sources-panel"); });
+  if (location.hash === "#sources-panel") open();
+}
+
+function renderSources() {
+  const body = $("sources");
+  body.replaceChildren();
+  const select = $("f-source");
+  // Items kept over the last 30 days, per source: what each source actually brings.
+  const since = Date.now() - 30 * 86400e3, kept30 = {};
+  for (const i of ITEMS) if (Date.parse(i.published) >= since) kept30[i.source] = (kept30[i.source] || 0) + 1;
+  // Sources not working first: that is what someone opening the table from the pill looks for.
+  for (const s of [...(META.sources || [])].sort((a, b) => Number(a.ok) - Number(b.ok))) {
+    const status = s.ok ? el("span", { class: "ok", text: "working" }) : el("span", { class: "err", text: s.error === "disabled" ? "disabled" : "unreachable" });
+    const name = s.url && s.kind !== "ransomware" ? link(s.url, s.name) : el("span", { text: s.name });
+    const kind = s.lang ? `${s.kind} · ${s.lang.toUpperCase()}` : s.kind;  // the outlet's language
+    body.append(el("tr", {}, el("td", {}, name), el("td", { text: kind }), el("td", {}, status),
+      el("td", { text: s.kind === "ransomware" ? "counts only" : s.kind === "radar" ? "shares only" : String(kept30[s.id] || 0) })));
+  }
+  for (const s of META.sources || []) {  // the source filter keeps the usual order
+    if (s.kind !== "ransomware" && !select.querySelector(`option[value="${CSS.escape(s.id)}"]`)) {
+      select.append(el("option", { value: s.id, text: s.name }));
+    }
+  }
+}
+
+// The latest alert of the OFCS (Federal Office for Cybersecurity) of the last 7 days, in the status bar: the
+// official warning of the moment, at a glance. Its link opens the alert on the OFCS site (source and link
+// asked by the OFCS). None in the last 7 days: the line is not shown.
+const ALERT_DAYS = 7;
+function renderAlert() {
+  const a = $("p-alert");
+  if (!a) return;
+  const since = Date.now() - ALERT_DAYS * 86400e3;
+  const latest = ITEMS.filter((i) => i.source === "ofcs" && Date.parse(i.published) >= since)
+    .sort((x, y) => y.published.localeCompare(x.published))[0];
+  const href = latest && safeHref(latest.link);
+  a.hidden = !href;
+  if (!href) return;
+  a.href = href;
+  a.title = `${latest.title} (OFCS, ${shortDate(latest.published.slice(0, 10))})`;
+  $("p-alert-text").textContent = `${shortDate(latest.published.slice(0, 10))} · ${latest.title}`;
+}
+
+function render() {
+  if (RENDERED) settle();
+  renderAlert();
+  const period = inPeriod(ITEMS);
+  document.querySelectorAll(".periods button").forEach((b) => b.classList.toggle("active", Number(b.dataset.days) === state.days));
+  const partial = partialPeriod();
+  const note = $("coverage-note");
+  if (partial) {
+    note.hidden = false;
+    note.textContent = `* Collection started on ${new Date(coverageStart()).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}: earlier days are incomplete.`;
+  } else note.hidden = true;
+  renderBrief();
+  renderMap(period);
+  renderIncidents(period);
+  renderRadar();
+  renderDaily(period);
+  renderFeed(period);
+  if (!RENDERED) holdUntilSeen();
+  RENDERED = true;
+}
+
+// The charts below the fold grow when they come into view, once, instead of at load where nobody sees them
+// (style.css, .wait-view). Not with reduced motion, nor without IntersectionObserver.
+function holdUntilSeen() {
+  if (REDUCED || !("IntersectionObserver" in window)) return;
+  const panels = [...document.querySelectorAll(".chart-panel, section[aria-labelledby='h-rw']")].filter((p) => !onScreen(p));
+  if (!panels.length) return;
+  const seen = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.remove("wait-view");
+      seen.unobserve(e.target);
+    }
+  }, { threshold: 0.3 });
+  panels.forEach((p) => { p.classList.add("wait-view"); seen.observe(p); });
+}

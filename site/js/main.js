@@ -1,0 +1,170 @@
+/* Swiss Cyber Watch: start-up and live updates. */
+"use strict";
+
+function bind() {
+  document.querySelectorAll(".periods button").forEach((b) =>
+    b.addEventListener("click", () => {
+      if (Number(b.dataset.days) !== state.days) MAP_SCAN = true;
+      state.days = Number(b.dataset.days); state.shown = PAGE;
+      // A period picked by the reader: the charts and the map ease into the new period (style.css, .switch).
+      // Live updates stay still (body.calm only).
+      // .switch before drawing: the charts and places drawn anew animate, and the grid's glow (kept, not
+      // redrawn) eases from the old period to the new one (style.css).
+      document.body.classList.add("switch");
+      render();
+      clearTimeout(switchTimer);
+      switchTimer = setTimeout(() => document.body.classList.remove("switch"), 700);
+    }));
+  $("f-swiss").addEventListener("change", (e) => { state.swiss = e.target.checked; state.shown = PAGE; refilter(e.target); });
+  $("f-source").addEventListener("change", (e) => { state.source = e.target.value; state.shown = PAGE; refilter(e.target); });
+  let timer;
+  $("f-search").addEventListener("input", (e) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => { state.q = e.target.value; state.shown = PAGE; renderFeed(inPeriod(ITEMS)); }, 150);
+  });
+  $("inc-more").addEventListener("click", () => { state.incOpen = !state.incOpen; renderIncidents(inPeriod(ITEMS)); });
+  $("more").addEventListener("click", () => { state.shown += PAGE; renderFeed(inPeriod(ITEMS)); });
+}
+
+/* ---------------------------------------------------------------- live updates */
+
+// The data is published after every collection (every 30 minutes). An open page checks for a newer run
+// every few minutes while it is visible, and at once when it becomes visible again, then redraws itself
+// with the new data. Not under the reader's eyes: it waits until the page is scrolled to the top, has
+// been left alone for a minute, or is in a background tab. A page open for more than a day reloads
+// instead, to pick up a new version of the site too.
+// SETTLE_MS: a run's files reach every Cloudflare location within a few minutes of each other (KV is
+// eventually consistent); a new run is applied only once its files have settled, so the page never mixes
+// the new meta.json with the previous items.
+const CHECK_MS = 5 * 60e3, IDLE_MS = 60e3, SETTLE_MS = 6 * 60e3, RELOAD_AFTER_MS = 24 * 3600e3, LOADED_AT = Date.now();
+let pendingMeta = null, checking = false, lastActivity = Date.now();
+
+function quietMoment() {
+  return document.hidden || window.scrollY < 200 || Date.now() - lastActivity > IDLE_MS;
+}
+
+async function checkForUpdate() {
+  if (document.hidden || checking) return;
+  checking = true;
+  try {
+    const meta = await getJSON("data/meta.json", null);
+    const shown = Date.parse(META.generated || "");
+    if (meta && Date.parse(meta.generated) > (Number.isFinite(shown) ? shown : 0)) {
+      const age = Date.now() - Date.parse(meta.generated);
+      if (age < SETTLE_MS) {
+        setTimeout(checkForUpdate, SETTLE_MS - age + 5e3);
+        return;
+      }
+      pendingMeta = meta;
+      await applyUpdate();
+    }
+  } finally {
+    checking = false;
+  }
+}
+
+// Places of the incident stories a live update brought (renderMap ripples them once).
+const ARRIVED = new Set();
+const incidentStories = () => new Set(clusters(ITEMS.filter((i) => i.swiss)).filter((c) => c.latest.category === "incident")
+  .map((c) => c.items[0].cluster));
+
+async function applyUpdate() {
+  if (!pendingMeta || !quietMoment()) return;
+  if (Date.now() - LOADED_AT > RELOAD_AFTER_MS) { location.reload(); return; }
+  const meta = pendingMeta;
+  pendingMeta = null;
+  const [items, stats, radar] = await Promise.all([
+    getJSON("data/items.json", null), getJSON("data/stats.json", null), getJSON("data/radar.json", RADAR),
+  ]);
+  if (!Array.isArray(items) || !stats) return;  // keep what is shown; the next check tries again
+  const before = incidentStories();
+  ITEMS = items; STATS = stats; META = meta; RADAR = radar;
+  addExtraPlaces();
+  for (const c of clusters(ITEMS.filter((i) => i.swiss))) {
+    if (c.latest.category === "incident" && !before.has(c.items[0].cluster)) storyPlaces(c).forEach((n) => ARRIVED.add(n));
+  }
+  if (document.hidden) {
+    hiddenArrivals += [...clusters(ITEMS.filter((i) => i.swiss))]
+      .filter((c) => c.latest.category === "incident" && !before.has(c.items[0].cluster)).length;
+    if (hiddenArrivals) document.title = `(${hiddenArrivals}) ${BASE_TITLE}`;
+  }
+  // A page open on screen all day (a wall display) never reloads nor comes back to its tab: its visit is
+  // renewed here, at the quiet moment new data is shown, once it is over (resumeVisit).
+  if (!document.hidden) resumeVisit();
+  renderStatus();
+  renderSources();
+  renderRansomware();
+  renderTicker();
+  render();
+}
+
+function watchForUpdates() {
+  for (const type of ["scroll", "pointerdown", "keydown"]) {
+    window.addEventListener(type, () => {
+      lastActivity = Date.now();
+      touchVisit();
+      if (pendingMeta && window.scrollY < 200) applyUpdate();
+    }, { passive: true });
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) applyUpdate();
+    else {
+      // Back on the tab: the count in its title has done its job.
+      hiddenArrivals = 0; document.title = BASE_TITLE;
+      if (resumeVisit()) render();  // a new visit: the "new" marks are drawn again
+      touchVisit();
+      checkForUpdate();
+    }
+  });
+  setInterval(() => (pendingMeta ? applyUpdate() : checkForUpdate()), CHECK_MS);
+  // An update waiting for a quiet moment: retried as soon as the page has been left alone long enough.
+  setInterval(() => { if (pendingMeta) applyUpdate(); }, IDLE_MS / 2);
+}
+
+async function init() {
+  bind();
+  boot();
+  sourcesLink();
+  let placesData;
+  [ITEMS, STATS, META, placesData, RADAR] = await Promise.all([
+    getJSON("data/items.json", []), getJSON("data/stats.json", {}), getJSON("data/meta.json", {}), getJSON("data/places.json", {}),
+    getJSON("data/radar.json", null),
+  ]);
+  setPlaces(placesData);
+  state.place = placeFromHash();
+  window.addEventListener("hashchange", () => {
+    const id8 = incidentFromHash();
+    if (id8) focusIncident(id8); else selectPlace(placeFromHash(), true);
+  });
+  if (!Array.isArray(ITEMS)) ITEMS = [];
+  renderStatus();
+  renderSources();
+  renderRansomware();
+  renderTicker();
+  render();
+  FIRST_RENDER_DONE = true;
+  if (state.place) $("h-feed").scrollIntoView({ block: "start" });
+  setInterval(renderStatus, 60e3);
+  watchForUpdates();
+  // The incident list is fitted to the map's height: measured again once the web fonts are in.
+  if (document.fonts) document.fonts.ready.then(() => renderIncidents(inPeriod(ITEMS)));
+  // A link to one incident: opened once the list has its final layout (fonts in).
+  const linked = incidentFromHash();
+  if (linked) (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => focusIncident(linked));
+  // Redraw charts only when the width really changes (mobile browsers fire resize while scrolling).
+  let resize, lastWidth = window.innerWidth;
+  window.addEventListener("resize", () => {
+    clearTimeout(resize);
+    resize = setTimeout(() => {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      settle();
+      renderRansomware(); renderRadar(); renderDaily(inPeriod(ITEMS)); renderIncidents(inPeriod(ITEMS));
+    }, 200);
+  });
+}
+
+// The light theme was removed on 19.12.2026: forget a choice a reader had kept (nothing else used it).
+try { localStorage.removeItem("scw-theme"); } catch (e) { /* storage off */ }
+
+document.addEventListener("DOMContentLoaded", init);

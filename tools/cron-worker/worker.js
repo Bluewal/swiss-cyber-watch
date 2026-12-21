@@ -1,7 +1,7 @@
 // Cloudflare Worker with a Cron Trigger that starts the "Collect and deploy" workflow.
 // GitHub's own schedule is best-effort (runs can be delayed or dropped), so this is the clock.
 // Cron Trigger (set in the dashboard: Workers & Pages > swiss-cyber-watch-cron > Settings > Triggers):
-// "17,47 * * * *", every 30 minutes. site/app.js (RUN_EVERY_MIN, RUN_MINUTE) and collector/collect.py
+// "17,47 * * * *", every 30 minutes. site/js/core.js (RUN_EVERY_MIN, RUN_MINUTE) and collector/collect.py
 // (SLOT_MIN) assume this schedule.
 // Second Cron Trigger "45 5,6 * * *": the morning digest on X (.github/workflows/digest.yml), at 07:45 in
 // Zurich, every day. Cron Triggers run in UTC: both 05:45 and 06:45 UTC fire, and only the one that
