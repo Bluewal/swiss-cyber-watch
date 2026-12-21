@@ -1,0 +1,783 @@
+{
+ "_comment": "Shared by the dashboard map and the collector's summary for lucienpannatier.ch. Words are lower case without accents and match whole words; a word ending in * also matches longer forms (rhatisch* bahn: Rhätische or Rhätischen Bahn). An organisation counts at its head office. The collector does all the matching and stores the places on each item. Head offices are taken from Wikidata (P159, or P131 where no head office is given) and counted at the nearest place within 15 km.",
+ "outline": [
+  [
+   5.96,
+   46.2
+  ],
+  [
+   6.12,
+   46.36
+  ],
+  [
+   6.07,
+   46.47
+  ],
+  [
+   6.16,
+   46.61
+  ],
+  [
+   6.43,
+   46.76
+  ],
+  [
+   6.46,
+   46.95
+  ],
+  [
+   6.7,
+   47.04
+  ],
+  [
+   6.94,
+   47.23
+  ],
+  [
+   6.96,
+   47.29
+  ],
+  [
+   7.04,
+   47.37
+  ],
+  [
+   6.88,
+   47.36
+  ],
+  [
+   6.99,
+   47.5
+  ],
+  [
+   7.19,
+   47.49
+  ],
+  [
+   7.42,
+   47.44
+  ],
+  [
+   7.53,
+   47.53
+  ],
+  [
+   7.59,
+   47.58
+  ],
+  [
+   7.69,
+   47.54
+  ],
+  [
+   7.94,
+   47.55
+  ],
+  [
+   8.22,
+   47.62
+  ],
+  [
+   8.43,
+   47.57
+  ],
+  [
+   8.48,
+   47.64
+  ],
+  [
+   8.61,
+   47.8
+  ],
+  [
+   8.73,
+   47.7
+  ],
+  [
+   8.88,
+   47.66
+  ],
+  [
+   9.18,
+   47.66
+  ],
+  [
+   9.55,
+   47.54
+  ],
+  [
+   9.67,
+   47.38
+  ],
+  [
+   9.53,
+   47.27
+  ],
+  [
+   9.48,
+   47.1
+  ],
+  [
+   9.6,
+   47.06
+  ],
+  [
+   9.87,
+   47.02
+  ],
+  [
+   10.1,
+   46.85
+  ],
+  [
+   10.47,
+   46.95
+  ],
+  [
+   10.47,
+   46.55
+  ],
+  [
+   10.24,
+   46.62
+  ],
+  [
+   10.05,
+   46.54
+  ],
+  [
+   10.13,
+   46.23
+  ],
+  [
+   9.95,
+   46.38
+  ],
+  [
+   9.72,
+   46.3
+  ],
+  [
+   9.46,
+   46.5
+  ],
+  [
+   9.26,
+   46.45
+  ],
+  [
+   9.03,
+   45.82
+  ],
+  [
+   8.85,
+   45.91
+  ],
+  [
+   8.73,
+   46.11
+  ],
+  [
+   8.44,
+   46.24
+  ],
+  [
+   8.46,
+   46.46
+  ],
+  [
+   8.08,
+   46.26
+  ],
+  [
+   7.86,
+   45.92
+  ],
+  [
+   7.54,
+   45.98
+  ],
+  [
+   7.04,
+   45.93
+  ],
+  [
+   6.8,
+   46.13
+  ],
+  [
+   6.79,
+   46.43
+  ],
+  [
+   6.52,
+   46.45
+  ],
+  [
+   6.24,
+   46.31
+  ],
+  [
+   5.96,
+   46.2
+  ]
+ ],
+ "places": [
+  {
+   "name": "Geneva",
+   "lon": 6.14,
+   "lat": 46.2,
+   "words": [
+    "geneve",
+    "genf",
+    "ginevra",
+    "geneva",
+    "genevois*",
+    "infomaniak",
+    "hopitaux universitaires de geneve",
+    "bcge",
+    "banque cantonale de geneve",
+    "pictet",
+    "lombard odier",
+    "services industriels de geneve",
+    "transports publics genevois",
+    "skyguide",
+    "rolex",
+    "richemont",
+    "givaudan",
+    "unige",
+    "cicr",
+    "icrc",
+    "ikrk",
+    "wef",
+    "world economic forum",
+    "cern",
+    "genfer",
+    "ginevrin*",
+    "genevan*"
+   ]
+  },
+  {
+   "name": "Lausanne",
+   "lon": 6.63,
+   "lat": 46.52,
+   "words": [
+    "lausanne",
+    "lausannois*",
+    "vaud",
+    "waadt",
+    "vaudois*",
+    "alpiq",
+    "chuv",
+    "assura",
+    "vaudoise assurances",
+    "bcv",
+    "banque cantonale vaudoise",
+    "elca",
+    "salt mobile",
+    "romande energie",
+    "logitech",
+    "epfl",
+    "unil",
+    "terre des hommes",
+    "losanna",
+    "losannese",
+    "waadtlander",
+    "waadtlaender",
+    "vodes*"
+   ]
+  },
+  {
+   "name": "Neuchâtel",
+   "lon": 6.93,
+   "lat": 46.99,
+   "words": [
+    "neuchatel",
+    "neuenburg",
+    "neuchatelois*",
+    "neuenburger",
+    "neocastellan*"
+   ]
+  },
+  {
+   "name": "Fribourg",
+   "lon": 7.16,
+   "lat": 46.8,
+   "words": [
+    "fribourg",
+    "freiburg",
+    "fribourgeois*",
+    "friburgo",
+    "friborghes*"
+   ]
+  },
+  {
+   "name": "Bern",
+   "lon": 7.45,
+   "lat": 46.95,
+   "words": [
+    "bern",
+    "berne",
+    "bernois*",
+    "berner",
+    "bedag",
+    "mobiliar",
+    "mobiliere",
+    "cff",
+    "sbb",
+    "publica",
+    "die post",
+    "la poste suisse",
+    "swiss post",
+    "swisscom",
+    "ruag",
+    "bkw",
+    "swissmedic",
+    "visana",
+    "inselspital",
+    "insel gruppe",
+    "kpt",
+    "atupri",
+    "postfinance",
+    "bekb",
+    "berner kantonalbank",
+    "srg ssr",
+    "srg",
+    "bls",
+    "postauto",
+    "carpostal",
+    "fenaco",
+    "berna",
+    "bernese",
+    "bernesi"
+   ]
+  },
+  {
+   "name": "Biel",
+   "lon": 7.25,
+   "lat": 47.14,
+   "words": [
+    "biel",
+    "bienne",
+    "swatch",
+    "bieler",
+    "biennois*"
+   ]
+  },
+  {
+   "name": "Delémont",
+   "lon": 7.34,
+   "lat": 47.36,
+   "words": [
+    "jura",
+    "delemont",
+    "jurassien*",
+    "hes-so"
+   ]
+  },
+  {
+   "name": "Sion",
+   "lon": 7.36,
+   "lat": 46.23,
+   "words": [
+    "sion",
+    "sitten",
+    "valais",
+    "wallis",
+    "valaisan*",
+    "walliser",
+    "bcvs",
+    "banque cantonale du valais",
+    "walliser kantonalbank",
+    "vallese",
+    "vallesan*",
+    "sedunois*"
+   ]
+  },
+  {
+   "name": "Brig",
+   "lon": 7.99,
+   "lat": 46.32,
+   "words": [
+    "brig",
+    "oberwallis",
+    "haut-valais",
+    "visp",
+    "zermatt",
+    "oberwalliser",
+    "haut-valaisan*"
+   ]
+  },
+  {
+   "name": "Basel",
+   "lon": 7.59,
+   "lat": 47.56,
+   "words": [
+    "basel",
+    "bale",
+    "bâle",
+    "basler",
+    "baselland",
+    "novartis",
+    "roche",
+    "coop",
+    "manor",
+    "universitatsspital basel",
+    "sympany",
+    "baloise",
+    "iwb",
+    "lonza",
+    "sandoz",
+    "syngenta",
+    "straumann",
+    "swiss international air lines",
+    "basilea",
+    "basilese",
+    "balois*",
+    "basiles*"
+   ]
+  },
+  {
+   "name": "Aarau",
+   "lon": 8.04,
+   "lat": 47.39,
+   "words": [
+    "aarau",
+    "aargau",
+    "argovie",
+    "aargauer",
+    "ch media",
+    "swissgrid",
+    "argovia",
+    "argovien*"
+   ]
+  },
+  {
+   "name": "Lucerne",
+   "lon": 8.31,
+   "lat": 47.05,
+   "words": [
+    "luzern",
+    "lucerne",
+    "luzerner",
+    "css",
+    "suva",
+    "lukb",
+    "luzerner kantonalbank",
+    "ckw",
+    "emmi",
+    "schindler",
+    "pilatus aircraft",
+    "pilatus flugzeugwerke",
+    "hslu",
+    "lucerna",
+    "lucernois*",
+    "lucernes*"
+   ]
+  },
+  {
+   "name": "Zug",
+   "lon": 8.52,
+   "lat": 47.17,
+   "words": [
+    "zug",
+    "zoug",
+    "zuger",
+    "sika",
+    "holcim",
+    "glencore",
+    "landis+gyr",
+    "zougois*"
+   ]
+  },
+  {
+   "name": "Zurich",
+   "lon": 8.54,
+   "lat": 47.37,
+   "words": [
+    "zurich",
+    "zuercher",
+    "zurcher",
+    "zurichois*",
+    "ubs",
+    "swiss re",
+    "migros",
+    "helsana",
+    "sanitas",
+    "sunrise",
+    "hirslanden",
+    "swiss life",
+    "zkb",
+    "julius bar",
+    "julius baer",
+    "cembra",
+    "galaxus",
+    "digitec",
+    "nzz",
+    "ewz",
+    "ekz",
+    "swissport",
+    "denner",
+    "lindt",
+    "abb",
+    "implenia",
+    "uzh",
+    "fifa",
+    "zurigo",
+    "zurighese",
+    "zurighes*"
+   ]
+  },
+  {
+   "name": "Winterthur",
+   "lon": 8.72,
+   "lat": 47.5,
+   "words": [
+    "winterthur",
+    "swica",
+    "winterthurer"
+   ]
+  },
+  {
+   "name": "Schaffhausen",
+   "lon": 8.63,
+   "lat": 47.7,
+   "words": [
+    "schaffhausen",
+    "schaffhouse",
+    "sciaffusa",
+    "schaffhauser",
+    "schaffhousois*"
+   ]
+  },
+  {
+   "name": "St. Gallen",
+   "lon": 9.37,
+   "lat": 47.42,
+   "words": [
+    "st. gallen",
+    "st.gallen",
+    "sankt gallen",
+    "saint-gall",
+    "appenzell",
+    "abacus",
+    "helvetia",
+    "raiffeisen",
+    "wilen",
+    "sgkb",
+    "st. galler kantonalbank",
+    "abraxas",
+    "san gallo",
+    "st. galler",
+    "st.galler",
+    "saint-gallois*",
+    "sangalles*"
+   ]
+  },
+  {
+   "name": "Chur",
+   "lon": 9.53,
+   "lat": 46.85,
+   "words": [
+    "chur",
+    "coire",
+    "graubunden",
+    "grisons",
+    "bundner",
+    "rhatisch* bahn",
+    "rhb",
+    "coira",
+    "grigioni",
+    "ferrovia retica",
+    "grison",
+    "grisonne*",
+    "grigiones*"
+   ]
+  },
+  {
+   "name": "Lugano",
+   "lon": 8.95,
+   "lat": 46.0,
+   "words": [
+    "lugano",
+    "luganese",
+    "moncucco",
+    "luganes*"
+   ]
+  },
+  {
+   "name": "Bellinzona",
+   "lon": 9.02,
+   "lat": 46.19,
+   "words": [
+    "bellinzona",
+    "ticino",
+    "tessin",
+    "tessinois*",
+    "ticinese",
+    "ticinesi",
+    "tessiner"
+   ]
+  },
+  {
+   "name": "Locarno",
+   "lon": 8.79,
+   "lat": 46.17,
+   "words": [
+    "locarno",
+    "locarnese",
+    "locarnes*"
+   ]
+  },
+  {
+   "name": "Martigny",
+   "lon": 7.07,
+   "lat": 46.1,
+   "words": [
+    "martigny",
+    "monthey",
+    "chablais",
+    "groupe mutuel"
+   ]
+  },
+  {
+   "name": "Vevey",
+   "lon": 6.84,
+   "lat": 46.46,
+   "words": [
+    "vevey",
+    "montreux",
+    "riviera",
+    "nestle"
+   ]
+  },
+  {
+   "name": "Glarus",
+   "lon": 9.07,
+   "lat": 47.04,
+   "words": [
+    "glarus",
+    "glaris",
+    "laderach",
+    "glarner",
+    "glaronais*"
+   ]
+  },
+  {
+   "name": "Nyon",
+   "lon": 6.239,
+   "lat": 46.382,
+   "words": [
+    "nyon",
+    "swiss medical network",
+    "swissquote",
+    "uefa"
+   ]
+  },
+  {
+   "name": "Rapperswil-Jona",
+   "lon": 8.832,
+   "lat": 47.229,
+   "words": [
+    "rapperswil",
+    "geberit",
+    "kuhne+nagel",
+    "kuehne+nagel",
+    "kuhne + nagel",
+    "kuehne + nagel",
+    "sonova"
+   ]
+  },
+  {
+   "name": "Thun",
+   "lon": 7.63,
+   "lat": 46.759,
+   "words": [
+    "thun",
+    "thoune",
+    "meyer burger"
+   ]
+  },
+  {
+   "name": "Burgdorf",
+   "lon": 7.626,
+   "lat": 47.057,
+   "words": [
+    "burgdorf",
+    "berthoud",
+    "ypsomed"
+   ]
+  },
+  {
+   "name": "Schwyz",
+   "lon": 8.654,
+   "lat": 47.02,
+   "words": [
+    "schwyz",
+    "schwytz",
+    "victorinox",
+    "schwyzer",
+    "schwytzois*"
+   ]
+  },
+  {
+   "name": "Bussnang",
+   "lon": 9.084,
+   "lat": 47.558,
+   "words": [
+    "bussnang",
+    "stadler rail"
+   ]
+  },
+  {
+   "name": "Rheinfelden",
+   "lon": 7.794,
+   "lat": 47.554,
+   "words": [
+    "rheinfelden",
+    "feldschlosschen"
+   ]
+  },
+  {
+   "name": "Altishofen",
+   "lon": 7.969,
+   "lat": 47.199,
+   "words": [
+    "altishofen",
+    "galliker"
+   ]
+  },
+  {
+   "name": "Engelberg",
+   "lon": 8.407,
+   "lat": 46.821,
+   "words": [
+    "engelberg",
+    "titlis*"
+   ]
+  },
+  {
+   "name": "Baden",
+   "lon": 8.309,
+   "lat": 47.476,
+   "words": [
+    "axpo",
+    "stadt baden",
+    "baden ag"
+   ]
+  },
+  {
+   "name": "Frauenfeld",
+   "lon": 8.898,
+   "lat": 47.557,
+   "words": [
+    "frauenfeld",
+    "thurgau",
+    "thurgovie",
+    "thurgauer",
+    "turgovia",
+    "thurgovien*"
+   ]
+  }
+ ]
+}

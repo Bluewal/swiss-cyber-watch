@@ -409,31 +409,37 @@ class GatewayHealth(unittest.TestCase):
 
 
 class WeekSummary(unittest.TestCase):
-    """Computed from the stored items at fixed times, never read from the committed latest.json: the tests run
-    before each collection, so a check on published data that went wrong would block the run that fixes it
-    (21.12.2026: the bars missed the first, partial day after midnight and the site stayed stale for 4 hours)."""
+    """On a frozen copy of the items (tests/fixtures) at fixed times, never on the published data or the clock:
+    the tests run before each collection, so a check on published data that went wrong would block the run
+    that fixes it (21.12.2026: the bars missed the first, partial day after midnight and the site stayed
+    stale for 4 hours). The same check runs on the real data after each collection (check_week), reported
+    to healthchecks.io without stopping anything."""
 
     def test_bars_add_up_to_the_headline_at_any_hour(self):
         import datetime as dt
         import json
         import pathlib
         import outputs
-        root = pathlib.Path(__file__).resolve().parent.parent / "site" / "data"
-        items = json.loads((root / "items.json").read_text(encoding="utf-8"))
-        items = items if isinstance(items, list) else items["items"]
-        places = json.loads((root / "places.json").read_text(encoding="utf-8"))
-        stats = json.loads((root / "stats.json").read_text(encoding="utf-8"))
+        root = pathlib.Path(__file__).resolve().parent / "fixtures"
+        items = json.loads((root / "week_items.json").read_text(encoding="utf-8"))
+        places = json.loads((root / "week_places.json").read_text(encoding="utf-8"))
         newest = max(outputs.parse_iso(i["published"]) for i in items)
         midnight = newest.replace(hour=0, minute=0, second=0, microsecond=0)
         for hours in (0, 0.5, 6, 13, 23.99):
             with self.subTest(hours=hours):
                 now = midnight + dt.timedelta(hours=hours)
                 fig = outputs.period_figures(items, outputs.place_patterns(places), now, 7)
-                week = outputs.week_summary(items, {"periods": {"7": fig}, "ransomware": stats.get("ransomware")},
+                week = outputs.week_summary(items, {"periods": {"7": fig}},
                                             places, now, lambda x: x, lambda y: y, 1)
-                self.assertEqual(sum(d["incidents"] for d in week["daily"]), week["counts"]["incidents"])
+                self.assertEqual(outputs.check_week(week), [])
                 self.assertEqual(week["daily"][-1]["day"], now.date().isoformat())
                 self.assertLessEqual(len(week["incidents"]), 4)
+
+    def test_check_week_reports_bars_that_do_not_add_up(self):
+        import outputs
+        week = {"counts": {"incidents": 20}, "daily": [{"day": "2026-12-21", "incidents": 18}]}
+        self.assertEqual(len(outputs.check_week(week)), 1)
+        self.assertEqual(outputs.check_week(None), [])
 
 
 
