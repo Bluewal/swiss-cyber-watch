@@ -69,7 +69,7 @@ function incidentLine(c, started) {
   const rest = [];
   for (const piece of [where, s > 1 ? `${s} sources` : c.latest.source_name, added, ago(c.newest.published)]) {
     if (!piece) continue;
-    if (rest.length) rest.push(" · ");
+    if (rest.length) rest.push("\u00a0· ");
     rest.push(typeof piece === "string" ? el("span", { class: "seg", text: piece }) : piece);
   }
   // The organisation hit, as written in a headline of the story (collector: ai_target), in bold first:

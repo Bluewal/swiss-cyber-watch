@@ -203,7 +203,7 @@ function renderRadar() {
   // The rank and the verdict lead above the chart; below, only the share and the period before.
   const parts = [`${avg(now).toFixed(2)} % of the web attacks blocked worldwide`];
   if (before.length >= state.days * 0.8) parts.push(`previous ${state.days} days: ${rankBefore ? `${ordinal(rankBefore)}, ` : ""}${avg(before).toFixed(2)} %`);
-  const text = parts.join(" · ") + ".";
+  const text = parts.join("\u00a0· ") + ".";
   sum.textContent = text;
   // The answer first, in words, above the chart: the bars of a quiet week look alike, so the chart alone
   // does not say whether anything happened. Rank, then the verdict for the period.
