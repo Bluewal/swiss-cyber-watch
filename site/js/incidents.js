@@ -245,6 +245,6 @@ function renderIncidents(period) {
   const hiddenToday = state.incOpen ? 0 : Math.max(0, today - shown);
   more.hidden = state.incOpen ? list.length <= first : list.length <= shown;
   more.textContent = state.incOpen ? "show less"
-    : `show ${list.length - shown} older` + (hiddenToday ? ` · ${hiddenToday} from today` : "");
+    : `show ${list.length - shown} ${hiddenToday ? "more" : "older"}` + (hiddenToday ? ` · ${hiddenToday} from today` : "");
   more.classList.toggle("alert", !state.incOpen && hiddenToday > 0);
 }
