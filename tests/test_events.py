@@ -204,6 +204,59 @@ class RecapLabel(unittest.TestCase):
             self.assertFalse(ev.is_recap(title, reg), title)
 
 
+class ArticleOnTwoIncidents(unittest.TestCase):
+    """20 minutes, 22.12.2026: "Au tour d'Ikea et de Vaudoise Assurances d'être piratés" put Ikea in Lausanne."""
+
+    def article(self, i, title, org, when, places, lang="fr"):
+        return {"id": i, "link": f"https://e.ch/{i}", "title": title, "source": "t", "lang": lang, "kind": "press", "swiss": True,
+                "category": "incident", "ai_target": org, "published": f"2026-12-{when}:00:00Z", "places": places}
+
+    def both(self, when, org="Ikea"):
+        return self.article("c", "Au tour d'Ikea et de Vaudoise Assurances d'être piratés", org, when, ["Lausanne"])
+
+    def group(self, *more):
+        items = [self.article("a", "Massive Cyberattacke trifft Ikea", "Ikea", "22T14", ["Baden"], "de"),
+                 self.article("b", "La Vaudoise Assurances piratée", "Vaudoise Assurances", "22T15", ["Lausanne"]), *more]
+        ev.group(items)
+        return {i["id"]: i for i in items}
+
+    def test_it_gives_no_place_and_no_headline(self):
+        from outputs import lead_item
+        for org, cluster in (("Ikea", "a"), ("Vaudoise Assurances", "b")):
+            with self.subTest(org):
+                items = self.group(self.both("22T17", org))
+                self.assertTrue(items["c"]["recap"])
+                self.assertEqual((items["c"]["cluster"], items["c"]["places"]), (cluster, []))
+                self.assertEqual({i["cluster"] for i in items.values()}, {"a", "b"})
+                story = [i for i in items.values() if i["cluster"] == cluster]
+                self.assertEqual(lead_item(story)["id"], cluster)  # a German headline before a French recap
+
+    def test_first_to_report_it_keeps_the_date(self):
+        from stories import story_starts
+        items = self.group(self.both("21T20"))
+        self.assertEqual(story_starts(list(items.values()))[items["a"]["cluster"]], "2026-12-21T20:00:00Z")
+
+    def test_alone_it_keeps_its_place(self):
+        items = [self.both("22T17"), self.article("b", "La Vaudoise Assurances piratée", "Vaudoise Assurances", "22T15", ["Lausanne"])]
+        items[0]["title"] = "Ikea +++ Vaudoise Assurances"
+        items[0]["ai_target"] = "Ikea"
+        ev.group(items[:1])
+        self.assertEqual(items[0]["places"], ["Lausanne"])
+
+    def test_one_incident_that_cites_another(self):
+        for title in ("Après Rolex, Ikea victime d'une cyberattaque", "Nach Rolex und Vaudoise Assurances: auch Ikea gehackt",
+                      "Ikea gehackt – Verbindung zu Rolex unklar"):
+            with self.subTest(title):
+                items = self.group(self.article("r", "Rolex piratée", "Rolex", "20T10", ["Geneva"]),
+                                   self.article("c", title, "Ikea", "22T17", []))
+                self.assertNotIn("recap", items["c"])
+                self.assertEqual(items["c"]["cluster"], "a")
+
+    def test_a_ticker_older_than_both_joins_neither_into_one(self):
+        items = self.group(self.article("0", "Datenleck bei Ikea +++ Hackerangriff auf Vaudoise Assurances", "Ikea", "20T10", [], "de"))
+        self.assertNotEqual(items["a"]["cluster"], items["b"]["cluster"])
+
+
 class TickerPlaces(unittest.TestCase):
     def test_ticker_gives_no_place(self):
         import collect

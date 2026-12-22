@@ -46,7 +46,6 @@
     "https://www.swissinfo.ch/eng/various/cyberattack-data-on-valais-civil-servants-stolen/92574455": {"same_as": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/", "note": "same theft of Valais civil servants' data (FMEP), in English; no organisation in the headline"},
     "https://www.20min.ch/story/datenklau-im-wallis-hacker-koennen-sich-besser-als-polizisten-oder-behoerde-ausgeben-103688954": {"same_as": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/", "note": "Join an incident (#282)"},
     "https://www.tio.ch/svizzera/attualita/1970050/attacco-hacker-rubati-i-dati-di-723-000-clienti-svizzeri-di-ikea": {"place": "", "note": "Zurich is only the news agency's dateline; Ikea Switzerland is based in Spreitenbach"},
-    "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-vaudoise-von-datendiebstahl-betroffen": {"organisation": "Vaudoise", "same_as": "", "note": "As the headline says; the empty same_as undoes a first correction that joined it to the FMEP (live ticker)"},
-    "https://www.20min.ch/fr/story/cyberattaques-au-tour-d-ikea-et-de-vaudoise-assurances-d-etre-pirates-103690284": {"organisation": "Vaudoise Assurances", "note": "On both Ikea and the Vaudoise: its headline names the Vaudoise, based in Lausanne, which put Ikea there on the map"}
+    "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-vaudoise-von-datendiebstahl-betroffen": {"organisation": "Vaudoise", "same_as": "", "note": "As the headline says; the empty same_as undoes a first correction that joined it to the FMEP (live ticker)"}
   }
 }

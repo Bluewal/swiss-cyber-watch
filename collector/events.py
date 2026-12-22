@@ -19,7 +19,7 @@ import datetime as dt
 import re
 
 from common import fold, jaccard, parse_iso, tokens
-from stories import told_by_others, CLUSTER_WINDOW_DAYS, FOLLOW_UP_DAYS, ROUNDUP_RE, org_key, same_org
+from stories import CLUSTER_WINDOW_DAYS, FOLLOW_UP_DAYS, ROUNDUP_RE, org_key, same_org
 
 # The kicker some outlets put before the headline in their feed: SRF "Thema – Titel" (one en dash),
 # NZZ "INTERVIEW - …" / "MELDUNGEN SCHWEIZ - …" (capitals). It names a dossier, not the event, and tied
@@ -52,11 +52,12 @@ def is_recap(title: str, registry: "Registry") -> bool:
     A list of plain words ("Winter, Cyberangriffe, Krieg: Bist du gerüstet?") is not one."""
     if TICKER_RE.search(title) or OVERVIEW_RE.search(title) or LEAD_RE.search(title):
         return True
-    if len(registry.named_in(title)) < 2:
-        return False
-    if ROUNDUP_RE.search(title):
-        return True
-    # Two of them joined by "and" ("Au tour d'Ikea et de Vaudoise Assurances"). "Après Rolex, Transa": one incident.
+    return bool(ROUNDUP_RE.search(title)) and len(registry.named_in(title)) >= 2
+
+
+def names_two(title: str, registry: "Registry") -> bool:
+    """An incident headline with two organisations of the registry joined by "and" ("Au tour d'Ikea et de Vaudoise
+    Assurances d'être piratés"). Not "Après Rolex, Transa victime…": one incident, which cites another."""
     for joint in AND_RE.finditer(title):
         before, after = title[:joint.start()], title[joint.end():]
         left = registry.named_in(" ".join(before.split()[-4:]))
@@ -316,13 +317,16 @@ def group(items: list[dict], ambiguous: frozenset = frozenset(), entities: dict 
     apply_groups(rest)
     for item in items:
         # Shown as "recap" on the page (site/js/incidents.js): stored only when true.
-        if is_recap(item["clean_title"], registry):
+        if is_recap(item["clean_title"], registry) or (item["category"] == "incident" and names_two(item["clean_title"], registry)):
             item["recap"] = True
         else:
             item.pop("recap", None)
         item.pop("clean_title", None)
         item.pop("events", None)
-    told = told_by_others(items)
+    # A recap gives an incident no place and no headline (outputs.lead_item), unless nothing else tells of it: the
+    # article on both Ikea and the Vaudoise put Ikea in Lausanne (22.12.2026). It still counts for the date: a recap can
+    # be the first to report, and an incident must not begin twice.
+    told = {i["cluster"] for i in items if i["swiss"] and i["category"] == "incident" and not i.get("recap")}
     for item in items:
         if item.get("recap") and item["cluster"] in told:
             item["places"] = []

@@ -147,18 +147,10 @@ def assign_clusters(items: list[dict], ambiguous: frozenset = frozenset()) -> No
         item["cluster"] = find(item["cluster"])
 
 
-def told_by_others(items: list[dict]) -> set[str]:
-    """The stories with an incident article of their own: a recap in them gives no date, place or headline."""
-    return {i["cluster"] for i in items if i["swiss"] and i["category"] == "incident" and not i.get("recap")}
-
-
 def story_starts(items: list[dict]) -> dict[str, str]:
     """When each story was first reported: its earliest Swiss-related article, whatever the period."""
     starts: dict[str, str] = {}
-    told = told_by_others(items)
     for item in items:
-        if item.get("recap") and item["cluster"] in told:
-            continue
         if item["swiss"] and (item["cluster"] not in starts or item["published"] < starts[item["cluster"]]):
             starts[item["cluster"]] = item["published"]
     return starts
