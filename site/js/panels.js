@@ -1,142 +1,152 @@
 /* Swiss Cyber Watch: the panels below: charts, web attacks, stories per day, ransomware, the feed, sources, the OFCS alert, render(). */
 "use strict";
 
-function barChart(container, series, opts) {
-  // series: [{label, values: [{key, value, color}]}] stacked
-  container.replaceChildren();
-  // Draw at the container's real width so axis text is never stretched.
-  const W = Math.max(280, Math.round(container.clientWidth || 600)), H = Math.round(container.clientHeight) || opts.height || 150, padL = opts.padL || 26, padB = 18, padT = 6;
+/* The frame of a bar chart, shared by its parts below: size, scale, steps. */
+function chartFrame(container, series, opts) {
+  // Drawn at the container's real width so axis text is never stretched.
+  const W = Math.max(280, Math.round(container.clientWidth || 600)), H = Math.round(container.clientHeight) || opts.height || 150;
+  const padL = opts.padL || 26, padB = 18, padT = 6;
   const total = series.map((s) => s.values.reduce((a, v) => a + v.value, 0));
   // Counts: whole steps, at least 4. Shares (opts.unit): a round step such as 0.25 or 0.5.
   const step = opts.unit ? niceStep(Math.max(...total, 1e-6) / 4) : Math.ceil(Math.max(4, ...total) / 4);
   // Shares: only as many gridlines as the highest value needs (1.28 % stops at 1.5 %, not 2 %), so the
   // line fills the chart. Counts keep four steps.
   const ticks = opts.unit ? Math.max(2, Math.ceil(Math.max(...total, 1e-6) / step - 1e-9)) : 4;
-  const nice = step * ticks;
-  const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H });
+  return { W, H, padL, padB, padT, step, ticks, nice: step * ticks, slot: (W - padL) / series.length,
+    root: svg("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H }) };
+}
+
+function withTip(node, text) {
+  const tip = svg("title");
+  tip.textContent = text;
+  node.append(tip);
+  return node;
+}
+
+function chartText(text, attrs) {
+  const t = svg("text", attrs);
+  t.textContent = text;
+  return t;
+}
+
+/* The horizontal lines and their values. */
+function chartGrid({ root, W, H, padL, padB, padT, step, ticks }, unit) {
   for (let i = 0; i <= ticks; i++) {
     const y = padT + (H - padT - padB) * (1 - i / ticks);
     root.append(svg("line", { x1: padL, x2: W, y1: y, y2: y, class: "gridline" }));
-    const t = svg("text", { x: padL - 6, y: y + 3, "text-anchor": "end", class: "axis" });
-    t.textContent = opts.unit ? `${+(step * i).toFixed(2)}${opts.unit}` : String(step * i);
-    root.append(t);
+    root.append(chartText(unit ? `${+(step * i).toFixed(2)}${unit}` : String(step * i),
+      { x: padL - 6, y: y + 3, "text-anchor": "end", class: "axis" }));
   }
-  const overlay = [];
-  if (opts.baseline) {
-    // Reference level (e.g. the usual value), dashed across the chart over the bars, with a label.
-    const y = padT + (H - padT - padB) * (1 - Math.min(opts.baseline.value, nice) / nice);
-    const line = svg("line", { x1: padL, x2: W, y1: y, y2: y, class: "baseline" });
-    const tip = svg("title");
-    tip.textContent = opts.baseline.label;
-    line.append(tip);
-    overlay.push(line);
-  }
-  if (opts.threshold && opts.threshold.value <= nice) {
-    // The level above which a day counts as unusual: a thin dotted red line, only when it fits the scale
-    // (a quiet period keeps its own scale instead of being squashed under a line nobody reaches).
-    const y = padT + (H - padT - padB) * (1 - opts.threshold.value / nice);
-    const line = svg("line", { x1: padL, x2: W, y1: y, y2: y, class: "threshold" });
-    const tip = svg("title");
-    tip.textContent = opts.threshold.label;
-    line.append(tip);
-    overlay.push(line);
-  }
-  const slot = (W - padL) / series.length, bw = Math.max(1, slot * 0.72);
-  if (opts.partial) {
-    // Days before collection started: shaded and labelled, so nobody reads them as a trend.
-    // A shaded zone (no frame, which read as the chart's border) and a marker where collection starts.
-    const pw = opts.partial * slot;
-    root.append(svg("rect", { x: padL, y: padT, width: pw, height: H - padT - padB, class: "partial" }));
-    if (opts.partial < series.length) {
-      root.append(svg("line", { x1: padL + pw, x2: padL + pw, y1: padT, y2: H - padB, class: "partial-edge" }));
-    }
-    // The label inside the shaded zone only: the long one where it fits, a short one in a single narrow
-    // column (7 days: one day before the start), none below that.
-    const label = pw > 250 ? "incomplete · collection starts here →" : pw > 84 ? "incomplete →" : "";
-    if (label) {
-      const t = svg("text", { x: padL + pw - 6, y: padT + 14, "text-anchor": "end", class: "partial-label" });
-      t.textContent = label;
-      root.append(t);
-    }
-  }
+}
+
+/* A level across the chart (the usual value, the unusual threshold), with its label as a tooltip. */
+function chartLevel({ W, H, padL, padB, padT, nice }, level, cls) {
+  const y = padT + (H - padT - padB) * (1 - Math.min(level.value, nice) / nice);
+  return withTip(svg("line", { x1: padL, x2: W, y1: y, y2: y, class: cls }), level.label);
+}
+
+/* Days before collection started: shaded and labelled, so nobody reads them as a trend.
+   A shaded zone (no frame, which read as the chart's border) and a marker where collection starts. */
+function chartPartial({ root, H, padL, padB, padT, slot }, days, of) {
+  const pw = days * slot;
+  root.append(svg("rect", { x: padL, y: padT, width: pw, height: H - padT - padB, class: "partial" }));
+  if (days < of) root.append(svg("line", { x1: padL + pw, x2: padL + pw, y1: padT, y2: H - padB, class: "partial-edge" }));
+  // The label inside the shaded zone only: the long one where it fits, a short one in a single narrow
+  // column (7 days: one day before the start), none below that.
+  const label = pw > 250 ? "incomplete · collection starts here →" : pw > 84 ? "incomplete →" : "";
+  if (label) root.append(chartText(label, { x: padL + pw - 6, y: padT + 14, "text-anchor": "end", class: "partial-label" }));
+}
+
+/* The bars, stacked, and the dates under them: [{bars, y}], the bars of each column and where they end. */
+function chartBars({ root, W, H, padL, padB, padT, nice, slot }, series, labels) {
+  const bw = Math.max(1, slot * 0.72);
   // No more date labels than the width can hold (about 56 px each), so they never overlap on a phone.
   const fit = Math.max(2, Math.floor((W - padL) / 56));
-  const every = Math.ceil(series.length / Math.min(opts.labels || 8, fit));
-  const tops = [], cols = [];
-  series.forEach((s, idx) => {
-    cols[idx] = [];
+  const every = Math.ceil(series.length / Math.min(labels || 8, fit));
+  return series.map((s, idx) => {
+    const x = padL + idx * slot + (slot - bw) / 2, bars = [];
     let y = H - padB;
-    const x = padL + idx * slot + (slot - bw) / 2;
     for (const v of s.values) {
       if (!v.value) continue;
       const h = ((H - padT - padB) * v.value) / nice;
       y -= h;
-      const r = svg("rect", { x, y, width: bw, height: h, rx: 1.5, fill: v.color, class: "bar" });
+      const r = withTip(svg("rect", { x, y, width: bw, height: h, rx: 1.5, fill: v.color, class: "bar" }), v.tip || `${s.label}: ${v.value} ${v.key}`);
       r.style.animationDelay = `${idx * 8}ms`;
-      const tip = svg("title");
-      tip.textContent = v.tip || `${s.label}: ${v.value} ${v.key}`;
-      r.append(tip);
       root.append(r);
-      cols[idx].push(r);
+      bars.push(r);
     }
-    if (opts.oddBands) tops.push({ x: padL + idx * slot + slot / 2, y, v: s.values[0] });
-    if (idx % every === 0) {
-      const t = svg("text", { x: x + bw / 2, y: H - 4, "text-anchor": "middle", class: "axis" });
-      t.textContent = s.short || s.label;
-      root.append(t);
-    }
+    if (idx % every === 0) root.append(chartText(s.short || s.label, { x: x + bw / 2, y: H - 4, "text-anchor": "middle", class: "axis" }));
+    return { bars, y };
   });
-  if (tops.length) {
-    // Unusual days (bars in red): a soft band behind each run, with its dates on top, as on the line chart.
-    let run = [];
-    const flush = () => {
-      if (run.length) {
-        const x0 = run[0].x - slot / 2, x1 = run[run.length - 1].x + slot / 2;
-        root.insertBefore(svg("rect", { x: x0, y: padT, width: x1 - x0, height: H - padT - padB, class: "odd-band" }), root.firstChild.nextSibling);
-        const a = run[0].v.day, b = run[run.length - 1].v.day;
-        const t = svg("text", { x: Math.min(W - 30, Math.max(padL + 30, (x0 + x1) / 2)), y: Math.max(padT + 10, Math.min(...run.map((p) => p.y)) - 6),
-          "text-anchor": "middle", class: "odd-label" });
-        const sameMonth = a.slice(0, 7) === b.slice(0, 7);
-        t.textContent = a === b ? shortDate(a) : sameMonth ? `${Number(a.slice(8))}–${shortDate(b)}` : `${shortDate(a)} – ${shortDate(b)}`;
-        root.append(t);
-      }
-      run = [];
-    };
-    tops.forEach((p) => { if (p.v.color === C.crit) run.push(p); else flush(); });
-    flush();
-  }
-  overlay.forEach((n) => root.append(n));
-  // A mouse over the chart: the day under it stays bright, the others step back (style.css, .focusing).
-  // The same numbers as before, in the same tooltips.
+}
+
+/* Unusual days (bars in red): a soft band behind each run, with its dates on top. */
+function chartOddBands({ root, W, H, padL, padB, padT, slot }, series, cols) {
+  const tops = series.map((s, idx) => ({ x: padL + idx * slot + slot / 2, y: cols[idx].y, v: s.values[0] }));
+  let run = [];
+  const flush = () => {
+    if (run.length) {
+      const x0 = run[0].x - slot / 2, x1 = run[run.length - 1].x + slot / 2;
+      root.insertBefore(svg("rect", { x: x0, y: padT, width: x1 - x0, height: H - padT - padB, class: "odd-band" }), root.firstChild.nextSibling);
+      const a = run[0].v.day, b = run[run.length - 1].v.day, sameMonth = a.slice(0, 7) === b.slice(0, 7);
+      root.append(chartText(a === b ? shortDate(a) : sameMonth ? `${Number(a.slice(8))}–${shortDate(b)}` : `${shortDate(a)} – ${shortDate(b)}`,
+        { x: Math.min(W - 30, Math.max(padL + 30, (x0 + x1) / 2)), y: Math.max(padT + 10, Math.min(...run.map((p) => p.y)) - 6),
+          "text-anchor": "middle", class: "odd-label" }));
+    }
+    run = [];
+  };
+  tops.forEach((p) => { if (p.v.color === C.crit) run.push(p); else flush(); });
+  flush();
+}
+
+/* A mouse over the chart: the day under it stays bright, the others step back (style.css, .focusing).
+   The same numbers as before, in the same tooltips. */
+function chartFocus({ root, W, padL, slot }, cols) {
   let focused = -1;
+  const mark = (idx, on) => { if (cols[idx]) cols[idx].bars.forEach((r) => r.classList.toggle("on-focus", on)); };
   const focus = (idx) => {
     if (idx === focused) return;
-    if (cols[focused]) cols[focused].forEach((r) => r.classList.remove("on-focus"));
+    mark(focused, false);
     focused = idx;
     root.classList.toggle("focusing", idx >= 0);
-    if (cols[idx]) cols[idx].forEach((r) => r.classList.add("on-focus"));
+    mark(idx, true);
   };
   root.addEventListener("pointermove", (e) => {
     if (e.pointerType === "touch") return;
     const box = root.getBoundingClientRect(), x = ((e.clientX - box.left) / box.width) * W;
     const idx = Math.floor((x - padL) / slot);
-    focus(x >= padL && idx < series.length && cols[idx] && cols[idx].length ? idx : -1);
+    focus(x >= padL && cols[idx] && cols[idx].bars.length ? idx : -1);
   });
   root.addEventListener("pointerleave", () => focus(-1));
-  if (opts.onPick) {
-    // One invisible target per day, full height: easier to hit than a thin bar, and keyboard reachable.
-    series.forEach((s, idx) => {
-      const hit = svg("rect", { x: padL + idx * slot, y: padT, width: slot, height: H - padT - padB, class: "hit",
-        tabindex: "0", role: "button", "aria-label": s.pickLabel || s.label });
-      const tip = svg("title");
-      tip.textContent = s.pickLabel || s.label;
-      hit.append(tip);
-      hit.addEventListener("click", () => opts.onPick(s));
-      hit.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); opts.onPick(s); } });
-      root.append(hit);
-    });
-  }
-  container.append(root);
+}
+
+/* One invisible target per day, full height: easier to hit than a thin bar, and keyboard reachable. */
+function chartTargets({ root, H, padL, padB, padT, slot }, series, onPick) {
+  series.forEach((s, idx) => {
+    const hit = withTip(svg("rect", { x: padL + idx * slot, y: padT, width: slot, height: H - padT - padB, class: "hit",
+      tabindex: "0", role: "button", "aria-label": s.pickLabel || s.label }), s.pickLabel || s.label);
+    hit.addEventListener("click", () => onPick(s));
+    hit.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(s); } });
+    root.append(hit);
+  });
+}
+
+/* series: [{label, values: [{key, value, color}]}], stacked. */
+function barChart(container, series, opts) {
+  container.replaceChildren();
+  const frame = chartFrame(container, series, opts);
+  chartGrid(frame, opts.unit);
+  if (opts.partial) chartPartial(frame, opts.partial, series.length);
+  const cols = chartBars(frame, series, opts.labels);
+  if (opts.oddBands) chartOddBands(frame, series, cols);
+  // The reference level (e.g. the usual value), dashed over the bars.
+  if (opts.baseline) frame.root.append(chartLevel(frame, opts.baseline, "baseline"));
+  // The level above which a day counts as unusual: a thin dotted red line, only when it fits the scale
+  // (a quiet period keeps its own scale instead of being squashed under a line nobody reaches).
+  if (opts.threshold && opts.threshold.value <= frame.nice) frame.root.append(chartLevel(frame, opts.threshold, "threshold"));
+  chartFocus(frame, cols);
+  if (opts.onPick) chartTargets(frame, series, opts.onPick);
+  container.append(frame.root);
 }
 
 function ordinal(n) {

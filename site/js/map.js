@@ -352,83 +352,89 @@ document.addEventListener("pointerover", (e) => {
   hotPlaces(row && row.dataset.places ? row.dataset.places.split("|") : null);
 });
 
-function renderMap(period) {
-  const box = $("map");
-  const { dots, k } = mapDots();
-  const W = 640, H = 400, x0 = 5.9 * k, x1 = 10.55 * k, y0 = 47.86, y1 = 45.76;
-  const sx = (x) => ((x - x0) / (x1 - x0)) * W;
-  const sy = (y) => ((y0 - y) / (y0 - y1)) * H;
-  const r = Math.min(W / ((x1 - x0) / 0.05), H / ((y0 - y1) / 0.05)) * 0.36;
-  const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "map-main" });
-  // The grid, in a layer of its own under the places: revealed by one mask on the first sweep (style.css).
-  const firstGrid = !GRID;
-  if (firstGrid) {
-    const layer = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "map-grid", "aria-hidden": "true" });
-    GRID = { layer, cells: dots.map(([x, y]) => {
-      const c = svg("circle", { cx: sx(x).toFixed(1), cy: sy(y).toFixed(1), r: r.toFixed(2), class: "px" });
-      layer.append(c);
-      return { c, x: sx(x), y: sy(y) };
-    }) };
-  }
-  const gridLayer = GRID.layer, grid = GRID.cells;
-  // A period switch: a copy of the grid as it was, faded out over the new glow (style.css, .map-grid-old).
-  const oldGlow = MAP_SCAN && !REDUCED && mapSwept && !firstGrid ? gridLayer.cloneNode(true) : null;
-  if (oldGlow) {
-    oldGlow.setAttribute("class", "map-grid-old");
-    oldGlow.addEventListener("animationend", () => oldGlow.remove());
-  }
-  for (const d of grid) if (d.c.classList.contains("lit")) { d.c.classList.remove("lit"); d.c.style.removeProperty("--lit"); }
-  // The sonar pings, over the map in a layer of their own (style.css, .map-fx).
-  const fx = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "map-fx", "aria-hidden": "true" });
-  // The radar sweep's centre (below) and the time its needle takes for one turn.
-  const SX = W / 2, SY = H / 2, TURN = 1300;
-  // A period switch: one ring from the centre, as a new scan (style.css, .scan); removed when done.
-  const scanning = MAP_SCAN && !REDUCED && mapSwept;
-  if (scanning) {
-    const ring = svg("circle", { cx: SX, cy: SY, r: Math.hypot(W, H) / 2, class: "scan" });
-    ring.addEventListener("animationend", () => ring.remove());
-    fx.append(ring);
-  }
-  MAP_SCAN = false;
-  // Once per visit, never on a period switch.
-  const sweep = !mapSwept && !REDUCED && "IntersectionObserver" in window;
-  if (!sweep && firstGrid) gridLayer.classList.add("grid-in");
-  const hit = [];  // the places drawn: where the grid lights up
-  // Once per visit, when the map first comes into view: a radar needle turns once around the middle of the
-  // country, as in the logo, and the grid appears behind it. Not on a phone scrolled past, not twice, not
-  // with reduced motion. The same dots and animation as before, plus one turning shape: no cost.
-  if (sweep) {
-    box.classList.add("sweep-wait");
-    // The needle and its fading trail: a 50° wedge, bright at its leading edge (style.css, .sweep).
-    const R = Math.hypot(W, H) / 2 + 10, wedge = (deg) => {
-      const a = (deg * Math.PI) / 180;
-      return `M${SX},${SY} L${SX},${SY - R} A${R},${R} 0 0 0 ${(SX - R * Math.sin(a)).toFixed(1)},${(SY - R * Math.cos(a)).toFixed(1)} Z`;
-    };
-    const g = svg("g", { class: "sweep" });
-    g.append(svg("path", { d: wedge(50), class: "sweep-trail" }), svg("path", { d: wedge(12), class: "sweep-trail" }),
-      svg("line", { x1: SX, y1: SY, x2: SX, y2: SY - R, class: "sweep-needle" }));
-    // Range rings around the centre, as on the logo: shown with the needle, gone with it.
-    const rings = svg("g", { class: "sweep sweep-rings" });
-    for (const k of [0.3, 0.6, 0.9]) rings.append(svg("circle", { cx: SX, cy: SY, r: (R * k).toFixed(1) }));
-    root.append(rings, g);
-    if (!mapSweep) {
-      mapSweep = new IntersectionObserver((entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return;
-        mapSweep.disconnect();
-        mapSwept = true;
-        runSweep(box, TURN, true);
-      }, { threshold: 0.35 });
-      mapSweep.observe(box);
-    }
-  }
+/* The map's own units, and the time the radar needle takes for one turn. */
+const MAP_W = 640, MAP_H = 400, MAP_X = MAP_W / 2, MAP_Y = MAP_H / 2, TURN = 1300;
 
-  const counts = incidentPlaces(period);
-  let pings = 0;
-  const card = el("div", { class: "map-card", role: "status", "aria-live": "polite" });
-  card.hidden = true;
-  const showCard = (name, row, cx, cy, touch) => {
+/* Longitude (already times k) and latitude to map units. */
+function mapScale(k) {
+  const x0 = 5.9 * k, x1 = 10.55 * k, y0 = 47.86, y1 = 45.76;
+  return {
+    sx: (x) => ((x - x0) / (x1 - x0)) * MAP_W,
+    sy: (y) => ((y0 - y) / (y0 - y1)) * MAP_H,
+    r: Math.min(MAP_W / ((x1 - x0) / 0.05), MAP_H / ((y0 - y1) / 0.05)) * 0.36,
+  };
+}
+
+/* The grid, in a layer of its own under the places: revealed by one mask on the first sweep (style.css). */
+function makeGrid(dots, { sx, sy, r }) {
+  const layer = svg("svg", { viewBox: `0 0 ${MAP_W} ${MAP_H}`, class: "map-grid", "aria-hidden": "true" });
+  return { layer, cells: dots.map(([x, y]) => {
+    const c = svg("circle", { cx: sx(x).toFixed(1), cy: sy(y).toFixed(1), r: r.toFixed(2), class: "px" });
+    layer.append(c);
+    return { c, x: sx(x), y: sy(y) };
+  }) };
+}
+
+/* A period switch: a copy of the grid as it was, faded out over the new glow (style.css, .map-grid-old). */
+function fadingGrid() {
+  const old = GRID.layer.cloneNode(true);
+  old.setAttribute("class", "map-grid-old");
+  old.addEventListener("animationend", () => old.remove());
+  return old;
+}
+
+/* The grid lights up around each place hit, like an LED panel: strongest at the place, fading with the
+   distance and with the age of its latest incident (style.css, .map .px.lit). Computed once per drawing. */
+function lightGrid(hit) {
+  for (const d of GRID.cells) {
+    let lit = 0;
+    for (const p of hit) {
+      const dist = Math.hypot(d.x - p.x, d.y - p.y);
+      if (dist < p.reach) lit = Math.max(lit, (1 - dist / p.reach) ** 1.6 * p.heat);
+    }
+    if (lit > 0.03) { d.c.classList.add("lit"); d.c.style.setProperty("--lit", lit.toFixed(2)); }
+  }
+}
+
+/* Once per visit, when the map first comes into view: a radar needle turns once around the middle of the
+   country, as in the logo, and the grid appears behind it. Not on a phone scrolled past, not twice, not
+   with reduced motion. The same dots and animation as before, plus one turning shape: no cost. */
+function drawSweep(root, box) {
+  box.classList.add("sweep-wait");
+  // The needle and its fading trail: a 50° wedge, bright at its leading edge (style.css, .sweep).
+  const R = Math.hypot(MAP_W, MAP_H) / 2 + 10, wedge = (deg) => {
+    const a = (deg * Math.PI) / 180;
+    return `M${MAP_X},${MAP_Y} L${MAP_X},${MAP_Y - R} A${R},${R} 0 0 0 ${(MAP_X - R * Math.sin(a)).toFixed(1)},${(MAP_Y - R * Math.cos(a)).toFixed(1)} Z`;
+  };
+  const g = svg("g", { class: "sweep" });
+  g.append(svg("path", { d: wedge(50), class: "sweep-trail" }), svg("path", { d: wedge(12), class: "sweep-trail" }),
+    svg("line", { x1: MAP_X, y1: MAP_Y, x2: MAP_X, y2: MAP_Y - R, class: "sweep-needle" }));
+  // Range rings around the centre, as on the logo: shown with the needle, gone with it.
+  const rings = svg("g", { class: "sweep sweep-rings" });
+  for (const k of [0.3, 0.6, 0.9]) rings.append(svg("circle", { cx: MAP_X, cy: MAP_Y, r: (R * k).toFixed(1) }));
+  root.append(rings, g);
+  if (mapSweep) return;
+  mapSweep = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    mapSweep.disconnect();
+    mapSwept = true;
+    runSweep(box, TURN, true);
+  }, { threshold: 0.35 });
+  mapSweep.observe(box);
+}
+
+/* When the needle reaches a point, from its start at the top. */
+function sweepAt(cx, cy) {
+  return `${Math.round((((Math.atan2(cx - MAP_X, MAP_Y - cy) / (2 * Math.PI)) + 1) % 1) * TURN)}ms`;
+}
+
+/* The card beside a place: {node, show, hide}. */
+function mapCard(box) {
+  const node = el("div", { class: "map-card", role: "status", "aria-live": "polite" });
+  node.hidden = true;
+  const show = (name, row, cx, cy, touch) => {
     const lead = row.last.latest;
-    card.replaceChildren(
+    node.replaceChildren(
       el("div", { class: "mc-head" }, el("b", { text: name }),
         row.fresh ? el("span", { class: "mc-new", text: "new · 24 h" })
           : row.again ? el("span", { class: "mc-again", text: "covered again · 24 h" }) : null),
@@ -439,99 +445,84 @@ function renderMap(period) {
       el("div", { class: "mc-meta", text: `${lead.source_name} · ${ago(row.last.newest.published)}`
         + (row.lastBegun && dayKey(row.lastBegun) !== dayKey(row.newest) ? ` · first reported ${new Date(row.lastBegun).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}` : "") }),
       el("div", { class: "mc-hint", text: touch ? "tap again to see its stories" : "click to see its stories" }));
-    card.dataset.for = name;
-    card.hidden = false;
+    node.dataset.for = name;
+    node.hidden = false;
     // Next to the point, flipped and clamped so the card stays inside the map on any width.
-    const bw = box.clientWidth, bh = box.clientHeight, cw = card.offsetWidth, ch = card.offsetHeight, gap = 14;
-    const px = (cx / W) * bw, py = (cy / H) * bh;
+    const bw = box.clientWidth, bh = box.clientHeight, cw = node.offsetWidth, ch = node.offsetHeight, gap = 14;
+    const px = (cx / MAP_W) * bw, py = (cy / MAP_H) * bh;
     let left = px + gap, top = py + gap;
     if (left + cw > bw) left = px - gap - cw;
     if (top + ch > bh) top = py - gap - ch;
-    card.style.left = `${Math.max(0, Math.min(left, bw - cw))}px`;
-    card.style.top = `${Math.max(0, Math.min(top, bh - ch))}px`;
+    node.style.left = `${Math.max(0, Math.min(left, bw - cw))}px`;
+    node.style.top = `${Math.max(0, Math.min(top, bh - ch))}px`;
   };
-  const hideCard = () => { card.hidden = true; delete card.dataset.for; };
+  return { node, show, hide: () => { node.hidden = true; delete node.dataset.for; } };
+}
+
+/* Mouse, touch and keyboard on a place. */
+function bindPlace(g, name, row, cx, cy, card) {
+  const pick = () => selectPlace(state.place === name ? null : name);
+  // Touch has no hover: the first tap shows the card, a second tap on the same place filters.
+  let pointer = "mouse";
+  g.addEventListener("pointerdown", (e) => { pointer = e.pointerType; });
+  g.addEventListener("click", () => {
+    if (pointer === "touch" && card.node.dataset.for !== name) { card.show(name, row, cx, cy, true); return; }
+    card.hide();
+    pick();
+  });
+  g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+  g.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch") { card.show(name, row, cx, cy, false); hotRows(name); } });
+  g.addEventListener("pointerleave", (e) => { if (e.pointerType !== "touch") { card.hide(); hotRows(null); } });
+  // Keyboard focus only: a tap also focuses the place, and must not count as the first tap.
+  g.addEventListener("focus", () => { if (g.matches(":focus-visible")) card.show(name, row, cx, cy, false); });
+  g.addEventListener("blur", card.hide);
+}
+
+/* A place fades with the age of its latest incident: 1 in the last 24 hours, down to 0.35 after two weeks (or at
+   the start of a shorter period). Counted in days, not as a share of the period: with incidents only, a share of
+   30 or 90 days left every point bright. From the start of the incident, as its pings (incidentPlaces). */
+function placeFade(row) {
+  const horizon = Math.min(state.days, 14);
+  const age = Math.max(0, (Date.now() - row.started) / 86400e3 - 1) / Math.max(1, horizon - 1);
+  return 1 - 0.65 * Math.min(1, age);
+}
+
+/* One place: its point, and the animations it takes part in. fx: the layer over the map; pings: those before it. */
+function drawPlace(name, row, cx, cy, { sweep, scanning, fx, pings }) {
+  const g = svg("g", { class: "city-g" + (state.place === name ? " active" : ""), role: "button", tabindex: "0",
+    "aria-label": `${name}: show its stories`, "data-place": name });
+  // Swept: the place and its name appear as the needle reaches them, not before (style.css, .sweeping .city-g).
+  if (sweep) g.style.setProperty("--at", sweepAt(cx, cy));
+  const size = 3 + Math.min(6, Math.sqrt(row.stories) * 2), fade = placeFade(row);
+  // Fades by colour, not transparency (style.css, .map .city-g): the grid would show through.
+  g.style.setProperty("--fade", `${Math.round(fade * 100)}%`);
+  const circle = (cls, delay) => {
+    const c = svg("circle", { cx, cy, r: size + 2, class: cls });
+    if (delay) c.style.animationDelay = delay;
+    return c;
+  };
+  // A new incident brought by a live update: one ripple, once.
+  if (ARRIVED.has(name)) g.append(circle("arrive"));
+  // The radar's echo: when the needle passes a place hit, the place answers once (style.css, .blip).
+  if (sweep) g.append(circle("blip", sweepAt(cx, cy)));
+  if (row.fresh) fx.append(circle("ping" + (row.incidents ? " inc" : ""), `${(pings % 5) * 0.7}s`));
+  // A period switch: the place answers as the scan ring (radius 377 x .04 -> .53 in 1 s) reaches it.
+  if (scanning) {
+    const t = Math.min(1, Math.max(0, (Math.hypot(cx - MAP_X, cy - MAP_Y) / 377 - 0.04) / 0.49));
+    const echo = circle("echo", `${Math.round(t * 1000)}ms`);
+    echo.addEventListener("animationend", () => echo.remove());
+    fx.append(echo);
+  }
+  if (row.incidents) g.append(circle("ring"));
+  g.append(svg("circle", { cx, cy, r: size, class: "city" + (row.incidents ? " inc" : "") }));
+  return { g, size, glow: { x: cx, y: cy, reach: 16 + size * 4, heat: ((fade - 0.35) / 0.65) ** 1.5 * 0.85 + 0.15 } };
+}
+
+/* The ten places with the most stories, as buttons under the map. */
+function placeList(counts) {
   const list = $("places");
   list.replaceChildren();
   const ranked = [...counts.entries()].sort((a, b) => b[1].stories - a[1].stories);
-  const labels = [];
-  for (const [name, lon, lat] of PLACES) {
-    const row = counts.get(name);
-    if (!row) continue;
-    const cx = sx(lon * k), cy = sy(lat);
-    const g = svg("g", { class: "city-g" + (state.place === name ? " active" : ""), role: "button", tabindex: "0",
-      "aria-label": `${name}: show its stories`, "data-place": name });
-    // Swept: the place and its name appear as the needle reaches them, not before (style.css, .sweeping .city-g).
-    if (sweep) g.style.setProperty("--at", `${Math.round((((Math.atan2(cx - SX, SY - cy) / (2 * Math.PI)) + 1) % 1) * TURN)}ms`);
-    // Touch has no hover: the first tap shows the card, a second tap on the same place filters.
-    let pointer = "mouse";
-    g.addEventListener("pointerdown", (e) => { pointer = e.pointerType; });
-    g.addEventListener("click", () => {
-      if (pointer === "touch" && card.dataset.for !== name) { showCard(name, row, cx, cy, true); return; }
-      hideCard();
-      selectPlace(state.place === name ? null : name);
-    });
-    g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectPlace(state.place === name ? null : name); } });
-    g.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch") { showCard(name, row, cx, cy, false); hotRows(name); } });
-    g.addEventListener("pointerleave", (e) => { if (e.pointerType !== "touch") { hideCard(); hotRows(null); } });
-    // Keyboard focus only: a tap also focuses the place, and must not count as the first tap.
-    g.addEventListener("focus", () => { if (g.matches(":focus-visible")) showCard(name, row, cx, cy, false); });
-    g.addEventListener("blur", hideCard);
-    const size = 3 + Math.min(6, Math.sqrt(row.stories) * 2);
-    // Fades with the age of its latest incident: full in the last 24 hours, down to 35 % after two weeks (or at
-    // the start of a shorter period). Counted in days, not as a share of the period: with incidents only, a
-    // share of 30 or 90 days left every point bright.
-    const horizon = Math.min(state.days, 14);
-    // The heat fades from the start of the place's latest incident, as its pings (incidentPlaces).
-    const age = Math.max(0, (Date.now() - row.started) / 86400e3 - 1) / Math.max(1, horizon - 1);
-    // Fades by colour, not transparency (style.css, .map .city-g): the grid would show through.
-    const fade = 1 - 0.65 * Math.min(1, age);
-    g.style.setProperty("--fade", `${Math.round(fade * 100)}%`);
-    hit.push({ x: cx, y: cy, reach: 16 + size * 4, heat: ((fade - 0.35) / 0.65) ** 1.5 * 0.85 + 0.15 });
-    // A new incident brought by a live update: one ripple, once.
-    if (ARRIVED.has(name)) g.append(svg("circle", { cx, cy, r: size + 2, class: "arrive" }));
-    // The radar's echo: when the needle passes a place hit, the place answers once (style.css, .blip).
-    if (sweep) {
-      const blip = svg("circle", { cx, cy, r: size + 2, class: "blip" });
-      blip.style.animationDelay = `${Math.round((((Math.atan2(cx - SX, SY - cy) / (2 * Math.PI)) + 1) % 1) * TURN)}ms`;
-      g.append(blip);
-    }
-    if (row.fresh) {
-      const ping = svg("circle", { cx, cy, r: size + 2, class: "ping" + (row.incidents ? " inc" : "") });
-      ping.style.animationDelay = `${(pings++ % 5) * 0.7}s`;
-      fx.append(ping);
-    }
-    // A period switch: the place answers as the scan ring (radius 377 x .04 -> .53 in 1 s) reaches it.
-    if (scanning) {
-      const echo = svg("circle", { cx, cy, r: size + 2, class: "echo" });
-      const t = Math.min(1, Math.max(0, (Math.hypot(cx - SX, cy - SY) / 377 - 0.04) / 0.49));
-      echo.style.animationDelay = `${Math.round(t * 1000)}ms`;
-      echo.addEventListener("animationend", () => echo.remove());
-      fx.append(echo);
-    }
-    if (row.incidents) g.append(svg("circle", { cx, cy, r: size + 2, class: "ring" }));
-    g.append(svg("circle", { cx, cy, r: size, class: "city" + (row.incidents ? " inc" : "") }));
-    labels.push({ g, name, cx, cy, size, stories: row.stories, newest: row.newest });
-    root.append(g);
-  }
-  // Names stay readable on a phone: about 11 px on screen whatever the map's width (15 map units on a wide one).
-  const font = Math.min(26, Math.max(15, Math.round(11 / Math.max(0.1, (box.clientWidth || W) / W))));
-  root.style.setProperty("--label", `${font}px`);
-  placeLabels(labels, W, H, font);
-  // The legend's far end: where a place's heat bottoms out (14 days, or the start of a shorter period).
-  const end = $("heat-end");
-  if (end) end.textContent = Math.min(state.days, 14) === 14 ? "2 weeks" : `${Math.min(state.days, 14)} days`;
-  // The grid lights up around each place hit, like an LED panel: strongest at the place, fading with the
-  // distance and with the age of its latest incident (style.css, .map .px.lit). Computed once per drawing.
-  for (const d of grid) {
-    let lit = 0;
-    for (const p of hit) {
-      const dist = Math.hypot(d.x - p.x, d.y - p.y);
-      if (dist < p.reach) lit = Math.max(lit, (1 - dist / p.reach) ** 1.6 * p.heat);
-    }
-    if (lit > 0.03) { d.c.classList.add("lit"); d.c.style.setProperty("--lit", lit.toFixed(2)); }
-  }
-  ARRIVED.clear();
   for (const [name, row] of ranked.slice(0, 10)) {
     const btn = el("button", { type: "button", class: "place-btn" + (state.place === name ? " active" : ""), "aria-pressed": String(state.place === name), "data-place": name },
       el("span", { text: name }), el("b", { text: String(row.stories) }));
@@ -539,11 +530,60 @@ function renderMap(period) {
     btn.addEventListener("click", () => selectPlace(state.place === name ? null : name));
     list.append(el("li", { class: row.incidents ? "inc" : "" }, btn));
   }
-  // Nothing to place: said, and the legend of what is not there goes (style.css, .no-hits).
   const F = figures(), none = F ? !F.incident_stories.length : true;
   if (!ranked.length) list.append(el("li", { class: "no-place", text: none ? `No incident to place in the last ${state.days} days` : "No place known for these incidents yet" }));
-  box.closest(".map-panel").classList.toggle("no-hits", !ranked.length);
-  box.replaceChildren(...[gridLayer, oldGlow, root, fx, card].filter(Boolean));
-  box.onkeydown = (e) => { if (e.key === "Escape") hideCard(); };
-  box.onclick = (e) => { if (!e.target.closest(".city-g")) hideCard(); };
+}
+
+function renderMap(period) {
+  const box = $("map");
+  const { dots, k } = mapDots();
+  const scale = mapScale(k), { sx, sy } = scale;
+  const root = svg("svg", { viewBox: `0 0 ${MAP_W} ${MAP_H}`, class: "map-main" });
+  const firstGrid = !GRID;
+  if (firstGrid) GRID = makeGrid(dots, scale);
+  // A period switch: a new scan of the map. The radar sweep: once per visit, never on a period switch.
+  const scanning = MAP_SCAN && !REDUCED && mapSwept;
+  const sweep = !mapSwept && !REDUCED && "IntersectionObserver" in window;
+  MAP_SCAN = false;
+  const oldGlow = scanning && !firstGrid ? fadingGrid() : null;
+  for (const d of GRID.cells) if (d.c.classList.contains("lit")) { d.c.classList.remove("lit"); d.c.style.removeProperty("--lit"); }
+  // The sonar pings, over the map in a layer of their own (style.css, .map-fx).
+  const fx = svg("svg", { viewBox: `0 0 ${MAP_W} ${MAP_H}`, class: "map-fx", "aria-hidden": "true" });
+  if (scanning) {  // one ring from the centre (style.css, .scan); removed when done
+    const ring = svg("circle", { cx: MAP_X, cy: MAP_Y, r: Math.hypot(MAP_W, MAP_H) / 2, class: "scan" });
+    ring.addEventListener("animationend", () => ring.remove());
+    fx.append(ring);
+  }
+  if (sweep) drawSweep(root, box);
+  else if (firstGrid) GRID.layer.classList.add("grid-in");
+
+  const counts = incidentPlaces(period), card = mapCard(box);
+  const glows = [], labels = [];  // where the grid lights up; the names to place
+  let pings = 0;
+  for (const [name, lon, lat] of PLACES) {
+    const row = counts.get(name);
+    if (!row) continue;
+    const cx = sx(lon * k), cy = sy(lat);
+    const { g, size, glow } = drawPlace(name, row, cx, cy, { sweep, scanning, fx, pings });
+    if (row.fresh) pings++;
+    bindPlace(g, name, row, cx, cy, card);
+    glows.push(glow);
+    labels.push({ g, name, cx, cy, size, stories: row.stories, newest: row.newest });
+    root.append(g);
+  }
+  // Names stay readable on a phone: about 11 px on screen whatever the map's width (15 map units on a wide one).
+  const font = Math.min(26, Math.max(15, Math.round(11 / Math.max(0.1, (box.clientWidth || MAP_W) / MAP_W))));
+  root.style.setProperty("--label", `${font}px`);
+  placeLabels(labels, MAP_W, MAP_H, font);
+  // The legend's far end: where a place's heat bottoms out (14 days, or the start of a shorter period).
+  const end = $("heat-end");
+  if (end) end.textContent = Math.min(state.days, 14) === 14 ? "2 weeks" : `${Math.min(state.days, 14)} days`;
+  lightGrid(glows);
+  ARRIVED.clear();
+  placeList(counts);
+  // Nothing to place: said in the list, and the legend of what is not there goes (style.css, .no-hits).
+  box.closest(".map-panel").classList.toggle("no-hits", !counts.size);
+  box.replaceChildren(...[GRID.layer, oldGlow, root, fx, card.node].filter(Boolean));
+  box.onkeydown = (e) => { if (e.key === "Escape") card.hide(); };
+  box.onclick = (e) => { if (!e.target.closest(".city-g")) card.hide(); };
 }
