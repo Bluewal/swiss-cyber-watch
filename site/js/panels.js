@@ -165,6 +165,11 @@ function niceStep(x) {
    A share of a total, not a count; the target is the billing country of the site under attack. */
 function renderRadar() {
   const box = $("radar-chart");
+  document.querySelectorAll("#radar-pick button").forEach((b) => {
+    const on = Number(b.dataset.span) === state.radar;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", String(on));
+  });
   const daily = (RADAR && RADAR.daily) || {};
   const days = Object.keys(daily).sort();
   if (!days.length) {
@@ -178,7 +183,7 @@ function renderRadar() {
   const typical = shares[Math.floor(shares.length / 2)];
   const unusual = (v) => typical > 0 && v > 2 * typical;
   const series = [];
-  for (let i = RADAR_DAYS - 1; i >= 0; i--) {
+  for (let i = state.radar - 1; i >= 0; i--) {
     const key = new Date(Date.parse(last) - i * 86400e3).toISOString().slice(0, 10);
     const row = daily[key];
     const share = row ? row.share : 0;
@@ -192,13 +197,7 @@ function renderRadar() {
                  : `${shortDate(key)}: no data` }],
     });
   }
-  // One bar per day: the chart is read day by day (unusual days in red, a click shows that day's news).
-  barChart(box, series, { height: 190, labels: 10, unit: " %", padL: 40, oddBands: true,
-    baseline: { value: typical, label: `typical level: ${typical.toFixed(2)} % (90-day median)` },
-    threshold: { value: 2 * typical, label: `unusual above ${(2 * typical).toFixed(2)} % (twice the 90-day median)` },
-    onPick: (s) => pickDay(s.key) });
-
-  const now = days.filter((d) => Date.parse(last) - Date.parse(d) < RADAR_DAYS * 86400e3);
+  const now = days.filter((d) => Date.parse(last) - Date.parse(d) < state.radar * 86400e3);
   // The rank reads better than a share: it leads, the share follows.
   const rankOf = (keys) => {
     const r = keys.map((k) => daily[k].rank).filter(Boolean).sort((a, b) => a - b);
@@ -217,6 +216,12 @@ function renderRadar() {
       el("span", { class: `verdict ${odd ? "odd" : "calm"}`,
         text: odd ? `${odd} unusual ${odd > 1 ? "days" : "day"}` : "no unusual day" }));
   }
+  // Drawn last: the lines above it decide the height it fills.
+  // One bar per day: the chart is read day by day (unusual days in red, a click shows that day's news).
+  barChart(box, series, { height: 190, labels: 10, unit: " %", padL: 40, oddBands: true,
+    baseline: { value: typical, label: `typical level: ${typical.toFixed(2)} % (90-day median)` },
+    threshold: { value: 2 * typical, label: `unusual above ${(2 * typical).toFixed(2)} % (twice the 90-day median)` },
+    onPick: (s) => pickDay(s.key) });
 }
 
 /* The attacks critical infrastructure must report to the OFCS by law: whole months only, the month under way is not
@@ -238,12 +243,6 @@ function renderReports() {
   if (!last) { $("reports-chart").replaceChildren(el("p", { class: "empty", text: "No data yet." })); return; }
   $("reports-head").replaceChildren(el("b", { class: "rank", text: String(last.n) }), el("span", { text: `in ${last.month}` }),
     last.before == null ? null : el("span", { class: "verdict", text: `${last.before} a year earlier` }));
-  const months = reportMonths();
-  barChart($("reports-chart"), months.map(({ key, n }, i) => {
-    const short = reportMonth(key, "short");
-    return { label: `${reportMonth(key, "long")} ${key.slice(0, 4)}`, short: i === 0 || key.endsWith("-01") ? `${short} ${key.slice(2, 4)}` : short,
-      values: [{ key: "reports", value: n, color: i === months.length - 1 ? "var(--fg-strong)" : C.dim }] };
-  }), { height: 190, labels: 13, padL: 30, round: true });
   // One line, not a list: the site is about the incidents of the press. The types are published for the whole year.
   const total = Object.keys(REPORTS.months).filter((k) => k.startsWith(`${last.year}-`) && k <= last.key).reduce((sum, k) => sum + REPORTS.months[k], 0);
   const types = (REPORTS.types || {})[last.year] || [], vague = (t) => /^(other|unknown)$/i.test(t.name);
@@ -255,6 +254,12 @@ function renderReports() {
   // A type and its share never part at the end of a line; the shares stand out, so the line is scanned, not read.
   $("reports-types").replaceChildren(el("b", { text: `${total} in ${last.year}` }),
     ...parts.map(([label, share]) => el("span", {}, `${label} `, el("b", { text: `${share} %` }))));
+  const months = reportMonths();
+  barChart($("reports-chart"), months.map(({ key, n }, i) => {
+    const short = reportMonth(key, "short");
+    return { label: `${reportMonth(key, "long")} ${key.slice(0, 4)}`, short: i === 0 || key.endsWith("-01") ? `${short} ${key.slice(2, 4)}` : short,
+      values: [{ key: "reports", value: n, color: i === months.length - 1 ? "var(--fg-strong)" : C.dim }] };
+  }), { height: 190, labels: 13, padL: 30, round: true });
 }
 
 function renderDaily() {
@@ -535,6 +540,7 @@ function renderPeriods() {
   document.querySelectorAll(".periods button").forEach((b) => {
     const days = Number(b.dataset.days);
     b.classList.toggle("active", days === state.days);
+    b.setAttribute("aria-pressed", String(days === state.days));
     b.hidden = days === 90 && !long && state.days !== 90;
   });
   document.querySelectorAll(".per.on").forEach((e) => { e.textContent = `${state.days}d`; });
@@ -559,8 +565,9 @@ function render() {
   renderAlert();
   renderBrief();
   renderPeriod();
-  renderDaily();
+  // A chart fills the height the panel beside it leaves: the fuller panel first, then the chart next to it.
   renderReports();
+  renderDaily();
   renderRadar();
   renderFeed(ITEMS);
   if (!RENDERED) holdUntilSeen();

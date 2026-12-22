@@ -40,6 +40,8 @@
     <a class="brand" href="./"><span class="dot" aria-hidden="true"></span><span class="brand-text">swiss-cyber-watch</span></a>
     <div class="topnav">
       <a class="navlink" href="about.html">about</a>
+      <a class="navlink" href="feed-incidents.xml" title="The incidents as an RSS feed">rss</a>
+      <a class="navlink" href="https://x.com/SwissCyberWatch" rel="noopener noreferrer" title="The previous day's incidents, every morning on X">x</a>
       
     </div>
   </div>
@@ -74,9 +76,9 @@
   <div class="grid board">
     <section class="panel inc-panel" aria-labelledby="h-incidents">
       <div class="periods pick" role="group" aria-label="Period of the incidents and the map">
-        <button type="button" data-days="7" class="active">7d</button>
-        <button type="button" data-days="30">30d</button>
-        <button type="button" data-days="90" hidden>90d</button>
+        <button type="button" data-days="7" class="active">7 days</button>
+        <button type="button" data-days="30">30 days</button>
+        <button type="button" data-days="90" hidden>90 days</button>
       </div>
       <h2 id="h-incidents">Reported incidents</h2>
       <p class="coverage-note" id="coverage-note" hidden></p>
@@ -126,7 +128,10 @@
       <p class="source-note">Source: <a id="rw-attr" href="https://ransomware.live/" rel="noopener noreferrer">Ransomware.live</a> · <a href="https://www.ransomware.live/map/CH" rel="noopener noreferrer">its map of Switzerland</a></p>
     </section>
     <section class="panel chart-panel" aria-labelledby="h-radar">
-      <span class="k-win per">90 days</span>
+      <div class="pick" id="radar-pick" role="group" aria-label="Period of the web attacks">
+        <button type="button" data-span="30">30 days</button>
+        <button type="button" data-span="90" class="active">90 days</button>
+      </div>
       <h2 id="h-radar">Web attacks on Swiss sites</h2>
       <p class="lede">Share of the web attacks blocked by Cloudflare worldwide that targeted Swiss sites. <span class="lg"><span class="dash-inline"></span>usual level (90 days)</span> <span class="lg" id="radar-odd" hidden><span class="bar-inline"></span>unusual: over twice the usual level</span></p>
       <p class="radar-head" id="radar-head" aria-live="polite"></p>

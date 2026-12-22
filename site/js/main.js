@@ -15,6 +15,13 @@ function bind() {
       clearTimeout(switchTimer);
       switchTimer = setTimeout(() => document.body.classList.remove("switch"), 700);
     }));
+  document.querySelectorAll("#radar-pick button").forEach((b) => b.addEventListener("click", () => {
+    state.radar = Number(b.dataset.span);
+    document.body.classList.add("switch");
+    renderRadar();
+    clearTimeout(switchTimer);
+    switchTimer = setTimeout(() => document.body.classList.remove("switch"), 700);
+  }));
   $("f-swiss").addEventListener("change", (e) => { state.swiss = e.target.checked; state.shown = PAGE; refilter(e.target); });
   $("f-source").addEventListener("change", (e) => { state.source = e.target.value; state.shown = PAGE; refilter(e.target); });
   let timer;
@@ -160,7 +167,7 @@ async function init() {
       if (window.innerWidth === lastWidth) return;
       lastWidth = window.innerWidth;
       settle();
-      renderRansomware(); renderRadar(); renderDaily(); renderIncidents(inPeriod(ITEMS));
+      renderRansomware(); renderRadar(); renderReports(); renderDaily(); renderIncidents(inPeriod(ITEMS));
     }, 200);
   });
 }

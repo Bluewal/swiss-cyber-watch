@@ -26,7 +26,7 @@ function refilter(control) {
   const shift = control.getBoundingClientRect().top - before;
   if (Math.abs(shift) > 1) window.scrollBy(0, shift);
 }
-const state = { days: 7, cat: "all", swiss: true, source: "", q: "", shown: PAGE, place: null, incOpen: false, day: null,
+const state = { days: 7, radar: 90, cat: "all", swiss: true, source: "", q: "", shown: PAGE, place: null, incOpen: false, day: null,
                 target: null, targetAt: 0 };
 let ITEMS = [], STATS = {}, META = {}, RADAR = null, REPORTS = null;
 // The opening animations (map, bars, sparklines, counters) play once, on the first render. After that,

@@ -40,6 +40,10 @@ PER_PERIOD = r"""() => {
     inc: num("k-inc"), incSum: sum("k-inc"), rw: tile("k-rw") ? tile("k-rw").querySelector(".num .v").textContent.trim() : null, rwSum: sum("k-rw"),
     rep: num("k-ofcs"), repHead: document.getElementById("reports-head").textContent,
     repBar: [...document.querySelectorAll("#reports-chart rect.bar title")].map((t) => t.textContent).pop(),
+    fit: ["reports-chart", "daily-chart", "rw-chart", "radar-chart"].filter((id) => {
+      const box = document.getElementById(id), drawn = box.querySelector("svg");
+      return drawn && Math.abs(drawn.viewBox.baseVal.height - box.clientHeight) > 2;
+    }),
     web: num("k-web"), radarText: document.getElementById("radar-head").textContent,
     chartInc: count(/: (\d+) incidents?$/), chartOther: count(/: (\d+) other stor/),
   };
@@ -96,6 +100,7 @@ def main() -> int:
                 m = re.search(r"^(\d+(?:st|nd|rd|th))", r["radarText"])
                 check(f"{d} web attacks tile", bool(m) and m.group(1) == r["web"],
                       f"tile {r['web']}, Radar panel {m.group(1) if m else 'no rank'}")
+        check("charts fill their panel", not r["fit"], ", ".join(r["fit"]) or "all")
         check("page errors", not errors, "; ".join(errors) or "none")
         browser.close()
     server.shutdown()
