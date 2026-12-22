@@ -94,6 +94,8 @@ function renderBrief() {
     }
     // Ransomware and web attacks keep their own history: their period is complete whatever the collection start.
     t.querySelector(".k-win").textContent = typeof full === "string" ? full : full ? `${state.days}d` : win;
+    // In the colour of the period picked when the tile follows it; in grey, its own period (js/panels.js, renderPeriods).
+    t.querySelector(".k-win").classList.toggle("on", typeof full !== "string" || full === `${state.days}d`);
     // The figure in its own span: counting up rewrites its text, and took with it the "+N new" beside it
     // (21.12.2026: never seen on the ransomware tile, except with reduced motion, where nothing counts).
     countUp(t.querySelector(".num .v"), value);

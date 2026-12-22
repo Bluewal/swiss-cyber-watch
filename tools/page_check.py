@@ -72,7 +72,7 @@ def main() -> int:
         page.goto(url)
         page.wait_for_timeout(3000)
         for days in (7, 30, 90):
-            page.click(f'.periods button[data-days="{days}"]')
+            page.evaluate(f"document.querySelector('.periods button[data-days=\"{days}\"]').click()")  # 90d: hidden until February
             page.wait_for_timeout(1500)
             r = page.evaluate(PER_PERIOD)
             F, d = r["F"], f"{days}d"
