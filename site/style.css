@@ -219,6 +219,7 @@ main { padding-bottom: 40px; }
   .id-st { gap: 4px 14px; font-size: 12px; }
   .id-st .now .next, .id-st .now .live { display: none; }
   .pill .v-long { display: none; }
+  .pill { padding-inline: 10px; gap: 7px; }
 }
 /* The run gauge (js/top.js, runGauge): a hairline under "updated … · next in …", filling from the last
    collection to the next, in the accent with its glow. Due: full, breathing until the new data arrives. */

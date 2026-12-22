@@ -51,7 +51,7 @@ function storyStarts(keep) {
 function visitLabel(t) {
   const d = new Date(t), hm = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
   if (dayKey(t) === dayKey(Date.now())) return hm;
-  if (dayKey(t) === dayKey(Date.now() - 86400e3)) return `yesterday ${hm}`;
+  if (dayKey(t) === dayKey(Date.now() - 86400e3)) return "yesterday";  // no time: the line was cut, on a computer too
   return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 }
 
