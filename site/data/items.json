@@ -1,5 +1,31 @@
 [
  {
+  "id": "5510528d2dd58dd2",
+  "title": "Ikea, Vaudoise et Interhome sont à leur tour victimes de cyberattaques en Suisse",
+  "link": "https://www.rts.ch/info/suisse/2026/article/cyberattaques-en-suisse-ikea-vaudoise-et-interhome-vises-29457067.html?rts_source=rss_t",
+  "source": "rts-tech",
+  "source_name": "RTS",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-22T18:14:34Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Spreitenbach",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Ikea",
+  "ai_same": "1c9a7a418eeda7d9",
+  "first_seen": "2026-12-22T18:18:08Z",
+  "cluster": "1c9a7a418eeda7d9",
+  "places": [
+   "Lausanne"
+  ]
+ },
+ {
   "id": "6aca14b258dc1bc6",
   "title": "Au tour d'Ikea et de Vaudoise Assurances d'être piratés",
   "link": "https://www.20min.ch/fr/story/cyberattaques-au-tour-d-ikea-et-de-vaudoise-assurances-d-etre-pirates-103690284",
@@ -124,8 +150,8 @@
   "published": "2026-12-22T16:14:04Z",
   "category": "incident",
   "swiss": true,
-  "ai_seat": "",
-  "ai_seat_q": 1,
+  "ai_seat": "Spreitenbach",
+  "ai_seat_q": 2,
   "ai_category": "incident",
   "ai_model": "deepseek-v4.1-flash-1214",
   "ai_rev": "2026-12-18",
@@ -135,8 +161,11 @@
   "ai_same": "1c9a7a418eeda7d9",
   "first_seen": "2026-12-22T17:47:50Z",
   "cluster": "1c9a7a418eeda7d9",
-  "places": [],
-  "ai2": "2026-12-22"
+  "places": [
+   "Baden"
+  ],
+  "ai2": "2026-12-22",
+  "place_seat": true
  },
  {
   "id": "fd2ffedaaa95f681",
@@ -164,8 +193,8 @@
    "Baden"
   ],
   "ai2": "2026-12-22",
-  "place_seat": true,
-  "recap": true
+  "recap": true,
+  "place_seat": true
  },
  {
   "id": "c0cfa9bc475920f8",
