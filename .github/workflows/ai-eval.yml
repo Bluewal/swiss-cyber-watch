@@ -18,7 +18,7 @@ on:
         type: boolean
         default: false
       feed_url:
-        description: "Source test: the address of the candidate feed (its articles go through the whole collection, nothing is published)"
+        description: "Source test: the address of the candidate feed, or several separated by spaces (each one's articles go through the whole collection, nothing is published)"
         default: ""
       repeats:
         description: "Reference test: runs per model (a run varies by 2 to 3 points: 3 to compare)"

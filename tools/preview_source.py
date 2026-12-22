@@ -6,20 +6,41 @@ copy of the stored data, the other sources left as they are; the report lists th
 would join and the other Swiss articles. Written on 22.12.2026: watson in German, checked as a feed only, had just
 added two wrong incidents.
 
+Several addresses, separated by spaces or commas, are previewed one after the other, each alone. Each report starts
+with what the outlet's robots.txt says about reading its feed.
+
 Env: FEED_URL, CF_ACCOUNT_ID, CF_AIG_TOKEN, REPORT_MD.
 """
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
+import urllib.parse
+import urllib.robotparser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "collector"))
+sys.path.insert(0, str(ROOT / "tools"))
 import collect  # noqa: E402
+from rights_probe import AI_BOTS, UA_TOKEN, get  # noqa: E402
 
 CANDIDATE = "candidate"
+
+
+def allowed(url: str) -> str:
+    """robots.txt in one line: may our User-Agent read this address, and are AI crawlers refused (the outlet's will)?"""
+    parts = urllib.parse.urlsplit(url)
+    status, _headers, text = get(f"{parts.scheme}://{parts.netloc}/robots.txt")
+    if status != 200:
+        return f"robots.txt: not read ({status}), to check by hand"
+    rules = urllib.robotparser.RobotFileParser()
+    rules.parse(text.splitlines())
+    refused = [b for b in AI_BOTS if not rules.can_fetch(b, url)]
+    return (f"robots.txt: {'allowed' if rules.can_fetch(UA_TOKEN, url) else '**REFUSED: do not add**'}; "
+            f"AI crawlers refused: {', '.join(refused) or 'none'}")
 
 
 def preview(url: str, data: Path = ROOT / "site" / "data", fetcher=collect.fetch, now=None) -> str:
@@ -74,12 +95,20 @@ def preview(url: str, data: Path = ROOT / "site" / "data", fetcher=collect.fetch
 
 
 def main() -> int:
-    url = os.environ.get("FEED_URL", "").strip()
-    if not url.startswith("https://"):
-        print("FEED_URL must start with https://")
+    urls = [u for u in re.split(r"[\s,]+", os.environ.get("FEED_URL", "")) if u]
+    if not urls or any(not u.startswith("https://") for u in urls):
+        print("FEED_URL: addresses starting with https://")
         return 1
     os.environ["CLOUDFLARE_ACCOUNT_ID"] = os.environ.get("CF_ACCOUNT_ID", "")
-    report = preview(url)
+    reports = []
+    for url in urls:
+        rights = allowed(url)
+        if "REFUSED" in rights:
+            reports.append(f"# Preview of a source\n\n`{url}`\n\n{rights}\n")
+            continue
+        collect.ai.calls = 0  # each preview has the call budget of a run
+        reports.append(preview(url).replace("\n\nRead:", f"\n\n{rights}\n\nRead:", 1))
+    report = "\n---\n\n".join(reports)
     print(report)
     if os.environ.get("REPORT_MD"):
         Path(os.environ["REPORT_MD"]).write_text(report, encoding="utf-8")
