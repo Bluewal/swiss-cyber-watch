@@ -80,7 +80,6 @@ function renderBrief() {
     for (const t of times) if (Date.parse(t) >= since) { const d = localDay(t); m.set(d, (m.get(d) || 0) + 1); }
     return days.map((d) => m.get(d.day) || 0);
   };
-  const swissArticles = inPeriod(ITEMS).filter((i) => i.swiss);
   const win = `${state.days}d${partial ? "*" : ""}`;
   const tile = (id, cls, label, value, bars, sub, go, source, full) => {
     let t = $(id);
@@ -104,8 +103,8 @@ function renderBrief() {
     spark.classList.toggle("moved", spark.dataset.sig !== undefined && spark.dataset.sig !== sig);
     spark.dataset.sig = sig;
     spark.replaceChildren(bars);
-    // sub: a string, or [words shown on narrow screens only, words].
-    if (Array.isArray(sub)) t.querySelector(".k-meta").replaceChildren(el("span", { class: "k-narrow", text: sub[0] }), sub[1]);
+    // sub: a string, or [words shown on narrow screens only, words, words shown on wide screens only (first)].
+    if (Array.isArray(sub)) t.querySelector(".k-meta").replaceChildren(el("span", { class: "k-narrow", text: sub[0] }), el("span", { class: "k-wide", text: sub[2] || "" }), sub[1]);
     else t.querySelector(".k-meta").textContent = sub;
     return t;
   };
@@ -159,11 +158,16 @@ function renderBrief() {
     num.dataset.v = ""; num.textContent = rank ? ordinal(rank) : "100+";
     tiles.push(t);
   }
-  tiles.push(
-    // Stories: the bars are the Swiss articles per day (their sum is the "from N articles"), since a story
-    // spans several days and has no single day to be counted on.
-    tile("k-sto", "dim", "stories", F.stories || 0, dayBars(byDay(swissArticles.map((i) => i.published)), C.dim, null, dim),
-      `from ${swissArticles.length} articles`, "h-daily"));
+  // Mandatory reports to the OFCS: the last whole month, whatever the period (published by month only), and the 13
+  // months of the panel. In grey: not the press reports of the first tile.
+  const reports = latestReports();
+  if (reports) {
+    const months = reportMonths();
+    tiles.push(tile("k-ofcs", "dim", ["mandatory ", "reports"], reports.n,
+      dayBars(months.map((m) => m.n), C.dim, months.map((m) => (m.key === reports.key ? "var(--fg-strong)" : C.dim))),
+      ["mandatory · ", reports.before == null ? "critical infrastructure" : `${reports.before} a year earlier`, "to the OFCS · "],
+      "h-reports", null, reportMonth(reports.key, "short")));
+  }
   $("brief").replaceChildren(...tiles);
 }
 

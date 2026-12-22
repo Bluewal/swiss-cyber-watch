@@ -28,7 +28,7 @@ function refilter(control) {
 }
 const state = { days: 7, cat: "all", swiss: true, source: "", q: "", shown: PAGE, place: null, incOpen: false, day: null,
                 target: null, targetAt: 0 };
-let ITEMS = [], STATS = {}, META = {}, RADAR = null;
+let ITEMS = [], STATS = {}, META = {}, RADAR = null, REPORTS = null;
 // The opening animations (map, bars, sparklines, counters) play once, on the first render. After that,
 // a period switch, a filter or a resize updates the page calmly instead of replaying them.
 let RENDERED = false;

@@ -234,7 +234,7 @@ def main() -> int:
         for src in m.get("sources", []):
             if src.get("ok") and src.get("checked"):
                 last_ok[src["id"]] = max(last_ok.get(src["id"], ""), src["checked"])
-    for sid, limit in (("ransomware-live", 30), ("cloudflare-radar", 30)):
+    for sid, limit in (("ransomware-live", 30), ("cloudflare-radar", 30), ("ofcs-reports", 30)):
         when = last_ok.get(sid)
         hours = (now - collect.parse_iso(when)).total_seconds() / 3600 if when else None
         details.append(f"- {names.get(sid, sid)}: last good read " + (f"{hours:.0f} h ago" if hours is not None else "none in the period"))

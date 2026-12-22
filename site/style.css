@@ -617,6 +617,8 @@ li.glow .new-pill { animation: pop .45s cubic-bezier(.2, .8, .2, 1) .3s both; }
 .radar-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin: 4px 0 10px; color: var(--fg-dim); font-size: 13px; }
 .radar-head .rank { font-family: var(--display, inherit); font-size: 26px; color: var(--blue); line-height: 1; }
 .radar-head .verdict { margin-left: auto; font-size: 11.5px; padding: 3px 9px; border-radius: 999px; border: 1px solid currentColor; }
+/* Mandatory reports to the OFCS: grey, as red is for the incidents of the press. */
+#reports-head .rank { color: var(--fg-strong); }
 .radar-head .verdict.calm { color: var(--ok); }
 .radar-head .verdict.odd { color: var(--crit); }
 

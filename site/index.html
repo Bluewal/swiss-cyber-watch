@@ -94,11 +94,21 @@
     </section>
   </div>
 
-  <section class="panel chart-panel" aria-labelledby="h-daily">
-    <h2 id="h-daily">Stories per day</h2>
-    <p class="lede"><span id="daily-unit"></span><span class="lg"><span class="lamp-inline crit"></span>incidents</span> <span class="lg"><span class="lamp-inline on"></span>other cyber stories</span></p>
-    <div id="daily-chart" class="chart tall" role="img" aria-label="Cyber stories per day"></div>
-  </section>
+  <div class="grid even">
+    <section class="panel chart-panel" aria-labelledby="h-reports">
+      <h2 id="h-reports">Reported to the authorities</h2>
+      <p class="lede">Attacks that critical infrastructure must report by law to the OFCS, per month. <strong>Names are not published.</strong></p>
+      <p class="radar-head" id="reports-head"></p>
+      <div id="reports-chart" class="chart tall" role="img" aria-label="Mandatory reports of cyberattacks per month"></div>
+      <p class="radar-sum" id="reports-types"></p>
+      <p class="source-note">Source: <a href="https://www.bacs.admin.ch/en/statistics-reporting-obligation" rel="noopener noreferrer">OFCS</a> · <a href="https://www.bacs.admin.ch/en/reporting-obligation" rel="noopener noreferrer">who must report, and how</a></p>
+    </section>
+    <section class="panel chart-panel" aria-labelledby="h-daily">
+      <h2 id="h-daily">Stories per day</h2>
+      <p class="lede"><span id="daily-unit"></span><span class="lg"><span class="lamp-inline crit"></span>incidents</span> <span class="lg"><span class="lamp-inline on"></span>other cyber stories</span></p>
+      <div id="daily-chart" class="chart tall" role="img" aria-label="Cyber stories per day"></div>
+    </section>
+  </div>
 
   <div class="grid even">
     <section class="panel" aria-labelledby="h-rw">

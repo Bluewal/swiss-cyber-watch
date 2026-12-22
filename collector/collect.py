@@ -51,6 +51,7 @@ from outputs import (  # noqa: F401  re-exported: collect.X keeps working for th
     SITE, lead_item, FEEDS, build_atom,
 )
 
+from mandatory import SOURCE_ID as MANDATORY_ID, collect_mandatory
 from register import RegisterError, check_register, load_register, update_register, write_register
 
 # Collection schedule: the clock (tools/cron-worker) starts a run every SLOT_MIN minutes. A source is read
@@ -472,6 +473,20 @@ def read_sources(sources: dict, rules: Rules, last: dict, now: dt.datetime, fetc
         status["checked"] = iso(now)
         log_status(status["ok"], "radar: " + (status["error"] or f"{status['entries']} days fetched"))
     health.append(status)
+
+    # The mandatory reports to the OFCS (monthly, read in its charts): its own slot also after a failure, as a new
+    # attempt asks the AI model again.
+    if not offline:
+        status = last.get(MANDATORY_ID)
+        if not status or due(SIDE_EVERY_MIN, now) or side_now:
+            path = data_dir / "ofcs-reports.json"
+            stored = load_json(path, None)
+            reports, status = collect_mandatory(stored, now, fetcher)
+            if reports and reports != stored:
+                write_json(path, reports)
+            status["checked"] = iso(now)
+            log_status(status["ok"], "mandatory reports: " + (status["error"] or f"{status['entries']} chart read"))
+        health.append(status)
     return new_items, refused, health, ransomware, radar
 
 
