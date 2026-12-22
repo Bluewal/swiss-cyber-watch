@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       test:
-        description: "reference: the question on the headlines checked by hand (tests/reference.json), with a score. unified: the question asked of every stored article, against the site. cases: the articles corrected by hand, asked again (would today's question have avoided the correction?). same: does the second question tie an article to the right earlier incident? triage: the articles whose headline has no cyber word. source: a candidate feed through the whole collection, before it is added. rights: may the articles of each source be read (not AI)? figures: do the figures and lists of the live page agree (not AI)? gateway-auth: does the AI Gateway token work? available: which Workers AI models answer today?"
+        description: "reference: the question on the headlines checked by hand (tests/reference.json), with a score. unified: the question asked of every stored article, against the site. cases: the articles corrected by hand, asked again (would today's question have avoided the correction?). same: does the second question tie an article to the right earlier incident? triage: the articles whose headline has no cyber word. source: a candidate feed through the whole collection, before it is added. rights: may the articles of each source be read (not AI)? figures: do the figures and lists of the live page agree (not AI)? gateway-auth: does the AI Gateway token work? available: which Workers AI models answer today? ofcs-chart: can a model read the monthly chart of the OFCS?"
         type: choice
-        options: [reference, unified, cases, same, triage, source, rights, figures, gateway-auth, available]
+        options: [reference, unified, cases, same, triage, source, rights, figures, gateway-auth, available, ofcs-chart]
         default: reference
       models:
         description: Workers AI models, comma-separated (reference, unified and hq tests; empty = the collector's main and fallback models)
@@ -60,6 +60,7 @@ jobs:
             triage) python3 tools/ai_triage_eval.py ;;
             source) python3 tools/preview_source.py ;;
             same) python3 tools/ai_same_eval.py ;;
+            ofcs-chart) python3 tools/ofcs_chart_eval.py ;;
             *) python3 tools/ai_unified_eval.py ;;
           esac
           cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
