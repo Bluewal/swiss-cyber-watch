@@ -455,6 +455,19 @@ class PipelineTests(unittest.TestCase):
         long = {"sources": others + [src(collect.iso(NOW - dt.timedelta(hours=50)))]}
         self.assertIn("X failing for 50 h", collect.health_problems(long, None, NOW)[0])
 
+    def test_frozen_feed(self):
+        """A feed that answers with old articles only is not a working source (watson in French, December 2026)."""
+        def feed(days):
+            day = (NOW - dt.timedelta(days=days)).strftime("%a, %d %b %Y %H:%M:%S +0000")
+            return (f"<rss><channel><item><title>Wetter</title><link>https://x.ch/a</link><pubDate>{day}</pubDate></item></channel></rss>").encode()
+        source = {"id": "x", "name": "X", "kind": "press", "lang": "de", "scope": "general", "urls": ["https://x.ch/rss"], "daily": True}
+        for days, alarm in ((1, False), (7, True)):
+            _, health = collect.collect_feed(source, RULES, NOW, lambda url: feed(days))
+            found = " ".join(collect.health_problems({"sources": [health]}, None, NOW))
+            self.assertEqual("X: feed frozen" in found, alarm, days)
+        _, health = collect.collect_feed({**source, "daily": False}, RULES, NOW, lambda url: feed(7))
+        self.assertEqual(collect.health_problems({"sources": [health]}, None, NOW), [], "a quiet outlet is no alarm")
+
     def test_failing_since_kept_until_a_good_read(self):
         before = collect.iso(NOW - dt.timedelta(hours=30))
         last = {"x": {"id": "x", "ok": False, "failing_since": before}}
