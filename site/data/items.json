@@ -625,7 +625,7 @@
   "lang": "fr",
   "published": "2026-12-20T17:26:33Z",
   "category": "incident",
-  "swiss": false,
+  "swiss": true,
   "ai_seat": "",
   "ai_seat_q": 1,
   "ai_category": "incident",
