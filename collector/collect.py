@@ -422,6 +422,175 @@ def mark_failing(health: list[dict], last: dict, now: dt.datetime) -> None:
             status.pop("failing_since", None)
 
 
+def log_status(ok, text: str, error: str | None = None) -> None:
+    print(f"[{'ok ' if ok else 'ERR'}] {text}" + (f" - {error}" if error else ""), file=sys.stderr)
+
+
+def read_sources(sources: dict, rules: Rules, last: dict, now: dt.datetime, fetcher, data_dir: Path,
+                 offline: bool) -> tuple[list[dict], list[dict], list[dict], dict | None, dict | None]:
+    """Step 1. Reads what is due: (articles, headlines with no cyber word, source statuses, ransomware, Radar)."""
+    # SIDE_NOW (a manual run, collect.yml): the ransomware and Radar data are read now. The news feeds
+    # keep their rhythm, as some outlets limit automated readers.
+    side_now = os.environ.get("SIDE_NOW") == "1"
+
+    # A source that is not due in this run (see due()) keeps the status of its last reading; one that
+    # has none yet, or whose last reading failed, is read at once: a passing failure (a blocked runner)
+    # then clears in one run instead of keeping the badge "degraded" until the source's next slot.
+    def skip(source_id: str, every, side: bool = False) -> dict | None:
+        if offline or source_id not in last or not last[source_id].get("ok") or due(every, now) or (side and side_now):
+            return None
+        print(f"[ -- ] {source_id}: not due (every {every} min), last status kept", file=sys.stderr)
+        return last[source_id]
+
+    new_items, refused, health = [], [], []
+    for source in ([] if offline else sources["feeds"]):
+        status = skip(source["id"], source.get("every", SLOT_MIN))
+        if not status:
+            items, status = collect_feed(source, rules, now, fetcher, refused)
+            new_items.extend(items)
+            status["checked"] = iso(now)
+            log_status(status["ok"], f"{source['id']}: {status['kept']}/{status['entries']} kept", status["error"])
+        health.append(status)
+
+    ransomware, status = None, skip(sources["ransomware"]["id"], SIDE_EVERY_MIN, side=True)
+    if not status:
+        ransomware, status = collect_ransomware(sources["ransomware"], now, fetcher)
+        status["checked"] = iso(now)
+        log_status(status["ok"], "ransomware: " + (status["error"] or "aggregates only"))
+    health.append(status)
+    if ransomware is None:  # keep the last good aggregates rather than showing nothing
+        previous = load_json(data_dir / "stats.json", {}).get("ransomware") or {}
+        ransomware = {k: v for k, v in previous.items() if k in RANSOMWARE_FIELDS} or None
+    assert_no_victim_names(ransomware)
+
+    radar_path = data_dir / "radar.json"
+    status = skip("cloudflare-radar", SIDE_EVERY_MIN, side=True)
+    if status:
+        radar = load_json(radar_path, None)
+    else:
+        radar, status = collect_radar(load_json(radar_path, {}), now, None if offline else os.environ.get("RADAR_API_TOKEN"))
+        status["checked"] = iso(now)
+        log_status(status["ok"], "radar: " + (status["error"] or f"{status['entries']} days fetched"))
+    health.append(status)
+    return new_items, refused, health, ransomware, radar
+
+
+def stored_items(data_dir: Path, known: dict, rules: Rules) -> list[dict]:
+    """Step 2. The articles already stored, without those of sources removed from sources.json, and re-checked against
+    the current rules, so the counts always reflect the current configuration."""
+    existing = []
+    for item in load_json(data_dir / "items.json", []):
+        source = known.get(item.get("source"))
+        if not source:
+            continue
+        if source["scope"] != "security" and item.get("via") != "ai" and not rules.is_cyber(item["title"]):
+            continue
+        existing.append(item)
+    return drop_duplicates(sorted(existing, key=lambda i: (i.get("first_seen") or i["published"], i["id"])))
+
+
+def match_stored(new_items: list[dict], existing: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Step 2. (articles read, those of them never seen): one already stored keeps the model's answers."""
+    stored = {i["id"]: i for i in existing}
+    # A new address of an article already stored (or listed twice in this run) is never asked or kept.
+    unseen = {i["id"] for i in drop_duplicates(existing + [i for i in new_items if i["id"] not in stored])}
+    new_items = [i for i in new_items if i["id"] in stored or i["id"] in unseen]
+    fresh = []
+    for item in new_items:
+        if item["id"] in stored:
+            for key in ("ai_category", "ai_swiss"):  # all that set_labels reads
+                if key in stored[item["id"]]:
+                    item[key] = stored[item["id"]][key]
+        else:
+            fresh.append(item)
+    return new_items, fresh
+
+
+def ask_model(new_items: list[dict], fresh: list[dict], existing: list[dict], refused: list[dict], offtopic: dict,
+              known: dict, now: dt.datetime) -> tuple[list[dict], dict]:
+    """Step 3. One AI question per article (collector/ai.py), asked once: category, Swiss and, for incidents, the
+    organisation hit. The keyword rules for everything it has not answered. (articles, with those the triage lets in;
+    the model's status)."""
+    status = ai.unified(fresh + existing, in_title, known=known_incidents(existing, now))
+    log_status(status["ok"] is not False, f"ai {status['model']}: {status['labelled']} labelled"
+               + (f" - {status['error']}" if status["error"] else "")
+               + (f" (handover: {status['handover']})" if status.get("handover") else ""))
+    # Then the headlines with no cyber word (triage_refused): last, so that they never use up the calls of the others.
+    known_ids = {i["id"] for i in existing + new_items} | set(offtopic)
+    found, triaged = triage_refused(refused, known_ids, now, in_title, known_incidents(existing, now),
+                                    os.environ.get("TRIAGE_STATE"))
+    if triaged:
+        status["triage"] = triaged
+        log_status(not triaged["error"], f"ai triage: {triaged['read']} read, {triaged['picked']} about cyber, "
+                   f"{triaged['kept']} let in, {triaged['waiting']} waiting", triaged["error"])
+        pool = {i["id"] for i in drop_duplicates(existing + new_items + found)}
+        new_items = new_items + [i for i in found if i["id"] in pool and i["source"] in known]
+    return new_items, status
+
+
+def ask_again(items: list[dict], teasers: dict, known: dict, rules: Rules, now: dt.datetime, fetcher,
+              ai_status: dict, last_gateway: dict | None) -> None:
+    """Step 5. The second question, for the Swiss incidents left with no organisation or no place: more context (the
+    start of the article where its outlet allows it), once each."""
+    second = ai.second(items, teasers, known, known_incidents(items, now), in_title, lead=lambda link: pages.lead(link, fetcher),
+                       headlines={i["id"]: i["title"] for i in items},
+                       swiss_url=lambda link: rules.is_swiss(ai.url_words(link)))
+    log_status(not second["error"] or second["error"] == "not configured",
+               f"ai second question: {second['asked']} asked, {second['org']} organisations, {second['place']} places, "
+               f"{second['same']} joined", second["error"])
+    if ai_status:
+        ai_status["second"] = second
+        # The gateway's health: from this run's calls, or, when the run asked nothing, from one tiny call
+        # once a day (GATEWAY_CHECK), so that a blocked gateway is reported even on a day without news.
+        ai_status["gateway"] = gateway_health(ai_status, last_gateway, now)
+
+
+def unplaced_incidents(items: list[dict], stories: list[str]) -> list[dict]:
+    """Incidents that no place name or head office matched: candidates for places.json. In the run log and as GitHub
+    issues (tools/unplaced_issues.py) only; the dashboard simply leaves them off the map."""
+    by_cluster: dict[str, list[dict]] = {}
+    for item in items:
+        if item["swiss"]:
+            by_cluster.setdefault(item["cluster"], []).append(item)
+    unplaced = []
+    for cid in stories:
+        group = by_cluster.get(cid, [])
+        if group and not any(i["places"] for i in group):
+            lead = lead_item(group)
+            print(f"[info] incident with no place: {lead['title']}", file=sys.stderr)
+            unplaced.append({"ids": sorted(i["id"] for i in group), "title": lead["title"],
+                             "link": lead["link"], "source": lead["source_name"]})
+    return unplaced
+
+
+def full_stats(items: list[dict], ransomware: dict | None, places_cfg: dict, extra_places: list[dict], data_dir: Path,
+               now: dt.datetime) -> dict:
+    """Step 7. Every figure of the page, counted here once; the page and the homepage section only display them."""
+    stats = build_stats(items, now)
+    stats["ransomware"] = ransomware
+    # Feeds only list their latest items, so days before the first run are incomplete.
+    previous_start = load_json(data_dir / "stats.json", {}).get("collection_start")
+    first_seen = min((i["first_seen"] for i in items if i.get("first_seen")), default=iso(now))
+    stats["collection_start"] = min(filter(None, [previous_start, first_seen]))
+    stats["periods"] = build_periods(items, places_cfg, now)
+    # Map places that only the AI model's answers name (the page adds them to those of places.json).
+    stats["extra_places"] = [{k: p[k] for k in ("name", "lon", "lat")} for p in extra_places]
+    return stats
+
+
+def keep_register(data_dir: Path, items: list[dict], registry, places_cfg: dict, communes: dict, corrections: dict,
+                  offtopic: dict) -> list[str]:
+    """Step 7. The register keeps every incident for good (collector/register.py). A problem there never stops the
+    collection: its files stay as they were and healthchecks.io says why."""
+    try:
+        stored = load_register(data_dir)
+        register = update_register(stored, items, registry, places_cfg, communes, corrections, offtopic)
+        write_register(data_dir, register)
+        return check_register(register, items, stored)
+    except RegisterError as e:
+        return [f"register: {e}"]
+
+
 def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, offline: bool = False) -> int:
     """Collect, then rebuild every data file. offline=True (after a code change) rebuilds them from
     the stored data with the current code, without a single request: as if the last collection had
@@ -445,199 +614,83 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
         pass
     sources = load_json(COLLECTOR / "sources.json", None)
     rules = Rules(load_json(COLLECTOR / "keywords.json", None))
-
-    # A source that is not due in this run (see due()) keeps the status of its last reading; one that
-    # has none yet, or whose last reading failed, is read at once: a passing failure (a blocked runner)
-    # then clears in one run instead of keeping the badge "degraded" until the source's next slot.
-    last = {s.get("id"): s for s in previous_meta.get("sources") or [] if isinstance(s, dict)}
-
-    # SIDE_NOW (a manual run, collect.yml): the ransomware and Radar data are read now. The news feeds
-    # keep their rhythm, as some outlets limit automated readers.
-    side_now = os.environ.get("SIDE_NOW") == "1"
-
-    def skip(source_id: str, every, side: bool = False) -> dict | None:
-        if offline or source_id not in last or not last[source_id].get("ok") or due(every, now) or (side and side_now):
-            return None
-        print(f"[ -- ] {source_id}: not due (every {every} min), last status kept", file=sys.stderr)
-        return last[source_id]
-
-    def read(status: dict) -> dict:
-        status["checked"] = iso(now)
-        return status
-
-    new_items, health = [], []
-    refused: list[dict] = []  # headlines with no cyber word, for the triage by the AI model
-    for source in ([] if offline else sources["feeds"]):
-        kept = skip(source["id"], source.get("every", SLOT_MIN))
-        if kept:
-            health.append(kept)
-            continue
-        items, status = collect_feed(source, rules, now, fetcher, refused)
-        new_items.extend(items)
-        health.append(read(status))
-        print(f"[{'ok ' if status['ok'] else 'ERR'}] {source['id']}: {status['kept']}/{status['entries']} kept"
-              + (f" - {status['error']}" if status["error"] else ""), file=sys.stderr)
-
-    kept = skip(sources["ransomware"]["id"], SIDE_EVERY_MIN, side=True)
-    if kept:
-        ransomware, status = None, kept
-    else:
-        ransomware, status = collect_ransomware(sources["ransomware"], now, fetcher)
-        read(status)
-        print(f"[{'ok ' if status['ok'] else 'ERR'}] ransomware: " + (status["error"] or "aggregates only"), file=sys.stderr)
-    health.append(status)
-    if ransomware is None:  # keep the last good aggregates rather than showing nothing
-        previous = load_json(data_dir / "stats.json", {}).get("ransomware") or {}
-        ransomware = {k: v for k, v in previous.items() if k in RANSOMWARE_FIELDS} or None
-    assert_no_victim_names(ransomware)
-
-    radar_path = data_dir / "radar.json"
-    kept = skip("cloudflare-radar", SIDE_EVERY_MIN, side=True)
-    if kept:
-        radar, status = load_json(radar_path, None), kept
-    else:
-        radar, status = collect_radar(load_json(radar_path, {}), now, None if offline else os.environ.get("RADAR_API_TOKEN"))
-        read(status)
-        print(f"[{'ok ' if status['ok'] else 'ERR'}] radar: " + (status["error"] or f"{status['entries']} days fetched"), file=sys.stderr)
-    health.append(status)
-
-    # Drop stored items from sources that were removed from sources.json (and re-check old ones
-    # against the current rules), so the counts always reflect the current configuration.
+    corrections = load_json(COLLECTOR / "corrections.json", {})
+    communes = load_json(COLLECTOR / "communes.json", {})
+    entities = load_json(COLLECTOR / "entities.json", {}).get("entities")
     known = {s["id"]: s for s in sources["feeds"]}
-    existing = []
-    for item in load_json(data_dir / "items.json", []):
-        source = known.get(item.get("source"))
-        if not source:
-            continue
-        if source["scope"] != "security" and item.get("via") != "ai" and not rules.is_cyber(item["title"]):
-            continue
-        existing.append(item)
-    existing = drop_duplicates(sorted(existing, key=lambda i: (i.get("first_seen") or i["published"], i["id"])))
-    # One AI question per article (collector/ai.py), asked once, timed runs only: category, Swiss (add
-    # only) and, for incidents, the organisation hit. The keyword rules for everything it has not answered.
-    # A rebuild never calls the model.
-    stored = {i["id"]: i for i in existing}
+
+    # 1. Read the sources.
+    last = {s.get("id"): s for s in previous_meta.get("sources") or [] if isinstance(s, dict)}
+    new_items, refused, health, ransomware, radar = read_sources(sources, rules, last, now, fetcher, data_dir, offline)
+
+    # 2. The articles already stored, and which of those just read are new.
+    existing = stored_items(data_dir, known, rules)
     # Articles the model found off topic (not about cyber at all): dropped, and remembered here so that
     # they are never asked again while their feed still lists them. A correction by hand that gives the
     # article a category keeps it. Public, so that a wrong drop can be seen (weekly check).
-    corrections = load_json(COLLECTOR / "corrections.json", {})
     restored = {link for link, fix in (corrections.get("items") or {}).items()
                 if isinstance(fix, dict) and fix.get("category") in CATEGORY_VALUES}
     offtopic_path = data_dir / "offtopic.json"
     offtopic = {o["id"]: o for o in load_json(offtopic_path, [])
                 if parse_iso(o["published"]) >= now - dt.timedelta(days=KEEP_DAYS)}
-    new_items = [i for i in new_items if i["id"] not in offtopic or i["link"] in restored]
-    # A new address of an article already stored (or listed twice in this run) is never asked or kept.
-    unseen = {i["id"] for i in drop_duplicates(existing + [i for i in new_items if i["id"] not in stored])}
-    new_items = [i for i in new_items if i["id"] in stored or i["id"] in unseen]
-    fresh = []
-    for item in new_items:
-        if item["id"] in stored:
-            for key in ("ai_category", "ai_swiss"):  # all that set_labels reads
-                if key in stored[item["id"]]:
-                    item[key] = stored[item["id"]][key]
-        else:
-            fresh.append(item)
-    if offline:
-        ai_status = previous_meta.get("ai")
-    else:
-        ai_status = ai.unified(fresh + existing, in_title, known=known_incidents(existing, now))
-        print(f"[{'ok ' if ai_status['ok'] is not False else 'ERR'}] ai {ai_status['model']}: "
-              f"{ai_status['labelled']} labelled" + (f" - {ai_status['error']}" if ai_status["error"] else "")
-              + (f" (handover: {ai_status['handover']})" if ai_status.get("handover") else ""), file=sys.stderr)
-        # Then the headlines with no cyber word (triage_refused): last, so that they never use up the calls of the others.
-        known_ids = {i["id"] for i in existing + new_items} | set(offtopic)
-        found, triaged = triage_refused(refused, known_ids, now, in_title, known_incidents(existing, now),
-                                        os.environ.get("TRIAGE_STATE"))
-        if triaged:
-            ai_status["triage"] = triaged
-            print(f"[{'ok ' if not triaged['error'] else 'ERR'}] ai triage: {triaged['read']} read, {triaged['picked']} about cyber, "
-                  f"{triaged['kept']} let in, {triaged['waiting']} waiting" + (f" - {triaged['error']}" if triaged["error"] else ""), file=sys.stderr)
-            pool = {i["id"] for i in drop_duplicates(existing + new_items + found)}
-            new_items += [i for i in found if i["id"] in pool and i["source"] in known]
-    # The teasers of this run, kept for the second question (ai.second) below, never stored.
+
+    def on_topic(items: list[dict]) -> list[dict]:
+        return [i for i in items if i["id"] not in offtopic or i["link"] in restored]
+
+    new_items, fresh = match_stored(on_topic(new_items), existing)
+
+    # 3. Ask the AI model about the new ones. A rebuild never calls it.
+    ai_status = previous_meta.get("ai")
+    if not offline:
+        new_items, ai_status = ask_model(new_items, fresh, existing, refused, offtopic, known, now)
+    # The teasers of this run, kept for the second question (step 5), never stored.
     teasers = {item["id"]: item["teaser"] for item in new_items if item.get("teaser")}
     for item in new_items:
-        item.pop("teaser", None)  # never stored
+        item.pop("teaser", None)
     for item in existing + new_items:
         if item.get("ai_category") == "offtopic" and item["link"] not in restored:
             offtopic[item["id"]] = {k: item[k] for k in ("id", "title", "link", "source", "published")}
     if offtopic_path.exists() or offtopic:
         write_json(offtopic_path, sorted(offtopic.values(), key=lambda o: o["published"], reverse=True))
-    existing = [i for i in existing if i["id"] not in offtopic or i["link"] in restored]
-    new_items = [i for i in new_items if i["id"] not in offtopic or i["link"] in restored]
+    existing, new_items = on_topic(existing), on_topic(new_items)
+
+    # 4. Labels, then the corrections by hand, which always win.
     for item in existing + new_items:
         set_labels(item, known[item["source"]], rules)
         item["source_name"] = known[item["source"]]["name"]  # a renamed source renames its old items
     places_cfg = load_json(data_dir / "places.json", {})
     items = merge(apply_corrections(existing, corrections), apply_corrections(new_items, corrections), now,
                   place_words(places_cfg))
+
+    # 5. Places: the headline's own, then those the AI model read, new ones being added to the map.
     patterns = place_patterns(places_cfg)
     for item in items:  # recomputed on every run, so a change to places.json applies to stored items too
         item["places"] = headline_places(item["title"], patterns)
         item.pop("place_seat", None)  # set again below if still placed by the head office
-    # Then the place the AI model read, for the headlines that name none; new ones are added to the map.
-    # The second question, for the Swiss incidents left with no organisation or no place: more context (the start of
-    # the article where its outlet allows it), once each. Timed runs only, like the first.
-    # A name that is no specific organisation, stored before it was refused (ai.generic_org): no organisation.
-    for item in items:
+        # A name that is no specific organisation, stored before it was refused (ai.generic_org): no organisation.
         if ai.generic_org(item.get("ai_target")) and not item.get("corrected"):
             item["ai_target"] = ""
     if not offline:
-        second = ai.second(items, teasers, known, known_incidents(items, now), in_title, lead=lambda link: pages.lead(link, fetcher),
-                           headlines={i["id"]: i["title"] for i in items},
-                           swiss_url=lambda link: rules.is_swiss(ai.url_words(link)))
-        print(f"[{'ok ' if not second['error'] or second['error'] == 'not configured' else 'ERR'}] ai second question: "
-              f"{second['asked']} asked, {second['org']} organisations, {second['place']} places, {second['same']} joined"
-              + (f" - {second['error']}" if second["error"] else ""), file=sys.stderr)
-        if ai_status:
-            ai_status["second"] = second
-        # The gateway's health: from this run's calls, or, when the run asked nothing, from one tiny call
-        # once a day (GATEWAY_CHECK), so that a blocked gateway is reported even on a day without news.
-        if ai_status:
-            ai_status["gateway"] = gateway_health(ai_status, (previous_meta.get("ai") or {}).get("gateway"), now)
-    entities = load_json(COLLECTOR / "entities.json", {}).get("entities")
+        ask_again(items, teasers, known, rules, now, fetcher, ai_status, (previous_meta.get("ai") or {}).get("gateway"))
     events.known_seats(items, entities)
-    extra_places = ai_places(items, places_cfg, patterns, load_json(COLLECTOR / "communes.json", {}))
+    extra_places = ai_places(items, places_cfg, patterns, communes)
     places_cfg = {**places_cfg, "places": places_cfg.get("places", []) + extra_places}
-    patterns = place_patterns(places_cfg)
-    # Stories: a Swiss incident is one organisation attacked, within FOLLOW_UP_DAYS (collector/events.py, the
-    # registry of organisations and the aliases confirmed by hand in entities.json); every other article as before.
+
+    # 6. Stories: a Swiss incident is one organisation attacked, within FOLLOW_UP_DAYS (collector/events.py, the
+    # registry of organisations and the aliases confirmed by hand in entities.json); other articles by their headlines.
     registry = events.group(items, place_words(places_cfg), entities)
     for link in registry.pending:
         print(f"[info] same organisation? {link['name']!r} / {link['same_as']!r} (AI answer not applied: "
               "confirm in collector/entities.json)", file=sys.stderr)
-    stats = build_stats(items, now)
-    stats["ransomware"] = ransomware
-    # Feeds only list their latest items, so days before the first run are incomplete.
-    previous_start = load_json(data_dir / "stats.json", {}).get("collection_start")
-    first_seen = min((i["first_seen"] for i in items if i.get("first_seen")), default=iso(now))
-    stats["collection_start"] = min(filter(None, [previous_start, first_seen]))
-    # Every period figure is counted here once; the page and the homepage section only display them.
-    stats["periods"] = build_periods(items, places_cfg, now)
-    # Map places that only the AI model's answers name (the page adds them to those of places.json).
-    stats["extra_places"] = [{k: p[k] for k in ("name", "lon", "lat")} for p in extra_places]
-    # Incidents of the last 30 days that no place name or head office matched: candidates for
-    # places.json. In the run log only; the dashboard simply leaves them off the map.
-    by_cluster: dict[str, list[dict]] = {}
-    for item in items:
-        if item["swiss"]:
-            by_cluster.setdefault(item["cluster"], []).append(item)
-    unplaced = []
-    for cid in stats["periods"]["30"]["incident_stories"]:
-        group = by_cluster.get(cid, [])
-        if group and not any(i["places"] for i in group):
-            lead = lead_item(group)
-            print(f"[info] incident with no place: {lead['title']}", file=sys.stderr)
-            unplaced.append({"ids": sorted(i["id"] for i in group), "title": lead["title"],
-                             "link": lead["link"], "source": lead["source_name"]})
-    # The workflow turns them into GitHub issues (tools/unplaced_issues.py); not a site file.
+
+    # 7. Figures, files and checks.
+    stats = full_stats(items, ransomware, places_cfg, extra_places, data_dir, now)
+    unplaced = unplaced_incidents(items, stats["periods"]["30"]["incident_stories"])
     if os.environ.get("UNPLACED_OUT"):
         Path(os.environ["UNPLACED_OUT"]).write_text(json.dumps(unplaced, ensure_ascii=False), encoding="utf-8")
-
     write_json(data_dir / "items.json", items)
     write_json(data_dir / "stats.json", stats)
-    history_path = data_dir / "history.json"
+    history_path, radar_path = data_dir / "history.json", data_dir / "radar.json"
     write_json(history_path, build_history(load_json(history_path, {}), items, stats,
                                            radar or load_json(radar_path, None), now))
     if radar:
@@ -654,17 +707,8 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     if ai_status:
         meta["ai"] = ai_status
     consistency = (check_periods(stats["periods"]) + check_stories(items, place_words(places_cfg))
-                   + check_week(summary.get("week")))
-    # The register keeps every incident for good (collector/register.py). A problem there never stops the
-    # collection: its files stay as they were and healthchecks.io says why.
-    try:
-        stored = load_register(data_dir)
-        register = update_register(stored, items, registry, places_cfg, load_json(COLLECTOR / "communes.json", {}),
-                                   corrections, offtopic)
-        write_register(data_dir, register)
-        consistency += check_register(register, items, stored)
-    except RegisterError as e:
-        consistency.append(f"register: {e}")
+                   + check_week(summary.get("week"))
+                   + keep_register(data_dir, items, registry, places_cfg, communes, corrections, offtopic))
     if consistency:
         meta["consistency"] = consistency
         print("[ERR] figures: " + "; ".join(consistency), file=sys.stderr)
