@@ -55,5 +55,5 @@ jobs:
           args=()
           [ -n "$DAY" ] && args+=(--day "$DAY")
           [ -n "$TO" ] && args+=(--to "$TO")
-          if [ "$ENABLED" = "true" ] && [ "$DRY" != "true" ]; then args+=(--post); else echo "Dry run: nothing is posted."; fi
+          if [ "$ENABLED" = "true" ] && [ "$DRY" != "true" ]; then args+=(--post); else args+=(--check-key); echo "Dry run: nothing is posted."; fi
           python3 tools/x_digest.py "${args[@]}"

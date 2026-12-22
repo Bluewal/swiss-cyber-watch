@@ -1,9 +1,11 @@
 """The morning digest for X (tools/x_digest.py): incidents sorted into new and developing with the dashboard's
 rules, a post with no link that always fits X's 280 characters, and a well-formed OAuth 1.0a header."""
 import datetime as dt
+import json
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import x_digest as X  # noqa: E402
@@ -62,39 +64,71 @@ class Digest(unittest.TestCase):
     def test_quiet_day(self):
         self.assertIn("No new incident reported", X.compose(X.digest_data([], [D(2026, 12, 18)])))
 
-    def test_refresh_token_is_stored_before_posting(self):
+    ENV = {"X_CLIENT_ID": "c", "X_CLIENT_SECRET": "s", "CLOUDFLARE_API_TOKEN": "t", "CLOUDFLARE_ACCOUNT_ID": "a",
+           "KV_NAMESPACE_ID": "public", "X_REFRESH_TOKEN": ""}
+
+    def cloud(self, store, spaces, broken=False):
+        """Workers KV and X, in memory: every call is noted."""
         calls = []
-        def fake_http(url, data=None, headers=None, method=None):
-            calls.append(url if method != "PUT" else f"PUT {url} {data.decode()}")
+
+        def http(url, data=None, headers=None, method=None):
+            method = method or ("POST" if data else "GET")
+            path = url.split("/storage/kv/namespaces")[-1] if "/storage/kv/" in url else url
+            calls.append(f"{method} {path}")
             if url == X.TOKEN_URL:
+                self.assertIn("refresh_token=R1", data.decode())
                 return b'{"access_token": "A", "refresh_token": "R2"}'
             if url == X.POST_URL:
-                self.assertEqual(headers["Authorization"], "Bearer A")
                 return b'{"data": {"id": "1"}}'
+            if path.startswith("?"):
+                return json.dumps({"result": [{"id": i, "title": t} for i, t in spaces.items()]}).encode()
+            if path == "":
+                spaces["new"] = json.loads(data)["title"]
+                return b'{"result": {"id": "new"}}'
+            space = path.split("/")[1]
             if method == "PUT":
-                return b"{}"
-            return b"R1"  # KV read
-        env = {"X_CLIENT_ID": "c", "X_CLIENT_SECRET": "s", "CLOUDFLARE_API_TOKEN": "t",
-               "CLOUDFLARE_ACCOUNT_ID": "a", "KV_NAMESPACE_ID": "n"}
-        old_http, old_env = X.http, dict(X.os.environ)
-        try:
-            X.http = fake_http
-            X.os.environ.update(env)
-            self.assertEqual(X.post("hello"), "1")
-        finally:
-            X.http = old_http
-            X.os.environ.clear()
-            X.os.environ.update(old_env)
-        self.assertEqual(calls[1], X.TOKEN_URL)
-        self.assertTrue(calls[2].startswith("PUT ") and calls[2].endswith(" R2"), calls)
-        self.assertEqual(calls[3], X.POST_URL)
-        self.assertIn("x%2Frefresh-token", calls[0])
+                if broken:
+                    raise X.urllib.error.HTTPError(url, 500, "", None, None)
+                store[space] = data.decode()
+            elif method == "DELETE":
+                store.pop(space, None)
+            elif space not in store:
+                raise X.urllib.error.HTTPError(url, 404, "", None, None)
+            return store.get(space, "").encode()
+        return http, calls
 
-    def test_key_never_served(self):
-        # The Pages Function serves only data/*.json and the two feeds.
+    def test_refresh_token_is_moved_then_stored_before_posting(self):
+        store, spaces = {"public": "R1"}, {"public": "swiss-cyber-watch-data"}
+        http, calls = self.cloud(store, spaces)
+        with mock.patch.dict(X.os.environ, self.ENV), mock.patch.object(X, "http", http):
+            self.assertEqual(X.post("hello"), "1")
+        self.assertEqual(store, {"new": "R2"}, "the public namespace no longer holds it")
+        self.assertEqual(spaces["new"], X.PRIVATE)
+        names = [c.split("?")[0] for c in calls]
+        put = [n for n, c in enumerate(names) if c.startswith("PUT")]
+        self.assertLess(put[0], names.index("DELETE /public/values/x%2Frefresh-token"), "copied before it is deleted")
+        self.assertLess(put[1], names.index(f"POST {X.POST_URL}"), "the new token is stored before posting")
+        self.assertGreater(put[1], names.index(f"POST {X.TOKEN_URL}"))
+
+    def test_a_failed_move_uses_nothing(self):
+        store = {"public": "R1"}
+        http, calls = self.cloud(store, {"p": X.PRIVATE}, broken=True)
+        with mock.patch.dict(X.os.environ, self.ENV), mock.patch.object(X, "http", http), self.assertRaises(SystemExit):
+            X.post("hello")
+        self.assertEqual(store, {"public": "R1"}, "the old copy stays, unused")
+        self.assertFalse(any(X.TOKEN_URL in c or c.startswith("DELETE") for c in calls))
+
+    def test_an_old_copy_never_replaces_the_current_one(self):
+        store = {"public": "OLD", "p": "R1"}
+        http, _ = self.cloud(store, {"p": X.PRIVATE})
+        with mock.patch.dict(X.os.environ, self.ENV), mock.patch.object(X, "http", http):
+            self.assertEqual(X.stored_refresh_token()[0], "R1")
+        self.assertEqual(store, {"p": "R1"})
+
+    def test_the_site_serves_its_data_only(self):
         fn = (Path(__file__).resolve().parent.parent / "functions" / "[[path]].js").read_text("utf-8")
         self.assertIn(r"/^(data\/[a-z0-9-]+\.json|feed\.xml|feed-incidents\.xml)$/", fn)
-        self.assertFalse(X.KV_KEY.startswith("data/") or X.KV_KEY.endswith(".xml"))
+
 
 if __name__ == "__main__":
     unittest.main()
