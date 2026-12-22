@@ -20,7 +20,6 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "collector"))
 sys.path.insert(0, str(ROOT / "tools"))
 import ai  # noqa: E402
-import collect  # noqa: E402
 import pages  # noqa: E402
 
 VERSIONS = ("today",)

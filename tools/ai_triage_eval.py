@@ -4,7 +4,7 @@ Changes nothing. Run by .github/workflows/ai-eval.yml with test=triage (manual o
 asks the model one short question of every article of the last DAYS days (headline and start of the teaser): is it about
 a cyberattack or cybersecurity? Its "yes" that the title filter refuses (without the words added on 21.12.2026, so that
 the articles missed that day are in the test) get the collector's own question. Compared with the "second door" (a cyber
-word in the teaser, tools/ai_teaser_eval.py): which Swiss incidents does each find? Teasers are never printed.
+word in the teaser): which Swiss incidents does each find? Teasers are never printed.
 
 Env: CF_ACCOUNT_ID, CF_AIG_TOKEN, REPORT_MD, REPORT_JSON.
 """
@@ -13,6 +13,7 @@ import concurrent.futures
 import datetime as dt
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -21,7 +22,9 @@ sys.path.insert(0, str(ROOT / "collector"))
 sys.path.insert(0, str(ROOT / "tools"))
 import ai  # noqa: E402
 import collect  # noqa: E402
-from ai_teaser_eval import STRONG  # noqa: E402
+
+STRONG = re.compile(r"cyber(?!cab|truck|punk|[ -]?monday|[ -]?week)|hacker|gehackt|ransomware|rancongiciel|piratage|pirates? informatique|datenleck"
+                    r"|datendiebstahl|fuite de donnees|attaque informatique|attacco informatico|pirati informatici|losegeld|malware|phishing|hameconnage")
 
 DAYS = 10
 SIZES = (50, 50, 50, 10, 10, 10)  # one triage of everything per entry: is it stable, and with the small batches of a real run?

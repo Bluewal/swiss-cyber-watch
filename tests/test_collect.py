@@ -15,6 +15,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import kv_sync  # noqa: E402
 
 NOW = dt.datetime(2026, 12, 14, 10, 0, tzinfo=dt.timezone.utc)
+def grouped(items: list[dict], ambiguous: frozenset = frozenset()):
+    """The stories of a run, as collect.run makes them (events.group)."""
+    for n, i in enumerate(items):
+        for key, value in (("source", "t"), ("kind", "press"), ("lang", "de"), ("link", f"https://e.ch/{i['id']}")):
+            i.setdefault(key, value)
+    collect.events.group(items, ambiguous)
+
+
 RULES = collect.Rules(json.loads((collect.COLLECTOR / "keywords.json").read_text(encoding="utf-8")))
 
 RSS = b"""<?xml version="1.0" encoding="UTF-8"?>
@@ -146,7 +154,7 @@ class ClusterTests(unittest.TestCase):
         for i in items:
             i.update(category="other" if "ai_target" not in i else "incident", swiss=True)
         collect.assign_clusters(items, frozenset({"zurich"}))
-        collect.apply_follow_ups(items, frozenset({"zurich"}))
+        grouped(items, frozenset({"zurich"}))
         clusters = [i["cluster"] for i in items]
         self.assertEqual(clusters[1], clusters[2], "same organisation, same story")
         self.assertEqual(len({clusters[0], clusters[1], clusters[3]}), 3)
@@ -161,7 +169,7 @@ class ClusterTests(unittest.TestCase):
                  {"id": "g3", "title": "Cyberangriff auf Server einer Gemeinde", "published": "2026-12-18T09:00:00Z",
                   "category": "incident", "swiss": True, "ai_target": ""}]
         collect.assign_clusters(items)
-        collect.apply_follow_ups(items)
+        grouped(items)
         self.assertEqual(items[0]["cluster"], items[1]["cluster"])
         self.assertNotEqual(items[0]["cluster"], items[2]["cluster"], "no name of an earlier organisation")
 
@@ -187,7 +195,7 @@ class ClusterTests(unittest.TestCase):
                  {"id": "v3", "title": "Cyberangriff trifft Abacus (Update)", "published": "2026-12-10T10:00:00Z",
                   "category": "incident", "swiss": True, "ai_target": "Abacus"}]
         collect.assign_clusters(items)
-        collect.apply_follow_ups(items)
+        grouped(items)
         self.assertNotEqual(items[0]["cluster"], items[1]["cluster"])
         self.assertEqual(items[1]["cluster"], items[2]["cluster"], "same organisation")
 
@@ -203,7 +211,7 @@ class ClusterTests(unittest.TestCase):
                   "category": "incident", "swiss": True, "ai_target": "La Mobilière", "cluster": "f3"},
                  {"id": "f4", "title": "Datenabfluss bei der Mobiliar", "published": "2026-12-12T10:00:00Z",
                   "category": "incident", "swiss": True, "ai_target": "Mobiliar", "cluster": "f4"}]
-        collect.apply_follow_ups(items, collect.place_words(cfg))
+        grouped(items, collect.place_words(cfg))
         self.assertEqual(items[0]["cluster"], items[1]["cluster"])
         self.assertEqual(items[2]["cluster"], items[3]["cluster"], "French and German name")
 
@@ -257,7 +265,7 @@ class ReferenceTests(unittest.TestCase):
         lines = json.loads((Path(__file__).parent / "reference.json").read_text(encoding="utf-8"))["titles"]
         self.assertEqual([line["n"] for line in lines], list(range(1, len(lines) + 1)))
         for line in lines:
-            self.assertTrue(line["category"] and set(line["category"]) <= set(collect.ai.categories(True)), line)
+            self.assertTrue(line["category"] and set(line["category"]) <= set(collect.ai.CATEGORIES), line)
             self.assertTrue(line["swiss"] and set(line["swiss"]) <= set(collect.ai.SWISS_ANSWERS), line)
             if "org" in line:  # judged on the headline alone: the name is in it
                 self.assertIn("incident", line["category"])
@@ -1009,20 +1017,10 @@ class AITests(unittest.TestCase):
         poster.calls = []
         return poster
 
-    def test_seat_off_leaves_the_question_unchanged(self):
-        item = {"title": "Hacking-Welle trifft das Dolder Grand", "published": "2026-12-16T05:00:00Z"}
-        model = self.seat_model()
-        with mock.patch.dict(os.environ, self.ENV), mock.patch.object(collect.ai, "SEAT", False):
-            collect.ai.unified([item], collect.in_title, model)
-        question = model.calls[0]["messages"][0]["content"]
-        self.assertNotIn("seat", question)
-        self.assertEqual(question, collect.ai.unified_prompt(False))
-        self.assertNotIn("ai_seat", item)
-
     def test_seat_from_the_main_model_only(self):
         item = {"title": "Hacking-Welle trifft das Dolder Grand", "published": "2026-12-16T05:00:00Z"}
         model = self.seat_model()
-        with mock.patch.dict(os.environ, self.ENV), mock.patch.object(collect.ai, "SEAT", True):
+        with mock.patch.dict(os.environ, self.ENV):
             collect.ai.unified([item], collect.in_title, model)
         self.assertIn("seat", model.calls[0]["messages"][0]["content"])
         self.assertEqual(item["ai_seat"], "Zürich", "a seat need not be written in the text")
@@ -1032,7 +1030,7 @@ class AITests(unittest.TestCase):
                 raise collect.ai.AIError("HTTP 429")
             return main(url, token, payload)
         other = {"title": "Hacking-Welle trifft das Dolder Grand", "published": "2026-12-16T05:00:00Z"}
-        with mock.patch.dict(os.environ, self.ENV), mock.patch.object(collect.ai, "SEAT", True):
+        with mock.patch.dict(os.environ, self.ENV):
             collect.ai.unified([other], collect.in_title, poster)
         self.assertEqual(other["ai_seat"], "", "the fallback model places organisations wrong: its seat is dropped")
 
@@ -1041,7 +1039,7 @@ class AITests(unittest.TestCase):
                "ai_category": "incident", "ai_swiss": "yes", "ai_target": "tl", "ai_place": "", "ai_same": ""}
         placed = {**old, "title": "Galliker in Altishofen", "ai_place": "Altishofen"}
         model = self.seat_model("Lausanne")
-        with mock.patch.dict(os.environ, self.ENV), mock.patch.object(collect.ai, "SEAT", True):
+        with mock.patch.dict(os.environ, self.ENV):
             collect.ai.unified([old, placed], collect.in_title, model)
             self.assertEqual(old["ai_seat"], "Lausanne")
             self.assertNotIn("ai_seat", placed, "a place written in the text needs no seat")
@@ -1052,7 +1050,7 @@ class AITests(unittest.TestCase):
         self.assertEqual(len(model.calls), 1, "asked once")
         early = {**{k: v for k, v in old.items() if k != "ai_seat_q"}, "ai_seat": ""}  # first backfill: headline only
         model = self.seat_model("Zürich")
-        with mock.patch.dict(os.environ, self.ENV), mock.patch.object(collect.ai, "SEAT", True):
+        with mock.patch.dict(os.environ, self.ENV):
             collect.ai.unified([early], collect.in_title, model)
             collect.ai.unified([early], collect.in_title, model)
         self.assertEqual((early["ai_seat"], len(model.calls)), ("Zürich", 1), "asked once more, with the organisation")
@@ -1062,7 +1060,7 @@ class AITests(unittest.TestCase):
                 "ai_target": "TCS", "ai_place": "", "ai_seat": "", "ai_seat_q": 1, "swiss": True}
         placed, foreign = {**base, "places": ["Geneva"]}, {**base, "swiss": False}
         model = self.seat_model(None)
-        with mock.patch.dict(os.environ, self.ENV), mock.patch.object(collect.ai, "SEAT", True):
+        with mock.patch.dict(os.environ, self.ENV):
             for _ in range(3):
                 collect.ai.unified([base, placed, foreign], collect.in_title, model)
         self.assertEqual((len(model.calls), base["ai_seat_q"], placed["ai_seat_q"], foreign["ai_seat_q"]), (1, 2, 1, 1))
@@ -1128,55 +1126,18 @@ class AITests(unittest.TestCase):
             meta = json.loads((out / "meta.json").read_text())
             self.assertEqual(meta.get("consistency") or [], [])
 
-    def test_offtopic_off_leaves_the_question_unchanged(self):
-        self.assertEqual(collect.ai.unified_prompt(offtopic=False, victim=False, history=False, swiss_reports=False), collect.ai.UNIFIED_PROMPT)
-        self.assertNotIn("offtopic", collect.ai.categories(False))
-        on = collect.ai.unified_prompt(offtopic=True)
-        self.assertIn("other, offtopic (definitions below)", on)
-        self.assertIn(collect.ai.OFFTOPIC_LINE, on)
-
-    def test_victim_rule_off_leaves_the_question_unchanged(self):
-        self.assertEqual(collect.ai.unified_prompt(victim=False, offtopic=False, history=False, swiss_reports=False), collect.ai.UNIFIED_PROMPT)
-        on = collect.ai.unified_prompt(victim=True)
-        self.assertIn("the target is a person." + collect.ai.VICTIM_TEXT, on)
-
     def test_a_canton_name_is_never_the_organisation(self):
         for name in ("Valais", "Genève", "Zürich", "Basel-Stadt"):
             self.assertIn(collect.ai.fold_name(name), collect.ai.CANTONS, name)
         for name in ("Kanton Bern", "État du Valais", "Stadt Biel", "Liddes", "FMEP", "Zurich Insurance"):
             self.assertNotIn(collect.ai.fold_name(name), collect.ai.CANTONS, name)
 
-    def test_supplier_rule_off_by_default_and_after_the_victim_rule(self):
-        self.assertFalse(collect.ai.SUPPLIER, "off until the manual tests show no loss")
-        self.assertNotIn(collect.ai.SUPPLIER_TEXT, collect.ai.unified_prompt())
-        collect.ai.SUPPLIER = True
-        try:
-            on = collect.ai.unified_prompt(victim=True)
-        finally:
-            collect.ai.SUPPLIER = False
-        self.assertIn(collect.ai.VICTIM_TEXT + collect.ai.SUPPLIER_TEXT, on)
-
-    def test_swiss_reports_rule(self):
-        self.assertTrue(collect.ai.SWISS_REPORTS, "on since 20.12.2026")
-        self.assertIn(collect.ai.SWISS_ANCHOR + collect.ai.SWISS_REPORTS_TEXT, collect.ai.unified_prompt())
-        collect.ai.SWISS_REPORTS = False
-        try:
-            self.assertNotIn(collect.ai.SWISS_REPORTS_TEXT, collect.ai.unified_prompt())
-        finally:
-            collect.ai.SWISS_REPORTS = True
-
-    def test_history_rule_off_leaves_the_question_unchanged(self):
-        both_off = dict(offtopic=False, victim=False, swiss_reports=False)
-        self.assertEqual(collect.ai.unified_prompt(history=False, **both_off), collect.ai.UNIFIED_PROMPT)
-        self.assertIn(collect.ai.HISTORY_TEXT, collect.ai.unified_prompt(history=True))
-
     def test_offtopic_articles_are_dropped_and_never_asked_again(self):
         def fetcher(url):
             if "inside-it" in url:
                 return RSS
             raise collect.FeedError("offline")
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, self.ENV), \
-                mock.patch.object(collect.ai, "OFFTOPIC", True):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, self.ENV):
             out = Path(tmp)
             with mock.patch.object(collect.ai, "post", fake_model("offtopic")):
                 collect.run(NOW, fetcher, out)
@@ -1189,12 +1150,6 @@ class AITests(unittest.TestCase):
                 collect.run(NOW, fetcher, out)
                 collect.run(fetcher=fetcher, data_dir=out, offline=True)
             self.assertEqual(json.loads((out / "offtopic.json").read_text()), dropped)
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, self.ENV), \
-                mock.patch.object(collect.ai, "OFFTOPIC", False):
-            out = Path(tmp)
-            with mock.patch.object(collect.ai, "post", fake_model("offtopic")):
-                collect.run(NOW, fetcher, out)
-            self.assertFalse((out / "offtopic.json").exists(), "option off: an offtopic answer is not accepted")
 
     def test_swiss_words_and_model(self):
         press = {"kind": "press", "local": False}
@@ -1286,7 +1241,6 @@ class GroupTests(unittest.TestCase):
     def test_corrections_separate_and_same_as(self):
         a = self.item("a", "Galliker gehackt", 3)
         b = self.item("b", "Logistiker aus Altishofen angegriffen", 2)
-        b["ai_group"] = "a"  # stored by the former same-incident question
         fixes = {"items": {"https://e.ch/b": {"separate": True}}}
         items = collect.apply_corrections([b, a], fixes)
         collect.apply_groups(items)
@@ -1327,33 +1281,12 @@ class FollowUpTests(unittest.TestCase):
                 "category": category, "swiss": True, "places": [], "ai_target": org, "source_name": "S",
                 "kind": "press", "lang": "de", "first_seen": published}
 
-    def test_advisory_naming_the_incident_organisation_joins_it(self):
-        # Seen 19.12.2026: a company warning its clients of phishing after its attack (names made up here).
-        attack = self.item("a", "Muster, dernière victime de la vague de cyberattaques", "2026-12-19T12:00:00Z", "Muster")
-        warn = self.item("b", "Muster alerte ses clients contre de possibles tentatives d'hameçonnage",
-                         "2026-12-19T12:30:00Z", "", category="advisory")
-        later = self.item("c", "Muster: nouvelle alerte de phishing", "2026-12-28T08:00:00Z", "", category="advisory")
-        other = self.item("d", "La Confédération met en garde contre le phishing", "2026-12-19T13:00:00Z", "",
-                          category="advisory")
-        roundup = self.item("e", "Muster, Galliker, Abacus: les faits de la semaine", "2026-12-19T14:00:00Z", "",
-                            category="other")
-        two = [self.item("f", "Cyberangriff trifft Galliker", "2026-12-19T09:00:00Z", "Galliker"),
-               self.item("g", "Galliker und Muster warnen vor Phishing", "2026-12-19T15:00:00Z", "", category="advisory")]
-        items = [attack, warn, later, other, roundup, *two]
-        collect.apply_follow_ups(items)
-        self.assertEqual(warn["cluster"], "a", "the organisation's name in the headline, the same day")
-        self.assertEqual(later["cluster"], "c", "9 days later: beyond the keyword window")
-        self.assertEqual(other["cluster"], "d", "no organisation named")
-        self.assertEqual(roundup["cluster"], "e", "a roundup bridges nothing")
-        self.assertEqual(two[1]["cluster"], "g", "two incidents named: joins neither")
-        self.assertEqual(attack["cluster"], "a")
-
     def test_follow_up_joins_the_incident_and_is_not_a_new_one(self):
         attack = self.item("a", "Cyberangriff trifft Abacus", "2026-12-10T08:00:00Z", "Abacus")
         later = self.item("b", "Abacus schliesst Untersuchung zum Cyberangriff", "2027-01-05T08:00:00Z", "Abacus Research")
         other = self.item("c", "Cyberangriff trifft Galliker", "2027-01-05T09:00:00Z", "Galliker")
         items = [later, other, attack]
-        collect.apply_follow_ups(items)
+        grouped(items)
         self.assertEqual(later["cluster"], "a", "same organisation, 26 days later: a follow-up")
         self.assertEqual(other["cluster"], "c")
         now = dt.datetime(2027, 1, 6, tzinfo=dt.timezone.utc)
@@ -1365,35 +1298,13 @@ class FollowUpTests(unittest.TestCase):
     def test_no_join_after_90_days_or_when_separated(self):
         old = self.item("a", "Cyberangriff trifft Abacus", "2026-09-01T08:00:00Z", "Abacus")
         new = self.item("b", "Erneut Cyberangriff auf Abacus", "2026-12-10T08:00:00Z", "Abacus")
-        collect.apply_follow_ups([new, old])
+        grouped([new, old])
         self.assertEqual(new["cluster"], "b", "100 days apart: another incident")
         a = self.item("c", "Cyberangriff trifft Galliker", "2026-12-01T08:00:00Z", "Galliker")
         b = self.item("d", "Galliker erneut angegriffen", "2026-12-20T08:00:00Z", "Galliker")
         fixed = collect.apply_corrections([b, a], {"items": {"https://e.ch/d": {"separate": True}}})
-        collect.apply_follow_ups(fixed)
+        grouped(fixed)
         self.assertEqual(b["cluster"], "d", "a correction keeps it apart")
-
-    def test_model_says_same_organisation_written_differently(self):
-        a = self.item("a", "Lausanne: une cyberattaque perturbe les tl", "2026-12-10T08:00:00Z", "tl")
-        b = self.item("b", "Les transports publics lausannois victimes", "2026-12-16T08:00:00Z",
-                      "Transports publics lausannois")
-        c = self.item("c", "Galliker gehackt", "2026-12-16T09:00:00Z", "Galliker")
-        collect.apply_follow_ups([b, c, a])
-        self.assertEqual(b["cluster"], "b", "the names alone do not match")
-        b["ai_same"] = "a"
-        c["ai_same"] = ""
-        collect.apply_follow_ups([b, c, a])
-        self.assertEqual(b["cluster"], "a")
-        self.assertEqual(c["cluster"], "c")
-
-    def test_model_ties_a_late_article_to_a_later_incident(self):
-        # Read late, the article is older than the incident the model tied it to: the two still join.
-        release = self.item("a", "Publica soumet sa gestion des données à une enquête", "2026-11-19T08:00:00Z", "Publica")
-        first = self.item("b", "Cyberangriff auf Pensionskasse des Bundes", "2026-10-08T08:00:00Z", "Pensionskasse des Bundes")
-        first["ai_same"] = "a"
-        collect.apply_follow_ups([release, first])
-        self.assertEqual(release["cluster"], first["cluster"], "one incident")
-        self.assertEqual(release["cluster"], "b", "it started on 8 October")
 
     def test_org_names(self):
         self.assertTrue(collect.same_org(collect.org_key("Abacus"), collect.org_key("Abacus-Systeme")))
@@ -1405,7 +1316,7 @@ class FollowUpTests(unittest.TestCase):
     def test_place_names_alone_never_join(self):
         a = self.item("a", "Cyberangriff auf die Stadt Zürich", "2026-12-01T08:00:00Z", "Stadt Zürich")
         b = self.item("b", "Zurich Versicherung meldet Datenleck", "2026-12-20T08:00:00Z", "Zurich")
-        collect.apply_follow_ups([b, a], collect.place_words({"places": [{"name": "Zurich", "words": ["zurich", "zuercher"]}]}))
+        grouped([b, a], collect.place_words({"places": [{"name": "Zurich", "words": ["zurich", "zuercher"]}]}))
         self.assertEqual(b["cluster"], "b")
 
 

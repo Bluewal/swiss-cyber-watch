@@ -36,7 +36,7 @@ from common import (  # noqa: F401  re-exported: collect.X keeps working for the
 from stories import (  # noqa: F401  re-exported: collect.X keeps working for the tests and tools
     ROUNDUP_RE, merge, assign_clusters, known_incidents, stories_by_cluster,
     apply_groups, FOLLOW_UP_DAYS, org_key, same_org, place_words,
-    apply_follow_ups, check_stories,
+    check_stories,
 )
 from places import (  # noqa: F401  re-exported: collect.X keeps working for the tests and tools
     place_patterns, places_in, commune_index, ai_places, in_title,
@@ -347,7 +347,6 @@ def apply_corrections(items: list[dict], corrections: dict) -> list[dict]:
             item["ai_place"] = fix["place"].strip()
             item["ai_seat"] = ""
         if fix.get("separate") is True:
-            item["ai_group"] = ""
             item["separate"] = True
         if isinstance(fix.get("same_as"), str) and fix["same_as"] != item["link"]:
             item["same_as"] = fix["same_as"]
@@ -430,7 +429,7 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     previous_meta = load_json(data_dir / "meta.json", {})
     if offline:
         now = parse_iso(previous_meta.get("generated") or iso(now or dt.datetime.now(UTC)))
-        def fetcher(url):  # never called for feeds; anything else keeps its last data
+        def fetcher(url, **_):  # never called for feeds; anything else keeps its last data
             raise FeedError("offline rebuild")
     # Whole seconds, as every time written (iso()): the figures and their check (check_periods, which reads
     # the written time) must cut the period at the same instant. On 18.12.2026 an incident begun exactly

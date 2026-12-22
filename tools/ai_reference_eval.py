@@ -6,9 +6,8 @@ article is Swiss ("no" and "unsure" both count as not Swiss, unless the line acc
 incidents, the organisation as written in the headline. A line may accept two answers: the true
 borderline cases. Every miss is listed, to check by eye: a miss can also be a mistake in the reference.
 
-Env: CF_ACCOUNT_ID, CF_AIG_TOKEN, MODELS (comma-separated), REPEATS (runs per model, default 1), HISTORY
-("true": with the history rule), VICTIM ("true": with the victim rule), OFFTOPIC ("true": the question with the offtopic
-answer), REPORT_MD, REPORT_JSON.
+Env: CF_ACCOUNT_ID, CF_AIG_TOKEN, MODELS (comma-separated), REPEATS (runs per model, default 1), REASONING, REPORT_MD,
+REPORT_JSON.
 """
 import json
 import os
@@ -37,8 +36,6 @@ def score(line: dict, answer: dict | None) -> list[str]:
     swiss = answer["swiss"] if answer["swiss"] in line["swiss"] else None
     if swiss is None and not ("no" in line["swiss"] and answer["swiss"] == "unsure"):
         wrong.append(f"swiss {answer['swiss']} (expected {' or '.join(line['swiss'])})")
-    if ai.RECAP and "recap" in line and answer.get("recap") is not line["recap"]:
-        wrong.append(f"recap {answer.get('recap')} (expected {line['recap']})")
     if line.get("org") and answer["category"] == "incident" and not same_name(answer["org"], line["org"]):
         wrong.append(f"org {answer['org'] or '—'} (expected {line['org']})")
     return wrong
@@ -47,18 +44,10 @@ def score(line: dict, answer: dict | None) -> list[str]:
 def main() -> int:
     from ai_unified_eval import run  # sets the manual test's call budget: only when a test runs
     lines = json.loads((ROOT / "tests" / "reference.json").read_text(encoding="utf-8"))["titles"]
-    # The question with the offtopic answer (ai.OFFTOPIC), to test it before it is turned on.
     ai.REASONING = os.environ.get("REASONING") or ai.REASONING
-    ai.RECAP = ai.RECAP or os.environ.get("RECAP") == "true"
-    ai.OFFTOPIC = ai.OFFTOPIC or os.environ.get("OFFTOPIC") == "true"
-    ai.VICTIM = ai.VICTIM or os.environ.get("VICTIM") == "true"
-    ai.SUPPLIER = ai.SUPPLIER or os.environ.get("SUPPLIER") == "true"
-    ai.SWISS_REPORTS = ai.SWISS_REPORTS or os.environ.get("SWISS_REPORTS") == "true"
-    ai.HISTORY = ai.HISTORY or os.environ.get("HISTORY") == "true"
     repeats = int(os.environ.get("REPEATS") or 1)
     models = [m.strip() for m in (os.environ.get("MODELS") or ",".join(ai.UNIFIED_MODELS)).split(",") if m.strip()]
-    md = [f"# Reference test: {len(lines)} headlines checked by hand"
-          f"{' (offtopic answer on)' if ai.OFFTOPIC else ''}{' (victim rule on)' if ai.VICTIM else ''}{' (history rule on)' if ai.HISTORY else ''}{' (supplier rule on)' if ai.SUPPLIER else ''}{' (Swiss reports rule on)' if ai.SWISS_REPORTS else ''}{' (recap answer on)' if ai.RECAP else ''} (reasoning {ai.REASONING})\n"]
+    md = [f"# Reference test: {len(lines)} headlines checked by hand (reasoning {ai.REASONING})\n"]
     results = {}
     scores = {}
     for model, r in [(m, r) for m in models for r in range(repeats)]:
