@@ -23,27 +23,6 @@
    ]
   },
   {
-   "id": "9ed8ed35ac72f411",
-   "start": "2026-12-20T17:26:33Z",
-   "org": "Bpost",
-   "place": "",
-   "canton": "",
-   "head_office": false,
-   "fixes": "",
-   "articles": [
-    {
-     "id": "9ed8ed35ac72f411",
-     "published": "2026-12-20T17:26:33Z",
-     "source": "watson-fr",
-     "source_name": "watson Romandie",
-     "lang": "fr",
-     "category": "incident",
-     "title": "Belgique: les services de la poste sont perturbés par une cyberattaque",
-     "link": "https://www.watson.ch/fr/international/cybercrime/692046780-belgique-les-services-de-la-poste-sont-perturbes-par-une-cyberattaque"
-    }
-   ]
-  },
-  {
    "id": "abee10c6c94d2bd8",
    "start": "2026-12-20T08:41:50Z",
    "org": "FMEP",
