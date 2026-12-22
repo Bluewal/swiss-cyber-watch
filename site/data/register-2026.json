@@ -23,6 +23,48 @@
    ]
   },
   {
+   "id": "387bbf34228c700c",
+   "start": "2026-12-21T14:49:51Z",
+   "org": "Bolttech",
+   "place": "Zurich",
+   "canton": "ZH",
+   "head_office": false,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "387bbf34228c700c",
+     "published": "2026-12-21T14:49:51Z",
+     "source": "watson-de",
+     "source_name": "watson",
+     "lang": "de",
+     "category": "incident",
+     "title": "Galaxus: Hacker erbeuten weniger Kundendaten als angenommen",
+     "link": "https://www.watson.ch/schweiz/digital/325164173-galaxus-hacker-erbeuten-weniger-kundendaten-als-angenommen"
+    }
+   ]
+  },
+  {
+   "id": "9ed8ed35ac72f411",
+   "start": "2026-12-20T17:26:33Z",
+   "org": "Bpost",
+   "place": "",
+   "canton": "",
+   "head_office": false,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "9ed8ed35ac72f411",
+     "published": "2026-12-20T17:26:33Z",
+     "source": "watson-fr",
+     "source_name": "watson Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Belgique: les services de la poste sont perturbés par une cyberattaque",
+     "link": "https://www.watson.ch/fr/international/cybercrime/692046780-belgique-les-services-de-la-poste-sont-perturbes-par-une-cyberattaque"
+    }
+   ]
+  },
+  {
    "id": "abee10c6c94d2bd8",
    "start": "2026-12-20T08:41:50Z",
    "org": "FMEP",
@@ -182,6 +224,16 @@
      "category": "incident",
      "title": "Rolex, dernière victime d’une vague de vol de données sans précédent qui ravage la Suisse",
      "link": "https://www.letemps.ch/cyber/cybersecurite/rolex-derniere-victime-d-une-vague-de-vol-de-donnees-sans-precedent-qui-ravage-la-suisse"
+    },
+    {
+     "id": "c7a350de5b45ff7b",
+     "published": "2026-12-21T09:31:17Z",
+     "source": "watson-fr",
+     "source_name": "watson Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Rolex à son tour victime d'une cyberattaque",
+     "link": "https://www.watson.ch/fr/suisse/securite/645422465-rolex-a-son-tour-victime-d-une-cyberattaque"
     },
     {
      "id": "5d04d48a14781286",
@@ -426,6 +478,16 @@
      "category": "incident",
      "title": "Cyberangriffe und Datenlecks – Hackerangriff bei Galaxus betrifft weniger Kundendaten",
      "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-hackerangriff-bei-galaxus-betrifft-weniger-kundendaten"
+    },
+    {
+     "id": "758644f23c9322e7",
+     "published": "2026-12-21T12:52:13Z",
+     "source": "watson-fr",
+     "source_name": "watson Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Le bilan de la cyberattaque contre Galaxus revu à la baisse",
+     "link": "https://www.watson.ch/fr/suisse/securite/335143735-le-bilan-de-la-cyberattaque-contre-galaxus-revu-a-la-baisse"
     },
     {
      "id": "2df4979bb1efaf83",
