@@ -258,9 +258,11 @@ function renderReports() {
   const rest = types.filter(vague).reduce((sum, t) => sum + t.percent, 0);
   // "DDoS" as written, "Credential Theft" in lower case.
   const name = (t) => (/^[A-Z][a-z]+( [A-Za-z][a-z]+)*$/.test(t.name) ? t.name.toLowerCase() : t.name);
-  const parts = types.filter((t) => !vague(t)).map((t) => `${name(t)} ${t.percent}\u00a0%`);
-  if (rest) parts.push(`other or unknown ${rest}\u00a0%`);
-  $("reports-types").replaceChildren(el("b", { text: `${total} in ${last.year}` }), parts.length ? `: ${parts.join(", ")}.` : ".");
+  const parts = types.filter((t) => !vague(t)).map((t) => [name(t), t.percent]);
+  if (rest) parts.push(["other or unknown", rest]);
+  // A type and its share never part at the end of a line; the shares stand out, so the line is scanned, not read.
+  $("reports-types").replaceChildren(el("b", { text: `${total} in ${last.year}` }),
+    ...parts.map(([label, share]) => el("span", {}, `${label} `, el("b", { text: `${share} %` }))));
 }
 
 function renderDaily(period) {
