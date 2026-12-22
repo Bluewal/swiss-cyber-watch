@@ -282,6 +282,9 @@ main { padding-bottom: 40px; }
 }
 /* Key figure words that depend on the width (see tile() in js/figures.js). */
 .kpi .k-narrow { display: none; }
+/* The end of a long label ("critical infra-structure") only where it fits on one line. */
+@media (min-width: 1001px) and (max-width: 1240px) { .kpi .k-end { display: none; } }
+@media (max-width: 380px) { .kpi .k-lbl { font-size: 11px; letter-spacing: 0; } }
 @media (max-width: 600px) { .kpi .k-wide { display: none; } .kpi .k-narrow { display: inline; } }
 /* A panel reached from a key figure or a place stops below the sticky top bar, not under it. */
 section.panel, .panel h2[id] { scroll-margin-top: 72px; }
