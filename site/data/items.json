@@ -21,9 +21,8 @@
   "ai_same": "1c9a7a418eeda7d9",
   "first_seen": "2026-12-22T18:18:08Z",
   "cluster": "1c9a7a418eeda7d9",
-  "places": [
-   "Lausanne"
-  ]
+  "places": [],
+  "recap": true
  },
  {
   "id": "6aca14b258dc1bc6",
@@ -47,10 +46,9 @@
   "ai_same": "1c9a7a418eeda7d9",
   "first_seen": "2026-12-22T17:47:50Z",
   "cluster": "265dfbdc29bdb643",
-  "places": [
-   "Lausanne"
-  ],
-  "corrected": true
+  "places": [],
+  "corrected": true,
+  "recap": true
  },
  {
   "id": "ea5d25225364cf22",
@@ -189,12 +187,9 @@
   "ai_same": "ebc6be3089ebd506",
   "first_seen": "2026-12-22T16:17:51Z",
   "cluster": "1c9a7a418eeda7d9",
-  "places": [
-   "Baden"
-  ],
+  "places": [],
   "ai2": "2026-12-22",
-  "recap": true,
-  "place_seat": true
+  "recap": true
  },
  {
   "id": "c0cfa9bc475920f8",
