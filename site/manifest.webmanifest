@@ -1,7 +1,7 @@
 {
   "name": "Swiss Cyber Watch",
   "short_name": "Cyber Watch CH",
-  "description": "Swiss cyber news, incidents and official publications in one dashboard.",
+  "description": "Swiss cyber incidents from the press: who was hit, where and when.",
   "lang": "en",
   "start_url": "/",
   "scope": "/",
