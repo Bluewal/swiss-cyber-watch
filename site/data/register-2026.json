@@ -39,7 +39,7 @@
    "place": "Lausanne",
    "canton": "VD",
    "head_office": true,
-   "fixes": "44d341cf",
+   "fixes": "7d2c6656",
    "articles": [
     {
      "id": "265dfbdc29bdb643",
@@ -80,6 +80,16 @@
      "category": "incident",
      "title": "La Vaudoise à son tour affectée par un vol de données",
      "link": "https://www.20min.ch/fr/story/assurances-la-vaudoise-a-son-tour-affectee-par-un-vol-de-donnees-103690225"
+    },
+    {
+     "id": "6aca14b258dc1bc6",
+     "published": "2026-12-22T17:21:49Z",
+     "source": "20min-fr",
+     "source_name": "20 minutes",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Au tour d'Ikea et de Vaudoise Assurances d'être piratés",
+     "link": "https://www.20min.ch/fr/story/cyberattaques-au-tour-d-ikea-et-de-vaudoise-assurances-d-etre-pirates-103690284"
     }
    ]
   },
@@ -161,16 +171,6 @@
      "category": "incident",
      "title": "IKEA data breach affects 723,000 Swiss customers",
      "link": "https://www.swissinfo.ch/eng/various/ikea-data-breach-affects-723000-customers-in-switzerland/92585198"
-    },
-    {
-     "id": "6aca14b258dc1bc6",
-     "published": "2026-12-22T17:21:49Z",
-     "source": "20min-fr",
-     "source_name": "20 minutes",
-     "lang": "fr",
-     "category": "incident",
-     "title": "Au tour d'Ikea et de Vaudoise Assurances d'être piratés",
-     "link": "https://www.20min.ch/fr/story/cyberattaques-au-tour-d-ikea-et-de-vaudoise-assurances-d-etre-pirates-103690284"
     }
    ]
   },

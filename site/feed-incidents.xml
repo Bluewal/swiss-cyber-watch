@@ -8,13 +8,13 @@
   <updated>2026-12-22T17:21:49Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:1c9a7a418eeda7d9</id>
+    <id>tag:watch.lucienpannatier.ch,2026:265dfbdc29bdb643</id>
     <title>Au tour d'Ikea et de Vaudoise Assurances d'être piratés</title>
     <link rel="alternate" href="https://www.20min.ch/fr/story/cyberattaques-au-tour-d-ikea-et-de-vaudoise-assurances-d-etre-pirates-103690284"/>
-    <published>2026-12-22T14:19:07Z</published>
+    <published>2026-12-22T14:26:36Z</published>
     <updated>2026-12-22T17:21:49Z</updated>
     <category term="incident"/>
-    <summary>Incident · 20 minutes, Swissinfo, LFM, watson, Blick Romandie, tio.ch, SRF News, Blick · 8 articles</summary>
+    <summary>Incident · 20 minutes, Blick Romandie, watson, watson Romandie · 5 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:abee10c6c94d2bd8</id>
@@ -26,6 +26,15 @@
     <summary>Incident · Le Nouvelliste, 20 Minuten, 20 minutes, The Local Switzerland, Swissinfo, SRF News, Blick Romandie, tio.ch, LFM · 10 articles</summary>
   </entry>
   <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:1c9a7a418eeda7d9</id>
+    <title>La liste des entreprises piratées s'allonge</title>
+    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/la-liste-des-entreprises-piratees-sallonge/"/>
+    <published>2026-12-22T14:19:07Z</published>
+    <updated>2026-12-22T16:14:04Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swissinfo, LFM, watson, Blick Romandie, tio.ch, SRF News, Blick · 7 articles</summary>
+  </entry>
+  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:d3eb4943a33d1522</id>
     <title>Interhome subit une cyberattaque et perd des données clients</title>
     <link rel="alternate" href="https://www.blick.ch/fr/suisse/suisse-interhome-subit-une-cyberattaque-et-perd-des-donnees-clients/wdlyf64"/>
@@ -33,15 +42,6 @@
     <updated>2026-12-22T15:15:27Z</updated>
     <category term="incident"/>
     <summary>Incident · Blick Romandie, watson Romandie · 2 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:265dfbdc29bdb643</id>
-    <title>La Vaudoise à son tour affectée par un vol de données</title>
-    <link rel="alternate" href="https://www.20min.ch/fr/story/assurances-la-vaudoise-a-son-tour-affectee-par-un-vol-de-donnees-103690225"/>
-    <published>2026-12-22T14:26:36Z</published>
-    <updated>2026-12-22T15:12:30Z</updated>
-    <category term="incident"/>
-    <summary>Incident · 20 minutes, Blick Romandie, watson, watson Romandie · 4 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:087cb2720537d3c7</id>

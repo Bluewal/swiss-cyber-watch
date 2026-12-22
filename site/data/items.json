@@ -17,13 +17,14 @@
   "ai_rev": "2026-12-18",
   "ai_swiss": "yes",
   "ai_place": "",
-  "ai_target": "Ikea",
+  "ai_target": "Vaudoise Assurances",
   "ai_same": "1c9a7a418eeda7d9",
   "first_seen": "2026-12-22T17:47:50Z",
-  "cluster": "1c9a7a418eeda7d9",
+  "cluster": "265dfbdc29bdb643",
   "places": [
    "Lausanne"
-  ]
+  ],
+  "corrected": true
  },
  {
   "id": "ea5d25225364cf22",
@@ -163,7 +164,8 @@
    "Baden"
   ],
   "ai2": "2026-12-22",
-  "place_seat": true
+  "place_seat": true,
+  "recap": true
  },
  {
   "id": "c0cfa9bc475920f8",
