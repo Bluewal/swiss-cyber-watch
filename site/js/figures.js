@@ -103,8 +103,8 @@ function renderBrief() {
     spark.classList.toggle("moved", spark.dataset.sig !== undefined && spark.dataset.sig !== sig);
     spark.dataset.sig = sig;
     spark.replaceChildren(bars);
-    // sub: a string, or [words shown on narrow screens only, words, words shown on wide screens only (first)].
-    if (Array.isArray(sub)) t.querySelector(".k-meta").replaceChildren(el("span", { class: "k-narrow", text: sub[0] }), el("span", { class: "k-wide", text: sub[2] || "" }), sub[1]);
+    // sub: a string, or [words shown on narrow screens only, words].
+    if (Array.isArray(sub)) t.querySelector(".k-meta").replaceChildren(el("span", { class: "k-narrow", text: sub[0] }), sub[1]);
     else t.querySelector(".k-meta").textContent = sub;
     return t;
   };
@@ -121,6 +121,16 @@ function renderBrief() {
   ];
   const rwData = STATS.ransomware || {};
   tiles[0].classList.toggle("nil", !F.incidents);
+  // Mandatory reports to the OFCS: the last whole month, whatever the period (published by month only), and the 13
+  // months of the panel. In grey: not the press reports of the first tile. The tiles follow the panels, from the best
+  // established to the least: the press, the authorities, the claims of criminals, the automated traffic.
+  const reports = latestReports();
+  if (reports) {
+    const months = reportMonths();
+    tiles.push(tile("k-ofcs", "dim", "OFCS reports", reports.n,
+      dayBars(months.map((m) => m.n), C.dim, months.map((m) => (m.key === reports.key ? "var(--fg-strong)" : C.dim))),
+      "attacks on critical infrastructure", "h-reports", null, reportMonth(reports.key, "short")));
+  }
   if (claims != null) {
     const rw = rwData.daily90 || {};
     // The most active group, where the collector gives it for the period (30 and 90 days): a group, never a victim.
@@ -157,16 +167,6 @@ function renderBrief() {
     const num = t.querySelector(".num .v");
     num.dataset.v = ""; num.textContent = rank ? ordinal(rank) : "100+";
     tiles.push(t);
-  }
-  // Mandatory reports to the OFCS: the last whole month, whatever the period (published by month only), and the 13
-  // months of the panel. In grey: not the press reports of the first tile.
-  const reports = latestReports();
-  if (reports) {
-    const months = reportMonths();
-    tiles.push(tile("k-ofcs", "dim", ["mandatory ", "reports"], reports.n,
-      dayBars(months.map((m) => m.n), C.dim, months.map((m) => (m.key === reports.key ? "var(--fg-strong)" : C.dim))),
-      ["mandatory · ", reports.before == null ? "critical infrastructure" : `${reports.before} a year earlier`, "to the OFCS · "],
-      "h-reports", null, reportMonth(reports.key, "short")));
   }
   $("brief").replaceChildren(...tiles);
 }
