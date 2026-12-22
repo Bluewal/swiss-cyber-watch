@@ -85,9 +85,9 @@ function renderBrief() {
     let t = $(id);
     if (!t) {
       t = el("a", { id, class: `kpi ${cls}`, href: "#" },
-        // label: a string, or [optional words, words]: the optional ones are left out on narrow screens.
+        // label: a string, or [optional start, words, optional end]: the optional parts are left out on narrow screens.
         el("div", { class: "k-top" }, Array.isArray(label)
-          ? el("span", { class: "k-lbl" }, el("span", { class: "k-wide", text: label[0] }), label[1])
+          ? el("span", { class: "k-lbl" }, el("span", { class: "k-wide", text: label[0] }), label[1], el("span", { class: "k-wide k-end", text: label[2] || "" }))
           : el("span", { class: "k-lbl", text: label }), el("span", { class: "k-win" })),
         el("b", { class: "num" }, el("span", { class: "v" })), el("div", { class: "spark" }), el("div", { class: "k-meta" }));
       t.addEventListener("click", (e) => { e.preventDefault(); goTo(go, source); });
@@ -127,9 +127,9 @@ function renderBrief() {
   const reports = latestReports();
   if (reports) {
     const months = reportMonths();
-    tiles.push(tile("k-ofcs", "dim", "OFCS reports", reports.n,
+    tiles.push(tile("k-ofcs", "dim", ["", "critical infra", "structure"], reports.n,
       dayBars(months.map((m) => m.n), C.dim, months.map((m) => (m.key === reports.key ? "var(--fg-strong)" : C.dim))),
-      "attacks on critical infrastructure", "h-reports", null, reportMonth(reports.key, "short")));
+      "attacks reported by law", "h-reports", null, reportMonth(reports.key, "short")));
   }
   if (claims != null) {
     const rw = rwData.daily90 || {};
