@@ -7,7 +7,7 @@
    "org": "Interhome",
    "place": "Zurich",
    "canton": "ZH",
-   "head_office": false,
+   "head_office": true,
    "fixes": "",
    "articles": [
     {
@@ -141,6 +141,16 @@
      "category": "incident",
      "title": "Datenleck betrifft 723'000 Ikea-Kunden in der Schweiz +++ Datendiebstahl bei Vaudoise",
      "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-datenleck-betrifft-723-000-ikea-kunden"
+    },
+    {
+     "id": "fd2ffedaaa95f681",
+     "published": "2026-12-22T15:52:27Z",
+     "source": "lfm",
+     "source_name": "LFM",
+     "lang": "fr",
+     "category": "incident",
+     "title": "La liste des entreprises piratées s'allonge",
+     "link": "https://www.lfm.ch/actualite/suisse/la-liste-des-entreprises-piratees-sallonge/"
     }
    ]
   },
