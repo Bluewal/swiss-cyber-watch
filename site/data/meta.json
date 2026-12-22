@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T06:33:29Z",
+ "generated": "2026-12-22T06:47:48Z",
  "sources": [
   {
    "id": "admin-ch",
@@ -12,7 +12,7 @@
    "entries": 499,
    "kept": 12,
    "error": null,
-   "checked": "2026-12-22T06:33:29Z"
+   "checked": "2026-12-22T06:47:48Z"
   },
   {
    "id": "ofcs",
@@ -39,7 +39,7 @@
    "kept": 4,
    "error": null,
    "newest": "2026-12-22T06:25:07Z",
-   "checked": "2026-12-22T06:33:29Z"
+   "checked": "2026-12-22T06:47:48Z"
   },
   {
    "id": "blick-fr",
@@ -53,7 +53,7 @@
    "kept": 1,
    "error": null,
    "newest": "2026-12-22T05:31:20Z",
-   "checked": "2026-12-22T06:33:29Z"
+   "checked": "2026-12-22T06:47:48Z"
   },
   {
    "id": "ictjournal-articles",
@@ -93,7 +93,7 @@
    "kept": 0,
    "error": null,
    "newest": "2026-12-21T21:46:00Z",
-   "checked": "2026-12-22T06:33:29Z"
+   "checked": "2026-12-22T06:47:48Z"
   },
   {
    "id": "letemps-cyber",
@@ -106,7 +106,7 @@
    "entries": 21,
    "kept": 6,
    "error": null,
-   "checked": "2026-12-22T06:33:29Z"
+   "checked": "2026-12-22T06:47:48Z"
   },
   {
    "id": "lfm",
@@ -120,7 +120,7 @@
    "kept": 8,
    "error": null,
    "newest": "2026-12-21T21:47:37Z",
-   "checked": "2026-12-22T06:33:29Z"
+   "checked": "2026-12-22T06:47:48Z"
   },
   {
    "id": "rts-tech",
@@ -133,7 +133,7 @@
    "entries": 75,
    "kept": 8,
    "error": null,
-   "checked": "2026-12-22T06:33:29Z"
+   "checked": "2026-12-22T06:47:48Z"
   },
   {
    "id": "watson-fr",
@@ -147,7 +147,7 @@
    "kept": 7,
    "error": null,
    "newest": "2026-12-22T05:52:36Z",
-   "checked": "2026-12-22T06:33:29Z"
+   "checked": "2026-12-22T06:47:48Z"
   },
   {
    "id": "20min-de",
@@ -160,8 +160,8 @@
    "entries": 278,
    "kept": 21,
    "error": null,
-   "newest": "2026-12-22T03:58:28Z",
-   "checked": "2026-12-22T06:33:29Z"
+   "newest": "2026-12-22T06:42:59Z",
+   "checked": "2026-12-22T06:47:48Z"
   },
   {
    "id": "watson-de",
@@ -175,7 +175,7 @@
    "kept": 3,
    "error": null,
    "newest": "2026-12-22T06:12:06Z",
-   "checked": "2026-12-22T06:33:29Z"
+   "checked": "2026-12-22T06:47:48Z"
   },
   {
    "id": "blick-de",
@@ -189,7 +189,7 @@
    "kept": 0,
    "error": null,
    "newest": "2026-12-22T06:22:36Z",
-   "checked": "2026-12-22T06:33:29Z"
+   "checked": "2026-12-22T06:47:48Z"
   },
   {
    "id": "inside-it",
@@ -202,7 +202,7 @@
    "entries": 20,
    "kept": 3,
    "error": null,
-   "checked": "2026-12-22T06:33:29Z"
+   "checked": "2026-12-22T06:47:48Z"
   },
   {
    "id": "netzwoche",
@@ -228,7 +228,7 @@
    "entries": 100,
    "kept": 7,
    "error": null,
-   "checked": "2026-12-22T06:33:29Z"
+   "checked": "2026-12-22T06:47:48Z"
   },
   {
    "id": "srf",
@@ -238,11 +238,11 @@
    "verified": true,
    "ok": true,
    "url": "https://www.srf.ch/news/bnf/rss/1646",
-   "entries": 86,
+   "entries": 85,
    "kept": 0,
    "error": null,
-   "newest": "2026-12-22T06:17:04Z",
-   "checked": "2026-12-22T06:33:29Z"
+   "newest": "2026-12-22T06:40:27Z",
+   "checked": "2026-12-22T06:47:48Z"
   },
   {
    "id": "itmagazine",
@@ -282,7 +282,7 @@
    "kept": 1,
    "error": null,
    "newest": "2026-12-22T06:24:16Z",
-   "checked": "2026-12-22T06:33:29Z"
+   "checked": "2026-12-22T06:47:48Z"
   },
   {
    "id": "swissinfo",
@@ -295,8 +295,8 @@
    "entries": 20,
    "kept": 1,
    "error": null,
-   "newest": "2026-12-22T04:31:30Z",
-   "checked": "2026-12-22T06:33:29Z"
+   "newest": "2026-12-22T05:35:41Z",
+   "checked": "2026-12-22T06:47:48Z"
   },
   {
    "id": "thelocal",
@@ -340,18 +340,18 @@
   "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
   "ok": true,
   "error": null,
-  "labelled": 10,
+  "labelled": 0,
   "fallback": false,
   "triage": {
-   "waiting": 19,
-   "read": 160,
-   "picked": 2,
+   "waiting": 0,
+   "read": 22,
+   "picked": 0,
    "kept": 0,
    "error": null
   },
   "second": {
-   "asked": 1,
-   "org": 1,
+   "asked": 0,
+   "org": 0,
    "place": 0,
    "same": 0,
    "error": null
@@ -359,7 +359,7 @@
   "gateway": {
    "ok": true,
    "error": null,
-   "checked": "2026-12-22T06:33:29Z"
+   "checked": "2026-12-22T06:47:48Z"
   }
  }
 }
