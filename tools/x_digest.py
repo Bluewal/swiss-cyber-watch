@@ -16,11 +16,11 @@ left out, from the least important, never cut in the middle.
 
 Posting: X API v2 (POST /2/tweets) with OAuth 2.0 user context (X retires OAuth 1.0a: apps created since
 1 December 2026 have OAuth 2.0 only). An access token lasts two hours and each refresh gives a new refresh
-token, so the current refresh token is kept in Workers KV (key "x/refresh-token", which the Pages Function
-never serves: it serves data/*.json and the feeds only). The first one comes from --authorize and is given
+token, so the current refresh token is kept in Workers KV, in a namespace of its own (PRIVATE) that the site has no
+access to. The first one comes from --authorize and is given
 once as the secret X_REFRESH_TOKEN; after the first run the KV copy is used.
 Environment: X_CLIENT_ID, X_CLIENT_SECRET, X_REFRESH_TOKEN (first run), CLOUDFLARE_API_TOKEN (Workers KV
-Storage > Edit), CLOUDFLARE_ACCOUNT_ID, KV_NAMESPACE_ID. Standard library only.
+Storage > Edit), CLOUDFLARE_ACCOUNT_ID. Standard library only.
 """
 from __future__ import annotations
 
@@ -51,7 +51,8 @@ AUTHORIZE_URL = "https://x.com/i/oauth2/authorize"
 SCOPES = "tweet.read tweet.write users.read offline.access"  # tweet.write needs the two read scopes
 REDIRECT_URI = "https://swisscyberwat.ch/"  # must be listed in the app's callback URLs
 KV_KEY = "x/refresh-token"
-KV_API = "https://api.cloudflare.com/client/v4/accounts/{account}/storage/kv/namespaces/{namespace}/values/"
+KV_API = "https://api.cloudflare.com/client/v4/accounts/{account}/storage/kv/namespaces"
+PRIVATE = "swiss-cyber-watch-private"  # the namespace of the refresh token
 USER_AGENT = "swiss-cyber-watch/1.0 (+https://swisscyberwat.ch; daily digest)"
 
 # The post's own emoji, each counted 2 by X (an emoji counts 2 with its modifiers).
@@ -224,51 +225,75 @@ def token_request(fields: dict[str, str]) -> dict:
                          " (refresh token used or revoked? run --authorize again)")
 
 
-def kv_url() -> str | None:
-    env = {k: os.environ.get(k, "").strip() for k in ("CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID", "KV_NAMESPACE_ID")}
-    if not all(env.values()):
-        return None
-    return KV_API.format(account=env["CLOUDFLARE_ACCOUNT_ID"], namespace=env["KV_NAMESPACE_ID"]) + urllib.parse.quote(KV_KEY, safe="")
-
-
 def kv_auth() -> dict:
     return {"Authorization": f"Bearer {os.environ['CLOUDFLARE_API_TOKEN'].strip()}"}
 
 
-def stored_refresh_token() -> str:
-    url = kv_url()
-    if url:
-        try:
-            value = http(url, headers=kv_auth()).decode().strip()
-            if value:
-                return value
-        except urllib.error.HTTPError as e:
-            if e.code != 404:
-                raise SystemExit(f"KV read failed: HTTP {e.code}")
-    value = os.environ.get("X_REFRESH_TOKEN", "").strip()
-    if not value:
-        raise SystemExit("no refresh token: run --authorize, then set the secret X_REFRESH_TOKEN")
-    return value
+def kv(method: str, path: str, data: bytes | None = None, kind: str = "application/json") -> bytes | None:
+    """One call to Workers KV (path: after .../namespaces). None when the key does not exist."""
+    url = KV_API.format(account=os.environ["CLOUDFLARE_ACCOUNT_ID"].strip()) + path
+    try:
+        return http(url, data, {**kv_auth(), **({"Content-Type": kind} if data else {})}, method=method)
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None
+        raise SystemExit(f"KV {method} failed: HTTP {e.code}")
 
 
-def store_refresh_token(value: str) -> None:
-    url = kv_url()
-    if not url:
-        raise SystemExit("cannot keep the new refresh token: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, KV_NAMESPACE_ID needed")
+def key_path(namespace: str) -> str:
+    return f"/{namespace}/values/{urllib.parse.quote(KV_KEY, safe='')}"
+
+
+def private_namespace() -> str:
+    """The id of the namespace that holds the refresh token and nothing else, made on the first run. The site has no
+    binding to it: no mistake in the Pages Function can serve it (security review of 22.12.2026; the token was beside
+    the public data until then)."""
+    found = json.loads(kv("GET", "?per_page=100") or b"{}").get("result") or []
+    for ns in found:
+        if ns["title"] == PRIVATE:
+            return ns["id"]
+    return json.loads(kv("POST", "", json.dumps({"title": PRIVATE}).encode()) or b"{}")["result"]["id"]
+
+
+def keep(path: str, value: str) -> None:
+    """Writes the token and reads it back."""
     for attempt in range(3):
         try:
-            http(url, value.encode(), {**kv_auth(), "Content-Type": "text/plain"}, method="PUT")
-            return
-        except urllib.error.URLError as e:
+            kv("PUT", path, value.encode(), "text/plain")
+            if (kv("GET", path) or b"").decode().strip() == value:
+                return
+            last = "read back differently"
+        except (SystemExit, urllib.error.URLError) as e:
             last = e
-    raise SystemExit(f"KV write failed ({last}): the next run will need --authorize again")
+    raise SystemExit(f"KV write failed ({last})")
+
+
+def stored_refresh_token() -> tuple[str, str]:
+    """(the refresh token, where it is kept). Moves it out of the public data's namespace if it is still there."""
+    if not all(os.environ.get(k, "").strip() for k in ("CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID")):
+        raise SystemExit("cannot keep the refresh token: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID needed")
+    path = key_path(private_namespace())
+    value = (kv("GET", path) or b"").decode().strip()
+    public = os.environ.get("KV_NAMESPACE_ID", "").strip()
+    old = (kv("GET", key_path(public)) or b"").decode().strip() if public else ""
+    if old:
+        if not value:
+            keep(path, old)
+            value = old
+        kv("DELETE", key_path(public))
+        print("refresh token: moved to its private namespace")
+    value = value or os.environ.get("X_REFRESH_TOKEN", "").strip()
+    if not value:
+        raise SystemExit("no refresh token: run --authorize, then set the secret X_REFRESH_TOKEN")
+    return value, path
 
 
 def access_token() -> str:
     """A fresh access token. The refresh token is single-use: the new one is stored before anything else."""
-    tokens = token_request({"grant_type": "refresh_token", "refresh_token": stored_refresh_token()})
+    value, path = stored_refresh_token()
+    tokens = token_request({"grant_type": "refresh_token", "refresh_token": value})
     if tokens.get("refresh_token"):
-        store_refresh_token(tokens["refresh_token"])
+        keep(path, tokens["refresh_token"])
     return tokens["access_token"]
 
 
@@ -307,6 +332,7 @@ def authorize() -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--post", action="store_true", help="post it on X (default: print only)")
+    ap.add_argument("--check-key", action="store_true", help="check that the refresh token is in its place, without using it")
     ap.add_argument("--day", help="first day, YYYY-MM-DD (default: yesterday)")
     ap.add_argument("--to", help="last day, YYYY-MM-DD (default: --day)")
     ap.add_argument("--authorize", action="store_true", help="get the first refresh token (once, interactive)")
@@ -328,6 +354,9 @@ def main() -> None:
     if summary:
         with open(summary, "a", encoding="utf-8") as f:
             f.write(f"### Digest {'posted' if args.post else '(dry run, not posted)'}\n\n```\n{text}\n```\n\n{x_length(text)}/{LIMIT} characters\n")
+    if args.check_key:  # no call to X: the token is not used
+        stored_refresh_token()
+        print("refresh token: found in its private namespace")
     if args.post:
         pid = post(text)
         print(f"posted: https://x.com/SwissCyberWatch/status/{pid}")
