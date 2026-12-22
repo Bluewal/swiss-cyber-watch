@@ -1,5 +1,25 @@
 [
  {
+  "id": "0d9d2b1eff1e5c11",
+  "title": "So schützt du dein Geld vor fiesen Cyberattacken",
+  "link": "https://www.blick.ch/wirtschaft/cyberattacken-in-der-schweiz-so-sicher-sind-bankkonto-und-geld/5wh13hk",
+  "source": "blick-de",
+  "source_name": "Blick",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-22T09:54:46Z",
+  "category": "other",
+  "swiss": false,
+  "ai_category": "other",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "unsure",
+  "ai_place": "",
+  "first_seen": "2026-12-22T10:17:54Z",
+  "places": [],
+  "cluster": "90cbc76e283f33e8"
+ },
+ {
   "id": "5abbadc9315fadc7",
   "title": "L’Australie attribue la vague de cyberattaques à des criminels",
   "link": "https://www.20min.ch/fr/story/menace-informatique-l-australie-attribue-la-vague-de-cyberattaques-a-des-criminels-103689913",
