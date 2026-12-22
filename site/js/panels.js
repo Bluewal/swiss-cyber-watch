@@ -541,11 +541,23 @@ function renderAlert() {
   $("p-alert-text").textContent = `${shortDate(latest.published.slice(0, 10))} · ${latest.title}`;
 }
 
+// Every block says its period, at the same place: in blue the period picked above, in grey its own (the OFCS publishes
+// by month; a week of claims says little). 90 days are offered once the collection has 60: before, the same as 30.
+function renderPeriods() {
+  const start = coverageStart(), long = start !== null && Date.now() - start >= 60 * 86400e3;
+  document.querySelectorAll(".periods button").forEach((b) => {
+    const days = Number(b.dataset.days);
+    b.classList.toggle("active", days === state.days);
+    b.hidden = days === 90 && !long && state.days !== 90;
+  });
+  document.querySelectorAll(".per.on").forEach((e) => { e.textContent = `${state.days}d`; });
+}
+
 function render() {
   if (RENDERED) settle();
   renderAlert();
   const period = inPeriod(ITEMS);
-  document.querySelectorAll(".periods button").forEach((b) => b.classList.toggle("active", Number(b.dataset.days) === state.days));
+  renderPeriods();
   const partial = partialPeriod();
   const note = $("coverage-note");
   if (partial) {
