@@ -23,16 +23,7 @@
     <published>2026-12-17T18:59:43Z</published>
     <updated>2026-12-21T14:57:02Z</updated>
     <category term="incident"/>
-    <summary>Incident · SRF News, watson Romandie, LFM, RTS, Le Nouvelliste, Blick Romandie, Swisscybersecurity.net, Inside IT, Netzwoche, Swiss IT Magazine, 20 minutes, Blick · 17 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:387bbf34228c700c</id>
-    <title>Galaxus: Hacker erbeuten weniger Kundendaten als angenommen</title>
-    <link rel="alternate" href="https://www.watson.ch/schweiz/digital/325164173-galaxus-hacker-erbeuten-weniger-kundendaten-als-angenommen"/>
-    <published>2026-12-21T14:49:51Z</published>
-    <updated>2026-12-21T14:49:51Z</updated>
-    <category term="incident"/>
-    <summary>Incident · watson</summary>
+    <summary>Incident · SRF News, watson, watson Romandie, LFM, RTS, Le Nouvelliste, Blick Romandie, Swisscybersecurity.net, Inside IT, Netzwoche, Swiss IT Magazine, 20 minutes, Blick · 18 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:00974dcc418df7a5</id>
@@ -105,15 +96,6 @@
     <updated>2026-12-20T17:54:21Z</updated>
     <category term="incident"/>
     <summary>Incident · 20 Minuten, 20 minutes, The Local Switzerland, Swissinfo, SRF News, Blick Romandie, tio.ch, LFM · 9 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:9ed8ed35ac72f411</id>
-    <title>Belgique: les services de la poste sont perturbés par une cyberattaque</title>
-    <link rel="alternate" href="https://www.watson.ch/fr/international/cybercrime/692046780-belgique-les-services-de-la-poste-sont-perturbes-par-une-cyberattaque"/>
-    <published>2026-12-20T17:26:33Z</published>
-    <updated>2026-12-20T17:26:33Z</updated>
-    <category term="incident"/>
-    <summary>Incident · watson Romandie</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:90cbc76e283f33e8</id>
@@ -456,5 +438,23 @@
     <updated>2026-12-16T10:22:52Z</updated>
     <category term="incident"/>
     <summary>Incident · Inside IT, 20 Minuten · 2 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:7d713a1e9bf58e6b</id>
+    <title>La Suisse lance une alerte rouge face à la multiplication des cyberattaques menées avec l’IA contre ses infrastructures critiques</title>
+    <link rel="alternate" href="https://www.letemps.ch/cyber/cybersecurite/la-suisse-lance-une-alerte-rouge-face-a-la-multiplication-des-cyberattaques-menees-avec-l-ia-contre-ses-infrastructures-critiques"/>
+    <published>2026-12-16T10:17:08Z</published>
+    <updated>2026-12-16T10:17:08Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · Le Temps (Cyber)</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:f272edee63a2b053</id>
+    <title>Les cybermenaces bouleversées par les agents IA: l’OFCS enjoint aux entreprises d’agir vite</title>
+    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/e49tO-t4z6Nk"/>
+    <published>2026-12-16T00:00:00Z</published>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · Swiss Federal Administration</summary>
   </entry>
 </feed>
