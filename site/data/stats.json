@@ -688,9 +688,9 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-22T19:48:37Z",
+  "generated": "2026-12-22T20:17:52Z",
   "7": {
-   "stories": 56,
+   "stories": 55,
    "incidents": 21,
    "incident_started": {
     "1c9a7a418eeda7d9": "2026-12-22T14:19:07Z",
@@ -714,8 +714,7 @@
     "20a8bc8a94faab04": "2026-12-16T11:02:52Z",
     "6f7d0aa246f68747": "2026-12-16T10:49:39Z",
     "68d27dc18d18d51e": "2026-12-16T10:47:54Z",
-    "1c194a70cdcf98fe": "2026-12-16T05:48:21Z",
-    "eef7ac5e27b895bf": "2026-12-07T19:21:33Z"
+    "1c194a70cdcf98fe": "2026-12-16T05:48:21Z"
    },
    "official": 3,
    "incident_stories": [
@@ -740,8 +739,7 @@
     "20a8bc8a94faab04",
     "6f7d0aa246f68747",
     "68d27dc18d18d51e",
-    "1c194a70cdcf98fe",
-    "eef7ac5e27b895bf"
+    "1c194a70cdcf98fe"
    ],
    "places": [
     {
@@ -855,14 +853,6 @@
      "last": "4a8e103dd780ac92",
      "newest": "2026-12-16T12:40:08Z",
      "started": "2026-12-09T17:45:11Z"
-    },
-    {
-     "name": "Vevey",
-     "stories": 1,
-     "incidents": 1,
-     "last": "eef7ac5e27b895bf",
-     "newest": "2026-12-15T19:57:00Z",
-     "started": "2026-12-07T19:21:33Z"
     }
    ]
   },
