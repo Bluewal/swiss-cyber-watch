@@ -175,17 +175,15 @@ function renderIncidents(period) {
     LOG_COUNT = F.incidents;
     box.append(el("p", { class: "inc-follow" }, F.incidents ? n : null, parts.join(" · ")));
   }
-  // Since the previous visit: new incidents and known ones with new articles, said once in the band at the
-  // top (index.html, #p-visit); it leads to this log.
-  if (VISIT.prev !== null && !state.place) {
-    const sts = all.map(storyStatus).filter(Boolean);
+  // Not looked at yet (core.js, VISIT.since): new incidents and known ones with new articles, said once in the
+  // band at the top (index.html, #p-visit); it leads to this log.
+  if (VISIT.since !== null && !state.place) {
+    const sts = all.map((c) => storyStatus(c, VISIT.since)).filter(Boolean);
     const nNew = sts.filter((x) => x.kind === "new").length, nUpd = sts.length - nNew;
     const s = (n) => (n > 1 ? "s" : "");
     const what = nNew && nUpd ? `${nNew} new · ${nUpd} updated`
       : nNew ? `${nNew} new incident${s(nNew)}` : `${nUpd} incident${s(nUpd)} updated`;
-    // "since your visit at 10:23", shortened on a phone to "since 10:23" (style.css, .v-long).
-    const when = visitLabel(VISIT.prev), prep = /^\d/.test(when) ? (when.includes(":") ? "at " : "on ") : "";
-    $("p-visit-text").replaceChildren(`${what} since `, el("span", { class: "v-long", text: `your visit ${prep}` }), when);
+    $("p-visit-text").textContent = `${what} since your last look`;
     $("p-visit").hidden = !sts.length;
   }
   if (state.place) {

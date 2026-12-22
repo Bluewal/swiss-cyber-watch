@@ -172,6 +172,7 @@ main { padding-bottom: 40px; }
 .pill.ofcs .d { background: var(--warn); }
 .pill.ofcs .lbl::after { content: " ·"; }
 .pill.visit:hover, .pill.visit:focus-visible { border-color: var(--blue); }
+.pill.visit.read { opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s .4s; }
 .pill.ofcs:hover, .pill.ofcs:focus-visible { border-color: var(--warn); }
 .pill:focus-visible, .id-st .src:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 /* No pill to show (nothing new since the last visit, no recent OFCS alert): the status line alone, centred
@@ -211,7 +212,6 @@ main { padding-bottom: 40px; }
   .tagline { display: none; }
   .id-st { gap: 4px 14px; font-size: 12px; }
   .id-st .now .next, .id-st .now .live { display: none; }
-  .pill .v-long { display: none; }
   .pill { padding-inline: 10px; gap: 7px; }
 }
 /* The run gauge (js/top.js, runGauge): a hairline under "updated … · next in …", filling from the last

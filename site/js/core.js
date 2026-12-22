@@ -56,10 +56,13 @@ function slidePicks() {
    nothing else; it is never sent anywhere. A visit ends after 30 minutes away, so a reload keeps the marks;
    it also ends an hour after it began, so a page kept open and used all day does not keep marking what came
    since the morning (21.12.2026: "since your visit at 14:01" still shown at 16:51, after many reloads).
+   The band at the top asks another question, what the reader has not looked at yet: `seen`, the time of the data
+   shown when the incident log was last on screen for a few seconds. Looked at once, it is not announced again
+   (22.12.2026: "4 incidents updated" stayed for the whole visit, after a click and after a reload).
    The about page has a button that turns it off and forgets the record. */
 const VISIT_KEY = "scw-visit", VISIT_OFF_KEY = "scw-new-off", VISIT_GAP_MS = 30 * 60e3, VISIT_MAX_MS = 60 * 60e3;
 const VISIT = (() => {
-  const out = { prev: null, off: false, touched: 0, start: 0, started: false };
+  const out = { prev: null, off: false, touched: 0, start: 0, started: false, seen: null, since: null };
   try {
     out.off = localStorage.getItem(VISIT_OFF_KEY) === "1";
     if (out.off) { localStorage.removeItem(VISIT_KEY); return out; }
@@ -71,7 +74,9 @@ const VISIT = (() => {
     out.started = !!(rec && rec.last && (now - rec.last > VISIT_GAP_MS || !rec.start || now - rec.start > VISIT_MAX_MS));
     if (rec && rec.last) out.prev = out.started ? rec.last : rec.prev || null;
     out.start = out.started || !rec || !rec.start ? now : rec.start;
-    localStorage.setItem(VISIT_KEY, JSON.stringify({ prev: out.prev, last: now, start: out.start }));
+    out.seen = (rec && rec.seen) || null;
+    out.since = out.seen ?? out.prev;  // fixed for the time the page is read: the band does not vanish under the eyes
+    localStorage.setItem(VISIT_KEY, JSON.stringify({ prev: out.prev, last: now, start: out.start, seen: out.seen }));
     out.touched = now;
   } catch (e) { /* storage blocked: no marks */ }
   return out;
@@ -93,9 +98,26 @@ function resumeVisit() {
 function touchVisit() {
   if (VISIT.off || Date.now() - VISIT.touched < 60e3) return;
   VISIT.touched = Date.now();
-  try { localStorage.setItem(VISIT_KEY, JSON.stringify({ prev: VISIT.prev, last: VISIT.touched, start: VISIT.start })); } catch (e) { /* blocked */ }
+  writeVisit();
 }
-const isNewItem = (i) => VISIT.prev !== null && Date.parse(i.first_seen || i.published) > VISIT.prev;
+function writeVisit() {
+  try { localStorage.setItem(VISIT_KEY, JSON.stringify({ prev: VISIT.prev, last: VISIT.touched, start: VISIT.start, seen: VISIT.seen })); } catch (e) { /* blocked */ }
+}
+// The incident log has been looked at: on screen for five seconds, in a tab in front.
+let logInView = false, seenTimer = 0;
+function watchLog() {
+  if (VISIT.off || !("IntersectionObserver" in window)) return;
+  // In view: its first lines are past the lower fifth of the screen.
+  new IntersectionObserver((entries) => { logInView = entries[entries.length - 1].isIntersecting; noteSeen(); },
+    { rootMargin: "0px 0px -20% 0px" }).observe($("incidents"));
+  document.addEventListener("visibilitychange", noteSeen);
+}
+function noteSeen() {
+  clearTimeout(seenTimer);
+  if (VISIT.off || !logInView || document.hidden || !ITEMS.length) return;
+  seenTimer = setTimeout(() => { VISIT.seen = dataTime(); writeVisit(); }, 5e3);
+}
+const isNewItem = (i, since = VISIT.prev) => since !== null && Date.parse(i.first_seen || i.published) > since;
 // A story is "new" when its first article came after the previous visit, "updated" (+n) when it was known
 // then and n articles were added since. Its first article is looked up in all the data, not only the
 // period shown, so a known incident with a fresh article in the 7-day view still reads as updated.
@@ -110,11 +132,11 @@ function storyFirstSeen(c) {
   }
   return Math.min(...[...new Set(c.items.map((i) => i.cluster))].map((k) => firstSeenOf.get(k) ?? Infinity));
 }
-function storyStatus(c) {
-  if (VISIT.prev === null) return null;
-  const added = c.items.filter(isNewItem).length;
+function storyStatus(c, since = VISIT.prev) {
+  if (since === null) return null;
+  const added = c.items.filter((i) => isNewItem(i, since)).length;
   if (!added) return null;
-  return storyFirstSeen(c) > VISIT.prev ? { kind: "new" } : { kind: "updated", added };
+  return storyFirstSeen(c) > since ? { kind: "new" } : { kind: "updated", added };
 }
 const BASE_TITLE = document.title;
 let hiddenArrivals = 0;  // incidents arrived while the tab was in the background: shown in its title

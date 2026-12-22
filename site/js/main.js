@@ -37,6 +37,8 @@ function bind() {
     });
   });
   $("more").addEventListener("click", () => { state.shown += PAGE; renderFeed(ITEMS); });
+  // Its job done, the band fades; its room stays until the next load, so nothing jumps.
+  $("p-visit").addEventListener("click", (e) => e.currentTarget.classList.add("read"));
 }
 
 /* ---------------------------------------------------------------- live updates */
@@ -94,6 +96,9 @@ async function applyUpdate() {
   if (!Array.isArray(items) || !stats) return;  // keep what is shown; the next check tries again
   const before = incidentStories();
   ITEMS = items; STATS = stats; META = meta; RADAR = radar; REPORTS = reports;
+  VISIT.since = VISIT.seen ?? VISIT.prev;
+  $("p-visit").classList.remove("read");
+  noteSeen();
   addExtraPlaces();
   for (const c of clusters(ITEMS.filter((i) => i.swiss))) {
     if (c.latest.category === "incident" && !before.has(c.items[0].cluster)) storyPlaces(c).forEach((n) => ARRIVED.add(n));
@@ -126,7 +131,7 @@ function watchForUpdates() {
     else {
       // Back on the tab: the count in its title has done its job.
       hiddenArrivals = 0; document.title = BASE_TITLE;
-      if (resumeVisit()) render();  // a new visit: the "new" marks are drawn again
+      if (resumeVisit()) { VISIT.since = VISIT.seen ?? VISIT.prev; $("p-visit").classList.remove("read"); render(); }  // a new visit: the "new" marks are drawn again
       touchVisit();
       checkForUpdate();
     }
@@ -161,6 +166,7 @@ async function init() {
   if (state.place) $("h-feed").scrollIntoView({ block: "start" });
   setInterval(renderStatus, 60e3);
   watchForUpdates();
+  watchLog();
   // The incident list is fitted to the map's height: measured again once the web fonts are in.
   if (document.fonts) document.fonts.ready.then(() => { renderIncidents(inPeriod(ITEMS)); slidePicks(); });
   // A link to one incident: opened once the list has its final layout (fonts in).
