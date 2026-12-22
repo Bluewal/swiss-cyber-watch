@@ -589,6 +589,7 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
             item["ai_target"] = ""
     if not offline:
         second = ai.second(items, teasers, known, known_incidents(items, now), in_title, lead=lambda link: pages.lead(link, fetcher),
+                           headlines={i["id"]: i["title"] for i in items},
                            swiss_url=lambda link: rules.is_swiss(ai.url_words(link)))
         print(f"[{'ok ' if not second['error'] or second['error'] == 'not configured' else 'ERR'}] ai second question: "
               f"{second['asked']} asked, {second['org']} organisations, {second['place']} places, {second['same']} joined"
