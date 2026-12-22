@@ -987,6 +987,18 @@ class AITests(unittest.TestCase):
         self.assertEqual(collect.ai.same_index("K7", 3), None)
         self.assertEqual(collect.ai.same_index(2, 3), 2)
 
+    def test_second_question_gives_a_headline_of_each_incident(self):
+        """"FMEP" alone does not say it is the Valais civil servants: the model could not tie the articles that say so."""
+        item = {"id": "b", "title": "Tausende Daten von Walliser Kantonsangestellten gestohlen", "link": "https://x.ch/b", "source": "x",
+                "published": "2026-12-21T12:00:00Z", "category": "incident", "swiss": True, "ai_target": ""}
+        def poster(url, token, payload):
+            self.assertIn('K0. {"organisation": "FMEP", "headline": "Données de fonctionnaires valaisans dérobées"}', payload["messages"][1]["content"])
+            return {"choices": [{"message": {"content": '{"items": [{"i": 0, "org": null, "place": null, "swiss": "yes", "same": "K0"}]}'}}]}
+        with mock.patch.dict(os.environ, self.ENV):
+            collect.ai.second([item], {}, {"x": {}}, [("FMEP", "a")], collect.in_title, poster=poster,
+                              headlines={"a": "Données de fonctionnaires valaisans dérobées"})
+        self.assertEqual((item["ai_target"], item["ai_same"]), ("", "a"))
+
     def seat_model(self, seat="Zürich"):
         def poster(url, token, payload):
             n = len([l for l in payload["messages"][1]["content"].splitlines() if l[:1].isdigit()])

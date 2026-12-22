@@ -1,14 +1,12 @@
-"""Test: does the second question tie an article to the right earlier incident? Three versions compared.
-
-- today: the question as it is, the earlier incidents given by the organisation's name only ("FMEP");
-- people: plus "a group of people is never the organisation" (canal9, 22.12.2026: "Walliser Kantonsangestellten");
-- headlines: plus each earlier incident's headline ("FMEP" - "Cyberattaque: données de fonctionnaires valaisans ...").
+"""Test: does the second question tie an article to the right earlier incident?
 
 Asked of the articles a person had to join by hand (corrections "same_as"), of those with no organisation, and of the
 FIRST article of every Swiss incident, which must be tied to nothing: a wrong tie hides an incident, which is worse than
-a duplicate. Each article gets the incidents known before it. Changes nothing. Run by ai-eval.yml with test=same.
+a duplicate. Each article gets the incidents known before it. To run before any change of ai.SECOND_PROMPT.
+22.12.2026, 3 runs: earlier incidents given by name only, 24 of 42 tied right and 4 of 93 first articles wrongly tied;
+"a group of people is never the organisation" added, the same; a headline of each incident added, 38 and 0 (kept).
 
-Env: CF_ACCOUNT_ID, CF_AIG_TOKEN, REPEATS, REPORT_MD.
+Changes nothing. Run by ai-eval.yml with test=same. Env: CF_ACCOUNT_ID, CF_AIG_TOKEN, REPEATS, REPORT_MD.
 """
 from __future__ import annotations
 
@@ -25,25 +23,10 @@ import ai  # noqa: E402
 import collect  # noqa: E402
 import pages  # noqa: E402
 
-VERSIONS = ("today", "people", "headlines")
-PEOPLE = (" A group of people (civil servants, staff, customers, patients, residents) is never it, nor is a trade or a region:"
-          " give the organisation whose data it is if one is named, else null.")
-SAME = (" Each earlier incident is given with its organisation and a headline about it: use both. The same people hit in the same"
-        " place by the same theft are the same incident, whatever the language; another organisation hit in the same wave is not.")
+VERSIONS = ("today",)
 EXTRA = [{"id": "canal9", "source": "canal9", "published": "2026-12-21T12:00:00Z", "expect": "FMEP",
           "title": "Cyberangriff: Tausende persönliche Daten von Walliser Kantonsangestellten wurden von Hackern gestohlen, "
                    "auch weitere Organisationen sind betroffen.", "link": "https://canal9.ch/de/cyberangriff-tausende-personliche-daten"}]
-
-
-def prompt(version: str) -> str:
-    text = ai.SECOND_PROMPT
-    anchor = "whose data was stolen at a supplier counts."
-    assert anchor in text and "null when none or unsure." in text
-    if version != "today":
-        text = text.replace(anchor, anchor + PEOPLE, 1)
-    if version == "headlines":
-        text = text.replace("null when none or unsure.", "null when none or unsure." + SAME, 1)
-    return text
 
 
 def main() -> int:
@@ -71,11 +54,11 @@ def main() -> int:
 
     def one(job):
         version, _run, case = job
-        known = "\n".join(f"K{n}. {json.dumps({'organisation': o, 'headline': t} if version == 'headlines' else o, ensure_ascii=False)}"
+        known = "\n".join(f"K{n}. {json.dumps({'organisation': o, 'headline': t}, ensure_ascii=False)}"
                           for n, (o, _c, t) in enumerate(case["known"]))
         entry = {"headline": case["title"], "teaser": None, "url": ai.url_path(case["link"]), "article": case["lead"] or None}
         payload = {"model": ai.UNIFIED_MODELS[0], "temperature": 0, "max_tokens": 6000, "reasoning_effort": ai.REASONING,
-                   "messages": [{"role": "system", "content": prompt(version)},
+                   "messages": [{"role": "system", "content": ai.SECOND_PROMPT},
                                 {"role": "user", "content": f"Earlier incidents (organisation hit):\n{known}\n\nEntries:\n0. {json.dumps(entry, ensure_ascii=False)}"}]}
         try:
             data = ai.post(url, token, payload)
