@@ -1,5 +1,27 @@
 [
  {
+  "id": "1735e1781c6c428e",
+  "title": "A l’Hôpital du Valais les tentatives de cyberattaques font partie du quotidien",
+  "link": "https://www.lenouvelliste.ch/valais/a-lhopital-du-valais-les-tentatives-de-cyberattaques-font-partie-du-quotidien-1526510",
+  "source": "lenouvelliste",
+  "source_name": "Le Nouvelliste",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-22T14:03:00Z",
+  "category": "other",
+  "swiss": true,
+  "ai_category": "other",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-22T14:17:52Z",
+  "places": [
+   "Sion"
+  ],
+  "cluster": "1735e1781c6c428e"
+ },
+ {
   "id": "6be3d671770c574c",
   "title": "Betrüger verschicken Krypto-Mails über Newsletter-Dienst der SP",
   "link": "https://www.watson.ch/schweiz/digital/551654114-betrueger-verschicken-krypto-mails-ueber-newsletter-dienst-der-sp",

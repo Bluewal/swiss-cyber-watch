@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-22T13:50:14Z</updated>
+  <updated>2026-12-22T14:03:00Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:1735e1781c6c428e</id>
+    <title>A l’Hôpital du Valais les tentatives de cyberattaques font partie du quotidien</title>
+    <link rel="alternate" href="https://www.lenouvelliste.ch/valais/a-lhopital-du-valais-les-tentatives-de-cyberattaques-font-partie-du-quotidien-1526510"/>
+    <published>2026-12-22T14:03:00Z</published>
+    <updated>2026-12-22T14:03:00Z</updated>
+    <category term="other"/>
+    <summary>Context · Le Nouvelliste</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:10c8e6d1859aa537</id>
     <title>Betrüger verschicken Krypto-Mails über Newsletter-Dienst der SP</title>
@@ -447,14 +456,5 @@
     <updated>2026-12-16T10:17:08Z</updated>
     <category term="advisory"/>
     <summary>Advisory · Le Temps (Cyber)</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:f272edee63a2b053</id>
-    <title>Les cybermenaces bouleversées par les agents IA: l’OFCS enjoint aux entreprises d’agir vite</title>
-    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/e49tO-t4z6Nk"/>
-    <published>2026-12-16T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
-    <category term="advisory"/>
-    <summary>Advisory · Swiss Federal Administration</summary>
   </entry>
 </feed>
