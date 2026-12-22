@@ -307,14 +307,11 @@ def set_labels(item: dict, source: dict, rules: "Rules") -> None:
     stories count as Swiss-related even when the title names only the company."""
     title = item["title"]
     item["category"] = item.get("ai_category") or rules.category(title)
-    # The words alone say Swiss ("la poste"), the AI model says no ("Belgique: les services de la poste ..."): no.
-    # Of the 274 articles stored on 22.12.2026, the only one where they disagreed, and the words were wrong.
-    # Only the main model's no counts: the fallback has refused headlines naming Switzerland.
-    refused = item.get("ai_swiss") == "no" and item.get("ai_model") == ai.UNIFIED_MODELS[0].rsplit("/", 1)[-1]
+    # The AI model's yes or no decides; the words only when it gave none ("unsure", or not asked). Of the 190 articles
+    # it had answered on 22.12.2026, the words disagreed on one, and were wrong ("la poste", the Belgian one).
     words = (rules.is_swiss(title) or (source.get("local", False) and item["category"] in ("incident", "law")
                                        and not rules.is_foreign(title)))
-    item["swiss"] = (source["kind"] == "official" or item.get("ai_swiss") == "yes"
-                     or (words and not refused))
+    item["swiss"] = source["kind"] == "official" or {"yes": True, "no": False}.get(item.get("ai_swiss"), words)
 
 
 CATEGORY_VALUES = {"incident", "law", "advisory", "policy", "other"}
@@ -537,7 +534,7 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     fresh = []
     for item in new_items:
         if item["id"] in stored:
-            for key in ("ai_category", "ai_swiss"):
+            for key in ("ai_category", "ai_swiss"):  # all that set_labels reads
                 if key in stored[item["id"]]:
                     item[key] = stored[item["id"]][key]
         else:
