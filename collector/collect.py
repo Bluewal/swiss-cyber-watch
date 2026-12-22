@@ -51,6 +51,7 @@ from outputs import (  # noqa: F401  re-exported: collect.X keeps working for th
     SITE, lead_item, FEEDS, build_atom,
 )
 
+from mandatory import SOURCE_ID as MANDATORY_ID, collect_mandatory
 from register import RegisterError, check_register, load_register, update_register, write_register
 
 # Collection schedule: the clock (tools/cron-worker) starts a run every SLOT_MIN minutes. A source is read
@@ -177,6 +178,14 @@ def due(every_min, now: dt.datetime) -> bool:
     step = max(1, round((every_min or SLOT_MIN) / SLOT_MIN))
     slot = int(now.timestamp() // 60) // SLOT_MIN
     return slot % step == 0
+
+
+def mandatory_due(status: dict | None, now: dt.datetime) -> bool:
+    """The OFCS charts change once a month: looked at once a day. After a failure, two hours later; after a chart was
+    read, at the next run, as another may be waiting (one is read per run)."""
+    if not status or not status.get("checked") or status.get("entries"):
+        return True
+    return now - parse_iso(status["checked"]) >= dt.timedelta(hours=24 if status.get("ok") else 2)
 
 
 def item_id(link: str) -> str:
@@ -472,6 +481,19 @@ def read_sources(sources: dict, rules: Rules, last: dict, now: dt.datetime, fetc
         status["checked"] = iso(now)
         log_status(status["ok"], "radar: " + (status["error"] or f"{status['entries']} days fetched"))
     health.append(status)
+
+    # The mandatory reports to the OFCS (monthly, read in its charts).
+    if not offline:
+        status = last.get(MANDATORY_ID)
+        if side_now or mandatory_due(status, now):
+            path = data_dir / "ofcs-reports.json"
+            stored = load_json(path, None)
+            reports, status = collect_mandatory(stored, now, fetcher)
+            if reports and reports != stored:
+                write_json(path, reports)
+            status["checked"] = iso(now)
+            log_status(status["ok"], "mandatory reports: " + (status["error"] or f"{status['entries']} chart read"))
+        health.append(status)
     return new_items, refused, health, ransomware, radar
 
 

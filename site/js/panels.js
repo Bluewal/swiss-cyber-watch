@@ -1,4 +1,4 @@
-/* Swiss Cyber Watch: the panels below: charts, web attacks, stories per day, ransomware, the feed, sources, the OFCS alert, render(). */
+/* Swiss Cyber Watch: the panels below: charts, web attacks, mandatory reports, stories per day, ransomware, the feed, sources, the OFCS alert, render(). */
 "use strict";
 
 /* The frame of a bar chart, shared by its parts below: size, scale, steps. */
@@ -8,10 +8,12 @@ function chartFrame(container, series, opts) {
   const padL = opts.padL || 26, padB = 18, padT = 6;
   const total = series.map((s) => s.values.reduce((a, v) => a + v.value, 0));
   // Counts: whole steps, at least 4. Shares (opts.unit): a round step such as 0.25 or 0.5.
-  const step = opts.unit ? niceStep(Math.max(...total, 1e-6) / 4) : Math.ceil(Math.max(4, ...total) / 4);
+  // opts.round: round steps for larger counts (25, 50, 75), not a quarter of the highest one (21, 42, 63).
+  const round = opts.unit || opts.round;
+  const step = round ? niceStep(Math.max(...total, 1e-6) / 4) : Math.ceil(Math.max(4, ...total) / 4);
   // Shares: only as many gridlines as the highest value needs (1.28 % stops at 1.5 %, not 2 %), so the
   // line fills the chart. Counts keep four steps.
-  const ticks = opts.unit ? Math.max(2, Math.ceil(Math.max(...total, 1e-6) / step - 1e-9)) : 4;
+  const ticks = round ? Math.max(2, Math.ceil(Math.max(...total, 1e-6) / step - 1e-9)) : 4;
   return { W, H, padL, padB, padT, step, ticks, nice: step * ticks, slot: (W - padL) / series.length,
     root: svg("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H }) };
 }
@@ -223,6 +225,44 @@ function renderRadar() {
       el("span", { class: `verdict ${odd ? "odd" : "calm"}`,
         text: odd ? `${odd} unusual ${odd > 1 ? "days" : "day"}` : `normal ${state.days === 7 ? "week" : "period"}` }));
   }
+}
+
+/* The attacks critical infrastructure must report to the OFCS by law: whole months only, the month under way is not
+   over. {key: "2026-11", month: "November", n, before: the same month a year earlier}, or null. */
+const reportMonth = (key, style) => new Date(`${key}-15T12:00:00Z`).toLocaleDateString("en-GB", { month: style, timeZone: "UTC" });
+function reportMonths() {
+  const months = (REPORTS && REPORTS.months) || {}, now = new Date(dataTime()).toISOString().slice(0, 7);
+  return Object.keys(months).filter((k) => k < now).sort().slice(-13).map((key) => ({ key, n: months[key] }));
+}
+function latestReports() {
+  const last = reportMonths().pop();
+  if (!last) return null;
+  const year = Number(last.key.slice(0, 4)), before = REPORTS.months[`${year - 1}${last.key.slice(4)}`];
+  return { ...last, year, month: reportMonth(last.key, "long"), before };
+}
+
+function renderReports() {
+  const last = latestReports();
+  if (!last) { $("reports-chart").replaceChildren(el("p", { class: "empty", text: "No data yet." })); return; }
+  $("reports-head").replaceChildren(el("b", { class: "rank", text: String(last.n) }), el("span", { text: `in ${last.month}` }),
+    last.before == null ? null : el("span", { class: "verdict", text: `${last.before} a year earlier` }));
+  const months = reportMonths();
+  barChart($("reports-chart"), months.map(({ key, n }, i) => {
+    const short = reportMonth(key, "short");
+    return { label: `${reportMonth(key, "long")} ${key.slice(0, 4)}`, short: i === 0 || key.endsWith("-01") ? `${short} ${key.slice(2, 4)}` : short,
+      values: [{ key: "reports", value: n, color: i === months.length - 1 ? "var(--fg-strong)" : C.dim }] };
+  }), { height: 190, labels: 13, padL: 30, round: true });
+  // One line, not a list: the site is about the incidents of the press. The types are published for the whole year.
+  const total = Object.keys(REPORTS.months).filter((k) => k.startsWith(`${last.year}-`) && k <= last.key).reduce((sum, k) => sum + REPORTS.months[k], 0);
+  const types = (REPORTS.types || {})[last.year] || [], vague = (t) => /^(other|unknown)$/i.test(t.name);
+  const rest = types.filter(vague).reduce((sum, t) => sum + t.percent, 0);
+  // "DDoS" as written, "Credential Theft" in lower case.
+  const name = (t) => (/^[A-Z][a-z]+( [A-Za-z][a-z]+)*$/.test(t.name) ? t.name.toLowerCase() : t.name);
+  const parts = types.filter((t) => !vague(t)).map((t) => [name(t), t.percent]);
+  if (rest) parts.push(["other or unknown", rest]);
+  // A type and its share never part at the end of a line; the shares stand out, so the line is scanned, not read.
+  $("reports-types").replaceChildren(el("b", { text: `${total} in ${last.year}` }),
+    ...parts.map(([label, share]) => el("span", {}, `${label} `, el("b", { text: `${share} %` }))));
 }
 
 function renderDaily(period) {
@@ -474,10 +514,10 @@ function renderSources() {
     const name = s.url && s.kind !== "ransomware" ? link(s.url, s.name) : el("span", { text: s.name });
     const kind = s.lang ? `${s.kind} · ${s.lang.toUpperCase()}` : s.kind;  // the outlet's language
     body.append(el("tr", {}, el("td", {}, name), el("td", { text: kind }), el("td", {}, status),
-      el("td", { text: s.kind === "ransomware" ? "counts only" : s.kind === "radar" ? "shares only" : String(kept30[s.id] || 0) })));
+      el("td", { text: s.kind === "ransomware" ? "counts only" : s.kind === "radar" ? "shares only" : s.kind === "statistics" ? "figures only" : String(kept30[s.id] || 0) })));
   }
   for (const s of META.sources || []) {  // the source filter keeps the usual order
-    if (s.kind !== "ransomware" && !select.querySelector(`option[value="${CSS.escape(s.id)}"]`)) {
+    if (!["ransomware", "radar", "statistics"].includes(s.kind) && !select.querySelector(`option[value="${CSS.escape(s.id)}"]`)) {
       select.append(el("option", { value: s.id, text: s.name }));
     }
   }
@@ -516,6 +556,7 @@ function render() {
   renderMap(period);
   renderIncidents(period);
   renderRadar();
+  renderReports();
   renderDaily(period);
   renderFeed(period);
   if (!RENDERED) holdUntilSeen();

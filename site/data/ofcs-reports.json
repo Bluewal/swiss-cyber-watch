@@ -1,0 +1,97 @@
+{
+ "months": {
+  "2025-03": 7,
+  "2025-04": 23,
+  "2025-05": 20,
+  "2025-06": 26,
+  "2025-07": 21,
+  "2025-08": 14,
+  "2025-09": 34,
+  "2025-10": 27,
+  "2025-11": 24,
+  "2025-12": 26,
+  "2026-01": 46,
+  "2026-02": 23,
+  "2026-03": 38,
+  "2026-04": 34,
+  "2026-05": 33,
+  "2026-06": 26,
+  "2026-07": 39,
+  "2026-08": 40,
+  "2026-09": 63,
+  "2026-10": 47,
+  "2026-11": 82
+ },
+ "types": {
+  "2025": [
+   {
+    "name": "Hacking",
+    "percent": 19
+   },
+   {
+    "name": "DDoS",
+    "percent": 18
+   },
+   {
+    "name": "Credential Theft",
+    "percent": 12
+   },
+   {
+    "name": "Data leak",
+    "percent": 9
+   },
+   {
+    "name": "Malware",
+    "percent": 9
+   },
+   {
+    "name": "Ransomware",
+    "percent": 9
+   },
+   {
+    "name": "Other",
+    "percent": 19
+   },
+   {
+    "name": "Unknown",
+    "percent": 5
+   }
+  ],
+  "2026": [
+   {
+    "name": "Hacking",
+    "percent": 28
+   },
+   {
+    "name": "Data Leak",
+    "percent": 14
+   },
+   {
+    "name": "Credential Theft",
+    "percent": 12
+   },
+   {
+    "name": "DDoS",
+    "percent": 11
+   },
+   {
+    "name": "Malware",
+    "percent": 8
+   },
+   {
+    "name": "Ransomware",
+    "percent": 7
+   },
+   {
+    "name": "Other",
+    "percent": 14
+   },
+   {
+    "name": "Unknown",
+    "percent": 6
+   }
+  ]
+ },
+ "images": {},
+ "attribution": "https://www.bacs.admin.ch/en/statistics-reporting-obligation"
+}

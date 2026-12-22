@@ -2,9 +2,10 @@
 
 Opens the dashboard (site/ with the data in site/data) in a headless Chromium and checks, per period:
   - each tile's number is the collector's figure (stats.json, periods) or the same claims count;
-  - each tile's bars add up to its number (stories: to the "from N articles" under it);
+  - the bars of the incidents and ransomware tiles add up to their number;
+  - the mandatory reports: the tile, the panel and the last bar show the same month and number;
   - the "Stories per day" chart adds up to the incidents figure and to the stories begun in the period;
-  - the web-attacks tile shows the same rank as the sentence under the Radar chart.
+  - the web-attacks tile shows the same rank as the line above the Radar chart.
 Read-only. Needs Playwright with Chromium (pip install playwright; python -m playwright install chromium).
 
     python3 tools/page_check.py
@@ -30,12 +31,12 @@ PER_PERIOD = r"""() => {
   const since = dataTime() - state.days * 86400e3, starts = storyStarts((i) => i.swiss);
   let begun = 0;
   for (const c of clusters(inPeriod(ITEMS).filter((i) => i.swiss))) if (starts.get(c.items[0].cluster) >= since) begun++;
-  const meta = tile("k-sto") ? tile("k-sto").querySelector(".k-meta").textContent : "";
   return {
     F, claims: claimsInPeriod(), begun,
-    inc: num("k-inc"), incSum: sum("k-inc"), rw: num("k-rw"), rwSum: sum("k-rw"),
-    sto: num("k-sto"), stoSum: sum("k-sto"), stoArticles: (meta.match(/from (\d+) articles/) || [])[1],
-    web: num("k-web"), radarText: document.getElementById("radar-sum").textContent,
+    inc: num("k-inc"), incSum: sum("k-inc"), rw: tile("k-rw") ? tile("k-rw").querySelector(".num .v").textContent.trim() : null, rwSum: sum("k-rw"),
+    rep: num("k-ofcs"), repHead: document.getElementById("reports-head").textContent,
+    repBar: [...document.querySelectorAll("#reports-chart rect.bar title")].map((t) => t.textContent).pop(),
+    web: num("k-web"), radarText: document.getElementById("radar-head").textContent,
     chartInc: count(/: (\d+) incidents?$/), chartOther: count(/: (\d+) other stor/),
   };
 }"""
@@ -80,12 +81,13 @@ def main() -> int:
             if r["rw"] is not None:
                 check(f"{d} ransomware tile", r["rw"] == str(r["claims"]) == str(r["rwSum"]),
                       f"tile {r['rw']}, claims {r['claims']}, bars {r['rwSum']}")
-            check(f"{d} stories tile", r["sto"] == str(F.get("stories")) and str(r["stoSum"]) == r["stoArticles"],
-                  f"tile {r['sto']}, figure {F.get('stories')}, bars {r['stoSum']}, articles {r['stoArticles']}")
+            if r["rep"] is not None:
+                check(f"{d} mandatory reports", r["repHead"].startswith(r["rep"]) and f": {r['rep']} reports" in r["repBar"],
+                      f"tile {r['rep']}, panel {r['repHead']!r}, last bar {r['repBar']!r}")
             check(f"{d} stories chart", r["chartInc"] == F.get("incidents") and r["chartInc"] + r["chartOther"] == r["begun"],
                   f"incidents {r['chartInc']} (figure {F.get('incidents')}), stories {r['chartInc'] + r['chartOther']} (begun {r['begun']})")
             if r["web"] is not None:
-                m = re.search(r"(?:Usually the|Typically) (\d+(?:st|nd|rd|th))", r["radarText"])
+                m = re.search(r"^(\d+(?:st|nd|rd|th))", r["radarText"])
                 check(f"{d} web attacks tile", bool(m) and m.group(1) == r["web"],
                       f"tile {r['web']}, Radar panel {m.group(1) if m else 'no rank'}")
         check("page errors", not errors, "; ".join(errors) or "none")

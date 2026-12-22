@@ -73,12 +73,13 @@ async function applyUpdate() {
   if (Date.now() - LOADED_AT > RELOAD_AFTER_MS) { location.reload(); return; }
   const meta = pendingMeta;
   pendingMeta = null;
-  const [items, stats, radar] = await Promise.all([
+  const [items, stats, radar, reports] = await Promise.all([
     getJSON("data/items.json", null), getJSON("data/stats.json", null), getJSON("data/radar.json", RADAR),
+    getJSON("data/ofcs-reports.json", REPORTS),
   ]);
   if (!Array.isArray(items) || !stats) return;  // keep what is shown; the next check tries again
   const before = incidentStories();
-  ITEMS = items; STATS = stats; META = meta; RADAR = radar;
+  ITEMS = items; STATS = stats; META = meta; RADAR = radar; REPORTS = reports;
   addExtraPlaces();
   for (const c of clusters(ITEMS.filter((i) => i.swiss))) {
     if (c.latest.category === "incident" && !before.has(c.items[0].cluster)) storyPlaces(c).forEach((n) => ARRIVED.add(n));
@@ -126,9 +127,9 @@ async function init() {
   boot();
   sourcesLink();
   let placesData;
-  [ITEMS, STATS, META, placesData, RADAR] = await Promise.all([
+  [ITEMS, STATS, META, placesData, RADAR, REPORTS] = await Promise.all([
     getJSON("data/items.json", []), getJSON("data/stats.json", {}), getJSON("data/meta.json", {}), getJSON("data/places.json", {}),
-    getJSON("data/radar.json", null),
+    getJSON("data/radar.json", null), getJSON("data/ofcs-reports.json", null),
   ]);
   setPlaces(placesData);
   state.place = placeFromHash();
