@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-22T16:31:10Z</updated>
+  <updated>2026-12-22T17:00:00Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:abee10c6c94d2bd8</id>
+    <title>FMEP, Liddes, festivals: une cyberattaque chez un prestataire valaisan expose les données de nombreuses organisations</title>
+    <link rel="alternate" href="https://www.lenouvelliste.ch/valais/fmep-liddes-festivals-une-cyberattaque-chez-un-prestataire-valaisan-expose-les-donnees-de-nombreuses-organisations-1526572"/>
+    <published>2026-12-20T08:41:50Z</published>
+    <updated>2026-12-22T17:00:00Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Le Nouvelliste, 20 Minuten, 20 minutes, The Local Switzerland, Swissinfo, SRF News, Blick Romandie, tio.ch, LFM · 10 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:1a8830a57f72e557</id>
     <title>Derrière la vague de cyberattaques, les tentatives phishing vont exploser: comment s'en protéger</title>
@@ -141,15 +150,6 @@
     <updated>2026-12-20T18:00:00Z</updated>
     <category term="advisory"/>
     <summary>Advisory · tio.ch</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:abee10c6c94d2bd8</id>
-    <title>Le dark web sait presque tout des fonctionnaires valaisans</title>
-    <link rel="alternate" href="https://www.20min.ch/fr/story/cyberattaque-le-dark-web-sait-presque-tout-des-fonctionnaires-valaisans-103688727"/>
-    <published>2026-12-20T08:41:50Z</published>
-    <updated>2026-12-20T17:54:21Z</updated>
-    <category term="incident"/>
-    <summary>Incident · 20 Minuten, 20 minutes, The Local Switzerland, Swissinfo, SRF News, Blick Romandie, tio.ch, LFM · 9 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:90cbc76e283f33e8</id>

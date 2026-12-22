@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed-incidents.xml"/>
-  <updated>2026-12-22T15:52:27Z</updated>
+  <updated>2026-12-22T17:00:00Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:abee10c6c94d2bd8</id>
+    <title>FMEP, Liddes, festivals: une cyberattaque chez un prestataire valaisan expose les données de nombreuses organisations</title>
+    <link rel="alternate" href="https://www.lenouvelliste.ch/valais/fmep-liddes-festivals-une-cyberattaque-chez-un-prestataire-valaisan-expose-les-donnees-de-nombreuses-organisations-1526572"/>
+    <published>2026-12-20T08:41:50Z</published>
+    <updated>2026-12-22T17:00:00Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Le Nouvelliste, 20 Minuten, 20 minutes, The Local Switzerland, Swissinfo, SRF News, Blick Romandie, tio.ch, LFM · 10 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:1c9a7a418eeda7d9</id>
     <title>La liste des entreprises piratées s'allonge</title>
@@ -60,15 +69,6 @@
     <updated>2026-12-21T10:20:02Z</updated>
     <category term="incident"/>
     <summary>Incident · RTS, LFM, watson Romandie, Le Temps (Cyber), Blick Romandie, 20 minutes · 6 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:abee10c6c94d2bd8</id>
-    <title>Le dark web sait presque tout des fonctionnaires valaisans</title>
-    <link rel="alternate" href="https://www.20min.ch/fr/story/cyberattaque-le-dark-web-sait-presque-tout-des-fonctionnaires-valaisans-103688727"/>
-    <published>2026-12-20T08:41:50Z</published>
-    <updated>2026-12-20T17:54:21Z</updated>
-    <category term="incident"/>
-    <summary>Incident · 20 Minuten, 20 minutes, The Local Switzerland, Swissinfo, SRF News, Blick Romandie, tio.ch, LFM · 9 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:f4c7f9d3a0e89717</id>
