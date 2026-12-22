@@ -219,7 +219,8 @@ function countUp(node, value) {
   const start = performance.now(), dur = RENDERED ? 350 : 700;
   const step = (t) => {
     if (node._run !== run) return;
-    const p = Math.min(1, (t - start) / dur);
+    // t is the start of the frame, sometimes a little before start: never below zero (a tile showed "-5" for a moment).
+    const p = Math.max(0, Math.min(1, (t - start) / dur));
     node.textContent = String(Math.round(from + (value - from) * (1 - Math.pow(1 - p, 3))));
     if (p < 1) requestAnimationFrame(step);
   };
