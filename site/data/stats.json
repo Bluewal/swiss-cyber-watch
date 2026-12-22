@@ -1,11 +1,6 @@
 {
  "daily": [
   {
-   "day": "2026-09-23",
-   "incident": 0,
-   "other": 0
-  },
-  {
    "day": "2026-09-24",
    "incident": 0,
    "other": 0
@@ -449,6 +444,11 @@
    "day": "2026-12-21",
    "incident": 1,
    "other": 3
+  },
+  {
+   "day": "2026-12-22",
+   "incident": 0,
+   "other": 0
   }
  ],
  "ransomware": {
@@ -688,7 +688,7 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-21T23:47:57Z",
+  "generated": "2026-12-22T00:17:53Z",
   "7": {
    "stories": 54,
    "incidents": 19,
