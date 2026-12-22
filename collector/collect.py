@@ -180,6 +180,14 @@ def due(every_min, now: dt.datetime) -> bool:
     return slot % step == 0
 
 
+def mandatory_due(status: dict | None, now: dt.datetime) -> bool:
+    """The OFCS charts change once a month: looked at once a day. After a failure, two hours later; after a chart was
+    read, at the next run, as another may be waiting (one is read per run)."""
+    if not status or not status.get("checked") or status.get("entries"):
+        return True
+    return now - parse_iso(status["checked"]) >= dt.timedelta(hours=24 if status.get("ok") else 2)
+
+
 def item_id(link: str) -> str:
     return hashlib.sha1(link.encode("utf-8")).hexdigest()[:16]
 
@@ -474,11 +482,10 @@ def read_sources(sources: dict, rules: Rules, last: dict, now: dt.datetime, fetc
         log_status(status["ok"], "radar: " + (status["error"] or f"{status['entries']} days fetched"))
     health.append(status)
 
-    # The mandatory reports to the OFCS (monthly, read in its charts): its own slot also after a failure, as a new
-    # attempt asks the AI model again.
+    # The mandatory reports to the OFCS (monthly, read in its charts).
     if not offline:
         status = last.get(MANDATORY_ID)
-        if not status or due(SIDE_EVERY_MIN, now) or side_now:
+        if side_now or mandatory_due(status, now):
             path = data_dir / "ofcs-reports.json"
             stored = load_json(path, None)
             reports, status = collect_mandatory(stored, now, fetcher)

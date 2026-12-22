@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "collector"))
 import ai  # noqa: E402
+import collect  # noqa: E402
 import mandatory as m  # noqa: E402
 
 NOW = dt.datetime(2027, 2, 3, 8, 0, tzinfo=dt.timezone.utc)
@@ -51,6 +52,14 @@ class MandatoryTests(unittest.TestCase):
                 data, health = m.collect_mandatory(old, NOW, fetcher, read)
                 self.assertEqual((data["months"], data["images"], health["ok"]), ({"2026-12": 101}, {}, False))
                 self.assertTrue(health["error"])
+
+    def test_once_a_day_sooner_after_a_failure_or_a_chart(self):
+        def due(hours, **status):
+            checked = collect.iso(NOW - dt.timedelta(hours=hours))
+            return collect.mandatory_due({"ok": True, "entries": 0, "checked": checked, **status}, NOW)
+        self.assertEqual([due(23), due(24), due(1, ok=False), due(2, ok=False), due(0.5, entries=1)],
+                         [False, True, False, True, True])
+        self.assertTrue(collect.mandatory_due(None, NOW))
 
     def test_types_must_add_up(self):
         with self.assertRaises(ValueError):
