@@ -39,11 +39,6 @@
   <div class="wrap topbar">
     <a class="brand" href="./"><span class="dot" aria-hidden="true"></span><span class="brand-text">swiss-cyber-watch</span></a>
     <div class="topnav">
-      <nav class="periods" aria-label="Period">
-        <button type="button" data-days="7" class="active">7d</button>
-        <button type="button" data-days="30">30d</button>
-        <button type="button" data-days="90" hidden>90d</button>
-      </nav>
       <a class="navlink" href="about.html">about</a>
       
     </div>
@@ -76,12 +71,15 @@
 
   <section class="kpis" id="brief" aria-label="Key figures"></section>
 
-  <p class="coverage-note" id="coverage-note" hidden></p>
-
   <div class="grid board">
     <section class="panel inc-panel" aria-labelledby="h-incidents">
-      <span class="k-win per on">7d</span>
+      <div class="periods pick" role="group" aria-label="Period of the incidents and the map">
+        <button type="button" data-days="7" class="active">7d</button>
+        <button type="button" data-days="30">30d</button>
+        <button type="button" data-days="90" hidden>90d</button>
+      </div>
       <h2 id="h-incidents">Reported incidents</h2>
+      <p class="coverage-note" id="coverage-note" hidden></p>
       <div id="incidents" class="incidents"><p class="empty loading">Nothing yet.</p></div>
       <button type="button" id="inc-more" class="more" hidden>show more</button>
       <p class="panel-foot">Press reports only, not verified by this site.</p>
@@ -97,6 +95,12 @@
   </div>
 
   <div class="grid even">
+    <section class="panel chart-panel" aria-labelledby="h-daily">
+      <span class="k-win per" id="daily-since"></span>
+      <h2 id="h-daily">Stories per day</h2>
+      <p class="lede"><span id="daily-unit"></span><span class="lg"><span class="lamp-inline crit"></span>incidents</span> <span class="lg"><span class="lamp-inline on"></span>other cyber stories</span></p>
+      <div id="daily-chart" class="chart tall" role="img" aria-label="Cyber stories per day"></div>
+    </section>
     <section class="panel chart-panel" aria-labelledby="h-reports">
       <span class="k-win per">by month</span>
       <h2 id="h-reports">Reported to the authorities</h2>
@@ -105,12 +109,6 @@
       <div id="reports-chart" class="chart tall" role="img" aria-label="Mandatory reports of cyberattacks per month"></div>
       <p class="radar-sum" id="reports-types"></p>
       <p class="source-note">Source: <a href="https://www.bacs.admin.ch/en/statistics-reporting-obligation" rel="noopener noreferrer">OFCS</a> · <a href="https://www.bacs.admin.ch/en/reporting-obligation" rel="noopener noreferrer">who must report, and how</a></p>
-    </section>
-    <section class="panel chart-panel" aria-labelledby="h-daily">
-      <span class="k-win per on">7d</span>
-      <h2 id="h-daily">Stories per day</h2>
-      <p class="lede"><span id="daily-unit"></span><span class="lg"><span class="lamp-inline crit"></span>incidents</span> <span class="lg"><span class="lamp-inline on"></span>other cyber stories</span></p>
-      <div id="daily-chart" class="chart tall" role="img" aria-label="Cyber stories per day"></div>
     </section>
   </div>
 
@@ -128,19 +126,18 @@
       <p class="source-note">Source: <a id="rw-attr" href="https://ransomware.live/" rel="noopener noreferrer">Ransomware.live</a> · <a href="https://www.ransomware.live/map/CH" rel="noopener noreferrer">its map of Switzerland</a></p>
     </section>
     <section class="panel chart-panel" aria-labelledby="h-radar">
-      <span class="k-win per on">7d</span>
+      <span class="k-win per">90 days</span>
       <h2 id="h-radar">Web attacks on Swiss sites</h2>
       <p class="lede">Share of the web attacks blocked by Cloudflare worldwide that targeted Swiss sites. <span class="lg"><span class="dash-inline"></span>usual level (90 days)</span> <span class="lg" id="radar-odd" hidden><span class="bar-inline"></span>unusual: over twice the usual level</span></p>
       <p class="radar-head" id="radar-head" aria-live="polite"></p>
       <div id="radar-chart" class="chart tall" role="group" aria-label="Switzerland's daily share of web attacks mitigated by Cloudflare"></div>
-      <p class="radar-sum" id="radar-sum"></p>
       <p class="source-note">Source: <a href="https://radar.cloudflare.com/security/ch" rel="noopener noreferrer">Cloudflare Radar</a> (CC BY-NC 4.0)</p>
     </section>
   </div>
 
   <section class="panel" aria-labelledby="h-feed">
     <div class="feed-head">
-      <h2 id="h-feed">Feed <span id="feed-count" class="count"></span> <span class="k-win per on">7d</span></h2>
+      <h2 id="h-feed">Feed <span id="feed-count" class="count"></span></h2>
       <div id="place-filter" class="place-filter"></div>
       <div class="filters">
         <label class="check"><input type="checkbox" id="f-swiss" checked> swiss-related only</label>

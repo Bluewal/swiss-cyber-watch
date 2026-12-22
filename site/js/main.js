@@ -5,13 +5,13 @@ function bind() {
   document.querySelectorAll(".periods button").forEach((b) =>
     b.addEventListener("click", () => {
       if (Number(b.dataset.days) !== state.days) MAP_SCAN = true;
-      state.days = Number(b.dataset.days); state.shown = PAGE;
+      state.days = Number(b.dataset.days);
       // A period picked by the reader: the charts and the map ease into the new period (style.css, .switch).
       // Live updates stay still (body.calm only).
       // .switch before drawing: the charts and places drawn anew animate, and the grid's glow (kept, not
       // redrawn) eases from the old period to the new one (style.css).
       document.body.classList.add("switch");
-      render();
+      renderPeriod();
       clearTimeout(switchTimer);
       switchTimer = setTimeout(() => document.body.classList.remove("switch"), 700);
     }));
@@ -20,10 +20,10 @@ function bind() {
   let timer;
   $("f-search").addEventListener("input", (e) => {
     clearTimeout(timer);
-    timer = setTimeout(() => { state.q = e.target.value; state.shown = PAGE; renderFeed(inPeriod(ITEMS)); }, 150);
+    timer = setTimeout(() => { state.q = e.target.value; state.shown = PAGE; renderFeed(ITEMS); }, 150);
   });
   $("inc-more").addEventListener("click", () => { state.incOpen = !state.incOpen; renderIncidents(inPeriod(ITEMS)); });
-  $("more").addEventListener("click", () => { state.shown += PAGE; renderFeed(inPeriod(ITEMS)); });
+  $("more").addEventListener("click", () => { state.shown += PAGE; renderFeed(ITEMS); });
 }
 
 /* ---------------------------------------------------------------- live updates */
@@ -160,7 +160,7 @@ async function init() {
       if (window.innerWidth === lastWidth) return;
       lastWidth = window.innerWidth;
       settle();
-      renderRansomware(); renderRadar(); renderDaily(inPeriod(ITEMS)); renderIncidents(inPeriod(ITEMS));
+      renderRansomware(); renderRadar(); renderDaily(); renderIncidents(inPeriod(ITEMS));
     }, 200);
   });
 }

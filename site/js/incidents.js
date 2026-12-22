@@ -162,6 +162,9 @@ function renderIncidents(period) {
   const followUps = F && !state.place ? all.length - (F.incidents || 0) : 0;
   if (followUps > 0) {
     box.append(el("p", { class: "inc-follow", text: `${F.incidents ? `${F.incidents} new` : "No new incident"} · ${followUps} follow-up${followUps > 1 ? "s" : ""} of earlier ${F.incidents ? "incidents" : "ones"}` }));
+  } else if (F && F.incidents && !state.place) {
+    // The tile above keeps its 7 days: the log says its own count.
+    box.append(el("p", { class: "inc-follow", text: `${F.incidents} new` }));
   }
   // Since the previous visit: new incidents and known ones with new articles, said once in the band at the
   // top (index.html, #p-visit); it leads to this log.

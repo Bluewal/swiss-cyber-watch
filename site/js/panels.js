@@ -164,12 +164,11 @@ function niceStep(x) {
 /* Cloudflare Radar: Switzerland's share of the web attacks Cloudflare mitigated worldwide, per day.
    A share of a total, not a count; the target is the billing country of the site under attack. */
 function renderRadar() {
-  const box = $("radar-chart"), sum = $("radar-sum");
+  const box = $("radar-chart");
   const daily = (RADAR && RADAR.daily) || {};
   const days = Object.keys(daily).sort();
   if (!days.length) {
     box.replaceChildren(el("p", { class: "empty", text: "No data yet." }));
-    sum.textContent = "";
     return;
   }
   const last = days[days.length - 1];
@@ -179,12 +178,12 @@ function renderRadar() {
   const typical = shares[Math.floor(shares.length / 2)];
   const unusual = (v) => typical > 0 && v > 2 * typical;
   const series = [];
-  for (let i = state.days - 1; i >= 0; i--) {
+  for (let i = RADAR_DAYS - 1; i >= 0; i--) {
     const key = new Date(Date.parse(last) - i * 86400e3).toISOString().slice(0, 10);
     const row = daily[key];
     const share = row ? row.share : 0;
     series.push({
-      key, label: shortDate(key), short: state.days === 7 ? weekdayDate(key) : shortDate(key),
+      key, label: shortDate(key), short: shortDate(key),
       pickLabel: (row ? `${shortDate(key)}: ${row.rank ? `rank ${row.rank}` : "not in the top 100"} · ${share.toFixed(2)} %`
                       + (unusual(share) ? " · unusual" : "") : `${shortDate(key)}: no data`) + " · click to see the news around this day",
       values: [{ key: "share", day: key, value: share, color: unusual(share) ? C.crit : C.blue,
@@ -194,26 +193,19 @@ function renderRadar() {
     });
   }
   // One bar per day: the chart is read day by day (unusual days in red, a click shows that day's news).
-  barChart(box, series, { height: 190, labels: state.days === 7 ? 7 : 10, unit: " %", padL: 40, oddBands: true,
+  barChart(box, series, { height: 190, labels: 10, unit: " %", padL: 40, oddBands: true,
     baseline: { value: typical, label: `typical level: ${typical.toFixed(2)} % (90-day median)` },
     threshold: { value: 2 * typical, label: `unusual above ${(2 * typical).toFixed(2)} % (twice the 90-day median)` },
-    onPick: (s) => selectDay(s.key) });
+    onPick: (s) => pickDay(s.key) });
 
-  // The typical rank, and that of the period before when the history covers it.
-  const span = (from, n) => days.filter((d) => d <= from && Date.parse(from) - Date.parse(d) < n * 86400e3);
-  const now = span(last, state.days);
-  const before = span(new Date(Date.parse(last) - state.days * 86400e3).toISOString().slice(0, 10), state.days);
+  const now = days.filter((d) => Date.parse(last) - Date.parse(d) < RADAR_DAYS * 86400e3);
   // The rank reads better than a share: it leads, the share follows.
   const rankOf = (keys) => {
     const r = keys.map((k) => daily[k].rank).filter(Boolean).sort((a, b) => a - b);
     return r.length ? r[Math.floor(r.length / 2)] : null;
   };
-  const rank = rankOf(now), rankBefore = rankOf(before);
+  const rank = rankOf(now);
   const odd = now.filter((k) => unusual(daily[k].share)).length;
-  // The rank and the verdict lead above the chart; below, only the period before (the shares are on the bars).
-  const known = before.length >= state.days * 0.8;
-  sum.textContent = known ? `Previous ${state.days} days: ${rankBefore ? ordinal(rankBefore) : "outside the top 100"}.` : "";
-  sum.hidden = !known;
   $("radar-odd").hidden = !odd;  // the red, explained only when there is some
   // The answer first, in words, above the chart: the bars of a quiet week look alike, so the chart alone
   // does not say whether anything happened. Rank, then the verdict for the period.
@@ -223,7 +215,7 @@ function renderRadar() {
       el("b", { class: "rank", text: rank ? ordinal(rank) : "–" }),
       rank ? el("span", {}, " most targeted", el("span", { class: "wide", text: " country" })) : el("span", { text: " outside the top 100" }),
       el("span", { class: `verdict ${odd ? "odd" : "calm"}`,
-        text: odd ? `${odd} unusual ${odd > 1 ? "days" : "day"}` : `normal ${state.days === 7 ? "week" : "period"}` }));
+        text: odd ? `${odd} unusual ${odd > 1 ? "days" : "day"}` : "no unusual day" }));
   }
 }
 
@@ -265,12 +257,13 @@ function renderReports() {
     ...parts.map(([label, share]) => el("span", {}, `${label} `, el("b", { text: `${share} %` }))));
 }
 
-function renderDaily(period) {
-  // Swiss-related stories that began in the period, on the day of their first article (as the figures).
+function renderDaily() {
+  // Swiss-related stories since the collection started (90 days at most), on the day of their first article.
   const byDay = new Map();
   const starts = storyStarts((i) => i.swiss);
-  const since = dataTime() - state.days * 86400e3;
-  for (const c of clusters(period.filter((i) => i.swiss))) {
+  const oldest = dataTime() - 90 * 86400e3, start = coverageStart(), since = Math.max(oldest, start || oldest);
+  $("daily-since").textContent = since > oldest ? `since ${shortDate(localDay(since))}` : "90 days";
+  for (const c of clusters(ITEMS.filter((i) => i.swiss))) {
     const begun = starts.get(c.items[0].cluster);
     if (begun < since) continue;  // a continuing story: counted on the day it began, before the period
     const day = localDay(begun);
@@ -278,17 +271,14 @@ function renderDaily(period) {
     row[c.latest.category === "incident" ? "incident" : "other"]++;
     byDay.set(day, row);
   }
-  // 7 and 30 days: one bar per day. 90 days: one bar per week (blocks of 7 days ending today), since 90
-  // bars of a few pixels on counts of 0 to 15 only make a nervous comb.
-  const span = state.days >= 90 ? 7 : 1;
+  // One bar per day; past six weeks one per week (blocks of 7 days ending today): more bars of a few pixels on
+  // counts of 0 to 15 only make a nervous comb.
+  const span = dataTime() - since > 42 * 86400e3 ? 7 : 1;
   const weekly = span > 1;
   $("h-daily").textContent = weekly ? "Stories per week" : "Stories per day";
   $("daily-unit").textContent = weekly ? "By week, 7-day blocks ending today. " : "";
   $("daily-chart").setAttribute("aria-label", weekly ? "Cyber stories per week" : "Cyber stories per day");
-  const start = coverageStart();
-  const startDay = start === null ? "" : localDay(start);
   const series = [];
-  let partial = 0;
   // The period is a rolling window (like the figures): it reaches into the day it starts, so that day
   // has its bar too, or the chart would miss the stories begun early in the window.
   const all = localDays(since, dataTime()), nDays = all.length;
@@ -298,20 +288,18 @@ function renderDaily(period) {
     const row = { incident: 0, other: 0 };
     for (const key of days) { const r = byDay.get(key); if (r) { row.incident += r.incident; row.other += r.other; } }
     const from = days[0], to = days[days.length - 1];
-    // Shaded part: whole blocks before the collection start, plus the share of the block it starts in.
-    partial += days.filter((k) => k < startDay).length / days.length;
     series.unshift({
       key: to,
       label: weekly ? `${shortDate(from)} – ${shortDate(to)}` : shortDate(to),
       // A week: every day, by its weekday ("Mon 14"), as a week is thought of.
-      short: weekly ? shortDate(from) : state.days === 7 ? weekdayDate(to) : shortDate(to),
+      short: weekly ? shortDate(from) : all.length <= 14 ? weekdayDate(to) : shortDate(to),
       values: [
         { key: "other stories", value: row.other, color: C.blue },
         { key: "incidents", value: row.incident, color: C.crit },
       ],
     });
   }
-  barChart($("daily-chart"), series, { height: 190, labels: state.days === 7 ? series.length : weekly ? 7 : 10, partial });
+  barChart($("daily-chart"), series, { height: 190, labels: series.length <= 14 ? Math.min(series.length, 8) : 10 });
 }
 
 // Weeks of claims over twice the median week (and at least 5): an unusual stretch, as the Radar's days.
@@ -541,8 +529,7 @@ function renderAlert() {
   $("p-alert-text").textContent = `${shortDate(latest.published.slice(0, 10))} · ${latest.title}`;
 }
 
-// Every block says its period, at the same place: in blue the period picked above, in grey its own (the OFCS publishes
-// by month; a week of claims says little). 90 days are offered once the collection has 60: before, the same as 30.
+// The map says the period picked beside it, in blue; every other block has its own, in grey. 90 days are offered once the collection has 60: before, the same as 30.
 function renderPeriods() {
   const start = coverageStart(), long = start !== null && Date.now() - start >= 60 * 86400e3;
   document.querySelectorAll(".periods button").forEach((b) => {
@@ -553,24 +540,29 @@ function renderPeriods() {
   document.querySelectorAll(".per.on").forEach((e) => { e.textContent = `${state.days}d`; });
 }
 
-function render() {
-  if (RENDERED) settle();
-  renderAlert();
+// The period picked commands the log and the map, beside it, and nothing else.
+function renderPeriod() {
   const period = inPeriod(ITEMS);
   renderPeriods();
   const partial = partialPeriod();
   const note = $("coverage-note");
   if (partial) {
     note.hidden = false;
-    note.textContent = `* Collection started on ${new Date(coverageStart()).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}: earlier days are incomplete.`;
+    note.textContent = `Collection started on ${new Date(coverageStart()).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}: earlier days are incomplete.`;
   } else note.hidden = true;
-  renderBrief();
   renderMap(period);
   renderIncidents(period);
-  renderRadar();
+}
+
+function render() {
+  if (RENDERED) settle();
+  renderAlert();
+  renderBrief();
+  renderPeriod();
+  renderDaily();
   renderReports();
-  renderDaily(period);
-  renderFeed(period);
+  renderRadar();
+  renderFeed(ITEMS);
   if (!RENDERED) holdUntilSeen();
   RENDERED = true;
 }

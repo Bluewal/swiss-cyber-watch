@@ -267,6 +267,14 @@ main { padding-bottom: 40px; }
 /* The period of a tile or a panel: blue when it follows the one picked at the top, grey when it has its own. */
 .k-win.on { color: var(--blue); border-color: color-mix(in srgb, var(--blue) 45%, transparent); }
 section.panel { position: relative; }
+/* The period of the log and of the map, in the log's own header: beside what it commands. */
+.periods.pick { position: absolute; top: 24px; right: 26px; gap: 0; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.periods.pick button { padding: 3px 11px; font-family: var(--mono); font-size: 12px; }
+.periods.pick button + button:not([hidden]) { border-left: 1px solid var(--border); }
+.periods.pick button::before, .periods.pick button::after { content: none; }
+.periods.pick button.active { color: var(--blue); background: color-mix(in srgb, var(--blue) 14%, transparent); }
+.periods.pick button:focus-visible { outline-offset: -2px; }
+.inc-panel > h2 { padding-right: 110px; }
 section.panel:has(> .per) > h2 { padding-right: 76px; }
 .per { position: absolute; top: 27px; right: 26px; font-family: var(--mono); font-weight: 400; letter-spacing: 0; line-height: 1.6; }
 .feed-head .per { position: static; vertical-align: middle; }
@@ -730,6 +738,8 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
   .panel { padding: 20px 18px; }
   .panel h2 { font-size: 1.15rem; }
   .per { top: 20px; right: 18px; }
+  .periods.pick { top: 16px; right: 18px; }
+  .periods.pick button { padding: 6px 12px; }
   .lede { font-size: 12px; margin: 4px 0 12px; }
   .grid.even .chart-panel .chart.tall { min-height: 220px; }
   .split { grid-template-columns: 1fr 1fr; gap: 10px; }

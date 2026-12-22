@@ -22,7 +22,7 @@ let FEED_REFILTER = false;  // set by the feed filters (renderFeed)
 function refilter(control) {
   const before = control.getBoundingClientRect().top;
   FEED_REFILTER = true;
-  renderFeed(inPeriod(ITEMS));
+  renderFeed(ITEMS);
   const shift = control.getBoundingClientRect().top - before;
   if (Math.abs(shift) > 1) window.scrollBy(0, shift);
 }
@@ -245,15 +245,15 @@ function coverageStart() {
   return Number.isFinite(t) ? t : null;
 }
 
-function partialPeriod() {
+function partialPeriod(days = state.days) {
   const start = coverageStart();
-  return start !== null && start > Date.now() - state.days * 86400e3;
+  return start !== null && start > Date.now() - days * 86400e3;
 }
 
 // Periods are counted from the time the data was collected, like the figures the collector computes.
 const dataTime = () => Date.parse((STATS.periods || {}).generated || META.generated || "") || Date.now();
-// The figures of the selected period, counted once by the collector (stats.json, periods).
-const figures = () => (STATS.periods || {})[String(state.days)] || null;
+// The figures of a period (the one picked, for the log and the map), counted once by the collector (stats.json, periods).
+const figures = (days = state.days) => (STATS.periods || {})[String(days)] || null;
 // Swiss-related stories of a period, by cluster id: what the collector's figures refer to.
 const swissStories = (period) => new Map(clusters(period.filter((i) => i.swiss)).map((c) => [c.items[0].cluster, c]));
 
