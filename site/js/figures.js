@@ -163,7 +163,7 @@ function renderBrief() {
     // Stories: the bars are the Swiss articles per day (their sum is the "from N articles"), since a story
     // spans several days and has no single day to be counted on.
     tile("k-sto", "dim", "stories", F.stories || 0, dayBars(byDay(swissArticles.map((i) => i.published)), C.dim, null, dim),
-      `from ${swissArticles.length} articles, by day`, "h-daily"));
+      `from ${swissArticles.length} articles`, "h-daily"));
   $("brief").replaceChildren(...tiles);
 }
 
