@@ -87,6 +87,22 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(collect.safe_link(" https://a.ch/x "), "https://a.ch/x")
 
 
+class TickerTests(unittest.TestCase):
+    def test_a_ticker_reopened_is_dated_from_its_headline(self):
+        """watson, 22.12.2026: a ticker opened on the 20th, a new address and headline for each attack."""
+        def article(n, title, day):
+            return {"id": str(n), "title": title, "link": f"https://e.ch/{n}", "source": "t", "source_name": "T", "kind": "press",
+                    "lang": "de", "published": day, "category": "incident", "swiss": True}
+        now = dt.datetime(2026, 12, 22, 15, 0, tzinfo=dt.timezone.utc)
+        old = "2026-12-20T10:27:46Z"
+        items = {i["id"]: i for i in collect.merge([], [
+            article(1, "Datendiebstahl bei Vaudoise +++ Rolex", old), article(2, "Datendiebstahl bei Vaudoise", old),
+            article(3, "Uni Basel +++ Galaxus", "2026-12-22T14:40:00Z")], now)}
+        self.assertEqual([items[k]["published"] for k in "123"], [collect.iso(now), old, "2026-12-22T14:40:00Z"])
+        later = collect.merge(list(items.values()), [], now + dt.timedelta(days=1))
+        self.assertEqual({i["id"]: i["published"] for i in later}["1"], collect.iso(now), "once, not at every run")
+
+
 class RuleTests(unittest.TestCase):
     def test_cyber_filter(self):
         self.assertTrue(RULES.is_cyber("Datenleck bei Zürcher Spital"))
