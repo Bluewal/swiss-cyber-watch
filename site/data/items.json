@@ -1,5 +1,31 @@
 [
  {
+  "id": "6aca14b258dc1bc6",
+  "title": "Au tour d'Ikea et de Vaudoise Assurances d'être piratés",
+  "link": "https://www.20min.ch/fr/story/cyberattaques-au-tour-d-ikea-et-de-vaudoise-assurances-d-etre-pirates-103690284",
+  "source": "20min-fr",
+  "source_name": "20 minutes",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-22T17:21:49Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Ikea",
+  "ai_same": "1c9a7a418eeda7d9",
+  "first_seen": "2026-12-22T17:47:50Z",
+  "cluster": "1c9a7a418eeda7d9",
+  "places": [
+   "Lausanne"
+  ]
+ },
+ {
   "id": "ea5d25225364cf22",
   "title": "Les cyberattaques vont-elles redonner vie à l'argent liquide?",
   "link": "https://www.20min.ch/fr/story/argent-les-cyberattaques-vont-elles-redonner-vie-a-l-argent-liquide-103690331",
@@ -85,6 +111,31 @@
   "first_seen": "2026-12-22T16:47:50Z",
   "places": [],
   "cluster": "1a8830a57f72e557"
+ },
+ {
+  "id": "0f7ba254db4c5c41",
+  "title": "IKEA data breach affects 723,000 Swiss customers",
+  "link": "https://www.swissinfo.ch/eng/various/ikea-data-breach-affects-723000-customers-in-switzerland/92585198",
+  "source": "swissinfo",
+  "source_name": "Swissinfo",
+  "kind": "press",
+  "lang": "en",
+  "published": "2026-12-22T16:14:04Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "IKEA",
+  "ai_same": "1c9a7a418eeda7d9",
+  "first_seen": "2026-12-22T17:47:50Z",
+  "cluster": "1c9a7a418eeda7d9",
+  "places": [],
+  "ai2": "2026-12-22"
  },
  {
   "id": "fd2ffedaaa95f681",
