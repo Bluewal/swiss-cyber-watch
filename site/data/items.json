@@ -41,15 +41,14 @@
   "ai_model": "deepseek-v4.1-flash-1214",
   "ai_rev": "2026-12-18",
   "ai_swiss": "yes",
-  "ai_place": "ZURIGO",
+  "ai_place": "",
   "ai_target": "Ikea",
   "ai_same": "71306fa477e7fdab",
   "first_seen": "2026-12-22T14:47:54Z",
   "cluster": "1c9a7a418eeda7d9",
-  "places": [
-   "Zurich"
-  ],
-  "ai2": "2026-12-22"
+  "places": [],
+  "ai2": "2026-12-22",
+  "corrected": true
  },
  {
   "id": "ebc6be3089ebd506",
@@ -121,7 +120,7 @@
   "ai_target": "Vaudoise Assurances",
   "ai_same": "",
   "first_seen": "2026-12-22T14:47:54Z",
-  "cluster": "aa6890449e2e1406",
+  "cluster": "265dfbdc29bdb643",
   "places": [
    "Lausanne"
   ]
@@ -1179,12 +1178,14 @@
   "ai_rev": "2026-12-18",
   "ai_swiss": "yes",
   "ai_place": "",
-  "ai_target": "Vaudoise",
+  "ai_target": "FMEP",
   "ai_same": "",
   "first_seen": "2026-12-22T14:47:54Z",
-  "cluster": "aa6890449e2e1406",
+  "cluster": "abee10c6c94d2bd8",
   "places": [],
-  "recap": true
+  "recap": true,
+  "same_as": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/",
+  "corrected": true
  },
  {
   "id": "b4ec1d3c254f7772",

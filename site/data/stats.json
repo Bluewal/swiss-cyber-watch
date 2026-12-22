@@ -437,7 +437,7 @@
   },
   {
    "day": "2026-12-20",
-   "incident": 2,
+   "incident": 1,
    "other": 2
   },
   {
@@ -447,7 +447,7 @@
   },
   {
    "day": "2026-12-22",
-   "incident": 1,
+   "incident": 2,
    "other": 1
   }
  ],
@@ -694,7 +694,7 @@
    "incidents": 20,
    "incident_started": {
     "1c9a7a418eeda7d9": "2026-12-22T14:19:07Z",
-    "aa6890449e2e1406": "2026-12-20T10:27:46Z",
+    "265dfbdc29bdb643": "2026-12-22T14:26:36Z",
     "087cb2720537d3c7": "2026-12-21T16:01:44Z",
     "2709bbc9814dc983": "2026-12-17T18:59:43Z",
     "b713db85dd5836ef": "2026-12-19T11:38:33Z",
@@ -719,7 +719,7 @@
    "official": 3,
    "incident_stories": [
     "1c9a7a418eeda7d9",
-    "aa6890449e2e1406",
+    "265dfbdc29bdb643",
     "087cb2720537d3c7",
     "2709bbc9814dc983",
     "b713db85dd5836ef",
@@ -744,11 +744,11 @@
    "places": [
     {
      "name": "Zurich",
-     "stories": 6,
-     "incidents": 6,
-     "last": "1c9a7a418eeda7d9",
-     "newest": "2026-12-22T14:43:52Z",
-     "started": "2026-12-22T14:19:07Z"
+     "stories": 5,
+     "incidents": 5,
+     "last": "2709bbc9814dc983",
+     "newest": "2026-12-21T14:57:02Z",
+     "started": "2026-12-18T10:24:47Z"
     },
     {
      "name": "Geneva",
@@ -762,9 +762,9 @@
      "name": "Lausanne",
      "stories": 4,
      "incidents": 3,
-     "last": "aa6890449e2e1406",
+     "last": "265dfbdc29bdb643",
      "newest": "2026-12-22T14:26:36Z",
-     "started": "2026-12-20T10:27:46Z"
+     "started": "2026-12-22T14:26:36Z"
     },
     {
      "name": "Baden",
@@ -869,7 +869,7 @@
    "incidents": 33,
    "incident_started": {
     "1c9a7a418eeda7d9": "2026-12-22T14:19:07Z",
-    "aa6890449e2e1406": "2026-12-20T10:27:46Z",
+    "265dfbdc29bdb643": "2026-12-22T14:26:36Z",
     "087cb2720537d3c7": "2026-12-21T16:01:44Z",
     "2709bbc9814dc983": "2026-12-17T18:59:43Z",
     "b713db85dd5836ef": "2026-12-19T11:38:33Z",
@@ -905,7 +905,7 @@
    "official": 10,
    "incident_stories": [
     "1c9a7a418eeda7d9",
-    "aa6890449e2e1406",
+    "265dfbdc29bdb643",
     "087cb2720537d3c7",
     "2709bbc9814dc983",
     "b713db85dd5836ef",
@@ -941,11 +941,11 @@
    "places": [
     {
      "name": "Zurich",
-     "stories": 8,
-     "incidents": 7,
-     "last": "1c9a7a418eeda7d9",
-     "newest": "2026-12-22T14:43:52Z",
-     "started": "2026-12-22T14:19:07Z"
+     "stories": 7,
+     "incidents": 6,
+     "last": "2709bbc9814dc983",
+     "newest": "2026-12-21T14:57:02Z",
+     "started": "2026-12-18T10:24:47Z"
     },
     {
      "name": "Geneva",
@@ -967,9 +967,9 @@
      "name": "Lausanne",
      "stories": 4,
      "incidents": 3,
-     "last": "aa6890449e2e1406",
+     "last": "265dfbdc29bdb643",
      "newest": "2026-12-22T14:26:36Z",
-     "started": "2026-12-20T10:27:46Z"
+     "started": "2026-12-22T14:26:36Z"
     },
     {
      "name": "St. Gallen",
@@ -1098,7 +1098,7 @@
    "incidents": 34,
    "incident_started": {
     "1c9a7a418eeda7d9": "2026-12-22T14:19:07Z",
-    "aa6890449e2e1406": "2026-12-20T10:27:46Z",
+    "265dfbdc29bdb643": "2026-12-22T14:26:36Z",
     "087cb2720537d3c7": "2026-12-21T16:01:44Z",
     "2709bbc9814dc983": "2026-12-17T18:59:43Z",
     "b713db85dd5836ef": "2026-12-19T11:38:33Z",
@@ -1135,7 +1135,7 @@
    "official": 19,
    "incident_stories": [
     "1c9a7a418eeda7d9",
-    "aa6890449e2e1406",
+    "265dfbdc29bdb643",
     "087cb2720537d3c7",
     "2709bbc9814dc983",
     "b713db85dd5836ef",
@@ -1172,11 +1172,11 @@
    "places": [
     {
      "name": "Zurich",
-     "stories": 8,
-     "incidents": 7,
-     "last": "1c9a7a418eeda7d9",
-     "newest": "2026-12-22T14:43:52Z",
-     "started": "2026-12-22T14:19:07Z"
+     "stories": 7,
+     "incidents": 6,
+     "last": "2709bbc9814dc983",
+     "newest": "2026-12-21T14:57:02Z",
+     "started": "2026-12-18T10:24:47Z"
     },
     {
      "name": "Bern",
@@ -1198,9 +1198,9 @@
      "name": "Lausanne",
      "stories": 4,
      "incidents": 3,
-     "last": "aa6890449e2e1406",
+     "last": "265dfbdc29bdb643",
      "newest": "2026-12-22T14:26:36Z",
-     "started": "2026-12-20T10:27:46Z"
+     "started": "2026-12-22T14:26:36Z"
     },
     {
      "name": "St. Gallen",
