@@ -319,8 +319,6 @@ function unusualWeeks(weekly) {
   return { median, odd: weekly.map((w) => w.count >= 5 && w.count > 2 * median) };
 }
 
-// Claims posted since the reader's previous visit (none on a first visit, as for stories), among the latest
-// eight the collector keeps: "8+" beyond.
 // Claims of the last 24 hours: marked on the tile and in the list, the same for every reader (the map's rule
 // for incidents). Not "since your visit": a claim is read every two hours, often after a visit that came
 // later than its time, and was then never marked (21.12.2026: a Swiss claim at 18:57, unseen).

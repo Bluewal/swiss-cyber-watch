@@ -1,14 +1,14 @@
-// About page: turn "new since your previous visit" off or on. Off forgets the time of the previous visit
-// (localStorage "scw-visit") and stops recording it; on lets the dashboard record it again.
+// About page: turn "new to you" off or on. Off forgets which incidents were seen (localStorage "scw-seen")
+// and stops recording them; on lets the dashboard record them again.
 (() => {
   const btn = document.getElementById("visit-toggle"), state = document.getElementById("visit-state");
   if (!btn) return;
-  const KEY = "scw-visit", OFF = "scw-new-off";
+  const KEY = "scw-seen", OFF = "scw-new-off";
   const show = () => {
     let off;
     try { off = localStorage.getItem(OFF) === "1"; } catch (e) { btn.hidden = true; state.textContent = "Your browser blocks storage: nothing is kept."; return; }
-    btn.textContent = off ? "Turn on \u201cnew since your previous visit\u201d" : "Turn off \u201cnew since your previous visit\u201d";
-    state.textContent = off ? "Off: no visit time is kept." : "On.";
+    btn.textContent = off ? "Turn on \u201cnew to you\u201d" : "Turn off \u201cnew to you\u201d";
+    state.textContent = off ? "Off: nothing is kept about what you have seen." : "On.";
     btn.hidden = false;
   };
   btn.addEventListener("click", () => {

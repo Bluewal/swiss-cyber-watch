@@ -2,6 +2,7 @@
 "use strict";
 
 function bind() {
+  bindBand();
   document.querySelectorAll(".periods button").forEach((b) => b.addEventListener("click", () => {
     const days = Number(b.dataset.days);
     if (days === state.days) return;
@@ -37,8 +38,6 @@ function bind() {
     });
   });
   $("more").addEventListener("click", () => { state.shown += PAGE; renderFeed(ITEMS); });
-  // Its job done, the band fades; its room stays until the next load, so nothing jumps.
-  $("p-visit").addEventListener("click", (e) => e.currentTarget.classList.add("read"));
 }
 
 /* ---------------------------------------------------------------- live updates */
@@ -96,9 +95,6 @@ async function applyUpdate() {
   if (!Array.isArray(items) || !stats) return;  // keep what is shown; the next check tries again
   const before = incidentStories();
   ITEMS = items; STATS = stats; META = meta; RADAR = radar; REPORTS = reports;
-  VISIT.since = VISIT.seen ?? VISIT.prev;
-  $("p-visit").classList.remove("read");
-  noteSeen();
   addExtraPlaces();
   for (const c of clusters(ITEMS.filter((i) => i.swiss))) {
     if (c.latest.category === "incident" && !before.has(c.items[0].cluster)) storyPlaces(c).forEach((n) => ARRIVED.add(n));
@@ -108,21 +104,19 @@ async function applyUpdate() {
       .filter((c) => c.latest.category === "incident" && !before.has(c.items[0].cluster)).length;
     if (hiddenArrivals) document.title = `(${hiddenArrivals}) ${BASE_TITLE}`;
   }
-  // A page open on screen all day (a wall display) never reloads nor comes back to its tab: its visit is
-  // renewed here, at the quiet moment new data is shown, once it is over (resumeVisit).
-  if (!document.hidden) resumeVisit();
+  loadSeen();
   renderStatus();
   renderSources();
   renderRansomware();
   renderTicker();
   render();
+  renderBand();
 }
 
 function watchForUpdates() {
   for (const type of ["scroll", "pointerdown", "keydown"]) {
     window.addEventListener(type, () => {
       lastActivity = Date.now();
-      touchVisit();
       if (pendingMeta && window.scrollY < 200) applyUpdate();
     }, { passive: true });
   }
@@ -131,8 +125,6 @@ function watchForUpdates() {
     else {
       // Back on the tab: the count in its title has done its job.
       hiddenArrivals = 0; document.title = BASE_TITLE;
-      if (resumeVisit()) { VISIT.since = VISIT.seen ?? VISIT.prev; $("p-visit").classList.remove("read"); render(); }  // a new visit: the "new" marks are drawn again
-      touchVisit();
       checkForUpdate();
     }
   });
@@ -157,16 +149,17 @@ async function init() {
     if (id8) focusIncident(id8); else selectPlace(placeFromHash(), true);
   });
   if (!Array.isArray(ITEMS)) ITEMS = [];
+  loadSeen();
   renderStatus();
   renderSources();
   renderRansomware();
   renderTicker();
   render();
+  renderBand();
   FIRST_RENDER_DONE = true;
   if (state.place) $("h-feed").scrollIntoView({ block: "start" });
   setInterval(renderStatus, 60e3);
   watchForUpdates();
-  watchLog();
   // The incident list is fitted to the map's height: measured again once the web fonts are in.
   if (document.fonts) document.fonts.ready.then(() => { renderIncidents(inPeriod(ITEMS)); slidePicks(); });
   // A link to one incident: opened once the list has its final layout (fonts in).

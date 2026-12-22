@@ -133,7 +133,7 @@ function renderBrief() {
     for (let k = n - 1; k >= 0; k--) rwKeys.push(new Date(dataTime() - k * 86400e3).toISOString().slice(0, 10));
     const rwTile = tile("k-rw", "warn", "ransomware", claims, dayBars(rwKeys.map((d) => rw[d] || 0), C.warn),
       top ? `claims · top: ${top.name} (${top.count})` : "leak-site claims, not confirmed", "h-rw", null, `${n}d`);
-    // Claims posted since the previous visit: "+2 new", beside the figure.
+    // Claims of the last 24 hours: "+2 new", beside the figure.
     const fresh = newClaims(rwData);
     const num = rwTile.querySelector(".num");
     num.querySelector(".rw-new")?.remove();
