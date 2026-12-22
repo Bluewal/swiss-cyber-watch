@@ -34,6 +34,9 @@ microsoft google apple windows linux android chatgpt bundesrat conseil federal f
 """.split())
 
 
+TICKER_LATE = dt.timedelta(hours=6)
+
+
 def merge(existing: list[dict], new: list[dict], now: dt.datetime, ambiguous: frozenset = frozenset()) -> list[dict]:
     """Add new items, keep first_seen, drop expired ones, assign story clusters."""
     by_id = {item["id"]: item for item in existing}
@@ -45,6 +48,13 @@ def merge(existing: list[dict], new: list[dict], now: dt.datetime, ambiguous: fr
             continue
         item["first_seen"] = iso(now)
         by_id[item["id"]] = item
+
+    # A live ticker ("Datenleck bei Ikea +++ Vaudoise") gets a new headline, and at watson a new address, at each attack,
+    # but keeps the date it was opened: its headline is dated from when it was read, or today's incident would begin
+    # days ago (22.12.2026: the Vaudoise, then Ikea, "since 20 Dec").
+    for item in by_id.values():
+        if "+++" in item["title"] and parse_iso(item["first_seen"]) - parse_iso(item["published"]) > TICKER_LATE:
+            item["published"] = item["first_seen"]
 
     oldest = now - dt.timedelta(days=KEEP_DAYS)
     items = [i for i in by_id.values() if parse_iso(i["published"]) >= oldest]
