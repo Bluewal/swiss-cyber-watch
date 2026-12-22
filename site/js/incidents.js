@@ -126,6 +126,8 @@ function quietSources() {
 // No incident at all in the period: said plainly, with the next longer period drawn day by day (when was the
 // last one, how busy was it before) and one click away. A fact, no praise: a quiet press is not a safe country.
 function quietBlock() {
+  // No article at all is a file that did not load, never a quiet country.
+  if (!ITEMS.length) return el("div", { class: "quiet" }, el("p", { class: "quiet-t", text: "The articles could not be loaded" }));
   const late = !META.generated || Date.now() - Date.parse(META.generated) > STALE_MS;
   const block = el("div", { class: "quiet" },
     el("p", { class: "quiet-t", text: late ? "The data is late: no recent incident to show" : `No Swiss incident reported in the last ${state.days} days` }),
@@ -146,6 +148,8 @@ function quietBlock() {
   return block;
 }
 
+let LOG_COUNT = 0;  // the number last shown above the log
+
 function renderIncidents(period) {
   const box = $("incidents");
   // Same definition as the "incidents" key figure: Swiss-related stories whose headline reports an
@@ -159,9 +163,17 @@ function renderIncidents(period) {
   box.replaceChildren();
   // The figure counts incidents that began in the period; the log also lists later articles on earlier
   // ones (marked "since …"). Said here, so the log and the figure never seem to disagree.
+  // A period that reaches back before the collection says so on the same line: the log never jumps.
   const followUps = F && !state.place ? all.length - (F.incidents || 0) : 0;
-  if (followUps > 0) {
-    box.append(el("p", { class: "inc-follow", text: `${F.incidents ? `${F.incidents} new` : "No new incident"} · ${followUps} follow-up${followUps > 1 ? "s" : ""} of earlier ${F.incidents ? "incidents" : "ones"}` }));
+  if (F && !state.place && (F.incidents || followUps > 0)) {
+    const parts = [F.incidents ? " new" : "No new incident"];
+    if (followUps > 0) parts.push(`${followUps} follow-up${followUps > 1 ? "s" : ""} of earlier ${F.incidents ? "incidents" : "ones"}`);
+    if (partialPeriod()) parts.push(`incomplete before ${shortDate(localDay(coverageStart()))}`);
+    // The number runs from the one shown to the one of the period picked (21 -> 34).
+    const n = el("span", { "data-v": String(LOG_COUNT || F.incidents) });
+    if (F.incidents) countUp(n, F.incidents);
+    LOG_COUNT = F.incidents;
+    box.append(el("p", { class: "inc-follow" }, F.incidents ? n : null, parts.join(" · ")));
   }
   // Since the previous visit: new incidents and known ones with new articles, said once in the band at the
   // top (index.html, #p-visit); it leads to this log.

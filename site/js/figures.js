@@ -1,4 +1,4 @@
-/* Swiss Cyber Watch: the key figures: four tiles over the period picked. */
+/* Swiss Cyber Watch: the key figures: four tiles, a summary that does not move. */
 "use strict";
 
 // The incident stories of the period, by cluster id (the collector's list): the map shows those only.
@@ -7,18 +7,13 @@ function incidentSet() {
   return new Set(F && F.incident_stories ? F.incident_stories : []);
 }
 
-// Leak-site claims are counted over 30 days at least: they are posted in bursts, often weeks after the attack,
-// so a week says little (as on the ransomware panel). 7 and 30 days: 30; 90 days: 90.
-const claimDays = () => Math.max(30, state.days);
+// Each tile keeps its own period, whatever the one picked for the log and the map. Leak-site claims are counted over
+// 30 days: they are posted in bursts, often weeks after the attack, so a week says little. Web attacks: 30 too, for a recent state at the
+// top; their panel shows 90 days, all the history kept, over which the usual level is measured.
+const TILE_DAYS = 7, CLAIM_DAYS = 30, RADAR_DAYS = 30;
 
-// Leak-site claims over claimDays(), from the daily counts (the 30-day figure as the collector counts it).
-function claimsInPeriod() {
-  const rw = STATS.ransomware;
-  if (!rw) return null;
-  if (claimDays() === 30 && rw.last30 != null) return rw.last30;
-  const since = new Date(dataTime() - claimDays() * 86400e3).toISOString().slice(0, 10);
-  return Object.entries(rw.daily90 || {}).filter(([d]) => d > since).reduce((n, [, c]) => n + c, 0);
-}
+// Leak-site claims over CLAIM_DAYS, as the collector counts them.
+const claimsInPeriod = () => (STATS.ransomware ? STATS.ransomware.last30 : null);
 
 // The key figures as four tiles, each with its days drawn as small bars. Each tile leads to its panel.
 // Days before the collection started are drawn as dots, not as zero: no trend is shown that the data cannot give.
@@ -64,23 +59,23 @@ function shareBars(values, typical, odd) {
 // The days of the period, oldest first, as "YYYY-MM-DD" (UTC, like the collector): from the day the
 // period starts (a rolling window, so that first day is partly in it) to the day of the data.
 // `covered`: the collection ran that day; earlier days hold only what the feeds still listed.
-function periodDays() {
-  const end = dataTime(), since = end - state.days * 86400e3, start = coverageStart();
+function periodDays(n) {
+  const end = dataTime(), since = end - n * 86400e3, start = coverageStart();
   const startDay = start === null ? "" : localDay(start);
   return localDays(since, end).map((day) => ({ day, covered: day >= startDay }));
 }
 
 function renderBrief() {
-  const F = figures() || {}, claims = claimsInPeriod(), partial = partialPeriod();
+  const F = figures(TILE_DAYS) || {}, claims = claimsInPeriod(), partial = partialPeriod(TILE_DAYS);
   // Every tile's bars add up to its figure: the bars are counted from the same data, by day.
-  const days = periodDays(), dim = days.map((d) => !d.covered);
-  const since = dataTime() - state.days * 86400e3;
+  const days = periodDays(TILE_DAYS), dim = days.map((d) => !d.covered);
+  const since = dataTime() - TILE_DAYS * 86400e3;
   const byDay = (times) => {
     const m = new Map();
     for (const t of times) if (Date.parse(t) >= since) { const d = localDay(t); m.set(d, (m.get(d) || 0) + 1); }
     return days.map((d) => m.get(d.day) || 0);
   };
-  const win = `${state.days}d${partial ? "*" : ""}`;
+  const win = `${TILE_DAYS}d${partial ? "*" : ""}`;
   const tile = (id, cls, label, value, bars, sub, go, source, full) => {
     let t = $(id);
     if (!t) {
@@ -92,18 +87,12 @@ function renderBrief() {
         el("b", { class: "num" }, el("span", { class: "v" })), el("div", { class: "spark" }), el("div", { class: "k-meta" }));
       t.addEventListener("click", (e) => { e.preventDefault(); goTo(go, source); });
     }
-    // Ransomware and web attacks keep their own history: their period is complete whatever the collection start.
-    t.querySelector(".k-win").textContent = typeof full === "string" ? full : full ? `${state.days}d` : win;
-    // In the colour of the period picked when the tile follows it; in grey, its own period (js/panels.js, renderPeriods).
-    t.querySelector(".k-win").classList.toggle("on", typeof full !== "string" || full === `${state.days}d`);
+    // Each tile has its own period, always the same: the summary does not move with the period of the log.
+    t.querySelector(".k-win").textContent = full || win;
     // The figure in its own span: counting up rewrites its text, and took with it the "+N new" beside it
     // (21.12.2026: never seen on the ransomware tile, except with reduced motion, where nothing counts).
     countUp(t.querySelector(".num .v"), value);
-    // A period picked by the reader: the bars of a tile whose figures changed ease in, as the charts do
-    // (style.css, .switch .spark.moved); a tile the period does not change (ransomware, 7 to 30 days) stays.
-    const spark = t.querySelector(".spark"), sig = `${value}|${bars.outerHTML.length}|${bars.querySelectorAll("rect").length}`;
-    spark.classList.toggle("moved", spark.dataset.sig !== undefined && spark.dataset.sig !== sig);
-    spark.dataset.sig = sig;
+    const spark = t.querySelector(".spark");
     spark.replaceChildren(bars);
     // sub: a string, or [words shown on narrow screens only, words].
     if (Array.isArray(sub)) t.querySelector(".k-meta").replaceChildren(el("span", { class: "k-narrow", text: sub[0] }), sub[1]);
@@ -115,14 +104,15 @@ function renderBrief() {
   // None in the period: when the last one was, further back. The zero is not in the alert colour (.nil).
   const past = Object.values(((STATS.periods || {})["90"] || {}).incident_started || {}).sort();
   const latest = starts.length ? `latest ${ago(starts[starts.length - 1])}` : past.length ? `latest ${ago(past[past.length - 1])}` : "none in 90 days";
-  const tiles = [
+  // Without the collector's figures (file not loaded) there is no tile: a zero would be false.
+  const tiles = !figures(TILE_DAYS) ? [] : [
     // "Reported": counted from press and official reports, not every incident in Switzerland. On a phone the
     // word moves from the label (it would wrap) to the line below.
     tile("k-inc", "crit", ["reported ", "incidents"], F.incidents || 0, dayBars(byDay(Object.values(F.incident_started || {})), C.crit, null, dim),
       ["reported · ", `new · ${latest}`], "h-incidents"),
   ];
   const rwData = STATS.ransomware || {};
-  tiles[0].classList.toggle("nil", !F.incidents);
+  if (tiles.length) tiles[0].classList.toggle("nil", !F.incidents);
   // Mandatory reports to the OFCS: the last whole month, whatever the period (published by month only), and the 13
   // months of the panel. In grey: not the press reports of the first tile. The tiles follow the panels, from the best
   // established to the least: the press, the authorities, the claims of criminals, the automated traffic.
@@ -136,9 +126,9 @@ function renderBrief() {
   if (claims != null) {
     const rw = rwData.daily90 || {};
     // The most active group, where the collector gives it for the period (30 and 90 days): a group, never a victim.
-    const n = claimDays(), top = n === 30 ? rwData.top_group_30d : (rwData.top_groups_90d || [])[0];
+    const n = CLAIM_DAYS, top = rwData.top_group_30d;
     // Claims are known for 90 days whatever the collection start: ransomware.live keeps them. Its days are
-    // calendar dates (UTC); one bar per day over claimDays(), so the bars add up to the figure.
+    // calendar dates (UTC); one bar per day over CLAIM_DAYS, so the bars add up to the figure.
     const rwKeys = [];
     for (let k = n - 1; k >= 0; k--) rwKeys.push(new Date(dataTime() - k * 86400e3).toISOString().slice(0, 10));
     const rwTile = tile("k-rw", "warn", "ransomware", claims, dayBars(rwKeys.map((d) => rw[d] || 0), C.warn),
@@ -156,7 +146,7 @@ function renderBrief() {
   if (rdays.length) {
     const sorted = rdays.map((d) => rd[d].share).sort((a, b) => a - b), typical = sorted[Math.floor(sorted.length / 2)];
     const last = rdays[rdays.length - 1], keys = [];
-    for (let k = state.days - 1; k >= 0; k--) keys.push(new Date(Date.parse(last) - k * 86400e3).toISOString().slice(0, 10));
+    for (let k = RADAR_DAYS - 1; k >= 0; k--) keys.push(new Date(Date.parse(last) - k * 86400e3).toISOString().slice(0, 10));
     const shares = keys.map((k) => (rd[k] ? rd[k].share : 0));
     const odd = shares.map((v) => typical > 0 && v > 2 * typical);
     const ranks = keys.map((k) => rd[k] && rd[k].rank).filter(Boolean).sort((a, b) => a - b);
@@ -165,7 +155,7 @@ function renderBrief() {
     // The figure is the typical rank; the bars are the daily share (higher = more targeted), with the usual
     // share dashed, so a reader sees at once whether the period was quiet.
     const t = tile("k-web", "", "web attacks", 0, shareBars(shares, typical, odd),
-      `typical rank · ${n ? `${n} unusual ${n > 1 ? "days" : "day"}` : "no unusual day"}`, "h-radar", null, true);
+      `typical rank · ${n ? `${n} unusual ${n > 1 ? "days" : "day"}` : "no unusual day"}`, "h-radar", null, `${RADAR_DAYS}d`);
     const num = t.querySelector(".num .v");
     num.dataset.v = ""; num.textContent = rank ? ordinal(rank) : "100+";
     tiles.push(t);
@@ -178,7 +168,7 @@ function goTo(id, source) {
   if (source) {
     state.source = source; state.cat = "all"; state.shown = PAGE;
     $("f-source").value = state.source;
-    renderFeed(inPeriod(ITEMS));
+    renderFeed(ITEMS);
   }
   $(id).closest("section").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
 }

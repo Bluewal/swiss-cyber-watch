@@ -22,18 +22,36 @@ let FEED_REFILTER = false;  // set by the feed filters (renderFeed)
 function refilter(control) {
   const before = control.getBoundingClientRect().top;
   FEED_REFILTER = true;
-  renderFeed(inPeriod(ITEMS));
+  renderFeed(ITEMS);
   const shift = control.getBoundingClientRect().top - before;
   if (Math.abs(shift) > 1) window.scrollBy(0, shift);
 }
-const state = { days: 7, cat: "all", swiss: true, source: "", q: "", shown: PAGE, place: null, incOpen: false, day: null,
+const state = { days: 7, radar: 90, cat: "all", swiss: true, source: "", q: "", shown: PAGE, place: null, incOpen: false, day: null,
                 target: null, targetAt: 0 };
 let ITEMS = [], STATS = {}, META = {}, RADAR = null, REPORTS = null;
 // The opening animations (map, bars, sparklines, counters) play once, on the first render. After that,
 // a period switch, a filter or a resize updates the page calmly instead of replaying them.
 let RENDERED = false;
 function settle() { document.body.classList.add("calm"); }
-let switchTimer = null;
+// A period picked by the reader: only the block it commands moves (style.css, .moving). Live updates stay still.
+function easePanel(block, draw) {
+  block.classList.remove("moving");
+  void block.offsetWidth;  // picked again before the end: the animation starts over
+  block.classList.add("moving");
+  draw();
+  clearTimeout(block.moveTimer);
+  block.moveTimer = setTimeout(() => block.classList.remove("moving"), 900);
+}
+// The blue of a switch, under the period picked (style.css, .pick): placed at once, then it slides.
+function slidePicks() {
+  for (const pick of document.querySelectorAll(".pick")) {
+    const on = pick.querySelector("button.active");
+    if (!on || !on.offsetWidth) continue;
+    pick.style.setProperty("--x", `${on.offsetLeft}px`);
+    pick.style.setProperty("--w", `${on.offsetWidth}px`);
+    if (!pick.classList.contains("ready")) requestAnimationFrame(() => requestAnimationFrame(() => pick.classList.add("ready")));
+  }
+}
 /* "New since your last visit". The browser keeps one record, the time of the visit before this one, and
    nothing else; it is never sent anywhere. A visit ends after 30 minutes away, so a reload keeps the marks;
    it also ends an hour after it began, so a page kept open and used all day does not keep marking what came
@@ -227,13 +245,16 @@ function countUp(node, value) {
   requestAnimationFrame(step);
 }
 
-async function getJSON(path, fallback) {
+// One more try after a moment: a file that failed once (a train tunnel, a passing error) must not leave a hole.
+async function getJSON(path, fallback, again = true) {
   try {
     const res = await fetch(path, { cache: "no-cache" });
     if (!res.ok) throw new Error(res.status);
     return await res.json();
   } catch (e) {
-    return fallback;
+    if (!again) return fallback;
+    await new Promise((done) => setTimeout(done, 1500));
+    return getJSON(path, fallback, false);
   }
 }
 
@@ -245,15 +266,15 @@ function coverageStart() {
   return Number.isFinite(t) ? t : null;
 }
 
-function partialPeriod() {
+function partialPeriod(days = state.days) {
   const start = coverageStart();
-  return start !== null && start > Date.now() - state.days * 86400e3;
+  return start !== null && start > Date.now() - days * 86400e3;
 }
 
 // Periods are counted from the time the data was collected, like the figures the collector computes.
 const dataTime = () => Date.parse((STATS.periods || {}).generated || META.generated || "") || Date.now();
-// The figures of the selected period, counted once by the collector (stats.json, periods).
-const figures = () => (STATS.periods || {})[String(state.days)] || null;
+// The figures of a period (the one picked, for the log and the map), counted once by the collector (stats.json, periods).
+const figures = (days = state.days) => (STATS.periods || {})[String(days)] || null;
 // Swiss-related stories of a period, by cluster id: what the collector's figures refer to.
 const swissStories = (period) => new Map(clusters(period.filter((i) => i.swiss)).map((c) => [c.items[0].cluster, c]));
 
