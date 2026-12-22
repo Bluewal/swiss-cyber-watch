@@ -22,13 +22,13 @@
 /about.js
   Cache-Control: no-cache
 
-# The scripts of /js/ and style.css are only ever linked with a content hash (?v=..., added by the deploy step),
-# so a browser may keep each version for good: a new version has a new URL.
+# Asked again on every visit (a short "unchanged" answer when nothing moved), never kept for good: a page opened in the
+# seconds of a deploy can get an old script at a new address, and kept it for a year (22.12.2026).
 /js/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: no-cache
 
 /style.css
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: no-cache
 
 /404.html
   Cache-Control: no-cache

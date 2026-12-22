@@ -151,7 +151,7 @@ Wrangler and its packages are pinned with their hashes in `tools/deploy/package-
 - **Gauge and charts.** A hairline under "updated" fills from the last collection to the next one (a CSS animation started once per run; hidden when no run is announced). Charts keep the day under the mouse bright and dim the others; the key-figure bars rise as they are drawn (not on live updates).
 - **Link to an incident.** `#incident-<organisation>-<id>` (the first 8 characters of one of its articles' ids, so the link survives regrouping) opens the page on that story: the period is chosen, the story opened and marked, its place answers on the map. *copy link* in an opened story shares it (the share sheet on a phone).
 - **Scripts.** Seven plain scripts in `site/js/`, loaded in order by `index.html` and sharing one scope (no modules, no build step): `core.js` (state, visits, helpers, data), `map.js`, `top.js` (ticker, status, gauge), `incidents.js`, `panels.js` (charts, ransomware, feed, sources, `render()`), `figures.js` (key figures), `main.js` (start-up, live updates).
-- **Cache.** The deploy step gives `style.css`, every script of `site/js/` and `about.js` a content hash in their URL (`?v=…`) on every page and checks it, so a browser never keeps an old copy after a deploy.
+- **Cache.** The deploy step gives `style.css`, every script of `site/js/` and `about.js` a content hash in their URL (`?v=…`) on every page and checks it, and the browser asks again on every visit (`no-cache`): even a page opened in the seconds of a deploy is right at its next load.
 
 ## Home screen icon
 
