@@ -126,6 +126,8 @@ function quietSources() {
 // No incident at all in the period: said plainly, with the next longer period drawn day by day (when was the
 // last one, how busy was it before) and one click away. A fact, no praise: a quiet press is not a safe country.
 function quietBlock() {
+  // No article at all is a file that did not load, never a quiet country.
+  if (!ITEMS.length) return el("div", { class: "quiet" }, el("p", { class: "quiet-t", text: "The articles could not be loaded" }));
   const late = !META.generated || Date.now() - Date.parse(META.generated) > STALE_MS;
   const block = el("div", { class: "quiet" },
     el("p", { class: "quiet-t", text: late ? "The data is late: no recent incident to show" : `No Swiss incident reported in the last ${state.days} days` }),

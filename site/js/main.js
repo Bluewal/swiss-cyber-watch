@@ -58,7 +58,8 @@ async function checkForUpdate() {
   checking = true;
   try {
     const meta = await getJSON("data/meta.json", null);
-    const shown = Date.parse(META.generated || "");
+    // A page that opened without its articles or its figures takes the current run, without waiting for a newer one.
+    const shown = ITEMS.length && STATS.periods ? Date.parse(META.generated || "") : NaN;
     if (meta && Date.parse(meta.generated) > (Number.isFinite(shown) ? shown : 0)) {
       const age = Date.now() - Date.parse(meta.generated);
       if (age < SETTLE_MS) {

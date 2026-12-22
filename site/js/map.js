@@ -537,7 +537,7 @@ function placeList(counts) {
     list.append(el("li", { class: row.incidents ? "inc" : "" }, btn));
   }
   const F = figures(), none = F ? !F.incident_stories.length : true;
-  if (!ranked.length) list.append(el("li", { class: "no-place", text: none ? `No incident to place in the last ${state.days} days` : "No place known for these incidents yet" }));
+  if (!ranked.length) list.append(el("li", { class: "no-place", text: !F || !ITEMS.length ? "Data not loaded" : none ? `No incident to place in the last ${state.days} days` : "No place known for these incidents yet" }));
 }
 
 function renderMap(period) {

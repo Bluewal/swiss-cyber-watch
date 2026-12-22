@@ -104,14 +104,15 @@ function renderBrief() {
   // None in the period: when the last one was, further back. The zero is not in the alert colour (.nil).
   const past = Object.values(((STATS.periods || {})["90"] || {}).incident_started || {}).sort();
   const latest = starts.length ? `latest ${ago(starts[starts.length - 1])}` : past.length ? `latest ${ago(past[past.length - 1])}` : "none in 90 days";
-  const tiles = [
+  // Without the collector's figures (file not loaded) there is no tile: a zero would be false.
+  const tiles = !figures(TILE_DAYS) ? [] : [
     // "Reported": counted from press and official reports, not every incident in Switzerland. On a phone the
     // word moves from the label (it would wrap) to the line below.
     tile("k-inc", "crit", ["reported ", "incidents"], F.incidents || 0, dayBars(byDay(Object.values(F.incident_started || {})), C.crit, null, dim),
       ["reported · ", `new · ${latest}`], "h-incidents"),
   ];
   const rwData = STATS.ransomware || {};
-  tiles[0].classList.toggle("nil", !F.incidents);
+  if (tiles.length) tiles[0].classList.toggle("nil", !F.incidents);
   // Mandatory reports to the OFCS: the last whole month, whatever the period (published by month only), and the 13
   // months of the panel. In grey: not the press reports of the first tile. The tiles follow the panels, from the best
   // established to the least: the press, the authorities, the claims of criminals, the automated traffic.

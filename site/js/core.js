@@ -245,13 +245,16 @@ function countUp(node, value) {
   requestAnimationFrame(step);
 }
 
-async function getJSON(path, fallback) {
+// One more try after a moment: a file that failed once (a train tunnel, a passing error) must not leave a hole.
+async function getJSON(path, fallback, again = true) {
   try {
     const res = await fetch(path, { cache: "no-cache" });
     if (!res.ok) throw new Error(res.status);
     return await res.json();
   } catch (e) {
-    return fallback;
+    if (!again) return fallback;
+    await new Promise((done) => setTimeout(done, 1500));
+    return getJSON(path, fallback, false);
   }
 }
 
