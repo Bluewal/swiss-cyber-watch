@@ -446,7 +446,9 @@ def unified(items: list[dict], name_in, poster=None, known: list[tuple[str, str]
         item["ai_model"] = str(answer.get("_model") or "").rsplit("/", 1)[-1]
         item["ai_rev"] = QUESTION_REV
         if answer.get("swiss") in SWISS_ANSWERS:
-            item["ai_swiss"] = answer["swiss"]
+            # The fallback has refused headlines naming Switzerland: its no is only a doubt (the words then decide).
+            doubt = answer["swiss"] == "no" and answer.get("_model") != UNIFIED_MODELS[0]
+            item["ai_swiss"] = "unsure" if doubt else answer["swiss"]
         text = item["title"] + " " + (item.get("teaser") or "") + (" " + url_words(item.get("link")) if URLS else "")
         written = lambda v: v.strip() if isinstance(v, str) and len(v.strip()) <= 60 and name_in(v, text) else ""
         item["ai_place"] = written(answer.get("place"))

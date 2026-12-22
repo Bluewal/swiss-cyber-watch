@@ -1199,22 +1199,29 @@ class AITests(unittest.TestCase):
     def test_swiss_words_and_model(self):
         press = {"kind": "press", "local": False}
         foreign = {"title": "Hacker greifen Kinderhilfswerk Beispiel an", "ai_swiss": "yes"}
-        named = {"title": "Cyberangriff auf die Stadt Bern", "ai_swiss": "no"}
         collect.set_labels(foreign, press, RULES)
-        collect.set_labels(named, press, RULES)
         self.assertTrue(foreign["swiss"])
-        self.assertTrue(named["swiss"], "the fallback's no never removes an article the rules mark as Swiss")
-        belgian = {"title": "Belgique: les services de la poste sont perturbés par une cyberattaque", "ai_swiss": "no",
-                   "ai_model": collect.ai.UNIFIED_MODELS[0].rsplit("/", 1)[-1]}
-        collect.set_labels(belgian, press, RULES)
-        self.assertFalse(belgian["swiss"], "the main model's no does")
-        unsure = {**belgian, "ai_swiss": "unsure"}
-        collect.set_labels(unsure, press, RULES)
-        self.assertTrue(unsure["swiss"])
+        # The words say Swiss ("la poste"): the model's no wins, its doubt or silence leaves it to the words.
+        for answer, swiss in (("no", False), ("unsure", True), (None, True)):
+            belgian = {"title": "Belgique: les services de la poste sont perturbés par une cyberattaque", "ai_swiss": answer}
+            collect.set_labels(belgian, press, RULES)
+            self.assertEqual((answer, belgian["swiss"]), (answer, swiss))
+
+    def test_the_fallback_no_is_only_a_doubt(self):
+        """It has refused headlines naming Switzerland: stored as "unsure", so the words decide."""
+        first, answer = collect.ai.UNIFIED_MODELS[0], fake_model("incident", swiss="no")
+        def poster(url, token, payload):
+            if payload["model"] == first:
+                raise collect.ai.AIError("HTTP 429")
+            return answer(url, token, payload)
+        for post, stored in ((answer, "no"), (poster, "unsure")):
+            item = {"title": "Cyberangriff auf die Stadt Bern", "published": "2026-12-20T08:00:00Z"}
+            with mock.patch.dict(os.environ, self.ENV):
+                collect.ai.unified([item], collect.in_title, post)
+            self.assertEqual(item["ai_swiss"], stored)
 
     def test_the_model_no_holds_when_the_feed_is_read_again(self):
-        """The Belgian post was Swiss again at every run that read its feed (22.12.2026): the stored answer was copied
-        without the model that gave it, so its no no longer counted."""
+        """The Belgian post was Swiss again at every run that read its feed (22.12.2026)."""
         link = "https://www.inside-it.ch/belgique-poste"
         feed = f"""<rss><channel><item><title>Belgique: les services de la poste sont perturbés par une cyberattaque</title>
         <link>{link}</link><pubDate>{NOW.strftime("%a, %d %b %Y %H:%M:%S +0000")}</pubDate></item></channel></rss>""".encode()
