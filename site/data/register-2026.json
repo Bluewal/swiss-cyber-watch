@@ -151,6 +151,26 @@
      "category": "incident",
      "title": "La liste des entreprises piratées s'allonge",
      "link": "https://www.lfm.ch/actualite/suisse/la-liste-des-entreprises-piratees-sallonge/"
+    },
+    {
+     "id": "0f7ba254db4c5c41",
+     "published": "2026-12-22T16:14:04Z",
+     "source": "swissinfo",
+     "source_name": "Swissinfo",
+     "lang": "en",
+     "category": "incident",
+     "title": "IKEA data breach affects 723,000 Swiss customers",
+     "link": "https://www.swissinfo.ch/eng/various/ikea-data-breach-affects-723000-customers-in-switzerland/92585198"
+    },
+    {
+     "id": "6aca14b258dc1bc6",
+     "published": "2026-12-22T17:21:49Z",
+     "source": "20min-fr",
+     "source_name": "20 minutes",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Au tour d'Ikea et de Vaudoise Assurances d'être piratés",
+     "link": "https://www.20min.ch/fr/story/cyberattaques-au-tour-d-ikea-et-de-vaudoise-assurances-d-etre-pirates-103690284"
     }
    ]
   },
@@ -273,6 +293,16 @@
      "category": "incident",
      "title": "«Hacker können sich besser als Polizisten oder Behörde ausgeben»",
      "link": "https://www.20min.ch/story/datenklau-im-wallis-hacker-koennen-sich-besser-als-polizisten-oder-behoerde-ausgeben-103688954"
+    },
+    {
+     "id": "905f6965dabc1ae2",
+     "published": "2026-12-22T17:00:00Z",
+     "source": "lenouvelliste",
+     "source_name": "Le Nouvelliste",
+     "lang": "fr",
+     "category": "incident",
+     "title": "FMEP, Liddes, festivals: une cyberattaque chez un prestataire valaisan expose les données de nombreuses organisations",
+     "link": "https://www.lenouvelliste.ch/valais/fmep-liddes-festivals-une-cyberattaque-chez-un-prestataire-valaisan-expose-les-donnees-de-nombreuses-organisations-1526572"
     }
    ]
   },
