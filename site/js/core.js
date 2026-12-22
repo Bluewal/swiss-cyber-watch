@@ -53,14 +53,33 @@ function slidePicks() {
   }
 }
 /* What is new to this reader, like unread mail: an incident is new until its line in the log has been on screen
-   for three seconds. The browser keeps the articles of the incidents seen (short ids, a few kB) and nothing else;
+   for three seconds. The browser keeps the articles of the incidents seen (short ids, a few kB);
    it is never sent anywhere. By article, not by time: some incidents are recognised hours after their article was
    read (3 of the first 25), and a time would pass them over in silence. A new incident holds no article seen; a
    known one says how many were added. The about page has a button that turns it off and forgets the record.
    ids: seen so far. base: what the marks compare with, fixed until new data comes, so no mark goes out under the
    eyes. Until 22.12.2026 this followed "visits" (30 minutes, one hour): the band stayed after it had been read. */
 const SEEN_KEY = "scw-seen", SEEN_OFF_KEY = "scw-new-off";
-const SEEN = { off: true, ids: new Set(), base: null, clusters: new Set() };
+const SEEN = { off: true, ids: new Set(), base: null, clusters: new Set(), feedFrom: null, oldest: new Map() };
+// The other stories of the feed follow a simpler rule: new until the page is loaded again. One time is kept, the
+// newest article shown. Back from an article opened in the same tab is not a new load: the marks stay.
+const FEED_KEY = "scw-feed", FEED_FROM_KEY = "scw-feed-from";
+const readAt = (i) => Date.parse(i.first_seen || i.published);
+function loadFeedMark() {
+  const last = Number(localStorage.getItem(FEED_KEY)) || 0, nav = performance.getEntriesByType("navigation")[0];
+  const back = SEEN.feedFrom === null && nav && nav.type === "back_forward";
+  SEEN.feedFrom = (back && Number(sessionStorage.getItem(FEED_FROM_KEY))) || last || Infinity;  // first visit: nothing is new
+  sessionStorage.setItem(FEED_FROM_KEY, String(SEEN.feedFrom));
+  localStorage.setItem(FEED_KEY, String(ITEMS.reduce((t, i) => Math.max(t, readAt(i) || 0), last)));
+  SEEN.oldest = new Map();
+  for (const i of ITEMS) SEEN.oldest.set(i.cluster, Math.min(SEEN.oldest.get(i.cluster) ?? Infinity, readAt(i)));
+}
+function feedStatus(c) {
+  if (SEEN.base === null || isIncident(c)) return storyStatus(c);
+  const added = c.items.filter((i) => readAt(i) > SEEN.feedFrom).length;
+  if (!added) return null;
+  return c.items.some((i) => SEEN.oldest.get(i.cluster) <= SEEN.feedFrom) ? { kind: "updated", added } : { kind: "new" };
+}
 const short = (i) => i.id.slice(0, 8);
 const isIncident = (c) => c.latest.category === "incident" && c.items.some((i) => i.swiss);
 const storedSeen = () => {
@@ -73,7 +92,7 @@ const storedSeen = () => {
 function loadSeen() {
   try {
     SEEN.off = localStorage.getItem(SEEN_OFF_KEY) === "1";
-    if (SEEN.off) localStorage.removeItem(SEEN_KEY);
+    if (SEEN.off) { localStorage.removeItem(SEEN_KEY); localStorage.removeItem(FEED_KEY); sessionStorage.removeItem(FEED_FROM_KEY); }
     if (SEEN.off || !ITEMS.length) { SEEN.base = null; return; }
     let known = storedSeen();
     if (!known) {
@@ -83,6 +102,7 @@ function loadSeen() {
       localStorage.setItem(SEEN_KEY, known.join(" "));
       localStorage.removeItem("scw-visit");
     }
+    loadFeedMark();
     known.forEach((x) => SEEN.ids.add(x));
     SEEN.base = new Set(SEEN.ids);
     // Looked up in all the data, not only the period shown: a known incident with a fresh article stays known.

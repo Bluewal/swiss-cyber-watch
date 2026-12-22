@@ -47,7 +47,7 @@ function recapPill(item) {
 function statusPill(st) {
   if (!st) return null;
   return st.kind === "new"
-    ? el("span", { class: "new-pill", title: "new to you: not on your screen yet", text: "new" })
+    ? el("span", { class: "new-pill", title: "new to you", text: "new" })
     : el("span", { class: "new-pill upd-pill", title: `${st.added} new article${st.added > 1 ? "s" : ""} since you last saw it`, text: `+${st.added}` });
 }
 
