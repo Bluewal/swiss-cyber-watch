@@ -688,10 +688,10 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-22T10:17:54Z",
+  "generated": "2026-12-22T10:47:52Z",
   "7": {
-   "stories": 53,
-   "incidents": 19,
+   "stories": 52,
+   "incidents": 18,
    "incident_started": {
     "087cb2720537d3c7": "2026-12-21T16:01:44Z",
     "2709bbc9814dc983": "2026-12-17T18:59:43Z",
@@ -773,14 +773,6 @@
      "started": "2026-12-17T15:59:36Z"
     },
     {
-     "name": "St. Gallen",
-     "stories": 2,
-     "incidents": 2,
-     "last": "4a8e103dd780ac92",
-     "newest": "2026-12-16T12:40:08Z",
-     "started": "2026-12-15T10:37:46Z"
-    },
-    {
      "name": "Altishofen",
      "stories": 1,
      "incidents": 1,
@@ -851,6 +843,14 @@
      "last": "abee10c6c94d2bd8",
      "newest": "2026-12-20T17:54:21Z",
      "started": "2026-12-20T08:41:50Z"
+    },
+    {
+     "name": "St. Gallen",
+     "stories": 1,
+     "incidents": 1,
+     "last": "4a8e103dd780ac92",
+     "newest": "2026-12-16T12:40:08Z",
+     "started": "2026-12-09T17:45:11Z"
     },
     {
      "name": "Vevey",
