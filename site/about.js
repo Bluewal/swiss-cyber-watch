@@ -1,4 +1,4 @@
-// About page: turn "new to you" off or on. Off forgets which incidents were seen (localStorage "scw-seen")
+// About page: turn "new to you" off or on. Off forgets which incidents were seen (localStorage "scw-seen", "scw-feed")
 // and stops recording them; on lets the dashboard record them again.
 (() => {
   const btn = document.getElementById("visit-toggle"), state = document.getElementById("visit-state");
@@ -14,7 +14,7 @@
   btn.addEventListener("click", () => {
     try {
       if (localStorage.getItem(OFF) === "1") localStorage.removeItem(OFF);
-      else { localStorage.setItem(OFF, "1"); localStorage.removeItem(KEY); }
+      else { localStorage.setItem(OFF, "1"); localStorage.removeItem(KEY); localStorage.removeItem("scw-feed"); }
     } catch (e) { /* blocked */ }
     show();
   });

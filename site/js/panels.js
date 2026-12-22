@@ -468,7 +468,7 @@ function renderFeed(period) {
     const updated = c.newest !== item && ago(c.newest.published) !== ago(item.published) ? ago(c.newest.published) : "";
     const seen = FEED_SEEN.has(item.link);
     FEED_SEEN.add(item.link);
-    const st = storyStatus(c), fresh = st && st.kind === "new";
+    const st = feedStatus(c), fresh = st && st.kind === "new";
     const li = el("li", { class: [seen ? "old" : "", fresh ? "fresh" : ""].join(" ").trim() || undefined },
       el("span", { class: `cat ${item.category}`, text: TAG_LABEL[item.category] || item.category }),
       el("div", {},
