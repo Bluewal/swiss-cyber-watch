@@ -218,12 +218,13 @@ function localDays(from, to) {
 }
 
 function countUp(node, value) {
-  // From the value shown to the new one (12 -> 25, not 0 -> 25); a newer call takes over a running one.
-  const from = Number(node.dataset.v) || 0;
+  // From the value shown to the new one (21 -> 34); a newer call takes over a running one. At load the figure is
+  // there at once: counting from zero showed a false number for half a second, another at every refresh (22.12.2026).
+  const first = !node.dataset.v, from = Number(node.dataset.v) || 0;
   node.dataset.v = String(value);
   const run = (node._run = (node._run || 0) + 1);
-  if (REDUCED || !Number.isFinite(value) || value === from) { node.textContent = String(value); return; }
-  const start = performance.now(), dur = RENDERED ? 350 : 700;
+  if (first || REDUCED || !Number.isFinite(value) || value === from) { node.textContent = String(value); return; }
+  const start = performance.now(), dur = 350;
   const step = (t) => {
     if (node._run !== run) return;
     // t is the start of the frame, sometimes a little before start: never below zero (a tile showed "-5" for a moment).
