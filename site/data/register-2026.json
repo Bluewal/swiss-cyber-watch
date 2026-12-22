@@ -2,6 +2,57 @@
  "year": 2026,
  "incidents": [
   {
+   "id": "1c9a7a418eeda7d9",
+   "start": "2026-12-22T14:19:07Z",
+   "org": "Ikea Schweiz",
+   "place": "",
+   "canton": "ZH",
+   "head_office": false,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "1c9a7a418eeda7d9",
+     "published": "2026-12-22T14:19:07Z",
+     "source": "blick-de",
+     "source_name": "Blick",
+     "lang": "de",
+     "category": "incident",
+     "title": "Massive Cyberattacke trifft Kunden von Ikea Schweiz",
+     "link": "https://www.blick.ch/wirtschaft/ikea-schweiz-cyberattacke-trifft-schweizer-kunden/7t401k3"
+    },
+    {
+     "id": "ebc6be3089ebd506",
+     "published": "2026-12-22T14:40:02Z",
+     "source": "srf",
+     "source_name": "SRF News",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriffe und Datenlecks – Datenleck bei Ikea betrifft 723'000 Kunden in der Schweiz",
+     "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-datenleck-bei-ikea-betrifft-723-000-kunden-in-der-schweiz"
+    },
+    {
+     "id": "00579b0448640736",
+     "published": "2026-12-22T14:43:18Z",
+     "source": "tio-ticino",
+     "source_name": "tio.ch",
+     "lang": "it",
+     "category": "incident",
+     "title": "Attacco hacker, rubati i dati di 723'000 clienti svizzeri di Ikea",
+     "link": "https://www.tio.ch/svizzera/attualita/1970050/attacco-hacker-rubati-i-dati-di-723-000-clienti-svizzeri-di-ikea"
+    },
+    {
+     "id": "71306fa477e7fdab",
+     "published": "2026-12-22T14:43:52Z",
+     "source": "blick-fr",
+     "source_name": "Blick Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Plus 720'000 clients d'Ikea en Suisse victimes d'un vol de données majeur!",
+     "link": "https://www.blick.ch/fr/suisse/ikea-une-cyberattaque-touche-723000-clients-en-suisse/ht30p1s"
+    }
+   ]
+  },
+  {
    "id": "087cb2720537d3c7",
    "start": "2026-12-21T16:01:44Z",
    "org": "TCS",
@@ -19,6 +70,37 @@
      "category": "incident",
      "title": "Schon wieder Datenklau bei TCS-Camping-Dienstleister",
      "link": "https://www.blick.ch/schweiz/tcs-camping-neuer-datenklau-betrifft-14000-kunden/3lm7n8c"
+    }
+   ]
+  },
+  {
+   "id": "aa6890449e2e1406",
+   "start": "2026-12-20T10:27:46Z",
+   "org": "Vaudoise",
+   "place": "Lausanne",
+   "canton": "VD",
+   "head_office": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "aa6890449e2e1406",
+     "published": "2026-12-20T10:27:46Z",
+     "source": "watson-de",
+     "source_name": "watson",
+     "lang": "de",
+     "category": "incident",
+     "title": "Vaudoise von Datendiebstahl betroffen +++ Daten von Walliser Staatsangestellten erbeutet",
+     "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-vaudoise-von-datendiebstahl-betroffen"
+    },
+    {
+     "id": "265dfbdc29bdb643",
+     "published": "2026-12-22T14:26:36Z",
+     "source": "watson-fr",
+     "source_name": "watson Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "La Vaudoise Assurances a été victime d'une cyberattaque",
+     "link": "https://www.watson.ch/fr/suisse/vaud/582894267-la-vaudoise-assurances-a-ete-victime-d-une-cyberattaque"
     }
    ]
   },

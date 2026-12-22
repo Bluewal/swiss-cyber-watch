@@ -5,8 +5,26 @@
   <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed-incidents.xml"/>
-  <updated>2026-12-21T16:01:44Z</updated>
+  <updated>2026-12-22T14:43:52Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:1c9a7a418eeda7d9</id>
+    <title>Plus 720'000 clients d'Ikea en Suisse victimes d'un vol de données majeur!</title>
+    <link rel="alternate" href="https://www.blick.ch/fr/suisse/ikea-une-cyberattaque-touche-723000-clients-en-suisse/ht30p1s"/>
+    <published>2026-12-22T14:19:07Z</published>
+    <updated>2026-12-22T14:43:52Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Blick Romandie, tio.ch, SRF News, Blick · 4 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:aa6890449e2e1406</id>
+    <title>La Vaudoise Assurances a été victime d'une cyberattaque</title>
+    <link rel="alternate" href="https://www.watson.ch/fr/suisse/vaud/582894267-la-vaudoise-assurances-a-ete-victime-d-une-cyberattaque"/>
+    <published>2026-12-20T10:27:46Z</published>
+    <updated>2026-12-22T14:26:36Z</updated>
+    <category term="incident"/>
+    <summary>Incident · watson Romandie, watson · 2 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:087cb2720537d3c7</id>
     <title>Schon wieder Datenklau bei TCS-Camping-Dienstleister</title>
