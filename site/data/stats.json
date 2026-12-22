@@ -437,7 +437,7 @@
   },
   {
    "day": "2026-12-20",
-   "incident": 3,
+   "incident": 1,
    "other": 2
   },
   {
@@ -447,7 +447,7 @@
   },
   {
    "day": "2026-12-22",
-   "incident": 1,
+   "incident": 3,
    "other": 1
   }
  ],
@@ -693,9 +693,9 @@
    "stories": 55,
    "incidents": 21,
    "incident_started": {
-    "aa6890449e2e1406": "2026-12-20T10:27:46Z",
+    "1c9a7a418eeda7d9": "2026-12-22T14:19:07Z",
+    "265dfbdc29bdb643": "2026-12-22T14:26:36Z",
     "d3eb4943a33d1522": "2026-12-22T14:52:45Z",
-    "c0cfa9bc475920f8": "2026-12-20T10:27:46Z",
     "087cb2720537d3c7": "2026-12-21T16:01:44Z",
     "2709bbc9814dc983": "2026-12-17T18:59:43Z",
     "b713db85dd5836ef": "2026-12-19T11:38:33Z",
@@ -719,9 +719,9 @@
    },
    "official": 3,
    "incident_stories": [
-    "aa6890449e2e1406",
+    "1c9a7a418eeda7d9",
+    "265dfbdc29bdb643",
     "d3eb4943a33d1522",
-    "c0cfa9bc475920f8",
     "087cb2720537d3c7",
     "2709bbc9814dc983",
     "b713db85dd5836ef",
@@ -764,17 +764,17 @@
      "name": "Lausanne",
      "stories": 4,
      "incidents": 3,
-     "last": "aa6890449e2e1406",
+     "last": "265dfbdc29bdb643",
      "newest": "2026-12-22T15:12:30Z",
-     "started": "2026-12-20T10:27:46Z"
+     "started": "2026-12-22T14:26:36Z"
     },
     {
      "name": "Baden",
      "stories": 2,
      "incidents": 2,
-     "last": "c0cfa9bc475920f8",
-     "newest": "2026-12-22T14:43:52Z",
-     "started": "2026-12-20T10:27:46Z"
+     "last": "1c9a7a418eeda7d9",
+     "newest": "2026-12-22T15:17:54Z",
+     "started": "2026-12-22T14:19:07Z"
     },
     {
      "name": "Biel",
@@ -870,9 +870,9 @@
    "stories": 87,
    "incidents": 34,
    "incident_started": {
-    "aa6890449e2e1406": "2026-12-20T10:27:46Z",
+    "1c9a7a418eeda7d9": "2026-12-22T14:19:07Z",
+    "265dfbdc29bdb643": "2026-12-22T14:26:36Z",
     "d3eb4943a33d1522": "2026-12-22T14:52:45Z",
-    "c0cfa9bc475920f8": "2026-12-20T10:27:46Z",
     "087cb2720537d3c7": "2026-12-21T16:01:44Z",
     "2709bbc9814dc983": "2026-12-17T18:59:43Z",
     "b713db85dd5836ef": "2026-12-19T11:38:33Z",
@@ -907,9 +907,9 @@
    },
    "official": 10,
    "incident_stories": [
-    "aa6890449e2e1406",
+    "1c9a7a418eeda7d9",
+    "265dfbdc29bdb643",
     "d3eb4943a33d1522",
-    "c0cfa9bc475920f8",
     "087cb2720537d3c7",
     "2709bbc9814dc983",
     "b713db85dd5836ef",
@@ -971,9 +971,9 @@
      "name": "Lausanne",
      "stories": 4,
      "incidents": 3,
-     "last": "aa6890449e2e1406",
+     "last": "265dfbdc29bdb643",
      "newest": "2026-12-22T15:12:30Z",
-     "started": "2026-12-20T10:27:46Z"
+     "started": "2026-12-22T14:26:36Z"
     },
     {
      "name": "St. Gallen",
@@ -987,9 +987,9 @@
      "name": "Baden",
      "stories": 2,
      "incidents": 2,
-     "last": "c0cfa9bc475920f8",
-     "newest": "2026-12-22T14:43:52Z",
-     "started": "2026-12-20T10:27:46Z"
+     "last": "1c9a7a418eeda7d9",
+     "newest": "2026-12-22T15:17:54Z",
+     "started": "2026-12-22T14:19:07Z"
     },
     {
      "name": "Biel",
@@ -1101,9 +1101,9 @@
    "stories": 97,
    "incidents": 35,
    "incident_started": {
-    "aa6890449e2e1406": "2026-12-20T10:27:46Z",
+    "1c9a7a418eeda7d9": "2026-12-22T14:19:07Z",
+    "265dfbdc29bdb643": "2026-12-22T14:26:36Z",
     "d3eb4943a33d1522": "2026-12-22T14:52:45Z",
-    "c0cfa9bc475920f8": "2026-12-20T10:27:46Z",
     "087cb2720537d3c7": "2026-12-21T16:01:44Z",
     "2709bbc9814dc983": "2026-12-17T18:59:43Z",
     "b713db85dd5836ef": "2026-12-19T11:38:33Z",
@@ -1139,9 +1139,9 @@
    },
    "official": 19,
    "incident_stories": [
-    "aa6890449e2e1406",
+    "1c9a7a418eeda7d9",
+    "265dfbdc29bdb643",
     "d3eb4943a33d1522",
-    "c0cfa9bc475920f8",
     "087cb2720537d3c7",
     "2709bbc9814dc983",
     "b713db85dd5836ef",
@@ -1204,9 +1204,9 @@
      "name": "Lausanne",
      "stories": 4,
      "incidents": 3,
-     "last": "aa6890449e2e1406",
+     "last": "265dfbdc29bdb643",
      "newest": "2026-12-22T15:12:30Z",
-     "started": "2026-12-20T10:27:46Z"
+     "started": "2026-12-22T14:26:36Z"
     },
     {
      "name": "St. Gallen",
@@ -1220,9 +1220,9 @@
      "name": "Baden",
      "stories": 2,
      "incidents": 2,
-     "last": "c0cfa9bc475920f8",
-     "newest": "2026-12-22T14:43:52Z",
-     "started": "2026-12-20T10:27:46Z"
+     "last": "1c9a7a418eeda7d9",
+     "newest": "2026-12-22T15:17:54Z",
+     "started": "2026-12-22T14:19:07Z"
     },
     {
      "name": "Biel",

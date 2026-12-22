@@ -1,5 +1,30 @@
 [
  {
+  "id": "c0cfa9bc475920f8",
+  "title": "Datenleck betrifft 723'000 Ikea-Kunden in der Schweiz +++ Datendiebstahl bei Vaudoise",
+  "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-datenleck-betrifft-723-000-ikea-kunden",
+  "source": "watson-de",
+  "source_name": "watson",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-22T15:17:54Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Spreitenbach",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Ikea",
+  "ai_same": "1c9a7a418eeda7d9",
+  "first_seen": "2026-12-22T15:17:54Z",
+  "cluster": "1c9a7a418eeda7d9",
+  "places": [],
+  "recap": true
+ },
+ {
   "id": "fde27badb2968572",
   "title": "La Vaudoise à son tour affectée par un vol de données",
   "link": "https://www.20min.ch/fr/story/assurances-la-vaudoise-a-son-tour-affectee-par-un-vol-de-donnees-103690225",
@@ -20,7 +45,7 @@
   "ai_target": "Vaudoise",
   "ai_same": "265dfbdc29bdb643",
   "first_seen": "2026-12-22T15:17:54Z",
-  "cluster": "aa6890449e2e1406",
+  "cluster": "265dfbdc29bdb643",
   "places": [
    "Lausanne"
   ]
@@ -46,7 +71,7 @@
   "ai_target": "Vaudoise",
   "ai_same": "265dfbdc29bdb643",
   "first_seen": "2026-12-22T15:17:54Z",
-  "cluster": "aa6890449e2e1406",
+  "cluster": "265dfbdc29bdb643",
   "places": [
    "Lausanne"
   ]
@@ -78,6 +103,33 @@
   ]
  },
  {
+  "id": "aa6890449e2e1406",
+  "title": "Vaudoise von Datendiebstahl betroffen +++ Daten von Walliser Staatsangestellten erbeutet",
+  "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-vaudoise-von-datendiebstahl-betroffen",
+  "source": "watson-de",
+  "source_name": "watson",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-22T14:47:54Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Lausanne",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Vaudoise",
+  "ai_same": "",
+  "first_seen": "2026-12-22T14:47:54Z",
+  "cluster": "265dfbdc29bdb643",
+  "places": [],
+  "recap": true,
+  "same_as": "",
+  "corrected": true
+ },
+ {
   "id": "71306fa477e7fdab",
   "title": "Plus 720'000 clients d'Ikea en Suisse victimes d'un vol de données majeur!",
   "link": "https://www.blick.ch/fr/suisse/ikea-une-cyberattaque-touche-723000-clients-en-suisse/ht30p1s",
@@ -98,7 +150,7 @@
   "ai_target": "Ikea",
   "ai_same": "",
   "first_seen": "2026-12-22T14:47:54Z",
-  "cluster": "c0cfa9bc475920f8",
+  "cluster": "1c9a7a418eeda7d9",
   "places": [
    "Baden"
   ],
@@ -126,7 +178,7 @@
   "ai_target": "Ikea",
   "ai_same": "71306fa477e7fdab",
   "first_seen": "2026-12-22T14:47:54Z",
-  "cluster": "c0cfa9bc475920f8",
+  "cluster": "1c9a7a418eeda7d9",
   "places": [],
   "ai2": "2026-12-22",
   "corrected": true
@@ -152,7 +204,7 @@
   "ai_target": "Ikea",
   "ai_same": "71306fa477e7fdab",
   "first_seen": "2026-12-22T14:47:54Z",
-  "cluster": "c0cfa9bc475920f8",
+  "cluster": "1c9a7a418eeda7d9",
   "places": [
    "Baden"
   ],
@@ -204,7 +256,7 @@
   "ai_target": "Vaudoise Assurances",
   "ai_same": "",
   "first_seen": "2026-12-22T14:47:54Z",
-  "cluster": "aa6890449e2e1406",
+  "cluster": "265dfbdc29bdb643",
   "places": [
    "Lausanne"
   ]
@@ -230,7 +282,7 @@
   "ai_target": "Ikea Schweiz",
   "ai_same": "",
   "first_seen": "2026-12-22T14:47:54Z",
-  "cluster": "c0cfa9bc475920f8",
+  "cluster": "1c9a7a418eeda7d9",
   "places": [
    "Baden"
   ],
@@ -1243,58 +1295,6 @@
   "same_as": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/",
   "corrected": true,
   "ai2": "2026-12-20"
- },
- {
-  "id": "c0cfa9bc475920f8",
-  "title": "Datenleck betrifft 723'000 Ikea-Kunden in der Schweiz +++ Datendiebstahl bei Vaudoise",
-  "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-datenleck-betrifft-723-000-ikea-kunden",
-  "source": "watson-de",
-  "source_name": "watson",
-  "kind": "press",
-  "lang": "de",
-  "published": "2026-12-20T10:27:46Z",
-  "category": "incident",
-  "swiss": true,
-  "ai_seat": "Spreitenbach",
-  "ai_seat_q": 1,
-  "ai_category": "incident",
-  "ai_model": "deepseek-v4.1-flash-1214",
-  "ai_rev": "2026-12-18",
-  "ai_swiss": "yes",
-  "ai_place": "",
-  "ai_target": "Ikea",
-  "ai_same": "1c9a7a418eeda7d9",
-  "first_seen": "2026-12-22T15:17:54Z",
-  "cluster": "c0cfa9bc475920f8",
-  "places": [],
-  "recap": true
- },
- {
-  "id": "aa6890449e2e1406",
-  "title": "Vaudoise von Datendiebstahl betroffen +++ Daten von Walliser Staatsangestellten erbeutet",
-  "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-vaudoise-von-datendiebstahl-betroffen",
-  "source": "watson-de",
-  "source_name": "watson",
-  "kind": "press",
-  "lang": "de",
-  "published": "2026-12-20T10:27:46Z",
-  "category": "incident",
-  "swiss": true,
-  "ai_seat": "Lausanne",
-  "ai_seat_q": 1,
-  "ai_category": "incident",
-  "ai_model": "deepseek-v4.1-flash-1214",
-  "ai_rev": "2026-12-18",
-  "ai_swiss": "yes",
-  "ai_place": "",
-  "ai_target": "FMEP",
-  "ai_same": "",
-  "first_seen": "2026-12-22T14:47:54Z",
-  "cluster": "aa6890449e2e1406",
-  "places": [],
-  "recap": true,
-  "same_as": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/",
-  "corrected": true
  },
  {
   "id": "b4ec1d3c254f7772",

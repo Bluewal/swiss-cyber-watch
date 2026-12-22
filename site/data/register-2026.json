@@ -23,45 +23,14 @@
    ]
   },
   {
-   "id": "087cb2720537d3c7",
-   "start": "2026-12-21T16:01:44Z",
-   "org": "TCS",
-   "place": "Vernier",
-   "canton": "GE",
-   "head_office": true,
-   "fixes": "",
-   "articles": [
-    {
-     "id": "087cb2720537d3c7",
-     "published": "2026-12-21T16:01:44Z",
-     "source": "blick-de",
-     "source_name": "Blick",
-     "lang": "de",
-     "category": "incident",
-     "title": "Schon wieder Datenklau bei TCS-Camping-Dienstleister",
-     "link": "https://www.blick.ch/schweiz/tcs-camping-neuer-datenklau-betrifft-14000-kunden/3lm7n8c"
-    }
-   ]
-  },
-  {
    "id": "265dfbdc29bdb643",
-   "start": "2026-12-20T10:27:46Z",
+   "start": "2026-12-22T14:26:36Z",
    "org": "Vaudoise Assurances",
    "place": "Lausanne",
    "canton": "VD",
    "head_office": true,
-   "fixes": "5aa94328",
+   "fixes": "44d341cf",
    "articles": [
-    {
-     "id": "aa6890449e2e1406",
-     "published": "2026-12-20T10:27:46Z",
-     "source": "watson-de",
-     "source_name": "watson",
-     "lang": "de",
-     "category": "incident",
-     "title": "Vaudoise von Datendiebstahl betroffen +++ Daten von Walliser Staatsangestellten erbeutet",
-     "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-vaudoise-von-datendiebstahl-betroffen"
-    },
     {
      "id": "265dfbdc29bdb643",
      "published": "2026-12-22T14:26:36Z",
@@ -71,6 +40,16 @@
      "category": "incident",
      "title": "La Vaudoise Assurances a été victime d'une cyberattaque",
      "link": "https://www.watson.ch/fr/suisse/vaud/582894267-la-vaudoise-assurances-a-ete-victime-d-une-cyberattaque"
+    },
+    {
+     "id": "aa6890449e2e1406",
+     "published": "2026-12-22T14:47:54Z",
+     "source": "watson-de",
+     "source_name": "watson",
+     "lang": "de",
+     "category": "incident",
+     "title": "Vaudoise von Datendiebstahl betroffen +++ Daten von Walliser Staatsangestellten erbeutet",
+     "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-vaudoise-von-datendiebstahl-betroffen"
     },
     {
      "id": "d5c0150fbf8f1962",
@@ -96,23 +75,13 @@
   },
   {
    "id": "1c9a7a418eeda7d9",
-   "start": "2026-12-20T10:27:46Z",
-   "org": "Ikea",
+   "start": "2026-12-22T14:19:07Z",
+   "org": "Ikea Schweiz",
    "place": "Spreitenbach",
    "canton": "AG",
    "head_office": true,
    "fixes": "8d961a9c",
    "articles": [
-    {
-     "id": "c0cfa9bc475920f8",
-     "published": "2026-12-20T10:27:46Z",
-     "source": "watson-de",
-     "source_name": "watson",
-     "lang": "de",
-     "category": "incident",
-     "title": "Datenleck betrifft 723'000 Ikea-Kunden in der Schweiz +++ Datendiebstahl bei Vaudoise",
-     "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-datenleck-betrifft-723-000-ikea-kunden"
-    },
     {
      "id": "1c9a7a418eeda7d9",
      "published": "2026-12-22T14:19:07Z",
@@ -152,6 +121,37 @@
      "category": "incident",
      "title": "Plus 720'000 clients d'Ikea en Suisse victimes d'un vol de données majeur!",
      "link": "https://www.blick.ch/fr/suisse/ikea-une-cyberattaque-touche-723000-clients-en-suisse/ht30p1s"
+    },
+    {
+     "id": "c0cfa9bc475920f8",
+     "published": "2026-12-22T15:17:54Z",
+     "source": "watson-de",
+     "source_name": "watson",
+     "lang": "de",
+     "category": "incident",
+     "title": "Datenleck betrifft 723'000 Ikea-Kunden in der Schweiz +++ Datendiebstahl bei Vaudoise",
+     "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-datenleck-betrifft-723-000-ikea-kunden"
+    }
+   ]
+  },
+  {
+   "id": "087cb2720537d3c7",
+   "start": "2026-12-21T16:01:44Z",
+   "org": "TCS",
+   "place": "Vernier",
+   "canton": "GE",
+   "head_office": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "087cb2720537d3c7",
+     "published": "2026-12-21T16:01:44Z",
+     "source": "blick-de",
+     "source_name": "Blick",
+     "lang": "de",
+     "category": "incident",
+     "title": "Schon wieder Datenklau bei TCS-Camping-Dienstleister",
+     "link": "https://www.blick.ch/schweiz/tcs-camping-neuer-datenklau-betrifft-14000-kunden/3lm7n8c"
     }
    ]
   },
