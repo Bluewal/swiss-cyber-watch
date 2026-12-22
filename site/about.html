@@ -27,15 +27,33 @@
 
 <main class="wrap prose-page">
   <section class="panel">
-    <h2>What this is</h2>
-    <p>Swiss Cyber Watch lists cyber news from Switzerland in one place: Swiss press in French, German, Italian and English, federal publications and the Swiss security community. Articles about the same event are grouped, across outlets and languages. Every title is the original one and links to its source.</p>
-    <p>It is a personal, non-commercial project by <a href="https://lucienpannatier.ch" rel="noopener">Lucien Pannatier</a>. The code is open: <a href="https://github.com/Bluewal/swiss-cyber-watch" rel="noopener noreferrer">github.com/Bluewal/swiss-cyber-watch</a>. Changes to the method, sources and figures are listed in the <a href="changelog.html">changelog</a>. On X, <a href="https://x.com/SwissCyberWatch" rel="noopener noreferrer">@SwissCyberWatch</a> posts a digest of the previous day's Swiss incidents every morning at 07:45, and announces outages and news about the dashboard.</p>
+    <h2>In short</h2>
+    <ul class="steps">
+      <li>Swiss Cyber Watch shows the cyberattacks in Switzerland reported by the press: who was hit, where and when.</li>
+      <li>It reads Swiss news in four languages every 30 minutes. Every title is the original one and links to its article.</li>
+      <li>An AI model sorts the articles: is it an incident, who was hit, where. It writes nothing on this site. It can be wrong, and mistakes are corrected by hand.</li>
+      <li>The facts reported are not verified by this site. Ransomware victims are never named on the word of criminals.</li>
+      <li>It is a personal, non-commercial project by <a href="https://lucienpannatier.ch" rel="noopener">Lucien Pannatier</a>, not an official source. For official warnings, see the <a href="https://www.bacs.admin.ch" rel="noopener noreferrer">OFCS</a>.</li>
+    </ul>
+    <p>The <a href="https://github.com/Bluewal/swiss-cyber-watch" rel="noopener noreferrer">code</a> and the <a href="changelog.html">changes</a> are public. On X, <a href="https://x.com/SwissCyberWatch" rel="noopener noreferrer">@SwissCyberWatch</a> posts the previous day's incidents every morning.</p>
   </section>
 
-  <section class="panel">
-    <h2>How it works</h2>
+  <section class="panel" id="corrections">
+    <h2>Report an error</h2>
+    <p>A wrong label, a wrong place or name, a missing Swiss incident (with a link to the article): write to <a href="mailto:contact@lucienpannatier.ch">contact@lucienpannatier.ch</a> or open an <a href="https://github.com/Bluewal/swiss-cyber-watch/issues" rel="noopener noreferrer">issue on GitHub</a>.</p>
+    <p>Every correction and its reason are in a <a href="https://github.com/Bluewal/swiss-cyber-watch/blob/main/collector/corrections.json" rel="noopener noreferrer">public file</a>. A request about the content of an article belongs with its publisher.</p>
+  </section>
+
+  <section class="panel" id="privacy">
+    <h2>Privacy</h2>
+    <p>No cookies, no analytics, no tracking, no third-party scripts, fonts or images. Your browser keeps two small things, which never leave it: whether the opening animation has played, and the time of your previous visit, to mark what is new. It is hosted on Cloudflare Pages, which keeps standard server logs. Links to articles are opened without sending a referrer.</p>
+    <p class="visit-pref"><button type="button" id="visit-toggle" class="more" hidden></button> <span id="visit-state" class="muted"></span></p>
+  </section>
+
+  <details class="panel day">
+    <summary><h2>How articles are sorted</h2></summary>
     <ol class="steps">
-      <li>Every 30 minutes, a script reads public RSS feeds and news sitemaps from the sources listed on the dashboard (every two hours for the few outlets that limit automated readers, and for the ransomware and Radar data). An open page picks up the new data by itself.</li>
+      <li>Every 30 minutes, a script reads public RSS feeds and news sitemaps from the sources listed on the dashboard (every two hours for the few outlets that limit automated readers, and for the ransomware and Radar data; once a day for the OFCS figures). An open page picks up the new data by itself.</li>
       <li>A reported Swiss incident whose title names no organisation or no place is asked a second question, once: with the teaser, the article's address, the incidents of the last 90 days (organisation and a title) and, only at outlets whose site does not refuse AI crawlers, the start of the article, read for that question only: never shown or stored on this site (the AI gateway keeps a technical log of each question). A name or place is kept only if written in those texts.</li>
       <li>The current alerts of the <a href="https://www.bacs.admin.ch/fr/incidents-actuels" rel="noopener noreferrer">Federal Office for Cybersecurity (OFCS)</a>, which publishes no feed, are read from its page every two hours and listed with the source "OFCS" and a link to each alert, with the agreement of the OFCS. The latest one of the last 7 days is also shown at the top of the dashboard.</li>
       <li>From a general news outlet, an article is kept when its title has a cyber word (FR, DE, IT, EN). The titles without one are read once by the AI model too, with the start of the teaser from the outlet's own feed: a Swiss incident among them is added. The others are left out; nothing of them is shown.</li>
@@ -46,14 +64,22 @@
       <li>In the incident log, the organisation hit is shown in bold before each story, so it reads at a glance in any language. The AI model picks it from the headline or the teaser, once; it is shown only if one of them contains it as written, so it is never translated or invented.</li>
       <li>The map shows incidents only. A named organisation counts at its head office. When a headline names no place, the place the AI model reads in the headline or the teaser is used, only if it is written there; when neither names one, the AI model may give the municipality where the organisation hit is based (the Dolder Grand in Zurich), only when it is certain. When the place comes only from where the organisation is based, the incident log says so: "(head office)" after the place. Either way, the place must be a Swiss municipality (official list of swisstopo) or a canton, counted at its capital; it then counts at the nearest place on the map within 15 km, or appears as a place of its own. Around each place, the grid glows: strongest for an incident of the last 24 hours, fading over two weeks (over the period, in the 7-day view).</li>
     </ol>
+  </details>
+
+  <details class="panel day">
+    <summary><h2>Where the figures come from</h2></summary>
+    <p>"Reported to the authorities" shows the cyberattacks that critical infrastructure (energy, water, transport, authorities and others) must report to the OFCS within 24 hours, by law since 1 April 2025. The OFCS <a href="https://www.bacs.admin.ch/en/statistics-reporting-obligation" rel="noopener noreferrer">publishes</a> their number per month and their types, as images and without names. The AI model copies the numbers written in each new image, twice; they are kept only if both readings agree and add up to the total written there, otherwise the previous figures stay. The last whole month is shown, whatever the period picked. They are not comparable with the incidents from the press: another count, over another period, and most are never made public. More reports is not necessarily more attacks: the duty is recent and may be better known.</p>
     <p>Ransomware figures come from <a href="https://ransomware.live/" rel="noopener noreferrer">Ransomware.live</a> (non-commercial use, under its terms) and are reduced to counts by week, group and sector before anything is stored. The latest claims are shown by date, group and sector only; their arrow opens the group's page at Ransomware.live, which lists its claims by name. The chart always covers 13 weeks, as claims come in bursts, often weeks after an attack. Weeks over twice the median week are marked in red. More claims is not necessarily more attacks: one breach, at an IT provider for instance, can bring many claims at once.</p>
     <p>The web attacks panel uses <a href="https://radar.cloudflare.com/security/ch" rel="noopener noreferrer">Cloudflare Radar</a> (CC BY-NC 4.0). Every two hours, the script asks for the ranking of target countries of the web attacks Cloudflare mitigated on each recent day (the last two days again, as Radar may revise them), and keeps Switzerland's share and rank. Radar's own time series filters by the attackers' location, not the target's, so the target view is built from these daily rankings. A day is shown as unusual, in red, when Switzerland's share is over twice its median of the last 90 days; the median is drawn as a dashed line.</p>
-    <p>"Reported to the authorities" shows the cyberattacks that critical infrastructure (energy, water, transport, authorities and others) must report to the OFCS within 24 hours, by law since 1 April 2025. The OFCS <a href="https://www.bacs.admin.ch/en/statistics-reporting-obligation" rel="noopener noreferrer">publishes</a> their number per month and their types, as images and without names. The AI model copies the numbers written in each new image, twice; they are kept only if both readings agree and add up to the total written there, otherwise the previous figures stay. The last whole month is shown, whatever the period picked. They are not comparable with the incidents from the press: another count, over another period, and most are never made public. More reports is not necessarily more attacks: the duty is recent and may be better known.</p>
-    <p>Articles are kept for 120 days on the dashboard. The Swiss incidents reported by the press are kept for good: the organisation, the place, and the title, outlet, date and link of each article (<a href="data/register-2026.json">data/register-2026.json</a>). A mistake is corrected there too; a fact the press reported is not erased. An outlet that does not want its titles kept can <a href="#corrections">ask</a>: they are taken out, its name, the date and the link stay. Monthly totals are kept for good, so trends can be compared over the years: Swiss stories by category, ransomware claims and Switzerland's average share and rank on Cloudflare Radar. These totals are counts and averages only, never titles or names, published as <a href="data/history.json">data/history.json</a>.</p>
-  </section>
+  </details>
 
-  <section class="panel">
-    <h2>What it does not do, and its limits</h2>
+  <details class="panel day">
+    <summary><h2>What is kept</h2></summary>
+    <p>Articles are kept for 120 days on the dashboard. The Swiss incidents reported by the press are kept for good: the organisation, the place, and the title, outlet, date and link of each article (<a href="data/register-2026.json">data/register-2026.json</a>). A mistake is corrected there too; a fact the press reported is not erased. An outlet that does not want its titles kept can <a href="#corrections">ask</a>: they are taken out, its name, the date and the link stay. Monthly totals are kept for good, so trends can be compared over the years: Swiss stories by category, ransomware claims and Switzerland's average share and rank on Cloudflare Radar. These totals are counts and averages only, never titles or names, published as <a href="data/history.json">data/history.json</a>.</p>
+  </details>
+
+  <details class="panel day">
+    <summary><h2>Limits</h2></summary>
     <ul class="steps">
       <li><strong>No rewriting.</strong> Titles are shown as published. Nothing is summarised, translated or generated. The AI model only answers questions: a label, whether the subject is Swiss, an organisation or place copied word for word from the title or teaser (kept only if it is written there), and where the organisation hit is based when the text names no place. It writes nothing of its own on the page, and the site works without it. No reader data is ever sent to it.</li>
       <li><strong>No ransomware victim names.</strong> Leak-site posts are claims made by criminal groups to put pressure on victims, and they are often wrong. Only counts, groups and sectors are shown, with a link to the source for whoever wants to check. An organisation appears by name only when the press or an official source reports the incident.</li>
@@ -63,25 +89,12 @@
       <li><strong>Coverage depends on the sources.</strong> Some sites offer no feed or refuse automated access; they are not included. Collection started on 14 December 2026: figures before that date are incomplete, and the dashboard marks them as such.</li>
       <li>This is not an official source and not a threat-intelligence service. For official warnings, see the <a href="https://www.bacs.admin.ch" rel="noopener noreferrer">National Cyber Security Centre (NCSC / OFCS / BACS)</a>.</li>
     </ul>
-  </section>
+  </details>
 
-  <section class="panel" id="corrections">
-    <h2>Report an error</h2>
-    <p>If an article is mislabelled, wrongly marked as Swiss-related, grouped with the wrong story, or names your organisation in a way you believe is incorrect, or if a Swiss incident reported in the press is missing (with a link to the article), please tell me:</p>
-    <ul class="steps">
-      <li>by e-mail: <a href="mailto:contact@lucienpannatier.ch">contact@lucienpannatier.ch</a> (contact@lucienpannatier.ch)</li>
-      <li>or by opening an issue: <a href="https://github.com/Bluewal/swiss-cyber-watch/issues" rel="noopener noreferrer">github.com/Bluewal/swiss-cyber-watch/issues</a></li>
-    </ul>
-    <p>Corrections are made in a public file, <a href="https://github.com/Bluewal/swiss-cyber-watch/blob/main/collector/corrections.json" rel="noopener noreferrer">corrections.json</a>, so every change and its reason stay visible. Since the dashboard only links to published articles, a request about the content of an article itself belongs with its publisher.</p>
-  </section>
-
-  <section class="panel" id="privacy">
-    <h2>Privacy</h2>
-    <p>No cookies, no analytics, no tracking, no third-party scripts, fonts or images. A few small things are kept in your browser, and none ever leaves it: a session flag, so the opening animation plays once per visit (gone when you close the tab), the time of your previous visit, so the dashboard can mark what is new since then. The site learns nothing from any of them. It is hosted on Cloudflare Pages, which keeps standard server logs. Links to articles are opened without sending a referrer.</p>
-    <p class="visit-pref"><button type="button" id="visit-toggle" class="more" hidden></button> <span id="visit-state" class="muted"></span></p>
-    <h2 class="h2-spaced">Credits</h2>
+  <details class="panel day">
+    <summary><h2>Credits</h2></summary>
     <p>Titles and articles belong to their publishers. Ransomware figures — Source: <a href="https://ransomware.live/" rel="noopener noreferrer">Ransomware.live</a>. Web attack shares — Source: <a href="https://radar.cloudflare.com/" rel="noopener noreferrer">Cloudflare Radar</a> (CC BY-NC 4.0). Swiss municipalities — Source: swisstopo (swissBOUNDARIES3D). Fonts: JetBrains Mono and Space Mono (SIL Open Font License 1.1). Code under the MIT licence.</p>
-  </section>
+  </details>
 </main>
 <script src="about.js" defer></script>
 
