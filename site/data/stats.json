@@ -688,9 +688,9 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-22T09:17:56Z",
+  "generated": "2026-12-22T09:47:59Z",
   "7": {
-   "stories": 54,
+   "stories": 53,
    "incidents": 19,
    "incident_started": {
     "087cb2720537d3c7": "2026-12-21T16:01:44Z",
@@ -713,8 +713,7 @@
     "68d27dc18d18d51e": "2026-12-16T10:47:54Z",
     "1c194a70cdcf98fe": "2026-12-16T05:48:21Z",
     "eef7ac5e27b895bf": "2026-12-07T19:21:33Z",
-    "634bae013d6902b9": "2026-12-15T10:37:46Z",
-    "e049037578a11bf8": "2026-12-14T14:50:46Z"
+    "634bae013d6902b9": "2026-12-15T10:37:46Z"
    },
    "official": 3,
    "incident_stories": [
@@ -738,8 +737,7 @@
     "68d27dc18d18d51e",
     "1c194a70cdcf98fe",
     "eef7ac5e27b895bf",
-    "634bae013d6902b9",
-    "e049037578a11bf8"
+    "634bae013d6902b9"
    ],
    "places": [
     {
@@ -861,14 +859,6 @@
      "last": "eef7ac5e27b895bf",
      "newest": "2026-12-15T19:57:00Z",
      "started": "2026-12-07T19:21:33Z"
-    },
-    {
-     "name": "Winterthur",
-     "stories": 1,
-     "incidents": 1,
-     "last": "e049037578a11bf8",
-     "newest": "2026-12-15T09:20:49Z",
-     "started": "2026-12-14T14:50:46Z"
     }
    ]
   },
