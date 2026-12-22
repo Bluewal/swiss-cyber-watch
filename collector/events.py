@@ -19,7 +19,7 @@ import datetime as dt
 import re
 
 from common import fold, jaccard, parse_iso, tokens
-from stories import CLUSTER_WINDOW_DAYS, FOLLOW_UP_DAYS, ROUNDUP_RE, org_key, same_org
+from stories import told_by_others, CLUSTER_WINDOW_DAYS, FOLLOW_UP_DAYS, ROUNDUP_RE, org_key, same_org
 
 # The kicker some outlets put before the headline in their feed: SRF "Thema – Titel" (one en dash),
 # NZZ "INTERVIEW - …" / "MELDUNGEN SCHWEIZ - …" (capitals). It names a dossier, not the event, and tied
@@ -42,13 +42,28 @@ def clean_title(title: str, source: str) -> str:
 LEAD_RE = re.compile(r"^(?:en bref|in kürze|kurz gemeldet|news)\b", re.I)
 
 
+AND_RE = re.compile(r"\s(?:et|und|sowie|and|e|ed|&)\s", re.I)
+AFTER_RE = re.compile(r"\b(?:nach|seit|après|depuis|dopo|after|wie|comme|come|like)\b", re.I)
+
+
 def is_recap(title: str, registry: "Registry") -> bool:
     """An article about several incidents, labelled "recap" on the page: a live ticker, an overview, a roundup
     announced as such ("En bref: …"), or a list of names of which at least two are organisations of the registry.
     A list of plain words ("Winter, Cyberangriffe, Krieg: Bist du gerüstet?") is not one."""
     if TICKER_RE.search(title) or OVERVIEW_RE.search(title) or LEAD_RE.search(title):
         return True
-    return bool(ROUNDUP_RE.search(title)) and len(registry.named_in(title)) >= 2
+    if len(registry.named_in(title)) < 2:
+        return False
+    if ROUNDUP_RE.search(title):
+        return True
+    # Two of them joined by "and" ("Au tour d'Ikea et de Vaudoise Assurances"). "Après Rolex, Transa": one incident.
+    for joint in AND_RE.finditer(title):
+        before, after = title[:joint.start()], title[joint.end():]
+        left = registry.named_in(" ".join(before.split()[-4:]))
+        right = registry.named_in(" ".join(after.split()[:4]))
+        if left and right - left and not AFTER_RE.search(before):
+            return True
+    return False
 
 
 # Words that announce another attack on an organisation already hit ("Schon wieder Datenklau bei TCS-Camping-
@@ -205,7 +220,9 @@ def build_events(items: list[dict], answers: dict[str, dict], registry: Registry
     events: dict[str, dict] = {}
     current: dict[str, str] = {}
     window = dt.timedelta(days=FOLLOW_UP_DAYS)
-    for item in items:
+    # The articles on one incident first, then the tickers and roundups, which join them: a ticker older than both
+    # opened one event for two organisations.
+    for item in sorted(items, key=lambda i: (answers.get(i["id"], {}).get("format") or "article") != "article"):
         item["events"] = []
         for ent in sorted(entity_of.get(item["id"], ())):
             eid = current.get(ent)
@@ -217,7 +234,7 @@ def build_events(items: list[dict], answers: dict[str, dict], registry: Registry
                 events[eid] = {"entity": ent, "start": item["published"], "items": []}
                 current[ent] = eid
             events[eid]["items"].append(item["id"])
-            events[eid]["last"] = item["published"]
+            events[eid]["last"] = max(events[eid].get("last", ""), item["published"])
             item["events"].append(eid)
     # 4. Incidents with no organisation at all: grouped among themselves by headline (4 days), or by the
     #    model's "same".
@@ -305,4 +322,9 @@ def group(items: list[dict], ambiguous: frozenset = frozenset(), entities: dict 
             item.pop("recap", None)
         item.pop("clean_title", None)
         item.pop("events", None)
+    told = told_by_others(items)
+    for item in items:
+        if item.get("recap") and item["cluster"] in told:
+            item["places"] = []
+            item.pop("place_seat", None)
     return registry
