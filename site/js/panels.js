@@ -197,8 +197,7 @@ function renderRadar() {
     threshold: { value: 2 * typical, label: `unusual above ${(2 * typical).toFixed(2)} % (twice the 90-day median)` },
     onPick: (s) => selectDay(s.key) });
 
-  // Average over the period, typical rank, and the period before when the history covers it.
-  const avg = (keys) => keys.reduce((a, k) => a + daily[k].share, 0) / keys.length;
+  // The typical rank, and that of the period before when the history covers it.
   const span = (from, n) => days.filter((d) => d <= from && Date.parse(from) - Date.parse(d) < n * 86400e3);
   const now = span(last, state.days);
   const before = span(new Date(Date.parse(last) - state.days * 86400e3).toISOString().slice(0, 10), state.days);
@@ -209,19 +208,18 @@ function renderRadar() {
   };
   const rank = rankOf(now), rankBefore = rankOf(before);
   const odd = now.filter((k) => unusual(daily[k].share)).length;
-  // Short, every fact kept: the rank, the share of all attacks blocked, the period before, unusual days.
-  // The rank and the verdict lead above the chart; below, only the share and the period before.
-  const parts = [`${avg(now).toFixed(2)} % of the web attacks blocked worldwide`];
-  if (before.length >= state.days * 0.8) parts.push(`previous ${state.days} days: ${rankBefore ? `${ordinal(rankBefore)}, ` : ""}${avg(before).toFixed(2)} %`);
-  const text = parts.join("\u00a0· ") + ".";
-  sum.textContent = text;
+  // The rank and the verdict lead above the chart; below, only the period before (the shares are on the bars).
+  const known = before.length >= state.days * 0.8;
+  sum.textContent = known ? `Previous ${state.days} days: ${rankBefore ? ordinal(rankBefore) : "outside the top 100"}.` : "";
+  sum.hidden = !known;
+  $("radar-odd").hidden = !odd;  // the red, explained only when there is some
   // The answer first, in words, above the chart: the bars of a quiet week look alike, so the chart alone
   // does not say whether anything happened. Rank, then the verdict for the period.
   const head = $("radar-head");
   if (head) {
     head.replaceChildren(
       el("b", { class: "rank", text: rank ? ordinal(rank) : "–" }),
-      el("span", { text: rank ? " most targeted country" : " outside the top 100" }),
+      rank ? el("span", {}, " most targeted", el("span", { class: "wide", text: " country" })) : el("span", { text: " outside the top 100" }),
       el("span", { class: `verdict ${odd ? "odd" : "calm"}`,
         text: odd ? `${odd} unusual ${odd > 1 ? "days" : "day"}` : `normal ${state.days === 7 ? "week" : "period"}` }));
   }
@@ -245,7 +243,7 @@ function renderDaily(period) {
   const span = state.days >= 90 ? 7 : 1;
   const weekly = span > 1;
   $("h-daily").textContent = weekly ? "Stories per week" : "Stories per day";
-  $("daily-unit").textContent = weekly ? "by week of their first article (7-day blocks ending today)." : "on the day of their first article.";
+  $("daily-unit").textContent = weekly ? "By week, 7-day blocks ending today. " : "";
   $("daily-chart").setAttribute("aria-label", weekly ? "Cyber stories per week" : "Cyber stories per day");
   const start = coverageStart();
   const startDay = start === null ? "" : localDay(start);
@@ -346,7 +344,7 @@ function renderRansomware() {
   // victims' names. None here: the site names no victim of a claim. Before the first collection that keeps
   // them, the sectors as before.
   const claims = (rw.latest_claims || []).slice(0, 5);
-  $("rw-right-head").textContent = claims.length ? "latest claims · not confirmed" : "sectors · 90d";
+  $("rw-right-head").textContent = claims.length ? "latest claims" : "sectors · 90d";
   if (!claims.length) fill("rw-sectors", rw.top_sectors_90d || []);
   else {
     $("rw-sectors").classList.add("claims");
@@ -430,6 +428,8 @@ function renderFeed(period) {
   for (const c of list.slice(0, state.shown)) {
     const item = c.latest;
     const others = [...c.sources].filter((s) => s !== item.source_name);
+    // Its latest article's time, if another: only when it reads differently ("2 days ago, updated 2 days ago").
+    const updated = c.newest !== item && ago(c.newest.published) !== ago(item.published) ? ago(c.newest.published) : "";
     const seen = FEED_SEEN.has(item.link);
     FEED_SEEN.add(item.link);
     const st = storyStatus(c), fresh = st && st.kind === "new";
@@ -442,7 +442,7 @@ function renderFeed(period) {
           // The source and the time of the article shown; the story's latest article, if another, after it.
           el("span", { class: "src", text: item.source_name }),
           el("span", { text: ago(item.published) }),
-          c.newest !== item && c.newest.published > item.published ? el("span", { text: `updated ${ago(c.newest.published)}` }) : null,
+          updated ? el("span", { text: `updated ${updated}` }) : null,
           // Three outlets, then how many more, on one line; the opened story lists them all.
           others.length ? el("span", { title: others.join(", "), text: `also: ${others.slice(0, 3).join(", ")}${others.length > 3 ? ` +${others.length - 3}` : ""}` }) : null)));
     if (fresh) glow(li, `feed:${c.items[0].cluster}`);

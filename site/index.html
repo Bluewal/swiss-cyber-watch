@@ -83,27 +83,27 @@
       <h2 id="h-incidents">Reported incidents</h2>
       <div id="incidents" class="incidents"><p class="empty loading">Nothing yet.</p></div>
       <button type="button" id="inc-more" class="more" hidden>show more</button>
-      <p class="panel-foot">As reported in the press, grouped across outlets. Not verified by this site.</p>
+      <p class="panel-foot">Press reports only, not verified by this site.</p>
       <a class="missed" href="about.html#corrections">An incident missing? Report it →</a>
     </section>
     <section class="panel map-panel" aria-labelledby="h-map">
       <h2 id="h-map">Where in Switzerland</h2>
       <div id="map" class="map" role="group" aria-label="Map of Switzerland: places named in cyber stories, or the head office of an organisation named"></div>
       <ol id="places" class="places"></ol>
-      <p class="panel-foot"><span class="ping-inline inc"></span>new in the last 24 h · <span class="lg"><span class="heat-scale">today <i></i> <span id="heat-end">2 weeks</span></span>&nbsp;·</span> click to filter&nbsp;· incidents only, place reported or head office.</p>
+      <p class="panel-foot"><span class="ping-inline inc"></span>new in the last 24 h · <span class="lg"><span class="heat-scale">today <i></i> <span id="heat-end">2 weeks</span></span></span></p>
     </section>
   </div>
 
   <section class="panel chart-panel" aria-labelledby="h-daily">
     <h2 id="h-daily">Stories per day</h2>
-    <p class="lede">Swiss-related stories, <span id="daily-unit">on the day of their first article.</span> <span class="lg"><span class="lamp-inline crit"></span>incidents</span> <span class="lg"><span class="lamp-inline on"></span>other cyber stories</span></p>
+    <p class="lede"><span id="daily-unit"></span><span class="lg"><span class="lamp-inline crit"></span>incidents</span> <span class="lg"><span class="lamp-inline on"></span>other cyber stories</span></p>
     <div id="daily-chart" class="chart tall" role="img" aria-label="Cyber stories per day"></div>
   </section>
 
   <div class="grid even">
     <section class="panel" aria-labelledby="h-rw">
       <h2 id="h-rw">Ransomware in Switzerland</h2>
-      <p class="lede">Leak-site claims per week. <strong>Claimed by criminal groups, not confirmed incidents.</strong> Fixed 13 weeks: claims come in bursts, often weeks after an attack.</p>
+      <p class="lede">Leak-site claims per week. <strong>Claimed by criminal groups, not confirmed incidents.</strong></p>
       <p id="rw-alert" class="rw-alert" hidden></p>
       <div id="rw-chart" class="chart" role="img" aria-label="Weekly ransomware claims in Switzerland"></div>
       <div class="split rw-split">
@@ -114,7 +114,7 @@
     </section>
     <section class="panel chart-panel" aria-labelledby="h-radar">
       <h2 id="h-radar">Web attacks on Swiss sites</h2>
-      <p class="lede">Switzerland's daily share of web attacks blocked by Cloudflare (sites billed in Switzerland). <strong>A share, not a count.</strong> <span class="lg"><span class="bar-inline"></span>unusual: over</span> <span class="lg"><span class="dot-inline"></span>twice the</span> <span class="lg"><span class="dash-inline"></span>90‑day median.</span> Click a day for its news.</p>
+      <p class="lede">Share of the web attacks blocked by Cloudflare worldwide that targeted Swiss sites. <span class="lg"><span class="dash-inline"></span>usual level (90 days)</span> <span class="lg" id="radar-odd" hidden><span class="bar-inline"></span>unusual: over twice the usual level</span></p>
       <p class="radar-head" id="radar-head" aria-live="polite"></p>
       <div id="radar-chart" class="chart tall" role="group" aria-label="Switzerland's daily share of web attacks mitigated by Cloudflare"></div>
       <p class="radar-sum" id="radar-sum"></p>
@@ -140,8 +140,7 @@
   <details class="panel sources" id="sources-panel">
     <summary><h2>Sources and method</h2></summary>
     <div class="method">
-      <p>Every 30 minutes (every two hours for the outlets that limit automated readers), a script reads the feeds below, keeps items whose title matches cyber keywords (FR, DE, IT, EN), has an AI model label them from the title alone (incidents, law enforcement, advisories, policy or other; keyword rules if the model is unavailable), takes the organisation hit and the place only as written in the title or the outlet's teaser (or, when neither names a place, where the organisation is based, if the model is certain), and groups near-identical headlines and later articles on the same organisation. "Swiss-related" means the title names Switzerland, a canton, a Swiss city or a Swiss institution, the item comes from the federal administration, or the AI model finds its subject Swiss. <a href="about.html">More on the method</a>.</p>
-      <p>Labels will sometimes be wrong, whether from the AI model or the keyword rules; when in doubt an article is labelled "other". The ransomware panel shows counts only: leak-site posts are extortion tools, often inaccurate, and naming victims here would only add pressure on them. Full method, limits and how to report an error: <a href="about.html">about</a>.</p>
+      <p>How the articles are read, labelled and grouped, and the limits: <a href="about.html">about</a>.</p>
     </div>
     <table>
       <thead><tr><th>source</th><th>type</th><th>status</th><th>kept, 30 days</th></tr></thead>
