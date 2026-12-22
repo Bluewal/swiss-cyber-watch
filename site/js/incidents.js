@@ -169,7 +169,7 @@ function renderIncidents(period) {
     const sts = all.map(storyStatus).filter(Boolean);
     const nNew = sts.filter((x) => x.kind === "new").length, nUpd = sts.length - nNew;
     const s = (n) => (n > 1 ? "s" : "");
-    const what = nNew && nUpd ? `${nNew} new · ${nUpd} updated incident${s(nUpd)}`
+    const what = nNew && nUpd ? `${nNew} new · ${nUpd} updated`
       : nNew ? `${nNew} new incident${s(nNew)}` : `${nUpd} incident${s(nUpd)} updated`;
     // "since your visit at 10:23", shortened on a phone to "since 10:23" (style.css, .v-long).
     const when = visitLabel(VISIT.prev), prep = /^\d/.test(when) ? (when.includes(":") ? "at " : "on ") : "";
