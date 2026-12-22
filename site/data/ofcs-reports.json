@@ -92,6 +92,8 @@
    }
   ]
  },
- "images": {},
+ "images": {
+  "anzahl-2026": "https://prod-bacsch-hcms-sdweb.imgix.net/dam/en/sd-web/IEg88nLyFpOm/statistik-meldepflicht-anzahl-2026-11-en.png"
+ },
  "attribution": "https://www.bacs.admin.ch/en/statistics-reporting-obligation"
 }

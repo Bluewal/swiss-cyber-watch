@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T13:47:48Z",
+ "generated": "2026-12-22T13:56:42Z",
  "sources": [
   {
    "id": "admin-ch",
@@ -12,7 +12,7 @@
    "entries": 499,
    "kept": 12,
    "error": null,
-   "checked": "2026-12-22T13:47:48Z"
+   "checked": "2026-12-22T13:56:42Z"
   },
   {
    "id": "ofcs",
@@ -39,7 +39,7 @@
    "kept": 2,
    "error": null,
    "newest": "2026-12-22T13:37:50Z",
-   "checked": "2026-12-22T13:47:48Z"
+   "checked": "2026-12-22T13:56:42Z"
   },
   {
    "id": "blick-fr",
@@ -53,7 +53,7 @@
    "kept": 1,
    "error": null,
    "newest": "2026-12-22T13:37:47Z",
-   "checked": "2026-12-22T13:47:48Z"
+   "checked": "2026-12-22T13:56:42Z"
   },
   {
    "id": "ictjournal-articles",
@@ -93,7 +93,7 @@
    "kept": 0,
    "error": null,
    "newest": "2026-12-22T13:24:18Z",
-   "checked": "2026-12-22T13:47:48Z"
+   "checked": "2026-12-22T13:56:42Z"
   },
   {
    "id": "letemps-cyber",
@@ -106,7 +106,7 @@
    "entries": 21,
    "kept": 6,
    "error": null,
-   "checked": "2026-12-22T13:47:48Z"
+   "checked": "2026-12-22T13:56:42Z"
   },
   {
    "id": "lfm",
@@ -120,7 +120,7 @@
    "kept": 6,
    "error": null,
    "newest": "2026-12-22T12:44:16Z",
-   "checked": "2026-12-22T13:47:48Z"
+   "checked": "2026-12-22T13:56:42Z"
   },
   {
    "id": "rts-tech",
@@ -133,7 +133,7 @@
    "entries": 75,
    "kept": 8,
    "error": null,
-   "checked": "2026-12-22T13:47:48Z"
+   "checked": "2026-12-22T13:56:42Z"
   },
   {
    "id": "watson-fr",
@@ -146,8 +146,8 @@
    "entries": 106,
    "kept": 4,
    "error": null,
-   "newest": "2026-12-22T12:52:53Z",
-   "checked": "2026-12-22T13:47:48Z"
+   "newest": "2026-12-22T13:36:43Z",
+   "checked": "2026-12-22T13:56:42Z"
   },
   {
    "id": "20min-de",
@@ -161,7 +161,7 @@
    "kept": 20,
    "error": null,
    "newest": "2026-12-22T13:33:34Z",
-   "checked": "2026-12-22T13:47:48Z"
+   "checked": "2026-12-22T13:56:42Z"
   },
   {
    "id": "watson-de",
@@ -175,7 +175,7 @@
    "kept": 3,
    "error": null,
    "newest": "2026-12-22T13:30:16Z",
-   "checked": "2026-12-22T13:47:48Z"
+   "checked": "2026-12-22T13:56:42Z"
   },
   {
    "id": "blick-de",
@@ -189,7 +189,7 @@
    "kept": 1,
    "error": null,
    "newest": "2026-12-22T13:38:00Z",
-   "checked": "2026-12-22T13:47:48Z"
+   "checked": "2026-12-22T13:56:42Z"
   },
   {
    "id": "inside-it",
@@ -202,7 +202,7 @@
    "entries": 20,
    "kept": 3,
    "error": null,
-   "checked": "2026-12-22T13:47:48Z"
+   "checked": "2026-12-22T13:56:42Z"
   },
   {
    "id": "netzwoche",
@@ -228,7 +228,7 @@
    "entries": 100,
    "kept": 7,
    "error": null,
-   "checked": "2026-12-22T13:47:48Z"
+   "checked": "2026-12-22T13:56:42Z"
   },
   {
    "id": "srf",
@@ -242,7 +242,7 @@
    "kept": 0,
    "error": null,
    "newest": "2026-12-22T13:44:25Z",
-   "checked": "2026-12-22T13:47:48Z"
+   "checked": "2026-12-22T13:56:42Z"
   },
   {
    "id": "itmagazine",
@@ -281,8 +281,8 @@
    "entries": 40,
    "kept": 0,
    "error": null,
-   "newest": "2026-12-22T13:34:34Z",
-   "checked": "2026-12-22T13:47:48Z"
+   "newest": "2026-12-22T13:53:53Z",
+   "checked": "2026-12-22T13:56:42Z"
   },
   {
    "id": "swissinfo",
@@ -296,7 +296,7 @@
    "kept": 0,
    "error": null,
    "newest": "2026-12-22T12:44:07Z",
-   "checked": "2026-12-22T13:47:48Z"
+   "checked": "2026-12-22T13:56:42Z"
   },
   {
    "id": "thelocal",
@@ -334,6 +334,18 @@
    "kept": 0,
    "error": null,
    "checked": "2026-12-22T12:17:54Z"
+  },
+  {
+   "id": "ofcs-reports",
+   "name": "OFCS, mandatory reports",
+   "kind": "statistics",
+   "verified": true,
+   "ok": true,
+   "url": "https://www.bacs.admin.ch/en/statistics-reporting-obligation",
+   "entries": 1,
+   "kept": 0,
+   "error": null,
+   "checked": "2026-12-22T13:56:42Z"
   }
  ],
  "ai": {
@@ -344,7 +356,7 @@
   "fallback": false,
   "triage": {
    "waiting": 0,
-   "read": 30,
+   "read": 3,
    "picked": 0,
    "kept": 0,
    "error": null
@@ -359,7 +371,7 @@
   "gateway": {
    "ok": true,
    "error": null,
-   "checked": "2026-12-22T13:47:48Z"
+   "checked": "2026-12-22T13:56:42Z"
   }
  }
 }
