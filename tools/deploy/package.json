@@ -1,0 +1,6 @@
+{
+  "name": "swiss-cyber-watch-deploy",
+  "private": true,
+  "description": "The Cloudflare tool that puts the site online (collect.yml), every package pinned with its hash in package-lock.json.",
+  "dependencies": { "wrangler": "4.171.1" }
+}

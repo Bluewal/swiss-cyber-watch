@@ -158,8 +158,9 @@ def lead(link: str, fetcher=fetch) -> str:
         rp = urllib.robotparser.RobotFileParser()
         try:
             rp.parse(fetcher(root + "/robots.txt").decode("utf-8", "replace").splitlines())
-        except FeedError:
-            rp.parse([])
+        except FeedError as exc:
+            # No robots.txt (404, 410): nothing is refused. Any other failure: we do not know, so we do not read.
+            rp.parse([] if str(exc) in ("HTTP 404", "HTTP 410") else ["User-agent: *", "Disallow: /"])
         _robots[root] = rp
     if not _robots[root].can_fetch("swiss-cyber-watch", link):
         return ""

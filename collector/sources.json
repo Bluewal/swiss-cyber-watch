@@ -321,6 +321,7 @@
     },
     {
       "id": "thelocal",
+      "domains": ["thelocal.ch"],
       "every": 120,
       "name": "The Local Switzerland",
       "kind": "press",

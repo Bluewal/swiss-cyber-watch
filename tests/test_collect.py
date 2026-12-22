@@ -23,6 +23,11 @@ def grouped(items: list[dict], ambiguous: frozenset = frozenset()):
     collect.events.group(items, ambiguous)
 
 
+# The feeds below have made-up addresses: the rule "an article is on its outlet's own site" is off here, and tested in
+# test_hardening.py.
+SAME_SITE = mock.patch.object(collect, "domain", lambda url: "same")
+setUpModule, tearDownModule = SAME_SITE.start, SAME_SITE.stop
+
 RULES = collect.Rules(json.loads((collect.COLLECTOR / "keywords.json").read_text(encoding="utf-8")))
 
 RSS = b"""<?xml version="1.0" encoding="UTF-8"?>

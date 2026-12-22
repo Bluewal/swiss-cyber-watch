@@ -26,7 +26,6 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  WRANGLER_VERSION: "4.171.1"   # pinned; bump deliberately
   PAGES_PROJECT: swiss-cyber-watch
 
 jobs:
@@ -43,6 +42,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          # The right to push is given to the commit step alone (GH_TOKEN), not left on disk for the steps after it.
+          persist-credentials: false
 
       - name: Test
         run: python3 -m unittest discover -s tests
@@ -60,6 +61,7 @@ jobs:
       - name: Collect feeds (timed runs) or rebuild the data (code pushes), commit if it changed
         id: commit
         env:
+          GH_TOKEN: ${{ github.token }}
           # A code push only rebuilds the data files from the stored data with the new code: no request
           # to any source. The sources are asked only by the timed runs, each at its own rhythm
           # (collector/sources.json), however many changes are merged.
@@ -98,7 +100,7 @@ jobs:
             fi
             git add site/data site/feed.xml site/feed-incidents.xml
             git commit --quiet -m "data: update $(date -u +%Y-%m-%dT%H:%MZ)"
-            if git push --quiet origin HEAD:main; then
+            if git -c credential.helper= -c credential.helper='!f() { echo username=x-access-token; echo "password=$GH_TOKEN"; }; f' push --quiet origin HEAD:main; then
               echo "changed=true" >> "$GITHUB_OUTPUT"
               exit 0
             fi
@@ -169,6 +171,7 @@ jobs:
           (vars.KV_NAMESPACE_ID == '' && steps.commit.outputs.changed == 'true') ||
           (vars.KV_NAMESPACE_ID != '' && steps.daily.outputs.daily == 'true')
         env:
+          WRANGLER_SEND_METRICS: "false"
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: |
@@ -176,8 +179,9 @@ jobs:
             echo "::warning::CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID not set, skipping deploy."
             exit 0
           fi
-          # Creates the project on the first run; fails harmlessly once it exists.
-          npx --yes "wrangler@${WRANGLER_VERSION}" pages project create "$PAGES_PROJECT" --production-branch=main >/dev/null 2>&1 || true
+          # The deploy tool and everything it needs, at the versions and hashes of tools/deploy/package-lock.json;
+          # no package runs a script of its own at install.
+          npm ci --prefix tools/deploy --ignore-scripts --no-audit --no-fund
           # Cache busting: deploy a copy where style.css and the scripts carry a content hash, so a
           # browser that kept an old copy loads the new one right after a deploy.
           rm -rf /tmp/out && cp -r site /tmp/out
@@ -199,7 +203,7 @@ jobs:
           done
           grep -q 'src="js/[^"?]*"' /tmp/out/index.html && { echo "::error::index.html links a script without its hash"; exit 1; }
           grep -q "about.js?v=${ab}" /tmp/out/about.html || { echo "::error::about.html links about.js without its hash"; exit 1; }
-          npx --yes "wrangler@${WRANGLER_VERSION}" pages deploy /tmp/out \
+          tools/deploy/node_modules/.bin/wrangler pages deploy /tmp/out \
             --project-name="$PAGES_PROJECT" --branch=main --commit-dirty=true
 
       - name: Report to healthchecks.io
