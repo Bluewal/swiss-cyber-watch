@@ -1,4 +1,4 @@
-/* Swiss Cyber Watch: the incident log: one line per story, grouped by day, new since the previous visit. */
+/* Swiss Cyber Watch: the incident log: one line per story, grouped by day, and what is new to the reader. */
 "use strict";
 
 // The incident log: one line per story, grouped by the day of its latest article (today, yesterday, a
@@ -25,7 +25,7 @@ function dayLabel(t, now = Date.now()) {
 // animation, once per visit); a story that arrives while the page is open always lights up.
 const GLOW_MS = 2600, GLOWED = new Map();
 let GLOW_ON_LOAD = true, FIRST_RENDER_DONE = false;
-try { GLOW_ON_LOAD = VISIT.started || sessionStorage.getItem("scw-booted") !== "1"; } catch (e) { /* storage blocked */ }
+try { GLOW_ON_LOAD = sessionStorage.getItem("scw-booted") !== "1"; } catch (e) { /* storage blocked */ }
 function glow(node, id) {
   if (!GLOWED.has(id) && !GLOW_ON_LOAD && !FIRST_RENDER_DONE) GLOWED.set(id, 0);
   const start = GLOWED.get(id) ?? (GLOWED.set(id, Date.now()), Date.now());
@@ -47,8 +47,8 @@ function recapPill(item) {
 function statusPill(st) {
   if (!st) return null;
   return st.kind === "new"
-    ? el("span", { class: "new-pill", title: "new since your previous visit", text: "new" })
-    : el("span", { class: "new-pill upd-pill", title: `${st.added} new article${st.added > 1 ? "s" : ""} since your previous visit`, text: `+${st.added}` });
+    ? el("span", { class: "new-pill", title: "new to you: not on your screen yet", text: "new" })
+    : el("span", { class: "new-pill upd-pill", title: `${st.added} new article${st.added > 1 ? "s" : ""} since you last saw it`, text: `+${st.added}` });
 }
 
 function incidentLine(c, started) {
@@ -65,7 +65,7 @@ function incidentLine(c, started) {
   // Each piece kept whole: a narrow screen breaks the line between pieces, never inside one ("5 h" / "ago").
   // A known story's new articles are counted here, beside its sources, not before its title.
   const added = st && st.kind === "updated"
-    ? el("span", { class: "seg added", title: `${st.added} new article${st.added > 1 ? "s" : ""} since your previous visit`, text: `+${st.added} new` }) : null;
+    ? el("span", { class: "seg added", title: `${st.added} new article${st.added > 1 ? "s" : ""} since you last saw it`, text: `+${st.added} new` }) : null;
   const rest = [];
   for (const piece of [where, s > 1 ? `${s} sources` : c.latest.source_name, added, ago(c.newest.published)]) {
     if (!piece) continue;
@@ -74,7 +74,7 @@ function incidentLine(c, started) {
   }
   // The organisation hit, as written in a headline of the story (collector: ai_target), in bold first:
   // who was hit, readable whatever the headline's language.
-  const org = [c.latest, ...c.items].map((i) => i.ai_target).find(Boolean);
+  const org = storyOrg(c);
   const row = el("details", { class: "inc-row" + (recent ? " recent" : "") + (since ? " update" : "") + (fresh ? " fresh" : ""),
                               "data-ids": c.items.map((i) => i.id.slice(0, 8)).join(" "), "data-places": places.join("|") },
     el("summary", {},
@@ -85,8 +85,8 @@ function incidentLine(c, started) {
   if (fresh) glow(row, c.items[0].cluster);
   const ul = el("ul");
   for (const item of ordered) {
-    // Opened, the story shows which of its articles came since the previous visit.
-    ul.append(el("li", st && isNewItem(item) ? { class: "new-art", title: "since your previous visit" } : {}, recapPill(item), link(item.link, item.title), " ",
+    // Opened, the story shows which of its articles are new to the reader.
+    ul.append(el("li", st && isNewItem(item) ? { class: "new-art", title: "new to you" } : {}, recapPill(item), link(item.link, item.title), " ",
       el("span", { class: "info", text: `· ${item.source_name} · ${ago(item.published)}` })));
   }
   ul.append(el("li", { class: "share-li" }, shareButton(c)));
@@ -175,19 +175,6 @@ function renderIncidents(period) {
     LOG_COUNT = F.incidents;
     box.append(el("p", { class: "inc-follow" }, F.incidents ? n : null, parts.join(" · ")));
   }
-  // Since the previous visit: new incidents and known ones with new articles, said once in the band at the
-  // top (index.html, #p-visit); it leads to this log.
-  if (VISIT.prev !== null && !state.place) {
-    const sts = all.map(storyStatus).filter(Boolean);
-    const nNew = sts.filter((x) => x.kind === "new").length, nUpd = sts.length - nNew;
-    const s = (n) => (n > 1 ? "s" : "");
-    const what = nNew && nUpd ? `${nNew} new · ${nUpd} updated`
-      : nNew ? `${nNew} new incident${s(nNew)}` : `${nUpd} incident${s(nUpd)} updated`;
-    // "since your visit at 10:23", shortened on a phone to "since 10:23" (style.css, .v-long).
-    const when = visitLabel(VISIT.prev), prep = /^\d/.test(when) ? (when.includes(":") ? "at " : "on ") : "";
-    $("p-visit-text").replaceChildren(`${what} since `, el("span", { class: "v-long", text: `your visit ${prep}` }), when);
-    $("p-visit").hidden = !sts.length;
-  }
   if (state.place) {
     const clear = el("button", { type: "button", class: "chip active inc-place", "aria-label": `Remove the ${state.place} filter` },
       `${state.place} · ${list.length} of ${all.length}`, el("b", { text: "✕" }));
@@ -247,4 +234,61 @@ function renderIncidents(period) {
   more.textContent = state.incOpen ? "show less"
     : `show ${list.length - shown} ${hiddenToday ? "more" : "older"}` + (hiddenToday ? ` · ${hiddenToday} from today` : "");
   more.classList.toggle("alert", !state.incOpen && hiddenToday > 0);
+  watchRows();
+}
+
+// A line is seen once its headline has been on screen for three seconds, in a tab in front (core.js, SEEN).
+let rowEyes = null;
+const rowTimers = new Map();
+function watchRows() {
+  if (rowEyes) rowEyes.disconnect();
+  rowTimers.forEach(clearTimeout);
+  rowTimers.clear();
+  if (SEEN.base === null || document.hidden) return;
+  const ids = (head) => head.parentElement.dataset.ids.split(" ");
+  const heads = [...document.querySelectorAll("#incidents .inc-row > summary")].filter((h) => ids(h).some((x) => !SEEN.ids.has(x)));
+  if (!heads.length) return;
+  if (!("IntersectionObserver" in window)) { markSeen(heads.flatMap(ids)); return; }
+  rowEyes = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      clearTimeout(rowTimers.get(target));
+      if (!isIntersecting) continue;
+      rowTimers.set(target, setTimeout(() => { rowEyes.unobserve(target); markSeen(ids(target)); bandDone(); }, 3000));
+    }
+  }, { threshold: 0.6, rootMargin: "-56px 0px 0px 0px" });
+  heads.forEach((h) => rowEyes.observe(h));
+}
+document.addEventListener("visibilitychange", watchRows);
+
+// The band at the top names the incidents new to this reader, on load and with new data only: it does not change
+// with the period. Articles added to a known incident are left to the marks in the log: they come all day.
+let BAND = [], bandInView = true;
+function renderBand() {
+  const F = figures(), byId = swissStories(inPeriod(ITEMS));
+  BAND = F ? F.incident_stories.map((id) => byId.get(id)).filter((c) => c && (storyStatus(c) || {}).kind === "new") : [];
+  const orgs = [...new Set(BAND.map(storyOrg).filter(Boolean))].slice(0, 3), n = BAND.length;
+  $("p-new").hidden = !n;
+  $("p-new").classList.remove("read");
+  if (!n) return;
+  $("p-new-text").textContent = orgs.length ? orgs.join(", ") : `${n} incident${n > 1 ? "s" : ""}`;
+  $("p-new-more").textContent = orgs.length && n > orgs.length ? `+${n - orgs.length}` : "";
+}
+// All of them seen: the band goes once out of sight, or at the next load; its room stays, so nothing jumps.
+function bandDone() {
+  if (BAND.length && !bandInView && BAND.every((c) => c.items.some((i) => SEEN.ids.has(short(i))))) $("p-new").classList.add("read");
+}
+function bindBand() {
+  const band = $("p-new");
+  if ("IntersectionObserver" in window) new IntersectionObserver((e) => { bandInView = e[e.length - 1].isIntersecting; bandDone(); }).observe(band);
+  band.addEventListener("click", (e) => {
+    e.preventDefault();
+    band.classList.add("read");
+    // One: straight to it. Several: the log, opened if one of them is below its fold.
+    if (BAND.length === 1) { focusIncident(short(BAND[0].items[0])); return; }
+    if (BAND.some((c) => !document.querySelector(`.inc-row[data-ids~="${short(c.items[0])}"]`))) {
+      state.place = null; state.incOpen = true;
+      renderPeriod();
+    }
+    goTo("h-incidents");
+  });
 }

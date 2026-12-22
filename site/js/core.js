@@ -52,69 +52,58 @@ function slidePicks() {
     if (!pick.classList.contains("ready")) requestAnimationFrame(() => requestAnimationFrame(() => pick.classList.add("ready")));
   }
 }
-/* "New since your last visit". The browser keeps one record, the time of the visit before this one, and
-   nothing else; it is never sent anywhere. A visit ends after 30 minutes away, so a reload keeps the marks;
-   it also ends an hour after it began, so a page kept open and used all day does not keep marking what came
-   since the morning (21.12.2026: "since your visit at 14:01" still shown at 16:51, after many reloads).
-   The about page has a button that turns it off and forgets the record. */
-const VISIT_KEY = "scw-visit", VISIT_OFF_KEY = "scw-new-off", VISIT_GAP_MS = 30 * 60e3, VISIT_MAX_MS = 60 * 60e3;
-const VISIT = (() => {
-  const out = { prev: null, off: false, touched: 0, start: 0, started: false };
+/* What is new to this reader, like unread mail: an incident is new until its line in the log has been on screen
+   for three seconds. The browser keeps the articles of the incidents seen (short ids, a few kB) and nothing else;
+   it is never sent anywhere. By article, not by time: some incidents are recognised hours after their article was
+   read (3 of the first 25), and a time would pass them over in silence. A new incident holds no article seen; a
+   known one says how many were added. The about page has a button that turns it off and forgets the record.
+   ids: seen so far. base: what the marks compare with, fixed until new data comes, so no mark goes out under the
+   eyes. Until 22.12.2026 this followed "visits" (30 minutes, one hour): the band stayed after it had been read. */
+const SEEN_KEY = "scw-seen", SEEN_OFF_KEY = "scw-new-off";
+const SEEN = { off: true, ids: new Set(), base: null, clusters: new Set() };
+const short = (i) => i.id.slice(0, 8);
+const isIncident = (c) => c.latest.category === "incident" && c.items.some((i) => i.swiss);
+const storedSeen = () => {
+  const v = localStorage.getItem(SEEN_KEY);
+  if (v === null || v === "") return v === null ? null : [];
+  const ids = v.split(" ").filter((x) => /^[0-9a-f]{8}$/.test(x));
+  return ids.length ? ids : null;  // damaged: as a first visit, not everything new
+};
+// At start-up and whenever new data is shown.
+function loadSeen() {
   try {
-    out.off = localStorage.getItem(VISIT_OFF_KEY) === "1";
-    if (out.off) { localStorage.removeItem(VISIT_KEY); return out; }
-    const now = Date.now(), rec = JSON.parse(localStorage.getItem(VISIT_KEY) || "null");
-    // First visit: nothing is new. A visit started more than 30 minutes after the last activity, or more
-    // than an hour after the previous one began (a record without its start is from before this rule:
-    // treated as over): what came after that last activity is new. Otherwise the same visit goes on, with
-    // the same mark.
-    out.started = !!(rec && rec.last && (now - rec.last > VISIT_GAP_MS || !rec.start || now - rec.start > VISIT_MAX_MS));
-    if (rec && rec.last) out.prev = out.started ? rec.last : rec.prev || null;
-    out.start = out.started || !rec || !rec.start ? now : rec.start;
-    localStorage.setItem(VISIT_KEY, JSON.stringify({ prev: out.prev, last: now, start: out.start }));
-    out.touched = now;
-  } catch (e) { /* storage blocked: no marks */ }
-  return out;
-})();
-// Back on a page left open (a tab, or the app on the home screen) after more than 30 minutes away, or an
-// hour after the visit began: a new visit starts, as if the page had been reloaded. What came while the
-// reader was away is new; what they had already seen loses its mark. Returns true when the marks changed.
-function resumeVisit() {
-  const now = Date.now();
-  if (VISIT.off || !VISIT.touched || (now - VISIT.touched <= VISIT_GAP_MS && now - VISIT.start <= VISIT_MAX_MS)) return false;
-  VISIT.prev = VISIT.touched;
-  VISIT.start = now;
-  VISIT.started = true;
-  VISIT.touched = 0;  // so touchVisit writes the new visit at once
-  touchVisit();
-  return true;
-}
-// Activity keeps the visit open, written at most once a minute.
-function touchVisit() {
-  if (VISIT.off || Date.now() - VISIT.touched < 60e3) return;
-  VISIT.touched = Date.now();
-  try { localStorage.setItem(VISIT_KEY, JSON.stringify({ prev: VISIT.prev, last: VISIT.touched, start: VISIT.start })); } catch (e) { /* blocked */ }
-}
-const isNewItem = (i) => VISIT.prev !== null && Date.parse(i.first_seen || i.published) > VISIT.prev;
-// A story is "new" when its first article came after the previous visit, "updated" (+n) when it was known
-// then and n articles were added since. Its first article is looked up in all the data, not only the
-// period shown, so a known incident with a fresh article in the 7-day view still reads as updated.
-let firstSeenOf = null, firstSeenFor = null;
-function storyFirstSeen(c) {
-  if (firstSeenFor !== ITEMS) {
-    firstSeenFor = ITEMS; firstSeenOf = new Map();
-    for (const i of ITEMS) {
-      const t = Date.parse(i.first_seen || i.published);
-      if (!(firstSeenOf.get(i.cluster) <= t)) firstSeenOf.set(i.cluster, t);
+    SEEN.off = localStorage.getItem(SEEN_OFF_KEY) === "1";
+    if (SEEN.off) localStorage.removeItem(SEEN_KEY);
+    if (SEEN.off || !ITEMS.length) { SEEN.base = null; return; }
+    let known = storedSeen();
+    if (!known) {
+      // First visit: nothing is new. A reader from before this rule: what came after their last activity is.
+      const last = (JSON.parse(localStorage.getItem("scw-visit") || "null") || {}).last || Infinity;
+      known = clusters(ITEMS).filter(isIncident).flatMap((c) => c.items).filter((i) => Date.parse(i.first_seen || i.published) <= last).map(short);
+      localStorage.setItem(SEEN_KEY, known.join(" "));
+      localStorage.removeItem("scw-visit");
     }
-  }
-  return Math.min(...[...new Set(c.items.map((i) => i.cluster))].map((k) => firstSeenOf.get(k) ?? Infinity));
+    known.forEach((x) => SEEN.ids.add(x));
+    SEEN.base = new Set(SEEN.ids);
+    // Looked up in all the data, not only the period shown: a known incident with a fresh article stays known.
+    SEEN.clusters = new Set(ITEMS.filter((i) => SEEN.base.has(short(i))).map((i) => i.cluster));
+  } catch (e) { SEEN.off = true; SEEN.base = null; /* storage blocked: no marks */ }
 }
+function markSeen(ids) {
+  try {
+    if (localStorage.getItem(SEEN_OFF_KEY) === "1") return;  // turned off meanwhile, in another tab
+    // Another tab may have seen others: added up, never overwritten.
+    for (const x of [...(storedSeen() || []), ...ids]) SEEN.ids.add(x);
+    if (SEEN.ids.size > 3000) { const kept = new Set(ITEMS.map(short)); SEEN.ids.forEach((x) => { if (!kept.has(x)) SEEN.ids.delete(x); }); }
+    localStorage.setItem(SEEN_KEY, [...SEEN.ids].join(" "));
+  } catch (e) { /* blocked */ }
+}
+const isNewItem = (i) => SEEN.base !== null && !SEEN.base.has(short(i));
 function storyStatus(c) {
-  if (VISIT.prev === null) return null;
+  if (SEEN.base === null || !isIncident(c)) return null;
   const added = c.items.filter(isNewItem).length;
   if (!added) return null;
-  return storyFirstSeen(c) > VISIT.prev ? { kind: "new" } : { kind: "updated", added };
+  return c.items.some((i) => SEEN.clusters.has(i.cluster)) ? { kind: "updated", added } : { kind: "new" };
 }
 const BASE_TITLE = document.title;
 let hiddenArrivals = 0;  // incidents arrived while the tab was in the background: shown in its title

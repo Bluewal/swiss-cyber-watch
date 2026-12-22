@@ -2,6 +2,7 @@
 "use strict";
 
 function bind() {
+  bindBand();
   document.querySelectorAll(".periods button").forEach((b) => b.addEventListener("click", () => {
     const days = Number(b.dataset.days);
     if (days === state.days) return;
@@ -103,21 +104,19 @@ async function applyUpdate() {
       .filter((c) => c.latest.category === "incident" && !before.has(c.items[0].cluster)).length;
     if (hiddenArrivals) document.title = `(${hiddenArrivals}) ${BASE_TITLE}`;
   }
-  // A page open on screen all day (a wall display) never reloads nor comes back to its tab: its visit is
-  // renewed here, at the quiet moment new data is shown, once it is over (resumeVisit).
-  if (!document.hidden) resumeVisit();
+  loadSeen();
   renderStatus();
   renderSources();
   renderRansomware();
   renderTicker();
   render();
+  renderBand();
 }
 
 function watchForUpdates() {
   for (const type of ["scroll", "pointerdown", "keydown"]) {
     window.addEventListener(type, () => {
       lastActivity = Date.now();
-      touchVisit();
       if (pendingMeta && window.scrollY < 200) applyUpdate();
     }, { passive: true });
   }
@@ -126,8 +125,6 @@ function watchForUpdates() {
     else {
       // Back on the tab: the count in its title has done its job.
       hiddenArrivals = 0; document.title = BASE_TITLE;
-      if (resumeVisit()) render();  // a new visit: the "new" marks are drawn again
-      touchVisit();
       checkForUpdate();
     }
   });
@@ -152,11 +149,13 @@ async function init() {
     if (id8) focusIncident(id8); else selectPlace(placeFromHash(), true);
   });
   if (!Array.isArray(ITEMS)) ITEMS = [];
+  loadSeen();
   renderStatus();
   renderSources();
   renderRansomware();
   renderTicker();
   render();
+  renderBand();
   FIRST_RENDER_DONE = true;
   if (state.place) $("h-feed").scrollIntoView({ block: "start" });
   setInterval(renderStatus, 60e3);

@@ -47,14 +47,6 @@ function storyStarts(keep) {
   return out;
 }
 
-// "yesterday 18:40", "18:40" today, "16 Dec" before.
-function visitLabel(t) {
-  const d = new Date(t), hm = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-  if (dayKey(t) === dayKey(Date.now())) return hm;
-  if (dayKey(t) === dayKey(Date.now() - 86400e3)) return "yesterday";  // no time: the line was cut, on a computer too
-  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
-}
-
 function renderStatus() {
   const lamp = $("p-status-lamp");
   if (!META.generated) {
