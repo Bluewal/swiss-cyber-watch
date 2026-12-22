@@ -22,6 +22,7 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -132,7 +133,10 @@ def atom_link(node: ET.Element) -> str | None:
 def parse_feed(data: bytes) -> list[dict]:
     """Return raw entries {title, link, date, summary} from RSS 2.0, RSS 1.0 or Atom (summary: the
     outlet's teaser, read by the AI model only, never stored or shown; empty in news sitemaps)."""
-    if b"<!ENTITY" in data[:4096].upper() or b"<!ENTITY" in data.upper():
+    # A zero byte: UTF-16, where the entity check below would see nothing (no source uses it).
+    if b"\x00" in data:
+        raise FeedError("unexpected encoding")
+    if b"<!ENTITY" in data.upper():
         raise FeedError("entity declarations refused")
     try:
         root = ET.fromstring(data)
@@ -192,6 +196,11 @@ def item_id(link: str) -> str:
     return hashlib.sha1(link.encode("utf-8")).hexdigest()[:16]
 
 
+def domain(url: str) -> str:
+    """'https://partner-feeds.20min.ch/rss' -> '20min.ch'."""
+    return ".".join((urllib.parse.urlsplit(url).hostname or "").lower().rstrip(".").split(".")[-2:])
+
+
 def collect_feed(source: dict, rules: Rules, now: dt.datetime, fetcher=fetch, refused: list | None = None) -> tuple[list[dict], dict]:
     """The source's articles about cyber, and its status. refused: receives the articles whose headline has no cyber
     word, for the triage by the AI model (triage_refused)."""
@@ -234,12 +243,18 @@ def collect_feed(source: dict, rules: Rules, now: dt.datetime, fetcher=fetch, re
     if source.get("daily"):  # an outlet that publishes every day: how fresh is its feed? (health_problems)
         dates = [d for d in (parse_date(entry["date"]) for entry in entries) if d and d <= now + dt.timedelta(days=1)]
         health["newest"] = iso(max(dates)) if dates else None
+    # An article is on its outlet's own site: the domain of its feed, or those of sources.json ("domains"). A feed that
+    # was tampered with cannot place another address under the outlet's name.
+    own = {domain(url) for url in source["urls"] + source.get("also", [])} | set(source.get("domains", []))
+    links = [link for link in (safe_link(entry["link"]) for entry in entries) if link]
+    if links and not any(domain(link) in own for link in links):  # moved to a new domain: said, not silent
+        health.update(ok=False, error=f"every link is on another site ({domain(links[0])}): sources.json, \"domains\"")
     oldest = now - dt.timedelta(days=KEEP_DAYS)
     items = []
     for entry in entries:
         title = clean_text(entry["title"])
         link = safe_link(entry["link"])
-        if not title or not link:
+        if not title or not link or domain(link) not in own:
             continue
         cyber = source["scope"] == "security" or rules.is_cyber(title)
         if not cyber and refused is None:

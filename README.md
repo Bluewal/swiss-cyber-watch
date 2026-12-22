@@ -137,7 +137,7 @@ python3 -m http.server -d site 8000     # open http://localhost:8000
 
 8. **Morning digest on X** (optional): at [console.x.com](https://console.x.com), signed in as @SwissCyberWatch: pay-per-use credits with a spending limit, then an app with OAuth 2.0 user authentication, type *Web App* (confidential client), permission *Read and write*, callback URL `https://swisscyberwat.ch/`. In the GitHub environment `cloudflare`, add the secrets `X_CLIENT_ID` and `X_CLIENT_SECRET`. Then, once, on your computer: `X_CLIENT_ID=… X_CLIENT_SECRET=… python3 tools/x_digest.py --authorize`, and add the refresh token it prints as the secret `X_REFRESH_TOKEN` (used once: the next ones are kept in KV, key `x/refresh-token`, never served by the site). The workflow *Morning digest on X* then posts every morning; the repository variable `X_DIGEST` set to `off` stops it at once (kill switch: the post is only shown in the run's summary). A manual run is a dry run unless *dry run* is unticked. Code: [`tools/x_digest.py`](tools/x_digest.py).
 
-Wrangler is pinned in the workflow (`WRANGLER_VERSION`); the checkout action is pinned by commit SHA.
+Wrangler and its packages are pinned with their hashes in `tools/deploy/package-lock.json` (to update: change the version in `package.json` there, then `npm install --package-lock-only --ignore-scripts`); the actions are pinned by commit SHA.
 
 ## The page
 

@@ -108,6 +108,24 @@ class FeedError(Exception):
     pass
 
 
+class SafeRedirects(urllib.request.HTTPRedirectHandler):
+    """A redirect to another host does not take our keys with it (urllib repeats every header, an Authorization or
+    X-API-KEY included), and never leaves http(s)."""
+    PLAIN = {"user-agent", "accept"}
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not newurl.lower().startswith(("https://", "http://")):
+            return None
+        new = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if new is not None and (new.host != req.host or new.type != req.type):
+            for name in [n for n in new.headers if n.lower() not in self.PLAIN]:
+                new.remove_header(name)
+        return new
+
+
+urllib.request.install_opener(urllib.request.build_opener(SafeRedirects))  # for every urlopen of the collector
+
+
 def fetch(url: str, headers: dict | None = None) -> bytes:
     request = urllib.request.Request(url, headers={
         "User-Agent": USER_AGENT,
