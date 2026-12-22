@@ -1,5 +1,5 @@
 {
-  "_comment": "Each source lists one or more candidate URLs; the first one that returns a valid feed wins (RSS, Atom or a Google News sitemap). 'also': more sections of the same outlet, read every time in addition to the first URL that works, with duplicates merged by link. 'verified' records whether the URL was confirmed by hand. 'scope': 'security' = every item is cyber-related, 'general' = items are kept only if they match the cyber keywords. 'local': true marks a Swiss IT trade outlet, or the Swiss sections of a news outlet (tio.ch Ticino and Svizzera) (general news outlets cover foreign events too); its incident and law-enforcement stories count as Swiss-related even when the title names no Swiss place. 'every' (minutes, a multiple of 30, default 30): how often the source is read; 120 for the outlets that often refuse automated readers, so they are asked no more than before. Curated: a source stays only if it brings Swiss cyber stories that others do not (see the 30-day column on the dashboard). 'format': a source with no feed, read from its web page by a reader of collector/pages.py (ofcs-cards: the OFCS alerts page). 'pages': true marks the outlets whose article pages may be read for the AI model (robots.txt allows us, no TDM reservation, no noai, and no AI crawler refused: tools/rights_probe.py, 20.12.2026); an outlet that refuses AI crawlers is not read, by respect for its will, even where it does not bind us.",
+  "_comment": "Each source lists one or more candidate URLs; the first one that returns a valid feed wins (RSS, Atom or a Google News sitemap). 'also': more sections of the same outlet, read every time in addition to the first URL that works, with duplicates merged by link. 'verified' records whether the URL was confirmed by hand. 'scope': 'security' = every item is cyber-related, 'general' = items are kept only if they match the cyber keywords. 'local': true marks a Swiss IT trade outlet, or the Swiss sections of a news outlet (tio.ch Ticino and Svizzera) (general news outlets cover foreign events too); its incident and law-enforcement stories count as Swiss-related even when the title names no Swiss place. 'every' (minutes, a multiple of 30, default 30): how often the source is read; 120 for the outlets that often refuse automated readers, so they are asked no more than before. Curated: a source stays only if it is reliable, useful (it brings Swiss cyber stories that others do not, is often first, covers a region or confirms as a specialist) and publishes in a way that does not mislead the collector (one article, one date, one subject). 'format': a source with no feed, read from its web page by a reader of collector/pages.py (ofcs-cards: the OFCS alerts page). 'pages': true marks the outlets whose article pages may be read for the AI model (robots.txt allows us, no TDM reservation, no noai, and no AI crawler refused: tools/rights_probe.py, 20.12.2026); an outlet that refuses AI crawlers is not read, by respect for its will, even where it does not bind us.",
   "feeds": [
     {
       "id": "admin-ch",
@@ -177,20 +177,6 @@
       "pages": true
     },
     {
-      "id": "watson-de",
-      "daily": true,
-      "name": "watson",
-      "kind": "press",
-      "lang": "de",
-      "scope": "general",
-      "verified": true,
-      "local": false,
-      "urls": [
-        "https://www.watson.ch/api/2.0/rss/index.xml"
-      ],
-      "pages": true
-    },
-    {
       "id": "blick-de",
       "daily": true,
       "name": "Blick",
@@ -317,20 +303,6 @@
       "urls": [
         "https://www.swissinfo.ch/eng/sitemap-news.xml",
         "https://www.swissinfo.ch/eng/rss/top-news"
-      ]
-    },
-    {
-      "id": "thelocal",
-      "domains": ["thelocal.ch"],
-      "every": 120,
-      "name": "The Local Switzerland",
-      "kind": "press",
-      "lang": "en",
-      "scope": "general",
-      "verified": true,
-      "local": false,
-      "urls": [
-        "https://feeds.thelocal.com/rss/ch"
       ]
     }
   ],
