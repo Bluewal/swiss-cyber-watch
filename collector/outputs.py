@@ -335,9 +335,9 @@ LANG_RANK = {"fr": 0, "en": 1, "de": 2, "it": 3}  # headline shown for a story: 
 
 def lead_item(group: list[dict]) -> dict:
     """The item whose title represents a story, and whose category is the story's: an incident report
-    first (a story with one is an incident, whatever the comments or explainers around it), then the
-    preferred language, then the newest. Same rule as clusters() in site/js/core.js."""
-    return min(group, key=lambda i: (i["category"] != "incident", LANG_RANK.get(i["lang"], 3),
+    first (a story with one is an incident, whatever the comments or explainers around it), a recap of
+    several incidents after the others, then the preferred language, then the newest. Same rule as clusters() in site/js/core.js."""
+    return min(group, key=lambda i: (i["category"] != "incident", bool(i.get("recap")), LANG_RANK.get(i["lang"], 3),
                                      -parse_iso(i["published"]).timestamp()))
 
 

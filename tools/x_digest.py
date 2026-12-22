@@ -82,7 +82,7 @@ def period_label(days: list[dt.date]) -> str:
 
 def lead_item(group: list[dict]) -> dict:
     """Same rule as lead_item() in collector/outputs.py and clusters() in site/js/core.js."""
-    return min(group, key=lambda i: (i["category"] != "incident", LANG_RANK.get(i["lang"], 3),
+    return min(group, key=lambda i: (i["category"] != "incident", bool(i.get("recap")), LANG_RANK.get(i["lang"], 3),
                                      -dt.datetime.fromisoformat(i["published"].replace("Z", "+00:00")).timestamp()))
 
 
