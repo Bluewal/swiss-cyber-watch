@@ -2,14 +2,66 @@
  "year": 2026,
  "incidents": [
   {
+   "id": "d3eb4943a33d1522",
+   "start": "2026-12-22T14:52:45Z",
+   "org": "Interhome",
+   "place": "Zurich",
+   "canton": "ZH",
+   "head_office": false,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "d3eb4943a33d1522",
+     "published": "2026-12-22T14:52:45Z",
+     "source": "watson-fr",
+     "source_name": "watson Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Une ex-filiale de Migros a été victime d'une cyberattaque",
+     "link": "https://www.watson.ch/fr/suisse/cybercrime/793243557-interhome-ex-filiale-de-migros-victime-d-une-cyberattaque"
+    }
+   ]
+  },
+  {
+   "id": "087cb2720537d3c7",
+   "start": "2026-12-21T16:01:44Z",
+   "org": "TCS",
+   "place": "Vernier",
+   "canton": "GE",
+   "head_office": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "087cb2720537d3c7",
+     "published": "2026-12-21T16:01:44Z",
+     "source": "blick-de",
+     "source_name": "Blick",
+     "lang": "de",
+     "category": "incident",
+     "title": "Schon wieder Datenklau bei TCS-Camping-Dienstleister",
+     "link": "https://www.blick.ch/schweiz/tcs-camping-neuer-datenklau-betrifft-14000-kunden/3lm7n8c"
+    }
+   ]
+  },
+  {
    "id": "265dfbdc29bdb643",
-   "start": "2026-12-22T14:26:36Z",
+   "start": "2026-12-20T10:27:46Z",
    "org": "Vaudoise Assurances",
    "place": "Lausanne",
    "canton": "VD",
    "head_office": true,
-   "fixes": "",
+   "fixes": "5aa94328",
    "articles": [
+    {
+     "id": "aa6890449e2e1406",
+     "published": "2026-12-20T10:27:46Z",
+     "source": "watson-de",
+     "source_name": "watson",
+     "lang": "de",
+     "category": "incident",
+     "title": "Vaudoise von Datendiebstahl betroffen +++ Daten von Walliser Staatsangestellten erbeutet",
+     "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-vaudoise-von-datendiebstahl-betroffen"
+    },
     {
      "id": "265dfbdc29bdb643",
      "published": "2026-12-22T14:26:36Z",
@@ -19,18 +71,48 @@
      "category": "incident",
      "title": "La Vaudoise Assurances a été victime d'une cyberattaque",
      "link": "https://www.watson.ch/fr/suisse/vaud/582894267-la-vaudoise-assurances-a-ete-victime-d-une-cyberattaque"
+    },
+    {
+     "id": "d5c0150fbf8f1962",
+     "published": "2026-12-22T15:02:39Z",
+     "source": "blick-fr",
+     "source_name": "Blick Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Des données clients de la Vaudoise volées par des hackers",
+     "link": "https://www.blick.ch/fr/suisse/finance-des-donnees-clients-de-la-vaudoise-volees-par-des-hackers/z7qkwgs"
+    },
+    {
+     "id": "fde27badb2968572",
+     "published": "2026-12-22T15:12:30Z",
+     "source": "20min-fr",
+     "source_name": "20 minutes",
+     "lang": "fr",
+     "category": "incident",
+     "title": "La Vaudoise à son tour affectée par un vol de données",
+     "link": "https://www.20min.ch/fr/story/assurances-la-vaudoise-a-son-tour-affectee-par-un-vol-de-donnees-103690225"
     }
    ]
   },
   {
    "id": "1c9a7a418eeda7d9",
-   "start": "2026-12-22T14:19:07Z",
-   "org": "Ikea Schweiz",
+   "start": "2026-12-20T10:27:46Z",
+   "org": "Ikea",
    "place": "Spreitenbach",
    "canton": "AG",
    "head_office": true,
    "fixes": "8d961a9c",
    "articles": [
+    {
+     "id": "c0cfa9bc475920f8",
+     "published": "2026-12-20T10:27:46Z",
+     "source": "watson-de",
+     "source_name": "watson",
+     "lang": "de",
+     "category": "incident",
+     "title": "Datenleck betrifft 723'000 Ikea-Kunden in der Schweiz +++ Datendiebstahl bei Vaudoise",
+     "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-datenleck-betrifft-723-000-ikea-kunden"
+    },
     {
      "id": "1c9a7a418eeda7d9",
      "published": "2026-12-22T14:19:07Z",
@@ -74,34 +156,13 @@
    ]
   },
   {
-   "id": "087cb2720537d3c7",
-   "start": "2026-12-21T16:01:44Z",
-   "org": "TCS",
-   "place": "Vernier",
-   "canton": "GE",
-   "head_office": true,
-   "fixes": "",
-   "articles": [
-    {
-     "id": "087cb2720537d3c7",
-     "published": "2026-12-21T16:01:44Z",
-     "source": "blick-de",
-     "source_name": "Blick",
-     "lang": "de",
-     "category": "incident",
-     "title": "Schon wieder Datenklau bei TCS-Camping-Dienstleister",
-     "link": "https://www.blick.ch/schweiz/tcs-camping-neuer-datenklau-betrifft-14000-kunden/3lm7n8c"
-    }
-   ]
-  },
-  {
    "id": "abee10c6c94d2bd8",
    "start": "2026-12-20T08:41:50Z",
    "org": "FMEP",
    "place": "Sion",
    "canton": "VS",
    "head_office": false,
-   "fixes": "2451675e",
+   "fixes": "34b68020",
    "articles": [
     {
      "id": "abee10c6c94d2bd8",
@@ -132,16 +193,6 @@
      "category": "incident",
      "title": "Les données de fonctionnaires valaisans dérobées dans une cyberattaque",
      "link": "https://www.blick.ch/fr/suisse/romande/valais-les-donnees-de-fonctionnaires-derobees-dans-une-cyberattaque/he87kx6"
-    },
-    {
-     "id": "aa6890449e2e1406",
-     "published": "2026-12-20T10:27:46Z",
-     "source": "watson-de",
-     "source_name": "watson",
-     "lang": "de",
-     "category": "incident",
-     "title": "Vaudoise von Datendiebstahl betroffen +++ Daten von Walliser Staatsangestellten erbeutet",
-     "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-vaudoise-von-datendiebstahl-betroffen"
     },
     {
      "id": "941248659e6e2afc",

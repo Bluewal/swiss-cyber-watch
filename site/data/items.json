@@ -1,5 +1,83 @@
 [
  {
+  "id": "fde27badb2968572",
+  "title": "La Vaudoise à son tour affectée par un vol de données",
+  "link": "https://www.20min.ch/fr/story/assurances-la-vaudoise-a-son-tour-affectee-par-un-vol-de-donnees-103690225",
+  "source": "20min-fr",
+  "source_name": "20 minutes",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-22T15:12:30Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Lausanne",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Vaudoise",
+  "ai_same": "265dfbdc29bdb643",
+  "first_seen": "2026-12-22T15:17:54Z",
+  "cluster": "aa6890449e2e1406",
+  "places": [
+   "Lausanne"
+  ]
+ },
+ {
+  "id": "d5c0150fbf8f1962",
+  "title": "Des données clients de la Vaudoise volées par des hackers",
+  "link": "https://www.blick.ch/fr/suisse/finance-des-donnees-clients-de-la-vaudoise-volees-par-des-hackers/z7qkwgs",
+  "source": "blick-fr",
+  "source_name": "Blick Romandie",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-22T15:02:39Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Lausanne",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Vaudoise",
+  "ai_same": "265dfbdc29bdb643",
+  "first_seen": "2026-12-22T15:17:54Z",
+  "cluster": "aa6890449e2e1406",
+  "places": [
+   "Lausanne"
+  ]
+ },
+ {
+  "id": "d3eb4943a33d1522",
+  "title": "Une ex-filiale de Migros a été victime d'une cyberattaque",
+  "link": "https://www.watson.ch/fr/suisse/cybercrime/793243557-interhome-ex-filiale-de-migros-victime-d-une-cyberattaque",
+  "source": "watson-fr",
+  "source_name": "watson Romandie",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-22T14:52:45Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Interhome",
+  "ai_same": "",
+  "first_seen": "2026-12-22T15:17:54Z",
+  "cluster": "d3eb4943a33d1522",
+  "places": [
+   "Zurich"
+  ]
+ },
+ {
   "id": "71306fa477e7fdab",
   "title": "Plus 720'000 clients d'Ikea en Suisse victimes d'un vol de données majeur!",
   "link": "https://www.blick.ch/fr/suisse/ikea-une-cyberattaque-touche-723000-clients-en-suisse/ht30p1s",
@@ -10,8 +88,8 @@
   "published": "2026-12-22T14:43:52Z",
   "category": "incident",
   "swiss": true,
-  "ai_seat": "",
-  "ai_seat_q": 1,
+  "ai_seat": "Spreitenbach",
+  "ai_seat_q": 2,
   "ai_category": "incident",
   "ai_model": "deepseek-v4.1-flash-1214",
   "ai_rev": "2026-12-18",
@@ -20,9 +98,12 @@
   "ai_target": "Ikea",
   "ai_same": "",
   "first_seen": "2026-12-22T14:47:54Z",
-  "cluster": "1c9a7a418eeda7d9",
-  "places": [],
-  "ai2": "2026-12-22"
+  "cluster": "c0cfa9bc475920f8",
+  "places": [
+   "Baden"
+  ],
+  "ai2": "2026-12-22",
+  "place_seat": true
  },
  {
   "id": "00579b0448640736",
@@ -36,7 +117,7 @@
   "category": "incident",
   "swiss": true,
   "ai_seat": "",
-  "ai_seat_q": 1,
+  "ai_seat_q": 2,
   "ai_category": "incident",
   "ai_model": "deepseek-v4.1-flash-1214",
   "ai_rev": "2026-12-18",
@@ -45,7 +126,7 @@
   "ai_target": "Ikea",
   "ai_same": "71306fa477e7fdab",
   "first_seen": "2026-12-22T14:47:54Z",
-  "cluster": "1c9a7a418eeda7d9",
+  "cluster": "c0cfa9bc475920f8",
   "places": [],
   "ai2": "2026-12-22",
   "corrected": true
@@ -61,8 +142,8 @@
   "published": "2026-12-22T14:40:02Z",
   "category": "incident",
   "swiss": true,
-  "ai_seat": "",
-  "ai_seat_q": 1,
+  "ai_seat": "Spreitenbach",
+  "ai_seat_q": 2,
   "ai_category": "incident",
   "ai_model": "deepseek-v4.1-flash-1214",
   "ai_rev": "2026-12-18",
@@ -71,9 +152,12 @@
   "ai_target": "Ikea",
   "ai_same": "71306fa477e7fdab",
   "first_seen": "2026-12-22T14:47:54Z",
-  "cluster": "1c9a7a418eeda7d9",
-  "places": [],
-  "ai2": "2026-12-22"
+  "cluster": "c0cfa9bc475920f8",
+  "places": [
+   "Baden"
+  ],
+  "ai2": "2026-12-22",
+  "place_seat": true
  },
  {
   "id": "da6a6b59c3cb9204",
@@ -120,7 +204,7 @@
   "ai_target": "Vaudoise Assurances",
   "ai_same": "",
   "first_seen": "2026-12-22T14:47:54Z",
-  "cluster": "265dfbdc29bdb643",
+  "cluster": "aa6890449e2e1406",
   "places": [
    "Lausanne"
   ]
@@ -146,7 +230,7 @@
   "ai_target": "Ikea Schweiz",
   "ai_same": "",
   "first_seen": "2026-12-22T14:47:54Z",
-  "cluster": "1c9a7a418eeda7d9",
+  "cluster": "c0cfa9bc475920f8",
   "places": [
    "Baden"
   ],
@@ -1161,6 +1245,31 @@
   "ai2": "2026-12-20"
  },
  {
+  "id": "c0cfa9bc475920f8",
+  "title": "Datenleck betrifft 723'000 Ikea-Kunden in der Schweiz +++ Datendiebstahl bei Vaudoise",
+  "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-datenleck-betrifft-723-000-ikea-kunden",
+  "source": "watson-de",
+  "source_name": "watson",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-20T10:27:46Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Spreitenbach",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Ikea",
+  "ai_same": "1c9a7a418eeda7d9",
+  "first_seen": "2026-12-22T15:17:54Z",
+  "cluster": "c0cfa9bc475920f8",
+  "places": [],
+  "recap": true
+ },
+ {
   "id": "aa6890449e2e1406",
   "title": "Vaudoise von Datendiebstahl betroffen +++ Daten von Walliser Staatsangestellten erbeutet",
   "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-vaudoise-von-datendiebstahl-betroffen",
@@ -1181,7 +1290,7 @@
   "ai_target": "FMEP",
   "ai_same": "",
   "first_seen": "2026-12-22T14:47:54Z",
-  "cluster": "abee10c6c94d2bd8",
+  "cluster": "aa6890449e2e1406",
   "places": [],
   "recap": true,
   "same_as": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/",

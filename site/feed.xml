@@ -5,25 +5,34 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-22T14:43:52Z</updated>
+  <updated>2026-12-22T15:12:30Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:1c9a7a418eeda7d9</id>
-    <title>Plus 720'000 clients d'Ikea en Suisse victimes d'un vol de données majeur!</title>
-    <link rel="alternate" href="https://www.blick.ch/fr/suisse/ikea-une-cyberattaque-touche-723000-clients-en-suisse/ht30p1s"/>
-    <published>2026-12-22T14:19:07Z</published>
-    <updated>2026-12-22T14:43:52Z</updated>
+    <id>tag:watch.lucienpannatier.ch,2026:aa6890449e2e1406</id>
+    <title>La Vaudoise à son tour affectée par un vol de données</title>
+    <link rel="alternate" href="https://www.20min.ch/fr/story/assurances-la-vaudoise-a-son-tour-affectee-par-un-vol-de-donnees-103690225"/>
+    <published>2026-12-20T10:27:46Z</published>
+    <updated>2026-12-22T15:12:30Z</updated>
     <category term="incident"/>
-    <summary>Incident · Blick Romandie, tio.ch, SRF News, Blick · 4 articles</summary>
+    <summary>Incident · 20 minutes, Blick Romandie, watson Romandie, watson · 4 articles</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:265dfbdc29bdb643</id>
-    <title>La Vaudoise Assurances a été victime d'une cyberattaque</title>
-    <link rel="alternate" href="https://www.watson.ch/fr/suisse/vaud/582894267-la-vaudoise-assurances-a-ete-victime-d-une-cyberattaque"/>
-    <published>2026-12-22T14:26:36Z</published>
-    <updated>2026-12-22T14:26:36Z</updated>
+    <id>tag:watch.lucienpannatier.ch,2026:d3eb4943a33d1522</id>
+    <title>Une ex-filiale de Migros a été victime d'une cyberattaque</title>
+    <link rel="alternate" href="https://www.watson.ch/fr/suisse/cybercrime/793243557-interhome-ex-filiale-de-migros-victime-d-une-cyberattaque"/>
+    <published>2026-12-22T14:52:45Z</published>
+    <updated>2026-12-22T14:52:45Z</updated>
     <category term="incident"/>
     <summary>Incident · watson Romandie</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:c0cfa9bc475920f8</id>
+    <title>Plus 720'000 clients d'Ikea en Suisse victimes d'un vol de données majeur!</title>
+    <link rel="alternate" href="https://www.blick.ch/fr/suisse/ikea-une-cyberattaque-touche-723000-clients-en-suisse/ht30p1s"/>
+    <published>2026-12-20T10:27:46Z</published>
+    <updated>2026-12-22T14:43:52Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Blick Romandie, tio.ch, SRF News, Blick, watson · 5 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:1735e1781c6c428e</id>
@@ -131,7 +140,7 @@
     <published>2026-12-20T08:41:50Z</published>
     <updated>2026-12-20T17:54:21Z</updated>
     <category term="incident"/>
-    <summary>Incident · 20 Minuten, 20 minutes, The Local Switzerland, Swissinfo, SRF News, watson, Blick Romandie, tio.ch, LFM · 10 articles</summary>
+    <summary>Incident · 20 Minuten, 20 minutes, The Local Switzerland, Swissinfo, SRF News, Blick Romandie, tio.ch, LFM · 9 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:90cbc76e283f33e8</id>
@@ -447,14 +456,5 @@
     <updated>2026-12-16T10:47:54Z</updated>
     <category term="incident"/>
     <summary>Incident · Inside IT</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:63073fa4dc895284</id>
-    <title>Zahl der Cybervorfälle hat sich innert Wochen mehr als verdoppelt</title>
-    <link rel="alternate" href="https://www.20min.ch/story/schweiz-101-meldepflichtige-cybervorfaelle-in-zwei-wochen-103686331"/>
-    <published>2026-12-16T10:39:56Z</published>
-    <updated>2026-12-16T10:39:56Z</updated>
-    <category term="other"/>
-    <summary>Context · 20 Minuten</summary>
   </entry>
 </feed>
