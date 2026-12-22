@@ -8,8 +8,9 @@ function incidentSet() {
 }
 
 // Each tile keeps its own period, whatever the one picked for the log and the map. Leak-site claims are counted over
-// 30 days: they are posted in bursts, often weeks after the attack, so a week says little. Web attacks: 90, as their panel.
-const TILE_DAYS = 7, CLAIM_DAYS = 30, RADAR_DAYS = 90;
+// 30 days: they are posted in bursts, often weeks after the attack, so a week says little. Web attacks: 30 too, for a recent state at the
+// top; their panel shows 90 days, all the history kept, over which the usual level is measured.
+const TILE_DAYS = 7, CLAIM_DAYS = 30, RADAR_DAYS = 30;
 
 // Leak-site claims over CLAIM_DAYS, as the collector counts them.
 const claimsInPeriod = () => (STATS.ransomware ? STATS.ransomware.last30 : null);

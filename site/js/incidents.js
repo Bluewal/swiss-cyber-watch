@@ -146,6 +146,8 @@ function quietBlock() {
   return block;
 }
 
+let LOG_COUNT = 0;  // the number last shown above the log
+
 function renderIncidents(period) {
   const box = $("incidents");
   // Same definition as the "incidents" key figure: Swiss-related stories whose headline reports an
@@ -162,10 +164,14 @@ function renderIncidents(period) {
   // A period that reaches back before the collection says so on the same line: the log never jumps.
   const followUps = F && !state.place ? all.length - (F.incidents || 0) : 0;
   if (F && !state.place && (F.incidents || followUps > 0)) {
-    const parts = [F.incidents ? `${F.incidents} new` : "No new incident"];
+    const parts = [F.incidents ? " new" : "No new incident"];
     if (followUps > 0) parts.push(`${followUps} follow-up${followUps > 1 ? "s" : ""} of earlier ${F.incidents ? "incidents" : "ones"}`);
     if (partialPeriod()) parts.push(`incomplete before ${shortDate(localDay(coverageStart()))}`);
-    box.append(el("p", { class: "inc-follow", text: parts.join(" · ") }));
+    // The number runs from the one shown to the one of the period picked (21 -> 34).
+    const n = el("span", { "data-v": String(LOG_COUNT || F.incidents) });
+    if (F.incidents) countUp(n, F.incidents);
+    LOG_COUNT = F.incidents;
+    box.append(el("p", { class: "inc-follow" }, F.incidents ? n : null, parts.join(" · ")));
   }
   // Since the previous visit: new incidents and known ones with new articles, said once in the band at the
   // top (index.html, #p-visit); it leads to this log.

@@ -78,9 +78,9 @@
       <div class="p-head">
         <h2 id="h-incidents">Reported incidents</h2>
         <div class="periods pick" role="group" aria-label="Period of the incidents and the map">
-          <button type="button" data-days="7" class="active">7 days</button>
-          <button type="button" data-days="30">30 days</button>
-          <button type="button" data-days="90" hidden>90 days</button>
+          <button type="button" data-days="7" class="active">7<span class="long"> days</span><span class="short">d</span></button>
+          <button type="button" data-days="30">30<span class="long"> days</span><span class="short">d</span></button>
+          <button type="button" data-days="90" hidden>90<span class="long"> days</span><span class="short">d</span></button>
         </div>
       </div>
       <div id="incidents" class="incidents"><p class="empty loading">Nothing yet.</p></div>
@@ -140,8 +140,8 @@
       <div class="p-head">
         <h2 id="h-radar">Web attacks on Swiss sites</h2>
         <div class="pick" id="radar-pick" role="group" aria-label="Period of the web attacks">
-          <button type="button" data-span="30">30 days</button>
-          <button type="button" data-span="90" class="active">90 days</button>
+          <button type="button" data-span="30">30<span class="long"> days</span><span class="short">d</span></button>
+          <button type="button" data-span="90" class="active">90<span class="long"> days</span><span class="short">d</span></button>
         </div>
       </div>
       <p class="lede">Share of the web attacks blocked by Cloudflare worldwide that targeted Swiss sites. <span class="lg"><span class="dash-inline"></span>usual level (90 days)</span> <span class="lg" id="radar-odd" hidden><span class="bar-inline"></span>unusual: over twice the usual level</span></p>

@@ -81,6 +81,7 @@ def main() -> int:
         page.wait_for_timeout(3000)
         for days in (7, 30, 90):
             page.evaluate(f"document.querySelector('.periods button[data-days=\"{days}\"]').click()")  # 90d: hidden until February
+            page.evaluate("document.querySelector('#radar-pick button[data-span=\"30\"]').click()")  # the period of the tile
             page.wait_for_timeout(1500)
             r = page.evaluate(PER_PERIOD)
             F, d = r["F"], f"{days}d"

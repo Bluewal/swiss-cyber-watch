@@ -267,7 +267,9 @@ main { padding-bottom: 40px; }
 .pick { position: relative; display: flex; border: 1px solid color-mix(in srgb, var(--blue) 45%, var(--border)); border-radius: 8px; padding: 2px; }
 .periods.pick { gap: 0; }
 .pick::before { content: ""; position: absolute; top: 2px; bottom: 2px; left: 0; width: var(--w, 0); transform: translateX(var(--x, 2px)); border-radius: 6px; background: var(--blue); }
-.pick.ready::before { transition: transform .32s cubic-bezier(.3, .9, .3, 1), width .32s cubic-bezier(.3, .9, .3, 1); }
+/* A touch of spring at the end of the slide. */
+.pick.ready::before { transition: transform .42s cubic-bezier(.34, 1.45, .5, 1), width .3s ease-out; }
+.pick .short { display: none; }
 .pick button { position: relative; background: none; border: 0; border-radius: 6px; cursor: pointer; padding: 5px 13px; font-family: var(--mono); font-size: 12.5px; color: var(--fg); white-space: nowrap; transition: color .2s ease; }
 .pick button:hover { color: var(--blue); }
 .pick button.active { color: var(--bg); }
@@ -737,12 +739,14 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
   .navlink { font-size: 12.5px; }
   .panel { padding: 20px 18px; }
   .panel h2 { font-size: 1.15rem; }
-  /* The switch on a line of its own, at the size of a finger; so are the links at the top and the filters. */
+  /* The switch beside the title ("7d", "30d"), at the size of a finger; so are the links at the top and the filters. */
   .p-head { align-items: flex-start; flex-wrap: nowrap; }
-  .p-head:has(.pick) { flex-wrap: wrap; }
+  .p-head:has(.pick) { align-items: center; }
   .p-head .per { flex: none; margin-top: 3px; }
-  .pick { flex: 1 1 100%; }
-  .pick button { flex: 1; padding: 9px 10px; }
+  .pick { flex: none; }
+  .pick .long { display: none; }
+  .pick .short { display: inline; }
+  .pick button { min-width: 44px; padding: 8px 10px; }
   .topnav .navlink { padding: 12px 0; }
   .chips .chip, .places button { min-height: 34px; display: inline-flex; align-items: center; }
   .lede { font-size: 12px; margin: 4px 0 12px; }
