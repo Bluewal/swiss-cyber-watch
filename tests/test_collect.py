@@ -1184,14 +1184,21 @@ class AITests(unittest.TestCase):
                 collect.run(NOW, fetcher, out)
             self.assertFalse((out / "offtopic.json").exists(), "option off: an offtopic answer is not accepted")
 
-    def test_swiss_can_only_add(self):
+    def test_swiss_words_and_model(self):
         press = {"kind": "press", "local": False}
         foreign = {"title": "Hacker greifen Kinderhilfswerk Beispiel an", "ai_swiss": "yes"}
         named = {"title": "Cyberangriff auf die Stadt Bern", "ai_swiss": "no"}
         collect.set_labels(foreign, press, RULES)
         collect.set_labels(named, press, RULES)
         self.assertTrue(foreign["swiss"])
-        self.assertTrue(named["swiss"], "a no never removes an article the rules mark as Swiss")
+        self.assertTrue(named["swiss"], "the fallback's no never removes an article the rules mark as Swiss")
+        belgian = {"title": "Belgique: les services de la poste sont perturbés par une cyberattaque", "ai_swiss": "no",
+                   "ai_model": collect.ai.UNIFIED_MODELS[0].rsplit("/", 1)[-1]}
+        collect.set_labels(belgian, press, RULES)
+        self.assertFalse(belgian["swiss"], "the main model's no does")
+        unsure = {**belgian, "ai_swiss": "unsure"}
+        collect.set_labels(unsure, press, RULES)
+        self.assertTrue(unsure["swiss"])
 
     def test_run_labels_once_and_falls_back(self):
         def fetcher(url):

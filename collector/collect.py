@@ -307,11 +307,14 @@ def set_labels(item: dict, source: dict, rules: "Rules") -> None:
     stories count as Swiss-related even when the title names only the company."""
     title = item["title"]
     item["category"] = item.get("ai_category") or rules.category(title)
-    item["swiss"] = (source["kind"] == "official" or rules.is_swiss(title)
-                     or (source.get("local", False) and item["category"] in ("incident", "law")
-                         and not rules.is_foreign(title))
-                     # The AI model can only add an article to the Swiss-related ones (collector/ai.py).
-                     or item.get("ai_swiss") == "yes")
+    # The words alone say Swiss ("la poste"), the AI model says no ("Belgique: les services de la poste ..."): no.
+    # Of the 274 articles stored on 22.12.2026, the only one where they disagreed, and the words were wrong.
+    # Only the main model's no counts: the fallback has refused headlines naming Switzerland.
+    refused = item.get("ai_swiss") == "no" and item.get("ai_model") == ai.UNIFIED_MODELS[0].rsplit("/", 1)[-1]
+    words = (rules.is_swiss(title) or (source.get("local", False) and item["category"] in ("incident", "law")
+                                       and not rules.is_foreign(title)))
+    item["swiss"] = (source["kind"] == "official" or item.get("ai_swiss") == "yes"
+                     or (words and not refused))
 
 
 CATEGORY_VALUES = {"incident", "law", "advisory", "policy", "other"}
