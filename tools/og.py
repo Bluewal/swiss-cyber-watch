@@ -1,4 +1,5 @@
 # Builds site/og.png (1200x630) in the site's style. Static content only: no figures that could go stale.
+# Fonts: site/fonts/{JetBrainsMono-Regular,JetBrainsMono-Bold,SpaceMono-Bold}.woff2 converted to /tmp/*.ttf (fonttools).
 from PIL import Image, ImageDraw, ImageFont
 W, H = 1200, 630
 BG, ELEV, BORDER = (10, 14, 23), (15, 21, 36), (35, 46, 66)
@@ -51,12 +52,12 @@ d.text((tx + w2, cy + 4), "swisscyberwat.ch", font=mono, fill=BLUE)
 w3 = d.textlength("blueteam@swisscyberwat.ch", font=mono)
 d.text((tx + w3, cy + 4), ":~$ watch -n 1800 cyber --country CH", font=mono, fill=FG)
 d.text((tx, cy + 44), "Swiss Cyber Watch", font=f("SpaceMono-Bold", 64), fill=FG)
-d.text((x0 + 50, cy + 150), "Swiss cyber news, reported incidents and official", font=f("JetBrainsMono-Regular", 28), fill=DIM)
-d.text((x0 + 50, cy + 190), "publications. Original titles, linked to the source.", font=f("JetBrainsMono-Regular", 28), fill=DIM)
+d.text((x0 + 50, cy + 150), "Swiss cyber incidents from the press:", font=f("JetBrainsMono-Regular", 28), fill=DIM)
+d.text((x0 + 50, cy + 190), "who was hit, where and when.", font=f("JetBrainsMono-Regular", 28), fill=DIM)
 # status pills
 py = y1 - 78
 x = x0 + 50
-for lamp, label, value in [(OK, "sources", "FR · DE · EN"), (BLUE, "updated", "every 30 min"), (CRIT, "tracking", "none")]:
+for lamp, label, value in [(OK, "sources", "FR · DE · IT · EN"), (BLUE, "updated", "every 30 min"), (CRIT, "tracking", "none")]:
     lf, vf = f("JetBrainsMono-Regular", 22), f("JetBrainsMono-Bold", 22)
     wl, wv = d.textlength(label, font=lf), d.textlength(value, font=vf)
     wbox = 44 + wl + 12 + wv + 20
