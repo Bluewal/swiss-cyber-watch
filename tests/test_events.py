@@ -12,6 +12,13 @@ def item(i, title, when, source="x", swiss=True):
 
 
 class Titles(unittest.TestCase):
+    def test_a_list_of_victims_is_a_recap(self):
+        registry = ev.Registry(None, frozenset())
+        for title in ("La liste des entreprises piratées s'allonge", "Die Liste der gehackten Firmen wird länger"):
+            self.assertTrue(ev.is_recap(title, registry), title)
+        for title in ("Une liste de clients volée chez Ikea", "Hacker stehlen Liste der Kunden"):
+            self.assertFalse(ev.is_recap(title, registry), title)
+
     def test_srf_kicker(self):
         self.assertEqual(ev.clean_title("Cyberangriffe und Datenlecks – Hacker erbeuten Daten von Walliser Staatsangestellten", "srf"),
                          "Hacker erbeuten Daten von Walliser Staatsangestellten")

@@ -29,7 +29,9 @@ KICKER = {"srf": re.compile(r"^[^–]{2,60}\s–\s(?=\S)"),
 TICKER_RE = re.compile(r"\+\+\+")
 # An overview of the attacks, in its headline ("Der Überblick: Diese Firmen wurden von Hackern angegriffen",
 # "Die grosse Hacker-Übersicht"): a recap like a roundup.
-OVERVIEW_RE = re.compile(r"\b(?:überblick|übersicht|tour d'horizon)\b|-übersicht\b", re.I)
+# "La liste des entreprises piratées s'allonge" (LFM, 22.12.2026) stood as the headline of the Ikea incident.
+OVERVIEW_RE = re.compile(r"\b(?:überblick|übersicht|tour d'horizon)\b|-übersicht\b"
+                         r"|\bliste (?:des|der) (?:\w+ )?(?:entreprises|sociétés|organisations|victimes|firmen|unternehmen|opfer)\b", re.I)
 
 
 def clean_title(title: str, source: str) -> str:
