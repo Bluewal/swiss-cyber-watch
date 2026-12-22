@@ -4,11 +4,9 @@ Since 20.12.2026, Swiss incidents are grouped as events, one organisation within
 (collector/events.py); this file groups every other article (collect.run, through events.group):
 1. assign_clusters: near-identical headlines, and shared rare names for articles the AI model gave
    no organisation.
-2. apply_groups: corrections by hand (same_as) and the former same-incident answers (ai_group).
+2. apply_groups: corrections by hand (same_as).
 It also holds what both use (org_key, same_org, the windows), the check of the stories after every run
 (check_stories) and the list of recent incidents given to the AI model (known_incidents).
-apply_follow_ups, the former incident grouping, is kept until the new one has run a week (20.12.2026), for
-tools/v2_compare.py: remove it then, with its tests.
 """
 from __future__ import annotations
 
@@ -59,8 +57,7 @@ def merge(existing: list[dict], new: list[dict], now: dt.datetime, ambiguous: fr
 def apart(a: dict, b: dict) -> bool:
     """Two incidents on different organisations (ai_target) are never one story, however alike their
     headlines: "Swica à son tour victime d'une cyberattaque" and "Le Zoo de Zurich victime à son tour…".
-    The AI model's "same" still joins them later when they are one organisation written differently
-    (apply_follow_ups)."""
+    One organisation written differently is joined in events.py."""
     # A correction "separate": the article is a story of its own (only a "same_as" by hand joins it).
     if a.get("separate") or b.get("separate"):
         return True
@@ -78,7 +75,7 @@ def assign_clusters(items: list[dict], ambiguous: frozenset = frozenset()) -> No
     1. Near-identical headlines published within a few days share a cluster.
     2. Headlines that share a rare capitalised word (usually a name: 'Bedag', 'Abacus', 'Publica')
        within the same window are merged too, for articles without an organisation from the AI model:
-       an incident it named is grouped by that organisation (apply_follow_ups), not by a capitalised
+       an incident it named is grouped by that organisation (events.py), not by a capitalised
        word ('Server' tied an Abacus article to a Microsoft advisory). Outlets word the same event differently, and in
        French and German, but they keep the name. A place name ("Zurich": the city, the insurer, the
        zoo) is not a name here (ambiguous: the names of places.json, not the other words listed there).
@@ -179,21 +176,8 @@ def stories_by_cluster(items: list[dict]) -> dict[str, list[dict]]:
     return out
 
 
-def story_places(story: list[dict]) -> set[str]:
-    return {p for i in story for p in i.get("places") or []}
-
-
-def places_differ(a: list[dict], b: list[dict]) -> bool:
-    """Both stories name places and none in common: never the same incident."""
-    pa, pb = story_places(a), story_places(b)
-    return bool(pa and pb and not pa & pb)
-
-
 def apply_groups(items: list[dict]) -> None:
-    """Merge the stories a correction (same_as) or the former same-incident question (ai_group, asked until
-    2026-12-16; kept until those articles expire) found to be the same incident. A merge by the model of
-    stories that name different places is refused."""
-    by_id = {i["id"]: i for i in items}
+    """Merge the stories that a correction (same_as) found to be the same."""
     by_link = {i["link"]: i for i in items}
     parent: dict[str, str] = {}
 
@@ -205,20 +189,15 @@ def apply_groups(items: list[dict]) -> None:
     stories = stories_by_cluster(items)
     for item in items:
         other = by_link.get(item.get("same_as")) if item.get("same_as") else None
-        by_hand = other is not None
-        if not other and item.get("ai_group"):
-            other = by_id.get(item["ai_group"])
         if not other:
             continue
         a, b = find(item["cluster"]), find(other["cluster"])
-        if a == b or (not by_hand and places_differ(stories[item["cluster"]], stories[other["cluster"]])):
-            continue
-        # The older story keeps its id: feed entries and links to it stay valid.
-        older, newer = sorted((a, b), key=lambda c: min(i["published"] for i in stories[c]))
-        parent[newer] = older
+        if a != b:
+            # The older story keeps its id: feed entries and links to it stay valid.
+            older, newer = sorted((a, b), key=lambda c: min(i["published"] for i in stories[c]))
+            parent[newer] = older
     for item in items:
         item["cluster"] = find(item["cluster"])
-
 
 
 FOLLOW_UP_DAYS = 90  # a later incident article on the same organisation is a follow-up of the incident
@@ -247,67 +226,6 @@ def place_words(places_cfg: dict) -> frozenset:
     return frozenset(fold(p["name"]) for p in places_cfg.get("places", []))
 
 
-def apply_follow_ups(items: list[dict], ambiguous: frozenset = frozenset()) -> None:
-    """Join each Swiss incident story to an earlier one about the same organisation, when it started within
-    FOLLOW_UP_DAYS of it: "Abacus closes its investigation" weeks after the attack is a follow-up of the
-    Abacus incident, not a new incident. Same organisation: the names (ai_target) match, or the AI model
-    said so however they are written (ai_same: "les tl" / "Transports publics lausannois"). The keyword
-    grouping only joins articles 4 days apart. An incident with no organisation joins an earlier one whose
-    organisation's whole name is in its headline ("Datendiebstahl bei Galaxus-Servicepartner"). A story with
-    a correction "separate" keeps apart."""
-    stories = stories_by_cluster(items)
-    cluster_of = {i["id"]: i["cluster"] for i in items}
-    said = {cid: {cluster_of[i["ai_same"]] for i in story if i.get("ai_same") in cluster_of}
-            for cid, story in stories.items()}
-    # Both ways: an article found late can be older than the incident the model tied it to (seen
-    # 18.12.2026: 20 Minuten of 8 October, read on 17 December, tied to Publica's release of 19 November).
-    for cid, tied in list(said.items()):
-        for other in tied:
-            if other != cid:
-                said.setdefault(other, set()).add(cid)
-    incidents = []
-    for cid, story in stories.items():
-        if not any(i["swiss"] and i["category"] == "incident" for i in story) or any(i.get("separate") for i in story):
-            continue
-        keys = {k for k in (org_key(i["ai_target"]) for i in story if i.get("ai_target")) if k and not k <= ambiguous}
-        # No organisation from the AI model (an attack on "a Galaxus service partner", whose victim is not
-        # named): the words of its headlines, to find the name of an earlier incident's organisation in them.
-        words = frozenset().union(*(org_key(i["title"]) for i in story)) if not keys else frozenset()
-        if keys or said[cid] or words:
-            incidents.append((min(i["published"] for i in story), cid, keys, words))
-    incidents.sort()
-    root: dict[str, str] = {}
-    window = dt.timedelta(days=FOLLOW_UP_DAYS)
-    for n, (start, cid, keys, words) in enumerate(incidents):
-        for earlier_start, earlier, earlier_keys, _ in reversed(incidents[:n]):
-            if parse_iso(start) - parse_iso(earlier_start) > window:
-                break
-            # The whole name of the earlier organisation in the headline (not a single rare word: "Server"
-            # once tied unrelated stories), for an incident whose organisation was not named.
-            named = bool(words) and any(k <= words for k in earlier_keys)
-            if earlier in said[cid] or named or any(same_org(a, b) for a in keys for b in earlier_keys):
-                root[cid] = root.get(earlier, earlier)
-                break
-    # An article of another category whose headline names the whole organisation of one incident that started
-    # within CLUSTER_WINDOW_DAYS joins it (seen 19.12.2026: a company warning its clients of phishing after
-    # its attack, an advisory beside the incident). Only the AI model names organisations, for incidents only,
-    # and a named incident is not grouped by a single rare word: neither rule joined them. One incident only,
-    # never a roundup or a story corrected "separate".
-    near = dt.timedelta(days=CLUSTER_WINDOW_DAYS)
-    for cid, story in stories.items():
-        if (cid in root or any(i["category"] == "incident" or i.get("separate") for i in story)
-                or any(ROUNDUP_RE.search(i["title"]) for i in story)):
-            continue
-        words = frozenset().union(*(org_key(i["title"]) for i in story))
-        start = min(parse_iso(i["published"]) for i in story)
-        hits = {root.get(icid, icid) for istart, icid, keys, _ in incidents
-                if keys and abs(start - parse_iso(istart)) <= near and any(k <= words for k in keys)}
-        if len(hits) == 1:
-            root[cid] = hits.pop()
-    for item in items:
-        item["cluster"] = root.get(item["cluster"], item["cluster"])
-
-
 def check_stories(items: list[dict], ambiguous: frozenset = frozenset()) -> list[str]:
     """What the grouping must never produce, checked on the real data after every run (meta.json
     "consistency", which pings healthchecks.io /fail with the reason):
@@ -323,7 +241,7 @@ def check_stories(items: list[dict], ambiguous: frozenset = frozenset()) -> list
         named = [i for i in story if i["swiss"] and i["category"] == "incident" and i.get("ai_target")]
         if not named or any(i.get("separate") for i in story):
             continue
-        tied = any(i.get("ai_same") or i.get("same_as") or i.get("ai_group") for i in story)
+        tied = any(i.get("ai_same") or i.get("same_as") for i in story)
         keys = {org_key(i["ai_target"]) for i in named} - {frozenset()}
         # Names with no word in common: "Abacus Research" and "Abacus-Systeme" are one organisation.
         if not tied and any(not a & b for a in keys for b in keys):

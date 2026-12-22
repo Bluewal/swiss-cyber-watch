@@ -1,6 +1,6 @@
 """Shadow test: the articles corrected by hand (collector/corrections.json), asked again with today's question.
 
-Would the question as it is now (offtopic, victim and history rules on) have avoided the mistakes that were
+Would the question as it is now have avoided the mistakes that were
 corrected by hand? For each corrected article still stored (or dropped as off topic), the expected answer is
 what the correction says: its category (a hidden article: offtopic), Swiss, organisation. A correction of
 the grouping alone (same_as, separate) is not about the AI answer: those articles are left out.
@@ -77,9 +77,8 @@ def main() -> int:
     found = uni.teasers()
     entries = [{"title": c["title"], "teaser": found.get(c["link"], ""), "published": c["published"], "link": c["link"]}
                for c in lines]
-    rules = [n for n, on in (("offtopic", ai.OFFTOPIC), ("victim", ai.VICTIM), ("history", ai.HISTORY), ("supplier", ai.SUPPLIER), ("swiss reports", ai.SWISS_REPORTS), ("urls", ai.URLS)) if on]
-    md = [f"# Corrected articles asked again: shadow test\n\nModel {model}, today's question (rules on: "
-          f"{', '.join(rules) or 'none'}). {len(lines)} corrected articles still stored, "
+    md = [f"# Corrected articles asked again: shadow test\n\nModel {model}, today's question. "
+          f"{len(lines)} corrected articles still stored, "
           f"{sum(1 for e in entries if e['teaser'])} with a teaser today; {repeats} runs.\n",
           "| Article | Correction | " + " | ".join(f"Run {r + 1}" for r in range(repeats)) + " |",
           "|---|---|" + "---|" * repeats]

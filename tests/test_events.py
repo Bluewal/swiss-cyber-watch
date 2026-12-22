@@ -484,7 +484,6 @@ class WeekSummary(unittest.TestCase):
 
     def test_places_carry_the_start_of_their_latest_incident(self):
         # 21.12.2026: a late repeat (LFM on Rolex, two days on) made Geneva ping as new on the map.
-        import datetime as dt
         import json
         import pathlib
         import outputs

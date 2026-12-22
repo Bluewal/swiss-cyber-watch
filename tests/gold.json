@@ -1,5 +1,5 @@
 {
- "_comment": "Expected answers for the stored articles of 20.12.2026 (tools/v2_compare.py): category (accepted answers), swiss (yes/no/either), format (article/roundup/ticker), events (the Swiss incidents the article is about, one key per organisation attacked). Reviewed by hand; Omega (watch-maker, data breach declared 16.12.2026) is known on the site only from a roundup.",
+ "_comment": "Expected answers for the stored articles of 20.12.2026: category (accepted answers), swiss (yes/no/either), format (article/roundup/ticker), events (the Swiss incidents the article is about, one key per organisation attacked). Reviewed by hand; Omega (watch-maker, data breach declared 16.12.2026) is known on the site only from a roundup.",
  "items": {
   "941248659e6e2afc": {
    "title": "Cyberangriffe und Datenlecks – Hacker erbeuten Daten von Walliser Staatsangestellten",
