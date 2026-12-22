@@ -139,6 +139,13 @@ def known_seats(items: list[dict], entities: dict | None, ambiguous: frozenset =
                 item["ai_seat"] = known[key]["seat"]
 
 
+def title_lead(title: str) -> str:
+    """What stands before the colon of a headline, when it is a name rather than a phrase ("Galaxus: ..."), else ""."""
+    lead, colon, _rest = title.partition(":")
+    words = fold(lead).split()
+    return lead if colon and len(words) <= 3 and not set(words) & {"nach", "apres", "after", "dopo", "wie", "comme", "auch"} else ""
+
+
 def build_events(items: list[dict], answers: dict[str, dict], registry: Registry) -> dict[str, dict]:
     """answers[id]: {"category", "format", "victims": [names attacked], "same": id of an earlier article on
     the same organisation or None}. Sets item["events"] (event ids) and item["cluster"]; returns the events
@@ -182,6 +189,12 @@ def build_events(items: list[dict], answers: dict[str, dict], registry: Registry
             ents = set(entity_of[a["same"]])
         if not ents or (a.get("format") or "article") != "article":
             ents |= registry.named_in(item["clean_title"])
+        # "Galaxus: Hacker erbeuten ...": the model may give the supplier named in the teaser (Bolttech, 22.12.2026), the
+        # headline says whose incident it is. Only this form, a known organisation then a colon: "Nach Rolex: ..." is
+        # another incident.
+        lead = title_lead(item["clean_title"])
+        if lead and ents and (a.get("format") or "article") == "article" and not ents & registry.named_in(item["clean_title"]):
+            ents = registry.named_in(lead) or ents
         if ents:
             entity_of[item["id"]] = ents
         elif a.get("category") == "incident":

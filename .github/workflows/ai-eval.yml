@@ -8,7 +8,7 @@ on:
       test:
         description: "reference: the question on the 100 headlines checked by hand (tests/reference.json), with a score. gateway-auth: can the AI Gateway token alone (CF_AIG_TOKEN) reach the model? unified: the question asked of each article (category, Swiss, organisation, place, same organisation as an earlier incident, seat, with the feed teaser) against the site. cases: the articles corrected by hand, asked again with today's question (would it have avoided the correction?), 3 runs. available: which Workers AI chat models answer today (the gateway model list, one tiny request each). ransomware-pro: what the ransomware.live PRO API offers for Switzerland (structure only, never a victim name; not AI). ransomware-ideas: other views of the Swiss claims, counts only (distinct organisations, old attacks, neighbours per million). radar: what Cloudflare Radar says about web attacks on Switzerland alone (volume, origins, industries, DDoS), and whether the target filter is applied (not AI). figures: do the figures and the lists of the page agree, on the live data (counts only; not AI). cases-url, unified-url: the same tests with the article's web address given to the model (ai.URLS). second: a second question with more context (the start of the article where allowed) for the doubtful articles only. rights: may article pages be read at each news source (robots.txt, TDM reservation, noai; not AI). ofcs: how the OFCS publishes its alerts and weekly figures (no feed; not AI). hq: can the model place an organisation by where it is based, when the text names no place (compared with the places the site already has)."
         type: choice
-        options: [reference, cases, cases-url, unified, unified-url, hq, ofcs, rights, second, gateway-auth, available, ransomware-pro, radar, ransomware-ideas, figures, teaser, triage]
+        options: [reference, cases, cases-url, unified, unified-url, hq, ofcs, rights, second, gateway-auth, available, ransomware-pro, radar, ransomware-ideas, figures, teaser, triage, source]
         default: reference
       models:
         description: Workers AI models, comma-separated (reference, unified and hq tests; empty = the collector's main and fallback models)
@@ -17,6 +17,9 @@ on:
         description: "Reference test: ask with the history rule (an attack told as history is not an incident)"
         type: boolean
         default: false
+      feed_url:
+        description: "Source test: the address of the candidate feed (its articles go through the whole collection, nothing is published)"
+        default: ""
       repeats:
         description: "Reference test: runs per model (a run varies by 2 to 3 points: 3 to compare)"
         default: "1"
@@ -59,6 +62,7 @@ jobs:
       - name: Run the test
         env:
           CF_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          FEED_URL: ${{ inputs.feed_url }}
           CF_AIG_TOKEN: ${{ secrets.CF_AIG_TOKEN }}
           RANSOMWARE_LIVE_TOKEN: ${{ secrets.RANSOMWARE_LIVE_TOKEN }}
           RADAR_API_TOKEN: ${{ secrets.RADAR_API_TOKEN }}
@@ -95,6 +99,7 @@ jobs:
             figures) python3 tools/figures_check.py ;;
             teaser) python3 tools/ai_teaser_eval.py ;;
             triage) python3 tools/ai_triage_eval.py ;;
+            source) python3 tools/preview_source.py ;;
             *) python3 tools/ai_unified_eval.py ;;
           esac
           cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"

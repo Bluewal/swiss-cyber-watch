@@ -50,6 +50,22 @@ class AnotherAttack(unittest.TestCase):
         self.assertEqual(grouped(True), ["a", "b", "b"])
 
 
+class HeadlineName(unittest.TestCase):
+    """The organisation before the colon of a headline wins over a supplier read in the teaser."""
+    def clusters(self, title):
+        items = [item("a", "Hacker melden Mega-Angriff auf Galaxus", "2026-12-17T08:00:00Z"), item("b", title, "2026-12-21T14:00:00Z")]
+        answers = {"a": {"category": "incident", "format": "article", "victims": ["Galaxus"]},
+                   "b": {"category": "incident", "format": "article", "victims": ["Bolttech"]}}
+        ev.build_events(items, answers, ev.Registry())
+        return [i["cluster"] for i in items]
+
+    def test_joined_only_when_it_leads(self):
+        self.assertEqual(self.clusters("Galaxus: Hacker erbeuten weniger Kundendaten als angenommen"), ["a", "a"])
+        for title in ("Nach Galaxus: Hacker greifen Versicherer an", "Bolttech: Angriff wie bei Galaxus",
+                      "Weiterer Angriff nach dem Fall Galaxus", "Migros: Kunden gewarnt"):
+            self.assertEqual(self.clusters(title), ["a", "b"], title)
+
+
 class KnownSeats(unittest.TestCase):
     def test_seat_by_hand_fills_a_gap_only(self):
         entities = {"tcs": {"name": "TCS", "aliases": ["Touring Club Schweiz"], "seat": "Vernier"}, "tl": {"name": "tl"}}
