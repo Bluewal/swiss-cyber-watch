@@ -31,6 +31,7 @@
     },
     {
       "id": "20min-fr",
+      "daily": true,
       "name": "20 minutes",
       "kind": "press",
       "lang": "fr",
@@ -45,6 +46,7 @@
     },
     {
       "id": "blick-fr",
+      "daily": true,
       "name": "Blick Romandie",
       "kind": "press",
       "lang": "fr",
@@ -88,6 +90,7 @@
     },
     {
       "id": "lenouvelliste",
+      "daily": true,
       "name": "Le Nouvelliste",
       "kind": "press",
       "lang": "fr",
@@ -112,6 +115,7 @@
     },
     {
       "id": "lfm",
+      "daily": true,
       "name": "LFM",
       "kind": "press",
       "lang": "fr",
@@ -141,20 +145,21 @@
     },
     {
       "id": "watson-fr",
-      "name": "watson",
+      "daily": true,
+      "name": "watson Romandie",
       "kind": "press",
       "lang": "fr",
       "scope": "general",
       "verified": true,
       "local": false,
       "urls": [
-        "https://www.watson.ch/fr/api/1.0/rss/index.xml",
-        "https://www.watson.ch/fr/rss"
+        "https://www.watson.ch/fr/api/2.0/rss/index.xml"
       ],
       "pages": true
     },
     {
       "id": "20min-de",
+      "daily": true,
       "name": "20 Minuten",
       "kind": "press",
       "lang": "de",
@@ -172,7 +177,22 @@
       "pages": true
     },
     {
+      "id": "watson-de",
+      "daily": true,
+      "name": "watson",
+      "kind": "press",
+      "lang": "de",
+      "scope": "general",
+      "verified": true,
+      "local": false,
+      "urls": [
+        "https://www.watson.ch/api/2.0/rss/index.xml"
+      ],
+      "pages": true
+    },
+    {
       "id": "blick-de",
+      "daily": true,
       "name": "Blick",
       "kind": "press",
       "lang": "de",
@@ -228,6 +248,7 @@
     },
     {
       "id": "srf",
+      "daily": true,
       "name": "SRF News",
       "kind": "press",
       "lang": "de",
@@ -269,6 +290,7 @@
     },
     {
       "id": "tio-ticino",
+      "daily": true,
       "name": "tio.ch",
       "kind": "press",
       "lang": "it",
@@ -285,6 +307,7 @@
     },
     {
       "id": "swissinfo",
+      "daily": true,
       "name": "Swissinfo",
       "kind": "press",
       "lang": "en",

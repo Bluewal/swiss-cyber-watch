@@ -222,6 +222,9 @@ def collect_feed(source: dict, rules: Rules, now: dt.datetime, fetcher=fetch, re
 
     health["ok"] = True
     health["entries"] = len(entries)
+    if source.get("daily"):  # an outlet that publishes every day: how fresh is its feed? (health_problems)
+        dates = [d for d in (parse_date(entry["date"]) for entry in entries) if d and d <= now + dt.timedelta(days=1)]
+        health["newest"] = iso(max(dates)) if dates else None
     oldest = now - dt.timedelta(days=KEEP_DAYS)
     items = []
     for entry in entries:
@@ -363,6 +366,7 @@ def headline_places(title: str, patterns) -> list[str]:
 
 DUPLICATE_WINDOW = dt.timedelta(hours=48)
 FAILING_ALERT = dt.timedelta(hours=48)
+STALE_FEED = dt.timedelta(days=3)  # sources.json "daily": an outlet publishing every day with no article for so long
 GATEWAY_CHECK = dt.timedelta(hours=24)  # a run that called no model checks the AI gateway at most this often
 
 
@@ -701,6 +705,11 @@ def health_problems(meta: dict, radar: dict | None, now: dt.datetime) -> list[st
         if since and now - parse_iso(since) >= FAILING_ALERT:
             hours = int((now - parse_iso(since)).total_seconds() // 3600)
             problems.append(f"{src.get('name') or src.get('id')} failing for {hours} h ({src.get('error') or 'no detail'})")
+    # A feed that answers but no longer moves (watson in French, found on 22.12.2026: a week without an article, and
+    # counted as working).
+    for src in meta.get("sources", []):
+        if src.get("ok") and src.get("newest") and now - parse_iso(src["newest"]) >= STALE_FEED:
+            problems.append(f"{src.get('name') or src.get('id')}: feed frozen, newest article of {src['newest'][:10]}")
     for problem in meta.get("consistency") or []:
         problems.append(f"Figures inconsistent: {problem}")
     days = sorted((radar or {}).get("daily") or {})
