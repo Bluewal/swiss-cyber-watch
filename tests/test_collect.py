@@ -1212,6 +1212,24 @@ class AITests(unittest.TestCase):
         collect.set_labels(unsure, press, RULES)
         self.assertTrue(unsure["swiss"])
 
+    def test_the_model_no_holds_when_the_feed_is_read_again(self):
+        """The Belgian post was Swiss again at every run that read its feed (22.12.2026): the stored answer was copied
+        without the model that gave it, so its no no longer counted."""
+        link = "https://www.inside-it.ch/belgique-poste"
+        feed = f"""<rss><channel><item><title>Belgique: les services de la poste sont perturbés par une cyberattaque</title>
+        <link>{link}</link><pubDate>{NOW.strftime("%a, %d %b %Y %H:%M:%S +0000")}</pubDate></item></channel></rss>""".encode()
+        def fetcher(url):
+            if "inside-it" in url:
+                return feed
+            raise collect.FeedError("offline")
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, self.ENV), \
+                mock.patch.object(collect.ai, "post", fake_model("incident", swiss="no", orgs={"poste": "Bpost"})):
+            out = Path(tmp)
+            for hours in (0, 1, 2):
+                collect.run(NOW + dt.timedelta(hours=hours), fetcher, out)
+                item = next(i for i in json.loads((out / "items.json").read_text()) if i["link"] == link)
+                self.assertEqual((hours, item["ai_swiss"], item["swiss"]), (hours, "no", False))
+
     def test_run_labels_once_and_falls_back(self):
         def fetcher(url):
             if "inside-it" in url:

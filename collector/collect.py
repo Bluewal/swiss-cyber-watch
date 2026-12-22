@@ -537,7 +537,7 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     fresh = []
     for item in new_items:
         if item["id"] in stored:
-            for key in ("ai_category", "ai_swiss"):
+            for key in ("ai_category", "ai_swiss", "ai_model"):  # all that set_labels reads
                 if key in stored[item["id"]]:
                     item[key] = stored[item["id"]][key]
         else:
