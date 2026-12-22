@@ -2,25 +2,19 @@
 "use strict";
 
 function bind() {
-  document.querySelectorAll(".periods button").forEach((b) =>
-    b.addEventListener("click", () => {
-      if (Number(b.dataset.days) !== state.days) MAP_SCAN = true;
-      state.days = Number(b.dataset.days);
-      // A period picked by the reader: the charts and the map ease into the new period (style.css, .switch).
-      // Live updates stay still (body.calm only).
-      // .switch before drawing: the charts and places drawn anew animate, and the grid's glow (kept, not
-      // redrawn) eases from the old period to the new one (style.css).
-      document.body.classList.add("switch");
-      renderPeriod();
-      clearTimeout(switchTimer);
-      switchTimer = setTimeout(() => document.body.classList.remove("switch"), 700);
-    }));
+  document.querySelectorAll(".periods button").forEach((b) => b.addEventListener("click", () => {
+    const days = Number(b.dataset.days);
+    if (days === state.days) return;
+    // A new scan of the map; the grid's glow (kept, not redrawn) eases from the old period to the new one.
+    MAP_SCAN = true;
+    state.days = days;
+    easePanel($("h-incidents").closest(".grid"), renderPeriod);
+  }));
   document.querySelectorAll("#radar-pick button").forEach((b) => b.addEventListener("click", () => {
-    state.radar = Number(b.dataset.span);
-    document.body.classList.add("switch");
-    renderRadar();
-    clearTimeout(switchTimer);
-    switchTimer = setTimeout(() => document.body.classList.remove("switch"), 700);
+    const span = Number(b.dataset.span);
+    if (span === state.radar) return;
+    state.radar = span;
+    easePanel(b.closest("section"), renderRadar);
   }));
   $("f-swiss").addEventListener("change", (e) => { state.swiss = e.target.checked; state.shown = PAGE; refilter(e.target); });
   $("f-source").addEventListener("change", (e) => { state.source = e.target.value; state.shown = PAGE; refilter(e.target); });
@@ -29,7 +23,16 @@ function bind() {
     clearTimeout(timer);
     timer = setTimeout(() => { state.q = e.target.value; state.shown = PAGE; renderFeed(ITEMS); }, 150);
   });
-  $("inc-more").addEventListener("click", () => { state.incOpen = !state.incOpen; renderIncidents(inPeriod(ITEMS)); });
+  $("inc-more").addEventListener("click", () => {
+    const before = document.querySelectorAll("#incidents .inc-row").length;
+    state.incOpen = !state.incOpen;
+    renderIncidents(inPeriod(ITEMS));
+    // The rows added come in one after another; those already there stay still.
+    [...document.querySelectorAll("#incidents .inc-row")].slice(before).forEach((row, i) => {
+      row.classList.add("row-in");
+      row.style.setProperty("--i", Math.min(i, 12));
+    });
+  });
   $("more").addEventListener("click", () => { state.shown += PAGE; renderFeed(ITEMS); });
 }
 
@@ -155,7 +158,7 @@ async function init() {
   setInterval(renderStatus, 60e3);
   watchForUpdates();
   // The incident list is fitted to the map's height: measured again once the web fonts are in.
-  if (document.fonts) document.fonts.ready.then(() => renderIncidents(inPeriod(ITEMS)));
+  if (document.fonts) document.fonts.ready.then(() => { renderIncidents(inPeriod(ITEMS)); slidePicks(); });
   // A link to one incident: opened once the list has its final layout (fonts in).
   const linked = incidentFromHash();
   if (linked) (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => focusIncident(linked));
@@ -167,6 +170,7 @@ async function init() {
       if (window.innerWidth === lastWidth) return;
       lastWidth = window.innerWidth;
       settle();
+      slidePicks();
       renderRansomware(); renderRadar(); renderReports(); renderDaily(); renderIncidents(inPeriod(ITEMS));
     }, 200);
   });

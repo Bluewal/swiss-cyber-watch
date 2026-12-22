@@ -259,19 +259,30 @@ main { padding-bottom: 40px; }
 .kpi.dim .num { color: var(--fg-strong); }
 /* The period of a tile or a panel: blue when it follows the one picked at the top, grey when it has its own. */
 .k-win.on { color: var(--blue); border-color: color-mix(in srgb, var(--blue) 45%, transparent); }
-section.panel { position: relative; }
-/* A period to pick, in the header of the block it commands (the log and its map; the web attacks). */
-.pick { position: absolute; top: 20px; right: 26px; display: flex; gap: 0; border: 1px solid color-mix(in srgb, var(--blue) 45%, var(--border)); border-radius: 7px; overflow: hidden; }
+/* A panel's header: its title, then its period or the switch that picks it; under the title where both do not fit. */
+.p-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 12px; margin-bottom: 14px; }
+.panel .p-head h2 { margin-bottom: 0; }
+/* A period to pick, in the header of the block it commands (the log and its map; the web attacks). The blue slides to
+   the one picked (js/core.js, slidePick, sets --x and --w). */
+.pick { position: relative; display: flex; border: 1px solid color-mix(in srgb, var(--blue) 45%, var(--border)); border-radius: 8px; padding: 2px; }
 .periods.pick { gap: 0; }
-.pick button { background: none; border: 0; cursor: pointer; padding: 6px 13px; font-family: var(--mono); font-size: 12.5px; color: var(--fg); white-space: nowrap; }
-.pick button + button:not([hidden]) { border-left: 1px solid color-mix(in srgb, var(--blue) 45%, var(--border)); }
+.pick::before { content: ""; position: absolute; top: 2px; bottom: 2px; left: 0; width: var(--w, 0); transform: translateX(var(--x, 2px)); border-radius: 6px; background: var(--blue); }
+.pick.ready::before { transition: transform .32s cubic-bezier(.3, .9, .3, 1), width .32s cubic-bezier(.3, .9, .3, 1); }
+.pick button { position: relative; background: none; border: 0; border-radius: 6px; cursor: pointer; padding: 5px 13px; font-family: var(--mono); font-size: 12.5px; color: var(--fg); white-space: nowrap; transition: color .2s ease; }
 .pick button:hover { color: var(--blue); }
-.pick button.active { color: var(--bg); background: var(--blue); font-weight: 700; }
-.pick button:focus-visible { outline-offset: -2px; }
-section.panel:has(> .pick) > h2 { padding-right: 190px; }
-section.panel:has(> .per) > h2 { padding-right: 76px; }
-.per { position: absolute; top: 27px; right: 26px; font-family: var(--mono); font-weight: 400; letter-spacing: 0; line-height: 1.6; }
-.feed-head .per { position: static; vertical-align: middle; }
+.pick button.active { color: var(--bg); }
+.pick button:active { transform: scale(.97); }
+/* The switch moves only what it commands (js/core.js, easePanel): the map says its new period, the lines fade in. */
+.moving .per.on { animation: per-new .7s ease-out; }
+@keyframes per-new { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--blue) 70%, transparent); border-color: var(--blue); } 100% { box-shadow: 0 0 0 9px transparent; } }
+.moving .inc-follow, .moving .radar-head { animation: refilter .3s ease-out both; }
+.inc-row.row-in { animation: row-in .32s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 28ms); }
+@keyframes row-in { from { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) {
+  .pick.ready::before, .pick button { transition: none; }
+  .moving .per.on, .moving .inc-follow, .moving .radar-head, .inc-row.row-in { animation: none; }
+}
+.per { font-family: var(--mono); font-weight: 400; letter-spacing: 0; line-height: 1.6; }
 .k-win { font-size: 10.5px; color: var(--fg-dim); border: 1px solid var(--border); border-radius: 4px; padding: 0 6px; }
 .kpi .num { color: var(--blue); font-family: var(--display); font-size: 2.4rem; line-height: 1; letter-spacing: -.02em; margin: 12px 0 10px; font-variant-numeric: tabular-nums; }
 .spark { height: 30px; margin-bottom: 10px; }
@@ -338,8 +349,6 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .empty::before { content: "# "; color: var(--fg-faint); }
 
 /* Coverage */
-.coverage-note { color: var(--fg-dim); font-size: 11px; margin: 0 0 18px 2px; }
-.coverage-note[hidden] { display: none; }
 .chart rect.partial { fill: var(--partial); }
 .chart .partial-edge { stroke: var(--blue); stroke-width: 1; stroke-dasharray: 3 3; opacity: .7; }
 .chart .partial-label { fill: var(--fg-dim); font: 10.5px var(--mono); }
@@ -655,10 +664,9 @@ li.glow .new-pill { animation: pop .45s cubic-bezier(.2, .8, .2, 1) .3s both; }
 .calm .map .map-grid.grid-in, .calm .chart rect.bar, .calm .bars li i { animation: none; }
 /* A period picked by the reader: the charts' bars, and the key figures' it changes, rise from a third of their
    height; the map answers with its scan (above). */
-.calm.switch .chart rect.bar { animation: shift .45s cubic-bezier(.2, .8, .2, 1) both; }
-.calm.switch .spark.moved rect { animation: shift .45s cubic-bezier(.2, .8, .2, 1) both; animation-delay: 0s; }
+.calm .moving .chart rect.bar { animation: shift .45s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes shift { from { transform: scaleY(.3); opacity: .35; } }
-@media (prefers-reduced-motion: reduce) { .calm.switch .chart rect.bar, .calm.switch .spark.moved rect, .map .scan, .map .echo, .map .map-grid-old { animation: none; } .map .echo { display: none; } .map .map-grid-old { display: none; } }
+@media (prefers-reduced-motion: reduce) { .calm .moving .chart rect.bar, .map .scan, .map .echo, .map .map-grid-old { animation: none; } .map .echo { display: none; } .map .map-grid-old { display: none; } }
 
 /* Feed */
 .feed-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
@@ -727,16 +735,16 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
   .topnav { gap: 14px; }
   .periods { gap: 10px; }
   .navlink { font-size: 12.5px; }
-
-  .coverage-note { font-size: 10.5px; }
   .panel { padding: 20px 18px; }
   .panel h2 { font-size: 1.15rem; }
-  .per { top: 20px; right: 18px; }
-  /* On a line of its own under the title: at the size of a finger. */
-  .pick { position: static; align-self: stretch; order: 0; margin: 0 0 12px; }
+  /* The switch on a line of its own, at the size of a finger; so are the links at the top and the filters. */
+  .p-head { align-items: flex-start; flex-wrap: nowrap; }
+  .p-head:has(.pick) { flex-wrap: wrap; }
+  .p-head .per { flex: none; margin-top: 3px; }
+  .pick { flex: 1 1 100%; }
   .pick button { flex: 1; padding: 9px 10px; }
-  section.panel:has(> .pick) { display: flex; flex-direction: column; }
-  section.panel:has(> .pick) > h2 { order: -1; padding-right: 0; }
+  .topnav .navlink { padding: 12px 0; }
+  .chips .chip, .places button { min-height: 34px; display: inline-flex; align-items: center; }
   .lede { font-size: 12px; margin: 4px 0 12px; }
   .grid.even .chart-panel .chart.tall { min-height: 220px; }
   .split { grid-template-columns: 1fr 1fr; gap: 10px; }

@@ -4,7 +4,7 @@
 /* The frame of a bar chart, shared by its parts below: size, scale, steps. */
 function chartFrame(container, series, opts) {
   // Drawn at the container's real width so axis text is never stretched.
-  const W = Math.max(280, Math.round(container.clientWidth || 600)), H = Math.round(container.clientHeight) || opts.height || 150;
+  const W = Math.max(180, Math.round(container.clientWidth || 600)), H = Math.round(container.clientHeight) || opts.height || 150;
   const padL = opts.padL || 26, padB = 18, padT = 6;
   const total = series.map((s) => s.values.reduce((a, v) => a + v.value, 0));
   // Counts: whole steps, at least 4. Shares (opts.unit): a round step such as 0.25 or 0.5.
@@ -73,11 +73,15 @@ function chartBars({ root, W, H, padL, padB, padT, nice, slot }, series, labels)
       const h = ((H - padT - padB) * v.value) / nice;
       y -= h;
       const r = withTip(svg("rect", { x, y, width: bw, height: h, rx: 1.5, fill: v.color, class: "bar" }), v.tip || `${s.label}: ${v.value} ${v.key}`);
-      r.style.animationDelay = `${idx * 8}ms`;
+      r.style.animationDelay = `${Math.round((idx / series.length) * 240)}ms`;  // one sweep, whatever the number of bars
       root.append(r);
       bars.push(r);
     }
-    if (idx % every === 0) root.append(chartText(s.short || s.label, { x: x + bw / 2, y: H - 4, "text-anchor": "middle", class: "axis" }));
+    if (idx % every === 0) {
+      // The last date never runs past the chart: half its width (6 px a letter) is kept on its right.
+      const text = s.short || s.label, mid = Math.min(x + bw / 2, W - text.length * 3);
+      root.append(chartText(text, { x: mid, y: H - 4, "text-anchor": "middle", class: "axis" }));
+    }
     return { bars, y };
   });
 }
@@ -170,6 +174,7 @@ function renderRadar() {
     b.classList.toggle("active", on);
     b.setAttribute("aria-pressed", String(on));
   });
+  slidePicks();
   const daily = (RADAR && RADAR.daily) || {};
   const days = Object.keys(daily).sort();
   if (!days.length) {
@@ -543,6 +548,7 @@ function renderPeriods() {
     b.setAttribute("aria-pressed", String(days === state.days));
     b.hidden = days === 90 && !long && state.days !== 90;
   });
+  slidePicks();
   document.querySelectorAll(".per.on").forEach((e) => { e.textContent = `${state.days}d`; });
 }
 
@@ -550,12 +556,6 @@ function renderPeriods() {
 function renderPeriod() {
   const period = inPeriod(ITEMS);
   renderPeriods();
-  const partial = partialPeriod();
-  const note = $("coverage-note");
-  if (partial) {
-    note.hidden = false;
-    note.textContent = `Collection started on ${new Date(coverageStart()).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}: earlier days are incomplete.`;
-  } else note.hidden = true;
   renderMap(period);
   renderIncidents(period);
 }

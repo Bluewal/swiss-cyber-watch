@@ -75,21 +75,24 @@
 
   <div class="grid board">
     <section class="panel inc-panel" aria-labelledby="h-incidents">
-      <div class="periods pick" role="group" aria-label="Period of the incidents and the map">
-        <button type="button" data-days="7" class="active">7 days</button>
-        <button type="button" data-days="30">30 days</button>
-        <button type="button" data-days="90" hidden>90 days</button>
+      <div class="p-head">
+        <h2 id="h-incidents">Reported incidents</h2>
+        <div class="periods pick" role="group" aria-label="Period of the incidents and the map">
+          <button type="button" data-days="7" class="active">7 days</button>
+          <button type="button" data-days="30">30 days</button>
+          <button type="button" data-days="90" hidden>90 days</button>
+        </div>
       </div>
-      <h2 id="h-incidents">Reported incidents</h2>
-      <p class="coverage-note" id="coverage-note" hidden></p>
       <div id="incidents" class="incidents"><p class="empty loading">Nothing yet.</p></div>
       <button type="button" id="inc-more" class="more" hidden>show more</button>
       <p class="panel-foot">Press reports only, not verified by this site.</p>
       <a class="missed" href="about.html#corrections">An incident missing? Report it →</a>
     </section>
     <section class="panel map-panel" aria-labelledby="h-map">
-      <span class="k-win per on">7d</span>
-      <h2 id="h-map">Where in Switzerland</h2>
+      <div class="p-head">
+        <h2 id="h-map">Where in Switzerland</h2>
+        <span class="k-win per on">7d</span>
+      </div>
       <div id="map" class="map" role="group" aria-label="Map of Switzerland: places named in cyber stories, or the head office of an organisation named"></div>
       <ol id="places" class="places"></ol>
       <p class="panel-foot"><span class="ping-inline inc"></span>new in the last 24 h · <span class="lg"><span class="heat-scale">today <i></i> <span id="heat-end">2 weeks</span></span></span></p>
@@ -98,14 +101,18 @@
 
   <div class="grid even">
     <section class="panel chart-panel" aria-labelledby="h-daily">
-      <span class="k-win per" id="daily-since"></span>
-      <h2 id="h-daily">Stories per day</h2>
+      <div class="p-head">
+        <h2 id="h-daily">Stories per day</h2>
+        <span class="k-win per" id="daily-since"></span>
+      </div>
       <p class="lede"><span id="daily-unit"></span><span class="lg"><span class="lamp-inline crit"></span>incidents</span> <span class="lg"><span class="lamp-inline on"></span>other cyber stories</span></p>
       <div id="daily-chart" class="chart tall" role="img" aria-label="Cyber stories per day"></div>
     </section>
     <section class="panel chart-panel" aria-labelledby="h-reports">
-      <span class="k-win per">by month</span>
-      <h2 id="h-reports">Reported to the authorities</h2>
+      <div class="p-head">
+        <h2 id="h-reports">Reported to the authorities</h2>
+        <span class="k-win per">by month</span>
+      </div>
       <p class="lede">Attacks that critical infrastructure must report by law to the OFCS, per month. <strong>Names are not published.</strong></p>
       <p class="radar-head" id="reports-head"></p>
       <div id="reports-chart" class="chart tall" role="img" aria-label="Mandatory reports of cyberattacks per month"></div>
@@ -116,8 +123,10 @@
 
   <div class="grid even">
     <section class="panel" aria-labelledby="h-rw">
-      <span class="k-win per">13 weeks</span>
-      <h2 id="h-rw">Ransomware in Switzerland</h2>
+      <div class="p-head">
+        <h2 id="h-rw">Ransomware in Switzerland</h2>
+        <span class="k-win per">13 weeks</span>
+      </div>
       <p class="lede">Leak-site claims per week. <strong>Claimed by criminal groups, not confirmed incidents.</strong></p>
       <p id="rw-alert" class="rw-alert" hidden></p>
       <div id="rw-chart" class="chart" role="img" aria-label="Weekly ransomware claims in Switzerland"></div>
@@ -128,11 +137,13 @@
       <p class="source-note">Source: <a id="rw-attr" href="https://ransomware.live/" rel="noopener noreferrer">Ransomware.live</a> · <a href="https://www.ransomware.live/map/CH" rel="noopener noreferrer">its map of Switzerland</a></p>
     </section>
     <section class="panel chart-panel" aria-labelledby="h-radar">
-      <div class="pick" id="radar-pick" role="group" aria-label="Period of the web attacks">
-        <button type="button" data-span="30">30 days</button>
-        <button type="button" data-span="90" class="active">90 days</button>
+      <div class="p-head">
+        <h2 id="h-radar">Web attacks on Swiss sites</h2>
+        <div class="pick" id="radar-pick" role="group" aria-label="Period of the web attacks">
+          <button type="button" data-span="30">30 days</button>
+          <button type="button" data-span="90" class="active">90 days</button>
+        </div>
       </div>
-      <h2 id="h-radar">Web attacks on Swiss sites</h2>
       <p class="lede">Share of the web attacks blocked by Cloudflare worldwide that targeted Swiss sites. <span class="lg"><span class="dash-inline"></span>usual level (90 days)</span> <span class="lg" id="radar-odd" hidden><span class="bar-inline"></span>unusual: over twice the usual level</span></p>
       <p class="radar-head" id="radar-head" aria-live="polite"></p>
       <div id="radar-chart" class="chart tall" role="group" aria-label="Switzerland's daily share of web attacks mitigated by Cloudflare"></div>

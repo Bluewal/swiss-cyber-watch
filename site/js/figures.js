@@ -91,11 +91,7 @@ function renderBrief() {
     // The figure in its own span: counting up rewrites its text, and took with it the "+N new" beside it
     // (21.12.2026: never seen on the ransomware tile, except with reduced motion, where nothing counts).
     countUp(t.querySelector(".num .v"), value);
-    // A period picked by the reader: the bars of a tile whose figures changed ease in, as the charts do
-    // (style.css, .switch .spark.moved); a tile the period does not change (ransomware, 7 to 30 days) stays.
-    const spark = t.querySelector(".spark"), sig = `${value}|${bars.outerHTML.length}|${bars.querySelectorAll("rect").length}`;
-    spark.classList.toggle("moved", spark.dataset.sig !== undefined && spark.dataset.sig !== sig);
-    spark.dataset.sig = sig;
+    const spark = t.querySelector(".spark");
     spark.replaceChildren(bars);
     // sub: a string, or [words shown on narrow screens only, words].
     if (Array.isArray(sub)) t.querySelector(".k-meta").replaceChildren(el("span", { class: "k-narrow", text: sub[0] }), sub[1]);

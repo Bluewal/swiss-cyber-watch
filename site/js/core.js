@@ -33,7 +33,25 @@ let ITEMS = [], STATS = {}, META = {}, RADAR = null, REPORTS = null;
 // a period switch, a filter or a resize updates the page calmly instead of replaying them.
 let RENDERED = false;
 function settle() { document.body.classList.add("calm"); }
-let switchTimer = null;
+// A period picked by the reader: only the block it commands moves (style.css, .moving). Live updates stay still.
+function easePanel(block, draw) {
+  block.classList.remove("moving");
+  void block.offsetWidth;  // picked again before the end: the animation starts over
+  block.classList.add("moving");
+  draw();
+  clearTimeout(block.moveTimer);
+  block.moveTimer = setTimeout(() => block.classList.remove("moving"), 900);
+}
+// The blue of a switch, under the period picked (style.css, .pick): placed at once, then it slides.
+function slidePicks() {
+  for (const pick of document.querySelectorAll(".pick")) {
+    const on = pick.querySelector("button.active");
+    if (!on || !on.offsetWidth) continue;
+    pick.style.setProperty("--x", `${on.offsetLeft}px`);
+    pick.style.setProperty("--w", `${on.offsetWidth}px`);
+    if (!pick.classList.contains("ready")) requestAnimationFrame(() => requestAnimationFrame(() => pick.classList.add("ready")));
+  }
+}
 /* "New since your last visit". The browser keeps one record, the time of the visit before this one, and
    nothing else; it is never sent anywhere. A visit ends after 30 minutes away, so a reload keeps the marks;
    it also ends an hour after it began, so a page kept open and used all day does not keep marking what came
