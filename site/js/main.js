@@ -27,6 +27,9 @@ function bind() {
     const before = document.querySelectorAll("#incidents .inc-row").length;
     state.incOpen = !state.incOpen;
     renderIncidents(inPeriod(ITEMS));
+    // Closed from the end of a long list: back to its start, not to whatever now stands at that height.
+    const panel = $("h-incidents").closest("section");
+    if (!state.incOpen && $("h-incidents").getBoundingClientRect().top < 72) panel.scrollIntoView({ block: "start", behavior: "instant" });
     // The rows added come in one after another; those already there stay still.
     [...document.querySelectorAll("#incidents .inc-row")].slice(before).forEach((row, i) => {
       row.classList.add("row-in");
