@@ -2,6 +2,8 @@
  "_comment": "Organisations known under several names, confirmed by hand (collector/events.py). The AI model's answer that two names are one organisation is applied by itself only when the names share a word (Abacus / Abacus Research); other pairs are listed by the weekly check, and a yes is written here once, for every article past and future. Key: any short id; name: the name shown; aliases: the other names, as written in articles.",
  "entities": {
     "tcs": {"name": "TCS", "aliases": ["Touring Club Schweiz", "Touring Club Suisse", "Touring Club Svizzero", "TCS Camping", "TCS Schweiz"], "seat": "Vernier"},
+    "visilab": {"name": "Visilab", "aliases": ["VisilabGroup"], "seat": "Meyrin"},
+    "zermatt-bergbahnen": {"name": "Zermatt Bergbahnen", "aliases": ["Bergbahnen Zermatt", "Zermatter Bergbahnen", "Les remontées mécaniques de Zermatt", "Remontées mécaniques de Zermatt", "Zermatt mountain railways"], "seat": "Zermatt"},
   "tl": {
    "name": "Transports publics lausannois",
    "aliases": [

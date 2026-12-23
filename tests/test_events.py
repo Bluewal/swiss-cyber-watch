@@ -82,6 +82,15 @@ class KnownSeats(unittest.TestCase):
         ev.known_seats(items, entities)
         self.assertEqual([i.get("ai_seat") for i in items], ["Vernier", "Vernier", None, None, None])
 
+    def test_a_seat_checked_by_hand_wins_over_the_model(self):
+        """Visilab, 23.12.2026: the model gave Dietikon on two of its five articles; it is based in Meyrin."""
+        entities = {"v": {"name": "Visilab", "seat": "Meyrin"}}
+        def item(**more):
+            return {"category": "incident", "ai_target": "Visilab", "ai_place": "", "ai_seat": "Dietikon", **more}
+        items = [item(), item(ai_seat=""), item(ai_place="Sion"), item(corrected=True, ai_seat="Lugano"), item(ai_target="Rolex")]
+        ev.known_seats(items, entities)
+        self.assertEqual([i["ai_seat"] for i in items], ["Meyrin", "Meyrin", "Dietikon", "Lugano", "Dietikon"])
+
 
 class Grouping(unittest.TestCase):
     def run_events(self, items, answers, ambiguous=frozenset({"zurich"})):
