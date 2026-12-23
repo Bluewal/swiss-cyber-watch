@@ -1,5 +1,25 @@
 [
  {
+  "id": "8e2098e1ecab1d39",
+  "title": "Cyberangriffe auf Banken – So viel Bargeld sollte man laut Behörden zu Hause haben",
+  "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-auf-banken-so-viel-bargeld-sollte-man-laut-behoerden-zu-hause-haben",
+  "source": "srf",
+  "source_name": "SRF News",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-23T09:18:34Z",
+  "category": "advisory",
+  "swiss": false,
+  "ai_category": "advisory",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "unsure",
+  "ai_place": "",
+  "first_seen": "2026-12-23T09:47:55Z",
+  "places": [],
+  "cluster": "8e2098e1ecab1d39"
+ },
+ {
   "id": "c80660d7127794af",
   "title": "IT-Sicherheit war bisher Nebensache. Das rächt sich mit KI. Es ist Zeit für ein radikales Umdenken",
   "link": "https://www.nzz.ch/pro/it-sicherheit-war-bisher-nebensache-das-raecht-sich-mit-ki-es-ist-zeit-fuer-ein-radikales-umdenken-ld.10098460",
