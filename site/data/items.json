@@ -1,5 +1,25 @@
 [
  {
+  "id": "60bc10990b1e21b2",
+  "title": "Firmen und Behörden hängen über die Festtage ihre Server vom Internet ab – aus Angst vor KI-getriebenen Cyberangriffen",
+  "link": "https://www.nzz.ch/schweiz/firmen-und-behoerden-haengen-ueber-die-festtage-ihre-server-vom-internet-ab-aus-angst-vor-ki-getriebenen-cyberangriffen-ld.10098550",
+  "source": "nzz-tech",
+  "source_name": "NZZ",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-23T15:00:00Z",
+  "category": "other",
+  "swiss": false,
+  "ai_category": "other",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "unsure",
+  "ai_place": "",
+  "first_seen": "2026-12-23T15:18:06Z",
+  "places": [],
+  "cluster": "8e2098e1ecab1d39"
+ },
+ {
   "id": "227503896834d07b",
   "title": "Face au cyberattaques, Genève se barricade pour les Fêtes, mais refuse de dire ce qui sera coupé",
   "link": "https://www.blick.ch/fr/suisse/romande/cyberattaques-geneve-ferme-des-services-en-ligne-pour-les-fetes/g0nkev4",
@@ -1001,7 +1021,7 @@
   "ai_place": "",
   "first_seen": "2026-12-22T12:47:52Z",
   "places": [],
-  "cluster": "90cbc76e283f33e8"
+  "cluster": "8e2098e1ecab1d39"
  },
  {
   "id": "66fd22b9a4253e3c",
@@ -1069,7 +1089,7 @@
   "ai_place": "",
   "first_seen": "2026-12-22T10:17:54Z",
   "places": [],
-  "cluster": "90cbc76e283f33e8"
+  "cluster": "8e2098e1ecab1d39"
  },
  {
   "id": "1f16b045ef727593",
@@ -2094,7 +2114,7 @@
   "ai_place": "",
   "first_seen": "2026-12-20T03:47:51Z",
   "places": [],
-  "cluster": "90cbc76e283f33e8"
+  "cluster": "8e2098e1ecab1d39"
  },
  {
   "id": "9331523dc1f8ac07",
@@ -3266,7 +3286,7 @@
   "ai_place": "",
   "first_seen": "2026-12-18T05:48:03Z",
   "places": [],
-  "cluster": "90cbc76e283f33e8"
+  "cluster": "8e2098e1ecab1d39"
  },
  {
   "id": "d645492270fd17ee",
@@ -4055,7 +4075,7 @@
   "first_seen": "2026-12-16T15:47:49Z",
   "places": [],
   "corrected": true,
-  "cluster": "90cbc76e283f33e8"
+  "cluster": "8e2098e1ecab1d39"
  },
  {
   "id": "e4f3cae6e599bde7",
