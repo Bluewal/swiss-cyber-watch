@@ -447,8 +447,8 @@
   },
   {
    "day": "2026-12-23",
-   "incident": 4,
-   "other": 2
+   "incident": 5,
+   "other": 4
   }
  ],
  "ransomware": {
@@ -690,11 +690,12 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-23T17:17:49Z",
+  "generated": "2026-12-23T17:47:53Z",
   "7": {
-   "stories": 50,
-   "incidents": 19,
+   "stories": 52,
+   "incidents": 20,
    "incident_started": {
+    "984f6f59eb242a7a": "2026-12-23T17:35:21Z",
     "634bae013d6902b9": "2026-12-15T10:37:46Z",
     "542977280b9800c6": "2026-12-23T15:26:46Z",
     "238b98711d61f6ea": "2026-12-23T15:30:02Z",
@@ -720,6 +721,7 @@
    },
    "official": 3,
    "incident_stories": [
+    "984f6f59eb242a7a",
     "634bae013d6902b9",
     "542977280b9800c6",
     "238b98711d61f6ea",
@@ -749,7 +751,7 @@
      "stories": 7,
      "incidents": 5,
      "last": "e168fd5f0693fd9e",
-     "newest": "2026-12-23T15:45:26Z",
+     "newest": "2026-12-23T17:28:11Z",
      "started": "2026-12-23T15:26:46Z"
     },
     {
@@ -777,6 +779,14 @@
      "started": "2026-12-22T14:19:07Z"
     },
     {
+     "name": "Basel",
+     "stories": 2,
+     "incidents": 2,
+     "last": "984f6f59eb242a7a",
+     "newest": "2026-12-23T17:37:43Z",
+     "started": "2026-12-23T17:35:21Z"
+    },
+    {
      "name": "Biel",
      "stories": 2,
      "incidents": 1,
@@ -793,20 +803,20 @@
      "started": "2026-12-20T08:41:50Z"
     },
     {
-     "name": "Basel",
-     "stories": 1,
-     "incidents": 1,
-     "last": "1e657bd7a23353be",
-     "newest": "2026-12-18T18:47:52Z",
-     "started": "2026-12-18T18:47:52Z"
-    },
-    {
      "name": "Bellinzona",
      "stories": 1,
      "incidents": 0,
      "last": "8de68ba7b245f461",
      "newest": "2026-12-21T11:10:40Z",
      "started": ""
+    },
+    {
+     "name": "Burgdorf",
+     "stories": 1,
+     "incidents": 1,
+     "last": "984f6f59eb242a7a",
+     "newest": "2026-12-23T17:37:43Z",
+     "started": "2026-12-23T17:35:21Z"
     },
     {
      "name": "Saanen",
@@ -827,9 +837,10 @@
    ]
   },
   "30": {
-   "stories": 94,
-   "incidents": 38,
+   "stories": 97,
+   "incidents": 39,
    "incident_started": {
+    "984f6f59eb242a7a": "2026-12-23T17:35:21Z",
     "634bae013d6902b9": "2026-12-15T10:37:46Z",
     "542977280b9800c6": "2026-12-23T15:26:46Z",
     "238b98711d61f6ea": "2026-12-23T15:30:02Z",
@@ -871,6 +882,7 @@
    },
    "official": 11,
    "incident_stories": [
+    "984f6f59eb242a7a",
     "634bae013d6902b9",
     "542977280b9800c6",
     "238b98711d61f6ea",
@@ -924,7 +936,7 @@
      "stories": 8,
      "incidents": 6,
      "last": "e168fd5f0693fd9e",
-     "newest": "2026-12-23T15:45:26Z",
+     "newest": "2026-12-23T17:28:11Z",
      "started": "2026-12-23T15:26:46Z"
     },
     {
@@ -960,6 +972,14 @@
      "started": "2026-12-22T14:19:07Z"
     },
     {
+     "name": "Basel",
+     "stories": 2,
+     "incidents": 2,
+     "last": "984f6f59eb242a7a",
+     "newest": "2026-12-23T17:37:43Z",
+     "started": "2026-12-23T17:35:21Z"
+    },
+    {
      "name": "Biel",
      "stories": 2,
      "incidents": 1,
@@ -984,20 +1004,20 @@
      "started": "2026-12-16T10:49:39Z"
     },
     {
-     "name": "Basel",
-     "stories": 1,
-     "incidents": 1,
-     "last": "1e657bd7a23353be",
-     "newest": "2026-12-18T18:47:52Z",
-     "started": "2026-12-18T18:47:52Z"
-    },
-    {
      "name": "Bellinzona",
      "stories": 1,
      "incidents": 0,
      "last": "8de68ba7b245f461",
      "newest": "2026-12-21T11:10:40Z",
      "started": ""
+    },
+    {
+     "name": "Burgdorf",
+     "stories": 1,
+     "incidents": 1,
+     "last": "984f6f59eb242a7a",
+     "newest": "2026-12-23T17:37:43Z",
+     "started": "2026-12-23T17:35:21Z"
     },
     {
      "name": "Chur",
@@ -1074,9 +1094,10 @@
    ]
   },
   "90": {
-   "stories": 104,
-   "incidents": 39,
+   "stories": 107,
+   "incidents": 40,
    "incident_started": {
+    "984f6f59eb242a7a": "2026-12-23T17:35:21Z",
     "634bae013d6902b9": "2026-12-15T10:37:46Z",
     "542977280b9800c6": "2026-12-23T15:26:46Z",
     "238b98711d61f6ea": "2026-12-23T15:30:02Z",
@@ -1119,6 +1140,7 @@
    },
    "official": 20,
    "incident_stories": [
+    "984f6f59eb242a7a",
     "634bae013d6902b9",
     "542977280b9800c6",
     "238b98711d61f6ea",
@@ -1173,7 +1195,7 @@
      "stories": 8,
      "incidents": 6,
      "last": "e168fd5f0693fd9e",
-     "newest": "2026-12-23T15:45:26Z",
+     "newest": "2026-12-23T17:28:11Z",
      "started": "2026-12-23T15:26:46Z"
     },
     {
@@ -1209,6 +1231,14 @@
      "started": "2026-12-22T14:19:07Z"
     },
     {
+     "name": "Basel",
+     "stories": 2,
+     "incidents": 2,
+     "last": "984f6f59eb242a7a",
+     "newest": "2026-12-23T17:37:43Z",
+     "started": "2026-12-23T17:35:21Z"
+    },
+    {
      "name": "Biel",
      "stories": 2,
      "incidents": 1,
@@ -1233,20 +1263,20 @@
      "started": "2026-12-16T10:49:39Z"
     },
     {
-     "name": "Basel",
-     "stories": 1,
-     "incidents": 1,
-     "last": "1e657bd7a23353be",
-     "newest": "2026-12-18T18:47:52Z",
-     "started": "2026-12-18T18:47:52Z"
-    },
-    {
      "name": "Bellinzona",
      "stories": 1,
      "incidents": 0,
      "last": "8de68ba7b245f461",
      "newest": "2026-12-21T11:10:40Z",
      "started": ""
+    },
+    {
+     "name": "Burgdorf",
+     "stories": 1,
+     "incidents": 1,
+     "last": "984f6f59eb242a7a",
+     "newest": "2026-12-23T17:37:43Z",
+     "started": "2026-12-23T17:35:21Z"
     },
     {
      "name": "Chur",

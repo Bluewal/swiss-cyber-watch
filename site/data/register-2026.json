@@ -2,6 +2,38 @@
  "year": 2026,
  "incidents": [
   {
+   "id": "984f6f59eb242a7a",
+   "start": "2026-12-23T17:35:21Z",
+   "org": "Interdiscount",
+   "place": "Jegenstorf",
+   "canton": "BE",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "984f6f59eb242a7a",
+     "published": "2026-12-23T17:35:21Z",
+     "source": "watson-fr",
+     "source_name": "watson Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Une filiale de la Coop visée par une cyberattaque",
+     "link": "https://www.watson.ch/fr/suisse/technologie/776587488-interdiscount-a-ete-vise-par-une-cyberattaque"
+    },
+    {
+     "id": "58883012f18e997a",
+     "published": "2026-12-23T17:37:43Z",
+     "source": "tio-ticino",
+     "source_name": "tio.ch",
+     "lang": "it",
+     "category": "incident",
+     "title": "Gli hacker colpiscono pure Interdiscount",
+     "link": "https://www.tio.ch/svizzera/cronaca/1970281/dati-clienti-interdiscount-indirizzi-incidente"
+    }
+   ]
+  },
+  {
    "id": "238b98711d61f6ea",
    "start": "2026-12-23T15:30:02Z",
    "org": "Adecco",
