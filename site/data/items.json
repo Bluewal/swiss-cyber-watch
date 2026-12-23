@@ -24,6 +24,7 @@
   "places": [
    "Burgdorf"
   ],
+  "zefix": [],
   "place_seat": true,
   "org": "Interdiscount",
   "town": "Jegenstorf"
@@ -53,6 +54,7 @@
   "places": [
    "Burgdorf"
   ],
+  "zefix": [],
   "place_seat": true,
   "org": "Interdiscount",
   "town": "Jegenstorf"
@@ -192,6 +194,10 @@
   "cluster": "238b98711d61f6ea",
   "places": [
    "Zurich"
+  ],
+  "zefix": [
+   "Zug",
+   "Zürich"
   ],
   "place_seat": true,
   "org": "Adecco",
@@ -700,6 +706,16 @@
   ],
   "ai2": "2026-12-22",
   "recap": true,
+  "zefix": [
+   "Aubonne",
+   "Itingen",
+   "Lyssach",
+   "Riddes",
+   "Rothenburg",
+   "Spreitenbach",
+   "Vernier",
+   "Zürich"
+  ],
   "place_seat": true,
   "org": "Ikea",
   "town": "Spreitenbach"
@@ -879,6 +895,16 @@
    "Baden"
   ],
   "ai2": "2026-12-22",
+  "zefix": [
+   "Aubonne",
+   "Itingen",
+   "Lyssach",
+   "Riddes",
+   "Rothenburg",
+   "Spreitenbach",
+   "Vernier",
+   "Zürich"
+  ],
   "place_seat": true,
   "org": "Ikea",
   "town": "Spreitenbach"
@@ -910,6 +936,16 @@
   ],
   "ai2": "2026-12-22",
   "recap": true,
+  "zefix": [
+   "Aubonne",
+   "Itingen",
+   "Lyssach",
+   "Riddes",
+   "Rothenburg",
+   "Spreitenbach",
+   "Vernier",
+   "Zürich"
+  ],
   "place_seat": true,
   "org": "Ikea",
   "town": "Spreitenbach"
@@ -940,6 +976,16 @@
    "Baden"
   ],
   "recap": true,
+  "zefix": [
+   "Aubonne",
+   "Itingen",
+   "Lyssach",
+   "Riddes",
+   "Rothenburg",
+   "Spreitenbach",
+   "Vernier",
+   "Zürich"
+  ],
   "place_seat": true,
   "org": "Ikea",
   "town": "Spreitenbach"
@@ -1123,6 +1169,16 @@
    "Baden"
   ],
   "ai2": "2026-12-22",
+  "zefix": [
+   "Aubonne",
+   "Itingen",
+   "Lyssach",
+   "Riddes",
+   "Rothenburg",
+   "Spreitenbach",
+   "Vernier",
+   "Zürich"
+  ],
   "place_seat": true,
   "org": "Ikea",
   "town": "Spreitenbach"
@@ -1188,6 +1244,16 @@
    "Baden"
   ],
   "ai2": "2026-12-22",
+  "zefix": [
+   "Aubonne",
+   "Itingen",
+   "Lyssach",
+   "Riddes",
+   "Rothenburg",
+   "Spreitenbach",
+   "Vernier",
+   "Zürich"
+  ],
   "place_seat": true,
   "org": "Ikea",
   "town": "Spreitenbach"
@@ -1269,6 +1335,16 @@
   "cluster": "1c9a7a418eeda7d9",
   "places": [
    "Baden"
+  ],
+  "zefix": [
+   "Aubonne",
+   "Itingen",
+   "Lyssach",
+   "Riddes",
+   "Rothenburg",
+   "Spreitenbach",
+   "Vernier",
+   "Zürich"
   ],
   "place_seat": true,
   "org": "Ikea",
