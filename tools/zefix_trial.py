@@ -1,23 +1,15 @@
-import json, sys, time, copy
+import sys, time
 from pathlib import Path
-R = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(R/"collector"))
-import events, zefix
-from common import fetch, as_read
-items = json.load(open(R/"site/data/items.json")); names = json.load(open(R/"collector/entities.json"))
-for i in items: i["places"] = [] if i.get("place_seat") else i["places"]
-todo = copy.deepcopy(items); ids = events.known_seats(todo, names["seats"], names["entities"])
-zefix.MAX_PER_RUN = 40
-t = [time.time()]
-def f(url, headers=None):
-    a = time.time()
-    try: return fetch(url, headers)
-    finally: t.append(round(time.time() - a, 1)); time.sleep(1)
-print("R|", zefix.check(todo, ids, f), "seconds", t[1:])
-seen = set()
-for i in todo:
-    if "zefix" in i and (i["ai_target"], i["ai_seat"]) not in seen:
-        seen.add((i["ai_target"], i["ai_seat"])); s = i.get("read", {}).get("ai_seat") or i["ai_seat"]
-        print("R|", "REFUSED " if zefix.refused(i) else "not found" if not i["zefix"] else "confirmed", i["ai_target"], "| AI:", s, "| register:", i["zefix"])
-for n, seat in (("Visilab", "Dietikon"), ("Helsana", "Zürich"), ("Galliker", "Altishofen"), ("Swica", "Winterthur"), ("Läderach", "Bilten")):
-    x = [{"id": n, "swiss": True, "category": "incident", "ai_target": n, "ai_place": "", "ai_seat": seat, "places": [], "published": "x"}]
-    print("R|", n, seat, zefix.check(x, set(), f), "->", x[0].get("zefix"), "refused" if zefix.refused(x[0]) else "kept")
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent/"collector"))
+import zefix
+from common import fetch
+from stories import org_key
+D = [('Abacus', 'Wittenbach'), ('Abacus Research', 'Wittenbach'), ('Abacus-Systeme', 'Wittenbach'), ('Adecco', 'Zürich'), ('Aleno', 'Zürich'), ('Axpo', 'Baden'), ('Bedag', 'Bern'), ('Bedag Informatik', 'Bern'), ('Chocolatier Läderach', 'Ennenda'), ('Chocolatier Läderach', 'Glarus'), ('Computerschule Bern', 'Bern'), ('Digitec Galaxus', 'Zürich'), ('Dolder Grand', 'Zürich'), ('FMEP', 'Sion'), ('Feldschlösschen', 'Rheinfelden'), ('Galaxus', 'Zürich'), ('Galliker', 'Altishofen'), ('GastroSuisse', 'Zürich'), ('Helsana', 'Dübendorf'), ('Helsana', 'Zürich'), ('IKEA', 'Spreitenbach'), ('Ikea', 'Spreitenbach'), ('Ikea Schweiz', 'Spreitenbach'), ('Ikea Suisse', 'Spreitenbach'), ('Infomaniak', 'Genève'), ('Interdiscount', 'Jegenstorf'), ('Interhome', 'Zürich'), ('Kinderhilfswerk Terre des hommes', 'Lausanne'), ('La Mobilière', 'Bern'), ('Lausanner Verkehrsbetriebe', 'Lausanne'), ('Les remontées mécaniques de Zermatt', 'Zermatt'), ('Les transports publics lausannois', 'Lausanne'), ('Mobiliar', 'Bern'), ('Nestle', 'Vevey'), ('Nestlé', 'Vevey'), ('NonStop Gym', 'Genève'), ('Omega', 'Biel/Bienne'), ('Pensionskasse des Bundes', 'Bern'), ('Primarschule Wilen', 'Wilen'), ('Publica', 'Bern'), ('Rhätischen Bahn', 'Chur'), ('Rolex', 'Genève'), ('SIG', 'Genève'), ('Stadt Biel', 'Biel/Bienne'), ('Swica', 'Winterthur'), ('TCS', 'Vernier'), ('TL', 'Lausanne'), ('Ti&m', 'Zürich'), ('Titlisbahnen', 'Engelberg'), ('Uni Basel', 'Basel'), ('Université de Bâle', 'Basel'), ('Vaudoise', 'Lausanne'), ('Vaudoise Assurances', 'Lausanne'), ('Visilab', 'Dietikon'), ('Visilab', 'Meyrin'), ('Zermatt Bergbahnen', 'Zermatt'), ('Zoo de Zurich', 'Zürich'), ("l'État", 'Sion'), ('tl', 'Lausanne')]
+got = {}
+for o, s in D:
+    k = org_key(o)
+    if k not in got:
+        try: got[k] = zefix.seats(o, fetch)
+        except Exception as e: print("R| error", o, e); continue
+        time.sleep(1)
+    f = got[k]; print("R|", "none" if not f else "ok" if zefix.town(s) in {zefix.town(t) for t in f} else "REFUSED", "|", o, "|", s, "|", f)
