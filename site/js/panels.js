@@ -489,7 +489,7 @@ function renderFeed(period) {
   if (!list.length) feed.append(el("li", {}, el("span"), el("p", { class: "empty", text: "nothing matches these filters" })));
   for (const c of list.slice(0, state.shown)) {
     const item = c.latest;
-    const others = [...c.sources].filter((s) => s !== item.source_name);
+    const others = [...c.sources].filter((s) => s !== outlet(item));
     // Its latest article's time, if another: only when it reads differently ("2 days ago, updated 2 days ago").
     const updated = c.newest !== item && ago(c.newest.published) !== ago(item.published) ? ago(c.newest.published) : "";
     const seen = FEED_SEEN.has(item.link);
@@ -502,7 +502,7 @@ function renderFeed(period) {
         el("div", { class: "info" },
           el("span", { class: "lang", text: (item.lang || "").toUpperCase() }),
           // The source and the time of the article shown; the story's latest article, if another, after it.
-          el("span", { class: "src", text: item.source_name }),
+          el("span", { class: "src", text: outlet(item) }),
           el("span", { text: ago(item.published) }),
           updated ? el("span", { text: `updated ${updated}` }) : null,
           // Three outlets, then how many more, on one line; the opened story lists them all.

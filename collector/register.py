@@ -52,7 +52,7 @@ class Gazetteer:
         self.rows = [(name.split(" (")[0], canton, lon, lat) for name, canton, lon, lat in communes.get("communes", [])]
         seen: dict[str, set] = {}
         for full, canton, _lon, _lat in communes.get("communes", []):
-            for key in {fold(full), fold(full.split(" (")[0]), *fold(full).split("/")}:
+            for key in {fold(full), f"{fold(full)} ({canton.lower()})", fold(full.split(" (")[0]), *fold(full).split("/")}:
                 seen.setdefault(key.strip(), set()).add((full.split(" (")[0], canton))
         self.communes = {k: next(iter(v)) for k, v in seen.items() if len(v) == 1}  # "Buchs" is several: never used
         self.cantons = {}

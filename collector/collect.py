@@ -653,7 +653,8 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     rules = Rules(load_json(COLLECTOR / "keywords.json", None))
     corrections = load_json(COLLECTOR / "corrections.json", {})
     communes = load_json(COLLECTOR / "communes.json", {})
-    entities = load_json(COLLECTOR / "entities.json", {}).get("entities")
+    names = load_json(COLLECTOR / "entities.json", {})
+    entities, seats = names.get("entities"), names.get("seats")
     known = {s["id"]: s for s in sources["feeds"]}
 
     # 1. Read the sources.
@@ -709,7 +710,7 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
             item["ai_target"] = ""
     if not offline:
         ask_again(items, teasers, known, rules, now, fetcher, ai_status, (previous_meta.get("ai") or {}).get("gateway"))
-    events.known_seats(items, entities)
+    events.known_seats(items, seats, entities)
     extra_places = ai_places(items, places_cfg, patterns, communes)
 
     # 6. Stories: a Swiss incident is one organisation attacked, within FOLLOW_UP_DAYS (collector/events.py, the

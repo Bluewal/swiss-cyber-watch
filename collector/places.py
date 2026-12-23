@@ -37,7 +37,7 @@ def commune_index(communes: dict) -> dict[str, tuple[str, float, float]]:
     rows = communes.get("communes", []) if isinstance(communes, dict) else []
     seen: dict[str, list] = {}
     for name, _canton, lon, lat in rows:
-        keys = {fold(name)}
+        keys = {fold(name), f"{fold(name)} ({_canton.lower()})"}
         if "(" in name:
             keys.add(fold(name.split("(")[0]).strip())
         for key in keys:

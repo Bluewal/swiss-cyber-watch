@@ -1,10 +1,14 @@
 """The event grouping (collector/events.py): python3 -m unittest tests.test_events"""
+import json
 import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "collector"))
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "collector"))
 import events as ev  # noqa: E402
+from common import fold  # noqa: E402
+from places import commune_index  # noqa: E402
 
 
 def item(i, title, when, source="x", swiss=True):
@@ -75,21 +79,30 @@ class HeadlineName(unittest.TestCase):
 
 class KnownSeats(unittest.TestCase):
     def test_seat_by_hand_fills_a_gap_only(self):
-        entities = {"tcs": {"name": "TCS", "aliases": ["Touring Club Schweiz"], "seat": "Vernier"}, "tl": {"name": "tl"}}
+        entities = {"tcs": {"name": "TCS", "aliases": ["Touring Club Schweiz"]}, "tl": {"name": "tl"}}
         items = [{"category": "incident", "ai_target": "TCS"}, {"category": "incident", "ai_target": "Touring Club Schweiz"},
                  {"category": "incident", "ai_target": "TCS", "ai_place": "Solothurn"}, {"category": "incident", "ai_target": "tl"},
                  {"category": "advisory", "ai_target": "TCS"}]
-        ev.known_seats(items, entities)
+        ev.known_seats(items, {"TCS": "Vernier"}, entities)
         self.assertEqual([i.get("ai_seat") for i in items], ["Vernier", "Vernier", None, None, None])
 
     def test_a_seat_checked_by_hand_wins_over_the_model(self):
         """Visilab, 23.12.2026: the model gave Dietikon on two of its five articles; it is based in Meyrin."""
-        entities = {"v": {"name": "Visilab", "seat": "Meyrin"}}
         def item(**more):
             return {"category": "incident", "ai_target": "Visilab", "ai_place": "", "ai_seat": "Dietikon", **more}
-        items = [item(), item(ai_seat=""), item(ai_place="Sion"), item(corrected=True, ai_seat="Lugano"), item(ai_target="Rolex")]
-        ev.known_seats(items, entities)
-        self.assertEqual([i["ai_seat"] for i in items], ["Meyrin", "Meyrin", "Dietikon", "Lugano", "Dietikon"])
+        items = [item(), item(ai_seat=""), item(ai_place="Sion"), item(corrected=True, ai_seat="Lugano"), item(ai_target="Rolex"),
+                 item(ai_target="Migros Vaud", ai_seat="Ecublens (VD)"), item(ai_target="Migros Vaud", ai_seat="")]
+        ev.known_seats(items, {"Visilab": "Meyrin", "Migros": "Zürich"})
+        self.assertEqual([i["ai_seat"] for i in items],
+                         ["Meyrin", "Meyrin", "Dietikon", "Lugano", "Dietikon", "Ecublens (VD)", "Zürich"])
+
+    def test_every_seat_is_a_known_municipality_and_no_place_word_is_an_organisation(self):
+        """One list of head offices (entities.json); places.json holds places only. "Coop" in it had put Interdiscount in Basel."""
+        load = lambda f: json.loads((ROOT / f).read_text(encoding="utf-8"))
+        seats, index = load("collector/entities.json")["seats"], commune_index(load("collector/communes.json"))
+        self.assertEqual([n for n, seat in seats.items() if fold(seat) not in index], [])
+        words = {fold(w.rstrip("*")) for p in load("site/data/places.json")["places"] for w in p["words"]}
+        self.assertEqual([n for n in seats if fold(n) in words], [])
 
 
 class Grouping(unittest.TestCase):

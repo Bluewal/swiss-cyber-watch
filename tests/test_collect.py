@@ -419,7 +419,7 @@ class PipelineTests(unittest.TestCase):
         def it(i, title, cat):
             return {"id": f"s{i}", "title": title, "link": f"https://e.ch/s{i}", "source": "t", "source_name": "S", "kind": "press",
                     "lang": "de", "published": collect.iso(NOW - dt.timedelta(days=1)), "category": cat, "swiss": True, "cluster": f"s{i}"}
-        items = [it(1, "Cyberangriff auf Bedag", "incident"), it(2, "Neue Version von Software XY", "other"),
+        items = [it(1, "Berner Informatikfirma gehackt", "incident"), it(2, "Neue Version von Software XY", "other"),
                  it(3, "Zürcher Firmen investieren in Cybersicherheit", "other")]
         s = collect.build_summary(items, {"ransomware": {"last30": 7}}, cfg, NOW)
         names = {p["name"]: p for p in s["map"]["places"]}
@@ -650,9 +650,8 @@ class PipelineTests(unittest.TestCase):
         cfg = json.loads((collect.ROOT / "site" / "data" / "places.json").read_text(encoding="utf-8"))
         patterns = collect.place_patterns(cfg)
         cases = {
-            "Cyberkriminelle dringen in die Buchungsplattform der Rhätischen Bahn ein": ["Chur"],
-            "Die Rhätische Bahn meldet einen Cyberangriff": ["Chur"],
-            "Swica à son tour victime d'une cyberattaque": ["Winterthur"],
+            "Une filiale de la Coop visée par une cyberattaque": [],  # places only: head offices are in entities.json
+            "Cyberangriff in Winterthur": ["Winterthur"],
             "Berner Gemeinde von Hackern angegriffen": ["Bern"],
             "Im Zuge der Ermittlungen wurden Server beschlagnahmt": [],  # not Zug
             "Bernina Express: phishing wave": [],  # exact words unless a * says otherwise (not Bern)
