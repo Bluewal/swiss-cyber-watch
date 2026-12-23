@@ -1,5 +1,78 @@
 [
  {
+  "id": "58883012f18e997a",
+  "title": "Gli hacker colpiscono pure Interdiscount",
+  "link": "https://www.tio.ch/svizzera/cronaca/1970281/dati-clienti-interdiscount-indirizzi-incidente",
+  "source": "tio-ticino",
+  "source_name": "tio.ch",
+  "kind": "press",
+  "lang": "it",
+  "published": "2026-12-23T17:37:43Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Jegenstorf",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Interdiscount",
+  "ai_same": "",
+  "first_seen": "2026-12-23T17:47:53Z",
+  "cluster": "984f6f59eb242a7a",
+  "places": [
+   "Burgdorf"
+  ],
+  "place_seat": true
+ },
+ {
+  "id": "984f6f59eb242a7a",
+  "title": "Une filiale de la Coop visée par une cyberattaque",
+  "link": "https://www.watson.ch/fr/suisse/technologie/776587488-interdiscount-a-ete-vise-par-une-cyberattaque",
+  "source": "watson-fr",
+  "source_name": "watson Romandie",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-23T17:35:21Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Jegenstorf",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Interdiscount",
+  "ai_same": "",
+  "first_seen": "2026-12-23T17:47:53Z",
+  "cluster": "984f6f59eb242a7a",
+  "places": [
+   "Basel"
+  ]
+ },
+ {
+  "id": "0dc58cf78ec320e7",
+  "title": "Avant les Fêtes, redoutant le pire, la Suisse se place en alerte maximale face aux cyberattaques",
+  "link": "https://www.letemps.ch/cyber/cybersecurite/avant-les-fetes-redoutant-le-pire-la-suisse-se-place-en-alerte-maximale-face-aux-cyberattaques",
+  "source": "letemps-cyber",
+  "source_name": "Le Temps (Cyber)",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-23T17:28:11Z",
+  "category": "policy",
+  "swiss": true,
+  "ai_category": "policy",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-23T17:47:53Z",
+  "places": [],
+  "cluster": "e168fd5f0693fd9e"
+ },
+ {
   "id": "489b88587f77020e",
   "title": "Auswirkung Hackerangriff – Umsatzeinbussen: Keine Fischereipatente wegen Hackerangriff",
   "link": "https://www.srf.ch/news/schweiz/auswirkung-hackerangriff-umsatzeinbussen-keine-fischereipatente-wegen-hackerangriff",
@@ -321,7 +394,7 @@
   "ai_place": "",
   "first_seen": "2026-12-23T13:17:51Z",
   "places": [],
-  "cluster": "e168fd5f0693fd9e"
+  "cluster": "b90d4cbf2a31d4ad"
  },
  {
   "id": "52c0748502d2d0a4",
@@ -702,7 +775,7 @@
   "ai_place": "",
   "first_seen": "2026-12-22T17:17:53Z",
   "places": [],
-  "cluster": "e168fd5f0693fd9e"
+  "cluster": "2af18e39b34568b9"
  },
  {
   "id": "1a8830a57f72e557",
@@ -1379,7 +1452,7 @@
   "ai_place": "",
   "first_seen": "2026-12-21T16:17:52Z",
   "places": [],
-  "cluster": "e168fd5f0693fd9e"
+  "cluster": "1e08208d159e78a3"
  },
  {
   "id": "087cb2720537d3c7",
@@ -2516,7 +2589,7 @@
   "ai_place": "",
   "first_seen": "2026-12-18T18:47:51Z",
   "places": [],
-  "cluster": "e168fd5f0693fd9e"
+  "cluster": "8c2854c847806bd8"
  },
  {
   "id": "b48e3ba219ee9b73",

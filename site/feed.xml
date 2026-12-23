@@ -5,8 +5,26 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-23T16:17:11Z</updated>
+  <updated>2026-12-23T17:37:43Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:984f6f59eb242a7a</id>
+    <title>Une filiale de la Coop visée par une cyberattaque</title>
+    <link rel="alternate" href="https://www.watson.ch/fr/suisse/technologie/776587488-interdiscount-a-ete-vise-par-une-cyberattaque"/>
+    <published>2026-12-23T17:35:21Z</published>
+    <updated>2026-12-23T17:37:43Z</updated>
+    <category term="incident"/>
+    <summary>Incident · tio.ch, watson Romandie · 2 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:e168fd5f0693fd9e</id>
+    <title>Avant les Fêtes, redoutant le pire, la Suisse se place en alerte maximale face aux cyberattaques</title>
+    <link rel="alternate" href="https://www.letemps.ch/cyber/cybersecurite/avant-les-fetes-redoutant-le-pire-la-suisse-se-place-en-alerte-maximale-face-aux-cyberattaques"/>
+    <published>2026-12-23T14:02:12Z</published>
+    <updated>2026-12-23T17:28:11Z</updated>
+    <category term="policy"/>
+    <summary>Policy · Le Temps (Cyber), watson Romandie, Blick Romandie, LFM · 4 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:634bae013d6902b9</id>
     <title>Auswirkung Hackerangriff – Umsatzeinbussen: Keine Fischereipatente wegen Hackerangriff</title>
@@ -15,15 +33,6 @@
     <updated>2026-12-23T16:17:11Z</updated>
     <category term="incident"/>
     <summary>Incident · SRF News, Inside IT, 20 Minuten · 3 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:e168fd5f0693fd9e</id>
-    <title>Genève prend des mesures contre la cybercriminalité</title>
-    <link rel="alternate" href="https://www.watson.ch/fr/suisse/technologie/951772263-geneve-prend-des-mesures-contre-la-cybercriminalite"/>
-    <published>2026-12-18T18:42:23Z</published>
-    <updated>2026-12-23T15:45:26Z</updated>
-    <category term="policy"/>
-    <summary>Policy · watson Romandie, Blick Romandie, LFM, 20 minutes · 5 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:542977280b9800c6</id>
@@ -60,6 +69,15 @@
     <updated>2026-12-23T14:10:04Z</updated>
     <category term="incident"/>
     <summary>Incident · Blick Romandie, Le Temps (Cyber), tio.ch, 20 minutes, watson Romandie, LFM, watson · 7 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:b90d4cbf2a31d4ad</id>
+    <title>Face aux cyberattaques, réserves de liquide recommandées</title>
+    <link rel="alternate" href="https://www.watson.ch/fr/suisse/argent/954205344-face-aux-cyberattaques-reserves-de-liquide-recommandees"/>
+    <published>2026-12-23T12:58:36Z</published>
+    <updated>2026-12-23T12:58:36Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · watson Romandie</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:a555e07238049873</id>
@@ -260,6 +278,15 @@
     <summary>Incident · Blick Romandie</summary>
   </entry>
   <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:8c2854c847806bd8</id>
+    <title>Face aux cyberattaques, le Canton veut protéger ses entreprises</title>
+    <link rel="alternate" href="https://www.20min.ch/fr/story/vaud-face-aux-cyberattaques-le-canton-veut-proteger-ses-entreprises-103687625"/>
+    <published>2026-12-18T18:42:23Z</published>
+    <updated>2026-12-18T18:42:23Z</updated>
+    <category term="policy"/>
+    <summary>Policy · 20 minutes</summary>
+  </entry>
+  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:6f4fce817f17fab4</id>
     <title>Cyberattaque au tl: des données clients ont été volées</title>
     <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/romandie/vaud/lausanne/cyberattaque-au-tl-des-donnees-clients-ont-ete-volees/"/>
@@ -429,32 +456,5 @@
     <updated>2026-12-17T12:29:23Z</updated>
     <category term="incident"/>
     <summary>Incident · Swiss IT Magazine, Swisscybersecurity.net, Netzwoche, Inside IT, RTS, SRF News, Le Nouvelliste, LFM, 20 Minuten · 9 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:00e67c4e5efc4c12</id>
-    <title>Gare à vous: une vague de piratage frappe des milliers d'hôtels</title>
-    <link rel="alternate" href="https://www.20min.ch/fr/story/tentatives-d-escroquerie-gare-a-vous-une-vague-de-piratage-frappe-des-milliers-d-hotels-103686687"/>
-    <published>2026-12-16T18:51:59Z</published>
-    <updated>2026-12-17T06:56:42Z</updated>
-    <category term="incident"/>
-    <summary>Incident · 20 minutes, 20 Minuten · 2 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:6df2a728c52fac57</id>
-    <title>Hacker-Angriffe – Cyber-Chef des Bundes warnt vor automatisierten KI-Attacken</title>
-    <link rel="alternate" href="https://www.srf.ch/news/wirtschaft/hacker-angriffe-cyber-chef-des-bundes-warnt-vor-automatisierten-ki-attacken"/>
-    <published>2026-12-16T20:25:22Z</published>
-    <updated>2026-12-16T20:25:22Z</updated>
-    <category term="advisory"/>
-    <summary>Advisory · SRF News</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:4c5e0cc74411dcf0</id>
-    <title>«Ne perdez pas une seconde»: face aux cybercriminels, les entreprises suisses doivent agir de toute urgence</title>
-    <link rel="alternate" href="https://www.letemps.ch/cyber/intelligence-artificielle/ne-perdez-pas-une-seconde-face-aux-cybercriminels-les-entreprises-suisses-doivent-agir-de-toute-urgence"/>
-    <published>2026-12-16T17:30:51Z</published>
-    <updated>2026-12-16T17:30:51Z</updated>
-    <category term="advisory"/>
-    <summary>Advisory · Le Temps (Cyber)</summary>
   </entry>
 </feed>
