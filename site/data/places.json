@@ -403,9 +403,17 @@
     "oberwallis",
     "haut-valais",
     "visp",
-    "zermatt",
     "oberwalliser",
     "haut-valaisan*"
+   ]
+  },
+  {
+   "name": "Zermatt",
+   "lon": 7.75,
+   "lat": 46.02,
+   "words": [
+    "zermatt",
+    "zermatter"
    ]
   },
   {
@@ -635,9 +643,16 @@
    "lat": 46.1,
    "words": [
     "martigny",
-    "monthey",
     "chablais",
     "groupe mutuel"
+   ]
+  },
+  {
+   "name": "Monthey",
+   "lon": 6.95,
+   "lat": 46.25,
+   "words": [
+    "monthey"
    ]
   },
   {
