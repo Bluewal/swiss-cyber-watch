@@ -146,18 +146,25 @@ class Registry:
                 if any(k <= words and not k <= self.ambiguous for k in self._keys(key))}
 
 
-def known_seats(items: list[dict], entities: dict | None, ambiguous: frozenset = frozenset()) -> None:
-    """The head office written by hand in entities.json ("seat"), for an incident on that organisation whose articles name
+def known_seats(items: list[dict], seats: dict | None, entities: dict | None = None) -> None:
+    """The head office checked by hand (entities.json, "seats"), for an incident on that organisation whose articles name
     no place: the AI model is not always sure (TCS, 21.12.2026: no answer) nor right (Visilab, 23.12.2026: Dietikon for
-    Meyrin), so what was checked by hand wins over its answer. A correction of the article itself wins over both."""
-    known = {k: v for k, v in (entities or {}).items() if isinstance(v, dict) and v.get("seat")}
-    registry = Registry(known, ambiguous)
+    Meyrin), so what was checked by hand wins over its answer. A longer name ("Migros Vaud") may be another organisation:
+    it only fills a missing answer. A correction of the article itself wins over both."""
+    by_key = {org_key(name): seat for name, seat in (seats or {}).items()}
+    for entity in (entities or {}).values():  # one name listed is enough for an organisation known under several
+        keys = [org_key(n) for n in (entity["name"], *entity.get("aliases", []))]
+        seat = next((by_key[k] for k in keys if k in by_key), None)
+        by_key.update((k, seat) for k in keys if seat)
     for item in items:
-        if item["category"] == "incident" and item.get("ai_target") and not item.get("ai_place") and not (
+        if item["category"] != "incident" or not item.get("ai_target") or item.get("ai_place") or (
                 item.get("corrected") and item.get("ai_seat")):
-            key = registry.resolve(item["ai_target"])
-            if key:
-                item["ai_seat"] = known[key]["seat"]
+            continue
+        name = org_key(item["ai_target"])
+        near = {seat for k, seat in by_key.items() if len("".join(k)) >= 4 and same_org(name, k)}
+        seat = by_key.get(name) or (near.pop() if len(near) == 1 and not item.get("ai_seat") else None)
+        if seat:
+            item["ai_seat"] = seat
 
 
 def title_lead(title: str) -> str:

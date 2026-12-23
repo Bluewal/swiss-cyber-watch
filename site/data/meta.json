@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T17:47:53Z",
+ "generated": "2026-12-23T18:17:55Z",
  "sources": [
   {
    "id": "admin-ch",
@@ -12,7 +12,7 @@
    "entries": 499,
    "kept": 13,
    "error": null,
-   "checked": "2026-12-23T17:47:53Z"
+   "checked": "2026-12-23T18:17:55Z"
   },
   {
    "id": "ofcs",
@@ -25,7 +25,7 @@
    "entries": 12,
    "kept": 6,
    "error": null,
-   "checked": "2026-12-23T16:17:54Z"
+   "checked": "2026-12-23T18:17:55Z"
   },
   {
    "id": "20min-fr",
@@ -38,8 +38,8 @@
    "entries": 120,
    "kept": 2,
    "error": null,
-   "newest": "2026-12-23T17:28:59Z",
-   "checked": "2026-12-23T17:47:53Z"
+   "newest": "2026-12-23T17:50:45Z",
+   "checked": "2026-12-23T18:17:55Z"
   },
   {
    "id": "blick-fr",
@@ -52,8 +52,8 @@
    "entries": 47,
    "kept": 2,
    "error": null,
-   "newest": "2026-12-23T17:26:23Z",
-   "checked": "2026-12-23T17:47:53Z"
+   "newest": "2026-12-23T17:58:36Z",
+   "checked": "2026-12-23T18:17:55Z"
   },
   {
    "id": "ictjournal-articles",
@@ -66,7 +66,7 @@
    "entries": 20,
    "kept": 2,
    "error": null,
-   "checked": "2026-12-23T16:17:54Z"
+   "checked": "2026-12-23T18:17:55Z"
   },
   {
    "id": "ictjournal",
@@ -79,7 +79,7 @@
    "entries": 20,
    "kept": 5,
    "error": null,
-   "checked": "2026-12-23T16:17:54Z"
+   "checked": "2026-12-23T18:17:55Z"
   },
   {
    "id": "lenouvelliste",
@@ -89,11 +89,11 @@
    "verified": true,
    "ok": true,
    "url": "https://api.lenouvelliste.ch/public-api/rss/all/?site=1&partner=false",
-   "entries": 50,
+   "entries": 51,
    "kept": 4,
    "error": null,
-   "newest": "2026-12-23T17:35:28Z",
-   "checked": "2026-12-23T17:47:53Z"
+   "newest": "2026-12-23T18:00:06Z",
+   "checked": "2026-12-23T18:17:55Z"
   },
   {
    "id": "letemps-cyber",
@@ -106,7 +106,7 @@
    "entries": 21,
    "kept": 6,
    "error": null,
-   "checked": "2026-12-23T17:47:53Z"
+   "checked": "2026-12-23T18:17:55Z"
   },
   {
    "id": "lfm",
@@ -120,7 +120,7 @@
    "kept": 6,
    "error": null,
    "newest": "2026-12-23T17:34:57Z",
-   "checked": "2026-12-23T17:47:53Z"
+   "checked": "2026-12-23T18:17:55Z"
   },
   {
    "id": "rts-tech",
@@ -133,7 +133,7 @@
    "entries": 75,
    "kept": 9,
    "error": null,
-   "checked": "2026-12-23T17:47:53Z"
+   "checked": "2026-12-23T18:17:55Z"
   },
   {
    "id": "watson-fr",
@@ -146,8 +146,8 @@
    "entries": 113,
    "kept": 7,
    "error": null,
-   "newest": "2026-12-23T17:35:21Z",
-   "checked": "2026-12-23T17:47:53Z"
+   "newest": "2026-12-23T17:49:01Z",
+   "checked": "2026-12-23T18:17:55Z"
   },
   {
    "id": "20min-de",
@@ -160,8 +160,8 @@
    "entries": 280,
    "kept": 18,
    "error": null,
-   "newest": "2026-12-23T17:46:44Z",
-   "checked": "2026-12-23T17:47:53Z"
+   "newest": "2026-12-23T17:55:11Z",
+   "checked": "2026-12-23T18:17:55Z"
   },
   {
    "id": "watson-de",
@@ -175,7 +175,7 @@
    "kept": 1,
    "error": null,
    "newest": "2026-12-23T17:45:00Z",
-   "checked": "2026-12-23T17:47:53Z"
+   "checked": "2026-12-23T18:17:55Z"
   },
   {
    "id": "blick-de",
@@ -188,8 +188,8 @@
    "entries": 37,
    "kept": 0,
    "error": null,
-   "newest": "2026-12-23T17:38:34Z",
-   "checked": "2026-12-23T17:47:53Z"
+   "newest": "2026-12-23T17:56:59Z",
+   "checked": "2026-12-23T18:17:55Z"
   },
   {
    "id": "inside-it",
@@ -202,7 +202,7 @@
    "entries": 20,
    "kept": 3,
    "error": null,
-   "checked": "2026-12-23T17:47:53Z"
+   "checked": "2026-12-23T18:17:55Z"
   },
   {
    "id": "netzwoche",
@@ -215,7 +215,7 @@
    "entries": 20,
    "kept": 5,
    "error": null,
-   "checked": "2026-12-23T16:17:54Z"
+   "checked": "2026-12-23T18:17:55Z"
   },
   {
    "id": "nzz-tech",
@@ -228,7 +228,7 @@
    "entries": 99,
    "kept": 7,
    "error": null,
-   "checked": "2026-12-23T17:47:53Z"
+   "checked": "2026-12-23T18:17:55Z"
   },
   {
    "id": "srf",
@@ -241,8 +241,8 @@
    "entries": 94,
    "kept": 3,
    "error": null,
-   "newest": "2026-12-23T17:11:32Z",
-   "checked": "2026-12-23T17:47:53Z"
+   "newest": "2026-12-23T18:03:16Z",
+   "checked": "2026-12-23T18:17:55Z"
   },
   {
    "id": "itmagazine",
@@ -255,7 +255,7 @@
    "entries": 25,
    "kept": 5,
    "error": null,
-   "checked": "2026-12-23T16:17:54Z"
+   "checked": "2026-12-23T18:17:55Z"
   },
   {
    "id": "swisscybersecurity",
@@ -268,7 +268,7 @@
    "entries": 20,
    "kept": 9,
    "error": null,
-   "checked": "2026-12-23T16:17:54Z"
+   "checked": "2026-12-23T18:17:55Z"
   },
   {
    "id": "tio-ticino",
@@ -282,7 +282,7 @@
    "kept": 3,
    "error": null,
    "newest": "2026-12-23T17:37:43Z",
-   "checked": "2026-12-23T17:47:53Z"
+   "checked": "2026-12-23T18:17:55Z"
   },
   {
    "id": "swissinfo",
@@ -295,8 +295,8 @@
    "entries": 29,
    "kept": 2,
    "error": null,
-   "newest": "2026-12-23T16:46:52Z",
-   "checked": "2026-12-23T17:47:53Z"
+   "newest": "2026-12-23T15:56:40Z",
+   "checked": "2026-12-23T18:17:55Z"
   },
   {
    "id": "thelocal",
@@ -309,7 +309,7 @@
    "entries": 20,
    "kept": 1,
    "error": null,
-   "checked": "2026-12-23T16:17:54Z"
+   "checked": "2026-12-23T18:17:55Z"
   },
   {
    "id": "ransomware-live",
@@ -321,7 +321,7 @@
    "entries": 147,
    "kept": 0,
    "error": null,
-   "checked": "2026-12-23T16:17:54Z"
+   "checked": "2026-12-23T18:17:55Z"
   },
   {
    "id": "cloudflare-radar",
@@ -333,7 +333,7 @@
    "entries": 2,
    "kept": 0,
    "error": null,
-   "checked": "2026-12-23T16:17:54Z"
+   "checked": "2026-12-23T18:17:55Z"
   },
   {
    "id": "ofcs-reports",
@@ -352,12 +352,12 @@
   "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
   "ok": true,
   "error": null,
-  "labelled": 3,
+  "labelled": 0,
   "fallback": false,
   "triage": {
    "waiting": 0,
-   "read": 15,
-   "picked": 1,
+   "read": 19,
+   "picked": 0,
    "kept": 0,
    "error": null
   },
@@ -371,7 +371,7 @@
   "gateway": {
    "ok": true,
    "error": null,
-   "checked": "2026-12-23T17:47:53Z"
+   "checked": "2026-12-23T18:17:55Z"
   }
  }
 }

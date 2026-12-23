@@ -40,11 +40,13 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "collector"))
+from outputs import lead_item, outlet  # noqa: E402
+
 LOCAL_DATA = ROOT / "site" / "data" / "items.json"
 LIVE_DATA = "https://swisscyberwat.ch/data/items.json"  # the latest run (KV), fresher than the repository copy
 ZURICH = ZoneInfo("Europe/Zurich")
 LIMIT = 280
-LANG_RANK = {"fr": 0, "en": 1, "de": 2, "it": 3}
 POST_URL = "https://api.x.com/2/tweets"
 TOKEN_URL = "https://api.x.com/2/oauth2/token"
 AUTHORIZE_URL = "https://x.com/i/oauth2/authorize"
@@ -80,12 +82,6 @@ def period_label(days: list[dt.date]) -> str:
     return f"{one(a, a.month != b.month)} – {one(b, True)}"
 
 
-def lead_item(group: list[dict]) -> dict:
-    """Same rule as lead_item() in collector/outputs.py and clusters() in site/js/core.js."""
-    return min(group, key=lambda i: (i["category"] != "incident", bool(i.get("recap")), LANG_RANK.get(i["lang"], 3),
-                                     -dt.datetime.fromisoformat(i["published"].replace("Z", "+00:00")).timestamp()))
-
-
 def digest_data(items: list[dict], days: list[dt.date]) -> dict:
     period = set(days)
     stories: dict[str, list[dict]] = {}
@@ -102,16 +98,16 @@ def digest_data(items: list[dict], days: list[dt.date]) -> dict:
         if not recent:
             continue
         start = min(i["published"] for i in group)
-        org = next((i.get("ai_target") for i in [lead, *group] if i.get("ai_target")), "")
-        place = next((p for i in group for p in (i.get("places") or [])), "")
+        org = next((i.get("org") or i.get("ai_target") for i in [lead, *group] if i.get("org") or i.get("ai_target")), "")
+        place = next((i["town"] for i in group if i.get("town")), "") or next((p for i in group for p in (i.get("places") or [])), "")
         story = {"org": org, "place": place, "title": lead["title"], "link": lead["link"], "total": len(group),
-                 "added": len(recent), "sources": list(dict.fromkeys(i["source_name"] for i in group)), "start": start}
+                 "added": len(recent), "sources": list(dict.fromkeys(outlet(i) for i in group)), "start": start}
         (fresh if day_of(start) in period else developing).append(story)
     # Most covered first: the number of outlets says how big a story is.
     fresh.sort(key=lambda s: (-len(s["sources"]), -s["total"], s["start"]))
     developing.sort(key=lambda s: (-s["added"], -len(s["sources"]), -s["total"]))
     return {"days": days, "fresh": fresh, "developing": developing, "articles": len(recent_all),
-            "outlets": len({i["source_name"] for i in recent_all})}
+            "outlets": len({outlet(i) for i in recent_all})}
 
 
 def story_name(s: dict, limit: int = 34) -> str:

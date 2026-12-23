@@ -118,5 +118,23 @@ class Places(unittest.TestCase):
         self.assertIsNone(g.find("Paris"))
 
 
+class OneAnswer(unittest.TestCase):
+    def test_the_map_the_list_and_the_register_agree(self):
+        """Interdiscount, 23.12.2026: "une filiale de la Coop" put it in Basel too. One incident, one name, one point."""
+        communes = {"communes": [["Jegenstorf", "BE", 7.51, 47.05], ["Basel", "BS", 7.59, 47.56], ["Burgdorf", "BE", 7.62, 47.06]],
+                    "cantons": []}
+        places = {"places": [{"name": "Basel", "lon": 7.59, "lat": 47.56, "words": ["basel", "coop"]},
+                             {"name": "Burgdorf", "lon": 7.62, "lat": 47.06, "words": ["burgdorf"]}]}
+        items = [item("a", "Interdiscount", "2026-12-22", "a", ai_seat="Jegenstorf", places=["Basel"]),
+                 item("b", "Interdiscount AG", "2026-12-23", "a", ai_seat="Jegenstorf", places=["Burgdorf"], place_seat=True)]
+        registry = events.Registry()
+        for _ in range(2):  # the same at every run
+            self.assertEqual(rg.settle_stories(items, registry, places, communes), [])
+            self.assertEqual([(i["org"], i["town"], i["places"], i["place_seat"]) for i in items],
+                             [("Interdiscount", "Jegenstorf", ["Burgdorf"], True)] * 2)
+        entry = rg.update_register([], items, registry, places, communes)[0]
+        self.assertEqual((entry["org"], entry["place"], entry["head_office"]), ("Interdiscount", "Jegenstorf", True))
+
+
 if __name__ == "__main__":
     unittest.main()

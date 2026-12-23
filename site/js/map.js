@@ -21,15 +21,15 @@ function addExtraPlaces() {
     .filter((p) => p && !known.has(p.name)).map((p) => [p.name, p.lon, p.lat]));
 }
 
-// The places a story is in: those its articles name. The collector matches them (one matcher, in
-// collector/places.py) and stores them on each item; the page never matches titles itself.
+// The places a story is in: for an incident, the register's one place, written on each of its articles by the collector
+// (register.settle_stories); the page never matches titles itself.
 const storyPlaces = (c) => new Set(c.items.flatMap((i) => i.places || []));
 
 // The map: incident stories only, by place, with the organisations hit there (newest first).
 function incidentPlaces(period) {
   const inc = incidentSet(), counts = new Map(), F = figures();
   for (const c of clusters(period.filter((i) => inc.has(i.cluster)))) {
-    const org = [c.latest, ...c.items].map((i) => i.ai_target).find(Boolean);  // as in the incident log
+    const org = storyOrg(c);  // as in the incident log
     for (const name of storyPlaces(c)) {
       const row = counts.get(name) || { stories: 0, incidents: 0, last: null, orgs: [], started: 0 };
       row.stories++; row.incidents++;
@@ -109,7 +109,7 @@ function placeFromHash() {
 const TARGET_MS = 3200;
 const idSlug = (text) => String(text || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
   .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40).replace(/-+$/, "");
-const storyOrg = (c) => [c.latest, ...c.items].map((i) => i.ai_target).find(Boolean);
+const storyOrg = (c) => [c.latest, ...c.items].map((i) => i.org || i.ai_target).find(Boolean);
 
 function incidentHash(c) {
   const org = idSlug(storyOrg(c));
@@ -448,7 +448,7 @@ function mapCard(box) {
         el("span", { class: "crit", text: `${row.incidents} incident${row.incidents === 1 ? "" : "s"}` })),
       row.orgs.length ? el("div", { class: "mc-orgs", text: row.orgs.slice(0, 4).join(" · ") + (row.orgs.length > 4 ? ` · +${row.orgs.length - 4}` : "") }) : null,
       el("div", { class: "mc-title", text: lead.title }),
-      el("div", { class: "mc-meta", text: `${lead.source_name} · ${ago(row.last.newest.published)}`
+      el("div", { class: "mc-meta", text: `${outlet(lead)} · ${ago(row.last.newest.published)}`
         + (row.lastBegun && dayKey(row.lastBegun) !== dayKey(row.newest) ? ` · first reported ${new Date(row.lastBegun).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}` : "") }),
       el("div", { class: "mc-hint", text: touch ? "tap again to see its stories" : "click to see its stories" }));
     node.dataset.for = name;

@@ -53,7 +53,7 @@ from outputs import (  # noqa: F401  re-exported: collect.X keeps working for th
 )
 
 from mandatory import SOURCE_ID as MANDATORY_ID, collect_mandatory
-from register import RegisterError, check_register, load_register, update_register, write_register
+from register import RegisterError, check_register, load_register, settle_stories, update_register, write_register
 
 # Collection schedule: the clock (tools/cron-worker) starts a run every SLOT_MIN minutes. A source is read
 # on every run unless sources.json gives it a longer "every" (a multiple of SLOT_MIN): outlets that refuse
@@ -653,7 +653,8 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     rules = Rules(load_json(COLLECTOR / "keywords.json", None))
     corrections = load_json(COLLECTOR / "corrections.json", {})
     communes = load_json(COLLECTOR / "communes.json", {})
-    entities = load_json(COLLECTOR / "entities.json", {}).get("entities")
+    names = load_json(COLLECTOR / "entities.json", {})
+    entities, seats = names.get("entities"), names.get("seats")
     known = {s["id"]: s for s in sources["feeds"]}
 
     # 1. Read the sources.
@@ -709,16 +710,22 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
             item["ai_target"] = ""
     if not offline:
         ask_again(items, teasers, known, rules, now, fetcher, ai_status, (previous_meta.get("ai") or {}).get("gateway"))
-    events.known_seats(items, entities)
+    events.known_seats(items, seats, entities)
     extra_places = ai_places(items, places_cfg, patterns, communes)
-    places_cfg = {**places_cfg, "places": places_cfg.get("places", []) + extra_places}
 
     # 6. Stories: a Swiss incident is one organisation attacked, within FOLLOW_UP_DAYS (collector/events.py, the
     # registry of organisations and the aliases confirmed by hand in entities.json); other articles by their headlines.
-    registry = events.group(items, place_words(places_cfg), entities)
+    registry = events.group(items, place_words({"places": places_cfg.get("places", []) + extra_places}), entities)
     for link in registry.pending:
         print(f"[info] same organisation? {link['name']!r} / {link['same_as']!r} (AI answer not applied: "
               "confirm in collector/entities.json)", file=sys.stderr)
+
+    # One organisation and one place per incident, the same on the map, in the list and in the register.
+    extra_places += [p for p in settle_stories(items, registry, places_cfg, communes)
+                     if p["name"] not in {e["name"] for e in extra_places}]
+    used = {n for i in items for n in i["places"]}
+    extra_places = sorted((p for p in extra_places if p["name"] in used), key=lambda p: p["name"])
+    places_cfg = {**places_cfg, "places": places_cfg.get("places", []) + extra_places}
 
     # 7. Figures, files and checks.
     stats = full_stats(items, ransomware, places_cfg, extra_places, data_dir, now)

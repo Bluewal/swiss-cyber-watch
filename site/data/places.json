@@ -1,5 +1,5 @@
 {
- "_comment": "Shared by the dashboard map and the collector's summary for lucienpannatier.ch. Words are lower case without accents and match whole words; a word ending in * also matches longer forms (rhatisch* bahn: Rhätische or Rhätischen Bahn). An organisation counts at its head office. The collector does all the matching and stores the places on each item. Head offices are taken from Wikidata (P159, or P131 where no head office is given) and counted at the nearest place within 15 km.",
+ "_comment": "Shared by the dashboard map and the collector's summary for lucienpannatier.ch. Words are lower case without accents and match whole words; a word ending in * also matches longer forms (genevois*: genevois, genevoise). Places only, never organisations: their head offices are in collector/entities.json. The collector does all the matching and stores the places on each item.",
  "outline": [
   [
    5.96,
@@ -233,25 +233,6 @@
     "ginevra",
     "geneva",
     "genevois*",
-    "infomaniak",
-    "hopitaux universitaires de geneve",
-    "bcge",
-    "banque cantonale de geneve",
-    "pictet",
-    "lombard odier",
-    "services industriels de geneve",
-    "transports publics genevois",
-    "skyguide",
-    "rolex",
-    "richemont",
-    "givaudan",
-    "unige",
-    "cicr",
-    "icrc",
-    "ikrk",
-    "wef",
-    "world economic forum",
-    "cern",
     "genfer",
     "ginevrin*",
     "genevan*"
@@ -267,19 +248,6 @@
     "vaud",
     "waadt",
     "vaudois*",
-    "alpiq",
-    "chuv",
-    "assura",
-    "vaudoise assurances",
-    "bcv",
-    "banque cantonale vaudoise",
-    "elca",
-    "salt mobile",
-    "romande energie",
-    "logitech",
-    "epfl",
-    "unil",
-    "terre des hommes",
     "losanna",
     "losannese",
     "waadtlander",
@@ -320,33 +288,6 @@
     "berne",
     "bernois*",
     "berner",
-    "bedag",
-    "mobiliar",
-    "mobiliere",
-    "cff",
-    "sbb",
-    "publica",
-    "die post",
-    "la poste suisse",
-    "swiss post",
-    "swisscom",
-    "ruag",
-    "bkw",
-    "swissmedic",
-    "visana",
-    "inselspital",
-    "insel gruppe",
-    "kpt",
-    "atupri",
-    "postfinance",
-    "bekb",
-    "berner kantonalbank",
-    "srg ssr",
-    "srg",
-    "bls",
-    "postauto",
-    "carpostal",
-    "fenaco",
     "berna",
     "bernese",
     "bernesi"
@@ -359,7 +300,6 @@
    "words": [
     "biel",
     "bienne",
-    "swatch",
     "bieler",
     "biennois*"
    ]
@@ -371,8 +311,7 @@
    "words": [
     "jura",
     "delemont",
-    "jurassien*",
-    "hes-so"
+    "jurassien*"
    ]
   },
   {
@@ -386,9 +325,6 @@
     "wallis",
     "valaisan*",
     "walliser",
-    "bcvs",
-    "banque cantonale du valais",
-    "walliser kantonalbank",
     "vallese",
     "vallesan*",
     "sedunois*"
@@ -426,20 +362,7 @@
     "bâle",
     "basler",
     "baselland",
-    "novartis",
     "roche",
-    "coop",
-    "manor",
-    "universitatsspital basel",
-    "sympany",
-    "baloise",
-    "iwb",
-    "lonza",
-    "sandoz",
-    "syngenta",
-    "straumann",
-    "swiss international air lines",
-    "basilea",
     "basilese",
     "balois*",
     "basiles*"
@@ -454,8 +377,6 @@
     "aargau",
     "argovie",
     "aargauer",
-    "ch media",
-    "swissgrid",
     "argovia",
     "argovien*"
    ]
@@ -468,16 +389,6 @@
     "luzern",
     "lucerne",
     "luzerner",
-    "css",
-    "suva",
-    "lukb",
-    "luzerner kantonalbank",
-    "ckw",
-    "emmi",
-    "schindler",
-    "pilatus aircraft",
-    "pilatus flugzeugwerke",
-    "hslu",
     "lucerna",
     "lucernois*",
     "lucernes*"
@@ -491,10 +402,6 @@
     "zug",
     "zoug",
     "zuger",
-    "sika",
-    "holcim",
-    "glencore",
-    "landis+gyr",
     "zougois*"
    ]
   },
@@ -507,30 +414,6 @@
     "zuercher",
     "zurcher",
     "zurichois*",
-    "ubs",
-    "swiss re",
-    "migros",
-    "helsana",
-    "sanitas",
-    "sunrise",
-    "hirslanden",
-    "swiss life",
-    "zkb",
-    "julius bar",
-    "julius baer",
-    "cembra",
-    "galaxus",
-    "digitec",
-    "nzz",
-    "ewz",
-    "ekz",
-    "swissport",
-    "denner",
-    "lindt",
-    "abb",
-    "implenia",
-    "uzh",
-    "fifa",
     "zurigo",
     "zurighese",
     "zurighes*"
@@ -542,7 +425,6 @@
    "lat": 47.5,
    "words": [
     "winterthur",
-    "swica",
     "winterthurer"
    ]
   },
@@ -568,13 +450,7 @@
     "sankt gallen",
     "saint-gall",
     "appenzell",
-    "abacus",
-    "helvetia",
-    "raiffeisen",
     "wilen",
-    "sgkb",
-    "st. galler kantonalbank",
-    "abraxas",
     "san gallo",
     "st. galler",
     "st.galler",
@@ -592,11 +468,8 @@
     "graubunden",
     "grisons",
     "bundner",
-    "rhatisch* bahn",
-    "rhb",
     "coira",
     "grigioni",
-    "ferrovia retica",
     "grison",
     "grisonne*",
     "grigiones*"
@@ -609,7 +482,6 @@
    "words": [
     "lugano",
     "luganese",
-    "moncucco",
     "luganes*"
    ]
   },
@@ -643,8 +515,7 @@
    "lat": 46.1,
    "words": [
     "martigny",
-    "chablais",
-    "groupe mutuel"
+    "chablais"
    ]
   },
   {
@@ -662,8 +533,7 @@
    "words": [
     "vevey",
     "montreux",
-    "riviera",
-    "nestle"
+    "riviera"
    ]
   },
   {
@@ -673,7 +543,6 @@
    "words": [
     "glarus",
     "glaris",
-    "laderach",
     "glarner",
     "glaronais*"
    ]
@@ -683,10 +552,7 @@
    "lon": 6.239,
    "lat": 46.382,
    "words": [
-    "nyon",
-    "swiss medical network",
-    "swissquote",
-    "uefa"
+    "nyon"
    ]
   },
   {
@@ -694,13 +560,7 @@
    "lon": 8.832,
    "lat": 47.229,
    "words": [
-    "rapperswil",
-    "geberit",
-    "kuhne+nagel",
-    "kuehne+nagel",
-    "kuhne + nagel",
-    "kuehne + nagel",
-    "sonova"
+    "rapperswil"
    ]
   },
   {
@@ -709,8 +569,7 @@
    "lat": 46.759,
    "words": [
     "thun",
-    "thoune",
-    "meyer burger"
+    "thoune"
    ]
   },
   {
@@ -719,8 +578,7 @@
    "lat": 47.057,
    "words": [
     "burgdorf",
-    "berthoud",
-    "ypsomed"
+    "berthoud"
    ]
   },
   {
@@ -730,7 +588,6 @@
    "words": [
     "schwyz",
     "schwytz",
-    "victorinox",
     "schwyzer",
     "schwytzois*"
    ]
@@ -740,8 +597,7 @@
    "lon": 9.084,
    "lat": 47.558,
    "words": [
-    "bussnang",
-    "stadler rail"
+    "bussnang"
    ]
   },
   {
@@ -749,8 +605,7 @@
    "lon": 7.794,
    "lat": 47.554,
    "words": [
-    "rheinfelden",
-    "feldschlosschen"
+    "rheinfelden"
    ]
   },
   {
@@ -758,8 +613,7 @@
    "lon": 7.969,
    "lat": 47.199,
    "words": [
-    "altishofen",
-    "galliker"
+    "altishofen"
    ]
   },
   {
@@ -767,8 +621,7 @@
    "lon": 8.407,
    "lat": 46.821,
    "words": [
-    "engelberg",
-    "titlis*"
+    "engelberg"
    ]
   },
   {
@@ -776,7 +629,6 @@
    "lon": 8.309,
    "lat": 47.476,
    "words": [
-    "axpo",
     "stadt baden",
     "baden ag"
    ]

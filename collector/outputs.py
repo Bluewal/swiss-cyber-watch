@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 import math
+import re
 from collections import defaultdict
 
 from common import KEEP_DAYS, iso, parse_iso
@@ -177,7 +178,7 @@ def period_figures(items: list[dict], patterns, now: dt.datetime, days: int) -> 
     # then the most covered: a watch is read for what is new; the card shows how many outlets.
     incidents = sorted((cid for cid, g in groups.items() if lead_item(g)["category"] == "incident"),
                        key=lambda cid: (-parse_iso(newest(groups[cid])).timestamp(),
-                                        -len({i["source_name"] for i in groups[cid]})))
+                                        -len({outlet(i) for i in groups[cid]})))
     places = {}
     for cid, group in groups.items():
         # A story is in every place one of its articles names.
@@ -311,8 +312,8 @@ def week_summary(items: list[dict], stats: dict, places_cfg: dict, now: dt.datet
         named = [p for i in group for p in i.get("places") or []]
         start = (fig.get("incident_started") or {}).get(cid)
         latest.append({"title": lead["title"], "link": lead["link"], "source_name": lead["source_name"],
-                       "lang": lead["lang"], "org": next((i["ai_target"] for i in [lead, *group] if i.get("ai_target")), ""),
-                       "place": named[0] if named else "", "sources": len({i["source_name"] for i in group}),
+                       "lang": lead["lang"], "org": next((i.get("org") or i["ai_target"] for i in [lead, *group] if i.get("org") or i.get("ai_target")), ""),
+                       "place": lead.get("town") or (named[0] if named else ""), "sources": len({outlet(i) for i in group}),
                        "newest": max(i["published"] for i in group),
                        # First reported on an earlier day than its latest article: shown "since <day>", as on the page.
                        "since": start if start and start[:10] < max(i["published"] for i in group)[:10] else None})
@@ -331,6 +332,12 @@ FEED_COUNT = 50
 SITE = "https://swisscyberwat.ch"
 FEED_ID_BASE = "https://watch.lucienpannatier.ch"  # never change: identifies the feeds to readers
 LANG_RANK = {"fr": 0, "en": 1, "de": 2, "it": 3}  # headline shown for a story: French, then English, then German, then Italian
+
+
+def outlet(item: dict) -> str:
+    """The outlet of an article, not the feed it was read in: "ICTjournal (news)" and "ICTjournal (articles)" are one.
+    Same rule in site/js/core.js and functions/_lib/register.mjs (tests/test_one_rule.py)."""
+    return re.sub(r"\s*\([^)]*\)$", "", item["source_name"])
 
 
 def lead_item(group: list[dict]) -> dict:
@@ -368,7 +375,7 @@ def build_atom(items: list[dict], name: str = "feed.xml") -> str:
     entries = []
     for cluster, group in list(stories.items())[:FEED_COUNT]:
         lead = lead_item(group)
-        sources = list(dict.fromkeys(i["source_name"] for i in group))
+        sources = list(dict.fromkeys(outlet(i) for i in group))
         summary = f"{CATEGORY_LABEL.get(lead['category'], lead['category'])} · {', '.join(sources)}"
         if len(group) > 1:
             summary += f" · {len(group)} articles"

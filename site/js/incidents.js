@@ -60,19 +60,21 @@ function incidentLine(c, started) {
     ? new Date(started).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : null;
   // A place no article names, only where the organisation hit is based (collector: ai_seat), says so.
   const seat = places[0] && !c.items.some((i) => (i.places || []).includes(places[0]) && !i.place_seat);
-  const where = places[0] && (seat ? `${places[0]} (head office)` : places[0]);
+  // The municipality itself, as in the register; the map counts it at its nearest point.
+  const town = (c.items.find((i) => i.town) || {}).town || places[0];
+  const where = town && (seat ? `${town} (head office)` : town);
   const st = storyStatus(c), fresh = st && st.kind === "new";
   // Each piece kept whole: a narrow screen breaks the line between pieces, never inside one ("5 h" / "ago").
   // A known story's new articles are counted here, beside its sources, not before its title.
   const added = st && st.kind === "updated"
     ? el("span", { class: "seg added", title: `${st.added} new article${st.added > 1 ? "s" : ""} since you last saw it`, text: `+${st.added} new` }) : null;
   const rest = [];
-  for (const piece of [where, s > 1 ? `${s} sources` : c.latest.source_name, added, ago(c.newest.published)]) {
+  for (const piece of [where, s > 1 ? `${s} sources` : outlet(c.latest), added, ago(c.newest.published)]) {
     if (!piece) continue;
     if (rest.length) rest.push("\u00a0· ");
     rest.push(typeof piece === "string" ? el("span", { class: "seg", text: piece }) : piece);
   }
-  // The organisation hit, as written in a headline of the story (collector: ai_target), in bold first:
+  // The organisation hit, under the register's name for it, in bold first:
   // who was hit, readable whatever the headline's language.
   const org = storyOrg(c);
   const row = el("details", { class: "inc-row" + (recent ? " recent" : "") + (since ? " update" : "") + (fresh ? " fresh" : ""),
@@ -87,7 +89,7 @@ function incidentLine(c, started) {
   for (const item of ordered) {
     // Opened, the story shows which of its articles are new to the reader.
     ul.append(el("li", st && isNewItem(item) ? { class: "new-art", title: "new to you" } : {}, recapPill(item), link(item.link, item.title), " ",
-      el("span", { class: "info", text: `· ${item.source_name} · ${ago(item.published)}` })));
+      el("span", { class: "info", text: `· ${outlet(item)} · ${ago(item.published)}` })));
   }
   ul.append(el("li", { class: "share-li" }, shareButton(c)));
   row.append(ul);

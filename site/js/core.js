@@ -296,6 +296,9 @@ function inPeriod(items) {
 // Headline shown for a story: French, then English, then German, then Italian; the newest within a language.
 const LANG_RANK = { fr: 0, en: 1, de: 2, it: 3 };
 
+// The outlet, not the feed it was read in: "ICTjournal (news)" and "ICTjournal (articles)" are one, as in the register.
+const outlet = (item) => item.source_name.replace(/\s*\([^)]*\)$/, "");
+
 function clusters(items) {
   const map = new Map();
   for (const item of items) {
@@ -310,6 +313,6 @@ function clusters(items) {
       (a.category !== "incident") - (b.category !== "incident") || !!a.recap - !!b.recap
       || (LANG_RANK[a.lang] ?? 3) - (LANG_RANK[b.lang] ?? 3) || b.published.localeCompare(a.published))[0];
     // latest = the headline to display; newest = the most recent article, for ordering and dates.
-    return { items: list, latest: lead, newest: list[0], sources: new Set(list.map((i) => i.source_name)) };
+    return { items: list, latest: lead, newest: list[0], sources: new Set(list.map(outlet)) };
   });
 }
