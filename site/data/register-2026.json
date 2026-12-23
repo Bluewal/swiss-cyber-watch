@@ -3,7 +3,7 @@
  "incidents": [
   {
    "id": "081346bd1a2a218e",
-   "start": "2026-12-22T17:21:49Z",
+   "start": "2026-12-23T11:45:09Z",
    "org": "Visilab",
    "place": "Geneva",
    "canton": "GE",
@@ -11,16 +11,6 @@
    "in_title": true,
    "fixes": "",
    "articles": [
-    {
-     "id": "253c87dccc7e5cb7",
-     "published": "2026-12-22T17:21:49Z",
-     "source": "20min-fr",
-     "source_name": "20 minutes",
-     "lang": "fr",
-     "category": "incident",
-     "title": "«Incident de sécurité»: des données volées aussi chez Visilab",
-     "link": "https://www.20min.ch/fr/story/cyberattaques-incident-de-securite-des-donnees-volees-aussi-chez-visilab-103690284"
-    },
     {
      "id": "8220f5e088597201",
      "published": "2026-12-23T11:45:09Z",
@@ -50,6 +40,16 @@
      "category": "incident",
      "title": "Une autre entreprise suisse victime d'une cyberattaque",
      "link": "https://www.watson.ch/fr/suisse/intelligence-artificielle/795789471-visilab-victime-d-une-cyberattaque"
+    },
+    {
+     "id": "253c87dccc7e5cb7",
+     "published": "2026-12-23T12:47:53Z",
+     "source": "20min-fr",
+     "source_name": "20 minutes",
+     "lang": "fr",
+     "category": "incident",
+     "title": "«Incident de sécurité»: des données volées aussi chez Visilab",
+     "link": "https://www.20min.ch/fr/story/cyberattaques-incident-de-securite-des-donnees-volees-aussi-chez-visilab-103690284"
     }
    ]
   },

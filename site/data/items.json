@@ -1,5 +1,31 @@
 [
  {
+  "id": "253c87dccc7e5cb7",
+  "title": "«Incident de sécurité»: des données volées aussi chez Visilab",
+  "link": "https://www.20min.ch/fr/story/cyberattaques-incident-de-securite-des-donnees-volees-aussi-chez-visilab-103690284",
+  "source": "20min-fr",
+  "source_name": "20 minutes",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-23T12:47:53Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Visilab",
+  "ai_same": "081346bd1a2a218e",
+  "first_seen": "2026-12-23T12:47:53Z",
+  "cluster": "8220f5e088597201",
+  "places": [
+   "Geneva"
+  ]
+ },
+ {
   "id": "c0a76aea86b2bff0",
   "title": "Une autre entreprise suisse victime d'une cyberattaque",
   "link": "https://www.watson.ch/fr/suisse/intelligence-artificielle/795789471-visilab-victime-d-une-cyberattaque",
@@ -20,7 +46,7 @@
   "ai_target": "Visilab",
   "ai_same": "081346bd1a2a218e",
   "first_seen": "2026-12-23T12:47:53Z",
-  "cluster": "253c87dccc7e5cb7",
+  "cluster": "8220f5e088597201",
   "places": [],
   "ai2": "2026-12-22"
  },
@@ -65,7 +91,7 @@
   "ai_target": "Visilab",
   "ai_same": "",
   "first_seen": "2026-12-23T12:17:53Z",
-  "cluster": "253c87dccc7e5cb7",
+  "cluster": "8220f5e088597201",
   "places": [
    "Geneva"
   ],
@@ -92,7 +118,7 @@
   "ai_target": "Visilab",
   "ai_same": "081346bd1a2a218e",
   "first_seen": "2026-12-23T12:47:53Z",
-  "cluster": "253c87dccc7e5cb7",
+  "cluster": "8220f5e088597201",
   "places": [
    "Geneva"
   ]
@@ -233,32 +259,6 @@
   "places": [],
   "corrected": true,
   "recap": true
- },
- {
-  "id": "253c87dccc7e5cb7",
-  "title": "«Incident de sécurité»: des données volées aussi chez Visilab",
-  "link": "https://www.20min.ch/fr/story/cyberattaques-incident-de-securite-des-donnees-volees-aussi-chez-visilab-103690284",
-  "source": "20min-fr",
-  "source_name": "20 minutes",
-  "kind": "press",
-  "lang": "fr",
-  "published": "2026-12-22T17:21:49Z",
-  "category": "incident",
-  "swiss": true,
-  "ai_seat": "",
-  "ai_seat_q": 1,
-  "ai_category": "incident",
-  "ai_model": "deepseek-v4.1-flash-1214",
-  "ai_rev": "2026-12-18",
-  "ai_swiss": "yes",
-  "ai_place": "",
-  "ai_target": "Visilab",
-  "ai_same": "081346bd1a2a218e",
-  "first_seen": "2026-12-23T12:47:53Z",
-  "cluster": "253c87dccc7e5cb7",
-  "places": [
-   "Geneva"
-  ]
  },
  {
   "id": "ea5d25225364cf22",
