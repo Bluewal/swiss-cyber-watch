@@ -233,12 +233,12 @@
   "cluster": "634bae013d6902b9",
   "places": [],
   "ai2": "2026-12-22",
+  "zefix": [],
   "read": {
    "ai_target": "Fischerei- und Jagdverwaltung"
   },
   "same_as": "https://www.inside-it.ch/kantone-nehmen-nach-cyberangriff-fischerei-und-jagdverwaltung-vom-netz-20261215",
   "corrected": true,
-  "zefix": [],
   "org": "Fischerei- und Jagdverwaltung"
  },
  {
@@ -2927,6 +2927,7 @@
   "cluster": "abee10c6c94d2bd8",
   "same_as": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/",
   "corrected": true,
+  "zefix": [],
   "place_seat": true,
   "org": "FMEP",
   "town": "Sion"
@@ -3053,6 +3054,7 @@
    "Sion"
   ],
   "ai2": "2026-12-22",
+  "zefix": [],
   "place_seat": true,
   "org": "FMEP",
   "town": "Sion"
@@ -3114,9 +3116,9 @@
    "Sion"
   ],
   "ai2": "2026-12-20",
+  "zefix": [],
   "same_as": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/",
   "corrected": true,
-  "zefix": [],
   "place_seat": true,
   "org": "FMEP",
   "town": "Sion"
@@ -3146,11 +3148,11 @@
   "places": [
    "Sion"
   ],
+  "zefix": [],
   "read": {
    "ai_target": "FMEP"
   },
   "corrected": true,
-  "zefix": [],
   "place_seat": true,
   "org": "FMEP",
   "town": "Sion"
@@ -4606,6 +4608,7 @@
   "places": [
    "Zurich"
   ],
+  "zefix": [],
   "org": "Zoo Zürich",
   "town": "Zurich"
  },
@@ -5290,6 +5293,7 @@
   "ai_target": "Les transports publics lausannois",
   "ai_group": "",
   "ai_seat": "Lausanne",
+  "zefix": [],
   "org": "Transports publics lausannois",
   "town": "Lausanne"
  },
@@ -5689,6 +5693,7 @@
   "ai_group": "",
   "ai_target": "Les transports publics lausannois",
   "ai_seat": "Lausanne",
+  "zefix": [],
   "org": "Transports publics lausannois",
   "town": "Lausanne"
  },
