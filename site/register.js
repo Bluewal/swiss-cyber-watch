@@ -8,6 +8,15 @@
     document.querySelectorAll(".reg-month tbody th span").forEach((x) => { x.style.viewTransitionName = ""; });
     a.firstElementChild.style.viewTransitionName = "reg-org";
   });
+  // Between two incidents the names differ: no slide, the new one fades in. Back to the list it may slide, if it is on the screen.
+  const title = document.querySelector(".reg-org");
+  if (title) {
+    addEventListener("pageswap", (e) => {
+      const to = e.activation?.entry?.url || "";
+      title.style.viewTransitionName = /\/register\/\d{4}$/.test(to.split(/[?#]/)[0]) && title.getBoundingClientRect().bottom > 0 ? "" : "none";
+    });
+    addEventListener("pagereveal", () => { title.style.viewTransitionName = ""; });  // a page the browser kept
+  }
   if (!find) return;
   const q = document.getElementById("reg-q"), canton = document.getElementById("reg-c"), status = document.getElementById("reg-status");
   const months = [...document.querySelectorAll(".reg-month")].map((node) => ({ node, open: node.open }));
