@@ -3384,6 +3384,7 @@
   "places": [
    "Lausanne"
   ],
+  "zefix": [],
   "org": "Transports publics lausannois",
   "town": "Lausanne"
  },
@@ -3466,6 +3467,7 @@
   "places": [
    "Zurich"
   ],
+  "zefix": [],
   "place_seat": true,
   "org": "Ti&m",
   "town": "Zurich"
@@ -3493,14 +3495,14 @@
   "places": [
    "Zurich"
   ],
+  "zefix": [
+   "Zürich"
+  ],
   "read": {
    "ai_target": "Aleno"
   },
   "same_as": "https://www.20min.ch/story/cyberangriff-achtung-betrugsfalle-gastro-reservationssystem-gehackt-103686923",
   "corrected": true,
-  "zefix": [
-   "Zürich"
-  ],
   "org": "Aleno",
   "town": "Zurich"
  },
@@ -3551,6 +3553,7 @@
   "places": [
    "Lausanne"
   ],
+  "zefix": [],
   "org": "Transports publics lausannois",
   "town": "Lausanne"
  },
@@ -3577,6 +3580,7 @@
   "places": [
    "Geneva"
   ],
+  "zefix": [],
   "place_seat": true,
   "org": "SIG",
   "town": "Geneva"
@@ -4947,8 +4951,8 @@
   "ai_target": "tl",
   "ai_swiss": "no",
   "ai_seat": "Lausanne",
-  "corrected": true,
   "zefix": [],
+  "corrected": true,
   "org": "Transports publics lausannois",
   "town": "Lausanne"
  },

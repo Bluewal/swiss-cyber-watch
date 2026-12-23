@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T20:17:53Z",
+ "generated": "2026-12-23T20:47:53Z",
  "sources": [
   {
    "id": "admin-ch",
@@ -12,7 +12,7 @@
    "entries": 499,
    "kept": 13,
    "error": null,
-   "checked": "2026-12-23T20:17:53Z"
+   "checked": "2026-12-23T20:47:53Z"
   },
   {
    "id": "ofcs",
@@ -38,8 +38,8 @@
    "entries": 120,
    "kept": 2,
    "error": null,
-   "newest": "2026-12-23T20:05:13Z",
-   "checked": "2026-12-23T20:17:53Z"
+   "newest": "2026-12-23T20:46:46Z",
+   "checked": "2026-12-23T20:47:53Z"
   },
   {
    "id": "blick-fr",
@@ -52,8 +52,8 @@
    "entries": 47,
    "kept": 2,
    "error": null,
-   "newest": "2026-12-23T19:43:09Z",
-   "checked": "2026-12-23T20:17:53Z"
+   "newest": "2026-12-23T20:35:03Z",
+   "checked": "2026-12-23T20:47:53Z"
   },
   {
    "id": "ictjournal-articles",
@@ -93,7 +93,7 @@
    "kept": 4,
    "error": null,
    "newest": "2026-12-23T19:07:31Z",
-   "checked": "2026-12-23T20:17:53Z"
+   "checked": "2026-12-23T20:47:53Z"
   },
   {
    "id": "letemps-cyber",
@@ -106,7 +106,7 @@
    "entries": 21,
    "kept": 6,
    "error": null,
-   "checked": "2026-12-23T20:17:53Z"
+   "checked": "2026-12-23T20:47:53Z"
   },
   {
    "id": "lfm",
@@ -119,8 +119,8 @@
    "entries": 100,
    "kept": 6,
    "error": null,
-   "newest": "2026-12-23T19:23:06Z",
-   "checked": "2026-12-23T20:17:53Z"
+   "newest": "2026-12-23T20:37:13Z",
+   "checked": "2026-12-23T20:47:53Z"
   },
   {
    "id": "rts-tech",
@@ -133,7 +133,7 @@
    "entries": 75,
    "kept": 9,
    "error": null,
-   "checked": "2026-12-23T20:17:53Z"
+   "checked": "2026-12-23T20:47:53Z"
   },
   {
    "id": "watson-fr",
@@ -147,7 +147,7 @@
    "kept": 7,
    "error": null,
    "newest": "2026-12-23T19:51:35Z",
-   "checked": "2026-12-23T20:17:53Z"
+   "checked": "2026-12-23T20:47:53Z"
   },
   {
    "id": "20min-de",
@@ -158,10 +158,10 @@
    "ok": true,
    "url": "https://partner-feeds.20min.ch/rss/20minuten/schweiz",
    "entries": 280,
-   "kept": 18,
+   "kept": 17,
    "error": null,
-   "newest": "2026-12-23T20:01:46Z",
-   "checked": "2026-12-23T20:17:53Z"
+   "newest": "2026-12-23T20:31:51Z",
+   "checked": "2026-12-23T20:47:53Z"
   },
   {
    "id": "watson-de",
@@ -174,8 +174,8 @@
    "entries": 87,
    "kept": 1,
    "error": null,
-   "newest": "2026-12-23T20:06:41Z",
-   "checked": "2026-12-23T20:17:53Z"
+   "newest": "2026-12-23T20:36:15Z",
+   "checked": "2026-12-23T20:47:53Z"
   },
   {
    "id": "blick-de",
@@ -189,7 +189,7 @@
    "kept": 0,
    "error": null,
    "newest": "2026-12-23T19:36:14Z",
-   "checked": "2026-12-23T20:17:53Z"
+   "checked": "2026-12-23T20:47:53Z"
   },
   {
    "id": "inside-it",
@@ -202,7 +202,7 @@
    "entries": 20,
    "kept": 3,
    "error": null,
-   "checked": "2026-12-23T20:17:53Z"
+   "checked": "2026-12-23T20:47:53Z"
   },
   {
    "id": "netzwoche",
@@ -228,7 +228,7 @@
    "entries": 99,
    "kept": 7,
    "error": null,
-   "checked": "2026-12-23T20:17:53Z"
+   "checked": "2026-12-23T20:47:53Z"
   },
   {
    "id": "srf",
@@ -238,11 +238,11 @@
    "verified": true,
    "ok": true,
    "url": "https://www.srf.ch/news/bnf/rss/1646",
-   "entries": 93,
+   "entries": 92,
    "kept": 2,
    "error": null,
    "newest": "2026-12-23T20:08:45Z",
-   "checked": "2026-12-23T20:17:53Z"
+   "checked": "2026-12-23T20:47:53Z"
   },
   {
    "id": "itmagazine",
@@ -281,8 +281,8 @@
    "entries": 40,
    "kept": 3,
    "error": null,
-   "newest": "2026-12-23T20:01:03Z",
-   "checked": "2026-12-23T20:17:53Z"
+   "newest": "2026-12-23T20:33:00Z",
+   "checked": "2026-12-23T20:47:53Z"
   },
   {
    "id": "swissinfo",
@@ -295,8 +295,8 @@
    "entries": 29,
    "kept": 2,
    "error": null,
-   "newest": "2026-12-23T18:37:40Z",
-   "checked": "2026-12-23T20:17:53Z"
+   "newest": "2026-12-23T20:20:51Z",
+   "checked": "2026-12-23T20:47:53Z"
   },
   {
    "id": "thelocal",
@@ -356,7 +356,7 @@
   "fallback": false,
   "triage": {
    "waiting": 0,
-   "read": 12,
+   "read": 6,
    "picked": 0,
    "kept": 0,
    "error": null
@@ -371,7 +371,7 @@
   "gateway": {
    "ok": true,
    "error": null,
-   "checked": "2026-12-23T20:17:53Z"
+   "checked": "2026-12-23T20:47:53Z"
   }
  }
 }
