@@ -319,12 +319,10 @@ function unusualWeeks(weekly) {
   return { median, odd: weekly.map((w) => w.count >= 5 && w.count > 2 * median) };
 }
 
-// Claims of the last 24 hours: marked on the tile and in the list, the same for every reader (the map's rule
-// for incidents). Not "since your visit": a claim is read every two hours, often after a visit that came
-// later than its time, and was then never marked (21.12.2026: a Swiss claim at 18:57, unseen).
+// Claims of the last 24 hours: marked in the list, the same for every reader (the map's rule for incidents). What is
+// new to one reader is the pill at the top (renderClaimBand).
 const CLAIM_FRESH_MS = 24 * 3600e3;
 const freshClaim = (c) => Date.now() - Date.parse(c.at) <= CLAIM_FRESH_MS;
-const newClaims = (rw) => (rw.latest_claims || []).filter(freshClaim).length;
 
 // The pill at the top, for the claims new to this reader: one time is kept, the latest claim already seen (its own
 // time, not the visit's). Seen: the list on screen for three seconds, or the pill followed. First visit: none is new.

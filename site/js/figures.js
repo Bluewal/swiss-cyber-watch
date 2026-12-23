@@ -130,14 +130,8 @@ function renderBrief() {
     // calendar dates (UTC); one bar per day over CLAIM_DAYS, so the bars add up to the figure.
     const rwKeys = [];
     for (let k = n - 1; k >= 0; k--) rwKeys.push(new Date(dataTime() - k * 86400e3).toISOString().slice(0, 10));
-    const rwTile = tile("k-rw", "warn", "ransomware", claims, dayBars(rwKeys.map((d) => rw[d] || 0), C.warn),
-      last ? `claims · latest ${ago(last.at)}` : "leak-site claims, not confirmed", "h-rw", null, `${n}d`);
-    // Claims of the last 24 hours: "+2 new", beside the figure.
-    const fresh = newClaims(rwData);
-    const num = rwTile.querySelector(".num");
-    num.querySelector(".rw-new")?.remove();
-    if (fresh) num.append(el("span", { class: "new-pill rw-new", title: "claims posted in the last 24 hours", text: fresh >= 8 ? "8+ new" : `+${fresh} new` }));
-    tiles.push(rwTile);
+    tiles.push(tile("k-rw", "warn", "ransomware", claims, dayBars(rwKeys.map((d) => rw[d] || 0), C.warn),
+      last ? `claims · latest ${ago(last.at)}` : "leak-site claims, not confirmed", "h-rw", null, `${n}d`));
   }
   // Web attacks (Cloudflare Radar): Switzerland's median rank among targeted countries over the period, and
   // its daily share; a day over twice the 90-day median is unusual, in red (same rule as the Radar panel).
