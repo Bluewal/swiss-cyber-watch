@@ -1,0 +1,122 @@
+Infomaniak|Genève
+Hôpitaux universitaires de Genève|Genève
+Banque Cantonale de Genève;BCGE|Genève
+Pictet|Carouge
+Lombard Odier|Bellevue
+Services Industriels de Genève|Vernier
+Transports publics genevois|Lancy
+Skyguide|Meyrin
+Rolex|Genève
+Richemont|Bellevue
+Givaudan|Vernier
+Université de Genève;UNIGE|Genève
+CICR;ICRC;IKRK|Genève
+World Economic Forum;WEF|Cologny
+CERN|Meyrin
+Alpiq|Lausanne
+CHUV|Lausanne
+Assura|Pully
+Vaudoise;Vaudoise Assurances;Vaudoise Versicherungen|Lausanne
+Banque Cantonale Vaudoise;BCV|Lausanne
+ELCA|Lausanne
+Salt;Salt Mobile|Renens
+Romande Energie|Morges
+Logitech|Lausanne
+EPFL|Lausanne
+Université de Lausanne;UNIL|Lausanne
+Terre des hommes|Lausanne
+Bedag|Bern
+Mobiliar;La Mobilière|Bern
+CFF;SBB;FFS|Bern
+Publica|Bern
+Die Post;La Poste suisse;Swiss Post|Bern
+Swisscom|Ittigen
+RUAG|Bern
+BKW|Bern
+Swissmedic|Bern
+Visana|Bern
+Inselspital;Insel Gruppe|Bern
+KPT|Bern
+Atupri|Bern
+PostFinance|Bern
+Berner Kantonalbank;BEKB|Bern
+SRG;SRG SSR|Bern
+BLS|Bern
+PostAuto;CarPostal|Bern
+Fenaco|Bern
+Swatch;Swatch Group|Biel/Bienne
+HES-SO|Delémont
+Banque Cantonale du Valais;Walliser Kantonalbank;BCVS|Sion
+Novartis|Basel
+Coop|Basel
+Manor|Basel
+Universitätsspital Basel|Basel
+Sympany|Basel
+Baloise|Basel
+IWB|Basel
+Lonza|Basel
+Sandoz|Basel
+Syngenta|Basel
+Straumann|Basel
+Swiss International Air Lines|Kloten
+CH Media|Aarau
+Swissgrid|Aarau
+CSS|Luzern
+Suva|Luzern
+Luzerner Kantonalbank;LUKB|Luzern
+CKW|Luzern
+Emmi|Luzern
+Schindler|Ebikon
+Pilatus Aircraft;Pilatus Flugzeugwerke|Stans
+Hochschule Luzern;HSLU|Luzern
+Sika|Baar
+Holcim|Zug
+Glencore|Baar
+Landis+Gyr|Cham
+UBS|Zürich
+Swiss Re|Zürich
+Migros|Zürich
+Helsana|Dübendorf
+Sanitas|Zürich
+Sunrise|Opfikon
+Hirslanden|Opfikon
+Swiss Life|Zürich
+Zürcher Kantonalbank;ZKB|Zürich
+Julius Bär;Julius Baer|Zürich
+Cembra|Zürich
+Galaxus;Digitec Galaxus;Digitec|Zürich
+NZZ|Zürich
+EWZ|Zürich
+EKZ|Zürich
+Swissport|Opfikon
+Denner|Zürich
+Lindt;Lindt & Sprüngli|Kilchberg (ZH)
+ABB|Zürich
+Implenia|Opfikon
+Universität Zürich;UZH|Zürich
+FIFA|Zürich
+Swica|Winterthur
+Abacus|Wittenbach
+Helvetia|St. Gallen
+Raiffeisen|St. Gallen
+St. Galler Kantonalbank;SGKB|St. Gallen
+Abraxas|St. Gallen
+Rhätische Bahn;RhB;Chemins de fer rhétiques;Ferrovia retica|Chur
+Moncucco;Clinica Luganese Moncucco|Lugano
+Groupe Mutuel|Martigny
+Nestlé|Vevey
+Läderach|Glarus
+Swiss Medical Network|Genolier
+Swissquote|Gland
+UEFA|Nyon
+Geberit|Rapperswil-Jona
+Kühne+Nagel;Kuehne+Nagel|Feusisberg
+Sonova|Stäfa
+Meyer Burger|Thun
+Ypsomed|Burgdorf
+Victorinox|Schwyz
+Stadler Rail|Bussnang
+Feldschlösschen|Rheinfelden
+Galliker|Altishofen
+Titlisbahnen;Titlis Bergbahnen|Engelberg
+Axpo|Baden
