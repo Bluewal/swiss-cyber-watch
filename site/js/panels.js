@@ -496,26 +496,28 @@ function sourcesLink() {
   if (location.hash === "#sources-panel") open();
 }
 
-// The sources, by language: a name and what it brought. Their state is said once, and on the name of one that fails.
-const SOURCE_GROUPS = [["official", (s) => s.kind === "official"],
-  ...[["fr", "French"], ["de", "German"], ["it", "Italian"], ["en", "English"]].map(([lang, label]) => [label, (s) => s.kind === "press" && s.lang === lang]),
-  ["figures", (s) => ["ransomware", "radar", "statistics"].includes(s.kind)]];
+// The sources, by language: a lamp (green: working at the last reading), the name, and what it brought.
+const SOURCE_GROUPS = [
+  [["French", (s) => s.kind === "press" && s.lang === "fr"]],
+  [["German", (s) => s.kind === "press" && s.lang === "de"]],
+  [["Italian", (s) => s.kind === "press" && s.lang === "it"], ["English", (s) => s.kind === "press" && s.lang === "en"],
+    ["Official", (s) => s.kind === "official"], ["Figures", (s) => ["ransomware", "radar", "statistics"].includes(s.kind)]]];
 function renderSources() {
   const box = $("sources"), select = $("f-source"), all = META.sources || [];
   const since = Date.now() - 30 * 86400e3, kept = {};
   for (const i of ITEMS) if (Date.parse(i.published) >= since) kept[i.source] = (kept[i.source] || 0) + 1;
-  const down = all.filter((s) => !s.ok);
-  $("sources-state").textContent = down.length ? `${all.length - down.length} of ${all.length} working at the last reading.` : `All ${all.length} working at the last reading.`;
-  box.replaceChildren();
-  for (const [label, test] of SOURCE_GROUPS) {
-    const list = all.filter(test);
-    if (!list.length) continue;
-    box.append(el("dt", { text: label }), el("dd", {}, ...list.map((s) => {
-      const name = s.url && s.kind !== "ransomware" ? link(s.url, s.name) : el("span", { text: s.name });
-      const note = !s.ok ? el("b", { class: "err", text: s.error === "disabled" ? "disabled" : "unreachable" }) : kept[s.id] ? el("b", { text: String(kept[s.id]) }) : "";
-      return el("span", { class: "src" }, name, note);
-    })));
-  }
+  const up = all.filter((s) => s.ok).length, top = Math.max(1, ...all.map((s) => kept[s.id] || 0));
+  $("sources-state").replaceChildren(el("span", { class: `lamp ${up === all.length ? "ok" : "ko"}` }), el("b", { text: `${up}/${all.length}` }), " working at the last reading");
+  const row = (s) => {
+    const n = kept[s.id] || 0, figures = !["press", "official"].includes(s.kind);
+    const bar = figures || !s.ok ? null : el("span", { class: "src-bar", "aria-hidden": "true" }, el("i"));
+    if (bar) bar.firstChild.style.width = `${(100 * n) / top}%`;
+    return el("li", {}, el("span", { class: `lamp ${s.ok ? "ok" : "ko"}`, title: s.ok ? "working" : "not working" }),
+      s.url && s.kind !== "ransomware" ? link(s.url, s.name) : el("span", { text: s.name }), bar,
+      s.ok ? (figures ? null : el("b", { text: String(n) })) : el("b", { class: "err", text: s.error === "disabled" ? "disabled" : "unreachable" }));
+  };
+  box.replaceChildren(...SOURCE_GROUPS.map((column) => el("div", {}, ...column.map(([label, test]) =>
+    el("section", {}, el("h3", { text: label }), el("ul", {}, ...all.filter(test).map(row)))))));
   for (const s of META.sources || []) {  // the source filter keeps the usual order
     if (!["ransomware", "radar", "statistics"].includes(s.kind) && !select.querySelector(`option[value="${CSS.escape(s.id)}"]`)) {
       select.append(el("option", { value: s.id, text: s.name }));
