@@ -40,19 +40,27 @@
   "published": "2026-12-23T18:31:16Z",
   "category": "incident",
   "swiss": true,
-  "ai_seat": "Kilchberg",
+  "ai_seat": "",
   "ai_seat_q": 1,
   "ai_category": "incident",
   "ai_model": "deepseek-v4.1-flash-1214",
   "ai_rev": "2026-12-18",
   "ai_swiss": "yes",
-  "ai_place": "Kilchberg",
+  "ai_place": "Kilchberg (ZH)",
   "ai_target": "Sanatorium Kilchberg AG",
   "ai_same": "",
   "first_seen": "2026-12-23T21:17:54Z",
   "cluster": "dd4825a54e270e80",
-  "places": [],
-  "org": "Sanatorium Kilchberg AG"
+  "places": [
+   "Zurich"
+  ],
+  "read": {
+   "ai_place": "Kilchberg",
+   "ai_seat": "Kilchberg"
+  },
+  "corrected": true,
+  "org": "Sanatorium Kilchberg AG",
+  "town": "Kilchberg"
  },
  {
   "id": "58883012f18e997a",
@@ -145,7 +153,7 @@
   "published": "2026-12-23T17:16:02Z",
   "category": "incident",
   "swiss": true,
-  "ai_seat": "",
+  "ai_seat": "Bern",
   "ai_seat_q": 1,
   "ai_category": "incident",
   "ai_model": "deepseek-v4.1-flash-1214",
@@ -157,9 +165,16 @@
   "via": "ai",
   "first_seen": "2026-12-23T21:17:54Z",
   "cluster": "982675a174028fd7",
-  "places": [],
+  "places": [
+   "Bern"
+  ],
   "ai2": "2026-12-22",
-  "org": "SP"
+  "read": {
+   "ai_seat": ""
+  },
+  "place_seat": true,
+  "org": "SP",
+  "town": "Bern"
  },
  {
   "id": "2f810a129411239d",
@@ -1731,9 +1746,13 @@
   "ai_swiss": "yes",
   "ai_place": "",
   "first_seen": "2026-12-22T13:57:54Z",
-  "places": [],
+  "places": [
+   "Bern"
+  ],
   "cluster": "982675a174028fd7",
-  "org": "SP"
+  "place_seat": true,
+  "org": "SP",
+  "town": "Bern"
  },
  {
   "id": "087586eb8440c563",
@@ -5107,8 +5126,8 @@
   ],
   "ai_seat": "Zürich",
   "ai_seat_q": 1,
-  "corrected": true,
   "zefix": [],
+  "corrected": true,
   "org": "Dolder Grand",
   "town": "Zurich"
  },

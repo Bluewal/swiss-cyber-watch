@@ -5,11 +5,11 @@
    "id": "dd4825a54e270e80",
    "start": "2026-12-23T18:31:16Z",
    "org": "Sanatorium Kilchberg AG",
-   "place": "",
-   "canton": "",
+   "place": "Kilchberg",
+   "canton": "ZH",
    "head_office": false,
    "in_title": true,
-   "fixes": "",
+   "fixes": "390c891c",
    "articles": [
     {
      "id": "dd4825a54e270e80",
@@ -489,9 +489,9 @@
    "id": "6be3d671770c574c",
    "start": "2026-12-22T13:50:14Z",
    "org": "SP",
-   "place": "",
-   "canton": "",
-   "head_office": false,
+   "place": "Bern",
+   "canton": "BE",
+   "head_office": true,
    "in_title": true,
    "fixes": "",
    "articles": [
