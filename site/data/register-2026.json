@@ -8,6 +8,7 @@
    "place": "Zurich",
    "canton": "ZH",
    "head_office": true,
+   "in_title": true,
    "fixes": "",
    "articles": [
     {
@@ -35,10 +36,11 @@
   {
    "id": "265dfbdc29bdb643",
    "start": "2026-12-22T14:26:36Z",
-   "org": "Vaudoise Assurances",
+   "org": "Vaudoise",
    "place": "Lausanne",
    "canton": "VD",
    "head_office": true,
+   "in_title": true,
    "fixes": "44d341cf",
    "articles": [
     {
@@ -59,7 +61,8 @@
      "lang": "de",
      "category": "incident",
      "title": "Vaudoise von Datendiebstahl betroffen +++ Daten von Walliser Staatsangestellten erbeutet",
-     "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-vaudoise-von-datendiebstahl-betroffen"
+     "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-vaudoise-von-datendiebstahl-betroffen",
+     "recap": true
     },
     {
      "id": "d5c0150fbf8f1962",
@@ -89,17 +92,19 @@
      "lang": "fr",
      "category": "incident",
      "title": "Au tour d'Ikea et de Vaudoise Assurances d'être piratés",
-     "link": "https://www.20min.ch/fr/story/cyberattaques-au-tour-d-ikea-et-de-vaudoise-assurances-d-etre-pirates-103690284"
+     "link": "https://www.20min.ch/fr/story/cyberattaques-au-tour-d-ikea-et-de-vaudoise-assurances-d-etre-pirates-103690284",
+     "recap": true
     }
    ]
   },
   {
    "id": "1c9a7a418eeda7d9",
    "start": "2026-12-22T14:19:07Z",
-   "org": "Ikea Schweiz",
+   "org": "Ikea",
    "place": "Spreitenbach",
    "canton": "AG",
    "head_office": true,
+   "in_title": true,
    "fixes": "8d961a9c",
    "articles": [
     {
@@ -150,7 +155,8 @@
      "lang": "de",
      "category": "incident",
      "title": "Datenleck betrifft 723'000 Ikea-Kunden in der Schweiz +++ Datendiebstahl bei Vaudoise",
-     "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-datenleck-betrifft-723-000-ikea-kunden"
+     "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-datenleck-betrifft-723-000-ikea-kunden",
+     "recap": true
     },
     {
      "id": "fd2ffedaaa95f681",
@@ -160,7 +166,8 @@
      "lang": "fr",
      "category": "incident",
      "title": "La liste des entreprises piratées s'allonge",
-     "link": "https://www.lfm.ch/actualite/suisse/la-liste-des-entreprises-piratees-sallonge/"
+     "link": "https://www.lfm.ch/actualite/suisse/la-liste-des-entreprises-piratees-sallonge/",
+     "recap": true
     },
     {
      "id": "0f7ba254db4c5c41",
@@ -180,7 +187,8 @@
      "lang": "fr",
      "category": "incident",
      "title": "Ikea, Vaudoise et Interhome sont à leur tour victimes de cyberattaques en Suisse",
-     "link": "https://www.rts.ch/info/suisse/2026/article/cyberattaques-en-suisse-ikea-vaudoise-et-interhome-vises-29457067.html?rts_source=rss_t"
+     "link": "https://www.rts.ch/info/suisse/2026/article/cyberattaques-en-suisse-ikea-vaudoise-et-interhome-vises-29457067.html?rts_source=rss_t",
+     "recap": true
     },
     {
      "id": "65150da35e0184b6",
@@ -190,7 +198,8 @@
      "lang": "fr",
      "category": "incident",
      "title": "Cyberattaques en Suisse: la liste des entreprises piratées s’allonge",
-     "link": "https://www.lenouvelliste.ch/suisse/cyberattaques-en-suisse-la-liste-des-entreprises-piratees-sallonge-1526592"
+     "link": "https://www.lenouvelliste.ch/suisse/cyberattaques-en-suisse-la-liste-des-entreprises-piratees-sallonge-1526592",
+     "recap": true
     }
    ]
   },
@@ -201,6 +210,7 @@
    "place": "Vernier",
    "canton": "GE",
    "head_office": true,
+   "in_title": true,
    "fixes": "",
    "articles": [
     {
@@ -222,6 +232,7 @@
    "place": "Sion",
    "canton": "VS",
    "head_office": false,
+   "in_title": true,
    "fixes": "34b68020",
    "articles": [
     {
@@ -333,6 +344,7 @@
    "place": "Saanen",
    "canton": "BE",
    "head_office": false,
+   "in_title": false,
    "fixes": "54d3eb78",
    "articles": [
     {
@@ -354,6 +366,7 @@
    "place": "Geneva",
    "canton": "GE",
    "head_office": true,
+   "in_title": true,
    "fixes": "",
    "articles": [
     {
@@ -425,6 +438,7 @@
    "place": "Basel",
    "canton": "BS",
    "head_office": true,
+   "in_title": true,
    "fixes": "",
    "articles": [
     {
@@ -446,6 +460,7 @@
    "place": "Zurich",
    "canton": "ZH",
    "head_office": true,
+   "in_title": true,
    "fixes": "",
    "articles": [
     {
@@ -467,6 +482,7 @@
    "place": "Geneva",
    "canton": "GE",
    "head_office": true,
+   "in_title": true,
    "fixes": "",
    "articles": [
     {
@@ -488,6 +504,7 @@
    "place": "Zurich",
    "canton": "ZH",
    "head_office": true,
+   "in_title": true,
    "fixes": "8a87c3df",
    "articles": [
     {
@@ -618,7 +635,8 @@
      "lang": "de",
      "category": "incident",
      "title": "Cyberangriffe und Datenlecks – Datendiebstahl bei Uni Basel +++ Galaxus bestätigt Cyberangriff",
-     "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-datendiebstahl-bei-uni-basel-galaxus-bestaetigt-cyberangriff"
+     "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-datendiebstahl-bei-uni-basel-galaxus-bestaetigt-cyberangriff",
+     "recap": true
     },
     {
      "id": "a2842bd998055888",
@@ -675,10 +693,11 @@
   {
    "id": "9ca045d87aac6aba",
    "start": "2026-12-17T18:49:12Z",
-   "org": "Zoo de Zurich",
+   "org": "Zoo Zürich",
    "place": "Zurich",
    "canton": "ZH",
    "head_office": false,
+   "in_title": true,
    "fixes": "",
    "articles": [
     {
@@ -700,6 +719,7 @@
    "place": "Biel",
    "canton": "BE",
    "head_office": true,
+   "in_title": true,
    "fixes": "",
    "articles": [
     {
@@ -710,7 +730,8 @@
      "lang": "fr",
      "category": "incident",
      "title": "En bref: Omega, Axpo, Swica… nouvelle série noire sur le front cyber suisse",
-     "link": "https://www.ictjournal.ch/news/2026-12-17/en-bref-omega-axpo-swica-nouvelle-serie-noire-sur-le-front-cyber-suisse"
+     "link": "https://www.ictjournal.ch/news/2026-12-17/en-bref-omega-axpo-swica-nouvelle-serie-noire-sur-le-front-cyber-suisse",
+     "recap": true
     }
    ]
   },
@@ -721,6 +742,7 @@
    "place": "Zurich",
    "canton": "ZH",
    "head_office": false,
+   "in_title": true,
    "fixes": "e92e8201",
    "articles": [
     {
@@ -812,6 +834,7 @@
    "place": "Zurich",
    "canton": "ZH",
    "head_office": false,
+   "in_title": false,
    "fixes": "",
    "articles": [
     {
@@ -843,6 +866,7 @@
    "place": "Baden",
    "canton": "AG",
    "head_office": true,
+   "in_title": true,
    "fixes": "bebc3e18",
    "articles": [
     {
@@ -944,6 +968,7 @@
    "place": "Rheinfelden",
    "canton": "AG",
    "head_office": true,
+   "in_title": true,
    "fixes": "",
    "articles": [
     {
@@ -975,6 +1000,7 @@
    "place": "Altishofen",
    "canton": "LU",
    "head_office": true,
+   "in_title": true,
    "fixes": "",
    "articles": [
     {
@@ -996,6 +1022,7 @@
    "place": "Engelberg",
    "canton": "OW",
    "head_office": true,
+   "in_title": true,
    "fixes": "",
    "articles": [
     {
@@ -1017,6 +1044,7 @@
    "place": "Lausanne",
    "canton": "VD",
    "head_office": false,
+   "in_title": true,
    "fixes": "",
    "articles": [
     {
@@ -1108,6 +1136,7 @@
    "place": "Lausanne",
    "canton": "VD",
    "head_office": true,
+   "in_title": true,
    "fixes": "d16350c0",
    "articles": [
     {
@@ -1139,6 +1168,7 @@
    "place": "St. Gallen",
    "canton": "SG",
    "head_office": false,
+   "in_title": true,
    "fixes": "",
    "articles": [
     {
@@ -1170,6 +1200,7 @@
    "place": "Winterthur",
    "canton": "ZH",
    "head_office": true,
+   "in_title": true,
    "fixes": "",
    "articles": [
     {
@@ -1221,6 +1252,7 @@
    "place": "Wilen",
    "canton": "TG",
    "head_office": true,
+   "in_title": true,
    "fixes": "",
    "articles": [
     {
@@ -1242,6 +1274,7 @@
    "place": "",
    "canton": "",
    "head_office": false,
+   "in_title": false,
    "fixes": "",
    "articles": [
     {
@@ -1259,10 +1292,11 @@
   {
    "id": "aaacfde5be407f1a",
    "start": "2026-12-11T12:19:14Z",
-   "org": "Bedag Informatik",
+   "org": "Bedag",
    "place": "Bern",
    "canton": "BE",
    "head_office": true,
+   "in_title": true,
    "fixes": "",
    "articles": [
     {
@@ -1314,6 +1348,7 @@
    "place": "Bern",
    "canton": "BE",
    "head_office": true,
+   "in_title": true,
    "fixes": "",
    "articles": [
     {
@@ -1365,6 +1400,7 @@
    "place": "Chur",
    "canton": "GR",
    "head_office": true,
+   "in_title": true,
    "fixes": "",
    "articles": [
     {
@@ -1392,10 +1428,11 @@
   {
    "id": "6354878cc46cfeb8",
    "start": "2026-12-10T12:19:16Z",
-   "org": "Chocolatier Läderach",
+   "org": "Läderach",
    "place": "Glarus",
    "canton": "GL",
    "head_office": false,
+   "in_title": true,
    "fixes": "",
    "articles": [
     {
@@ -1437,6 +1474,7 @@
    "place": "Wittenbach",
    "canton": "SG",
    "head_office": true,
+   "in_title": true,
    "fixes": "",
    "articles": [
     {
@@ -1538,6 +1576,7 @@
    "place": "Bern",
    "canton": "BE",
    "head_office": true,
+   "in_title": true,
    "fixes": "",
    "articles": [
     {
@@ -1559,6 +1598,7 @@
    "place": "Geneva",
    "canton": "GE",
    "head_office": true,
+   "in_title": true,
    "fixes": "",
    "articles": [
     {
@@ -1580,6 +1620,7 @@
    "place": "Vevey",
    "canton": "VD",
    "head_office": true,
+   "in_title": true,
    "fixes": "",
    "articles": [
     {
@@ -1671,6 +1712,7 @@
    "place": "Zurich",
    "canton": "ZH",
    "head_office": true,
+   "in_title": true,
    "fixes": "",
    "articles": [
     {
@@ -1691,7 +1733,8 @@
      "lang": "fr",
      "category": "other",
      "title": "En bref: Nestlé, Bedag, Helsana, Manor… la Suisse face à une déferlante de cyberincidents",
-     "link": "https://www.ictjournal.ch/news/2026-12-11/en-bref-nestle-bedag-helsana-manor-la-suisse-face-a-une-deferlante-de"
+     "link": "https://www.ictjournal.ch/news/2026-12-11/en-bref-nestle-bedag-helsana-manor-la-suisse-face-a-une-deferlante-de",
+     "recap": true
     }
    ]
   },
@@ -1702,6 +1745,7 @@
    "place": "Bern",
    "canton": "BE",
    "head_office": true,
+   "in_title": true,
    "fixes": "",
    "articles": [
     {
