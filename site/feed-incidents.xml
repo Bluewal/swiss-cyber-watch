@@ -5,16 +5,25 @@
   <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed-incidents.xml"/>
-  <updated>2026-12-23T12:53:00Z</updated>
+  <updated>2026-12-23T14:15:21Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:8220f5e088597201</id>
-    <title>«Incident de sécurité»: des données volées aussi chez Visilab</title>
-    <link rel="alternate" href="https://www.20min.ch/fr/story/cyberattaques-incident-de-securite-des-donnees-volees-aussi-chez-visilab-103690284"/>
-    <published>2026-12-23T11:45:09Z</published>
-    <updated>2026-12-23T12:53:00Z</updated>
+    <id>tag:watch.lucienpannatier.ch,2026:acdf5a528b59d8c2</id>
+    <title>Les remontées mécaniques de Zermatt à leur tour victimes d’une cyberattaque</title>
+    <link rel="alternate" href="https://www.lenouvelliste.ch/valais/haut-valais/zermatt/les-remontees-mecaniques-de-zermatt-a-leur-tour-victimes-dune-cyberattaque-1526677"/>
+    <published>2026-12-23T13:19:00Z</published>
+    <updated>2026-12-23T14:15:21Z</updated>
     <category term="incident"/>
-    <summary>Incident · tio.ch, 20 minutes, watson Romandie, LFM, watson · 5 articles</summary>
+    <summary>Incident · SRF News, Le Nouvelliste · 2 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:8220f5e088597201</id>
+    <title>Visilab victime d’une cyberattaque: les données personnelles de clients exposées</title>
+    <link rel="alternate" href="https://www.letemps.ch/cyber/visilab-victime-d-une-cyberattaque-les-donnees-personnelles-de-clients-exposees"/>
+    <published>2026-12-23T11:45:09Z</published>
+    <updated>2026-12-23T13:43:56Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Le Temps (Cyber), tio.ch, 20 minutes, watson Romandie, LFM, watson · 6 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:1c9a7a418eeda7d9</id>

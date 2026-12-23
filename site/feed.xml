@@ -5,8 +5,35 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-23T12:58:36Z</updated>
+  <updated>2026-12-23T14:15:21Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:acdf5a528b59d8c2</id>
+    <title>Les remontées mécaniques de Zermatt à leur tour victimes d’une cyberattaque</title>
+    <link rel="alternate" href="https://www.lenouvelliste.ch/valais/haut-valais/zermatt/les-remontees-mecaniques-de-zermatt-a-leur-tour-victimes-dune-cyberattaque-1526677"/>
+    <published>2026-12-23T13:19:00Z</published>
+    <updated>2026-12-23T14:15:21Z</updated>
+    <category term="incident"/>
+    <summary>Incident · SRF News, Le Nouvelliste · 2 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:e168fd5f0693fd9e</id>
+    <title>Genève renforce sa lutte contre les cyberattaques durant les fêtes</title>
+    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/romandie/geneve/geneve-renforce-sa-lutte-contre-les-cyberattaques-durant-les-fetes/"/>
+    <published>2026-12-23T14:02:12Z</published>
+    <updated>2026-12-23T14:02:12Z</updated>
+    <category term="policy"/>
+    <summary>Policy · LFM</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:8220f5e088597201</id>
+    <title>Visilab victime d’une cyberattaque: les données personnelles de clients exposées</title>
+    <link rel="alternate" href="https://www.letemps.ch/cyber/visilab-victime-d-une-cyberattaque-les-donnees-personnelles-de-clients-exposees"/>
+    <published>2026-12-23T11:45:09Z</published>
+    <updated>2026-12-23T13:43:56Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Le Temps (Cyber), tio.ch, 20 minutes, watson Romandie, LFM, watson · 6 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:8c2854c847806bd8</id>
     <title>Face aux cyberattaques, réserves de liquide recommandées</title>
@@ -15,15 +42,6 @@
     <updated>2026-12-23T12:58:36Z</updated>
     <category term="advisory"/>
     <summary>Advisory · watson Romandie, 20 minutes · 2 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:8220f5e088597201</id>
-    <title>«Incident de sécurité»: des données volées aussi chez Visilab</title>
-    <link rel="alternate" href="https://www.20min.ch/fr/story/cyberattaques-incident-de-securite-des-donnees-volees-aussi-chez-visilab-103690284"/>
-    <published>2026-12-23T11:45:09Z</published>
-    <updated>2026-12-23T12:53:00Z</updated>
-    <category term="incident"/>
-    <summary>Incident · tio.ch, 20 minutes, watson Romandie, LFM, watson · 5 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:a555e07238049873</id>
@@ -338,7 +356,7 @@
     <published>2026-12-11T21:23:14Z</published>
     <updated>2026-12-18T05:05:57Z</updated>
     <category term="law"/>
-    <summary>Law enforcement · SRF News, Swisscybersecurity.net, Netzwoche, NZZ, Inside IT, Le Temps (Cyber), 20 Minuten, Swiss Federal Administration · 18 articles</summary>
+    <summary>Law enforcement · SRF News, 20 Minuten, Swisscybersecurity.net, Netzwoche, NZZ, Inside IT, Le Temps (Cyber), Swiss Federal Administration · 19 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:a44c69087a0a7500</id>
@@ -438,23 +456,5 @@
     <updated>2026-12-16T12:40:08Z</updated>
     <category term="incident"/>
     <summary>Incident · Swiss IT Magazine, Inside IT, Swisscybersecurity.net, Netzwoche, ICTjournal (news), 20 Minuten · 9 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:a5808125f1392957</id>
-    <title>La Confédération alerte sur les cyberattaques dopées à l'IA et appelle à "agir vite" pour se protéger</title>
-    <link rel="alternate" href="https://www.rts.ch/info/suisse/2026/article/cybersecurite-l-ofcs-alerte-sur-les-attaques-dopees-par-l-ia-29449943.html?rts_source=rss_t"/>
-    <published>2026-12-16T12:10:00Z</published>
-    <updated>2026-12-16T12:10:00Z</updated>
-    <category term="advisory"/>
-    <summary>Advisory · RTS</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:20a8bc8a94faab04</id>
-    <title>Hacker erbeuten Daten von 4850 Feldschlösschen-Geschäftskunden</title>
-    <link rel="alternate" href="https://www.swisscybersecurity.net/news/2026-12-16/hacker-erbeuten-daten-von-4850-feldschloesschen-geschaeftskunden"/>
-    <published>2026-12-16T11:02:52Z</published>
-    <updated>2026-12-16T12:02:34Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Swisscybersecurity.net, Netzwoche · 2 articles</summary>
   </entry>
 </feed>
