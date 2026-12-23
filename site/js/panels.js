@@ -326,6 +326,34 @@ const CLAIM_FRESH_MS = 24 * 3600e3;
 const freshClaim = (c) => Date.now() - Date.parse(c.at) <= CLAIM_FRESH_MS;
 const newClaims = (rw) => (rw.latest_claims || []).filter(freshClaim).length;
 
+// The pill at the top, for the claims new to this reader: one time is kept, the latest claim already seen (its own
+// time, not the visit's). Seen: the list on screen for three seconds, or the pill followed. First visit: none is new.
+let claimEye = null, claimTimer = 0;
+function renderClaimBand() {
+  const pill = $("p-claim"), list = $("rw-sectors"), latest = ((STATS.ransomware || {}).latest_claims || []);
+  clearTimeout(claimTimer);
+  if (claimEye) claimEye.disconnect();
+  pill.hidden = true;
+  if (SEEN.base === null || !latest.length) return;
+  let n = 0;
+  const seen = () => { try { if (localStorage.getItem(SEEN_OFF_KEY) !== "1") localStorage.setItem(CLAIM_KEY, latest[0].at); } catch (e) { /* blocked */ } };
+  try {
+    const last = localStorage.getItem(CLAIM_KEY);
+    if (last === null) seen(); else n = latest.filter((c) => c.at > last).length;
+  } catch (e) { return; }
+  if (!n) return;
+  $("p-claim-text").textContent = `${n >= latest.length ? `${n}+` : n} new claim${n > 1 ? "s" : ""}`;
+  pill.hidden = false;
+  pill.classList.remove("read");
+  pill.onclick = (e) => { e.preventDefault(); seen(); pill.classList.add("read"); goTo("h-rw"); };
+  if (!("IntersectionObserver" in window)) return;
+  claimEye = new IntersectionObserver((e) => {
+    clearTimeout(claimTimer);
+    if (e[e.length - 1].isIntersecting) claimTimer = setTimeout(() => { seen(); pill.classList.add("read"); }, 3000);
+  }, { threshold: 0.6 });
+  claimEye.observe(list);
+}
+
 function renderRansomware() {
   const rw = STATS.ransomware;
   const chart = $("rw-chart");

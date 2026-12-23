@@ -111,6 +111,7 @@ async function applyUpdate() {
   renderTicker();
   render();
   renderBand();
+  renderClaimBand();
 }
 
 function watchForUpdates() {
@@ -156,6 +157,7 @@ async function init() {
   renderTicker();
   render();
   renderBand();
+  renderClaimBand();
   FIRST_RENDER_DONE = true;
   if (state.place) $("h-feed").scrollIntoView({ block: "start" });
   setInterval(renderStatus, 60e3);

@@ -173,9 +173,12 @@ main { padding-bottom: 40px; }
 .pill.visit .d { background: var(--blue); box-shadow: 0 0 6px var(--blue); animation: pulse 2.4s ease-in-out 1s 3; }
 .pill.ofcs { color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent); background: color-mix(in srgb, var(--warn) 9%, transparent); }
 .pill.ofcs .d { background: var(--warn); }
-.pill.visit .lbl::after, .pill.ofcs .lbl::after { content: " ·"; }
+.pill.claim { color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 38%, transparent); background: color-mix(in srgb, var(--warn) 8%, transparent); }
+.pill.claim .d { background: var(--warn); box-shadow: 0 0 6px var(--warn); animation: pulse 2.4s ease-in-out 1s 3; }
+.pill.claim:hover, .pill.claim:focus-visible { border-color: var(--warn); }
+.pill.visit .lbl::after, .pill.claim .lbl::after, .pill.ofcs .lbl::after { content: " ·"; }
 .pill.visit:hover, .pill.visit:focus-visible { border-color: var(--blue); }
-.pill.visit.read { opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s .4s; }
+.pill.visit.read, .pill.claim.read { opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s .4s; }
 .pill.ofcs:hover, .pill.ofcs:focus-visible { border-color: var(--warn); }
 .pill:focus-visible, .id-st .src:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 /* No pill to show (nothing new to the reader, no recent OFCS alert): the status line alone, centred
