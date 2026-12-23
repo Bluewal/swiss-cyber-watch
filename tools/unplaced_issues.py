@@ -10,8 +10,10 @@ import os
 import re
 import subprocess
 import sys
+import urllib.parse
 
 LABEL = "unplaced"
+FORM = "https://github.com/Bluewal/swiss-cyber-watch/issues/new?template=correction.yml&link="
 MARK = re.compile(r"<!-- ids: ([^>]*) -->")
 
 
@@ -42,7 +44,11 @@ def main() -> int:
             "Incident suisse des 30 derniers jours qu'aucun lieu de `site/data/places.json` n'a reconnu, "
             "donc absent de la carte.\n\n"
             f"- **Titre :** {story['title']}\n"
-            f"- **Source :** {story['source']} — {story['link']}\n\n"
+            f"- **Source :** {story['source']} — {story['link']}\n"
+            + (f"- **Siège de {story['org']} :** l'IA dit « {story['seat']} », le registre du commerce dit "
+               f"« {', '.join(story['register'][:5])} » ([vérifier](https://www.zefix.admin.ch/)). Rien n'est affiché en attendant.\n"
+               if story.get("register") else "")
+            + f"- **Corriger :** [formulaire pré-rempli]({FORM}{urllib.parse.quote(story['link'], safe='')})\n\n"
             "**À faire :**\n"
             "- L'organisation a un siège en Suisse : ajouter son nom et sa commune à `seats` dans "
             "`collector/entities.json` (ou le demander à Claude : « issue #… , siège à … »).\n"

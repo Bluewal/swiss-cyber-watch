@@ -612,7 +612,7 @@ class PipelineTests(unittest.TestCase):
             path = Path(tmp) / "u.json"
             path.write_text(json.dumps([
                 {"ids": ["b2", "c3"], "title": "Already reported", "link": "https://x/1", "source": "S"},
-                {"ids": ["d4"], "title": "New one", "link": "https://x/2", "source": "S"},
+                {"ids": ["d4"], "title": "New one", "link": "https://x/2", "source": "S", "org": "Muster", "seat": "Dietikon", "register": ["Meyrin"]},
                 {"ids": ["d4"], "title": "New one again", "link": "https://x/2", "source": "S"},
             ]), encoding="utf-8")
             os.environ["UNPLACED_OUT"] = str(path)
@@ -621,7 +621,9 @@ class PipelineTests(unittest.TestCase):
             finally:
                 del os.environ["UNPLACED_OUT"]
         self.assertEqual(len(created), 1)
-        self.assertIn("<!-- ids: d4 -->", created[0][created[0].index("--body") + 1])
+        body = created[0][created[0].index("--body") + 1]
+        for text in ("<!-- ids: d4 -->", "« Dietikon »", "« Meyrin »", "template=correction.yml&link=https%3A%2F%2Fx%2F2"):
+            self.assertIn(text, body)
 
     def test_security_txt_is_valid(self):
         # RFC 9116. Its Expires date is watched by collect.py --check (healthchecks.io, a month ahead), not

@@ -328,7 +328,7 @@ def unified(items: list[dict], name_in, poster=None, known: list[tuple[str, str]
     # second chance, no more, so as not to collect guesses. ai_seat_q counts the questions.
     pending += sorted((i for i in items if i.get("ai_category") == "incident" and i.get("ai_target")
                        and not i.get("ai_place") and not i.get("ai_seat") and not i.get("places") and i.get("swiss", True)
-                       and (i.get("ai_seat_q") or 0) < 2),
+                       and (i.get("ai_seat_q") or 0) < 2 and "ai_seat" not in i.get("read", {})),
                       key=lambda i: i["published"], reverse=True)
     pending = pending[:MAX_PER_RUN]
     status.update(ok=True, error=None)

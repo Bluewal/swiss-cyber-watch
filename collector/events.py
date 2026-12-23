@@ -144,11 +144,13 @@ class Registry:
                 if any(k <= words and not k <= self.ambiguous for k in self._keys(key))}
 
 
-def known_seats(items: list[dict], seats: dict | None, entities: dict | None = None) -> None:
+def known_seats(items: list[dict], seats: dict | None, entities: dict | None = None) -> set[str]:
     """The head office checked by hand (entities.json, "seats"), for an incident on that organisation whose articles name
     no place: the AI model is not always sure (TCS, 21.12.2026: no answer) nor right (Visilab, 23.12.2026: Dietikon for
     Meyrin), so what was checked by hand wins over its answer. A longer name ("Migros Vaud") may be another organisation:
-    it only fills a missing answer. A correction of the article itself wins over both."""
+    it only fills a missing answer. A correction of the article itself wins over both. Returns the ids of the articles
+    whose head office is given by hand."""
+    checked = set()
     by_key = {org_key(name): seat for name, seat in (seats or {}).items()}
     for entity in (entities or {}).values():  # one name listed is enough for an organisation known under several
         keys = [org_key(n) for n in (entity["name"], *entity.get("aliases", []))]
@@ -157,13 +159,18 @@ def known_seats(items: list[dict], seats: dict | None, entities: dict | None = N
     for item in items:
         if (item["category"] != "incident" or not item.get("ai_target") or item.get("ai_place")
                 or "ai_seat" in item.get("read", {})):
+            if "ai_seat" in item.get("read", {}):
+                checked.add(item.get("id"))
             continue
         name = org_key(item["ai_target"])
         near = {seat for k, seat in by_key.items() if len("".join(k)) >= 4 and same_org(name, k)
                 and kind_of(name) == kind_of(k)}
         seat = by_key.get(name) or (near.pop() if len(near) == 1 and not item.get("ai_seat") else None)
-        if seat and seat != item.get("ai_seat"):
-            by_hand(item, "ai_seat", seat)
+        if seat:
+            checked.add(item.get("id"))
+            if seat != item.get("ai_seat"):
+                by_hand(item, "ai_seat", seat)
+    return checked
 
 
 def title_lead(title: str) -> str:

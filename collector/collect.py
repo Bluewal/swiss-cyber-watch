@@ -29,6 +29,7 @@ from pathlib import Path
 import ai
 import events
 import pages
+import zefix
 from common import (  # noqa: F401  re-exported: collect.X keeps working for the tests and tools
     ROOT, COLLECTOR, DATA, KEEP_DAYS, UTC, fold,
     clean_text, safe_link, iso, parse_iso, parse_date, FeedError,
@@ -598,7 +599,10 @@ def unplaced_incidents(items: list[dict], stories: list[str]) -> list[dict]:
             lead = lead_item(group)
             print(f"[info] incident with no place: {lead['title']}", file=sys.stderr)
             unplaced.append({"ids": sorted(i["id"] for i in group), "title": lead["title"],
-                             "link": lead["link"], "source": lead["source_name"]})
+                             "link": lead["link"], "source": lead["source_name"],
+                             # The commercial register contradicts the AI model: both answers, for the issue.
+                             **({"seat": bad["read"]["ai_seat"], "register": bad["zefix"], "org": bad["ai_target"]} if (bad := next(
+                                 (i for i in group if zefix.refused(i) and i.get("read", {}).get("ai_seat")), None)) else {})})
     return unplaced
 
 
@@ -712,7 +716,11 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
             item["ai_target"] = ""
     if not offline:
         ask_again(items, teasers, known, rules, now, fetcher, ai_status, (previous_meta.get("ai") or {}).get("gateway"))
-    events.known_seats(items, seats, entities)
+    checked = events.known_seats(items, seats, entities)
+    register_check = zefix.check(items, checked, None if offline else fetcher)
+    if register_check:
+        log_status(not register_check["error"], f"commercial register: {register_check['asked']} head offices asked",
+                   register_check["error"])
     extra_places = ai_places(items, places_cfg, patterns, communes)
 
     # 6. Stories: a Swiss incident is one organisation attacked, within FOLLOW_UP_DAYS (collector/events.py, the
@@ -752,6 +760,11 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     meta = {"generated": iso(now), "sources": health}
     if ai_status:
         meta["ai"] = ai_status
+    down = previous_meta.get("zefix") if register_check is None else (  # since when the commercial register fails
+        {"error": register_check["error"], "since": (previous_meta.get("zefix") or {}).get("since") or iso(now)}
+        if register_check["error"] else None)
+    if down:
+        meta["zefix"] = down
     consistency = (check_periods(stats["periods"]) + check_stories(items, place_words(places_cfg), registry)
                    + check_week(summary.get("week"))
                    + keep_register(data_dir, items, registry, places_cfg, communes, corrections, offtopic))
@@ -788,6 +801,10 @@ def health_problems(meta: dict, radar: dict | None, now: dt.datetime) -> list[st
     if model.get("fallback"):
         problems.append(f"AI main model failed ({model.get('handover')}), fallback {model.get('model')} used: "
                         "check the AI Gateway credits, or choose a new main model with the AI shadow test")
+    register = meta.get("zefix") or {}
+    if register.get("since") and now - parse_iso(register["since"]) >= FAILING_ALERT:
+        problems.append(f"commercial register failing since {register['since'][:10]} ({register.get('error')}): "
+                        "the AI model's head offices are shown unchecked")
     # A source down without a break for FAILING_ALERT (ransomware.live and Radar included); one that
     # fails now and then, or is simply quiet, is not an alarm.
     for src in meta.get("sources", []):
