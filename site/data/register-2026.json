@@ -24,28 +24,6 @@
    ]
   },
   {
-   "id": "e7ef3bf0118a47fc",
-   "start": "2026-12-23T15:32:07Z",
-   "org": "NonStopGym",
-   "place": "Lugano",
-   "canton": "TI",
-   "head_office": false,
-   "in_title": true,
-   "fixes": "",
-   "articles": [
-    {
-     "id": "e7ef3bf0118a47fc",
-     "published": "2026-12-23T15:32:07Z",
-     "source": "tio-ticino",
-     "source_name": "tio.ch",
-     "lang": "it",
-     "category": "incident",
-     "title": "Attacco informatico a NonStopGym: «Potrebbero essere stati sottratti i nomi dei clienti»",
-     "link": "https://www.tio.ch/ticino/attualita/1970251/attacco-informatico-a-nonstopgym-potrebbero-essere-stati-sottratti-i-nomi-dei-clienti"
-    }
-   ]
-  },
-  {
    "id": "238b98711d61f6ea",
    "start": "2026-12-23T15:30:02Z",
    "org": "Adecco",
@@ -71,11 +49,11 @@
    "id": "542977280b9800c6",
    "start": "2026-12-23T15:26:46Z",
    "org": "NonStop Gym",
-   "place": "",
-   "canton": "",
-   "head_office": false,
+   "place": "Geneva",
+   "canton": "GE",
+   "head_office": true,
    "in_title": true,
-   "fixes": "",
+   "fixes": "dbf21097",
    "articles": [
     {
      "id": "542977280b9800c6",
@@ -86,6 +64,16 @@
      "category": "incident",
      "title": "Les noms de clients de NonStop Gym pourraient avoir été volés",
      "link": "https://www.blick.ch/fr/suisse/nonstop-gym-des-noms-de-clients-pourraient-avoir-ete-voles/0jtzq0g"
+    },
+    {
+     "id": "e7ef3bf0118a47fc",
+     "published": "2026-12-23T15:32:07Z",
+     "source": "tio-ticino",
+     "source_name": "tio.ch",
+     "lang": "it",
+     "category": "incident",
+     "title": "Attacco informatico a NonStopGym: «Potrebbero essere stati sottratti i nomi dei clienti»",
+     "link": "https://www.tio.ch/ticino/attualita/1970251/attacco-informatico-a-nonstopgym-potrebbero-essere-stati-sottratti-i-nomi-dei-clienti"
     }
    ]
   },
