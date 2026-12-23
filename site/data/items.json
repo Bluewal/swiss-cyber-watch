@@ -1640,7 +1640,7 @@
   "published": "2026-12-21T14:49:51Z",
   "category": "incident",
   "swiss": true,
-  "ai_seat": "",
+  "ai_seat": "Zürich",
   "ai_seat_q": 1,
   "ai_category": "incident",
   "ai_model": "deepseek-v4.1-flash-1214",
@@ -3497,7 +3497,7 @@
   "published": "2026-12-18T08:31:38Z",
   "category": "incident",
   "swiss": true,
-  "ai_seat": "",
+  "ai_seat": "Zürich",
   "ai_seat_q": 1,
   "ai_category": "incident",
   "ai_swiss": "yes",
@@ -3526,7 +3526,7 @@
   "published": "2026-12-18T08:31:38Z",
   "category": "incident",
   "swiss": true,
-  "ai_seat": "",
+  "ai_seat": "Zürich",
   "ai_seat_q": 1,
   "ai_category": "incident",
   "ai_swiss": "yes",
@@ -4929,6 +4929,7 @@
   "same_as": "https://www.letemps.ch/cyber/cybersecurite/cyberattaque-nestle-serait-victime-d-une-tentative-d-extorsion-de-80-millions-de-dollars",
   "ai2": "2026-12-20",
   "ai_target": "Nestlé",
+  "ai_seat": "Vevey",
   "place_seat": true,
   "org": "Nestlé",
   "town": "Vevey"
@@ -5838,7 +5839,7 @@
   "recap": true,
   "place_seat": true,
   "org": "Helsana",
-  "town": "Zurich"
+  "town": "Dübendorf"
  },
  {
   "id": "ea6f196ecc340e7b",
@@ -6042,7 +6043,8 @@
   ],
   "ai_category": "incident",
   "ai_target": "Chocolatier Läderach",
-  "ai_seat": "Ennenda",
+  "ai_seat": "Glarus",
+  "place_seat": true,
   "org": "Läderach",
   "town": "Glarus"
  },
@@ -6111,7 +6113,8 @@
   ],
   "ai_category": "incident",
   "ai_target": "Chocolatier Läderach",
-  "ai_seat": "Ennenda",
+  "ai_seat": "Glarus",
+  "place_seat": true,
   "org": "Läderach",
   "town": "Glarus"
  },
@@ -6337,7 +6340,8 @@
   ],
   "ai_category": "incident",
   "ai_target": "Chocolatier Läderach",
-  "ai_seat": "Ennenda",
+  "ai_seat": "Glarus",
+  "place_seat": true,
   "org": "Läderach",
   "town": "Glarus"
  },
@@ -6766,10 +6770,10 @@
   "places": [
    "Zurich"
   ],
-  "ai_seat": "Zürich",
+  "ai_seat": "Dübendorf",
   "place_seat": true,
   "org": "Helsana",
-  "town": "Zurich"
+  "town": "Dübendorf"
  },
  {
   "id": "3295b996f3dc98e1",
@@ -7061,9 +7065,7 @@
   "ai_swiss": "yes",
   "ai_place": "",
   "first_seen": "2026-12-17T10:17:52Z",
-  "places": [
-   "Bern"
-  ],
+  "places": [],
   "cluster": "e9dc23346092d6f9"
  },
  {
