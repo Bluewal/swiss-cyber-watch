@@ -112,19 +112,23 @@ def describe(story: list[dict], gazetteer: Gazetteer, registry, patterns=()) -> 
     key = _most(keys)
     org = (registry.entities[key]["name"] if key in registry.by_hand
            else org_name([n for n in names if registry.resolve(n) == key] if key else names))
-    # The municipality named in the headline or teaser, else where the organisation is based (said so: the
-    # attack is not known to have happened there), else the place of the map.
+    # A place given by hand, else where the organisation is based (said so, unless an article names that town: the
+    # attack is not known to have happened there), else the municipality named in the headline or teaser, else the place
+    # of the map. The head office first since 23.12.2026: the town an article names is often another one (its dateline,
+    # "Lugano" for NonStop Gym; another victim's, Basel for Galaxus).
+    by_hand = _most([p for p in (gazetteer.find(i["ai_place"]) for i in own if i.get("ai_place") and "ai_place" in i.get("read", {})) if p])
     named = _most([p for p in (gazetteer.find(i.get("ai_place")) for i in own) if p])
+    written = {gazetteer.find(i.get("ai_place")) for i in own}
     if named and not named[0]:  # only a canton: a map city of it named in a headline says more
         cities = [p for i in own for n in places_in(i["title"], patterns)
                   for p in [gazetteer.of_map(n)] if p and p[1] == named[1] and not i.get("place_seat")]
         named = _most(cities) or named
-    seat = None if named else _most([p for p in (gazetteer.find(i.get("ai_seat")) for i in own) if p])
+    seat = None if by_hand else _most([p for p in (gazetteer.find(i.get("ai_seat")) for i in own) if p and p[0]])
     on_map = None if named or seat else _most([p for p in (gazetteer.of_map(n) for i in own for n in i.get("places") or []) if p])
-    place, canton = named or seat or on_map or ("", "")
+    place, canton = by_hand or seat or named or on_map or ("", "")
     # Whether a headline names it, as the press writes it: what any reader can check without opening the article.
     in_title = any(fold(n) in fold(i["title"]) for n in {org, *names} if n for i in story)
-    return {"org": org, "place": place, "canton": canton, "head_office": bool(seat), "in_title": in_title}
+    return {"org": org, "place": place, "canton": canton, "head_office": bool(seat) and seat not in written, "in_title": in_title}
 
 
 def settle_stories(items: list[dict], registry, places_cfg: dict, communes: dict) -> list[dict]:

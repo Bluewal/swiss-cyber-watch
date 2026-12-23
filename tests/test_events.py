@@ -87,17 +87,18 @@ class KnownSeats(unittest.TestCase):
                  {"category": "incident", "ai_target": "TCS", "ai_place": "Solothurn"}, {"category": "incident", "ai_target": "tl"},
                  {"category": "advisory", "ai_target": "TCS"}]
         ev.known_seats(items, {"TCS": "Vernier"}, entities)
-        self.assertEqual([i.get("ai_seat") for i in items], ["Vernier", "Vernier", None, None, None])
+        self.assertEqual([i.get("ai_seat") for i in items], ["Vernier", "Vernier", "Vernier", None, None])
 
     def test_a_seat_checked_by_hand_wins_over_the_model(self):
         """Visilab, 23.12.2026: the model gave Dietikon on two of its five articles; it is based in Meyrin."""
         def item(**more):
             return {"category": "incident", "ai_target": "Visilab", "ai_place": "", "ai_seat": "Dietikon", **more}
         items = [item(), item(ai_seat=""), item(ai_place="Sion"), item(read={"ai_seat": ""}, ai_seat="Lugano"), item(ai_target="Rolex"),
-                 item(ai_target="Migros Vaud", ai_seat="Ecublens (VD)"), item(ai_target="Migros Vaud", ai_seat="")]
+                 item(ai_target="Migros Vaud", ai_seat="Ecublens (VD)"), item(ai_target="Migros Vaud", ai_seat=""),
+                 item(ai_target="Migros Vaud", ai_seat="", ai_place="Yverdon")]
         ev.known_seats(items, {"Visilab": "Meyrin", "Migros": "Zürich"})
         self.assertEqual([i["ai_seat"] for i in items],
-                         ["Meyrin", "Meyrin", "Dietikon", "Lugano", "Dietikon", "Ecublens (VD)", "Zürich"])
+                         ["Meyrin", "Meyrin", "Meyrin", "Lugano", "Dietikon", "Ecublens (VD)", "Zürich", ""])
 
     def test_what_is_taken_out_leaves_nothing(self):
         """A correction or a seat removed from its list: the article is again as the model read it (23.12.2026: the value

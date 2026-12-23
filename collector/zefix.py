@@ -1,7 +1,9 @@
-"""Is an organisation really based where the AI model says? Asked of the commercial register (Zefix, Federal Office of
-Justice), in its open data (LINDAS, no account): one search per organisation, once, kept with the article ("zefix": the
-municipalities found). Confirmed or not found, the model's seat stays; contradicted, it is not shown and the incident,
-left with no place, opens an issue (tools/unplaced_issues.py). A head office checked by hand is not asked.
+"""Where is an organisation based? Asked of the commercial register (Zefix, Federal Office of Justice), in its open data
+(LINDAS, no account): one search per organisation, once, kept with the article ("zefix": the municipalities found). One
+municipality: it is the head office, whatever the AI model said or not. Several: the model's answer if it is one of them,
+else none is shown. Not found: the model's answer. A head office or a place given by hand is not asked. On the 41
+organisations of 23.12.2026: 15 with one municipality, 14 right (Feratel: its Swiss company, not where it hit); 7 with
+several, the right one always among them; 19 not found.
 
 Strict: only companies whose name is the organisation's, legal or generic words aside ("Visilab" / "VisilabGroup SA", not
 "Visilab Sion SA"), and the exact municipality ("Visilab Zürich AG", 12 km away, would have confirmed Dietikon). Tried on
@@ -70,16 +72,18 @@ def seats(organisation: str, fetcher) -> list[str]:
 
 
 def refused(item: dict) -> bool:
-    """The register knows the organisation, and not where the model says."""
+    """The register knows several companies of this name, and none where the model says."""
+    if len(item.get("zefix") or []) < 2:
+        return False
     seat = item.get("read", {}).get("ai_seat") or item.get("ai_seat")
-    return bool(item.get("zefix") and seat and town(seat) not in {town(t) for t in item["zefix"]})
+    return bool(seat and town(seat) not in {town(t) for t in item["zefix"]})
 
 
 def check(items: list[dict], by_hand_ids: set, fetcher=None) -> dict | None:
-    """Every seat the model gave to a Swiss incident with no other place. fetcher: None for a rebuild, which only applies
-    the answers kept. Returns {"asked", "error"}, None when nothing was to ask."""
-    todo = [i for i in items if i["swiss"] and i["category"] == "incident" and i.get("ai_target") and i.get("ai_seat")
-            and not i.get("ai_place") and not i.get("places") and i["id"] not in by_hand_ids]
+    """The head office of every organisation hit in a Swiss incident, but those given by hand. fetcher: None for a rebuild,
+    which only applies the answers kept. Returns {"asked", "error"}, None when nothing was to ask."""
+    todo = [i for i in items if i["swiss"] and i["category"] == "incident" and i.get("ai_target")
+            and i["id"] not in by_hand_ids]
     known = {org_key(i["ai_target"]): i["zefix"] for i in items if "zefix" in i and i.get("ai_target")}
     asked, error = 0, None
     for item in sorted(todo, key=lambda i: i["published"], reverse=True):
@@ -92,6 +96,10 @@ def check(items: list[dict], by_hand_ids: set, fetcher=None) -> dict | None:
                 error = str(exc)
         if key in known:
             item["zefix"] = known[key]
-            if refused(item):
+            if len(known[key]) == 1 and town(item.get("ai_seat")) != town(known[key][0]):
+                by_hand(item, "ai_seat", known[key][0])
+            elif len(known[key]) == 1 and item["ai_seat"] != known[key][0] and "(" in known[key][0]:
+                by_hand(item, "ai_seat", known[key][0])  # "Kilchberg" is two municipalities, "Kilchberg (ZH)" is one
+            elif refused(item):
                 by_hand(item, "ai_seat", "")
     return {"asked": asked, "error": error} if asked else None

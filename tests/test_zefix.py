@@ -39,20 +39,32 @@ class Zefix(unittest.TestCase):
         self.assertEqual([zefix.search_word(n) for n in ("Ville de Lausanne", "Kanton Bern", "AG", "Groupe Mutuel")],
                          [None, None, None, "mutuel"])
 
-    def test_a_contradicted_seat_is_not_shown(self):
-        """Visilab, 23.12.2026: the model gave Dietikon on some articles, Meyrin on others."""
+    def test_one_municipality_is_the_head_office(self):
+        """Visilab, 23.12.2026: the model gave Dietikon on some articles, Meyrin on others, nothing on the rest."""
         ask = register(("VisilabGroup SA", "Meyrin"), ("Visilab Zürich AG", "Zürich"))
-        items = [article("1"), article("2", "Meyrin"), article("3", ai_place="Sion")]
+        items = [article("1"), article("2", "Meyrin"), article("3", ""), article("4", ai_place="Sion")]
         self.assertEqual(zefix.check(items, set(), ask), {"asked": 1, "error": None})
-        self.assertEqual([i["ai_seat"] for i in items], ["", "Meyrin", "Dietikon"])
-        self.assertTrue(zefix.refused(items[0]))
         for _ in range(2):  # the next runs, and a rebuild, apply the answer kept without asking again
+            self.assertEqual([i["ai_seat"] for i in items], ["Meyrin"] * 4)
+            self.assertFalse(any(map(zefix.refused, items)))
             for i in items:
                 as_read(i)
+            self.assertEqual([i["ai_seat"] for i in items], ["Dietikon", "Meyrin", "", "Dietikon"])
             self.assertIsNone(zefix.check(items, set(), ask))
-            self.assertEqual([i["ai_seat"] for i in items], ["", "Meyrin", "Dietikon"])
         self.assertEqual(len(ask.asked), 1)
         self.assertNotIn("%0A", ask.asked[0])  # HTTP 400
+
+    def test_several_municipalities_only_check_the_model(self):
+        ask = register(("TCS", "Vernier"), ("TCS SA", "Horgen"))
+        items = [article("1", "Vernier", "TCS"), article("2", "Bern", "TCS"), article("3", "", "TCS")]
+        zefix.check(items, set(), ask)
+        self.assertEqual([i["ai_seat"] for i in items], ["Vernier", "", ""])
+        self.assertEqual([zefix.refused(i) for i in items], [False, True, False])
+
+    def test_the_register_tells_two_municipalities_of_one_name_apart(self):
+        item = article("1", "Kilchberg", "Sanatorium Kilchberg AG", ai_place="Kilchberg")
+        zefix.check([item], set(), register(("Sanatorium Kilchberg AG", "Kilchberg (ZH)")))
+        self.assertEqual(item["ai_seat"], "Kilchberg (ZH)")
 
     def test_not_found_and_checked_by_hand(self):
         items = [article("1", org="Dolder Grand"), article("2")]
