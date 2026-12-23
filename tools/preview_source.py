@@ -7,7 +7,8 @@ would join and the other Swiss articles. Written on 22.12.2026: watson in German
 added two wrong incidents.
 
 Several addresses, separated by spaces or commas, are previewed one after the other, each alone. Each report starts
-with what the outlet's robots.txt says about reading its feed.
+with what the outlet's robots.txt says about reading its feed. Where no AI crawler is refused, the start of the
+candidate's articles is read for the second AI question, as for a source marked "pages".
 
 Env: FEED_URL, CF_ACCOUNT_ID, CF_AIG_TOKEN, REPORT_MD.
 """
@@ -43,9 +44,11 @@ def allowed(url: str) -> str:
             f"AI crawlers refused: {', '.join(refused) or 'none'}")
 
 
-def preview(url: str, data: Path = ROOT / "site" / "data", fetcher=collect.fetch, now=None) -> str:
+def preview(url: str, data: Path = ROOT / "site" / "data", fetcher=collect.fetch, now=None, articles: bool = False) -> str:
     load = collect.load_json
-    source = {"id": CANDIDATE, "name": "Candidate", "kind": "press", "lang": "", "scope": "general", "urls": [url]}
+    source = {"id": CANDIDATE, "name": "Candidate", "kind": "press", "lang": "", "scope": "general", "urls": [url],
+              "pages": articles}
+    host = urllib.parse.urlsplit(url).netloc
 
     def with_candidate(path, default=None):
         got = load(path, default)
@@ -54,7 +57,7 @@ def preview(url: str, data: Path = ROOT / "site" / "data", fetcher=collect.fetch
         return got
 
     def only_candidate(address, *args, **kwargs):
-        if address != url:
+        if address != url and not (articles and urllib.parse.urlsplit(address).netloc == host):
             raise collect.FeedError("not read in a preview")
         return fetcher(address, *args, **kwargs)
 
@@ -86,7 +89,7 @@ def preview(url: str, data: Path = ROOT / "site" / "data", fetcher=collect.fetch
     ai, triage = meta.get("ai") or {}, (meta.get("ai") or {}).get("triage") or {}
     md = [f"# Preview of a source\n\n`{url}`\n",
           f"Read: {status['ok']} ({status['entries']} entries{', ' + status['error'] if status.get('error') else ''}). "
-          f"AI: {ai.get('error') or 'ok'}; triage: {triage.get('read')} read, {triage.get('kept')} let in, {triage.get('waiting')} not read (limit of a run).\n",
+          f"Articles read: {'yes' if articles else 'no'}. AI: {ai.get('error') or 'ok'}; triage: {triage.get('read')} read, {triage.get('kept')} let in, {triage.get('waiting')} not read (limit of a run).\n",
           f"**Incidents over 90 days: {count} -> {total}**\n"]
     moved = [i for k, i in after.items() if k in before and before[k]["cluster"] != i["cluster"]]
     for name, group in groups + ([("Stored articles whose incident would change", moved)] if moved else []):
@@ -107,7 +110,7 @@ def main() -> int:
             reports.append(f"# Preview of a source\n\n`{url}`\n\n{rights}\n")
             continue
         collect.ai.calls = 0  # each preview has the call budget of a run
-        reports.append(preview(url).replace("\n\nRead:", f"\n\n{rights}\n\nRead:", 1))
+        reports.append(preview(url, articles="AI crawlers refused: none" in rights).replace("\n\nRead:", f"\n\n{rights}\n\nRead:", 1))
     report = "\n---\n\n".join(reports)
     print(report)
     if os.environ.get("REPORT_MD"):
