@@ -177,6 +177,20 @@
       "pages": true
     },
     {
+      "id": "nau",
+      "daily": true,
+      "name": "nau.ch",
+      "kind": "press",
+      "lang": "de",
+      "scope": "general",
+      "verified": true,
+      "local": false,
+      "urls": [
+        "https://www.nau.ch/sitemap"
+      ],
+      "pages": true
+    },
+    {
       "id": "blick-de",
       "daily": true,
       "name": "Blick",

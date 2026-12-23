@@ -166,6 +166,7 @@
  "entities": {
     "tcs": {"name": "TCS", "aliases": ["Touring Club Schweiz", "Touring Club Suisse", "Touring Club Svizzero", "TCS Camping", "TCS Schweiz"]},
     "visilab": {"name": "Visilab", "aliases": ["VisilabGroup"]},
+    "vaudoise": {"name": "Vaudoise", "aliases": ["Vaudoise Assurances", "Vaudoise Versicherungen", "Vaudoise Assicurazioni"], "note": "22.12.2026; its French and German names share one word only"},
     "nonstop-gym": {"name": "NonStop Gym", "aliases": []},
     "zermatt-bergbahnen": {"name": "Zermatt Bergbahnen", "aliases": ["Bergbahnen Zermatt", "Zermatter Bergbahnen", "Les remontées mécaniques de Zermatt", "Remontées mécaniques de Zermatt", "Zermatt mountain railways"]},
   "tl": {
