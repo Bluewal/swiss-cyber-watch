@@ -47,6 +47,7 @@
     "https://www.20min.ch/story/datenklau-im-wallis-hacker-koennen-sich-besser-als-polizisten-oder-behoerde-ausgeben-103688954": {"same_as": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/", "note": "Join an incident (#282)"},
     "https://www.tio.ch/svizzera/attualita/1970050/attacco-hacker-rubati-i-dati-di-723-000-clienti-svizzeri-di-ikea": {"place": "", "note": "Zurich is only the news agency's dateline; Ikea Switzerland is based in Spreitenbach"},
     "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-vaudoise-von-datendiebstahl-betroffen": {"organisation": "Vaudoise", "same_as": "", "note": "As the headline says; the empty same_as undoes a first correction that joined it to the FMEP (live ticker)"},
-    "https://www.tio.ch/ticino/attualita/1970251/attacco-informatico-a-nonstopgym-potrebbero-essere-stati-sottratti-i-nomi-dei-clienti": {"place": "", "note": "Lugano is only the article's dateline; NonStop Gym is based in Geneva"}
+    "https://www.tio.ch/ticino/attualita/1970251/attacco-informatico-a-nonstopgym-potrebbero-essere-stati-sottratti-i-nomi-dei-clienti": {"place": "", "note": "Lugano is only the article's dateline; NonStop Gym is based in Geneva"},
+    "https://www.srf.ch/news/schweiz/auswirkung-hackerangriff-umsatzeinbussen-keine-fischereipatente-wegen-hackerangriff": {"organisation": "Fischerei- und Jagdverwaltung", "same_as": "https://www.inside-it.ch/kantone-nehmen-nach-cyberangriff-fischerei-und-jagdverwaltung-vom-netz-20261215", "note": "follow-up of the attack of 11 December on the fishing and hunting system of six cantons (#370)"}
   }
 }
