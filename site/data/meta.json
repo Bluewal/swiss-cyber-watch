@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T10:17:52Z",
+ "generated": "2026-12-23T10:47:55Z",
  "sources": [
   {
    "id": "admin-ch",
@@ -8,11 +8,11 @@
    "lang": "fr",
    "verified": true,
    "ok": true,
-   "url": "https://www.newsd.admin.ch/newsd/feeds/rss?lang=fr&org-nr=1&offer-nr=308",
+   "url": "https://d-nsbc-p.admin.ch/NSBSubscriber/feeds/rss?lang=fr&org-nr=1&kind=M",
    "entries": 499,
-   "kept": 12,
+   "kept": 11,
    "error": null,
-   "checked": "2026-12-23T10:17:52Z"
+   "checked": "2026-12-23T10:47:55Z"
   },
   {
    "id": "ofcs",
@@ -38,8 +38,8 @@
    "entries": 120,
    "kept": 5,
    "error": null,
-   "newest": "2026-12-23T10:09:19Z",
-   "checked": "2026-12-23T10:17:52Z"
+   "newest": "2026-12-23T10:26:00Z",
+   "checked": "2026-12-23T10:47:55Z"
   },
   {
    "id": "blick-fr",
@@ -52,8 +52,8 @@
    "entries": 47,
    "kept": 0,
    "error": null,
-   "newest": "2026-12-23T10:11:02Z",
-   "checked": "2026-12-23T10:17:52Z"
+   "newest": "2026-12-23T10:39:52Z",
+   "checked": "2026-12-23T10:47:55Z"
   },
   {
    "id": "ictjournal-articles",
@@ -93,7 +93,7 @@
    "kept": 3,
    "error": null,
    "newest": "2026-12-23T09:55:00Z",
-   "checked": "2026-12-23T10:17:52Z"
+   "checked": "2026-12-23T10:47:55Z"
   },
   {
    "id": "letemps-cyber",
@@ -106,7 +106,7 @@
    "entries": 21,
    "kept": 5,
    "error": null,
-   "checked": "2026-12-23T10:17:52Z"
+   "checked": "2026-12-23T10:47:55Z"
   },
   {
    "id": "lfm",
@@ -120,7 +120,7 @@
    "kept": 4,
    "error": null,
    "newest": "2026-12-23T09:51:02Z",
-   "checked": "2026-12-23T10:17:52Z"
+   "checked": "2026-12-23T10:47:55Z"
   },
   {
    "id": "rts-tech",
@@ -133,7 +133,7 @@
    "entries": 75,
    "kept": 9,
    "error": null,
-   "checked": "2026-12-23T10:17:52Z"
+   "checked": "2026-12-23T10:47:55Z"
   },
   {
    "id": "watson-fr",
@@ -146,8 +146,8 @@
    "entries": 111,
    "kept": 5,
    "error": null,
-   "newest": "2026-12-23T09:43:25Z",
-   "checked": "2026-12-23T10:17:52Z"
+   "newest": "2026-12-23T10:32:52Z",
+   "checked": "2026-12-23T10:47:55Z"
   },
   {
    "id": "20min-de",
@@ -161,7 +161,7 @@
    "kept": 18,
    "error": null,
    "newest": "2026-12-23T10:17:00Z",
-   "checked": "2026-12-23T10:17:52Z"
+   "checked": "2026-12-23T10:47:55Z"
   },
   {
    "id": "watson-de",
@@ -172,10 +172,10 @@
    "ok": true,
    "url": "https://www.watson.ch/api/2.0/rss/index.xml",
    "entries": 87,
-   "kept": 2,
+   "kept": 1,
    "error": null,
-   "newest": "2026-12-23T09:57:24Z",
-   "checked": "2026-12-23T10:17:52Z"
+   "newest": "2026-12-23T10:33:23Z",
+   "checked": "2026-12-23T10:47:55Z"
   },
   {
    "id": "blick-de",
@@ -185,11 +185,11 @@
    "verified": true,
    "ok": true,
    "url": "https://www.blick.ch/rss.xml",
-   "entries": 37,
+   "entries": 36,
    "kept": 0,
    "error": null,
-   "newest": "2026-12-23T10:04:24Z",
-   "checked": "2026-12-23T10:17:52Z"
+   "newest": "2026-12-23T10:43:08Z",
+   "checked": "2026-12-23T10:47:55Z"
   },
   {
    "id": "inside-it",
@@ -202,7 +202,7 @@
    "entries": 20,
    "kept": 3,
    "error": null,
-   "checked": "2026-12-23T10:17:52Z"
+   "checked": "2026-12-23T10:47:55Z"
   },
   {
    "id": "netzwoche",
@@ -228,7 +228,7 @@
    "entries": 100,
    "kept": 7,
    "error": null,
-   "checked": "2026-12-23T10:17:52Z"
+   "checked": "2026-12-23T10:47:55Z"
   },
   {
    "id": "srf",
@@ -241,8 +241,8 @@
    "entries": 92,
    "kept": 1,
    "error": null,
-   "newest": "2026-12-23T10:17:20Z",
-   "checked": "2026-12-23T10:17:52Z"
+   "newest": "2026-12-23T10:45:47Z",
+   "checked": "2026-12-23T10:47:55Z"
   },
   {
    "id": "itmagazine",
@@ -279,10 +279,10 @@
    "ok": true,
    "url": "https://media.tio.ch/files/domains/tio.ch/rss/rss_ticino.xml",
    "entries": 40,
-   "kept": 1,
+   "kept": 0,
    "error": null,
-   "newest": "2026-12-23T10:06:25Z",
-   "checked": "2026-12-23T10:17:52Z"
+   "newest": "2026-12-23T10:36:43Z",
+   "checked": "2026-12-23T10:47:55Z"
   },
   {
    "id": "swissinfo",
@@ -292,11 +292,11 @@
    "verified": true,
    "ok": true,
    "url": "https://www.swissinfo.ch/eng/sitemap-news.xml",
-   "entries": 30,
+   "entries": 29,
    "kept": 2,
    "error": null,
-   "newest": "2026-12-23T09:21:20Z",
-   "checked": "2026-12-23T10:17:52Z"
+   "newest": "2026-12-23T10:06:06Z",
+   "checked": "2026-12-23T10:47:55Z"
   },
   {
    "id": "thelocal",
@@ -352,11 +352,11 @@
   "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
   "ok": true,
   "error": null,
-  "labelled": 1,
+  "labelled": 0,
   "fallback": false,
   "triage": {
    "waiting": 0,
-   "read": 28,
+   "read": 21,
    "picked": 0,
    "kept": 0,
    "error": null
@@ -371,7 +371,7 @@
   "gateway": {
    "ok": true,
    "error": null,
-   "checked": "2026-12-23T10:17:52Z"
+   "checked": "2026-12-23T10:47:55Z"
   }
  }
 }

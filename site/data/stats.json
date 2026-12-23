@@ -690,10 +690,10 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-23T10:17:52Z",
+  "generated": "2026-12-23T10:47:55Z",
   "7": {
-   "stories": 54,
-   "incidents": 19,
+   "stories": 51,
+   "incidents": 18,
    "incident_started": {
     "1c9a7a418eeda7d9": "2026-12-22T14:19:07Z",
     "265dfbdc29bdb643": "2026-12-22T14:26:36Z",
@@ -714,9 +714,7 @@
     "00e67c4e5efc4c12": "2026-12-16T18:51:59Z",
     "4a8e103dd780ac92": "2026-12-09T17:45:11Z",
     "20a8bc8a94faab04": "2026-12-16T11:02:52Z",
-    "6f7d0aa246f68747": "2026-12-16T10:49:39Z",
-    "68d27dc18d18d51e": "2026-12-16T10:47:54Z",
-    "1c194a70cdcf98fe": "2026-12-16T05:48:21Z"
+    "6f7d0aa246f68747": "2026-12-16T10:49:39Z"
    },
    "official": 2,
    "incident_stories": [
@@ -739,9 +737,7 @@
     "00e67c4e5efc4c12",
     "4a8e103dd780ac92",
     "20a8bc8a94faab04",
-    "6f7d0aa246f68747",
-    "68d27dc18d18d51e",
-    "1c194a70cdcf98fe"
+    "6f7d0aa246f68747"
    ],
    "places": [
     {
@@ -762,8 +758,8 @@
     },
     {
      "name": "Lausanne",
-     "stories": 4,
-     "incidents": 3,
+     "stories": 3,
+     "incidents": 2,
      "last": "265dfbdc29bdb643",
      "newest": "2026-12-22T17:21:49Z",
      "started": "2026-12-22T14:26:36Z"
@@ -823,14 +819,6 @@
      "last": "ae3fa81624c33830",
      "newest": "2026-12-16T11:12:43Z",
      "started": ""
-    },
-    {
-     "name": "Engelberg",
-     "stories": 1,
-     "incidents": 1,
-     "last": "68d27dc18d18d51e",
-     "newest": "2026-12-16T10:47:54Z",
-     "started": "2026-12-16T10:47:54Z"
     },
     {
      "name": "Rheinfelden",
