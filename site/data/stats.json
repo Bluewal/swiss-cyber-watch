@@ -755,20 +755,20 @@
      "started": "2026-12-22T14:52:45Z"
     },
     {
-     "name": "Baden",
-     "stories": 3,
-     "incidents": 3,
-     "last": "8220f5e088597201",
-     "newest": "2026-12-23T13:43:56Z",
-     "started": "2026-12-23T11:45:09Z"
-    },
-    {
      "name": "Lausanne",
      "stories": 3,
      "incidents": 2,
      "last": "265dfbdc29bdb643",
      "newest": "2026-12-22T17:21:49Z",
      "started": "2026-12-22T14:26:36Z"
+    },
+    {
+     "name": "Baden",
+     "stories": 2,
+     "incidents": 2,
+     "last": "1c9a7a418eeda7d9",
+     "newest": "2026-12-22T18:54:59Z",
+     "started": "2026-12-22T14:19:07Z"
     },
     {
      "name": "Biel",
@@ -803,20 +803,20 @@
      "started": ""
     },
     {
-     "name": "Brig",
-     "stories": 1,
-     "incidents": 1,
-     "last": "acdf5a528b59d8c2",
-     "newest": "2026-12-23T14:15:21Z",
-     "started": "2026-12-23T13:19:00Z"
-    },
-    {
      "name": "Saanen",
      "stories": 1,
      "incidents": 1,
      "last": "f4c7f9d3a0e89717",
      "newest": "2026-12-19T15:32:15Z",
      "started": "2026-12-19T15:32:15Z"
+    },
+    {
+     "name": "Zermatt",
+     "stories": 1,
+     "incidents": 1,
+     "last": "acdf5a528b59d8c2",
+     "newest": "2026-12-23T14:15:21Z",
+     "started": "2026-12-23T13:19:00Z"
     }
    ]
   },
@@ -934,20 +934,20 @@
      "started": "2026-12-22T14:26:36Z"
     },
     {
-     "name": "Baden",
-     "stories": 3,
-     "incidents": 3,
-     "last": "8220f5e088597201",
-     "newest": "2026-12-23T13:43:56Z",
-     "started": "2026-12-23T11:45:09Z"
-    },
-    {
      "name": "St. Gallen",
      "stories": 3,
      "incidents": 3,
      "last": "4a8e103dd780ac92",
      "newest": "2026-12-16T12:40:08Z",
      "started": "2026-12-15T10:37:46Z"
+    },
+    {
+     "name": "Baden",
+     "stories": 2,
+     "incidents": 2,
+     "last": "1c9a7a418eeda7d9",
+     "newest": "2026-12-22T18:54:59Z",
+     "started": "2026-12-22T14:19:07Z"
     },
     {
      "name": "Biel",
@@ -988,14 +988,6 @@
      "last": "8de68ba7b245f461",
      "newest": "2026-12-21T11:10:40Z",
      "started": ""
-    },
-    {
-     "name": "Brig",
-     "stories": 1,
-     "incidents": 1,
-     "last": "acdf5a528b59d8c2",
-     "newest": "2026-12-23T14:15:21Z",
-     "started": "2026-12-23T13:19:00Z"
     },
     {
      "name": "Chur",
@@ -1060,6 +1052,14 @@
      "last": "e049037578a11bf8",
      "newest": "2026-12-15T09:20:49Z",
      "started": "2026-12-14T14:50:46Z"
+    },
+    {
+     "name": "Zermatt",
+     "stories": 1,
+     "incidents": 1,
+     "last": "acdf5a528b59d8c2",
+     "newest": "2026-12-23T14:15:21Z",
+     "started": "2026-12-23T13:19:00Z"
     }
    ]
   },
@@ -1179,20 +1179,20 @@
      "started": "2026-12-22T14:26:36Z"
     },
     {
-     "name": "Baden",
-     "stories": 3,
-     "incidents": 3,
-     "last": "8220f5e088597201",
-     "newest": "2026-12-23T13:43:56Z",
-     "started": "2026-12-23T11:45:09Z"
-    },
-    {
      "name": "St. Gallen",
      "stories": 3,
      "incidents": 3,
      "last": "4a8e103dd780ac92",
      "newest": "2026-12-16T12:40:08Z",
      "started": "2026-12-15T10:37:46Z"
+    },
+    {
+     "name": "Baden",
+     "stories": 2,
+     "incidents": 2,
+     "last": "1c9a7a418eeda7d9",
+     "newest": "2026-12-22T18:54:59Z",
+     "started": "2026-12-22T14:19:07Z"
     },
     {
      "name": "Biel",
@@ -1233,14 +1233,6 @@
      "last": "8de68ba7b245f461",
      "newest": "2026-12-21T11:10:40Z",
      "started": ""
-    },
-    {
-     "name": "Brig",
-     "stories": 1,
-     "incidents": 1,
-     "last": "acdf5a528b59d8c2",
-     "newest": "2026-12-23T14:15:21Z",
-     "started": "2026-12-23T13:19:00Z"
     },
     {
      "name": "Chur",
@@ -1305,6 +1297,14 @@
      "last": "e049037578a11bf8",
      "newest": "2026-12-15T09:20:49Z",
      "started": "2026-12-14T14:50:46Z"
+    },
+    {
+     "name": "Zermatt",
+     "stories": 1,
+     "incidents": 1,
+     "last": "acdf5a528b59d8c2",
+     "newest": "2026-12-23T14:15:21Z",
+     "started": "2026-12-23T13:19:00Z"
     }
    ]
   }
