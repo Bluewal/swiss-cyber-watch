@@ -1641,7 +1641,7 @@
    "org": "Läderach",
    "place": "Glarus",
    "canton": "GL",
-   "head_office": false,
+   "head_office": true,
    "in_title": true,
    "fixes": "",
    "articles": [
@@ -1919,7 +1919,7 @@
    "id": "75f29816e141dba4",
    "start": "2026-12-07T14:40:29Z",
    "org": "Helsana",
-   "place": "Zurich",
+   "place": "Dübendorf",
    "canton": "ZH",
    "head_office": true,
    "in_title": true,

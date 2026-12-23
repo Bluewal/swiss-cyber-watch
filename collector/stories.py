@@ -22,8 +22,9 @@ CLUSTER_WINDOW_DAYS = 4
 CLUSTER_THRESHOLD = 0.5
 # Same organisation, different language: names are mapped to one form before grouping.
 NAME_ALIASES = {"mobiliere": "mobiliar", "cff": "sbb", "ffs": "sbb", "rhetiques": "rhatischen", "rhatische": "rhatischen",
-                "poste": "post", "nestle": "nestle", "confederation": "bund"}
-ROUNDUP_RE = re.compile(r"(?:\b[A-ZÄÖÜÉ][\w-]+\s*,\s*){2,}|^(?:en bref|in kürze|kurz gemeldet|news)\b", re.I)
+                "poste": "post", "confederation": "bund"}
+LEAD_RE = re.compile(r"^(?:en bref|in kürze|kurz gemeldet|news)\b", re.I)
+ROUNDUP_RE = re.compile(r"(?:\b[A-ZÄÖÜÉ][\w-]+\s*,\s*){2,}|" + LEAD_RE.pattern, re.I)
 RARE_WORD_MAX = 8  # a word in at most this many stored titles is treated as a name
 GENERIC_WORDS = set("""
 cyberangriff cyberangriffe cyberattaque cyberattaques hackerangriff ransomware angriff attaque update suisse schweiz schweizer
@@ -46,8 +47,8 @@ def story_number(item: dict) -> tuple[str, str] | None:
     return (item["source"], found[1]) if found else None
 
 
-def merge(existing: list[dict], new: list[dict], now: dt.datetime, ambiguous: frozenset = frozenset()) -> list[dict]:
-    """Add new items, keep first_seen, drop expired ones, assign story clusters."""
+def merge(existing: list[dict], new: list[dict], now: dt.datetime) -> list[dict]:
+    """Add new items, keep first_seen, drop expired ones. A new article is a story of its own until events.group."""
     by_id = {item["id"]: item for item in existing}
     for item in new:
         if item["id"] in by_id:
@@ -55,7 +56,7 @@ def merge(existing: list[dict], new: list[dict], now: dt.datetime, ambiguous: fr
             # Keep history fields; refresh what the feed may have corrected.
             old.update({k: item[k] for k in ("title", "category", "swiss")})
             continue
-        item["first_seen"] = iso(now)
+        item["first_seen"], item["cluster"] = iso(now), item["id"]
         by_id[item["id"]] = item
 
     # An article rewritten for each new attack keeps the date it was opened: its headline is dated from when it was read,
@@ -74,8 +75,6 @@ def merge(existing: list[dict], new: list[dict], now: dt.datetime, ambiguous: fr
 
     oldest = now - dt.timedelta(days=KEEP_DAYS)
     items = [i for i in by_id.values() if parse_iso(i["published"]) >= oldest]
-    items.sort(key=lambda i: (i["published"], i["id"]))
-    assign_clusters(items, ambiguous)
     items.sort(key=lambda i: (i["published"], i["id"]), reverse=True)
     return items[:MAX_ITEMS]
 
@@ -172,7 +171,7 @@ def story_starts(items: list[dict]) -> dict[str, str]:
     return starts
 
 
-KNOWN_MAX = 30  # earlier incidents listed in the AI question, newest first
+KNOWN_MAX = 100  # earlier incidents listed in the AI question, newest first: all those of FOLLOW_UP_DAYS (39 on 23.12.2026)
 
 
 def known_incidents(items: list[dict], now: dt.datetime) -> list[tuple[str, str]]:
@@ -228,21 +227,46 @@ def apply_groups(items: list[dict]) -> None:
 
 FOLLOW_UP_DAYS = 90  # a later incident article on the same organisation is a follow-up of the incident
 ORG_STOP = {"ag", "sa", "gmbh", "sarl", "ltd", "the", "la", "le", "les", "l", "der", "die", "das", "de", "du", "des",
-            # generic words: "Stadt Zürich" is the city, not the insurer "Zurich"
-            "swiss", "schweiz", "suisse", "schweizer", "kanton", "canton", "stadt", "ville", "gemeinde", "commune",
-            "city", "town", "spital", "hopital", "schule", "ecole", "primarschule"}
+            "swiss", "schweiz", "suisse", "schweizer"}
+# What an organisation is, in one form for every language, kept as a word of its name: "Ville de Lausanne" and "Stadt
+# Lausanne" are one, "Stadt Zürich" is not the insurer "Zurich". Dropped until 23.12.2026: the name left was a place,
+# too vague to tie two articles, and a town hit would have been one incident per outlet.
+KINDS = {word: "=" + kind for kind, words in {
+    "town": "stadt ville citta city town gemeinde commune comune stadtverwaltung gemeindeverwaltung",
+    "canton": "kanton canton cantone etat staat",
+    "hospital": "spital hopital ospedale hospital kantonsspital",
+    "school": "schule ecole scuola school primarschule",
+    "university": "universitat universite universita university uni"}.items() for word in words.split()}
+# The places an authority, a hospital or a university is named by, in one form for every language.
+PLACE_ALIASES = {other: name for name, others in {
+    "geneve": "genf geneva ginevra", "basel": "bale basilea", "bern": "berne berna", "zurich": "zurigo",
+    "luzern": "lucerne lucerna", "fribourg": "freiburg friburgo", "valais": "wallis vallese", "vaud": "waadt",
+    "ticino": "tessin", "neuchatel": "neuenburg", "biel": "bienne", "sion": "sitten", "jura": "giura",
+    "graubunden": "grisons grigioni", "solothurn": "soleure soletta", "aargau": "argovie argovia",
+    "thurgau": "thurgovie turgovia", "schaffhausen": "schaffhouse sciaffusa", "zug": "zoug zugo", "glarus": "glaris",
+    "schwyz": "schwytz svitto", "nidwalden": "nidwald", "obwalden": "obwald"}.items() for other in others.split()}
+SAME_WORD = {**NAME_ALIASES, **PLACE_ALIASES, **KINDS}
 
 
 def org_key(name: str) -> frozenset:
     """The words of an organisation's name, accents and case aside, without legal forms and articles:
-    "Abacus Research AG" -> {abacus, research}, the same in French and German (NAME_ALIASES)."""
+    "Abacus Research AG" -> {abacus, research}, "Stadt Bern" and "Ville de Berne" -> {=town, bern}, the same in every
+    language (SAME_WORD). Nothing for a kind alone ("Universität", "la commune"): it names nobody."""
     words = (w for w in re.split(r"[^a-z0-9+]+", fold(name)) if len(w) >= 2 and w not in ORG_STOP)
-    return frozenset(NAME_ALIASES.get(w, w) for w in words)  # "La Mobilière" -> {mobiliar}
+    key = frozenset(SAME_WORD.get(w, w) for w in words)  # "La Mobilière" -> {mobiliar}
+    return key if key - kind_of(key) else frozenset()
+
+
+def kind_of(key: frozenset) -> set[str]:
+    return {w for w in key if w.startswith("=")}
 
 
 def same_org(a: frozenset, b: frozenset) -> bool:
     """One name is the other, or contained in it: "Abacus" and "Abacus Research", "Abacus-Systeme"; or the same letters
-    in one word or several: "NonStopGym" and "NonStop Gym" (23.12.2026, two incidents for one)."""
+    in one word or several: "NonStopGym" and "NonStop Gym" (23.12.2026, two incidents for one). Never two kinds: the
+    canton of Zürich, its university and the city are three."""
+    if kind_of(a) and kind_of(b) and kind_of(a) != kind_of(b):
+        return False
     return bool(a and b) and (a <= b or b <= a or bool(_joined(a) & _joined(b)))
 
 
@@ -257,23 +281,30 @@ def place_words(places_cfg: dict) -> frozenset:
     return frozenset(fold(p["name"]) for p in places_cfg.get("places", []))
 
 
-def check_stories(items: list[dict], ambiguous: frozenset = frozenset()) -> list[str]:
+def check_stories(items: list[dict], ambiguous: frozenset = frozenset(), registry=None) -> list[str]:
     """What the grouping must never produce, checked on the real data after every run (meta.json
     "consistency", which pings healthchecks.io /fail with the reason):
     - one Swiss incident story holding incidents on different organisations (seen 17.12.2026: the Zoo
       de Zurich inside the Swica story), unless the AI model or a correction tied them;
     - two Swiss incident stories on the same organisation that started within FOLLOW_UP_DAYS of each
       other (seen 17.12.2026: Axpo counted as five incidents).
+    registry: the names it knows as one organisation (entities.json, the model's "same") are one here too. A recap names
+    several organisations and tells nothing about its story.
     A test checks chosen cases; this checks every story, so a new kind of mistake shows the day it happens."""
+    def key_of(name: str) -> frozenset:
+        entity = registry.resolve(name) if registry else None
+        return org_key(registry.entities[entity]["name"]) if entity else org_key(name)
+
     problems = []
     stories = stories_by_cluster(items)
     starts = []
     for cid, story in stories.items():
-        named = [i for i in story if i["swiss"] and i["category"] == "incident" and i.get("ai_target")]
+        named = [i for i in story if i["swiss"] and i["category"] == "incident" and i.get("ai_target")
+                 and not i.get("recap") and "+++" not in i["title"]]
         if not named or any(i.get("separate") for i in story):
             continue
         tied = any(i.get("ai_same") or i.get("same_as") for i in story)
-        keys = {org_key(i["ai_target"]) for i in named} - {frozenset()}
+        keys = {key_of(i["ai_target"]) for i in named} - {frozenset()}
         # Names with no word in common: "Abacus Research" and "Abacus-Systeme" are one organisation.
         if not tied and any(not a & b and not same_org(a, b) for a in keys for b in keys):
             problems.append("one story, several organisations: "

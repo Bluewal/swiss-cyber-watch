@@ -29,10 +29,11 @@ from pathlib import Path
 import ai
 import events
 import pages
+import zefix
 from common import (  # noqa: F401  re-exported: collect.X keeps working for the tests and tools
     ROOT, COLLECTOR, DATA, KEEP_DAYS, UTC, fold,
     clean_text, safe_link, iso, parse_iso, parse_date, FeedError,
-    fetch, write_json, load_json,
+    fetch, write_json, load_json, as_read, by_hand,
 )
 from stories import (  # noqa: F401  re-exported: collect.X keeps working for the tests and tools
     ROUNDUP_RE, merge, assign_clusters, known_incidents, stories_by_cluster,
@@ -361,15 +362,17 @@ def apply_corrections(items: list[dict], corrections: dict) -> list[dict]:
         # stories, a separate article too.
         # The organisation shown in bold in the incident log ("" shows none).
         if isinstance(fix.get("organisation"), str):
-            item["ai_target"] = fix["organisation"].strip()
-        # Where the organisation is based, by hand, when the AI model was not sure: placed as a head office.
+            by_hand(item, "ai_target", fix["organisation"].strip())
+        # Where the organisation is based, by hand, when the AI model was not sure: placed as a head office, even when it
+        # had read a place in the article.
         if isinstance(fix.get("seat"), str):
-            item["ai_seat"] = fix["seat"].strip()
+            by_hand(item, "ai_seat", fix["seat"].strip())
+            by_hand(item, "ai_place", "")
         # Where the incident hit, by hand (a Swiss resort hit through a foreign supplier): placed as reported,
         # never as a head office.
         if isinstance(fix.get("place"), str):
-            item["ai_place"] = fix["place"].strip()
-            item["ai_seat"] = ""
+            by_hand(item, "ai_place", fix["place"].strip())
+            by_hand(item, "ai_seat", "")
         if fix.get("separate") is True:
             item["separate"] = True
         if isinstance(fix.get("same_as"), str) and fix["same_as"] != item["link"]:
@@ -596,7 +599,10 @@ def unplaced_incidents(items: list[dict], stories: list[str]) -> list[dict]:
             lead = lead_item(group)
             print(f"[info] incident with no place: {lead['title']}", file=sys.stderr)
             unplaced.append({"ids": sorted(i["id"] for i in group), "title": lead["title"],
-                             "link": lead["link"], "source": lead["source_name"]})
+                             "link": lead["link"], "source": lead["source_name"],
+                             # The commercial register contradicts the AI model: both answers, for the issue.
+                             **({"seat": bad["read"]["ai_seat"], "register": bad["zefix"], "org": bad["ai_target"]} if (bad := next(
+                                 (i for i in group if zefix.refused(i) and i.get("read", {}).get("ai_seat")), None)) else {})})
     return unplaced
 
 
@@ -694,11 +700,11 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
 
     # 4. Labels, then the corrections by hand, which always win.
     for item in existing + new_items:
+        as_read(item)
         set_labels(item, known[item["source"]], rules)
         item["source_name"] = known[item["source"]]["name"]  # a renamed source renames its old items
     places_cfg = load_json(data_dir / "places.json", {})
-    items = merge(apply_corrections(existing, corrections), apply_corrections(new_items, corrections), now,
-                  place_words(places_cfg))
+    items = merge(apply_corrections(existing, corrections), apply_corrections(new_items, corrections), now)
 
     # 5. Places: the headline's own, then those the AI model read, new ones being added to the map.
     patterns = place_patterns(places_cfg)
@@ -710,7 +716,11 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
             item["ai_target"] = ""
     if not offline:
         ask_again(items, teasers, known, rules, now, fetcher, ai_status, (previous_meta.get("ai") or {}).get("gateway"))
-    events.known_seats(items, seats, entities)
+    checked = events.known_seats(items, seats, entities)
+    register_check = zefix.check(items, checked, None if offline else fetcher)
+    if register_check:
+        log_status(not register_check["error"], f"commercial register: {register_check['asked']} head offices asked",
+                   register_check["error"])
     extra_places = ai_places(items, places_cfg, patterns, communes)
 
     # 6. Stories: a Swiss incident is one organisation attacked, within FOLLOW_UP_DAYS (collector/events.py, the
@@ -750,7 +760,12 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     meta = {"generated": iso(now), "sources": health}
     if ai_status:
         meta["ai"] = ai_status
-    consistency = (check_periods(stats["periods"]) + check_stories(items, place_words(places_cfg))
+    down = previous_meta.get("zefix") if register_check is None else (  # since when the commercial register fails
+        {"error": register_check["error"], "since": (previous_meta.get("zefix") or {}).get("since") or iso(now)}
+        if register_check["error"] else None)
+    if down:
+        meta["zefix"] = down
+    consistency = (check_periods(stats["periods"]) + check_stories(items, place_words(places_cfg), registry)
                    + check_week(summary.get("week"))
                    + keep_register(data_dir, items, registry, places_cfg, communes, corrections, offtopic))
     if consistency:
@@ -786,6 +801,10 @@ def health_problems(meta: dict, radar: dict | None, now: dt.datetime) -> list[st
     if model.get("fallback"):
         problems.append(f"AI main model failed ({model.get('handover')}), fallback {model.get('model')} used: "
                         "check the AI Gateway credits, or choose a new main model with the AI shadow test")
+    register = meta.get("zefix") or {}
+    if register.get("since") and now - parse_iso(register["since"]) >= FAILING_ALERT:
+        problems.append(f"commercial register failing since {register['since'][:10]} ({register.get('error')}): "
+                        "the AI model's head offices are shown unchecked")
     # A source down without a break for FAILING_ALERT (ransomware.live and Radar included); one that
     # fails now and then, or is simply quiet, is not an alarm.
     for src in meta.get("sources", []):
