@@ -78,6 +78,9 @@ button, select, input { font: inherit; color: inherit; }
 .navlink::before { content: "/"; color: var(--fg-faint); margin-right: 2px; }
 .navlink:hover, .navlink.active { color: var(--fg-strong); }
 .navlink.active::before { color: var(--blue); }
+/* A phone has no room for four: the site's name, beside them, already leads to the dashboard. */
+@media (max-width: 460px) { .topnav .periods .navlink:first-child { display: none; } }
+@media (max-width: 360px) { .topnav, .periods { gap: 10px; } .topnav .navlink { font-size: 12px; } }
 .prose-page { padding-top: 28px; max-width: 900px; }
 .prose-page p { margin: 10px 0; }
 .prose-page strong { color: var(--fg-strong); font-weight: 500; }
@@ -712,6 +715,12 @@ li.glow .new-pill { animation: pop .45s cubic-bezier(.2, .8, .2, 1) .3s both; }
 .more::before { content: "$ "; color: var(--ok); }
 .more:hover { border-color: var(--border-bright); color: var(--fg-strong); }
 .more[hidden] { display: none; }
+/* Under the incidents: more of the period, or all of them. */
+.inc-ways { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+.inc-ways .more { margin: 0; }
+.inc-ways a.more { color: var(--blue); border-color: color-mix(in srgb, var(--blue) 45%, var(--border)); }
+.inc-ways a.more:hover { color: var(--fg-strong); }
+@media (max-width: 430px) { .inc-ways .more { padding: 6px 11px; font-size: 13px; } }
 
 /* Sources */
 .sources summary { cursor: pointer; list-style: none; }

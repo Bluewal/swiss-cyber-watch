@@ -26,6 +26,7 @@ ARTICLE_FIELDS = ("id", "published", "source", "source_name", "lang", "category"
 # More entries than this leaving in one run is a bug or a broken data file, not corrections: nothing is written.
 MAX_WITHDRAWN = 3
 SAME_KM = 5
+COUNTRY_RE = re.compile(r"\s+(schweiz|suisse|svizzera|switzerland)$", re.I)
 
 
 class RegisterError(Exception):
@@ -92,13 +93,25 @@ def _most(values: list):
     return Counter(values).most_common(1)[0][0] if values else None
 
 
+def org_name(names: list[str]) -> str:
+    """The name to keep for good: the one most articles use, the shorter one on a tie. "Ikea Schweiz" counts as
+    "Ikea" when an article also writes "Ikea" alone; "Crédit Suisse" stays whole, nobody writes "Crédit"."""
+    alone = {fold(n) for n in names}
+    short = [s if fold(s := COUNTRY_RE.sub("", n)) in alone else n for n in names]
+    votes = Counter(fold(n) for n in short)
+    best = min(votes, key=lambda k: (-votes[k], len(k)), default="")
+    return _most([n for n in short if fold(n) == best]) or ""
+
+
 def describe(story: list[dict], gazetteer: Gazetteer, registry, patterns=()) -> dict:
     """Organisation and place of a live story, from its articles (oldest first). A recap ("En bref: Omega,
     Axpo…") speaks of several incidents: it gives neither, unless the story has nothing else."""
     own = [i for i in story if i["category"] == "incident" and not i.get("recap")] or story
     names = [i["ai_target"] for i in own if i.get("ai_target")]
     keys = [k for k in (registry.resolve(n) for n in names) if k]
-    org = registry.entities[_most(keys)]["name"] if keys else _most(names) or ""
+    key = _most(keys)
+    org = (registry.entities[key]["name"] if key in registry.by_hand
+           else org_name([n for n in names if registry.resolve(n) == key] if key else names))
     # The municipality named in the headline or teaser, else where the organisation is based (said so: the
     # attack is not known to have happened there), else the place of the map.
     named = _most([p for p in (gazetteer.find(i.get("ai_place")) for i in own) if p])
@@ -113,7 +126,8 @@ def describe(story: list[dict], gazetteer: Gazetteer, registry, patterns=()) -> 
 
 
 def _article(item: dict) -> dict:
-    return {k: item[k] for k in ARTICLE_FIELDS}
+    """A recap says so: its headline is about several incidents, so it never stands for one of them."""
+    return {**{k: item[k] for k in ARTICLE_FIELDS}, **({"recap": True} if item.get("recap") else {})}
 
 
 def _hand(entry: dict, fixes: dict) -> list[tuple[str, dict]]:

@@ -79,7 +79,7 @@ The collector, in `collector/` (Python, standard library only):
 | `places.py` | Places named in headlines (`places.json`) and the ones the AI model read. |
 | `external.py` | Ransomware.live (aggregates only), Cloudflare Radar. |
 | `outputs.py` | The files the site reads: stats, history, periods, summary, Atom feeds. |
-| `register.py` | The register: every incident kept for good, one file per year (`site/data/register-<year>.json`). |
+| `register.py` | The register: every incident kept for good, one file per year (`site/data/register-<year>.json`). Its pages (`/register`, one per year and one per incident, CSV, sitemap) are written from that file on request by [`functions/_lib/register.mjs`](functions/_lib/register.mjs). |
 | `common.py` | Shared helpers: paths, text, dates, fetching. |
 
 Every week, a read-only check of everything worth looking at: [`docs/CHECKS.md`](docs/CHECKS.md) (with `tools/weekly_check.py`, and `tools/page_check.py` for the figures the page shows).

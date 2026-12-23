@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/data/*", "/feed.xml", "/feed-incidents.xml"],
+  "include": ["/data/*", "/feed.xml", "/feed-incidents.xml", "/register", "/register/*", "/sitemap.xml"],
   "exclude": []
 }

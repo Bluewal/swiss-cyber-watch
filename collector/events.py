@@ -95,6 +95,7 @@ class Registry:
     def __init__(self, data: dict | None = None, ambiguous: frozenset = frozenset()):
         self.entities: dict[str, dict] = {k: {"name": v["name"], "aliases": list(v.get("aliases", []))}
                                           for k, v in (data or {}).items() if isinstance(v, dict) and v.get("name")}
+        self.by_hand = frozenset(self.entities)  # their name is chosen, the others' is the first one met
         self.ambiguous = ambiguous
         # "same" answers of the AI model between two names with no word in common: not applied, listed for the
         # weekly check (tools/weekly_check.py); a yes adds the alias to collector/entities.json.

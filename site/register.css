@@ -1,0 +1,105 @@
+/* The register's pages (functions/_lib/register.mjs), on top of style.css. */
+.reg { max-width: 1200px; padding-top: 36px; padding-bottom: 40px; }
+.reg h1 { margin: 0; font-family: var(--display); font-size: clamp(26px, 4vw, 38px); line-height: 1.15; letter-spacing: -.01em; color: var(--fg-strong); text-wrap: balance; overflow-wrap: anywhere; }
+.reg h2 { margin: 0; font-family: var(--display); font-size: 20px; line-height: 1.3; color: var(--fg-strong); }
+.reg-lede { margin: 12px 0 0; max-width: 720px; font: 16px/1.55 var(--read); }
+.reg-note { margin: 10px 0 0; max-width: 720px; font: 14px/1.55 var(--read); color: var(--chart-dim); }
+.reg-sum { margin: 24px 0 0; color: var(--chart-dim); }
+.reg-sum b { color: var(--fg-strong); }
+.reg-sum .hot { color: var(--crit); font-size: 20px; }
+.reg-years { margin: 6px 0 0; color: var(--chart-dim); font-size: 13px; }
+.reg [hidden] { display: none !important; }
+
+.reg-find { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 28px 0 0; }
+.reg-find label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--fg-dim); }
+.reg-find label:first-child { flex: 1 1 240px; max-width: 420px; }
+.reg-find input, .reg-find select { height: 44px; padding: 0 12px; border: 1px solid var(--control-line); border-radius: 6px; background: var(--bg-elevated); color: var(--fg-strong); font-size: 14px; }
+.reg-find p { margin: 0; height: 44px; display: flex; align-items: center; font-size: 13px; color: var(--chart-dim); }
+#reg-none { margin: 32px 0 0; }
+
+.reg-month { margin: 30px 0 0; }
+.reg-month summary { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 4px 0 10px; cursor: pointer; list-style: none; }
+.reg-month summary::-webkit-details-marker { display: none; }
+.reg-month summary h2::after { content: " +"; color: var(--blue); }
+.reg-month[open] summary h2::after { content: " −"; }
+.reg-month summary span { font-size: 13px; color: var(--fg-dim); }
+
+/* One lamp per incident, day by day; a day pressed shows only its incidents. */
+.reg-days { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: stretch; min-height: 58px; margin: 0 0 14px; }
+.reg-days > * { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px; min-width: 0; padding: 6px 0 4px; border: 0; border-radius: 5px; background: none; }
+.reg-days button { cursor: pointer; transition: background-color .15s; }
+.reg-days button:hover { background: color-mix(in srgb, var(--blue) 12%, transparent); }
+.reg-days button[aria-pressed="true"] { background: color-mix(in srgb, var(--blue) 22%, transparent); }
+.reg-days button[aria-pressed="true"] span { color: var(--fg-strong); }
+.reg-days i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--crit); }
+.reg-days span span, .reg-days button span { margin-top: 3px; font-size: 10.5px; line-height: 1.3; color: var(--fg-dim); }
+
+.reg-box { border: 1px solid var(--border); border-radius: 10px; background: var(--bg-elevated); padding: 2px 18px; }
+.reg-box table { table-layout: fixed; margin: 0; font-size: 13px; }
+.reg-box th, .reg-box td { padding: 11px 12px 11px 0; vertical-align: top; }
+.reg-box thead th { border-top: 0; font-size: 12px; }
+.reg-box thead th:nth-child(1) { width: 9%; } .reg-box thead th:nth-child(2) { width: 22%; } .reg-box thead th:nth-child(3) { width: 18%; } .reg-box thead th:nth-child(5) { width: 8%; }
+.reg-box tbody tr { transition: background-color .15s; }
+.reg-box tbody tr:hover { background: color-mix(in srgb, var(--blue) 5%, transparent); }
+.reg-box .d, .reg-box .p span { color: var(--chart-dim); }
+.reg-box tbody th { font-size: 13.5px; font-weight: 700; overflow-wrap: anywhere; }
+.reg-box tbody th a { color: var(--org-fg); }
+.reg-box tbody th a::after { content: " →"; opacity: 0; transition: opacity .18s; }
+.reg-box tbody tr:hover th a::after, .reg-box tbody th a:focus-visible::after { opacity: 1; }
+.reg-box tbody th a:hover { color: var(--fg-strong); }
+.reg-box small { display: block; margin-top: 1px; font-size: 12px; color: var(--fg-dim); }
+.reg-box .t { font: 14.5px/1.45 var(--read); }
+.reg-box .t a { color: var(--fg-strong); }
+.reg-box .t a:hover { color: var(--blue); }
+.reg-box .n span { display: none; }
+
+.reg-how { max-width: 760px; margin: 44px 0 0; padding: 22px 0 0; border-top: 1px solid var(--border); font: 15px/1.6 var(--read); }
+.reg-how p { margin: 10px 0 0; }
+
+/* One incident: its articles, in the order they came out. */
+.reg-one { max-width: 860px; margin: 0 auto; }
+.reg-back { font-size: 13px; }
+.reg-one h1 { margin-top: 16px; }
+.reg-facts { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 24px 0 0; }
+.reg-facts dt { font-size: 12px; color: var(--fg-dim); }
+.reg-facts dd { margin: 0; color: var(--fg-strong); }
+.reg-facts dd span { color: var(--chart-dim); }
+.reg-again { margin: 18px 0 0; font-size: 13px; }
+.reg-one h2 { margin: 34px 0 4px; }
+.reg-line { position: relative; list-style: none; margin: 0; padding: 0; }
+.reg-line::before { content: ""; position: absolute; left: 3px; top: 24px; bottom: 36px; width: 1px; background: color-mix(in srgb, var(--crit) 40%, transparent); }
+.reg-line li { position: relative; display: flex; flex-wrap: wrap; gap: 2px 18px; padding: 12px 0 12px 26px; }
+.reg-line li::before { content: ""; position: absolute; left: 0; top: 20px; width: 7px; height: 7px; border-radius: 50%; background: var(--crit); box-shadow: 0 0 6px var(--crit); }
+.reg-line time { flex: 0 0 104px; font-size: 13px; line-height: 1.75; color: var(--chart-dim); }
+.reg-line div { flex: 1 1 260px; min-width: 0; }
+.reg-line a { color: var(--fg-strong); font: 15.5px/1.45 var(--read); overflow-wrap: anywhere; }
+.reg-line a:hover { color: var(--blue); }
+.reg-line small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--chart-dim); }
+.reg-near { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin: 30px 0 0; padding: 18px 0 0; border-top: 1px solid var(--border); font-size: 13px; }
+
+@media (max-width: 760px) {
+  .reg { padding-left: 16px; padding-right: 16px; padding-top: 24px; }
+  .reg-box { border: 0; background: none; padding: 0; }
+  .reg-box table, .reg-box tbody { display: block; }
+  .reg-box thead { display: none; }
+  .reg-box tbody tr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 8px; padding: 13px 0; border-top: 1px solid var(--border); }
+  .reg-box th, .reg-box td { padding: 0; border: 0; }
+  .reg-box .d, .reg-box .p, .reg-box .n { grid-row: 1; font-size: 12px; line-height: 1.6; color: var(--chart-dim); }
+  .reg-box .p::before { content: "· "; }
+  .reg-box .p small { display: inline; font-size: 12px; color: inherit; }
+  .reg-box .p small::before { content: " ("; } .reg-box .p small::after { content: ")"; }
+  .reg-box .n span { display: inline; }
+  .reg-box tbody th { grid-column: 1 / -1; margin-top: 4px; font-size: 15px; }
+  .reg-box tbody th a { display: block; padding: 3px 0; }
+  .reg-box .t { grid-column: 1 / -1; font-size: 15px; }
+}
+
+/* Drawn once when the page opens, never again; nothing moves for a reader who asked for no motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .reg-org { view-transition-name: reg-org; }
+  .reg-days { animation: reg-across .9s cubic-bezier(.3, .7, .3, 1) both; }
+  .reg-line { animation: reg-down .9s cubic-bezier(.3, .7, .3, 1) both; }
+}
+@keyframes reg-across { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes reg-down { from { clip-path: inset(0 0 100% -8px); } to { clip-path: inset(0 0 0 -8px); } }
