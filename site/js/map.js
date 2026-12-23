@@ -134,7 +134,7 @@ function toast(text) {
 // locked on (style.css, .inc-row.target), and its places answer on the map.
 function focusIncident(id8, scroll = true) {
   const item = ITEMS.find((i) => i.id.startsWith(id8));
-  if (!item) { toast("this incident is no longer on the site: articles are kept 120 days"); return; }
+  if (!item) { location.replace(`/register/incident-${id8}`); return; }  // articles leave after 120 days, the register keeps them
   const newest = Math.max(...ITEMS.filter((i) => i.cluster === item.cluster).map((i) => Date.parse(i.published)));
   const age = (dataTime() - newest) / 86400e3;
   if (age > state.days) {

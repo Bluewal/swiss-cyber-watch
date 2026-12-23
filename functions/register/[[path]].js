@@ -10,6 +10,10 @@ export async function onRequest({ request, env, next }) {
   if (!byYear.length) return answer("The register cannot be read right now. Please try again in a few minutes.", "text/plain; charset=utf-8", 503, { "Retry-After": "600", "Cache-Control": "no-store" });
 
   if (path === "/register") return redirect(`/register/${byYear[0][0]}`, 302);
+  // An old link to the dashboard (#incident-…), whose article is no longer there: the register still has it.
+  const old = /^\/register\/incident-([0-9a-f]{8})$/.exec(path);
+  const gone = old && find(byYear.flatMap(([, entries]) => entries), old[1]);
+  if (gone) return redirect(address(gone));
   const m = /^\/register\/(\d{4})(\.csv|\/[a-z0-9-]+)?$/.exec(path);
   const year = m && Number(m[1]), list = m && (byYear.find(([y]) => y === year) || [])[1];
   if (list && !m[2]) return answer(yearPage(year, list, byYear.map(([y]) => y)));

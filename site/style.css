@@ -558,8 +558,6 @@ section.panel, .panel h2[id] { scroll-margin-top: 72px; }
 .quiet-go:hover b { color: var(--fg-strong); }
 .incidents .inc-follow { color: var(--fg-dim); font-size: 12px; margin: 0 0 8px; }
 /* Under the incident log: a missing incident can be reported (about.html#corrections). */
-.missed { display: inline-block; margin-top: 8px; font-size: 12px; color: var(--blue); text-decoration: none; }
-.missed:hover, .missed:focus-visible { text-decoration: underline; }
 
 /* Charts */
 .chart { width: 100%; height: 150px; }

@@ -122,7 +122,9 @@ def describe(story: list[dict], gazetteer: Gazetteer, registry, patterns=()) -> 
     seat = None if named else _most([p for p in (gazetteer.find(i.get("ai_seat")) for i in own) if p])
     on_map = None if named or seat else _most([p for p in (gazetteer.of_map(n) for i in own for n in i.get("places") or []) if p])
     place, canton = named or seat or on_map or ("", "")
-    return {"org": org, "place": place, "canton": canton, "head_office": bool(seat)}
+    # Whether a headline names it, as the press writes it: what any reader can check without opening the article.
+    in_title = any(fold(n) in fold(i["title"]) for n in {org, *names} if n for i in story)
+    return {"org": org, "place": place, "canton": canton, "head_office": bool(seat), "in_title": in_title}
 
 
 def _article(item: dict) -> dict:

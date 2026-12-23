@@ -60,13 +60,14 @@ class Pages(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         year = {"year": 2026, "incidents": [
-            entry(A, "Ikea", article(A), article(B, "Ikea, Vaudoise…", "2026-12-22T18:00:00Z", recap=True, lang="en")),
+            entry(A, "Ikea", article(A), article(B, "Ikea, Vaudoise…", "2026-12-22T18:00:00Z", recap=True, lang="en", source_name="Y")),
             entry(C, '<b onclick="x">Evil & "Co"', article(C, "=1+1;<script>alert(1)</script>", "2026-12-20T00:00:00Z", link="javascript:alert(1)")),
             entry(D, "IKEA", article(D, when="2026-10-08T05:46:13Z")),
+            entry("ffffffff66666666", "Warned", article("ffffffff66666666", ""), in_title=False),
             entry("eeeeeeee55555555", "", article("eeeeeeee55555555", "Minister among alleged victims"))]}
         cls.r = ask({"data/register-2026.json": year}, "/register", "/register/", "/register/2026", "/register/2026.csv", "/sitemap.xml",
                     "/register/2026/ikea-aaaaaaaa", "/register/2026/old-name-bbbbbbbb", "/register/2026/b-onclick-x-evil-co-cccccccc",
-                    "/register/2026/ikea-99999999", "/register/2031", "/register/2026/a/b")
+                    "/register/incident-bbbbbbbb", "/register/2026/warned-ffffffff", "/register/2026/ikea-99999999", "/register/2031", "/register/2026/a/b")
 
     def test_addresses(self):
         r = self.r
@@ -75,6 +76,7 @@ class Pages(unittest.TestCase):
         self.assertEqual(r["/register/2026/ikea-aaaaaaaa"]["status"], 200)
         # Another name, or the id of another of its articles: the incident's address, for good.
         self.assertEqual((r["/register/2026/old-name-bbbbbbbb"]["status"], r["/register/2026/old-name-bbbbbbbb"]["to"]), (301, "/register/2026/ikea-aaaaaaaa"))
+        self.assertEqual(r["/register/incident-bbbbbbbb"]["to"], "/register/2026/ikea-aaaaaaaa")
         for path in ("/register/2026/ikea-99999999", "/register/2031", "/register/2026/a/b"):
             self.assertEqual(r[path]["status"], 404, path)
             self.assertIn("noindex", r[path]["body"])
@@ -90,7 +92,7 @@ class Pages(unittest.TestCase):
     def test_content(self):
         year, one = self.r["/register/2026"]["body"], self.r["/register/2026/ikea-aaaaaaaa"]["body"]
         self.assertNotIn("Minister", year)  # no organisation named: not listed
-        self.assertIn('<b class="hot">3</b>', year)
+        self.assertIn('<b class="hot">4</b>', year)
         self.assertIn("covers several incidents", one)
         self.assertIn("Also in the register: <a href=\"/register/2026/ikea-dddddddd\">8 October 2026</a>", one)
         self.assertIn("22 Dec 15:19", one)  # Swiss time
@@ -99,6 +101,21 @@ class Pages(unittest.TestCase):
         for path in ("/register/2026", "/register/2026/ikea-aaaaaaaa"):
             self.assertIn(f"<loc>https://swisscyberwat.ch{path}</loc>", self.r["/sitemap.xml"]["body"])
             self.assertIn(f'<link rel="canonical" href="https://swisscyberwat.ch{path}">', self.r[path]["body"])
+
+    def test_what_search_engines_get(self):
+        """An organisation no headline names is on the site, not offered to search engines; nor is a single new report."""
+        page = self.r["/register/2026/warned-ffffffff"]
+        self.assertEqual(page["status"], 200)
+        self.assertIn('content="noindex"', page["body"])
+        self.assertIn("title not kept", page["body"])
+        self.assertNotIn("warned", self.r["/sitemap.xml"]["body"])
+        self.assertNotIn("noindex", self.r["/register/2026/ikea-aaaaaaaa"]["body"])
+        code = """import { settled } from "./functions/_lib/register.mjs";
+const e = (n, more) => ({ start: "2026-12-22T00:00:00Z", articles: Array.from({ length: n }, (_, i) => ({ source_name: "O" + i })), ...more });
+const day = (d) => Date.parse("2026-12-22T00:00:00Z") + d * 86400e3;
+console.log(JSON.stringify([settled(e(1), day(1)), settled(e(1), day(4)), settled(e(2), day(0)), settled(e(2, { in_title: false }), day(9))]));"""
+        done = subprocess.run(["node", "--input-type=module", "-e", code], cwd=ROOT, capture_output=True, text=True, timeout=30)
+        self.assertEqual(json.loads(done.stdout or "null"), [False, True, True, False], done.stderr[-500:])
 
     def test_same_headers_as_the_other_pages(self):
         """_headers does not apply to a Function: its rules are written twice, and must not drift apart."""

@@ -32,6 +32,7 @@ const hour = (t) => (/T00:00:00Z$/.test(t) ? "" : HOUR(t));
 
 const outlet = (a) => String(a.source_name || "").replace(/\s*\([^)]*\)$/, "");  // "Le Temps (Cyber)": the feed read, not the outlet
 const outlets = (e) => [...new Set(e.articles.map(outlet))];
+const headline = (a) => esc(a.title) || "(title not kept, at the outlet's request)";  // promised on the About page
 const newest = (e) => e.articles.reduce((t, a) => (a.published > t ? a.published : t), "");
 
 /** The article whose headline stands for the incident: the same choice as on the dashboard. */
@@ -44,6 +45,12 @@ export function lead(e) {
 export const listed = (data) => ((data && data.incidents) || []).filter((e) => e.org && e.articles && e.articles.length);
 export const address = (e) => `/register/${e.start.slice(0, 4)}/${slug(e.org) || "incident"}-${e.id.slice(0, 8)}`;
 export const find = (entries, id8) => entries.find((e) => e.id.startsWith(id8)) || entries.find((e) => e.articles.some((a) => a.id.startsWith(id8)));
+
+/** Offered to search engines: an organisation a headline names, reported by two outlets or three days ago. A page that
+ *  says "this organisation was hit" stays for months in a search engine: an article misread by the AI model must be
+ *  corrected before, not after. The page itself is on the site at once. */
+const WAIT_MS = 3 * 86400e3;
+export const settled = (e, now = Date.now()) => e.in_title !== false && (outlets(e).length > 1 || now - Date.parse(e.start) > WAIT_MS);
 
 const NAV = [["/", "dashboard"], ["/register", "register"], ["/about", "about"]];
 
@@ -112,7 +119,7 @@ function row(e) {
 <td role="cell" class="d"><time datetime="${day}">${DAY(e.start)}</time></td>
 <th role="rowheader" scope="row"><a href="${address(e)}">${esc(e.org)}</a></th>
 <td role="cell" class="p">${esc(e.place || (e.canton ? "canton" : "not named"))} <span>${esc(e.canton)}</span>${e.head_office ? "<small>head office</small>" : ""}</td>
-<td role="cell" class="t"><a href="${esc(safeUrl(a.link))}" rel="noopener noreferrer" lang="${esc(a.lang)}">${esc(a.title)}</a><small>${esc(outlet(a))}</small></td>
+<td role="cell" class="t"><a href="${esc(safeUrl(a.link))}" rel="noopener noreferrer" lang="${esc(a.lang)}">${headline(a)}</a><small>${esc(outlet(a))}</small></td>
 <td role="cell" class="n">${e.articles.length}<span> article${e.articles.length === 1 ? "" : "s"}</span></td>
 </tr>`;
 }
@@ -161,7 +168,7 @@ ${list.map(row).join("\n")}
 }
 
 /** all: the incidents of every year read, newest first. */
-export function incidentPage(e, all) {
+export function incidentPage(e, all, now) {
   const at = all.indexOf(e), older = all[at + 1], newer = all[at - 1];
   const first = e.articles[0], out = outlets(e), langs = new Set(e.articles.map((a) => a.lang)).size;
   const place = [e.place, e.canton].filter(Boolean).join(" ") || "not named";
@@ -180,7 +187,7 @@ export function incidentPage(e, all) {
 ${again.length ? `<p class="reg-again">Also in the register: ${again.map((x) => `<a href="${address(x)}">${LONG_DAY(x.start)}</a>`).join(", ")}</p>` : ""}
 <h2>${e.articles.length === 1 ? "Article" : "Articles"}</h2>
 <ol class="reg-line">
-${e.articles.map((a) => `<li><time datetime="${esc(a.published)}">${DAY(a.published)} ${hour(a.published)}</time><div><a href="${esc(safeUrl(a.link))}" rel="noopener noreferrer" lang="${esc(a.lang)}">${esc(a.title)}</a><small>${esc(outlet(a))} · ${LANGUAGE[a.lang] || esc(a.lang)}${a.recap ? " · covers several incidents" : ""}</small></div></li>`).join("\n")}
+${e.articles.map((a) => `<li><time datetime="${esc(a.published)}">${DAY(a.published)} ${hour(a.published)}</time><div><a href="${esc(safeUrl(a.link))}" rel="noopener noreferrer" lang="${esc(a.lang)}">${headline(a)}</a><small>${esc(outlet(a))} · ${LANGUAGE[a.lang] || esc(a.lang)}${a.recap ? " · covers several incidents" : ""}</small></div></li>`).join("\n")}
 </ol>
 <p class="reg-note">As reported by the press, not verified by this site. The titles are the original ones and belong to their publishers. An error? <a href="/about#corrections">Report it</a>: corrections are public.</p>
 <nav class="reg-near" aria-label="Other incidents">${near(older, (t) => `← ${t}`)}${near(newer, (t) => `${t} →`)}</nav>
@@ -188,7 +195,7 @@ ${e.articles.map((a) => `<li><time datetime="${esc(a.published)}">${DAY(a.publis
   return page({
     title: `${e.org}: cyber incident reported on ${when} · Swiss Cyber Watch`,
     description: `${e.org}${place === "not named" ? "" : ` (${place})`}: cyber incident reported by ${out.slice(0, 4).join(", ")}${out.length > 4 ? ` and ${out.length - 4} more` : ""}. “${lead(e).title}”`,
-    path: address(e), body,
+    path: address(e), body, index: settled(e, now),
   });
 }
 
@@ -204,11 +211,11 @@ export function csv(entries) {
   return "\ufeff" + [["first_reported", "organisation", "place", "canton", "place_is", "headline", "headline_link", "articles", "outlets", "page"], ...rows].map((r) => r.map(cell).join(";")).join("\r\n") + "\r\n";
 }
 
-export function sitemap(byYear) {
+export function sitemap(byYear, now) {
   const url = (path, mod) => `  <url><loc>${ORIGIN}${path}</loc>${mod ? `<lastmod>${mod.slice(0, 10)}</lastmod>` : ""}</url>`;
   const last = (list) => list.reduce((t, e) => (newest(e) > t ? newest(e) : t), "");
   const lines = [url("/"), url("/about"), url("/changelog")];
-  for (const [year, list] of byYear) lines.push(url(`/register/${year}`, last(list)), ...list.map((e) => url(address(e), newest(e))));
+  for (const [year, list] of byYear) lines.push(url(`/register/${year}`, last(list)), ...list.filter((e) => settled(e, now)).map((e) => url(address(e), newest(e))));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${lines.join("\n")}\n</urlset>\n`;
 }
 
