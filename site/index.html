@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Swiss Cyber Watch</title>
-<meta name="description" content="Swiss cyber incidents from the press: who was hit, where and when. In French, German, Italian and English, every 30 minutes; original titles, linked to the source.">
+<title>Swiss Cyber Watch: cyberattacks in Switzerland, who was hit and when</title>
+<meta name="description" content="Cyberattacks and data breaches in Switzerland reported by the press: which organisation was hit, where and when. Read every 30 minutes in French, German, Italian and English.">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="Swiss Cyber Watch">
 <meta property="og:description" content="Swiss cyber incidents from the press: who was hit, where and when. Original titles, linked to the source.">
+<meta property="og:site_name" content="Swiss Cyber Watch">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://swisscyberwat.ch/">
 <meta property="og:image" content="https://swisscyberwat.ch/og.png">
@@ -17,6 +18,8 @@
 <meta property="og:image:alt" content="Swiss Cyber Watch: Swiss cyber incidents from the press: who was hit, where and when.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://swisscyberwat.ch/">
+<!-- The name search engines show beside the address. Data, not a script: the CSP does not concern it. -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Swiss Cyber Watch","url":"https://swisscyberwat.ch/","inLanguage":"en"}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -83,7 +86,7 @@
           <button type="button" data-days="90" hidden>90<span class="long"> days</span><span class="short">d</span></button>
         </div>
       </div>
-      <div id="incidents" class="incidents"><p class="empty loading">Nothing yet.</p></div>
+      <div id="incidents" class="incidents"><p class="empty loading">Loading the incidents.</p></div>
       <button type="button" id="inc-more" class="more" hidden>show more</button>
       <p class="panel-foot">Press reports only, not verified by this site.</p>
       <a class="missed" href="about.html#corrections">An incident missing? Report it →</a>
