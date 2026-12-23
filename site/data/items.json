@@ -238,6 +238,7 @@
   },
   "same_as": "https://www.inside-it.ch/kantone-nehmen-nach-cyberangriff-fischerei-und-jagdverwaltung-vom-netz-20261215",
   "corrected": true,
+  "zefix": [],
   "org": "Fischerei- und Jagdverwaltung"
  },
  {
@@ -832,6 +833,7 @@
    "Basel"
   ],
   "ai2": "2026-12-22",
+  "zefix": [],
   "org": "Universität Basel",
   "town": "Basel"
  },
@@ -1101,6 +1103,7 @@
    "Sion"
   ],
   "ai2": "2026-12-22",
+  "zefix": [],
   "place_seat": true,
   "org": "FMEP",
   "town": "Sion"
@@ -2891,6 +2894,7 @@
    "Sion"
   ],
   "ai2": "2026-12-20",
+  "zefix": [],
   "place_seat": true,
   "org": "FMEP",
   "town": "Sion"
@@ -3079,6 +3083,7 @@
    "Sion"
   ],
   "ai2": "2026-12-20",
+  "zefix": [],
   "place_seat": true,
   "org": "FMEP",
   "town": "Sion"
@@ -3111,6 +3116,7 @@
   "ai2": "2026-12-20",
   "same_as": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/",
   "corrected": true,
+  "zefix": [],
   "place_seat": true,
   "org": "FMEP",
   "town": "Sion"
@@ -3144,6 +3150,7 @@
    "ai_target": "FMEP"
   },
   "corrected": true,
+  "zefix": [],
   "place_seat": true,
   "org": "FMEP",
   "town": "Sion"
@@ -3404,6 +3411,7 @@
    "Zurich"
   ],
   "recap": true,
+  "zefix": [],
   "place_seat": true,
   "org": "Galaxus",
   "town": "Zurich"
@@ -3484,6 +3492,7 @@
   "places": [
    "Basel"
   ],
+  "zefix": [],
   "org": "Universität Basel",
   "town": "Basel"
  },
@@ -4536,11 +4545,11 @@
    "Zurich"
   ],
   "ai2": "2026-12-20",
-  "same_as": "https://www.20min.ch/story/cyberangriff-achtung-betrugsfalle-gastro-reservationssystem-gehackt-103686923",
-  "corrected": true,
   "zefix": [
    "Zürich"
   ],
+  "same_as": "https://www.20min.ch/story/cyberangriff-achtung-betrugsfalle-gastro-reservationssystem-gehackt-103686923",
+  "corrected": true,
   "read": {
    "ai_seat": ""
   },
@@ -5026,11 +5035,11 @@
   "ai2": "2026-12-20",
   "ai_target": "Aleno",
   "ai_same": "b48e3ba219ee9b73",
-  "same_as": "https://www.20min.ch/story/cyberangriff-achtung-betrugsfalle-gastro-reservationssystem-gehackt-103686923",
-  "corrected": true,
   "zefix": [
    "Zürich"
   ],
+  "same_as": "https://www.20min.ch/story/cyberangriff-achtung-betrugsfalle-gastro-reservationssystem-gehackt-103686923",
+  "corrected": true,
   "read": {
    "ai_seat": null
   },
@@ -5109,9 +5118,9 @@
   "ai2": "2026-12-20",
   "ai_target": "Dolder Grand",
   "ai_same": "00e67c4e5efc4c12",
+  "zefix": [],
   "same_as": "https://www.20min.ch/story/scam-versuche-hacking-welle-trifft-tausende-hotels-das-musst-du-jetzt-wissen-103686546",
   "corrected": true,
-  "zefix": [],
   "org": "Dolder Grand",
   "town": "Zurich"
  },
@@ -5805,6 +5814,7 @@
   "ai_seat": "",
   "ai_seat_q": 2,
   "ai2": "2026-12-20",
+  "zefix": [],
   "org": "Fischerei- und Jagdverwaltung"
  },
  {
