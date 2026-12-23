@@ -5,8 +5,35 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-23T14:22:29Z</updated>
+  <updated>2026-12-23T15:32:07Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:e7ef3bf0118a47fc</id>
+    <title>Attacco informatico a NonStopGym: «Potrebbero essere stati sottratti i nomi dei clienti»</title>
+    <link rel="alternate" href="https://www.tio.ch/ticino/attualita/1970251/attacco-informatico-a-nonstopgym-potrebbero-essere-stati-sottratti-i-nomi-dei-clienti"/>
+    <published>2026-12-23T15:32:07Z</published>
+    <updated>2026-12-23T15:32:07Z</updated>
+    <category term="incident"/>
+    <summary>Incident · tio.ch</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:238b98711d61f6ea</id>
+    <title>Adecco aurait été victime d'une cyberattaque</title>
+    <link rel="alternate" href="https://www.watson.ch/fr/suisse/technologie/104370457-adecco-aurait-ete-victime-d-une-cyberattaque"/>
+    <published>2026-12-23T15:30:02Z</published>
+    <updated>2026-12-23T15:30:02Z</updated>
+    <category term="incident"/>
+    <summary>Incident · watson Romandie</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:542977280b9800c6</id>
+    <title>Les noms de clients de NonStop Gym pourraient avoir été volés</title>
+    <link rel="alternate" href="https://www.blick.ch/fr/suisse/nonstop-gym-des-noms-de-clients-pourraient-avoir-ete-voles/0jtzq0g"/>
+    <published>2026-12-23T15:26:46Z</published>
+    <updated>2026-12-23T15:26:46Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Blick Romandie</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:e168fd5f0693fd9e</id>
     <title>Face au cyberattaques, Genève se barricade pour les Fêtes, mais refuse de dire ce qui sera coupé</title>
@@ -429,32 +456,5 @@
     <updated>2026-12-16T17:30:51Z</updated>
     <category term="advisory"/>
     <summary>Advisory · Le Temps (Cyber)</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:725ad18c5bfd8826</id>
-    <title>cyberattaque ia</title>
-    <link rel="alternate" href="https://www.lenouvelliste.ch/suisse/les-agents-dia-aggravent-la-cybermenace-en-suisse-1525830"/>
-    <published>2026-12-16T17:00:37Z</published>
-    <updated>2026-12-16T17:00:37Z</updated>
-    <category term="advisory"/>
-    <summary>Advisory · Le Nouvelliste</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:4a8e103dd780ac92</id>
-    <title>Abacus Research fait face à une cyberattaque assistée par l’IA</title>
-    <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-10/abacus-research-fait-face-a-une-cyberattaque-assistee-par-lia"/>
-    <published>2026-12-09T17:45:11Z</published>
-    <updated>2026-12-16T12:40:08Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Swiss IT Magazine, Inside IT, Swisscybersecurity.net, Netzwoche, ICTjournal (news), 20 Minuten · 9 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:a5808125f1392957</id>
-    <title>La Confédération alerte sur les cyberattaques dopées à l'IA et appelle à "agir vite" pour se protéger</title>
-    <link rel="alternate" href="https://www.rts.ch/info/suisse/2026/article/cybersecurite-l-ofcs-alerte-sur-les-attaques-dopees-par-l-ia-29449943.html?rts_source=rss_t"/>
-    <published>2026-12-16T12:10:00Z</published>
-    <updated>2026-12-16T12:10:00Z</updated>
-    <category term="advisory"/>
-    <summary>Advisory · RTS</summary>
   </entry>
 </feed>
