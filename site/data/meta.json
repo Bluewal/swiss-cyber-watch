@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T16:17:54Z",
+ "generated": "2026-12-23T16:48:05Z",
  "sources": [
   {
    "id": "admin-ch",
@@ -12,7 +12,7 @@
    "entries": 499,
    "kept": 13,
    "error": null,
-   "checked": "2026-12-23T16:17:54Z"
+   "checked": "2026-12-23T16:48:05Z"
   },
   {
    "id": "ofcs",
@@ -38,8 +38,8 @@
    "entries": 120,
    "kept": 3,
    "error": null,
-   "newest": "2026-12-23T16:16:58Z",
-   "checked": "2026-12-23T16:17:54Z"
+   "newest": "2026-12-23T16:32:43Z",
+   "checked": "2026-12-23T16:48:05Z"
   },
   {
    "id": "blick-fr",
@@ -52,8 +52,8 @@
    "entries": 48,
    "kept": 2,
    "error": null,
-   "newest": "2026-12-23T16:00:18Z",
-   "checked": "2026-12-23T16:17:54Z"
+   "newest": "2026-12-23T16:26:53Z",
+   "checked": "2026-12-23T16:48:05Z"
   },
   {
    "id": "ictjournal-articles",
@@ -89,11 +89,11 @@
    "verified": true,
    "ok": true,
    "url": "https://api.lenouvelliste.ch/public-api/rss/all/?site=1&partner=false",
-   "entries": 43,
+   "entries": 46,
    "kept": 4,
    "error": null,
-   "newest": "2026-12-23T16:00:11Z",
-   "checked": "2026-12-23T16:17:54Z"
+   "newest": "2026-12-23T16:44:44Z",
+   "checked": "2026-12-23T16:48:05Z"
   },
   {
    "id": "letemps-cyber",
@@ -106,7 +106,7 @@
    "entries": 21,
    "kept": 5,
    "error": null,
-   "checked": "2026-12-23T16:17:54Z"
+   "checked": "2026-12-23T16:48:05Z"
   },
   {
    "id": "lfm",
@@ -120,7 +120,7 @@
    "kept": 6,
    "error": null,
    "newest": "2026-12-23T16:16:54Z",
-   "checked": "2026-12-23T16:17:54Z"
+   "checked": "2026-12-23T16:48:05Z"
   },
   {
    "id": "rts-tech",
@@ -133,7 +133,7 @@
    "entries": 75,
    "kept": 9,
    "error": null,
-   "checked": "2026-12-23T16:17:54Z"
+   "checked": "2026-12-23T16:48:05Z"
   },
   {
    "id": "watson-fr",
@@ -146,8 +146,8 @@
    "entries": 113,
    "kept": 7,
    "error": null,
-   "newest": "2026-12-23T16:00:34Z",
-   "checked": "2026-12-23T16:17:54Z"
+   "newest": "2026-12-23T16:26:26Z",
+   "checked": "2026-12-23T16:48:05Z"
   },
   {
    "id": "20min-de",
@@ -160,8 +160,8 @@
    "entries": 279,
    "kept": 18,
    "error": null,
-   "newest": "2026-12-23T15:43:04Z",
-   "checked": "2026-12-23T16:17:54Z"
+   "newest": "2026-12-23T16:47:44Z",
+   "checked": "2026-12-23T16:48:05Z"
   },
   {
    "id": "watson-de",
@@ -174,8 +174,8 @@
    "entries": 87,
    "kept": 1,
    "error": null,
-   "newest": "2026-12-23T15:59:50Z",
-   "checked": "2026-12-23T16:17:54Z"
+   "newest": "2026-12-23T16:43:57Z",
+   "checked": "2026-12-23T16:48:05Z"
   },
   {
    "id": "blick-de",
@@ -188,8 +188,8 @@
    "entries": 37,
    "kept": 0,
    "error": null,
-   "newest": "2026-12-23T16:13:47Z",
-   "checked": "2026-12-23T16:17:54Z"
+   "newest": "2026-12-23T16:42:48Z",
+   "checked": "2026-12-23T16:48:05Z"
   },
   {
    "id": "inside-it",
@@ -202,7 +202,7 @@
    "entries": 20,
    "kept": 3,
    "error": null,
-   "checked": "2026-12-23T16:17:54Z"
+   "checked": "2026-12-23T16:48:05Z"
   },
   {
    "id": "netzwoche",
@@ -228,7 +228,7 @@
    "entries": 99,
    "kept": 7,
    "error": null,
-   "checked": "2026-12-23T16:17:54Z"
+   "checked": "2026-12-23T16:48:05Z"
   },
   {
    "id": "srf",
@@ -242,7 +242,7 @@
    "kept": 3,
    "error": null,
    "newest": "2026-12-23T16:17:11Z",
-   "checked": "2026-12-23T16:17:54Z"
+   "checked": "2026-12-23T16:48:05Z"
   },
   {
    "id": "itmagazine",
@@ -281,8 +281,8 @@
    "entries": 40,
    "kept": 2,
    "error": null,
-   "newest": "2026-12-23T16:00:19Z",
-   "checked": "2026-12-23T16:17:54Z"
+   "newest": "2026-12-23T16:24:49Z",
+   "checked": "2026-12-23T16:48:05Z"
   },
   {
    "id": "swissinfo",
@@ -292,11 +292,11 @@
    "verified": true,
    "ok": true,
    "url": "https://www.swissinfo.ch/eng/sitemap-news.xml",
-   "entries": 30,
+   "entries": 28,
    "kept": 2,
    "error": null,
-   "newest": "2026-12-23T09:21:20Z",
-   "checked": "2026-12-23T16:17:54Z"
+   "newest": "2026-12-23T14:46:35Z",
+   "checked": "2026-12-23T16:48:05Z"
   },
   {
    "id": "thelocal",
@@ -352,18 +352,18 @@
   "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
   "ok": true,
   "error": null,
-  "labelled": 3,
+  "labelled": 1,
   "fallback": false,
   "triage": {
    "waiting": 0,
-   "read": 29,
+   "read": 19,
    "picked": 0,
    "kept": 0,
    "error": null
   },
   "second": {
-   "asked": 1,
-   "org": 1,
+   "asked": 0,
+   "org": 0,
    "place": 0,
    "same": 0,
    "error": null
@@ -371,7 +371,7 @@
   "gateway": {
    "ok": true,
    "error": null,
-   "checked": "2026-12-23T16:17:54Z"
+   "checked": "2026-12-23T16:48:05Z"
   }
  }
 }
