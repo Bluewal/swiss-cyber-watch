@@ -201,9 +201,7 @@ function renderIncidents(period) {
     const t = Date.parse(c.newest.published), key = dayKey(t);
     if (key !== day) {
       day = key;
-      const n = list.filter((x) => dayKey(Date.parse(x.newest.published)) === key).length;
-      box.append(el("div", { class: "inc-day" }, el("span", { text: dayLabel(t) }),
-        el("span", { text: `${n} ${n > 1 ? "stories" : "story"}` })));
+      box.append(el("div", { class: "inc-day" }, el("span", { text: dayLabel(t) })));
       group = el("div", { class: "inc-group" });
       box.append(group);
     }
