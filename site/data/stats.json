@@ -392,7 +392,7 @@
   },
   {
    "day": "2026-12-12",
-   "incident": 1,
+   "incident": 0,
    "other": 2
   },
   {
@@ -847,14 +847,6 @@
      "started": "2026-12-19T15:32:15Z"
     },
     {
-     "name": "St. Gallen",
-     "stories": 1,
-     "incidents": 1,
-     "last": "634bae013d6902b9",
-     "newest": "2026-12-23T16:17:11Z",
-     "started": "2026-12-15T10:37:46Z"
-    },
-    {
      "name": "Zermatt",
      "stories": 1,
      "incidents": 1,
@@ -865,8 +857,8 @@
    ]
   },
   "30": {
-   "stories": 103,
-   "incidents": 41,
+   "stories": 102,
+   "incidents": 40,
    "incident_started": {
     "984f6f59eb242a7a": "2026-12-23T17:35:21Z",
     "dd4825a54e270e80": "2026-12-23T18:31:16Z",
@@ -901,7 +893,6 @@
     "eef7ac5e27b895bf": "2026-12-07T19:21:33Z",
     "e049037578a11bf8": "2026-12-14T14:50:46Z",
     "0f5f1dfc2b1e0b64": "2026-12-14T09:38:02Z",
-    "c65f00274c351e21": "2026-12-12T10:07:33Z",
     "37fdf2312734b68c": "2026-12-11T11:17:52Z",
     "75f29816e141dba4": "2026-12-07T14:40:29Z",
     "aaacfde5be407f1a": "2026-12-11T12:19:14Z",
@@ -945,7 +936,6 @@
     "eef7ac5e27b895bf",
     "e049037578a11bf8",
     "0f5f1dfc2b1e0b64",
-    "c65f00274c351e21",
     "37fdf2312734b68c",
     "75f29816e141dba4",
     "aaacfde5be407f1a",
@@ -988,14 +978,6 @@
      "started": "2026-12-22T14:22:48Z"
     },
     {
-     "name": "St. Gallen",
-     "stories": 3,
-     "incidents": 3,
-     "last": "634bae013d6902b9",
-     "newest": "2026-12-23T16:17:11Z",
-     "started": "2026-12-15T10:37:46Z"
-    },
-    {
      "name": "Baden",
      "stories": 2,
      "incidents": 2,
@@ -1018,6 +1000,14 @@
      "last": "abee10c6c94d2bd8",
      "newest": "2026-12-22T17:00:00Z",
      "started": "2026-12-20T08:41:50Z"
+    },
+    {
+     "name": "St. Gallen",
+     "stories": 2,
+     "incidents": 2,
+     "last": "4a8e103dd780ac92",
+     "newest": "2026-12-16T12:40:08Z",
+     "started": "2026-12-14T09:38:02Z"
     },
     {
      "name": "Altishofen",
@@ -1134,8 +1124,8 @@
    ]
   },
   "90": {
-   "stories": 113,
-   "incidents": 42,
+   "stories": 112,
+   "incidents": 41,
    "incident_started": {
     "984f6f59eb242a7a": "2026-12-23T17:35:21Z",
     "dd4825a54e270e80": "2026-12-23T18:31:16Z",
@@ -1170,7 +1160,6 @@
     "eef7ac5e27b895bf": "2026-12-07T19:21:33Z",
     "e049037578a11bf8": "2026-12-14T14:50:46Z",
     "0f5f1dfc2b1e0b64": "2026-12-14T09:38:02Z",
-    "c65f00274c351e21": "2026-12-12T10:07:33Z",
     "37fdf2312734b68c": "2026-12-11T11:17:52Z",
     "75f29816e141dba4": "2026-12-07T14:40:29Z",
     "aaacfde5be407f1a": "2026-12-11T12:19:14Z",
@@ -1215,7 +1204,6 @@
     "eef7ac5e27b895bf",
     "e049037578a11bf8",
     "0f5f1dfc2b1e0b64",
-    "c65f00274c351e21",
     "37fdf2312734b68c",
     "75f29816e141dba4",
     "aaacfde5be407f1a",
@@ -1259,14 +1247,6 @@
      "started": "2026-12-22T14:22:48Z"
     },
     {
-     "name": "St. Gallen",
-     "stories": 3,
-     "incidents": 3,
-     "last": "634bae013d6902b9",
-     "newest": "2026-12-23T16:17:11Z",
-     "started": "2026-12-15T10:37:46Z"
-    },
-    {
      "name": "Baden",
      "stories": 2,
      "incidents": 2,
@@ -1289,6 +1269,14 @@
      "last": "abee10c6c94d2bd8",
      "newest": "2026-12-22T17:00:00Z",
      "started": "2026-12-20T08:41:50Z"
+    },
+    {
+     "name": "St. Gallen",
+     "stories": 2,
+     "incidents": 2,
+     "last": "4a8e103dd780ac92",
+     "newest": "2026-12-16T12:40:08Z",
+     "started": "2026-12-14T09:38:02Z"
     },
     {
      "name": "Altishofen",

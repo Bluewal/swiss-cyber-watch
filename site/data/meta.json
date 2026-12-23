@@ -374,5 +374,8 @@
    "error": null,
    "checked": "2026-12-23T21:47:53Z"
   }
- }
+ },
+ "consistency": [
+  "1 archived incident(s) left the register: c65f00274c351e21 (a correction by hand? else restore them from git)"
+ ]
 }

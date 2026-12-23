@@ -1519,11 +1519,11 @@
    "id": "634bae013d6902b9",
    "start": "2026-12-15T10:37:46Z",
    "org": "Fischerei- und Jagdverwaltung",
-   "place": "St. Gallen",
-   "canton": "SG",
+   "place": "",
+   "canton": "",
    "head_office": false,
    "in_title": true,
-   "fixes": "85a7c0f4",
+   "fixes": "79c00cb3",
    "articles": [
     {
      "id": "634bae013d6902b9",
@@ -1628,28 +1628,6 @@
      "category": "incident",
      "title": "Cyberkriminelle greifen Primarschule Wilen an",
      "link": "https://www.inside-it.ch/cyberkriminelle-greifen-primarschule-wilen-an-20261214"
-    }
-   ]
-  },
-  {
-   "id": "c65f00274c351e21",
-   "start": "2026-12-12T10:07:33Z",
-   "org": "",
-   "place": "",
-   "canton": "",
-   "head_office": false,
-   "in_title": false,
-   "fixes": "",
-   "articles": [
-    {
-     "id": "c65f00274c351e21",
-     "published": "2026-12-12T10:07:33Z",
-     "source": "swissinfo",
-     "source_name": "Swissinfo",
-     "lang": "en",
-     "category": "incident",
-     "title": "Swiss Foreign Minister Cassis among alleged cyber-attack victims",
-     "link": "https://www.swissinfo.ch/eng/foreign-affairs/swiss-foreign-minister-cassis-among-alleged-cyberattack-victims/92531546"
     }
    ]
   },
