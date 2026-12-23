@@ -488,29 +488,33 @@ function renderFeed(period) {
   more.hidden = list.length <= state.shown;
 }
 
-// The sources pill at the top opens the sources table at the bottom, and scrolls to it.
+// The sources pill at the top opens the list of sources at the bottom, and scrolls to it.
 function sourcesLink() {
   const panel = $("sources-panel");
-  // Straight to the table (the method text above it is long on a phone).
-  const open = () => { panel.open = true; panel.querySelector("table").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" }); };
+  const open = () => { panel.open = true; panel.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" }); };
   $("p-sources-link").addEventListener("click", (e) => { e.preventDefault(); open(); history.replaceState(null, "", "#sources-panel"); });
   if (location.hash === "#sources-panel") open();
 }
 
+// The sources, by language: a name and what it brought. Their state is said once, and on the name of one that fails.
+const SOURCE_GROUPS = [["official", (s) => s.kind === "official"],
+  ...[["fr", "French"], ["de", "German"], ["it", "Italian"], ["en", "English"]].map(([lang, label]) => [label, (s) => s.kind === "press" && s.lang === lang]),
+  ["figures", (s) => ["ransomware", "radar", "statistics"].includes(s.kind)]];
 function renderSources() {
-  const body = $("sources");
-  body.replaceChildren();
-  const select = $("f-source");
-  // Items kept over the last 30 days, per source: what each source actually brings.
-  const since = Date.now() - 30 * 86400e3, kept30 = {};
-  for (const i of ITEMS) if (Date.parse(i.published) >= since) kept30[i.source] = (kept30[i.source] || 0) + 1;
-  // Sources not working first: that is what someone opening the table from the pill looks for.
-  for (const s of [...(META.sources || [])].sort((a, b) => Number(a.ok) - Number(b.ok))) {
-    const status = s.ok ? el("span", { class: "ok", text: "working" }) : el("span", { class: "err", text: s.error === "disabled" ? "disabled" : "unreachable" });
-    const name = s.url && s.kind !== "ransomware" ? link(s.url, s.name) : el("span", { text: s.name });
-    const kind = s.lang ? `${s.kind} · ${s.lang.toUpperCase()}` : s.kind;  // the outlet's language
-    body.append(el("tr", {}, el("td", {}, name), el("td", { text: kind }), el("td", {}, status),
-      el("td", { text: s.kind === "ransomware" ? "counts only" : s.kind === "radar" ? "shares only" : s.kind === "statistics" ? "figures only" : String(kept30[s.id] || 0) })));
+  const box = $("sources"), select = $("f-source"), all = META.sources || [];
+  const since = Date.now() - 30 * 86400e3, kept = {};
+  for (const i of ITEMS) if (Date.parse(i.published) >= since) kept[i.source] = (kept[i.source] || 0) + 1;
+  const down = all.filter((s) => !s.ok);
+  $("sources-state").textContent = down.length ? `${all.length - down.length} of ${all.length} working at the last reading.` : `All ${all.length} working at the last reading.`;
+  box.replaceChildren();
+  for (const [label, test] of SOURCE_GROUPS) {
+    const list = all.filter(test);
+    if (!list.length) continue;
+    box.append(el("dt", { text: label }), el("dd", {}, ...list.map((s) => {
+      const name = s.url && s.kind !== "ransomware" ? link(s.url, s.name) : el("span", { text: s.name });
+      const note = !s.ok ? el("b", { class: "err", text: s.error === "disabled" ? "disabled" : "unreachable" }) : kept[s.id] ? el("b", { text: String(kept[s.id]) }) : "";
+      return el("span", { class: "src" }, name, note);
+    })));
   }
   for (const s of META.sources || []) {  // the source filter keeps the usual order
     if (!["ransomware", "radar", "statistics"].includes(s.kind) && !select.querySelector(`option[value="${CSS.escape(s.id)}"]`)) {
