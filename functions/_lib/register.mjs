@@ -11,7 +11,6 @@
 
 export const ORIGIN = "https://swisscyberwat.ch";
 export const FIRST_YEAR = 2026;
-const OPEN_MONTHS = 2;  // the latest ones; the others are folded, their text still in the page
 const LANG_RANK = { fr: 0, en: 1, de: 2, it: 3 };  // as lead_item() in collector/outputs.py
 const LANGUAGE = { fr: "French", en: "English", de: "German", it: "Italian" };
 
@@ -117,7 +116,7 @@ function row(e) {
   const a = lead(e), day = ISO_DAY(e.start);
   return `<tr role="row" data-s="${esc(fold([e.org, e.place, e.canton, a.title].join(" ")))}" data-c="${esc(e.canton)}" data-d="${day}">
 <td role="cell" class="d"><time datetime="${day}">${DAY(e.start)}</time></td>
-<th role="rowheader" scope="row"><a href="${address(e)}">${esc(e.org)}</a></th>
+<th role="rowheader" scope="row"><a href="${address(e)}"><span>${esc(e.org)}</span></a></th>
 <td role="cell" class="p">${esc(e.place || (e.canton ? "canton" : "not named"))} <span>${esc(e.canton)}</span>${e.head_office ? "<small>head office</small>" : ""}</td>
 <td role="cell" class="t"><a href="${esc(safeUrl(a.link))}" rel="noopener noreferrer" lang="${esc(a.lang)}">${headline(a)}</a><small>${esc(outlet(a))}</small></td>
 <td role="cell" class="n">${e.articles.length}<span> article${e.articles.length === 1 ? "" : "s"}</span></td>
@@ -144,7 +143,7 @@ ${others.length ? `<p class="reg-years">other years: ${others.map((y) => `<a hre
 <p role="status" id="reg-status" data-all="${entries.length}"></p>
 </form>
 <p id="reg-none" hidden># No incident matches. The press may not have reported it, or this site missed it.</p>
-${[...months].map(([m, list], i) => `<details class="reg-month"${i < OPEN_MONTHS ? " open" : ""}>
+${[...months].map(([m, list], i) => `<details class="reg-month"${i === 0 ? " open" : ""}>
 <summary><h2>${MONTH(`${m}-15T12:00:00Z`)}</h2><span>${plural(list.length, "incident")}</span></summary>
 ${list.length > 1 ? dayStrip(list, m) : ""}
 <div class="reg-box"><table role="table">

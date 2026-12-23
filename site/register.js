@@ -5,8 +5,8 @@
   document.addEventListener("click", (e) => {
     const a = e.target.closest(".reg-month tbody th a");
     if (!a) return;
-    document.querySelectorAll(".reg-month tbody th a").forEach((x) => { x.style.viewTransitionName = ""; });
-    a.style.viewTransitionName = "reg-org";
+    document.querySelectorAll(".reg-month tbody th span").forEach((x) => { x.style.viewTransitionName = ""; });
+    a.firstElementChild.style.viewTransitionName = "reg-org";
   });
   if (!find) return;
   const q = document.getElementById("reg-q"), canton = document.getElementById("reg-c"), status = document.getElementById("reg-status");
