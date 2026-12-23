@@ -59,7 +59,8 @@ def seats(organisation: str, fetcher) -> list[str]:
     word = search_word(organisation)
     if not word:
         return []
-    url = API + "?" + urllib.parse.urlencode({"query": QUERY.format(word=word, limit=LIMIT)})
+    url = API + "?" + urllib.parse.urlencode({"query": " ".join(QUERY.format(word=word, limit=LIMIT).split())},
+                                         quote_via=urllib.parse.quote)  # on one line: a line break is refused (HTTP 400)
     try:
         rows = json.loads(fetcher(url, headers={"Accept": "application/sparql-results+json"}))["results"]["bindings"]
         found = {row["town"]["value"] for row in rows if same_company(organisation, row["name"]["value"])}
