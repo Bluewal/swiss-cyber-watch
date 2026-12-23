@@ -493,7 +493,12 @@ function sourcesLink() {
   const panel = $("sources-panel");
   const open = () => { panel.open = true; panel.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" }); };
   $("p-sources-link").addEventListener("click", (e) => { e.preventDefault(); open(); history.replaceState(null, "", "#sources-panel"); });
-  if (location.hash === "#sources-panel") open();
+}
+// A page opened at #sources-panel: called once the panels above have their height, or the scroll stops short.
+function sourcesFromHash() {
+  if (location.hash !== "#sources-panel") return;
+  $("sources-panel").open = true;
+  $("sources-panel").scrollIntoView({ block: "start" });
 }
 
 // The sources, by language: a lamp (green: working at the last reading), the name, and what it brought.

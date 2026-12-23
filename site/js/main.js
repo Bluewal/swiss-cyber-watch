@@ -161,7 +161,7 @@ async function init() {
   setInterval(renderStatus, 60e3);
   watchForUpdates();
   // The incident list is fitted to the map's height: measured again once the web fonts are in.
-  if (document.fonts) document.fonts.ready.then(() => { renderIncidents(inPeriod(ITEMS)); slidePicks(); });
+  if (document.fonts) document.fonts.ready.then(() => { renderIncidents(inPeriod(ITEMS)); slidePicks(); sourcesFromHash(); });
   // A link to one incident: opened once the list has its final layout (fonts in).
   const linked = incidentFromHash();
   if (linked) (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => focusIncident(linked));
