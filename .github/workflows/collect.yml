@@ -203,6 +203,12 @@ jobs:
           done
           grep -q 'src="js/[^"?]*"' /tmp/out/index.html && { echo "::error::index.html links a script without its hash"; exit 1; }
           grep -q "about.js?v=${ab}" /tmp/out/about.html || { echo "::error::about.html links about.js without its hash"; exit 1; }
+          # The register's pages are written by a function, not in site/: same hashes, in the runner's copy only.
+          for f in style.css register.css register.js; do
+            h=$(sha256sum "site/$f" | cut -c1-12)
+            sed -i "s#\"/${f}\"#\"/${f}?v=${h}\"#" functions/_lib/register.mjs
+            grep -q "\"/${f}?v=${h}\"" functions/_lib/register.mjs || { echo "::error::the register links ${f} without its hash"; exit 1; }
+          done
           tools/deploy/node_modules/.bin/wrangler pages deploy /tmp/out \
             --project-name="$PAGES_PROJECT" --branch=main --commit-dirty=true
 

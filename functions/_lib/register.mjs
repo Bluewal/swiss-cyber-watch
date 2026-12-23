@@ -53,6 +53,7 @@ export const settled = (e, now = Date.now()) => e.in_title !== false && (outlets
 
 const NAV = [["/", "dashboard"], ["/register", "register"], ["/about", "about"]];
 
+// The deploy adds a content hash to the three files linked here (collect.yml): keep each address as "/name".
 function page({ title, description, path, body, index = true }) {
   return `<!DOCTYPE html>
 <html lang="en">
