@@ -4,7 +4,7 @@
   {
    "id": "acdf5a528b59d8c2",
    "start": "2026-12-23T13:19:00Z",
-   "org": "Les remontées mécaniques de Zermatt",
+   "org": "Zermatt Bergbahnen",
    "place": "Zermatt",
    "canton": "VS",
    "head_office": false,
@@ -20,6 +20,16 @@
      "category": "incident",
      "title": "Les remontées mécaniques de Zermatt à leur tour victimes d’une cyberattaque",
      "link": "https://www.lenouvelliste.ch/valais/haut-valais/zermatt/les-remontees-mecaniques-de-zermatt-a-leur-tour-victimes-dune-cyberattaque-1526677"
+    },
+    {
+     "id": "7c69ed8a6d54999c",
+     "published": "2026-12-23T14:15:21Z",
+     "source": "srf",
+     "source_name": "SRF News",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriffe und Datenlecks – Hacker greifen Buchungssystem der Zermatt Bergbahnen an",
+     "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-hacker-greifen-buchungssystem-der-zermatt-bergbahnen-an"
     }
    ]
   },
@@ -60,7 +70,7 @@
      "source_name": "watson Romandie",
      "lang": "fr",
      "category": "incident",
-     "title": "Une autre entreprise suisse victime d'une cyberattaque",
+     "title": "De nouvelles entreprises suisses victimes d'une cyberattaque",
      "link": "https://www.watson.ch/fr/suisse/intelligence-artificielle/795789471-visilab-victime-d-une-cyberattaque"
     },
     {

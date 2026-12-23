@@ -1,5 +1,53 @@
 [
  {
+  "id": "7c69ed8a6d54999c",
+  "title": "Cyberangriffe und Datenlecks – Hacker greifen Buchungssystem der Zermatt Bergbahnen an",
+  "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-hacker-greifen-buchungssystem-der-zermatt-bergbahnen-an",
+  "source": "srf",
+  "source_name": "SRF News",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-23T14:15:21Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Zermatt",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "Zermatt",
+  "ai_target": "Zermatt Bergbahnen",
+  "ai_same": "acdf5a528b59d8c2",
+  "first_seen": "2026-12-23T14:17:57Z",
+  "cluster": "acdf5a528b59d8c2",
+  "places": [
+   "Brig"
+  ]
+ },
+ {
+  "id": "e168fd5f0693fd9e",
+  "title": "Genève renforce sa lutte contre les cyberattaques durant les fêtes",
+  "link": "https://www.lfm.ch/actualite/suisse/romandie/geneve/geneve-renforce-sa-lutte-contre-les-cyberattaques-durant-les-fetes/",
+  "source": "lfm",
+  "source_name": "LFM",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-23T14:02:12Z",
+  "category": "policy",
+  "swiss": true,
+  "ai_category": "policy",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "Genève",
+  "first_seen": "2026-12-23T14:17:57Z",
+  "places": [
+   "Geneva"
+  ],
+  "cluster": "e168fd5f0693fd9e"
+ },
+ {
   "id": "9644048155a24b4d",
   "title": "Visilab victime d’une cyberattaque: les données personnelles de clients exposées",
   "link": "https://www.letemps.ch/cyber/visilab-victime-d-une-cyberattaque-les-donnees-personnelles-de-clients-exposees",
@@ -125,7 +173,7 @@
  },
  {
   "id": "c0a76aea86b2bff0",
-  "title": "Une autre entreprise suisse victime d'une cyberattaque",
+  "title": "De nouvelles entreprises suisses victimes d'une cyberattaque",
   "link": "https://www.watson.ch/fr/suisse/intelligence-artificielle/795789471-visilab-victime-d-une-cyberattaque",
   "source": "watson-fr",
   "source_name": "watson Romandie",
