@@ -147,12 +147,14 @@ class Registry:
 
 
 def known_seats(items: list[dict], entities: dict | None, ambiguous: frozenset = frozenset()) -> None:
-    """The head office written by hand in entities.json ("seat"), for an incident on that organisation that the AI
-    model left with no place and no seat (it answers only when certain, and is asked once: TCS, 21.12.2026)."""
+    """The head office written by hand in entities.json ("seat"), for an incident on that organisation whose articles name
+    no place: the AI model is not always sure (TCS, 21.12.2026: no answer) nor right (Visilab, 23.12.2026: Dietikon for
+    Meyrin), so what was checked by hand wins over its answer. A correction of the article itself wins over both."""
     known = {k: v for k, v in (entities or {}).items() if isinstance(v, dict) and v.get("seat")}
     registry = Registry(known, ambiguous)
     for item in items:
-        if item["category"] == "incident" and item.get("ai_target") and not item.get("ai_place") and not item.get("ai_seat"):
+        if item["category"] == "incident" and item.get("ai_target") and not item.get("ai_place") and not (
+                item.get("corrected") and item.get("ai_seat")):
             key = registry.resolve(item["ai_target"])
             if key:
                 item["ai_seat"] = known[key]["seat"]
