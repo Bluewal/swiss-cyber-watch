@@ -60,20 +60,6 @@
       "pages": true
     },
     {
-      "id": "ictjournal-articles",
-      "every": 120,
-      "name": "ICTjournal (articles)",
-      "kind": "press",
-      "lang": "fr",
-      "scope": "general",
-      "verified": true,
-      "local": true,
-      "urls": [
-        "https://www.ictjournal.ch/taxonomy/term/404/feed"
-      ],
-      "pages": true
-    },
-    {
       "id": "ictjournal",
       "every": 120,
       "name": "ICTjournal (news)",
