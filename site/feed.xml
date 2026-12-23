@@ -5,8 +5,26 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-23T15:32:07Z</updated>
+  <updated>2026-12-23T16:17:11Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:489b88587f77020e</id>
+    <title>Auswirkung Hackerangriff – Umsatzeinbussen: Keine Fischereipatente wegen Hackerangriff</title>
+    <link rel="alternate" href="https://www.srf.ch/news/schweiz/auswirkung-hackerangriff-umsatzeinbussen-keine-fischereipatente-wegen-hackerangriff"/>
+    <published>2026-12-23T16:17:11Z</published>
+    <updated>2026-12-23T16:17:11Z</updated>
+    <category term="incident"/>
+    <summary>Incident · SRF News</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:e168fd5f0693fd9e</id>
+    <title>Genève prend des mesures contre la cybercriminalité</title>
+    <link rel="alternate" href="https://www.watson.ch/fr/suisse/technologie/951772263-geneve-prend-des-mesures-contre-la-cybercriminalite"/>
+    <published>2026-12-18T18:42:23Z</published>
+    <updated>2026-12-23T15:45:26Z</updated>
+    <category term="policy"/>
+    <summary>Policy · watson Romandie, Blick Romandie, LFM, 20 minutes · 5 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:e7ef3bf0118a47fc</id>
     <title>Attacco informatico a NonStopGym: «Potrebbero essere stati sottratti i nomi dei clienti»</title>
@@ -33,15 +51,6 @@
     <updated>2026-12-23T15:26:46Z</updated>
     <category term="incident"/>
     <summary>Incident · Blick Romandie</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:e168fd5f0693fd9e</id>
-    <title>Face au cyberattaques, Genève se barricade pour les Fêtes, mais refuse de dire ce qui sera coupé</title>
-    <link rel="alternate" href="https://www.blick.ch/fr/suisse/romande/cyberattaques-geneve-ferme-des-services-en-ligne-pour-les-fetes/g0nkev4"/>
-    <published>2026-12-18T18:42:23Z</published>
-    <updated>2026-12-23T14:22:29Z</updated>
-    <category term="policy"/>
-    <summary>Policy · Blick Romandie, LFM, watson Romandie, 20 minutes · 4 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:acdf5a528b59d8c2</id>
@@ -447,14 +456,5 @@
     <updated>2026-12-16T20:25:22Z</updated>
     <category term="advisory"/>
     <summary>Advisory · SRF News</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:4c5e0cc74411dcf0</id>
-    <title>«Ne perdez pas une seconde»: face aux cybercriminels, les entreprises suisses doivent agir de toute urgence</title>
-    <link rel="alternate" href="https://www.letemps.ch/cyber/intelligence-artificielle/ne-perdez-pas-une-seconde-face-aux-cybercriminels-les-entreprises-suisses-doivent-agir-de-toute-urgence"/>
-    <published>2026-12-16T17:30:51Z</published>
-    <updated>2026-12-16T17:30:51Z</updated>
-    <category term="advisory"/>
-    <summary>Advisory · Le Temps (Cyber)</summary>
   </entry>
 </feed>

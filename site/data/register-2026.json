@@ -2,6 +2,28 @@
  "year": 2026,
  "incidents": [
   {
+   "id": "489b88587f77020e",
+   "start": "2026-12-23T16:17:11Z",
+   "org": "Fischereiinspektoraten",
+   "place": "",
+   "canton": "",
+   "head_office": false,
+   "in_title": false,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "489b88587f77020e",
+     "published": "2026-12-23T16:17:11Z",
+     "source": "srf",
+     "source_name": "SRF News",
+     "lang": "de",
+     "category": "incident",
+     "title": "Auswirkung Hackerangriff – Umsatzeinbussen: Keine Fischereipatente wegen Hackerangriff",
+     "link": "https://www.srf.ch/news/schweiz/auswirkung-hackerangriff-umsatzeinbussen-keine-fischereipatente-wegen-hackerangriff"
+    }
+   ]
+  },
+  {
    "id": "e7ef3bf0118a47fc",
    "start": "2026-12-23T15:32:07Z",
    "org": "NonStopGym",
