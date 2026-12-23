@@ -6726,6 +6726,9 @@
   "ai_category": "incident",
   "ai_target": "Bedag Informatik",
   "ai_seat": "Bern",
+  "zefix": [
+   "Bern"
+  ],
   "place_seat": true,
   "org": "Bedag",
   "town": "Bern"
@@ -7162,6 +7165,9 @@
   "ai_group": "",
   "ai_target": "Abacus Research",
   "ai_seat": "Wittenbach",
+  "zefix": [
+   "Wittenbach"
+  ],
   "place_seat": true,
   "org": "Abacus",
   "town": "Wittenbach"
