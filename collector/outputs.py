@@ -311,8 +311,8 @@ def week_summary(items: list[dict], stats: dict, places_cfg: dict, now: dt.datet
         named = [p for i in group for p in i.get("places") or []]
         start = (fig.get("incident_started") or {}).get(cid)
         latest.append({"title": lead["title"], "link": lead["link"], "source_name": lead["source_name"],
-                       "lang": lead["lang"], "org": next((i["ai_target"] for i in [lead, *group] if i.get("ai_target")), ""),
-                       "place": named[0] if named else "", "sources": len({i["source_name"] for i in group}),
+                       "lang": lead["lang"], "org": next((i.get("org") or i["ai_target"] for i in [lead, *group] if i.get("org") or i.get("ai_target")), ""),
+                       "place": lead.get("town") or (named[0] if named else ""), "sources": len({i["source_name"] for i in group}),
                        "newest": max(i["published"] for i in group),
                        # First reported on an earlier day than its latest article: shown "since <day>", as on the page.
                        "since": start if start and start[:10] < max(i["published"] for i in group)[:10] else None})
