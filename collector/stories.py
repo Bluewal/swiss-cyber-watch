@@ -11,6 +11,7 @@ It also holds what both use (org_key, same_org, the windows), the check of the s
 from __future__ import annotations
 
 import datetime as dt
+import itertools
 import re
 from collections import Counter
 
@@ -240,8 +241,13 @@ def org_key(name: str) -> frozenset:
 
 
 def same_org(a: frozenset, b: frozenset) -> bool:
-    """One name is the other, or contained in it: "Abacus" and "Abacus Research", "Abacus-Systeme"."""
-    return bool(a and b) and (a <= b or b <= a)
+    """One name is the other, or contained in it: "Abacus" and "Abacus Research", "Abacus-Systeme"; or the same letters
+    in one word or several: "NonStopGym" and "NonStop Gym" (23.12.2026, two incidents for one)."""
+    return bool(a and b) and (a <= b or b <= a or bool(_joined(a) & _joined(b)))
+
+
+def _joined(key: frozenset) -> set[str]:
+    return {"".join(words) for words in itertools.permutations(key)} if len(key) <= 4 else set()
 
 
 def place_words(places_cfg: dict) -> frozenset:
@@ -269,7 +275,7 @@ def check_stories(items: list[dict], ambiguous: frozenset = frozenset()) -> list
         tied = any(i.get("ai_same") or i.get("same_as") for i in story)
         keys = {org_key(i["ai_target"]) for i in named} - {frozenset()}
         # Names with no word in common: "Abacus Research" and "Abacus-Systeme" are one organisation.
-        if not tied and any(not a & b for a in keys for b in keys):
+        if not tied and any(not a & b and not same_org(a, b) for a in keys for b in keys):
             problems.append("one story, several organisations: "
                             + ", ".join(sorted({i["ai_target"] for i in named})))
         keys = {k for k in keys if not k <= ambiguous}
