@@ -7489,40 +7489,5 @@
   "place_seat": true,
   "org": "Publica",
   "town": "Bern"
- },
- {
-  "id": "03407ffedb61061d",
-  "title": "Q-Day: la cyberrésilience ne peut pas attendre l’ordinateur quantique",
-  "link": "https://www.ictjournal.ch/articles/2026-09-25/q-day-la-cyberresilience-ne-peut-pas-attendre-lordinateur-quantique",
-  "source": "ictjournal-articles",
-  "source_name": "ICTjournal (articles)",
-  "kind": "press",
-  "lang": "fr",
-  "published": "2026-09-25T13:31:20Z",
-  "category": "other",
-  "swiss": false,
-  "first_seen": "2026-12-14T12:36:49Z",
-  "places": [],
-  "ai_category": "other",
-  "ai_swiss": "no",
-  "cluster": "03407ffedb61061d"
- },
- {
-  "id": "0a4d1c77e19cbc43",
-  "title": "Kyos, plus de vingt ans d’évolution portés par la cybersécurité et le collectif",
-  "link": "https://www.ictjournal.ch/articles/2026-09-08/kyos-plus-de-vingt-ans-devolution-portes-par-la-cybersecurite-et-le-collectif",
-  "source": "ictjournal-articles",
-  "source_name": "ICTjournal (articles)",
-  "kind": "press",
-  "lang": "fr",
-  "published": "2026-09-08T14:27:58Z",
-  "category": "other",
-  "swiss": true,
-  "first_seen": "2026-12-14T12:36:49Z",
-  "places": [],
-  "ai_category": "other",
-  "ai_swiss": "no",
-  "corrected": true,
-  "cluster": "0a4d1c77e19cbc43"
  }
 ]
