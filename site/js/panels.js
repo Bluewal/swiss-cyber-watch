@@ -506,14 +506,12 @@ function renderSources() {
   const box = $("sources"), select = $("f-source"), all = META.sources || [];
   const since = Date.now() - 30 * 86400e3, kept = {};
   for (const i of ITEMS) if (Date.parse(i.published) >= since) kept[i.source] = (kept[i.source] || 0) + 1;
-  const up = all.filter((s) => s.ok).length, top = Math.max(1, ...all.map((s) => kept[s.id] || 0));
+  const up = all.filter((s) => s.ok).length;
   $("sources-state").replaceChildren(el("span", { class: `lamp ${up === all.length ? "ok" : "ko"}` }), el("b", { text: `${up}/${all.length}` }), " working at the last reading");
   const row = (s) => {
     const n = kept[s.id] || 0, figures = !["press", "official"].includes(s.kind);
-    const bar = figures || !s.ok ? null : el("span", { class: "src-bar", "aria-hidden": "true" }, el("i"));
-    if (bar) bar.firstChild.style.width = `${(100 * n) / top}%`;
     return el("li", {}, el("span", { class: `lamp ${s.ok ? "ok" : "ko"}`, title: s.ok ? "working" : "not working" }),
-      s.url && s.kind !== "ransomware" ? link(s.url, s.name) : el("span", { text: s.name }), bar,
+      s.url && s.kind !== "ransomware" ? link(s.url, s.name) : el("span", { text: s.name }),
       s.ok ? (figures ? null : el("b", { text: String(n) })) : el("b", { class: "err", text: s.error === "disabled" ? "disabled" : "unreachable" }));
   };
   box.replaceChildren(...SOURCE_GROUPS.map((column) => el("div", {}, ...column.map(([label, test]) =>
