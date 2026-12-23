@@ -24,7 +24,9 @@
   "places": [
    "Burgdorf"
   ],
-  "place_seat": true
+  "place_seat": true,
+  "org": "Interdiscount",
+  "town": "Jegenstorf"
  },
  {
   "id": "984f6f59eb242a7a",
@@ -49,8 +51,11 @@
   "first_seen": "2026-12-23T17:47:53Z",
   "cluster": "984f6f59eb242a7a",
   "places": [
-   "Basel"
-  ]
+   "Burgdorf"
+  ],
+  "place_seat": true,
+  "org": "Interdiscount",
+  "town": "Jegenstorf"
  },
  {
   "id": "0dc58cf78ec320e7",
@@ -94,10 +99,14 @@
   "ai_same": "",
   "first_seen": "2026-12-23T16:17:54Z",
   "cluster": "634bae013d6902b9",
-  "places": [],
+  "places": [
+   "St. Gallen"
+  ],
   "ai2": "2026-12-22",
   "same_as": "https://www.inside-it.ch/kantone-nehmen-nach-cyberangriff-fischerei-und-jagdverwaltung-vom-netz-20261215",
-  "corrected": true
+  "corrected": true,
+  "org": "Fischerei- und Jagdverwaltung",
+  "town": "St. Gallen"
  },
  {
   "id": "d3150c90bb2a46f2",
@@ -148,7 +157,9 @@
   ],
   "ai2": "2026-12-22",
   "corrected": true,
-  "place_seat": true
+  "place_seat": true,
+  "org": "NonStop Gym",
+  "town": "Geneva"
  },
  {
   "id": "238b98711d61f6ea",
@@ -175,7 +186,9 @@
   "places": [
    "Zurich"
   ],
-  "place_seat": true
+  "place_seat": true,
+  "org": "Adecco",
+  "town": "Zurich"
  },
  {
   "id": "542977280b9800c6",
@@ -204,7 +217,9 @@
    "Geneva"
   ],
   "ai2": "2026-12-22",
-  "place_seat": true
+  "place_seat": true,
+  "org": "NonStop Gym",
+  "town": "Geneva"
  },
  {
   "id": "60bc10990b1e21b2",
@@ -272,7 +287,9 @@
   "cluster": "acdf5a528b59d8c2",
   "places": [
    "Zermatt"
-  ]
+  ],
+  "org": "Zermatt Bergbahnen",
+  "town": "Zermatt"
  },
  {
   "id": "5a6ff6bbdd5f6844",
@@ -299,7 +316,9 @@
   "places": [
    "Geneva"
   ],
-  "place_seat": true
+  "place_seat": true,
+  "org": "Visilab",
+  "town": "Meyrin"
  },
  {
   "id": "e168fd5f0693fd9e",
@@ -348,7 +367,9 @@
   "places": [
    "Geneva"
   ],
-  "place_seat": true
+  "place_seat": true,
+  "org": "Visilab",
+  "town": "Meyrin"
  },
  {
   "id": "acdf5a528b59d8c2",
@@ -374,7 +395,9 @@
   "cluster": "acdf5a528b59d8c2",
   "places": [
    "Zermatt"
-  ]
+  ],
+  "org": "Zermatt Bergbahnen",
+  "town": "Zermatt"
  },
  {
   "id": "b90d4cbf2a31d4ad",
@@ -421,7 +444,9 @@
   "places": [
    "Geneva"
   ],
-  "place_seat": true
+  "place_seat": true,
+  "org": "Visilab",
+  "town": "Meyrin"
  },
  {
   "id": "253c87dccc7e5cb7",
@@ -448,7 +473,9 @@
   "places": [
    "Geneva"
   ],
-  "place_seat": true
+  "place_seat": true,
+  "org": "Visilab",
+  "town": "Meyrin"
  },
  {
   "id": "c0a76aea86b2bff0",
@@ -476,7 +503,9 @@
    "Geneva"
   ],
   "ai2": "2026-12-22",
-  "place_seat": true
+  "place_seat": true,
+  "org": "Visilab",
+  "town": "Meyrin"
  },
  {
   "id": "9f26d2d269e133eb",
@@ -524,7 +553,9 @@
    "Geneva"
   ],
   "ai2": "2026-12-22",
-  "place_seat": true
+  "place_seat": true,
+  "org": "Visilab",
+  "town": "Meyrin"
  },
  {
   "id": "8220f5e088597201",
@@ -551,7 +582,9 @@
   "places": [
    "Geneva"
   ],
-  "place_seat": true
+  "place_seat": true,
+  "org": "Visilab",
+  "town": "Meyrin"
  },
  {
   "id": "a555e07238049873",
@@ -655,9 +688,14 @@
   "ai_same": "fd2ffedaaa95f681",
   "first_seen": "2026-12-22T19:18:03Z",
   "cluster": "1c9a7a418eeda7d9",
-  "places": [],
+  "places": [
+   "Baden"
+  ],
   "ai2": "2026-12-22",
-  "recap": true
+  "recap": true,
+  "place_seat": true,
+  "org": "Ikea",
+  "town": "Spreitenbach"
  },
  {
   "id": "5510528d2dd58dd2",
@@ -681,8 +719,13 @@
   "ai_same": "1c9a7a418eeda7d9",
   "first_seen": "2026-12-22T18:18:08Z",
   "cluster": "1c9a7a418eeda7d9",
-  "places": [],
-  "recap": true
+  "places": [
+   "Baden"
+  ],
+  "recap": true,
+  "place_seat": true,
+  "org": "Ikea",
+  "town": "Spreitenbach"
  },
  {
   "id": "6aca14b258dc1bc6",
@@ -706,9 +749,14 @@
   "ai_same": "1c9a7a418eeda7d9",
   "first_seen": "2026-12-22T17:47:50Z",
   "cluster": "265dfbdc29bdb643",
-  "places": [],
+  "places": [
+   "Lausanne"
+  ],
   "corrected": true,
-  "recap": true
+  "recap": true,
+  "place_seat": true,
+  "org": "Vaudoise",
+  "town": "Lausanne"
  },
  {
   "id": "ea5d25225364cf22",
@@ -755,7 +803,9 @@
   "places": [
    "Sion"
   ],
-  "ai2": "2026-12-22"
+  "ai2": "2026-12-22",
+  "org": "FMEP",
+  "town": "Sion"
  },
  {
   "id": "2af18e39b34568b9",
@@ -823,7 +873,9 @@
    "Baden"
   ],
   "ai2": "2026-12-22",
-  "place_seat": true
+  "place_seat": true,
+  "org": "Ikea",
+  "town": "Spreitenbach"
  },
  {
   "id": "fd2ffedaaa95f681",
@@ -847,9 +899,14 @@
   "ai_same": "ebc6be3089ebd506",
   "first_seen": "2026-12-22T16:17:51Z",
   "cluster": "1c9a7a418eeda7d9",
-  "places": [],
+  "places": [
+   "Baden"
+  ],
   "ai2": "2026-12-22",
-  "recap": true
+  "recap": true,
+  "place_seat": true,
+  "org": "Ikea",
+  "town": "Spreitenbach"
  },
  {
   "id": "c0cfa9bc475920f8",
@@ -873,8 +930,13 @@
   "ai_same": "1c9a7a418eeda7d9",
   "first_seen": "2026-12-22T15:17:54Z",
   "cluster": "1c9a7a418eeda7d9",
-  "places": [],
-  "recap": true
+  "places": [
+   "Baden"
+  ],
+  "recap": true,
+  "place_seat": true,
+  "org": "Ikea",
+  "town": "Spreitenbach"
  },
  {
   "id": "bb57e72391e61584",
@@ -902,7 +964,9 @@
    "Zurich"
   ],
   "ai2": "2026-12-22",
-  "place_seat": true
+  "place_seat": true,
+  "org": "Interhome",
+  "town": "Zurich"
  },
  {
   "id": "fde27badb2968572",
@@ -928,7 +992,10 @@
   "cluster": "265dfbdc29bdb643",
   "places": [
    "Lausanne"
-  ]
+  ],
+  "place_seat": true,
+  "org": "Vaudoise",
+  "town": "Lausanne"
  },
  {
   "id": "d5c0150fbf8f1962",
@@ -954,7 +1021,10 @@
   "cluster": "265dfbdc29bdb643",
   "places": [
    "Lausanne"
-  ]
+  ],
+  "place_seat": true,
+  "org": "Vaudoise",
+  "town": "Lausanne"
  },
  {
   "id": "d3eb4943a33d1522",
@@ -980,7 +1050,10 @@
   "cluster": "d3eb4943a33d1522",
   "places": [
    "Zurich"
-  ]
+  ],
+  "place_seat": true,
+  "org": "Interhome",
+  "town": "Zurich"
  },
  {
   "id": "aa6890449e2e1406",
@@ -1004,10 +1077,15 @@
   "ai_same": "",
   "first_seen": "2026-12-22T14:47:54Z",
   "cluster": "265dfbdc29bdb643",
-  "places": [],
+  "places": [
+   "Lausanne"
+  ],
   "recap": true,
   "same_as": "",
-  "corrected": true
+  "corrected": true,
+  "place_seat": true,
+  "org": "Vaudoise",
+  "town": "Lausanne"
  },
  {
   "id": "71306fa477e7fdab",
@@ -1035,7 +1113,9 @@
    "Baden"
   ],
   "ai2": "2026-12-22",
-  "place_seat": true
+  "place_seat": true,
+  "org": "Ikea",
+  "town": "Spreitenbach"
  },
  {
   "id": "00579b0448640736",
@@ -1059,9 +1139,14 @@
   "ai_same": "71306fa477e7fdab",
   "first_seen": "2026-12-22T14:47:54Z",
   "cluster": "1c9a7a418eeda7d9",
-  "places": [],
+  "places": [
+   "Baden"
+  ],
   "ai2": "2026-12-22",
-  "corrected": true
+  "corrected": true,
+  "place_seat": true,
+  "org": "Ikea",
+  "town": "Spreitenbach"
  },
  {
   "id": "ebc6be3089ebd506",
@@ -1089,7 +1174,9 @@
    "Baden"
   ],
   "ai2": "2026-12-22",
-  "place_seat": true
+  "place_seat": true,
+  "org": "Ikea",
+  "town": "Spreitenbach"
  },
  {
   "id": "da6a6b59c3cb9204",
@@ -1139,7 +1226,10 @@
   "cluster": "265dfbdc29bdb643",
   "places": [
    "Lausanne"
-  ]
+  ],
+  "place_seat": true,
+  "org": "Vaudoise",
+  "town": "Lausanne"
  },
  {
   "id": "1c9a7a418eeda7d9",
@@ -1166,7 +1256,9 @@
   "places": [
    "Baden"
   ],
-  "place_seat": true
+  "place_seat": true,
+  "org": "Ikea",
+  "town": "Spreitenbach"
  },
  {
   "id": "1735e1781c6c428e",
@@ -1480,7 +1572,9 @@
    "Geneva"
   ],
   "ai2": "2026-12-20",
-  "place_seat": true
+  "place_seat": true,
+  "org": "TCS",
+  "town": "Vernier"
  },
  {
   "id": "bcea5868507d8657",
@@ -1530,7 +1624,10 @@
   "cluster": "2709bbc9814dc983",
   "places": [
    "Zurich"
-  ]
+  ],
+  "place_seat": true,
+  "org": "Galaxus",
+  "town": "Zurich"
  },
  {
   "id": "387bbf34228c700c",
@@ -1557,7 +1654,10 @@
   "places": [
    "Zurich"
   ],
-  "corrected": true
+  "corrected": true,
+  "place_seat": true,
+  "org": "Galaxus",
+  "town": "Zurich"
  },
  {
   "id": "aa39f639f4719e3c",
@@ -1627,7 +1727,10 @@
   "cluster": "2709bbc9814dc983",
   "places": [
    "Zurich"
-  ]
+  ],
+  "place_seat": true,
+  "org": "Galaxus",
+  "town": "Zurich"
  },
  {
   "id": "00974dcc418df7a5",
@@ -1673,7 +1776,10 @@
   "cluster": "2709bbc9814dc983",
   "places": [
    "Zurich"
-  ]
+  ],
+  "place_seat": true,
+  "org": "Galaxus",
+  "town": "Zurich"
  },
  {
   "id": "a2842bd998055888",
@@ -1699,7 +1805,10 @@
   "cluster": "2709bbc9814dc983",
   "places": [
    "Zurich"
-  ]
+  ],
+  "place_seat": true,
+  "org": "Galaxus",
+  "town": "Zurich"
  },
  {
   "id": "136423a3fb1a0f50",
@@ -1767,7 +1876,10 @@
   "cluster": "b713db85dd5836ef",
   "places": [
    "Geneva"
-  ]
+  ],
+  "place_seat": true,
+  "org": "Rolex",
+  "town": "Geneva"
  },
  {
   "id": "5d04d48a14781286",
@@ -1793,7 +1905,10 @@
   "cluster": "b713db85dd5836ef",
   "places": [
    "Geneva"
-  ]
+  ],
+  "place_seat": true,
+  "org": "Rolex",
+  "town": "Geneva"
  },
  {
   "id": "c7a350de5b45ff7b",
@@ -1819,7 +1934,10 @@
   "cluster": "b713db85dd5836ef",
   "places": [
    "Geneva"
-  ]
+  ],
+  "place_seat": true,
+  "org": "Rolex",
+  "town": "Geneva"
  },
  {
   "id": "fda2024acd2e0f5e",
@@ -1932,7 +2050,9 @@
   ],
   "ai2": "2026-12-20",
   "same_as": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/",
-  "corrected": true
+  "corrected": true,
+  "org": "FMEP",
+  "town": "Sion"
  },
  {
   "id": "9ed8ed35ac72f411",
@@ -2080,7 +2200,9 @@
   "places": [
    "Sion"
   ],
-  "ai2": "2026-12-20"
+  "ai2": "2026-12-20",
+  "org": "FMEP",
+  "town": "Sion"
  },
  {
   "id": "04d84161daa34bc2",
@@ -2109,7 +2231,9 @@
   "ai2": "2026-12-20",
   "cluster": "abee10c6c94d2bd8",
   "same_as": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/",
-  "corrected": true
+  "corrected": true,
+  "org": "FMEP",
+  "town": "Sion"
  },
  {
   "id": "83d3e1a878049c4d",
@@ -2133,10 +2257,14 @@
   "ai_same": "",
   "first_seen": "2026-12-20T14:17:49Z",
   "cluster": "abee10c6c94d2bd8",
-  "places": [],
+  "places": [
+   "Sion"
+  ],
   "ai2": "2026-12-20",
   "same_as": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/",
-  "corrected": true
+  "corrected": true,
+  "org": "FMEP",
+  "town": "Sion"
  },
  {
   "id": "260422f1d47aef44",
@@ -2165,7 +2293,9 @@
   ],
   "same_as": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/",
   "corrected": true,
-  "ai2": "2026-12-20"
+  "ai2": "2026-12-20",
+  "org": "FMEP",
+  "town": "Sion"
  },
  {
   "id": "941248659e6e2afc",
@@ -2194,7 +2324,9 @@
   ],
   "same_as": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/",
   "corrected": true,
-  "ai2": "2026-12-20"
+  "ai2": "2026-12-20",
+  "org": "FMEP",
+  "town": "Sion"
  },
  {
   "id": "b4ec1d3c254f7772",
@@ -2221,7 +2353,9 @@
   "places": [
    "Sion"
   ],
-  "ai2": "2026-12-20"
+  "ai2": "2026-12-20",
+  "org": "FMEP",
+  "town": "Sion"
  },
  {
   "id": "733993ada9c516b8",
@@ -2250,7 +2384,9 @@
   ],
   "same_as": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/",
   "corrected": true,
-  "ai2": "2026-12-20"
+  "ai2": "2026-12-20",
+  "org": "FMEP",
+  "town": "Sion"
  },
  {
   "id": "abee10c6c94d2bd8",
@@ -2277,7 +2413,9 @@
   "places": [
    "Sion"
   ],
-  "corrected": true
+  "corrected": true,
+  "org": "FMEP",
+  "town": "Sion"
  },
  {
   "id": "80013f64a82cded7",
@@ -2371,7 +2509,9 @@
   "ai_target": "Feratel",
   "corrected": true,
   "ai2": "2026-12-20",
-  "ai_seat": ""
+  "ai_seat": "",
+  "org": "Feratel",
+  "town": "Saanen"
  },
  {
   "id": "5e011bbb1e9c6998",
@@ -2421,7 +2561,10 @@
   "cluster": "b713db85dd5836ef",
   "places": [
    "Geneva"
-  ]
+  ],
+  "place_seat": true,
+  "org": "Rolex",
+  "town": "Geneva"
  },
  {
   "id": "88eeb3a255885f49",
@@ -2445,7 +2588,10 @@
    "Geneva"
   ],
   "same_as": "https://www.20min.ch/fr/story/securite-rolex-derniere-victime-en-date-de-la-vague-de-cyberattaques-103688266",
-  "corrected": true
+  "corrected": true,
+  "place_seat": true,
+  "org": "Rolex",
+  "town": "Geneva"
  },
  {
   "id": "b713db85dd5836ef",
@@ -2471,7 +2617,10 @@
   "cluster": "b713db85dd5836ef",
   "places": [
    "Geneva"
-  ]
+  ],
+  "place_seat": true,
+  "org": "Rolex",
+  "town": "Geneva"
  },
  {
   "id": "9f655fa69d40d5a9",
@@ -2495,8 +2644,13 @@
   "ai_same": "1e657bd7a23353be",
   "first_seen": "2026-12-19T10:48:31Z",
   "cluster": "2709bbc9814dc983",
-  "places": [],
-  "recap": true
+  "places": [
+   "Zurich"
+  ],
+  "recap": true,
+  "place_seat": true,
+  "org": "Galaxus",
+  "town": "Zurich"
  },
  {
   "id": "484e755e632afb03",
@@ -2543,7 +2697,8 @@
   "places": [
    "Zurich"
   ],
-  "place_seat": true
+  "org": "Aleno",
+  "town": "Zurich"
  },
  {
   "id": "1e657bd7a23353be",
@@ -2569,7 +2724,10 @@
   "cluster": "1e657bd7a23353be",
   "places": [
    "Basel"
-  ]
+  ],
+  "place_seat": true,
+  "org": "Universität Basel",
+  "town": "Basel"
  },
  {
   "id": "8c2854c847806bd8",
@@ -2613,8 +2771,12 @@
   "ai_same": "1b40abcdce9832c5",
   "first_seen": "2026-12-18T19:17:48Z",
   "cluster": "1b40abcdce9832c5",
-  "places": [],
-  "ai2": "2026-12-20"
+  "places": [
+   "Zurich"
+  ],
+  "ai2": "2026-12-20",
+  "org": "Aleno",
+  "town": "Zurich"
  },
  {
   "id": "303ec69a34bace4f",
@@ -2641,7 +2803,8 @@
   "places": [
    "Lausanne"
   ],
-  "place_seat": true
+  "org": "Transports publics lausannois",
+  "town": "Lausanne"
  },
  {
   "id": "72b48dc11109ff22",
@@ -2668,7 +2831,8 @@
   "places": [
    "Lausanne"
   ],
-  "place_seat": true
+  "org": "Transports publics lausannois",
+  "town": "Lausanne"
  },
  {
   "id": "39caef6fc0a98194",
@@ -2735,7 +2899,10 @@
   "cluster": "2709bbc9814dc983",
   "places": [
    "Zurich"
-  ]
+  ],
+  "place_seat": true,
+  "org": "Galaxus",
+  "town": "Zurich"
  },
  {
   "id": "af6bb796aa3ac9bb",
@@ -2834,8 +3001,12 @@
   "ai_same": "1b40abcdce9832c5",
   "first_seen": "2026-12-18T14:47:55Z",
   "cluster": "1b40abcdce9832c5",
-  "places": [],
-  "ai2": "2026-12-20"
+  "places": [
+   "Zurich"
+  ],
+  "ai2": "2026-12-20",
+  "org": "Aleno",
+  "town": "Zurich"
  },
  {
   "id": "a80ca53622cd9771",
@@ -2859,7 +3030,10 @@
   "cluster": "2709bbc9814dc983",
   "places": [
    "Zurich"
-  ]
+  ],
+  "place_seat": true,
+  "org": "Galaxus",
+  "town": "Zurich"
  },
  {
   "id": "df7787f8bc534db1",
@@ -2921,7 +3095,10 @@
   "cluster": "2709bbc9814dc983",
   "places": [
    "Zurich"
-  ]
+  ],
+  "place_seat": true,
+  "org": "Galaxus",
+  "town": "Zurich"
  },
  {
   "id": "00c3700a3e9373bf",
@@ -2945,7 +3122,10 @@
   "cluster": "2709bbc9814dc983",
   "places": [
    "Zurich"
-  ]
+  ],
+  "place_seat": true,
+  "org": "Galaxus",
+  "town": "Zurich"
  },
  {
   "id": "7d7f6cb8dc51ce91",
@@ -3008,7 +3188,10 @@
   "cluster": "2709bbc9814dc983",
   "places": [
    "Zurich"
-  ]
+  ],
+  "place_seat": true,
+  "org": "Galaxus",
+  "town": "Zurich"
  },
  {
   "id": "ac773ae2a7afd92c",
@@ -3094,7 +3277,8 @@
   "places": [
    "Lausanne"
   ],
-  "place_seat": true
+  "org": "Transports publics lausannois",
+  "town": "Lausanne"
  },
  {
   "id": "061dffdb9fa66bb0",
@@ -3118,7 +3302,10 @@
   "cluster": "2709bbc9814dc983",
   "places": [
    "Zurich"
-  ]
+  ],
+  "place_seat": true,
+  "org": "Galaxus",
+  "town": "Zurich"
  },
  {
   "id": "cb3d443dde338196",
@@ -3142,7 +3329,10 @@
   "cluster": "2709bbc9814dc983",
   "places": [
    "Zurich"
-  ]
+  ],
+  "place_seat": true,
+  "org": "Galaxus",
+  "town": "Zurich"
  },
  {
   "id": "80b178ee6a3f47ef",
@@ -3169,7 +3359,9 @@
   "places": [
    "Zurich"
   ],
-  "place_seat": true
+  "place_seat": true,
+  "org": "Ti&m",
+  "town": "Zurich"
  },
  {
   "id": "9749cf92f9fa2204",
@@ -3196,7 +3388,8 @@
   ],
   "same_as": "https://www.20min.ch/story/cyberangriff-achtung-betrugsfalle-gastro-reservationssystem-gehackt-103686923",
   "corrected": true,
-  "place_seat": true
+  "org": "Aleno",
+  "town": "Zurich"
  },
  {
   "id": "196cfa734bcbb1da",
@@ -3214,9 +3407,13 @@
   "ai_place": "",
   "first_seen": "2026-12-18T10:18:07Z",
   "cluster": "1b40abcdce9832c5",
-  "places": [],
+  "places": [
+   "Zurich"
+  ],
   "same_as": "https://www.20min.ch/story/cyberangriff-achtung-betrugsfalle-gastro-reservationssystem-gehackt-103686923",
-  "corrected": true
+  "corrected": true,
+  "org": "Aleno",
+  "town": "Zurich"
  },
  {
   "id": "a1605fe32f4e0542",
@@ -3241,7 +3438,8 @@
   "places": [
    "Lausanne"
   ],
-  "place_seat": true
+  "org": "Transports publics lausannois",
+  "town": "Lausanne"
  },
  {
   "id": "6483cab8b996c4ec",
@@ -3266,7 +3464,9 @@
   "places": [
    "Geneva"
   ],
-  "place_seat": true
+  "place_seat": true,
+  "org": "SIG",
+  "town": "Geneva"
  },
  {
   "id": "77371e3007f31ffb",
@@ -3310,7 +3510,10 @@
    "Zurich"
   ],
   "same_as": "https://www.20min.ch/fr/story/une-semaine-avant-noel-digitec-galaxus-victime-d-une-vaste-cyberattaque-103687522",
-  "corrected": true
+  "corrected": true,
+  "place_seat": true,
+  "org": "Galaxus",
+  "town": "Zurich"
  },
  {
   "id": "345ffe8ed6b6c51c",
@@ -3335,7 +3538,10 @@
   "places": [
    "Zurich"
   ],
-  "ai2": "2026-12-20"
+  "ai2": "2026-12-20",
+  "place_seat": true,
+  "org": "Galaxus",
+  "town": "Zurich"
  },
  {
   "id": "8d4808deda74e829",
@@ -3397,7 +3603,10 @@
   "cluster": "2709bbc9814dc983",
   "places": [
    "Zurich"
-  ]
+  ],
+  "place_seat": true,
+  "org": "Galaxus",
+  "town": "Zurich"
  },
  {
   "id": "10456e151a42856a",
@@ -3421,7 +3630,10 @@
   "cluster": "2709bbc9814dc983",
   "places": [
    "Zurich"
-  ]
+  ],
+  "place_seat": true,
+  "org": "Galaxus",
+  "town": "Zurich"
  },
  {
   "id": "0d934ff0ce530c77",
@@ -3540,7 +3752,9 @@
   ],
   "same_as": "https://www.20min.ch/story/cyberangriff-achtung-betrugsfalle-gastro-reservationssystem-gehackt-103686923",
   "corrected": true,
-  "ai2": "2026-12-20"
+  "ai2": "2026-12-20",
+  "org": "Aleno",
+  "town": "Zurich"
  },
  {
   "id": "2709bbc9814dc983",
@@ -3564,7 +3778,10 @@
   "cluster": "2709bbc9814dc983",
   "places": [
    "Zurich"
-  ]
+  ],
+  "place_seat": true,
+  "org": "Galaxus",
+  "town": "Zurich"
  },
  {
   "id": "9ca045d87aac6aba",
@@ -3588,7 +3805,9 @@
   "cluster": "9ca045d87aac6aba",
   "places": [
    "Zurich"
-  ]
+  ],
+  "org": "Zoo Zürich",
+  "town": "Zurich"
  },
  {
   "id": "e04a9f4dd1eda417",
@@ -3655,7 +3874,9 @@
    "Biel"
   ],
   "recap": true,
-  "place_seat": true
+  "place_seat": true,
+  "org": "Omega",
+  "town": "Biel"
  },
  {
   "id": "1d99da91277e1148",
@@ -3679,7 +3900,9 @@
   "cluster": "6f4fce817f17fab4",
   "places": [
    "Lausanne"
-  ]
+  ],
+  "org": "Transports publics lausannois",
+  "town": "Lausanne"
  },
  {
   "id": "2d6c5d9e8ea97c83",
@@ -3866,7 +4089,10 @@
   "cluster": "e4f3cae6e599bde7",
   "places": [
    "Baden"
-  ]
+  ],
+  "place_seat": true,
+  "org": "Axpo",
+  "town": "Baden"
  },
  {
   "id": "2d4cb40c118488ba",
@@ -3889,7 +4115,10 @@
   "places": [
    "Baden"
   ],
-  "ai_seat": "Baden"
+  "ai_seat": "Baden",
+  "place_seat": true,
+  "org": "Axpo",
+  "town": "Baden"
  },
  {
   "id": "2d8469f488e48e59",
@@ -3930,7 +4159,10 @@
   "places": [
    "Baden"
   ],
-  "ai_seat": "Baden"
+  "ai_seat": "Baden",
+  "place_seat": true,
+  "org": "Axpo",
+  "town": "Baden"
  },
  {
   "id": "f136d2df11006c4e",
@@ -3971,7 +4203,10 @@
   "places": [
    "Baden"
   ],
-  "ai_seat": "Baden"
+  "ai_seat": "Baden",
+  "place_seat": true,
+  "org": "Axpo",
+  "town": "Baden"
  },
  {
   "id": "f742a1e4160a4bbf",
@@ -3989,12 +4224,16 @@
   "ai_place": "",
   "first_seen": "2026-12-17T10:17:52Z",
   "cluster": "1b40abcdce9832c5",
-  "places": [],
+  "places": [
+   "Zurich"
+  ],
   "same_as": "https://www.20min.ch/story/cyberangriff-achtung-betrugsfalle-gastro-reservationssystem-gehackt-103686923",
   "corrected": true,
   "ai2": "2026-12-20",
   "ai_target": "Aleno",
-  "ai_same": "b48e3ba219ee9b73"
+  "ai_same": "b48e3ba219ee9b73",
+  "org": "Aleno",
+  "town": "Zurich"
  },
  {
   "id": "1b40abcdce9832c5",
@@ -4020,7 +4259,8 @@
   "ai_seat": "Zürich",
   "ai_seat_q": 1,
   "corrected": true,
-  "place_seat": true
+  "org": "Aleno",
+  "town": "Zurich"
  },
  {
   "id": "95477cfc656abd3d",
@@ -4063,7 +4303,9 @@
   "same_as": "https://www.20min.ch/story/scam-versuche-hacking-welle-trifft-tausende-hotels-das-musst-du-jetzt-wissen-103686546",
   "ai2": "2026-12-20",
   "ai_target": "Dolder Grand",
-  "ai_same": "00e67c4e5efc4c12"
+  "ai_same": "00e67c4e5efc4c12",
+  "org": "Dolder Grand",
+  "town": "Zurich"
  },
  {
   "id": "8de68ba7b245f461",
@@ -4123,7 +4365,8 @@
   "corrected": true,
   "ai_seat": "Zürich",
   "ai_seat_q": 1,
-  "place_seat": true
+  "org": "Dolder Grand",
+  "town": "Zurich"
  },
  {
   "id": "0eca08f7bca79966",
@@ -4146,7 +4389,10 @@
   "places": [
    "Baden"
   ],
-  "ai_seat": "Baden"
+  "ai_seat": "Baden",
+  "place_seat": true,
+  "org": "Axpo",
+  "town": "Baden"
  },
  {
   "id": "4c5e0cc74411dcf0",
@@ -4201,7 +4447,10 @@
   ],
   "ai_target": "Axpo",
   "ai_group": "e4f3cae6e599bde7",
-  "ai_seat": "Baden"
+  "ai_seat": "Baden",
+  "place_seat": true,
+  "org": "Axpo",
+  "town": "Baden"
  },
  {
   "id": "97b949192af1f0a2",
@@ -4222,7 +4471,9 @@
   ],
   "ai_target": "Les transports publics lausannois",
   "ai_group": "",
-  "ai_seat": "Lausanne"
+  "ai_seat": "Lausanne",
+  "org": "Transports publics lausannois",
+  "town": "Lausanne"
  },
  {
   "id": "09d26fd1b769fdaf",
@@ -4243,7 +4494,10 @@
   ],
   "ai_target": "Axpo",
   "ai_group": "e4f3cae6e599bde7",
-  "ai_seat": "Baden"
+  "ai_seat": "Baden",
+  "place_seat": true,
+  "org": "Axpo",
+  "town": "Baden"
  },
  {
   "id": "4309c9ec547cef9f",
@@ -4264,7 +4518,10 @@
   ],
   "ai_target": "Axpo",
   "ai_group": "e4f3cae6e599bde7",
-  "ai_seat": "Baden"
+  "ai_seat": "Baden",
+  "place_seat": true,
+  "org": "Axpo",
+  "town": "Baden"
  },
  {
   "id": "90cbc76e283f33e8",
@@ -4306,7 +4563,9 @@
   "corrected": true,
   "ai_seat": "Baden",
   "ai_seat_q": 1,
-  "place_seat": true
+  "place_seat": true,
+  "org": "Axpo",
+  "town": "Baden"
  },
  {
   "id": "70a28e0b8c765060",
@@ -4327,7 +4586,10 @@
   ],
   "ai_target": "Abacus",
   "ai_group": "",
-  "ai_seat": "Wittenbach"
+  "ai_seat": "Wittenbach",
+  "place_seat": true,
+  "org": "Abacus",
+  "town": "Wittenbach"
  },
  {
   "id": "a5808125f1392957",
@@ -4366,7 +4628,10 @@
   ],
   "ai_group": "",
   "ai_target": "Feldschlösschen",
-  "ai_seat": "Rheinfelden"
+  "ai_seat": "Rheinfelden",
+  "place_seat": true,
+  "org": "Feldschlösschen",
+  "town": "Rheinfelden"
  },
  {
   "id": "ae3fa81624c33830",
@@ -4405,7 +4670,10 @@
   ],
   "ai_group": "",
   "ai_target": "Feldschlösschen",
-  "ai_seat": "Rheinfelden"
+  "ai_seat": "Rheinfelden",
+  "place_seat": true,
+  "org": "Feldschlösschen",
+  "town": "Rheinfelden"
  },
  {
   "id": "454e3d4b59f95725",
@@ -4444,7 +4712,10 @@
   ],
   "ai_group": "",
   "ai_target": "Galliker",
-  "ai_seat": "Altishofen"
+  "ai_seat": "Altishofen",
+  "place_seat": true,
+  "org": "Galliker",
+  "town": "Altishofen"
  },
  {
   "id": "68d27dc18d18d51e",
@@ -4465,7 +4736,10 @@
   ],
   "ai_group": "",
   "ai_target": "Titlisbahnen",
-  "ai_seat": "Engelberg"
+  "ai_seat": "Engelberg",
+  "place_seat": true,
+  "org": "Titlisbahnen",
+  "town": "Engelberg"
  },
  {
   "id": "63073fa4dc895284",
@@ -4505,7 +4779,10 @@
   "ai_group": "",
   "ai_target": "Terre des hommes",
   "corrected": true,
-  "ai_seat": "Lausanne"
+  "ai_seat": "Lausanne",
+  "place_seat": true,
+  "org": "Terre des hommes",
+  "town": "Lausanne"
  },
  {
   "id": "7d713a1e9bf58e6b",
@@ -4545,7 +4822,8 @@
   "ai_swiss": "no",
   "corrected": true,
   "ai_seat": "Lausanne",
-  "place_seat": true
+  "org": "Transports publics lausannois",
+  "town": "Lausanne"
  },
  {
   "id": "2ed92de7617f1a0c",
@@ -4585,7 +4863,9 @@
   ],
   "ai_group": "",
   "ai_target": "Les transports publics lausannois",
-  "ai_seat": "Lausanne"
+  "ai_seat": "Lausanne",
+  "org": "Transports publics lausannois",
+  "town": "Lausanne"
  },
  {
   "id": "1c194a70cdcf98fe",
@@ -4607,7 +4887,10 @@
   "ai_group": "",
   "ai_target": "Terre des hommes",
   "ai_seat": "Lausanne",
-  "corrected": true
+  "corrected": true,
+  "place_seat": true,
+  "org": "Terre des hommes",
+  "town": "Lausanne"
  },
  {
   "id": "f272edee63a2b053",
@@ -4645,7 +4928,10 @@
   "cluster": "eef7ac5e27b895bf",
   "same_as": "https://www.letemps.ch/cyber/cybersecurite/cyberattaque-nestle-serait-victime-d-une-tentative-d-extorsion-de-80-millions-de-dollars",
   "ai2": "2026-12-20",
-  "ai_target": "Nestlé"
+  "ai_target": "Nestlé",
+  "place_seat": true,
+  "org": "Nestlé",
+  "town": "Vevey"
  },
  {
   "id": "46d4facfbc3398a4",
@@ -4692,13 +4978,17 @@
   "swiss": true,
   "first_seen": "2026-12-15T16:17:15Z",
   "cluster": "634bae013d6902b9",
-  "places": [],
+  "places": [
+   "St. Gallen"
+  ],
   "ai_category": "incident",
   "ai_group": "",
   "ai_target": "Fischerei- und Jagdverwaltung",
   "ai_seat": "",
   "ai_seat_q": 2,
-  "ai2": "2026-12-20"
+  "ai2": "2026-12-20",
+  "org": "Fischerei- und Jagdverwaltung",
+  "town": "St. Gallen"
  },
  {
   "id": "61ab1cf4e8b4a10e",
@@ -4788,7 +5078,9 @@
   "ai2": "2026-12-20",
   "ai_target": "Fischerei- und Jagdverwaltung",
   "ai_place": "St. Gallen",
-  "ai_same": "b89b333e4f1f443e"
+  "ai_same": "b89b333e4f1f443e",
+  "org": "Fischerei- und Jagdverwaltung",
+  "town": "St. Gallen"
  },
  {
   "id": "552ba42371c39142",
@@ -4825,7 +5117,10 @@
   "ai_category": "incident",
   "ai_group": "",
   "ai_target": "Swica",
-  "ai_seat": "Winterthur"
+  "ai_seat": "Winterthur",
+  "place_seat": true,
+  "org": "Swica",
+  "town": "Winterthur"
  },
  {
   "id": "d5df788ca5c45140",
@@ -4846,7 +5141,10 @@
   "ai_category": "incident",
   "ai_group": "",
   "ai_target": "Swica",
-  "ai_seat": "Winterthur"
+  "ai_seat": "Winterthur",
+  "place_seat": true,
+  "org": "Swica",
+  "town": "Winterthur"
  },
  {
   "id": "87d3f507058a0dd6",
@@ -4967,7 +5265,10 @@
   "ai_category": "incident",
   "ai_group": "",
   "ai_target": "Swica",
-  "ai_seat": "Winterthur"
+  "ai_seat": "Winterthur",
+  "place_seat": true,
+  "org": "Swica",
+  "town": "Winterthur"
  },
  {
   "id": "6ef10db3266062e5",
@@ -5004,7 +5305,10 @@
   "ai_category": "incident",
   "ai_group": "",
   "ai_target": "Swica",
-  "ai_seat": "Winterthur"
+  "ai_seat": "Winterthur",
+  "place_seat": true,
+  "org": "Swica",
+  "town": "Winterthur"
  },
  {
   "id": "eb7f099567829cc9",
@@ -5058,7 +5362,10 @@
   "ai_category": "incident",
   "ai_group": "",
   "ai_target": "Abacus-Systeme",
-  "ai_seat": "Wittenbach"
+  "ai_seat": "Wittenbach",
+  "place_seat": true,
+  "org": "Abacus",
+  "town": "Wittenbach"
  },
  {
   "id": "1e638c77d688e7e3",
@@ -5227,7 +5534,10 @@
   "ai_category": "incident",
   "ai_group": "",
   "ai_target": "Primarschule Wilen",
-  "ai_seat": "Wilen"
+  "ai_seat": "Wilen",
+  "place_seat": true,
+  "org": "Primarschule Wilen",
+  "town": "Wilen"
  },
  {
   "id": "38accbcce61a5b31",
@@ -5486,7 +5796,10 @@
   ],
   "ai_category": "incident",
   "ai_target": "Mobiliar",
-  "ai_seat": "Bern"
+  "ai_seat": "Bern",
+  "place_seat": true,
+  "org": "Mobiliar",
+  "town": "Bern"
  },
  {
   "id": "14046abfb50a005b",
@@ -5518,9 +5831,14 @@
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "75f29816e141dba4",
-  "places": [],
+  "places": [
+   "Zurich"
+  ],
   "ai_category": "other",
-  "recap": true
+  "recap": true,
+  "place_seat": true,
+  "org": "Helsana",
+  "town": "Zurich"
  },
  {
   "id": "ea6f196ecc340e7b",
@@ -5540,7 +5858,10 @@
   ],
   "ai_category": "incident",
   "ai_target": "Mobiliar",
-  "ai_seat": "Bern"
+  "ai_seat": "Bern",
+  "place_seat": true,
+  "org": "Mobiliar",
+  "town": "Bern"
  },
  {
   "id": "d05a184bbf09de05",
@@ -5560,7 +5881,10 @@
   ],
   "ai_category": "incident",
   "ai_target": "Bedag",
-  "ai_seat": "Bern"
+  "ai_seat": "Bern",
+  "place_seat": true,
+  "org": "Bedag",
+  "town": "Bern"
  },
  {
   "id": "c38a56b6c4f3d2c9",
@@ -5580,7 +5904,10 @@
   ],
   "ai_category": "incident",
   "ai_target": "Bedag",
-  "ai_seat": "Bern"
+  "ai_seat": "Bern",
+  "place_seat": true,
+  "org": "Bedag",
+  "town": "Bern"
  },
  {
   "id": "ac411abcb766970f",
@@ -5600,7 +5927,10 @@
   ],
   "ai_category": "incident",
   "ai_target": "Bedag",
-  "ai_seat": "Bern"
+  "ai_seat": "Bern",
+  "place_seat": true,
+  "org": "Bedag",
+  "town": "Bern"
  },
  {
   "id": "aaacfde5be407f1a",
@@ -5620,7 +5950,10 @@
   ],
   "ai_category": "incident",
   "ai_target": "Bedag Informatik",
-  "ai_seat": "Bern"
+  "ai_seat": "Bern",
+  "place_seat": true,
+  "org": "Bedag",
+  "town": "Bern"
  },
  {
   "id": "855bf530dac6d303",
@@ -5640,7 +5973,10 @@
   ],
   "ai_category": "incident",
   "ai_target": "La Mobilière",
-  "ai_seat": "Bern"
+  "ai_seat": "Bern",
+  "place_seat": true,
+  "org": "Mobiliar",
+  "town": "Bern"
  },
  {
   "id": "37fdf2312734b68c",
@@ -5660,7 +5996,10 @@
   ],
   "ai_category": "incident",
   "ai_target": "Mobiliar",
-  "ai_seat": "Bern"
+  "ai_seat": "Bern",
+  "place_seat": true,
+  "org": "Mobiliar",
+  "town": "Bern"
  },
  {
   "id": "a388be8750fc5b35",
@@ -5680,7 +6019,10 @@
   ],
   "ai_category": "incident",
   "ai_target": "Rhätischen Bahn",
-  "ai_seat": "Chur"
+  "ai_seat": "Chur",
+  "place_seat": true,
+  "org": "Rhätische Bahn",
+  "town": "Chur"
  },
  {
   "id": "6fd38ef8d620430f",
@@ -5700,7 +6042,9 @@
   ],
   "ai_category": "incident",
   "ai_target": "Chocolatier Läderach",
-  "ai_seat": "Ennenda"
+  "ai_seat": "Ennenda",
+  "org": "Läderach",
+  "town": "Glarus"
  },
  {
   "id": "c88f338d8994a08b",
@@ -5721,7 +6065,10 @@
   "ai_category": "incident",
   "ai_group": "",
   "ai_target": "Abacus",
-  "ai_seat": "Wittenbach"
+  "ai_seat": "Wittenbach",
+  "place_seat": true,
+  "org": "Abacus",
+  "town": "Wittenbach"
  },
  {
   "id": "18906140e1a1a90b",
@@ -5741,7 +6088,10 @@
   ],
   "ai_category": "incident",
   "ai_target": "Rhätischen Bahn",
-  "ai_seat": "Chur"
+  "ai_seat": "Chur",
+  "place_seat": true,
+  "org": "Rhätische Bahn",
+  "town": "Chur"
  },
  {
   "id": "25d530fcf2bd7cfc",
@@ -5761,7 +6111,9 @@
   ],
   "ai_category": "incident",
   "ai_target": "Chocolatier Läderach",
-  "ai_seat": "Ennenda"
+  "ai_seat": "Ennenda",
+  "org": "Läderach",
+  "town": "Glarus"
  },
  {
   "id": "29d0b3b98917bfca",
@@ -5782,7 +6134,10 @@
   "ai_category": "incident",
   "ai_group": "",
   "ai_target": "Abacus",
-  "ai_seat": "Wittenbach"
+  "ai_seat": "Wittenbach",
+  "place_seat": true,
+  "org": "Abacus",
+  "town": "Wittenbach"
  },
  {
   "id": "7f5e9a897dde7062",
@@ -5820,7 +6175,10 @@
   "ai_category": "incident",
   "ai_group": "",
   "ai_target": "Abacus",
-  "ai_seat": "Wittenbach"
+  "ai_seat": "Wittenbach",
+  "place_seat": true,
+  "org": "Abacus",
+  "town": "Wittenbach"
  },
  {
   "id": "e3bf8977bbca6719",
@@ -5956,7 +6314,10 @@
   ],
   "ai_category": "incident",
   "ai_target": "Nestle",
-  "ai_seat": "Vevey"
+  "ai_seat": "Vevey",
+  "place_seat": true,
+  "org": "Nestlé",
+  "town": "Vevey"
  },
  {
   "id": "6354878cc46cfeb8",
@@ -5976,7 +6337,9 @@
   ],
   "ai_category": "incident",
   "ai_target": "Chocolatier Läderach",
-  "ai_seat": "Ennenda"
+  "ai_seat": "Ennenda",
+  "org": "Läderach",
+  "town": "Glarus"
  },
  {
   "id": "a9b58d90e4d94b7a",
@@ -5996,7 +6359,10 @@
   ],
   "ai_category": "incident",
   "ai_target": "Nestlé",
-  "ai_seat": "Vevey"
+  "ai_seat": "Vevey",
+  "place_seat": true,
+  "org": "Nestlé",
+  "town": "Vevey"
  },
  {
   "id": "9553fb5d57148e80",
@@ -6017,7 +6383,10 @@
   "ai_category": "incident",
   "ai_group": "",
   "ai_target": "Abacus Research",
-  "ai_seat": "Wittenbach"
+  "ai_seat": "Wittenbach",
+  "place_seat": true,
+  "org": "Abacus",
+  "town": "Wittenbach"
  },
  {
   "id": "a245b41b9055b89f",
@@ -6037,7 +6406,10 @@
   ],
   "ai_category": "incident",
   "ai_target": "Nestlé",
-  "ai_seat": "Vevey"
+  "ai_seat": "Vevey",
+  "place_seat": true,
+  "org": "Nestlé",
+  "town": "Vevey"
  },
  {
   "id": "436a882118222f6c",
@@ -6075,7 +6447,10 @@
   "ai_category": "incident",
   "ai_group": "",
   "ai_target": "Abacus",
-  "ai_seat": "Wittenbach"
+  "ai_seat": "Wittenbach",
+  "place_seat": true,
+  "org": "Abacus",
+  "town": "Wittenbach"
  },
  {
   "id": "349a241963432b65",
@@ -6113,7 +6488,10 @@
   "ai_category": "incident",
   "ai_group": "",
   "ai_target": "Abacus",
-  "ai_seat": "Wittenbach"
+  "ai_seat": "Wittenbach",
+  "place_seat": true,
+  "org": "Abacus",
+  "town": "Wittenbach"
  },
  {
   "id": "4a8e103dd780ac92",
@@ -6138,7 +6516,9 @@
   ],
   "ai_seat": "Wittenbach",
   "ai_seat_q": 1,
-  "place_seat": true
+  "place_seat": true,
+  "org": "Abacus",
+  "town": "Wittenbach"
  },
  {
   "id": "ec516974462f87ec",
@@ -6208,7 +6588,10 @@
   ],
   "ai_category": "incident",
   "ai_target": "Computerschule Bern",
-  "ai_seat": "Bern"
+  "ai_seat": "Bern",
+  "place_seat": true,
+  "org": "Computerschule Bern",
+  "town": "Bern"
  },
  {
   "id": "7d79eb46e7c5af1c",
@@ -6228,7 +6611,10 @@
   ],
   "ai_category": "incident",
   "ai_target": "Infomaniak",
-  "ai_seat": "Genève"
+  "ai_seat": "Genève",
+  "place_seat": true,
+  "org": "Infomaniak",
+  "town": "Geneva"
  },
  {
   "id": "f904a8a6396996cc",
@@ -6246,7 +6632,10 @@
   "cluster": "eef7ac5e27b895bf",
   "places": [
    "Vevey"
-  ]
+  ],
+  "place_seat": true,
+  "org": "Nestlé",
+  "town": "Vevey"
  },
  {
   "id": "5ed5d788bd94f343",
@@ -6302,7 +6691,10 @@
   "places": [
    "Vevey"
   ],
-  "ai_seat": "Vevey"
+  "ai_seat": "Vevey",
+  "place_seat": true,
+  "org": "Nestlé",
+  "town": "Vevey"
  },
  {
   "id": "ac104d606028b64e",
@@ -6325,7 +6717,10 @@
   "places": [
    "Vevey"
   ],
-  "ai_seat": "Vevey"
+  "ai_seat": "Vevey",
+  "place_seat": true,
+  "org": "Nestlé",
+  "town": "Vevey"
  },
  {
   "id": "eef7ac5e27b895bf",
@@ -6345,7 +6740,10 @@
    "Vevey"
   ],
   "ai_target": "Nestlé",
-  "ai_seat": "Vevey"
+  "ai_seat": "Vevey",
+  "place_seat": true,
+  "org": "Nestlé",
+  "town": "Vevey"
  },
  {
   "id": "75f29816e141dba4",
@@ -6368,7 +6766,10 @@
   "places": [
    "Zurich"
   ],
-  "ai_seat": "Zürich"
+  "ai_seat": "Zürich",
+  "place_seat": true,
+  "org": "Helsana",
+  "town": "Zurich"
  },
  {
   "id": "3295b996f3dc98e1",
@@ -6600,7 +7001,10 @@
   "ai_seat": "Bern",
   "ai_seat_q": 1,
   "same_as": "https://www.20min.ch/story/publica-cyberangriff-auf-pensionskasse-des-bundes-daten-abgeflossen-103646201",
-  "corrected": true
+  "corrected": true,
+  "place_seat": true,
+  "org": "Publica",
+  "town": "Bern"
  },
  {
   "id": "4737ab767bc5458b",
@@ -6946,7 +7350,9 @@
    "Bern"
   ],
   "ai_seat": "Bern",
-  "place_seat": true
+  "place_seat": true,
+  "org": "Publica",
+  "town": "Bern"
  },
  {
   "id": "03407ffedb61061d",

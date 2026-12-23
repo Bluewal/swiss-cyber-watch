@@ -779,14 +779,6 @@
      "started": "2026-12-22T14:19:07Z"
     },
     {
-     "name": "Basel",
-     "stories": 2,
-     "incidents": 2,
-     "last": "984f6f59eb242a7a",
-     "newest": "2026-12-23T17:37:43Z",
-     "started": "2026-12-23T17:35:21Z"
-    },
-    {
      "name": "Biel",
      "stories": 2,
      "incidents": 1,
@@ -801,6 +793,14 @@
      "last": "abee10c6c94d2bd8",
      "newest": "2026-12-22T17:00:00Z",
      "started": "2026-12-20T08:41:50Z"
+    },
+    {
+     "name": "Basel",
+     "stories": 1,
+     "incidents": 1,
+     "last": "1e657bd7a23353be",
+     "newest": "2026-12-18T18:47:52Z",
+     "started": "2026-12-18T18:47:52Z"
     },
     {
      "name": "Bellinzona",
@@ -825,6 +825,14 @@
      "last": "f4c7f9d3a0e89717",
      "newest": "2026-12-19T15:32:15Z",
      "started": "2026-12-19T15:32:15Z"
+    },
+    {
+     "name": "St. Gallen",
+     "stories": 1,
+     "incidents": 1,
+     "last": "634bae013d6902b9",
+     "newest": "2026-12-23T16:17:11Z",
+     "started": "2026-12-15T10:37:46Z"
     },
     {
      "name": "Zermatt",
@@ -972,14 +980,6 @@
      "started": "2026-12-22T14:19:07Z"
     },
     {
-     "name": "Basel",
-     "stories": 2,
-     "incidents": 2,
-     "last": "984f6f59eb242a7a",
-     "newest": "2026-12-23T17:37:43Z",
-     "started": "2026-12-23T17:35:21Z"
-    },
-    {
      "name": "Biel",
      "stories": 2,
      "incidents": 1,
@@ -1002,6 +1002,14 @@
      "last": "6f7d0aa246f68747",
      "newest": "2026-12-16T10:49:39Z",
      "started": "2026-12-16T10:49:39Z"
+    },
+    {
+     "name": "Basel",
+     "stories": 1,
+     "incidents": 1,
+     "last": "1e657bd7a23353be",
+     "newest": "2026-12-18T18:47:52Z",
+     "started": "2026-12-18T18:47:52Z"
     },
     {
      "name": "Bellinzona",
@@ -1231,14 +1239,6 @@
      "started": "2026-12-22T14:19:07Z"
     },
     {
-     "name": "Basel",
-     "stories": 2,
-     "incidents": 2,
-     "last": "984f6f59eb242a7a",
-     "newest": "2026-12-23T17:37:43Z",
-     "started": "2026-12-23T17:35:21Z"
-    },
-    {
      "name": "Biel",
      "stories": 2,
      "incidents": 1,
@@ -1261,6 +1261,14 @@
      "last": "6f7d0aa246f68747",
      "newest": "2026-12-16T10:49:39Z",
      "started": "2026-12-16T10:49:39Z"
+    },
+    {
+     "name": "Basel",
+     "stories": 1,
+     "incidents": 1,
+     "last": "1e657bd7a23353be",
+     "newest": "2026-12-18T18:47:52Z",
+     "started": "2026-12-18T18:47:52Z"
     },
     {
      "name": "Bellinzona",
