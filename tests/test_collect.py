@@ -989,8 +989,6 @@ class AITests(unittest.TestCase):
                          {(collect.ai.UNIFIED_MODELS[0].rsplit("/", 1)[-1], collect.ai.QUESTION_REV)},
                          "each answer records the model and the question revision that gave it")
         with mock.patch.dict(os.environ, self.ENV):
-            # The incident with an organisation and no place is asked again once, for its seat; then never.
-            self.assertEqual(collect.ai.unified(items, collect.in_title, model)["labelled"], 1, "the seat, once more")
             self.assertEqual(collect.ai.unified(items, collect.in_title, model)["labelled"], 0, "asked once")
 
     def test_canton_given_as_organisation_is_dropped(self):
@@ -1054,37 +1052,6 @@ class AITests(unittest.TestCase):
         with mock.patch.dict(os.environ, self.ENV):
             collect.ai.unified([other], collect.in_title, poster)
         self.assertEqual(other["ai_seat"], "", "the fallback model places organisations wrong: its seat is dropped")
-
-    def test_seat_asked_once_for_earlier_incidents(self):
-        old = {"title": "Les tl victimes d'une cyberattaque", "published": "2026-12-10T05:00:00Z",
-               "ai_category": "incident", "ai_swiss": "yes", "ai_target": "tl", "ai_place": "", "ai_same": ""}
-        placed = {**old, "title": "Galliker in Altishofen", "ai_place": "Altishofen"}
-        model = self.seat_model("Lausanne")
-        with mock.patch.dict(os.environ, self.ENV):
-            collect.ai.unified([old, placed], collect.in_title, model)
-            self.assertEqual(old["ai_seat"], "Lausanne")
-            self.assertNotIn("ai_seat", placed, "a place written in the text needs no seat")
-            self.assertEqual(old["ai_target"], "tl", "the other answers stay")
-            self.assertIn('"organisation": "tl"', model.calls[0]["messages"][1]["content"],
-                          "the organisation found the first time is given (no teaser is stored)")
-            collect.ai.unified([old, placed], collect.in_title, model)
-        self.assertEqual(len(model.calls), 1, "asked once")
-        early = {**{k: v for k, v in old.items() if k != "ai_seat_q"}, "ai_seat": ""}  # first backfill: headline only
-        model = self.seat_model("Zürich")
-        with mock.patch.dict(os.environ, self.ENV):
-            collect.ai.unified([early], collect.in_title, model)
-            collect.ai.unified([early], collect.in_title, model)
-        self.assertEqual((early["ai_seat"], len(model.calls)), ("Zürich", 1), "asked once more, with the organisation")
-
-    def test_seat_gets_one_second_chance(self):
-        base = {"title": "Schon wieder Datenklau bei TCS", "published": "2026-12-21T16:00:00Z", "ai_category": "incident",
-                "ai_target": "TCS", "ai_place": "", "ai_seat": "", "ai_seat_q": 1, "swiss": True}
-        placed, foreign = {**base, "places": ["Geneva"]}, {**base, "swiss": False}
-        model = self.seat_model(None)
-        with mock.patch.dict(os.environ, self.ENV):
-            for _ in range(3):
-                collect.ai.unified([base, placed, foreign], collect.in_title, model)
-        self.assertEqual((len(model.calls), base["ai_seat_q"], placed["ai_seat_q"], foreign["ai_seat_q"]), (1, 2, 1, 1))
 
     def test_failure_keeps_answered_batches(self):
         items = self.items(25)

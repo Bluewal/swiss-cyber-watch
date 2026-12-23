@@ -29,6 +29,7 @@ from pathlib import Path
 import ai
 import events
 import pages
+import wikidata
 from common import (  # noqa: F401  re-exported: collect.X keeps working for the tests and tools
     ROOT, COLLECTOR, DATA, KEEP_DAYS, UTC, fold,
     clean_text, safe_link, iso, parse_iso, parse_date, FeedError,
@@ -710,6 +711,8 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     if not offline:
         ask_again(items, teasers, known, rules, now, fetcher, ai_status, (previous_meta.get("ai") or {}).get("gateway"))
     events.known_seats(items, entities)
+    if not offline:
+        wikidata.find_seats(items, communes, fetcher)
     extra_places = ai_places(items, places_cfg, patterns, communes)
     places_cfg = {**places_cfg, "places": places_cfg.get("places", []) + extra_places}
 

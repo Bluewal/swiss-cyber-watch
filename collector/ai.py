@@ -209,11 +209,7 @@ def entries_of(text: str, count: int, key: str = "items") -> dict[int, dict]:
 
 
 def user_message(chunk: list[dict], known: list[str]) -> str:
-    # A stored incident asked again for its seat has no teaser any more (never stored): the organisation
-    # found the first time is given instead, as "organisation".
-    lines = [f"{n}. " + json.dumps({"headline": e["title"], "teaser": e.get("teaser") or None,
-                                    **({"organisation": e["ai_target"]} if e.get("ai_category") and e.get("ai_target") else {})},
-                                   ensure_ascii=False)
+    lines = [f"{n}. " + json.dumps({"headline": e["title"], "teaser": e.get("teaser") or None}, ensure_ascii=False)
              for n, e in enumerate(chunk)]
     if not known:
         return "\n".join(lines)
@@ -323,13 +319,6 @@ def unified(items: list[dict], name_in, poster=None, known: list[tuple[str, str]
     if not account or not token:
         return status
     pending = sorted((i for i in items if not i.get("ai_category")), key=lambda i: i["published"], reverse=True)
-    # Incidents with an organisation, no place and no seat: asked once more, for the seat only (their other answers
-    # stay). The model answers only when certain and hesitates ("Vernier" for the TCS 2 times of 3, 21.12.2026): one
-    # second chance, no more, so as not to collect guesses. ai_seat_q counts the questions.
-    pending += sorted((i for i in items if i.get("ai_category") == "incident" and i.get("ai_target")
-                       and not i.get("ai_place") and not i.get("ai_seat") and not i.get("places") and i.get("swiss", True)
-                       and (i.get("ai_seat_q") or 0) < 2),
-                      key=lambda i: i["published"], reverse=True)
     pending = pending[:MAX_PER_RUN]
     status.update(ok=True, error=None)
     if not pending:
@@ -337,10 +326,6 @@ def unified(items: list[dict], name_in, poster=None, known: list[tuple[str, str]
     names = [name for name, _ in known]
     answers, error, used, handovers = ask_unified(pending, account, token, poster or post, known=names)
     for item, answer in zip(pending, answers):
-        if answer and item.get("ai_category"):  # asked for the seat only: whatever the answer, never again
-            item["ai_seat"], item["ai_seat_q"] = seat_of(answer), 2
-            status["labelled"] += 1
-            continue
         category = (answer or {}).get("category")
         if category not in CATEGORIES:
             continue  # asked again next run
