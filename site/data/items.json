@@ -1,5 +1,25 @@
 [
  {
+  "id": "a555e07238049873",
+  "title": "Swiss companies face surge in cyberattacks",
+  "link": "https://www.swissinfo.ch/eng/swiss-economy/the-list-of-companies-that-have-been-hacked-is-growing/92587669",
+  "source": "swissinfo",
+  "source_name": "Swissinfo",
+  "kind": "press",
+  "lang": "en",
+  "published": "2026-12-23T09:21:20Z",
+  "category": "other",
+  "swiss": true,
+  "ai_category": "other",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-23T10:17:52Z",
+  "places": [],
+  "cluster": "a555e07238049873"
+ },
+ {
   "id": "8e2098e1ecab1d39",
   "title": "Cyberangriffe auf Banken – So viel Bargeld sollte man laut Behörden zu Hause haben",
   "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-auf-banken-so-viel-bargeld-sollte-man-laut-behoerden-zu-hause-haben",

@@ -21,18 +21,18 @@
   "2026-12": {
    "complete": false,
    "press": {
-    "stories": 88,
+    "stories": 89,
     "by_category": {
      "incident": 34,
      "law": 3,
      "advisory": 21,
      "policy": 13,
-     "other": 17
+     "other": 18
     },
     "official": 10,
     "partial": true
    },
-   "ransomware_claims": 47,
+   "ransomware_claims": 48,
    "radar": {
     "share_avg": 0.5792,
     "rank_median": 18,
