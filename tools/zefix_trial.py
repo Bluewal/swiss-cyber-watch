@@ -1,23 +1,14 @@
-import json, sys, time, copy
+import sys, urllib.parse, urllib.request, urllib.error
 from pathlib import Path
-R = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(R/"collector"))
-import events, zefix
-from common import fetch, as_read
-items = json.load(open(R/"site/data/items.json")); names = json.load(open(R/"collector/entities.json"))
-for i in items: i["places"] = [] if i.get("place_seat") else i["places"]
-todo = copy.deepcopy(items); ids = events.known_seats(todo, names["seats"], names["entities"])
-zefix.MAX_PER_RUN = 40
-t = [time.time()]
-def f(url, headers=None):
-    a = time.time()
-    try: return fetch(url, headers)
-    finally: t.append(round(time.time() - a, 1)); time.sleep(1)
-print("R|", zefix.check(todo, ids, f), "seconds", t[1:])
-seen = set()
-for i in todo:
-    if "zefix" in i and (i["ai_target"], i["ai_seat"]) not in seen:
-        seen.add((i["ai_target"], i["ai_seat"])); s = i.get("read", {}).get("ai_seat") or i["ai_seat"]
-        print("R|", "REFUSED " if zefix.refused(i) else "not found" if not i["zefix"] else "confirmed", i["ai_target"], "| AI:", s, "| register:", i["zefix"])
-for n, seat in (("Visilab", "Dietikon"), ("Helsana", "Zürich"), ("Galliker", "Altishofen"), ("Swica", "Winterthur"), ("Läderach", "Bilten")):
-    x = [{"id": n, "swiss": True, "category": "incident", "ai_target": n, "ai_place": "", "ai_seat": seat, "places": [], "published": "x"}]
-    print("R|", n, seat, zefix.check(x, set(), f), "->", x[0].get("zefix"), "refused" if zefix.refused(x[0]) else "kept")
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent/"collector"))
+import zefix
+from common import USER_AGENT
+q = zefix.QUERY.format(word="visilab", limit=50); one = " ".join(q.split())
+def go(label, url, data=None, **h):
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, data=data, headers={"User-Agent": USER_AGENT, "Accept": "application/sparql-results+json", **h}), timeout=60) as r: print("R|", label, r.status, r.read(200))
+    except urllib.error.HTTPError as e: print("R|", label, e.code, e.read(300))
+go("get", zefix.API + "?" + urllib.parse.urlencode({"query": q}))
+go("get one line", zefix.API + "?" + urllib.parse.urlencode({"query": one}, quote_via=urllib.parse.quote))
+go("post form", zefix.API, urllib.parse.urlencode({"query": q}).encode(), **{"Content-Type": "application/x-www-form-urlencoded"})
+go("post raw", zefix.API, q.encode(), **{"Content-Type": "application/sparql-query"})
