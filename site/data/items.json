@@ -1,5 +1,27 @@
 [
  {
+  "id": "227503896834d07b",
+  "title": "Face au cyberattaques, Genève se barricade pour les Fêtes, mais refuse de dire ce qui sera coupé",
+  "link": "https://www.blick.ch/fr/suisse/romande/cyberattaques-geneve-ferme-des-services-en-ligne-pour-les-fetes/g0nkev4",
+  "source": "blick-fr",
+  "source_name": "Blick Romandie",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-23T14:22:29Z",
+  "category": "policy",
+  "swiss": true,
+  "ai_category": "policy",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-23T14:48:16Z",
+  "places": [
+   "Geneva"
+  ],
+  "cluster": "e168fd5f0693fd9e"
+ },
+ {
   "id": "7c69ed8a6d54999c",
   "title": "Cyberangriffe und Datenlecks – Hacker greifen Buchungssystem der Zermatt Bergbahnen an",
   "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-hacker-greifen-buchungssystem-der-zermatt-bergbahnen-an",
@@ -24,6 +46,33 @@
   "places": [
    "Zermatt"
   ]
+ },
+ {
+  "id": "5a6ff6bbdd5f6844",
+  "title": "L'opticien Visilab à son tour victime d'une cyberattaque",
+  "link": "https://www.blick.ch/fr/suisse/romande/visilab-des-donnees-clients-exposees-apres-un-piratage/mc6bqk0",
+  "source": "blick-fr",
+  "source_name": "Blick Romandie",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-23T14:10:04Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Meyrin",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Visilab",
+  "ai_same": "8220f5e088597201",
+  "first_seen": "2026-12-23T14:48:16Z",
+  "cluster": "8220f5e088597201",
+  "places": [
+   "Geneva"
+  ],
+  "place_seat": true
  },
  {
   "id": "e168fd5f0693fd9e",
@@ -118,7 +167,7 @@
   "ai_place": "",
   "first_seen": "2026-12-23T13:17:51Z",
   "places": [],
-  "cluster": "8c2854c847806bd8"
+  "cluster": "e168fd5f0693fd9e"
  },
  {
   "id": "52c0748502d2d0a4",
@@ -499,7 +548,7 @@
   "ai_place": "",
   "first_seen": "2026-12-22T17:17:53Z",
   "places": [],
-  "cluster": "8c2854c847806bd8"
+  "cluster": "e168fd5f0693fd9e"
  },
  {
   "id": "1a8830a57f72e557",
@@ -1176,7 +1225,7 @@
   "ai_place": "",
   "first_seen": "2026-12-21T16:17:52Z",
   "places": [],
-  "cluster": "8c2854c847806bd8"
+  "cluster": "e168fd5f0693fd9e"
  },
  {
   "id": "087cb2720537d3c7",
@@ -2313,7 +2362,7 @@
   "ai_place": "",
   "first_seen": "2026-12-18T18:47:51Z",
   "places": [],
-  "cluster": "8c2854c847806bd8"
+  "cluster": "e168fd5f0693fd9e"
  },
  {
   "id": "b48e3ba219ee9b73",

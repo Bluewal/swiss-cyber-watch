@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-23T14:15:21Z</updated>
+  <updated>2026-12-23T14:22:29Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:e168fd5f0693fd9e</id>
+    <title>Face au cyberattaques, Genève se barricade pour les Fêtes, mais refuse de dire ce qui sera coupé</title>
+    <link rel="alternate" href="https://www.blick.ch/fr/suisse/romande/cyberattaques-geneve-ferme-des-services-en-ligne-pour-les-fetes/g0nkev4"/>
+    <published>2026-12-18T18:42:23Z</published>
+    <updated>2026-12-23T14:22:29Z</updated>
+    <category term="policy"/>
+    <summary>Policy · Blick Romandie, LFM, watson Romandie, 20 minutes · 4 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:acdf5a528b59d8c2</id>
     <title>Les remontées mécaniques de Zermatt à leur tour victimes d’une cyberattaque</title>
@@ -17,31 +26,13 @@
     <summary>Incident · SRF News, Le Nouvelliste · 2 articles</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:e168fd5f0693fd9e</id>
-    <title>Genève renforce sa lutte contre les cyberattaques durant les fêtes</title>
-    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/romandie/geneve/geneve-renforce-sa-lutte-contre-les-cyberattaques-durant-les-fetes/"/>
-    <published>2026-12-23T14:02:12Z</published>
-    <updated>2026-12-23T14:02:12Z</updated>
-    <category term="policy"/>
-    <summary>Policy · LFM</summary>
-  </entry>
-  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:8220f5e088597201</id>
-    <title>Visilab victime d’une cyberattaque: les données personnelles de clients exposées</title>
-    <link rel="alternate" href="https://www.letemps.ch/cyber/visilab-victime-d-une-cyberattaque-les-donnees-personnelles-de-clients-exposees"/>
+    <title>L'opticien Visilab à son tour victime d'une cyberattaque</title>
+    <link rel="alternate" href="https://www.blick.ch/fr/suisse/romande/visilab-des-donnees-clients-exposees-apres-un-piratage/mc6bqk0"/>
     <published>2026-12-23T11:45:09Z</published>
-    <updated>2026-12-23T13:43:56Z</updated>
+    <updated>2026-12-23T14:10:04Z</updated>
     <category term="incident"/>
-    <summary>Incident · Le Temps (Cyber), tio.ch, 20 minutes, watson Romandie, LFM, watson · 6 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:8c2854c847806bd8</id>
-    <title>Face aux cyberattaques, réserves de liquide recommandées</title>
-    <link rel="alternate" href="https://www.watson.ch/fr/suisse/argent/954205344-face-aux-cyberattaques-reserves-de-liquide-recommandees"/>
-    <published>2026-12-18T18:42:23Z</published>
-    <updated>2026-12-23T12:58:36Z</updated>
-    <category term="advisory"/>
-    <summary>Advisory · watson Romandie, 20 minutes · 2 articles</summary>
+    <summary>Incident · Blick Romandie, Le Temps (Cyber), tio.ch, 20 minutes, watson Romandie, LFM, watson · 7 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:a555e07238049873</id>
@@ -456,5 +447,14 @@
     <updated>2026-12-16T12:40:08Z</updated>
     <category term="incident"/>
     <summary>Incident · Swiss IT Magazine, Inside IT, Swisscybersecurity.net, Netzwoche, ICTjournal (news), 20 Minuten · 9 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:a5808125f1392957</id>
+    <title>La Confédération alerte sur les cyberattaques dopées à l'IA et appelle à "agir vite" pour se protéger</title>
+    <link rel="alternate" href="https://www.rts.ch/info/suisse/2026/article/cybersecurite-l-ofcs-alerte-sur-les-attaques-dopees-par-l-ia-29449943.html?rts_source=rss_t"/>
+    <published>2026-12-16T12:10:00Z</published>
+    <updated>2026-12-16T12:10:00Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · RTS</summary>
   </entry>
 </feed>
