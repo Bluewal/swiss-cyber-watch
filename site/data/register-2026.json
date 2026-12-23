@@ -545,7 +545,7 @@
    "org": "FMEP",
    "place": "Sion",
    "canton": "VS",
-   "head_office": false,
+   "head_office": true,
    "in_title": true,
    "fixes": "34b68020",
    "articles": [
