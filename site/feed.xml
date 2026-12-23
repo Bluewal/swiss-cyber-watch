@@ -5,16 +5,25 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-23T12:47:53Z</updated>
+  <updated>2026-12-23T12:58:36Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:8c2854c847806bd8</id>
+    <title>Face aux cyberattaques, réserves de liquide recommandées</title>
+    <link rel="alternate" href="https://www.watson.ch/fr/suisse/argent/954205344-face-aux-cyberattaques-reserves-de-liquide-recommandees"/>
+    <published>2026-12-18T18:42:23Z</published>
+    <updated>2026-12-23T12:58:36Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · watson Romandie, 20 minutes · 2 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:8220f5e088597201</id>
     <title>«Incident de sécurité»: des données volées aussi chez Visilab</title>
     <link rel="alternate" href="https://www.20min.ch/fr/story/cyberattaques-incident-de-securite-des-donnees-volees-aussi-chez-visilab-103690284"/>
     <published>2026-12-23T11:45:09Z</published>
-    <updated>2026-12-23T12:47:53Z</updated>
+    <updated>2026-12-23T12:53:00Z</updated>
     <category term="incident"/>
-    <summary>Incident · 20 minutes, watson Romandie, LFM, watson · 4 articles</summary>
+    <summary>Incident · tio.ch, 20 minutes, watson Romandie, LFM, watson · 5 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:a555e07238049873</id>
@@ -24,6 +33,15 @@
     <updated>2026-12-23T09:21:20Z</updated>
     <category term="other"/>
     <summary>Context · Swissinfo</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:0acffb4fc877f968</id>
+    <title>Le Ministère public de la Confédération met en accusation un homme d'affaires pour escroquerie par métier portant sur un montant de 50 millions USD et pour faux dans les titres</title>
+    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/xSacZvOIVr4L"/>
+    <published>2026-12-23T00:00:00Z</published>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <category term="law"/>
+    <summary>Law enforcement · Swiss Federal Administration</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:1c9a7a418eeda7d9</id>
@@ -204,15 +222,6 @@
     <updated>2026-12-18T18:47:52Z</updated>
     <category term="incident"/>
     <summary>Incident · Blick Romandie</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:8c2854c847806bd8</id>
-    <title>Face aux cyberattaques, le Canton veut protéger ses entreprises</title>
-    <link rel="alternate" href="https://www.20min.ch/fr/story/vaud-face-aux-cyberattaques-le-canton-veut-proteger-ses-entreprises-103687625"/>
-    <published>2026-12-18T18:42:23Z</published>
-    <updated>2026-12-18T18:42:23Z</updated>
-    <category term="policy"/>
-    <summary>Policy · 20 minutes</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:6f4fce817f17fab4</id>
@@ -447,14 +456,5 @@
     <updated>2026-12-16T12:02:34Z</updated>
     <category term="incident"/>
     <summary>Incident · Swisscybersecurity.net, Netzwoche · 2 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:ae3fa81624c33830</id>
-    <title>Cyberattaques boostées à l'IA: Berne tire la sonnette d'alarme</title>
-    <link rel="alternate" href="https://www.20min.ch/fr/story/entreprises-piratees-cyberattaques-boostees-a-l-ia-berne-tire-la-sonnette-d-alarme-103686345"/>
-    <published>2026-12-16T11:12:43Z</published>
-    <updated>2026-12-16T11:12:43Z</updated>
-    <category term="advisory"/>
-    <summary>Advisory · 20 minutes</summary>
   </entry>
 </feed>

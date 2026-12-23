@@ -448,7 +448,7 @@
   {
    "day": "2026-12-23",
    "incident": 1,
-   "other": 1
+   "other": 2
   }
  ],
  "ransomware": {
@@ -690,9 +690,9 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-23T12:47:53Z",
+  "generated": "2026-12-23T13:17:51Z",
   "7": {
-   "stories": 46,
+   "stories": 47,
    "incidents": 17,
    "incident_started": {
     "8220f5e088597201": "2026-12-23T11:45:09Z",
@@ -714,7 +714,7 @@
     "e4f3cae6e599bde7": "2026-12-16T15:30:03Z",
     "00e67c4e5efc4c12": "2026-12-16T18:51:59Z"
    },
-   "official": 2,
+   "official": 3,
    "incident_stories": [
     "8220f5e088597201",
     "1c9a7a418eeda7d9",
@@ -749,7 +749,15 @@
      "stories": 5,
      "incidents": 4,
      "last": "8220f5e088597201",
-     "newest": "2026-12-23T12:47:53Z",
+     "newest": "2026-12-23T12:53:00Z",
+     "started": "2026-12-23T11:45:09Z"
+    },
+    {
+     "name": "Baden",
+     "stories": 3,
+     "incidents": 3,
+     "last": "8220f5e088597201",
+     "newest": "2026-12-23T12:53:00Z",
      "started": "2026-12-23T11:45:09Z"
     },
     {
@@ -759,14 +767,6 @@
      "last": "265dfbdc29bdb643",
      "newest": "2026-12-22T17:21:49Z",
      "started": "2026-12-22T14:26:36Z"
-    },
-    {
-     "name": "Baden",
-     "stories": 2,
-     "incidents": 2,
-     "last": "1c9a7a418eeda7d9",
-     "newest": "2026-12-22T18:54:59Z",
-     "started": "2026-12-22T14:19:07Z"
     },
     {
      "name": "Biel",
@@ -811,7 +811,7 @@
    ]
   },
   "30": {
-   "stories": 90,
+   "stories": 91,
    "incidents": 35,
    "incident_started": {
     "8220f5e088597201": "2026-12-23T11:45:09Z",
@@ -850,7 +850,7 @@
     "60b5bb6d5b156684": "2026-12-09T13:14:38Z",
     "7d79eb46e7c5af1c": "2026-12-09T10:19:34Z"
    },
-   "official": 10,
+   "official": 11,
    "incident_stories": [
     "8220f5e088597201",
     "1c9a7a418eeda7d9",
@@ -902,7 +902,7 @@
      "stories": 6,
      "incidents": 5,
      "last": "8220f5e088597201",
-     "newest": "2026-12-23T12:47:53Z",
+     "newest": "2026-12-23T12:53:00Z",
      "started": "2026-12-23T11:45:09Z"
     },
     {
@@ -922,20 +922,20 @@
      "started": "2026-12-22T14:26:36Z"
     },
     {
+     "name": "Baden",
+     "stories": 3,
+     "incidents": 3,
+     "last": "8220f5e088597201",
+     "newest": "2026-12-23T12:53:00Z",
+     "started": "2026-12-23T11:45:09Z"
+    },
+    {
      "name": "St. Gallen",
      "stories": 3,
      "incidents": 3,
      "last": "4a8e103dd780ac92",
      "newest": "2026-12-16T12:40:08Z",
      "started": "2026-12-15T10:37:46Z"
-    },
-    {
-     "name": "Baden",
-     "stories": 2,
-     "incidents": 2,
-     "last": "1c9a7a418eeda7d9",
-     "newest": "2026-12-22T18:54:59Z",
-     "started": "2026-12-22T14:19:07Z"
     },
     {
      "name": "Biel",
@@ -1044,7 +1044,7 @@
    ]
   },
   "90": {
-   "stories": 100,
+   "stories": 101,
    "incidents": 36,
    "incident_started": {
     "8220f5e088597201": "2026-12-23T11:45:09Z",
@@ -1084,7 +1084,7 @@
     "7d79eb46e7c5af1c": "2026-12-09T10:19:34Z",
     "6c27ce00c86f3140": "2026-10-08T05:46:13Z"
    },
-   "official": 19,
+   "official": 20,
    "incident_stories": [
     "8220f5e088597201",
     "1c9a7a418eeda7d9",
@@ -1145,7 +1145,7 @@
      "stories": 6,
      "incidents": 5,
      "last": "8220f5e088597201",
-     "newest": "2026-12-23T12:47:53Z",
+     "newest": "2026-12-23T12:53:00Z",
      "started": "2026-12-23T11:45:09Z"
     },
     {
@@ -1157,20 +1157,20 @@
      "started": "2026-12-22T14:26:36Z"
     },
     {
+     "name": "Baden",
+     "stories": 3,
+     "incidents": 3,
+     "last": "8220f5e088597201",
+     "newest": "2026-12-23T12:53:00Z",
+     "started": "2026-12-23T11:45:09Z"
+    },
+    {
      "name": "St. Gallen",
      "stories": 3,
      "incidents": 3,
      "last": "4a8e103dd780ac92",
      "newest": "2026-12-16T12:40:08Z",
      "started": "2026-12-15T10:37:46Z"
-    },
-    {
-     "name": "Baden",
-     "stories": 2,
-     "incidents": 2,
-     "last": "1c9a7a418eeda7d9",
-     "newest": "2026-12-22T18:54:59Z",
-     "started": "2026-12-22T14:19:07Z"
     },
     {
      "name": "Biel",

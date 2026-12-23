@@ -5,9 +5,9 @@
    "id": "081346bd1a2a218e",
    "start": "2026-12-23T11:45:09Z",
    "org": "Visilab",
-   "place": "Geneva",
-   "canton": "GE",
-   "head_office": false,
+   "place": "Dietikon",
+   "canton": "ZH",
+   "head_office": true,
    "in_title": true,
    "fixes": "",
    "articles": [
@@ -50,6 +50,16 @@
      "category": "incident",
      "title": "«Incident de sécurité»: des données volées aussi chez Visilab",
      "link": "https://www.20min.ch/fr/story/cyberattaques-incident-de-securite-des-donnees-volees-aussi-chez-visilab-103690284"
+    },
+    {
+     "id": "52c0748502d2d0a4",
+     "published": "2026-12-23T12:53:00Z",
+     "source": "tio-ticino",
+     "source_name": "tio.ch",
+     "lang": "it",
+     "category": "incident",
+     "title": "Hacker contro Visilab: rubati i dati dei clienti",
+     "link": "https://www.tio.ch/svizzera/cronaca/1970224/visilab-clienti-dati-essere-potrebbero"
     }
    ]
   },

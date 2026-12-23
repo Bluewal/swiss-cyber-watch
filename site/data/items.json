@@ -1,5 +1,51 @@
 [
  {
+  "id": "b90d4cbf2a31d4ad",
+  "title": "Face aux cyberattaques, réserves de liquide recommandées",
+  "link": "https://www.watson.ch/fr/suisse/argent/954205344-face-aux-cyberattaques-reserves-de-liquide-recommandees",
+  "source": "watson-fr",
+  "source_name": "watson Romandie",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-23T12:58:36Z",
+  "category": "advisory",
+  "swiss": true,
+  "ai_category": "advisory",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-23T13:17:51Z",
+  "places": [],
+  "cluster": "8c2854c847806bd8"
+ },
+ {
+  "id": "52c0748502d2d0a4",
+  "title": "Hacker contro Visilab: rubati i dati dei clienti",
+  "link": "https://www.tio.ch/svizzera/cronaca/1970224/visilab-clienti-dati-essere-potrebbero",
+  "source": "tio-ticino",
+  "source_name": "tio.ch",
+  "kind": "press",
+  "lang": "it",
+  "published": "2026-12-23T12:53:00Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Dietikon",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Visilab",
+  "ai_same": "8220f5e088597201",
+  "first_seen": "2026-12-23T13:17:51Z",
+  "cluster": "8220f5e088597201",
+  "places": [
+   "Geneva"
+  ]
+ },
+ {
   "id": "253c87dccc7e5cb7",
   "title": "«Incident de sécurité»: des données volées aussi chez Visilab",
   "link": "https://www.20min.ch/fr/story/cyberattaques-incident-de-securite-des-donnees-volees-aussi-chez-visilab-103690284",
@@ -36,8 +82,8 @@
   "published": "2026-12-23T12:26:24Z",
   "category": "incident",
   "swiss": true,
-  "ai_seat": "",
-  "ai_seat_q": 1,
+  "ai_seat": "Dietikon",
+  "ai_seat_q": 2,
   "ai_category": "incident",
   "ai_model": "deepseek-v4.1-flash-1214",
   "ai_rev": "2026-12-18",
@@ -47,8 +93,11 @@
   "ai_same": "081346bd1a2a218e",
   "first_seen": "2026-12-23T12:47:53Z",
   "cluster": "8220f5e088597201",
-  "places": [],
-  "ai2": "2026-12-22"
+  "places": [
+   "Baden"
+  ],
+  "ai2": "2026-12-22",
+  "place_seat": true
  },
  {
   "id": "9f26d2d269e133eb",
@@ -182,6 +231,26 @@
   "first_seen": "2026-12-23T04:47:52Z",
   "places": [],
   "cluster": "c80660d7127794af"
+ },
+ {
+  "id": "0acffb4fc877f968",
+  "title": "Le Ministère public de la Confédération met en accusation un homme d'affaires pour escroquerie par métier portant sur un montant de 50 millions USD et pour faux dans les titres",
+  "link": "https://www.admin.ch/fr/newnsb/xSacZvOIVr4L",
+  "source": "admin-ch",
+  "source_name": "Swiss Federal Administration",
+  "kind": "official",
+  "lang": "fr",
+  "published": "2026-12-23T00:00:00Z",
+  "category": "law",
+  "swiss": true,
+  "ai_category": "law",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-23T13:17:51Z",
+  "places": [],
+  "cluster": "0acffb4fc877f968"
  },
  {
   "id": "65150da35e0184b6",
