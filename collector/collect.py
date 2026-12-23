@@ -32,7 +32,7 @@ import pages
 from common import (  # noqa: F401  re-exported: collect.X keeps working for the tests and tools
     ROOT, COLLECTOR, DATA, KEEP_DAYS, UTC, fold,
     clean_text, safe_link, iso, parse_iso, parse_date, FeedError,
-    fetch, write_json, load_json,
+    fetch, write_json, load_json, as_read, by_hand,
 )
 from stories import (  # noqa: F401  re-exported: collect.X keeps working for the tests and tools
     ROUNDUP_RE, merge, assign_clusters, known_incidents, stories_by_cluster,
@@ -361,15 +361,17 @@ def apply_corrections(items: list[dict], corrections: dict) -> list[dict]:
         # stories, a separate article too.
         # The organisation shown in bold in the incident log ("" shows none).
         if isinstance(fix.get("organisation"), str):
-            item["ai_target"] = fix["organisation"].strip()
-        # Where the organisation is based, by hand, when the AI model was not sure: placed as a head office.
+            by_hand(item, "ai_target", fix["organisation"].strip())
+        # Where the organisation is based, by hand, when the AI model was not sure: placed as a head office, even when it
+        # had read a place in the article.
         if isinstance(fix.get("seat"), str):
-            item["ai_seat"] = fix["seat"].strip()
+            by_hand(item, "ai_seat", fix["seat"].strip())
+            by_hand(item, "ai_place", "")
         # Where the incident hit, by hand (a Swiss resort hit through a foreign supplier): placed as reported,
         # never as a head office.
         if isinstance(fix.get("place"), str):
-            item["ai_place"] = fix["place"].strip()
-            item["ai_seat"] = ""
+            by_hand(item, "ai_place", fix["place"].strip())
+            by_hand(item, "ai_seat", "")
         if fix.get("separate") is True:
             item["separate"] = True
         if isinstance(fix.get("same_as"), str) and fix["same_as"] != item["link"]:
@@ -694,11 +696,11 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
 
     # 4. Labels, then the corrections by hand, which always win.
     for item in existing + new_items:
+        as_read(item)
         set_labels(item, known[item["source"]], rules)
         item["source_name"] = known[item["source"]]["name"]  # a renamed source renames its old items
     places_cfg = load_json(data_dir / "places.json", {})
-    items = merge(apply_corrections(existing, corrections), apply_corrections(new_items, corrections), now,
-                  place_words(places_cfg))
+    items = merge(apply_corrections(existing, corrections), apply_corrections(new_items, corrections), now)
 
     # 5. Places: the headline's own, then those the AI model read, new ones being added to the map.
     patterns = place_patterns(places_cfg)
@@ -750,7 +752,7 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     meta = {"generated": iso(now), "sources": health}
     if ai_status:
         meta["ai"] = ai_status
-    consistency = (check_periods(stats["periods"]) + check_stories(items, place_words(places_cfg))
+    consistency = (check_periods(stats["periods"]) + check_stories(items, place_words(places_cfg), registry)
                    + check_week(summary.get("week"))
                    + keep_register(data_dir, items, registry, places_cfg, communes, corrections, offtopic))
     if consistency:

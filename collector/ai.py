@@ -440,7 +440,8 @@ def second(items: list[dict], teasers: dict[str, str], sources: dict[str, dict],
             item["ai2"] = SECOND_REV
             status["asked"] += 1
             org = written(answer.get("org"))
-            if org and (not item.get("ai_target") or generic_org(item["ai_target"])) \
+            if org and "ai_target" not in item.get("read", {}) \
+                    and (not item.get("ai_target") or generic_org(item["ai_target"])) \
                     and fold_name(org) not in CANTONS and not generic_org(org):
                 item["ai_target"] = org
                 status["org"] += 1

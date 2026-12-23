@@ -23,6 +23,13 @@ def grouped(items: list[dict], ambiguous: frozenset = frozenset()):
     collect.events.group(items, ambiguous)
 
 
+def by_headline(items: list[dict]) -> list[dict]:
+    """The stories by headline alone (stories.assign_clusters), as for articles that are not Swiss incidents."""
+    items = sorted(items, key=lambda i: (i["published"], i["id"]))
+    collect.assign_clusters(items)
+    return items
+
+
 # The feeds below have made-up addresses: the rule "an article is on its outlet's own site" is off here, and tested in
 # test_hardening.py.
 SAME_SITE = mock.patch.object(collect, "domain", lambda url: "same")
@@ -326,7 +333,7 @@ class PipelineTests(unittest.TestCase):
         items, health = collect.collect_feed(source, RULES, NOW, fetcher=lambda url: RSS)
         self.assertTrue(health["ok"])
         self.assertEqual(len(items), 2)  # market story and javascript: link dropped
-        merged = collect.merge([], items, NOW)
+        merged = by_headline(items)
         self.assertEqual(len({i["cluster"] for i in merged}), 1, "two headlines on the same attack should cluster")
         self.assertTrue(all(i["swiss"] for i in merged))
 
@@ -364,7 +371,7 @@ class PipelineTests(unittest.TestCase):
                  it(2, "Cyberangriff auf Bedag (Update)", 20),
                  it(3, "Auch Bedag Informatik von Cyberangriff betroffen", 10),
                  it(4, "Cyberangriff auf Abacus: Dienste bleiben offline", 5)]
-        merged = collect.merge([], items, NOW)
+        merged = by_headline(items)
         by_id = {i["id"]: i["cluster"] for i in merged}
         self.assertEqual(by_id["i1"], by_id["i2"])
         self.assertEqual(by_id["i1"], by_id["i3"])
@@ -379,7 +386,7 @@ class PipelineTests(unittest.TestCase):
                  it(2, "Cyberangriff trifft Abacus (Update)", 15, "incident", "de"),
                  it(3, "Microsoft warnt vor Zero-Day-Lücke in Exchange", 10, "advisory", "de"),
                  it(4, "Microsoft corrige une faille dans Teams", 5, "advisory", "fr")]
-        by_id = {i["id"]: i["cluster"] for i in collect.merge([], items, NOW)}
+        by_id = {i["id"]: i["cluster"] for i in by_headline(items)}
         self.assertEqual(by_id["x1"], by_id["x2"])
         self.assertNotEqual(by_id["x3"], by_id["x4"], "a common vendor name must not merge different stories")
 
@@ -390,7 +397,7 @@ class PipelineTests(unittest.TestCase):
                     "category": "incident", "swiss": True}
         items = [it(1, "Mobiliar sperrt Kundenportal und App nach Cyberangriff", 20, "de"),
                  it(2, "La Mobilière limite ses services après une cyberattaque", 10, "fr")]
-        by_id = {i["id"]: i["cluster"] for i in collect.merge([], items, NOW)}
+        by_id = {i["id"]: i["cluster"] for i in by_headline(items)}
         self.assertEqual(by_id["m1"], by_id["m2"])
         self.assertTrue(RULES.is_swiss("La Mobilière limite ses services après une cyberattaque"))
 
@@ -1351,7 +1358,13 @@ class FollowUpTests(unittest.TestCase):
             self.assertTrue(collect.same_org(collect.org_key("NonStopGym"), collect.org_key(name)), name)
         self.assertFalse(collect.same_org(collect.org_key("NonStopGym"), collect.org_key("Basefit Gym")))
         self.assertFalse(collect.same_org(collect.org_key(""), collect.org_key("Abacus")))
-        self.assertEqual(collect.org_key("Stadt Zürich"), frozenset({"zurich"}))
+        self.assertEqual(collect.org_key("Stadt Zürich"), frozenset({"=town", "zurich"}))
+        self.assertEqual(collect.org_key("Universität"), frozenset())
+        for one, other, same in (("Ville de Lausanne", "Stadt Lausanne", True), ("Kanton Bern", "canton de Berne", True),
+                                 ("Hôpital du Valais", "Spital Wallis", True), ("Université de Berne", "Universität Bern", True),
+                                 ("Universität Zürich", "Universität Bern", False), ("Kanton Zürich", "Stadt Zürich", False),
+                                 ("Universität Zürich", "Stadt Zürich", False)):
+            self.assertEqual(collect.same_org(collect.org_key(one), collect.org_key(other)), same, (one, other))
 
     def test_place_names_alone_never_join(self):
         a = self.item("a", "Cyberangriff auf die Stadt Zürich", "2026-12-01T08:00:00Z", "Stadt Zürich")

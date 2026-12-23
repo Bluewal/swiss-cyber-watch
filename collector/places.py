@@ -73,18 +73,19 @@ def ai_places(items: list[dict], places_cfg: dict, patterns, communes: dict) -> 
         # place it would give wrongly (20.12.2026: Galaxus at Basel). Its stories are placed by their other articles.
         if item["places"] or not where or "+++" in item["title"]:
             continue
+        # A municipality whose name only holds a word of the map is itself: "Le Vaud", "Port-Valais", "Biel-Benken" are
+        # not Lausanne, Sion and Biel.
+        key = SPACE_RE.sub(" ", fold(where)).strip()
+        commune = index.get(key) or index.get(CANTON_PREFIX.sub("", key))
         named = places_in(where, patterns)
-        if not named:
-            key = SPACE_RE.sub(" ", fold(where)).strip()
-            commune = index.get(key) or index.get(CANTON_PREFIX.sub("", key))
-            if commune:
-                name, lon, lat = commune
-                near = min(base, key=lambda p: km(lon, lat, p["lon"], p["lat"]), default=None)
-                if near and km(lon, lat, near["lon"], near["lat"]) <= COMMUNE_KM:
-                    named = [near["name"]]
-                else:
-                    extra.setdefault(name, {"name": name, "lon": lon, "lat": lat, "words": [], "ai": True})
-                    named = [name]
+        if commune and (not named or not any(key == fold(w) for p in base if p["name"] in named for w in (p["name"], *p["words"]))):
+            name, lon, lat = commune
+            near = min(base, key=lambda p: km(lon, lat, p["lon"], p["lat"]), default=None)
+            if near and km(lon, lat, near["lon"], near["lat"]) <= COMMUNE_KM:
+                named = [near["name"]]
+            else:
+                extra.setdefault(name, {"name": name, "lon": lon, "lat": lat, "words": [], "ai": True})
+                named = [name]
         item["places"] = named
         if named and not item.get("ai_place"):
             item["place_seat"] = True  # placed at the organisation's head office: said on the page
