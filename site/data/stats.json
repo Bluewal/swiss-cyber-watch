@@ -690,10 +690,10 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-23T10:47:55Z",
+  "generated": "2026-12-23T11:18:08Z",
   "7": {
-   "stories": 51,
-   "incidents": 18,
+   "stories": 48,
+   "incidents": 16,
    "incident_started": {
     "1c9a7a418eeda7d9": "2026-12-22T14:19:07Z",
     "265dfbdc29bdb643": "2026-12-22T14:26:36Z",
@@ -713,8 +713,7 @@
     "e4f3cae6e599bde7": "2026-12-16T15:30:03Z",
     "00e67c4e5efc4c12": "2026-12-16T18:51:59Z",
     "4a8e103dd780ac92": "2026-12-09T17:45:11Z",
-    "20a8bc8a94faab04": "2026-12-16T11:02:52Z",
-    "6f7d0aa246f68747": "2026-12-16T10:49:39Z"
+    "20a8bc8a94faab04": "2026-12-16T11:02:52Z"
    },
    "official": 2,
    "incident_stories": [
@@ -736,8 +735,7 @@
     "e4f3cae6e599bde7",
     "00e67c4e5efc4c12",
     "4a8e103dd780ac92",
-    "20a8bc8a94faab04",
-    "6f7d0aa246f68747"
+    "20a8bc8a94faab04"
    ],
    "places": [
     {
@@ -789,14 +787,6 @@
      "started": "2026-12-20T08:41:50Z"
     },
     {
-     "name": "Altishofen",
-     "stories": 1,
-     "incidents": 1,
-     "last": "6f7d0aa246f68747",
-     "newest": "2026-12-16T10:49:39Z",
-     "started": "2026-12-16T10:49:39Z"
-    },
-    {
      "name": "Basel",
      "stories": 1,
      "incidents": 1,
@@ -810,14 +800,6 @@
      "incidents": 0,
      "last": "8de68ba7b245f461",
      "newest": "2026-12-21T11:10:40Z",
-     "started": ""
-    },
-    {
-     "name": "Bern",
-     "stories": 1,
-     "incidents": 0,
-     "last": "ae3fa81624c33830",
-     "newest": "2026-12-16T11:12:43Z",
      "started": ""
     },
     {
