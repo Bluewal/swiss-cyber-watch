@@ -1045,12 +1045,13 @@
   "ai_swiss": "yes",
   "ai_place": "",
   "ai_target": "Interhome",
-  "ai_same": "",
+  "ai_same": "bb57e72391e61584",
   "first_seen": "2026-12-22T15:17:54Z",
   "cluster": "d3eb4943a33d1522",
   "places": [
    "Zurich"
   ],
+  "ai2": "2026-12-22",
   "place_seat": true,
   "org": "Interhome",
   "town": "Zurich"
