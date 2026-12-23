@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-23T20:49:53Z</updated>
+  <updated>2026-12-23T22:50:00Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:23d98f97a5f6bf26</id>
+    <title>Gli ospedali svizzeri fanno gola agli hacker (e spesso non sanno come difendersi)</title>
+    <link rel="alternate" href="https://www.tio.ch/svizzera/attualita/1970204/informatici-attacchi-ospedali-dicembre-svizzera-infrastrutture-strutture-hacker-sanno"/>
+    <published>2026-12-23T22:50:00Z</published>
+    <updated>2026-12-23T22:50:00Z</updated>
+    <category term="other"/>
+    <summary>Context · tio.ch</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:984f6f59eb242a7a</id>
     <title>Une filiale de la Coop visée par une cyberattaque</title>
@@ -447,14 +456,5 @@
     <updated>2026-12-18T10:24:47Z</updated>
     <category term="incident"/>
     <summary>Incident · Swiss IT Magazine</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:6483cab8b996c4ec</id>
-    <title>Swiss utilities provider SIG falls victim to cyberattack</title>
-    <link rel="alternate" href="https://www.swissinfo.ch/eng/various/geneva-sig-falls-victim-to-a-customer-data-breach/92562402"/>
-    <published>2026-12-18T08:50:01Z</published>
-    <updated>2026-12-18T08:50:01Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Swissinfo</summary>
   </entry>
 </feed>

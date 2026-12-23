@@ -1,5 +1,25 @@
 [
  {
+  "id": "23d98f97a5f6bf26",
+  "title": "Gli ospedali svizzeri fanno gola agli hacker (e spesso non sanno come difendersi)",
+  "link": "https://www.tio.ch/svizzera/attualita/1970204/informatici-attacchi-ospedali-dicembre-svizzera-infrastrutture-strutture-hacker-sanno",
+  "source": "tio-ticino",
+  "source_name": "tio.ch",
+  "kind": "press",
+  "lang": "it",
+  "published": "2026-12-23T22:50:00Z",
+  "category": "other",
+  "swiss": true,
+  "ai_category": "other",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-23T23:17:52Z",
+  "places": [],
+  "cluster": "23d98f97a5f6bf26"
+ },
+ {
   "id": "4d75cf9f5e8c76f4",
   "title": "Interdiscount offenbar ebenfalls Opfer von Hackerangriff",
   "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-interdiscount-offenbar-opfer-von-angriff",
@@ -2925,9 +2945,9 @@
   ],
   "ai2": "2026-12-20",
   "cluster": "abee10c6c94d2bd8",
+  "zefix": [],
   "same_as": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/",
   "corrected": true,
-  "zefix": [],
   "place_seat": true,
   "org": "FMEP",
   "town": "Sion"
@@ -6370,6 +6390,7 @@
   "ai_group": "",
   "ai_target": "Primarschule Wilen",
   "ai_seat": "Wilen",
+  "zefix": [],
   "place_seat": true,
   "org": "Primarschule Wilen",
   "town": "Wilen"
@@ -7415,6 +7436,7 @@
   "ai_category": "incident",
   "ai_target": "Computerschule Bern",
   "ai_seat": "Bern",
+  "zefix": [],
   "place_seat": true,
   "org": "Computerschule Bern",
   "town": "Bern"
