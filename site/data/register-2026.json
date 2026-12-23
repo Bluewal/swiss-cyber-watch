@@ -2,6 +2,28 @@
  "year": 2026,
  "incidents": [
   {
+   "id": "081346bd1a2a218e",
+   "start": "2026-12-23T12:10:57Z",
+   "org": "Visilab",
+   "place": "",
+   "canton": "",
+   "head_office": false,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "081346bd1a2a218e",
+     "published": "2026-12-23T12:10:57Z",
+     "source": "lfm",
+     "source_name": "LFM",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Visilab victime d'une cyberattaque",
+     "link": "https://www.lfm.ch/actualite/suisse/visilab-victime-dune-cyberattaque/"
+    }
+   ]
+  },
+  {
    "id": "d3eb4943a33d1522",
    "start": "2026-12-22T14:52:45Z",
    "org": "Interhome",

@@ -447,7 +447,7 @@
   },
   {
    "day": "2026-12-23",
-   "incident": 0,
+   "incident": 1,
    "other": 1
   }
  ],
@@ -690,11 +690,12 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-23T11:47:51Z",
+  "generated": "2026-12-23T12:17:53Z",
   "7": {
-   "stories": 48,
-   "incidents": 16,
+   "stories": 47,
+   "incidents": 17,
    "incident_started": {
+    "081346bd1a2a218e": "2026-12-23T12:10:57Z",
     "1c9a7a418eeda7d9": "2026-12-22T14:19:07Z",
     "265dfbdc29bdb643": "2026-12-22T14:26:36Z",
     "abee10c6c94d2bd8": "2026-12-20T08:41:50Z",
@@ -712,11 +713,11 @@
     "66a5b122051f97ec": "2026-12-17T15:59:36Z",
     "e4f3cae6e599bde7": "2026-12-16T15:30:03Z",
     "00e67c4e5efc4c12": "2026-12-16T18:51:59Z",
-    "4a8e103dd780ac92": "2026-12-09T17:45:11Z",
-    "20a8bc8a94faab04": "2026-12-16T11:02:52Z"
+    "4a8e103dd780ac92": "2026-12-09T17:45:11Z"
    },
    "official": 2,
    "incident_stories": [
+    "081346bd1a2a218e",
     "1c9a7a418eeda7d9",
     "265dfbdc29bdb643",
     "abee10c6c94d2bd8",
@@ -734,8 +735,7 @@
     "66a5b122051f97ec",
     "e4f3cae6e599bde7",
     "00e67c4e5efc4c12",
-    "4a8e103dd780ac92",
-    "20a8bc8a94faab04"
+    "4a8e103dd780ac92"
    ],
    "places": [
     {
@@ -803,14 +803,6 @@
      "started": ""
     },
     {
-     "name": "Rheinfelden",
-     "stories": 1,
-     "incidents": 1,
-     "last": "20a8bc8a94faab04",
-     "newest": "2026-12-16T12:02:34Z",
-     "started": "2026-12-16T11:02:52Z"
-    },
-    {
      "name": "Saanen",
      "stories": 1,
      "incidents": 1,
@@ -829,9 +821,10 @@
    ]
   },
   "30": {
-   "stories": 89,
-   "incidents": 34,
+   "stories": 90,
+   "incidents": 35,
    "incident_started": {
+    "081346bd1a2a218e": "2026-12-23T12:10:57Z",
     "1c9a7a418eeda7d9": "2026-12-22T14:19:07Z",
     "265dfbdc29bdb643": "2026-12-22T14:26:36Z",
     "abee10c6c94d2bd8": "2026-12-20T08:41:50Z",
@@ -869,6 +862,7 @@
    },
    "official": 10,
    "incident_stories": [
+    "081346bd1a2a218e",
     "1c9a7a418eeda7d9",
     "265dfbdc29bdb643",
     "abee10c6c94d2bd8",
@@ -1060,9 +1054,10 @@
    ]
   },
   "90": {
-   "stories": 99,
-   "incidents": 35,
+   "stories": 100,
+   "incidents": 36,
    "incident_started": {
+    "081346bd1a2a218e": "2026-12-23T12:10:57Z",
     "1c9a7a418eeda7d9": "2026-12-22T14:19:07Z",
     "265dfbdc29bdb643": "2026-12-22T14:26:36Z",
     "abee10c6c94d2bd8": "2026-12-20T08:41:50Z",
@@ -1101,6 +1096,7 @@
    },
    "official": 19,
    "incident_stories": [
+    "081346bd1a2a218e",
     "1c9a7a418eeda7d9",
     "265dfbdc29bdb643",
     "abee10c6c94d2bd8",

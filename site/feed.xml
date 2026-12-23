@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-23T09:21:20Z</updated>
+  <updated>2026-12-23T12:10:57Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:081346bd1a2a218e</id>
+    <title>Visilab victime d'une cyberattaque</title>
+    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/visilab-victime-dune-cyberattaque/"/>
+    <published>2026-12-23T12:10:57Z</published>
+    <updated>2026-12-23T12:10:57Z</updated>
+    <category term="incident"/>
+    <summary>Incident · LFM</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:a555e07238049873</id>
     <title>Swiss companies face surge in cyberattacks</title>
@@ -447,14 +456,5 @@
     <updated>2026-12-16T11:12:43Z</updated>
     <category term="advisory"/>
     <summary>Advisory · 20 minutes</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:454e3d4b59f95725</id>
-    <title>Les cyberattaques menées par des agents IA deviennent la norme</title>
-    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/les-cyberattaques-menees-par-des-agents-ia-deviennent-la-norme/"/>
-    <published>2026-12-16T11:00:24Z</published>
-    <updated>2026-12-16T11:00:24Z</updated>
-    <category term="other"/>
-    <summary>Context · LFM</summary>
   </entry>
 </feed>
