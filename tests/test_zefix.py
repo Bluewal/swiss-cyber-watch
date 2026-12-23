@@ -52,6 +52,7 @@ class Zefix(unittest.TestCase):
             self.assertIsNone(zefix.check(items, set(), ask))
             self.assertEqual([i["ai_seat"] for i in items], ["", "Meyrin", "Dietikon"])
         self.assertEqual(len(ask.asked), 1)
+        self.assertNotIn("%0A", ask.asked[0])  # HTTP 400
 
     def test_not_found_and_checked_by_hand(self):
         items = [article("1", org="Dolder Grand"), article("2")]
