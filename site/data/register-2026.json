@@ -2,6 +2,28 @@
  "year": 2026,
  "incidents": [
   {
+   "id": "acdf5a528b59d8c2",
+   "start": "2026-12-23T13:19:00Z",
+   "org": "Les remontées mécaniques de Zermatt",
+   "place": "Zermatt",
+   "canton": "VS",
+   "head_office": false,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "acdf5a528b59d8c2",
+     "published": "2026-12-23T13:19:00Z",
+     "source": "lenouvelliste",
+     "source_name": "Le Nouvelliste",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Les remontées mécaniques de Zermatt à leur tour victimes d’une cyberattaque",
+     "link": "https://www.lenouvelliste.ch/valais/haut-valais/zermatt/les-remontees-mecaniques-de-zermatt-a-leur-tour-victimes-dune-cyberattaque-1526677"
+    }
+   ]
+  },
+  {
    "id": "081346bd1a2a218e",
    "start": "2026-12-23T11:45:09Z",
    "org": "Visilab",
@@ -60,6 +82,16 @@
      "category": "incident",
      "title": "Hacker contro Visilab: rubati i dati dei clienti",
      "link": "https://www.tio.ch/svizzera/cronaca/1970224/visilab-clienti-dati-essere-potrebbero"
+    },
+    {
+     "id": "9644048155a24b4d",
+     "published": "2026-12-23T13:43:56Z",
+     "source": "letemps-cyber",
+     "source_name": "Le Temps (Cyber)",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Visilab victime d’une cyberattaque: les données personnelles de clients exposées",
+     "link": "https://www.letemps.ch/cyber/visilab-victime-d-une-cyberattaque-les-donnees-personnelles-de-clients-exposees"
     }
    ]
   },

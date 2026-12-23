@@ -1,5 +1,57 @@
 [
  {
+  "id": "9644048155a24b4d",
+  "title": "Visilab victime d’une cyberattaque: les données personnelles de clients exposées",
+  "link": "https://www.letemps.ch/cyber/visilab-victime-d-une-cyberattaque-les-donnees-personnelles-de-clients-exposees",
+  "source": "letemps-cyber",
+  "source_name": "Le Temps (Cyber)",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-23T13:43:56Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Dietikon",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Visilab",
+  "ai_same": "8220f5e088597201",
+  "first_seen": "2026-12-23T13:48:05Z",
+  "cluster": "8220f5e088597201",
+  "places": [
+   "Geneva"
+  ]
+ },
+ {
+  "id": "acdf5a528b59d8c2",
+  "title": "Les remontées mécaniques de Zermatt à leur tour victimes d’une cyberattaque",
+  "link": "https://www.lenouvelliste.ch/valais/haut-valais/zermatt/les-remontees-mecaniques-de-zermatt-a-leur-tour-victimes-dune-cyberattaque-1526677",
+  "source": "lenouvelliste",
+  "source_name": "Le Nouvelliste",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-23T13:19:00Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Zermatt",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "Zermatt",
+  "ai_target": "Les remontées mécaniques de Zermatt",
+  "ai_same": "",
+  "first_seen": "2026-12-23T13:48:05Z",
+  "cluster": "acdf5a528b59d8c2",
+  "places": [
+   "Brig"
+  ]
+ },
+ {
   "id": "b90d4cbf2a31d4ad",
   "title": "Face aux cyberattaques, réserves de liquide recommandées",
   "link": "https://www.watson.ch/fr/suisse/argent/954205344-face-aux-cyberattaques-reserves-de-liquide-recommandees",
@@ -3299,6 +3351,26 @@
   "places": [
    "Lausanne"
   ]
+ },
+ {
+  "id": "2d6c5d9e8ea97c83",
+  "title": "Nach Cyberangriffen: Behörden raten eindringlich zu Bargeldvorrat",
+  "link": "https://www.20min.ch/story/notfallvorbereitung-digitaler-blackout-diese-dokumente-solltest-du-auf-papier-haben-103687255",
+  "source": "20min-de",
+  "source_name": "20 Minuten",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-17T14:59:35Z",
+  "category": "advisory",
+  "swiss": true,
+  "ai_category": "advisory",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-23T13:48:05Z",
+  "places": [],
+  "cluster": "655c2cc7e247e7af"
  },
  {
   "id": "2af0800cbcc82716",
