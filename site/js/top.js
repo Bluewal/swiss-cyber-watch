@@ -60,7 +60,7 @@ function renderStatus() {
   const stale = Date.now() - Date.parse(META.generated) > STALE_MS;
   // One source down for one run happens all the time (a timeout, a refusal): "operational" as long as
   // OPERATIONAL_SHARE of the sources work, the federal administration included. The source count beside
-  // it and the sources table still show every failure.
+  // it and the list of sources still show every failure.
   const official = sources.filter((s) => s.kind === "official");
   const degraded = ok < total * OPERATIONAL_SHARE || official.some((s) => !s.ok);
   $("p-status").textContent = stale ? "stale" : degraded ? "degraded" : "operational";
@@ -68,11 +68,11 @@ function renderStatus() {
   $("p-status-item").classList.toggle("warn", stale || degraded);
   // "24 sources" when all work; "23/24 sources" when some do not, in amber only when the site is degraded.
   $("p-sources").textContent = ok === total ? `${total} sources` : `${ok}/${total} sources`;
-  // The sources pill opens the sources table (sourcesLink), the names of those not working on hover. Its
+  // The sources pill opens the list of sources (sourcesLink), the names of those not working on hover. Its
   // lamp follows the status rule above: one outlet down for a while is normal, not a warning.
   const down = sources.filter((s) => !s.ok).map((s) => s.name);
   $("p-sources-link").classList.toggle("warn", degraded);
-  $("p-sources-link").title = down.length ? `Not working: ${down.join(", ")}. Click for the sources table.` : "All sources working. Click for the sources table.";
+  $("p-sources-link").title = down.length ? `Not working: ${down.join(", ")}. Click for the list.` : "All sources working. Click for the list.";
   $("p-updated").textContent = updatedLabel(META.generated);
   const due = nextUpdate(META.generated);
   $("p-next").textContent = nextLabel(due);
