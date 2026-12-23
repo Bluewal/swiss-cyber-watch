@@ -30,7 +30,7 @@ const ISO_DAY = (t) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Zuri
 const hour = (t) => (/T00:00:00Z$/.test(t) ? "" : HOUR(t));
 
 const outlet = (a) => String(a.source_name || "").replace(/\s*\([^)]*\)$/, "");  // "Le Temps (Cyber)": the feed read, not the outlet
-const outlets = (e) => [...new Set(e.articles.map(outlet))];
+export const outlets = (e) => [...new Set(e.articles.map(outlet))];
 const headline = (a) => esc(a.title) || "(title not kept, at the outlet's request)";  // promised on the About page
 const newest = (e) => e.articles.reduce((t, a) => (a.published > t ? a.published : t), "");
 

@@ -448,7 +448,7 @@ function mapCard(box) {
         el("span", { class: "crit", text: `${row.incidents} incident${row.incidents === 1 ? "" : "s"}` })),
       row.orgs.length ? el("div", { class: "mc-orgs", text: row.orgs.slice(0, 4).join(" · ") + (row.orgs.length > 4 ? ` · +${row.orgs.length - 4}` : "") }) : null,
       el("div", { class: "mc-title", text: lead.title }),
-      el("div", { class: "mc-meta", text: `${lead.source_name} · ${ago(row.last.newest.published)}`
+      el("div", { class: "mc-meta", text: `${outlet(lead)} · ${ago(row.last.newest.published)}`
         + (row.lastBegun && dayKey(row.lastBegun) !== dayKey(row.newest) ? ` · first reported ${new Date(row.lastBegun).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}` : "") }),
       el("div", { class: "mc-hint", text: touch ? "tap again to see its stories" : "click to see its stories" }));
     node.dataset.for = name;

@@ -69,7 +69,7 @@ function incidentLine(c, started) {
   const added = st && st.kind === "updated"
     ? el("span", { class: "seg added", title: `${st.added} new article${st.added > 1 ? "s" : ""} since you last saw it`, text: `+${st.added} new` }) : null;
   const rest = [];
-  for (const piece of [where, s > 1 ? `${s} sources` : c.latest.source_name, added, ago(c.newest.published)]) {
+  for (const piece of [where, s > 1 ? `${s} sources` : outlet(c.latest), added, ago(c.newest.published)]) {
     if (!piece) continue;
     if (rest.length) rest.push("\u00a0· ");
     rest.push(typeof piece === "string" ? el("span", { class: "seg", text: piece }) : piece);
@@ -89,7 +89,7 @@ function incidentLine(c, started) {
   for (const item of ordered) {
     // Opened, the story shows which of its articles are new to the reader.
     ul.append(el("li", st && isNewItem(item) ? { class: "new-art", title: "new to you" } : {}, recapPill(item), link(item.link, item.title), " ",
-      el("span", { class: "info", text: `· ${item.source_name} · ${ago(item.published)}` })));
+      el("span", { class: "info", text: `· ${outlet(item)} · ${ago(item.published)}` })));
   }
   ul.append(el("li", { class: "share-li" }, shareButton(c)));
   row.append(ul);
