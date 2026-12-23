@@ -36,6 +36,21 @@
     "RhB"
    ],
    "note": "railway of Graubünden, 11.12.2026; the headlines decline its name"
+  },
+  "zoo-zuerich": {
+   "name": "Zoo Zürich",
+   "aliases": [
+    "Zoo de Zurich",
+    "Zoo Zurich"
+   ],
+   "note": "17.12.2026, known here from a French article only"
+  },
+  "laederach": {
+   "name": "Läderach",
+   "aliases": [
+    "Chocolatier Läderach"
+   ],
+   "note": "10.12.2026; \"Chocolatier\" is what it does, not its name"
   }
  }
 }

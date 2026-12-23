@@ -30,6 +30,12 @@
 /style.css
   Cache-Control: no-cache
 
+/register.css
+  Cache-Control: no-cache
+
+/register.js
+  Cache-Control: no-cache
+
 /404.html
   Cache-Control: no-cache
 
