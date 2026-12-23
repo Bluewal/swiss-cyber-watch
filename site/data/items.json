@@ -17,12 +17,14 @@
   "ai_rev": "2026-12-18",
   "ai_swiss": "yes",
   "ai_place": "",
-  "ai_target": "Fischereiinspektoraten",
+  "ai_target": "Fischerei- und Jagdverwaltung",
   "ai_same": "",
   "first_seen": "2026-12-23T16:17:54Z",
-  "cluster": "489b88587f77020e",
+  "cluster": "634bae013d6902b9",
   "places": [],
-  "ai2": "2026-12-22"
+  "ai2": "2026-12-22",
+  "same_as": "https://www.inside-it.ch/kantone-nehmen-nach-cyberangriff-fischerei-und-jagdverwaltung-vom-netz-20261215",
+  "corrected": true
  },
  {
   "id": "d3150c90bb2a46f2",

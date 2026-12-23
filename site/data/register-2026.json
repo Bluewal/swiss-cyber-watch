@@ -2,28 +2,6 @@
  "year": 2026,
  "incidents": [
   {
-   "id": "489b88587f77020e",
-   "start": "2026-12-23T16:17:11Z",
-   "org": "Fischereiinspektoraten",
-   "place": "",
-   "canton": "",
-   "head_office": false,
-   "in_title": false,
-   "fixes": "",
-   "articles": [
-    {
-     "id": "489b88587f77020e",
-     "published": "2026-12-23T16:17:11Z",
-     "source": "srf",
-     "source_name": "SRF News",
-     "lang": "de",
-     "category": "incident",
-     "title": "Auswirkung Hackerangriff – Umsatzeinbussen: Keine Fischereipatente wegen Hackerangriff",
-     "link": "https://www.srf.ch/news/schweiz/auswirkung-hackerangriff-umsatzeinbussen-keine-fischereipatente-wegen-hackerangriff"
-    }
-   ]
-  },
-  {
    "id": "238b98711d61f6ea",
    "start": "2026-12-23T15:30:02Z",
    "org": "Adecco",
@@ -1359,7 +1337,7 @@
    "canton": "SG",
    "head_office": false,
    "in_title": true,
-   "fixes": "",
+   "fixes": "85a7c0f4",
    "articles": [
     {
      "id": "634bae013d6902b9",
@@ -1380,6 +1358,16 @@
      "category": "incident",
      "title": "Kantone nehmen nach Cyberangriff Fischerei- und Jagdverwaltung vom Netz",
      "link": "https://www.inside-it.ch/kantone-nehmen-nach-cyberangriff-fischerei-und-jagdverwaltung-vom-netz-20261215"
+    },
+    {
+     "id": "489b88587f77020e",
+     "published": "2026-12-23T16:17:11Z",
+     "source": "srf",
+     "source_name": "SRF News",
+     "lang": "de",
+     "category": "incident",
+     "title": "Auswirkung Hackerangriff – Umsatzeinbussen: Keine Fischereipatente wegen Hackerangriff",
+     "link": "https://www.srf.ch/news/schweiz/auswirkung-hackerangriff-umsatzeinbussen-keine-fischereipatente-wegen-hackerangriff"
     }
    ]
   },
