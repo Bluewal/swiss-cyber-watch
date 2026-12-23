@@ -2,6 +2,28 @@
  "year": 2026,
  "incidents": [
   {
+   "id": "dd4825a54e270e80",
+   "start": "2026-12-23T18:31:16Z",
+   "org": "Sanatorium Kilchberg AG",
+   "place": "",
+   "canton": "",
+   "head_office": false,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "dd4825a54e270e80",
+     "published": "2026-12-23T18:31:16Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Datendiebstahl bei der Sanatorium Kilchberg AG",
+     "link": "https://www.nau.ch/news/schweiz/datendiebstahl-bei-der-sanatorium-kilchberg-ag-67218953"
+    }
+   ]
+  },
+  {
    "id": "984f6f59eb242a7a",
    "start": "2026-12-23T17:35:21Z",
    "org": "Interdiscount",
@@ -30,6 +52,16 @@
      "category": "incident",
      "title": "Gli hacker colpiscono pure Interdiscount",
      "link": "https://www.tio.ch/svizzera/cronaca/1970281/dati-clienti-interdiscount-indirizzi-incidente"
+    },
+    {
+     "id": "4d75cf9f5e8c76f4",
+     "published": "2026-12-23T20:49:53Z",
+     "source": "watson-de",
+     "source_name": "watson",
+     "lang": "de",
+     "category": "incident",
+     "title": "Interdiscount offenbar ebenfalls Opfer von Hackerangriff",
+     "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-interdiscount-offenbar-opfer-von-angriff"
     }
    ]
   },
@@ -52,6 +84,16 @@
      "category": "incident",
      "title": "Adecco aurait été victime d'une cyberattaque",
      "link": "https://www.watson.ch/fr/suisse/technologie/104370457-adecco-aurait-ete-victime-d-une-cyberattaque"
+    },
+    {
+     "id": "2f810a129411239d",
+     "published": "2026-12-23T16:51:10Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Adecco untersucht möglichen Cyberangriff",
+     "link": "https://www.nau.ch/news/wirtschaft/adecco-untersucht-moglichen-cyberangriff-67218925"
     }
    ]
   },
@@ -88,40 +130,8 @@
    ]
   },
   {
-   "id": "acdf5a528b59d8c2",
-   "start": "2026-12-23T13:19:00Z",
-   "org": "Zermatt Bergbahnen",
-   "place": "Zermatt",
-   "canton": "VS",
-   "head_office": false,
-   "in_title": true,
-   "fixes": "",
-   "articles": [
-    {
-     "id": "acdf5a528b59d8c2",
-     "published": "2026-12-23T13:19:00Z",
-     "source": "lenouvelliste",
-     "source_name": "Le Nouvelliste",
-     "lang": "fr",
-     "category": "incident",
-     "title": "Les remontées mécaniques de Zermatt à leur tour victimes d’une cyberattaque",
-     "link": "https://www.lenouvelliste.ch/valais/haut-valais/zermatt/les-remontees-mecaniques-de-zermatt-a-leur-tour-victimes-dune-cyberattaque-1526677"
-    },
-    {
-     "id": "7c69ed8a6d54999c",
-     "published": "2026-12-23T14:15:21Z",
-     "source": "srf",
-     "source_name": "SRF News",
-     "lang": "de",
-     "category": "incident",
-     "title": "Cyberangriffe und Datenlecks – Hacker greifen Buchungssystem der Zermatt Bergbahnen an",
-     "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-hacker-greifen-buchungssystem-der-zermatt-bergbahnen-an"
-    }
-   ]
-  },
-  {
    "id": "081346bd1a2a218e",
-   "start": "2026-12-23T11:45:09Z",
+   "start": "2026-12-23T11:33:15Z",
    "org": "Visilab",
    "place": "Meyrin",
    "canton": "GE",
@@ -129,6 +139,16 @@
    "in_title": true,
    "fixes": "",
    "articles": [
+    {
+     "id": "74cb4222b6b0bb8f",
+     "published": "2026-12-23T11:33:15Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Optikerkette Visilab ist Opfer eines Cyberangriffs",
+     "link": "https://www.nau.ch/news/wirtschaft/visilab-opfer-eines-cyberangriffs-67218827"
+    },
     {
      "id": "8220f5e088597201",
      "published": "2026-12-23T11:45:09Z",
@@ -202,6 +222,48 @@
    ]
   },
   {
+   "id": "acdf5a528b59d8c2",
+   "start": "2026-12-23T10:59:09Z",
+   "org": "Zermatt Bergbahnen",
+   "place": "Zermatt",
+   "canton": "VS",
+   "head_office": false,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "d0fe0e639e8367ef",
+     "published": "2026-12-23T10:59:09Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Die Bergbahnen Zermatt sind gehackt worden",
+     "link": "https://www.nau.ch/news/schweiz/bergbahnen-zermatt-sind-gehackt-worden-67218817"
+    },
+    {
+     "id": "acdf5a528b59d8c2",
+     "published": "2026-12-23T13:19:00Z",
+     "source": "lenouvelliste",
+     "source_name": "Le Nouvelliste",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Les remontées mécaniques de Zermatt à leur tour victimes d’une cyberattaque",
+     "link": "https://www.lenouvelliste.ch/valais/haut-valais/zermatt/les-remontees-mecaniques-de-zermatt-a-leur-tour-victimes-dune-cyberattaque-1526677"
+    },
+    {
+     "id": "7c69ed8a6d54999c",
+     "published": "2026-12-23T14:15:21Z",
+     "source": "srf",
+     "source_name": "SRF News",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriffe und Datenlecks – Hacker greifen Buchungssystem der Zermatt Bergbahnen an",
+     "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-hacker-greifen-buchungssystem-der-zermatt-bergbahnen-an"
+    }
+   ]
+  },
+  {
    "id": "d3eb4943a33d1522",
    "start": "2026-12-22T14:52:45Z",
    "org": "Interhome",
@@ -235,7 +297,7 @@
   },
   {
    "id": "265dfbdc29bdb643",
-   "start": "2026-12-22T14:26:36Z",
+   "start": "2026-12-22T14:22:48Z",
    "org": "Vaudoise",
    "place": "Lausanne",
    "canton": "VD",
@@ -243,6 +305,16 @@
    "in_title": true,
    "fixes": "44d341cf",
    "articles": [
+    {
+     "id": "4d2493aa27829f71",
+     "published": "2026-12-22T14:22:48Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Vaudoise Versicherungen von Datendiebstahl betroffen",
+     "link": "https://www.nau.ch/news/wirtschaft/vaudoise-versicherungen-von-datendiebstahl-betroffen-67218514"
+    },
     {
      "id": "265dfbdc29bdb643",
      "published": "2026-12-22T14:26:36Z",
@@ -348,6 +420,16 @@
      "link": "https://www.blick.ch/fr/suisse/ikea-une-cyberattaque-touche-723000-clients-en-suisse/ht30p1s"
     },
     {
+     "id": "76d7cd43c73f696c",
+     "published": "2026-12-22T14:48:53Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Ikea: Datenleck betrifft 723'000 Kunden in der Schweiz",
+     "link": "https://www.nau.ch/news/wirtschaft/datenleck-bei-ikea-betrifft-723000-kunden-in-der-schweiz-67218520"
+    },
+    {
      "id": "c0cfa9bc475920f8",
      "published": "2026-12-22T15:17:54Z",
      "source": "watson-de",
@@ -400,6 +482,38 @@
      "title": "Cyberattaques en Suisse: la liste des entreprises piratées s’allonge",
      "link": "https://www.lenouvelliste.ch/suisse/cyberattaques-en-suisse-la-liste-des-entreprises-piratees-sallonge-1526592",
      "recap": true
+    }
+   ]
+  },
+  {
+   "id": "6be3d671770c574c",
+   "start": "2026-12-22T13:50:14Z",
+   "org": "SP",
+   "place": "",
+   "canton": "",
+   "head_office": false,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "6be3d671770c574c",
+     "published": "2026-12-22T13:50:14Z",
+     "source": "watson-de",
+     "source_name": "watson",
+     "lang": "de",
+     "category": "advisory",
+     "title": "Betrüger verschicken Krypto-Mails über Newsletter-Dienst der SP",
+     "link": "https://www.watson.ch/schweiz/digital/551654114-betrueger-verschicken-krypto-mails-ueber-newsletter-dienst-der-sp"
+    },
+    {
+     "id": "982675a174028fd7",
+     "published": "2026-12-23T17:16:02Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "«Missbräuchlich»: SP-Mailadresse verschickt dubiose Krypto-Mails",
+     "link": "https://www.nau.ch/politik/bundeshaus/missbrauchlich-sp-mailadresse-verschickt-dubiose-krypto-mails-67218307"
     }
    ]
   },
@@ -464,6 +578,16 @@
      "category": "incident",
      "title": "Les données de fonctionnaires valaisans dérobées dans une cyberattaque",
      "link": "https://www.blick.ch/fr/suisse/romande/valais-les-donnees-de-fonctionnaires-derobees-dans-une-cyberattaque/he87kx6"
+    },
+    {
+     "id": "9dd0f00843757613",
+     "published": "2026-12-20T09:49:52Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberattacke im Wallis: Fast 20'000 E-Mail-Adressen gestohlen",
+     "link": "https://www.nau.ch/news/schweiz/cyberattacke-im-wallis-fast-20000-e-mail-adressen-gestohlen-67217785"
     },
     {
      "id": "941248659e6e2afc",
@@ -637,7 +761,7 @@
    "org": "Universität Basel",
    "place": "Basel",
    "canton": "BS",
-   "head_office": true,
+   "head_office": false,
    "in_title": true,
    "fixes": "",
    "articles": [
@@ -650,6 +774,16 @@
      "category": "incident",
      "title": "L'université de Bâle victime d'une cyberattaque",
      "link": "https://www.blick.ch/fr/suisse/universite-de-bale-54000-enregistrements-derobes/1jcmdlk"
+    },
+    {
+     "id": "3cd5f3e930637110",
+     "published": "2026-12-23T09:34:59Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Basel: Cyberangriff – 54'000 Datensätze entwendet",
+     "link": "https://www.nau.ch/ort/basel/basel-cyberangriff-54000-datensatze-entwendet-67218774"
     }
    ]
   },
@@ -837,6 +971,16 @@
      "title": "Cyberangriffe und Datenlecks – Datendiebstahl bei Uni Basel +++ Galaxus bestätigt Cyberangriff",
      "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-datendiebstahl-bei-uni-basel-galaxus-bestaetigt-cyberangriff",
      "recap": true
+    },
+    {
+     "id": "b5d55a7299a9129c",
+     "published": "2026-12-21T10:17:26Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Galaxus: Hacker erbeuten bei Versicherer weniger Daten als erwartet",
+     "link": "https://www.nau.ch/news/wirtschaft/galaxus-hacker-erbeuten-weniger-daten-als-ursprunglich-angenommen-67218038"
     },
     {
      "id": "a2842bd998055888",
@@ -1158,6 +1302,16 @@
      "category": "incident",
      "title": "Axpo meldet Cyberangriff",
      "link": "https://www.itmagazine.ch/artikel/88742/Axpo_meldet_Cyberangriff.html"
+    },
+    {
+     "id": "7ec13bbdf8970ef2",
+     "published": "2026-12-22T20:35:50Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Axpo-Cyberangriff betrifft Daten von Mitarbeitenden",
+     "link": "https://www.nau.ch/news/wirtschaft/axpo-cyberangriff-betrifft-daten-von-mitarbeitenden-67218581"
     }
    ]
   },

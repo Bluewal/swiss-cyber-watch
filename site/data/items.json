@@ -1,5 +1,60 @@
 [
  {
+  "id": "4d75cf9f5e8c76f4",
+  "title": "Interdiscount offenbar ebenfalls Opfer von Hackerangriff",
+  "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-interdiscount-offenbar-opfer-von-angriff",
+  "source": "watson-de",
+  "source_name": "watson",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-23T20:49:53Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Jegenstorf",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Interdiscount",
+  "ai_same": "984f6f59eb242a7a",
+  "first_seen": "2026-12-23T21:17:54Z",
+  "cluster": "984f6f59eb242a7a",
+  "places": [
+   "Burgdorf"
+  ],
+  "zefix": [],
+  "place_seat": true,
+  "org": "Interdiscount",
+  "town": "Jegenstorf"
+ },
+ {
+  "id": "dd4825a54e270e80",
+  "title": "Datendiebstahl bei der Sanatorium Kilchberg AG",
+  "link": "https://www.nau.ch/news/schweiz/datendiebstahl-bei-der-sanatorium-kilchberg-ag-67218953",
+  "source": "nau",
+  "source_name": "nau.ch",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-23T18:31:16Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Kilchberg",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "Kilchberg",
+  "ai_target": "Sanatorium Kilchberg AG",
+  "ai_same": "",
+  "first_seen": "2026-12-23T21:17:54Z",
+  "cluster": "dd4825a54e270e80",
+  "places": [],
+  "org": "Sanatorium Kilchberg AG"
+ },
+ {
   "id": "58883012f18e997a",
   "title": "Gli hacker colpiscono pure Interdiscount",
   "link": "https://www.tio.ch/svizzera/cronaca/1970281/dati-clienti-interdiscount-indirizzi-incidente",
@@ -78,6 +133,66 @@
   "first_seen": "2026-12-23T17:47:53Z",
   "places": [],
   "cluster": "e168fd5f0693fd9e"
+ },
+ {
+  "id": "982675a174028fd7",
+  "title": "«Missbräuchlich»: SP-Mailadresse verschickt dubiose Krypto-Mails",
+  "link": "https://www.nau.ch/politik/bundeshaus/missbrauchlich-sp-mailadresse-verschickt-dubiose-krypto-mails-67218307",
+  "source": "nau",
+  "source_name": "nau.ch",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-23T17:16:02Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "SP",
+  "ai_same": "",
+  "via": "ai",
+  "first_seen": "2026-12-23T21:17:54Z",
+  "cluster": "982675a174028fd7",
+  "places": [],
+  "ai2": "2026-12-22",
+  "org": "SP"
+ },
+ {
+  "id": "2f810a129411239d",
+  "title": "Adecco untersucht möglichen Cyberangriff",
+  "link": "https://www.nau.ch/news/wirtschaft/adecco-untersucht-moglichen-cyberangriff-67218925",
+  "source": "nau",
+  "source_name": "nau.ch",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-23T16:51:10Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Zürich",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Adecco",
+  "ai_same": "238b98711d61f6ea",
+  "first_seen": "2026-12-23T21:17:54Z",
+  "cluster": "238b98711d61f6ea",
+  "places": [
+   "Zurich"
+  ],
+  "zefix": [
+   "Zug",
+   "Zürich"
+  ],
+  "place_seat": true,
+  "org": "Adecco",
+  "town": "Zurich"
  },
  {
   "id": "489b88587f77020e",
@@ -252,7 +367,7 @@
   "ai_place": "",
   "first_seen": "2026-12-23T15:18:06Z",
   "places": [],
-  "cluster": "8e2098e1ecab1d39"
+  "cluster": "118f5033dafdd7d4"
  },
  {
   "id": "227503896834d07b",
@@ -297,7 +412,7 @@
   "ai_target": "Zermatt Bergbahnen",
   "ai_same": "acdf5a528b59d8c2",
   "first_seen": "2026-12-23T14:17:57Z",
-  "cluster": "acdf5a528b59d8c2",
+  "cluster": "d0fe0e639e8367ef",
   "places": [
    "Zermatt"
   ],
@@ -325,7 +440,7 @@
   "ai_target": "Visilab",
   "ai_same": "8220f5e088597201",
   "first_seen": "2026-12-23T14:48:16Z",
-  "cluster": "8220f5e088597201",
+  "cluster": "74cb4222b6b0bb8f",
   "places": [
    "Geneva"
   ],
@@ -376,7 +491,7 @@
   "ai_target": "Visilab",
   "ai_same": "8220f5e088597201",
   "first_seen": "2026-12-23T13:48:05Z",
-  "cluster": "8220f5e088597201",
+  "cluster": "74cb4222b6b0bb8f",
   "places": [
    "Geneva"
   ],
@@ -405,7 +520,7 @@
   "ai_target": "Les remontées mécaniques de Zermatt",
   "ai_same": "",
   "first_seen": "2026-12-23T13:48:05Z",
-  "cluster": "acdf5a528b59d8c2",
+  "cluster": "d0fe0e639e8367ef",
   "places": [
    "Zermatt"
   ],
@@ -453,7 +568,7 @@
   "ai_target": "Visilab",
   "ai_same": "8220f5e088597201",
   "first_seen": "2026-12-23T13:17:51Z",
-  "cluster": "8220f5e088597201",
+  "cluster": "74cb4222b6b0bb8f",
   "places": [
    "Geneva"
   ],
@@ -482,7 +597,7 @@
   "ai_target": "Visilab",
   "ai_same": "081346bd1a2a218e",
   "first_seen": "2026-12-23T12:47:53Z",
-  "cluster": "8220f5e088597201",
+  "cluster": "74cb4222b6b0bb8f",
   "places": [
    "Geneva"
   ],
@@ -511,7 +626,7 @@
   "ai_target": "Visilab",
   "ai_same": "081346bd1a2a218e",
   "first_seen": "2026-12-23T12:47:53Z",
-  "cluster": "8220f5e088597201",
+  "cluster": "74cb4222b6b0bb8f",
   "places": [
    "Geneva"
   ],
@@ -538,7 +653,7 @@
   "ai_place": "",
   "first_seen": "2026-12-23T12:47:53Z",
   "places": [],
-  "cluster": "8e2098e1ecab1d39"
+  "cluster": "118f5033dafdd7d4"
  },
  {
   "id": "081346bd1a2a218e",
@@ -561,7 +676,7 @@
   "ai_target": "Visilab",
   "ai_same": "",
   "first_seen": "2026-12-23T12:17:53Z",
-  "cluster": "8220f5e088597201",
+  "cluster": "74cb4222b6b0bb8f",
   "places": [
    "Geneva"
   ],
@@ -591,13 +706,122 @@
   "ai_target": "Visilab",
   "ai_same": "081346bd1a2a218e",
   "first_seen": "2026-12-23T12:47:53Z",
-  "cluster": "8220f5e088597201",
+  "cluster": "74cb4222b6b0bb8f",
   "places": [
    "Geneva"
   ],
   "place_seat": true,
   "org": "Visilab",
   "town": "Meyrin"
+ },
+ {
+  "id": "228804da7742ded1",
+  "title": "Behörden raten wegen Cyberattacken zu Bargeldreserven daheim",
+  "link": "https://www.nau.ch/politik/bundeshaus/behorden-raten-wegen-cyberattacken-zu-bargeldreserven-daheim-67218829",
+  "source": "nau",
+  "source_name": "nau.ch",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-23T11:37:28Z",
+  "category": "advisory",
+  "swiss": false,
+  "ai_category": "advisory",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "unsure",
+  "ai_place": "",
+  "first_seen": "2026-12-23T21:17:54Z",
+  "places": [],
+  "cluster": "118f5033dafdd7d4"
+ },
+ {
+  "id": "74cb4222b6b0bb8f",
+  "title": "Optikerkette Visilab ist Opfer eines Cyberangriffs",
+  "link": "https://www.nau.ch/news/wirtschaft/visilab-opfer-eines-cyberangriffs-67218827",
+  "source": "nau",
+  "source_name": "nau.ch",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-23T11:33:15Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Meyrin",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Visilab",
+  "ai_same": "8220f5e088597201",
+  "first_seen": "2026-12-23T21:17:54Z",
+  "cluster": "74cb4222b6b0bb8f",
+  "places": [
+   "Geneva"
+  ],
+  "read": {
+   "ai_seat": "Dietikon"
+  },
+  "place_seat": true,
+  "org": "Visilab",
+  "town": "Meyrin"
+ },
+ {
+  "id": "d0fe0e639e8367ef",
+  "title": "Die Bergbahnen Zermatt sind gehackt worden",
+  "link": "https://www.nau.ch/news/schweiz/bergbahnen-zermatt-sind-gehackt-worden-67218817",
+  "source": "nau",
+  "source_name": "nau.ch",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-23T10:59:09Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Zermatt",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "Zermatt",
+  "ai_target": "Bergbahnen Zermatt",
+  "ai_same": "acdf5a528b59d8c2",
+  "first_seen": "2026-12-23T21:17:54Z",
+  "cluster": "d0fe0e639e8367ef",
+  "places": [
+   "Zermatt"
+  ],
+  "org": "Zermatt Bergbahnen",
+  "town": "Zermatt"
+ },
+ {
+  "id": "3cd5f3e930637110",
+  "title": "Basel: Cyberangriff – 54'000 Datensätze entwendet",
+  "link": "https://www.nau.ch/ort/basel/basel-cyberangriff-54000-datensatze-entwendet-67218774",
+  "source": "nau",
+  "source_name": "nau.ch",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-23T09:34:59Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "Basel",
+  "ai_target": "Universität Basel",
+  "ai_same": "1e657bd7a23353be",
+  "first_seen": "2026-12-23T21:17:54Z",
+  "cluster": "1e657bd7a23353be",
+  "places": [
+   "Basel"
+  ],
+  "ai2": "2026-12-22",
+  "org": "Universität Basel",
+  "town": "Basel"
  },
  {
   "id": "a555e07238049873",
@@ -637,7 +861,7 @@
   "ai_place": "",
   "first_seen": "2026-12-23T09:47:55Z",
   "places": [],
-  "cluster": "8e2098e1ecab1d39"
+  "cluster": "118f5033dafdd7d4"
  },
  {
   "id": "c80660d7127794af",
@@ -678,6 +902,35 @@
   "first_seen": "2026-12-23T13:17:51Z",
   "places": [],
   "cluster": "0acffb4fc877f968"
+ },
+ {
+  "id": "7ec13bbdf8970ef2",
+  "title": "Axpo-Cyberangriff betrifft Daten von Mitarbeitenden",
+  "link": "https://www.nau.ch/news/wirtschaft/axpo-cyberangriff-betrifft-daten-von-mitarbeitenden-67218581",
+  "source": "nau",
+  "source_name": "nau.ch",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-22T20:35:50Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Baden",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Axpo",
+  "ai_same": "e4f3cae6e599bde7",
+  "first_seen": "2026-12-23T21:17:54Z",
+  "cluster": "e4f3cae6e599bde7",
+  "places": [
+   "Baden"
+  ],
+  "place_seat": true,
+  "org": "Axpo",
+  "town": "Baden"
  },
  {
   "id": "65150da35e0184b6",
@@ -771,7 +1024,7 @@
   "ai_target": "Vaudoise Assurances",
   "ai_same": "1c9a7a418eeda7d9",
   "first_seen": "2026-12-22T17:47:50Z",
-  "cluster": "265dfbdc29bdb643",
+  "cluster": "4d2493aa27829f71",
   "places": [
    "Lausanne"
   ],
@@ -1042,7 +1295,7 @@
   "ai_target": "Vaudoise",
   "ai_same": "265dfbdc29bdb643",
   "first_seen": "2026-12-22T15:17:54Z",
-  "cluster": "265dfbdc29bdb643",
+  "cluster": "4d2493aa27829f71",
   "places": [
    "Lausanne"
   ],
@@ -1071,13 +1324,33 @@
   "ai_target": "Vaudoise",
   "ai_same": "265dfbdc29bdb643",
   "first_seen": "2026-12-22T15:17:54Z",
-  "cluster": "265dfbdc29bdb643",
+  "cluster": "4d2493aa27829f71",
   "places": [
    "Lausanne"
   ],
   "place_seat": true,
   "org": "Vaudoise",
   "town": "Lausanne"
+ },
+ {
+  "id": "6462391b94b3d735",
+  "title": "Hacker haben Reisedaten: Musst du jetzt Einbrüche fürchten?",
+  "link": "https://www.nau.ch/news/schweiz/hacker-haben-reisedaten-musst-du-jetzt-einbruche-furchten-67217932",
+  "source": "nau",
+  "source_name": "nau.ch",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-22T15:01:09Z",
+  "category": "other",
+  "swiss": false,
+  "ai_category": "other",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "unsure",
+  "ai_place": "",
+  "first_seen": "2026-12-23T21:17:54Z",
+  "places": [],
+  "cluster": "6462391b94b3d735"
  },
  {
   "id": "d3eb4943a33d1522",
@@ -1110,6 +1383,45 @@
   "town": "Zurich"
  },
  {
+  "id": "76d7cd43c73f696c",
+  "title": "Ikea: Datenleck betrifft 723'000 Kunden in der Schweiz",
+  "link": "https://www.nau.ch/news/wirtschaft/datenleck-bei-ikea-betrifft-723000-kunden-in-der-schweiz-67218520",
+  "source": "nau",
+  "source_name": "nau.ch",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-22T14:48:53Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Spreitenbach",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Ikea",
+  "ai_same": "1c9a7a418eeda7d9",
+  "first_seen": "2026-12-23T21:17:54Z",
+  "cluster": "1c9a7a418eeda7d9",
+  "places": [
+   "Baden"
+  ],
+  "zefix": [
+   "Aubonne",
+   "Itingen",
+   "Lyssach",
+   "Riddes",
+   "Rothenburg",
+   "Spreitenbach",
+   "Vernier",
+   "Zürich"
+  ],
+  "place_seat": true,
+  "org": "Ikea",
+  "town": "Spreitenbach"
+ },
+ {
   "id": "aa6890449e2e1406",
   "title": "Vaudoise von Datendiebstahl betroffen +++ Daten von Walliser Staatsangestellten erbeutet",
   "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-vaudoise-von-datendiebstahl-betroffen",
@@ -1130,7 +1442,7 @@
   "ai_target": "Vaudoise",
   "ai_same": "",
   "first_seen": "2026-12-22T14:47:54Z",
-  "cluster": "265dfbdc29bdb643",
+  "cluster": "4d2493aa27829f71",
   "places": [
    "Lausanne"
   ],
@@ -1304,7 +1616,36 @@
   "ai_target": "Vaudoise Assurances",
   "ai_same": "",
   "first_seen": "2026-12-22T14:47:54Z",
-  "cluster": "265dfbdc29bdb643",
+  "cluster": "4d2493aa27829f71",
+  "places": [
+   "Lausanne"
+  ],
+  "place_seat": true,
+  "org": "Vaudoise",
+  "town": "Lausanne"
+ },
+ {
+  "id": "4d2493aa27829f71",
+  "title": "Vaudoise Versicherungen von Datendiebstahl betroffen",
+  "link": "https://www.nau.ch/news/wirtschaft/vaudoise-versicherungen-von-datendiebstahl-betroffen-67218514",
+  "source": "nau",
+  "source_name": "nau.ch",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-22T14:22:48Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Lausanne",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Vaudoise Versicherungen",
+  "ai_same": "265dfbdc29bdb643",
+  "first_seen": "2026-12-23T21:17:54Z",
+  "cluster": "4d2493aa27829f71",
   "places": [
    "Lausanne"
   ],
@@ -1391,7 +1732,8 @@
   "ai_place": "",
   "first_seen": "2026-12-22T13:57:54Z",
   "places": [],
-  "cluster": "10c8e6d1859aa537"
+  "cluster": "982675a174028fd7",
+  "org": "SP"
  },
  {
   "id": "087586eb8440c563",
@@ -1411,7 +1753,7 @@
   "ai_place": "",
   "first_seen": "2026-12-22T12:47:52Z",
   "places": [],
-  "cluster": "8e2098e1ecab1d39"
+  "cluster": "118f5033dafdd7d4"
  },
  {
   "id": "66fd22b9a4253e3c",
@@ -1462,6 +1804,26 @@
   "cluster": "b833e21feaa2bb0e"
  },
  {
+  "id": "466bc0fc91464956",
+  "title": "Altdorf UR: Polizei nimmt mutmasslichen Telefonbetrüger fest",
+  "link": "https://www.nau.ch/ort/altdorf-ur/altdorf-ur-mutmasslicher-geldabholer-nach-telefonbetrug-festgenommen-67218409",
+  "source": "nau",
+  "source_name": "nau.ch",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-22T10:33:02Z",
+  "category": "law",
+  "swiss": true,
+  "ai_category": "law",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "Altdorf UR",
+  "first_seen": "2026-12-23T21:17:54Z",
+  "places": [],
+  "cluster": "6e78b10e5f33e8fc"
+ },
+ {
   "id": "0d9d2b1eff1e5c11",
   "title": "So schützt du dein Geld vor fiesen Cyberattacken",
   "link": "https://www.blick.ch/wirtschaft/cyberattacken-in-der-schweiz-so-sicher-sind-bankkonto-und-geld/5wh13hk",
@@ -1479,7 +1841,7 @@
   "ai_place": "",
   "first_seen": "2026-12-22T10:17:54Z",
   "places": [],
-  "cluster": "8e2098e1ecab1d39"
+  "cluster": "118f5033dafdd7d4"
  },
  {
   "id": "1f16b045ef727593",
@@ -1500,6 +1862,46 @@
   "first_seen": "2026-12-22T16:17:51Z",
   "places": [],
   "cluster": "1f16b045ef727593"
+ },
+ {
+  "id": "bb47767d332eea30",
+  "title": "Eiken AG: Falscher Polizist nach Betrug an Seniorin (84) gefasst",
+  "link": "https://www.nau.ch/ort/frick/eiken-ag-falscher-polizist-nach-betrug-an-seniorin-84-gefasst-67218350",
+  "source": "nau",
+  "source_name": "nau.ch",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-22T08:30:18Z",
+  "category": "law",
+  "swiss": true,
+  "ai_category": "law",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "Eiken AG",
+  "first_seen": "2026-12-23T21:17:54Z",
+  "places": [],
+  "cluster": "bb47767d332eea30"
+ },
+ {
+  "id": "533fd849fb5dde72",
+  "title": "«Oaschloch!»: Ösi-Wirt teilt gegen Hacker aus",
+  "link": "https://www.nau.ch/news/europa/oaschloch-osi-wirt-teilt-gegen-hacker-aus-67218232",
+  "source": "nau",
+  "source_name": "nau.ch",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-22T03:10:55Z",
+  "category": "other",
+  "swiss": false,
+  "ai_category": "other",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "no",
+  "ai_place": "",
+  "first_seen": "2026-12-23T21:17:54Z",
+  "places": [],
+  "cluster": "533fd849fb5dde72"
  },
  {
   "id": "5abbadc9315fadc7",
@@ -1668,6 +2070,31 @@
   "town": "Vernier"
  },
  {
+  "id": "b820f0a7fc2e86c1",
+  "title": "Datenleck bei Ikea-Dienstleister",
+  "link": "https://www.nau.ch/news/wirtschaft/datenleck-bei-ikea-dienstleister-67218189",
+  "source": "nau",
+  "source_name": "nau.ch",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-21T15:38:54Z",
+  "category": "incident",
+  "swiss": false,
+  "ai_seat": "",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "unsure",
+  "ai_place": "",
+  "ai_target": "Ikea",
+  "ai_same": "",
+  "first_seen": "2026-12-23T21:17:54Z",
+  "places": [],
+  "ai2": "2026-12-22",
+  "cluster": "b820f0a7fc2e86c1"
+ },
+ {
   "id": "bcea5868507d8657",
   "title": "Ikea a été victime d'une cyberattaque",
   "link": "https://www.watson.ch/fr/international/technologie/957038937-ikea-a-ete-victime-d-une-cyberattaque",
@@ -1754,6 +2181,26 @@
   "town": "Zurich"
  },
  {
+  "id": "936b859e0828bf00",
+  "title": "Zumikon ZH: Datenschutz – Gemeinde füllt 100 Seiten Formulare aus",
+  "link": "https://www.nau.ch/ort/kusnacht-zh/zumikon-zh-datenschutz-gemeinde-fullt-100-seiten-formulare-aus-67218166",
+  "source": "nau",
+  "source_name": "nau.ch",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-21T14:35:01Z",
+  "category": "other",
+  "swiss": true,
+  "ai_category": "other",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-23T21:17:54Z",
+  "places": [],
+  "cluster": "936b859e0828bf00"
+ },
+ {
   "id": "aa39f639f4719e3c",
   "title": "«Erschreckend und ekelhaft»: Moderatorin Mareile Höppner wehrt sich gegen Deepfakes",
   "link": "https://www.watson.ch/international/social-media/103114371-moderatorin-mareile-hoeppner-wehrt-sich-gegen-deepfake-videos",
@@ -1771,7 +2218,7 @@
   "ai_place": "",
   "first_seen": "2026-12-22T06:33:29Z",
   "places": [],
-  "cluster": "aa39f639f4719e3c"
+  "cluster": "934f25e2fd38a896"
  },
  {
   "id": "c0320ce171c76785",
@@ -1796,6 +2243,31 @@
   "first_seen": "2026-12-21T14:47:50Z",
   "places": [],
   "cluster": "c0320ce171c76785"
+ },
+ {
+  "id": "463e65f47aec7eac",
+  "title": "Hacker-Angriff: Geschenkkarten gehen wohl erst 2027 wieder",
+  "link": "https://www.nau.ch/news/schweiz/hacker-angriff-geschenkkarten-gehen-wohl-erst-2027-wieder-67218139",
+  "source": "nau",
+  "source_name": "nau.ch",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-21T13:55:31Z",
+  "category": "incident",
+  "swiss": false,
+  "ai_seat": "",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "unsure",
+  "ai_place": "",
+  "ai_target": "Intersolve",
+  "ai_same": "",
+  "first_seen": "2026-12-23T21:17:54Z",
+  "places": [],
+  "ai2": "2026-12-22",
+  "cluster": "463e65f47aec7eac"
  },
  {
   "id": "758644f23c9322e7",
@@ -1825,6 +2297,48 @@
   "place_seat": true,
   "org": "Galaxus",
   "town": "Zurich"
+ },
+ {
+  "id": "6e78b10e5f33e8fc",
+  "title": "Luzern: Mutmasslicher Telefonbetrüger bei Geldübergabe gefasst",
+  "link": "https://www.nau.ch/ort/luzern/luzern-mutmasslicher-telefonbetruger-bei-geldubergabe-gefasst-67218102",
+  "source": "nau",
+  "source_name": "nau.ch",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-21T12:43:38Z",
+  "category": "law",
+  "swiss": true,
+  "ai_category": "law",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "Luzern",
+  "first_seen": "2026-12-23T21:17:54Z",
+  "places": [
+   "Lucerne"
+  ],
+  "cluster": "6e78b10e5f33e8fc"
+ },
+ {
+  "id": "118f5033dafdd7d4",
+  "title": "Cyberangriffe: EZB-Aufseherin rät zu Bargeld für Notfall",
+  "link": "https://www.nau.ch/news/wirtschaft/cyberangriffe-ezb-aufseherin-rat-zu-bargeld-fur-notfall-67218112",
+  "source": "nau",
+  "source_name": "nau.ch",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-21T12:41:10Z",
+  "category": "other",
+  "swiss": false,
+  "ai_category": "other",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "no",
+  "ai_place": "",
+  "first_seen": "2026-12-23T21:17:54Z",
+  "places": [],
+  "cluster": "118f5033dafdd7d4"
  },
  {
   "id": "00974dcc418df7a5",
@@ -1927,6 +2441,26 @@
   "cluster": "8de68ba7b245f461"
  },
  {
+  "id": "28cc1a056c00cfb7",
+  "title": "Wegen Hackern: Marc Amacher zeigt Digitalisierung den Finger",
+  "link": "https://www.nau.ch/people/aus-der-schweiz/wegen-hackern-marc-amacher-zeigt-digitalisierung-den-finger-67217969",
+  "source": "nau",
+  "source_name": "nau.ch",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-21T10:59:49Z",
+  "category": "other",
+  "swiss": true,
+  "ai_category": "other",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-23T21:17:54Z",
+  "places": [],
+  "cluster": "28cc1a056c00cfb7"
+ },
+ {
   "id": "52818bfccfa3e112",
   "title": "Les HUG perturbés par une panne informatique, la cyberattaque écartée",
   "link": "https://www.blick.ch/fr/suisse/romande/hug-une-panne-informatique-perturbe-les-blocs-operatoires/yxcz558",
@@ -1974,6 +2508,39 @@
   "place_seat": true,
   "org": "Rolex",
   "town": "Geneva"
+ },
+ {
+  "id": "b5d55a7299a9129c",
+  "title": "Galaxus: Hacker erbeuten bei Versicherer weniger Daten als erwartet",
+  "link": "https://www.nau.ch/news/wirtschaft/galaxus-hacker-erbeuten-weniger-daten-als-ursprunglich-angenommen-67218038",
+  "source": "nau",
+  "source_name": "nau.ch",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-21T10:17:26Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Zürich",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Galaxus",
+  "ai_same": "2709bbc9814dc983",
+  "first_seen": "2026-12-23T21:17:54Z",
+  "cluster": "2709bbc9814dc983",
+  "places": [
+   "Zurich"
+  ],
+  "ai2": "2026-12-22",
+  "read": {
+   "ai_seat": ""
+  },
+  "place_seat": true,
+  "org": "Galaxus",
+  "town": "Zurich"
  },
  {
   "id": "5d04d48a14781286",
@@ -2423,6 +2990,35 @@
   "town": "Sion"
  },
  {
+  "id": "9dd0f00843757613",
+  "title": "Cyberattacke im Wallis: Fast 20'000 E-Mail-Adressen gestohlen",
+  "link": "https://www.nau.ch/news/schweiz/cyberattacke-im-wallis-fast-20000-e-mail-adressen-gestohlen-67217785",
+  "source": "nau",
+  "source_name": "nau.ch",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-20T09:49:52Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "Wallis",
+  "ai_target": "ZMLP",
+  "ai_same": "abee10c6c94d2bd8",
+  "first_seen": "2026-12-23T21:17:54Z",
+  "cluster": "abee10c6c94d2bd8",
+  "places": [
+   "Sion"
+  ],
+  "ai2": "2026-12-22",
+  "org": "FMEP",
+  "town": "Sion"
+ },
+ {
   "id": "b4ec1d3c254f7772",
   "title": "Les données de fonctionnaires valaisans dérobées dans une cyberattaque",
   "link": "https://www.blick.ch/fr/suisse/romande/valais-les-donnees-de-fonctionnaires-derobees-dans-une-cyberattaque/he87kx6",
@@ -2556,7 +3152,27 @@
   "ai_place": "",
   "first_seen": "2026-12-20T03:47:51Z",
   "places": [],
-  "cluster": "8e2098e1ecab1d39"
+  "cluster": "118f5033dafdd7d4"
+ },
+ {
+  "id": "934f25e2fd38a896",
+  "title": "Mareile Höppner macht Anzeige wegen Deepfake-Porno",
+  "link": "https://www.nau.ch/people/welt/mareile-hoppner-macht-anzeige-wegen-deepfake-porno-67217739",
+  "source": "nau",
+  "source_name": "nau.ch",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-20T02:59:11Z",
+  "category": "other",
+  "swiss": false,
+  "ai_category": "other",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "no",
+  "ai_place": "",
+  "first_seen": "2026-12-23T21:17:54Z",
+  "places": [],
+  "cluster": "934f25e2fd38a896"
  },
  {
   "id": "9331523dc1f8ac07",
@@ -2830,7 +3446,6 @@
   "places": [
    "Basel"
   ],
-  "place_seat": true,
   "org": "Universität Basel",
   "town": "Basel"
  },
@@ -3825,7 +4440,7 @@
   "ai_place": "",
   "first_seen": "2026-12-18T05:48:03Z",
   "places": [],
-  "cluster": "8e2098e1ecab1d39"
+  "cluster": "118f5033dafdd7d4"
  },
  {
   "id": "d645492270fd17ee",
@@ -3994,6 +4609,10 @@
    "Biel"
   ],
   "recap": true,
+  "zefix": [
+   "Biel/Bienne",
+   "Lengnau (BE)"
+  ],
   "place_seat": true,
   "org": "Omega",
   "town": "Biel"
@@ -4489,6 +5108,7 @@
   "ai_seat": "Zürich",
   "ai_seat_q": 1,
   "corrected": true,
+  "zefix": [],
   "org": "Dolder Grand",
   "town": "Zurich"
  },
@@ -4663,7 +5283,7 @@
   "first_seen": "2026-12-16T15:47:49Z",
   "places": [],
   "corrected": true,
-  "cluster": "8e2098e1ecab1d39"
+  "cluster": "118f5033dafdd7d4"
  },
  {
   "id": "e4f3cae6e599bde7",
@@ -5498,6 +6118,7 @@
   "ai_group": "",
   "ai_target": "Abacus-Systeme",
   "ai_seat": "Wittenbach",
+  "zefix": [],
   "place_seat": true,
   "org": "Abacus",
   "town": "Wittenbach"

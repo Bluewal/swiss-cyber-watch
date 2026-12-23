@@ -5,16 +5,25 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-23T17:37:43Z</updated>
+  <updated>2026-12-23T20:49:53Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:984f6f59eb242a7a</id>
     <title>Une filiale de la Coop visée par une cyberattaque</title>
     <link rel="alternate" href="https://www.watson.ch/fr/suisse/technologie/776587488-interdiscount-a-ete-vise-par-une-cyberattaque"/>
     <published>2026-12-23T17:35:21Z</published>
-    <updated>2026-12-23T17:37:43Z</updated>
+    <updated>2026-12-23T20:49:53Z</updated>
     <category term="incident"/>
-    <summary>Incident · tio.ch, watson Romandie · 2 articles</summary>
+    <summary>Incident · watson, tio.ch, watson Romandie · 3 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:dd4825a54e270e80</id>
+    <title>Datendiebstahl bei der Sanatorium Kilchberg AG</title>
+    <link rel="alternate" href="https://www.nau.ch/news/schweiz/datendiebstahl-bei-der-sanatorium-kilchberg-ag-67218953"/>
+    <published>2026-12-23T18:31:16Z</published>
+    <updated>2026-12-23T18:31:16Z</updated>
+    <category term="incident"/>
+    <summary>Incident · nau.ch</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:e168fd5f0693fd9e</id>
@@ -24,6 +33,24 @@
     <updated>2026-12-23T17:28:11Z</updated>
     <category term="policy"/>
     <summary>Policy · Le Temps, watson Romandie, Blick Romandie, LFM · 4 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:982675a174028fd7</id>
+    <title>«Missbräuchlich»: SP-Mailadresse verschickt dubiose Krypto-Mails</title>
+    <link rel="alternate" href="https://www.nau.ch/politik/bundeshaus/missbrauchlich-sp-mailadresse-verschickt-dubiose-krypto-mails-67218307"/>
+    <published>2026-12-22T13:50:14Z</published>
+    <updated>2026-12-23T17:16:02Z</updated>
+    <category term="incident"/>
+    <summary>Incident · nau.ch, watson · 2 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:238b98711d61f6ea</id>
+    <title>Adecco aurait été victime d'une cyberattaque</title>
+    <link rel="alternate" href="https://www.watson.ch/fr/suisse/technologie/104370457-adecco-aurait-ete-victime-d-une-cyberattaque"/>
+    <published>2026-12-23T15:30:02Z</published>
+    <updated>2026-12-23T16:51:10Z</updated>
+    <category term="incident"/>
+    <summary>Incident · nau.ch, watson Romandie · 2 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:634bae013d6902b9</id>
@@ -44,31 +71,22 @@
     <summary>Incident · tio.ch, Blick Romandie · 2 articles</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:238b98711d61f6ea</id>
-    <title>Adecco aurait été victime d'une cyberattaque</title>
-    <link rel="alternate" href="https://www.watson.ch/fr/suisse/technologie/104370457-adecco-aurait-ete-victime-d-une-cyberattaque"/>
-    <published>2026-12-23T15:30:02Z</published>
-    <updated>2026-12-23T15:30:02Z</updated>
-    <category term="incident"/>
-    <summary>Incident · watson Romandie</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:acdf5a528b59d8c2</id>
+    <id>tag:watch.lucienpannatier.ch,2026:d0fe0e639e8367ef</id>
     <title>Les remontées mécaniques de Zermatt à leur tour victimes d’une cyberattaque</title>
     <link rel="alternate" href="https://www.lenouvelliste.ch/valais/haut-valais/zermatt/les-remontees-mecaniques-de-zermatt-a-leur-tour-victimes-dune-cyberattaque-1526677"/>
-    <published>2026-12-23T13:19:00Z</published>
+    <published>2026-12-23T10:59:09Z</published>
     <updated>2026-12-23T14:15:21Z</updated>
     <category term="incident"/>
-    <summary>Incident · SRF News, Le Nouvelliste · 2 articles</summary>
+    <summary>Incident · SRF News, Le Nouvelliste, nau.ch · 3 articles</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:8220f5e088597201</id>
+    <id>tag:watch.lucienpannatier.ch,2026:74cb4222b6b0bb8f</id>
     <title>L'opticien Visilab à son tour victime d'une cyberattaque</title>
     <link rel="alternate" href="https://www.blick.ch/fr/suisse/romande/visilab-des-donnees-clients-exposees-apres-un-piratage/mc6bqk0"/>
-    <published>2026-12-23T11:45:09Z</published>
+    <published>2026-12-23T11:33:15Z</published>
     <updated>2026-12-23T14:10:04Z</updated>
     <category term="incident"/>
-    <summary>Incident · Blick Romandie, Le Temps, tio.ch, 20 minutes, watson Romandie, LFM, watson · 7 articles</summary>
+    <summary>Incident · Blick Romandie, Le Temps, tio.ch, 20 minutes, watson Romandie, LFM, watson, nau.ch · 8 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:b90d4cbf2a31d4ad</id>
@@ -78,6 +96,15 @@
     <updated>2026-12-23T12:58:36Z</updated>
     <category term="advisory"/>
     <summary>Advisory · watson Romandie</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:1e657bd7a23353be</id>
+    <title>L'université de Bâle victime d'une cyberattaque</title>
+    <link rel="alternate" href="https://www.blick.ch/fr/suisse/universite-de-bale-54000-enregistrements-derobes/1jcmdlk"/>
+    <published>2026-12-18T18:47:52Z</published>
+    <updated>2026-12-23T09:34:59Z</updated>
+    <category term="incident"/>
+    <summary>Incident · nau.ch, Blick Romandie · 2 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:a555e07238049873</id>
@@ -98,22 +125,31 @@
     <summary>Law enforcement · Swiss Federal Administration</summary>
   </entry>
   <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:e4f3cae6e599bde7</id>
+    <title>Axpo victime d'une cyberattaque, ses infrastructures énergétiques fonctionnent normalement</title>
+    <link rel="alternate" href="https://www.rts.ch/info/economie/2026/article/axpo-victime-d-une-cyberattaque-29450533.html?rts_source=rss_t"/>
+    <published>2026-12-16T15:30:03Z</published>
+    <updated>2026-12-22T20:35:50Z</updated>
+    <category term="incident"/>
+    <summary>Incident · nau.ch, Swiss IT Magazine, Swisscybersecurity.net, Netzwoche, Inside IT, RTS, SRF News, Le Nouvelliste, LFM, 20 Minuten · 10 articles</summary>
+  </entry>
+  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:1c9a7a418eeda7d9</id>
     <title>Plus 720'000 clients d'Ikea en Suisse victimes d'un vol de données majeur!</title>
     <link rel="alternate" href="https://www.blick.ch/fr/suisse/ikea-une-cyberattaque-touche-723000-clients-en-suisse/ht30p1s"/>
     <published>2026-12-22T14:19:07Z</published>
     <updated>2026-12-22T18:54:59Z</updated>
     <category term="incident"/>
-    <summary>Incident · Le Nouvelliste, RTS, Swissinfo, LFM, watson, Blick Romandie, tio.ch, SRF News, Blick · 9 articles</summary>
+    <summary>Incident · Le Nouvelliste, RTS, Swissinfo, LFM, watson, nau.ch, Blick Romandie, tio.ch, SRF News, Blick · 10 articles</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:265dfbdc29bdb643</id>
+    <id>tag:watch.lucienpannatier.ch,2026:4d2493aa27829f71</id>
     <title>La Vaudoise à son tour affectée par un vol de données</title>
     <link rel="alternate" href="https://www.20min.ch/fr/story/assurances-la-vaudoise-a-son-tour-affectee-par-un-vol-de-donnees-103690225"/>
-    <published>2026-12-22T14:26:36Z</published>
+    <published>2026-12-22T14:22:48Z</published>
     <updated>2026-12-22T17:21:49Z</updated>
     <category term="incident"/>
-    <summary>Incident · 20 minutes, Blick Romandie, watson, watson Romandie · 5 articles</summary>
+    <summary>Incident · 20 minutes, Blick Romandie, watson, watson Romandie, nau.ch · 6 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:abee10c6c94d2bd8</id>
@@ -122,7 +158,7 @@
     <published>2026-12-20T08:41:50Z</published>
     <updated>2026-12-22T17:00:00Z</updated>
     <category term="incident"/>
-    <summary>Incident · Le Nouvelliste, 20 Minuten, 20 minutes, The Local Switzerland, Swissinfo, SRF News, Blick Romandie, tio.ch, LFM · 10 articles</summary>
+    <summary>Incident · Le Nouvelliste, 20 Minuten, 20 minutes, The Local Switzerland, Swissinfo, SRF News, nau.ch, Blick Romandie, tio.ch, LFM · 11 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:1a8830a57f72e557</id>
@@ -152,13 +188,22 @@
     <summary>Context · Le Nouvelliste</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:10c8e6d1859aa537</id>
-    <title>Betrüger verschicken Krypto-Mails über Newsletter-Dienst der SP</title>
-    <link rel="alternate" href="https://www.watson.ch/schweiz/digital/551654114-betrueger-verschicken-krypto-mails-ueber-newsletter-dienst-der-sp"/>
-    <published>2026-12-18T14:20:26Z</published>
-    <updated>2026-12-22T13:50:14Z</updated>
-    <category term="advisory"/>
-    <summary>Advisory · watson, Blick · 2 articles</summary>
+    <id>tag:watch.lucienpannatier.ch,2026:6e78b10e5f33e8fc</id>
+    <title>Altdorf UR: Polizei nimmt mutmasslichen Telefonbetrüger fest</title>
+    <link rel="alternate" href="https://www.nau.ch/ort/altdorf-ur/altdorf-ur-mutmasslicher-geldabholer-nach-telefonbetrug-festgenommen-67218409"/>
+    <published>2026-12-21T12:43:38Z</published>
+    <updated>2026-12-22T10:33:02Z</updated>
+    <category term="law"/>
+    <summary>Law enforcement · nau.ch · 2 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:bb47767d332eea30</id>
+    <title>Eiken AG: Falscher Polizist nach Betrug an Seniorin (84) gefasst</title>
+    <link rel="alternate" href="https://www.nau.ch/ort/frick/eiken-ag-falscher-polizist-nach-betrug-an-seniorin-84-gefasst-67218350"/>
+    <published>2026-12-22T08:30:18Z</published>
+    <updated>2026-12-22T08:30:18Z</updated>
+    <category term="law"/>
+    <summary>Law enforcement · nau.ch</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:087cb2720537d3c7</id>
@@ -176,7 +221,16 @@
     <published>2026-12-17T18:59:43Z</published>
     <updated>2026-12-21T14:57:02Z</updated>
     <category term="incident"/>
-    <summary>Incident · SRF News, watson, watson Romandie, LFM, RTS, Le Nouvelliste, Blick Romandie, Swisscybersecurity.net, Inside IT, Netzwoche, Swiss IT Magazine, 20 minutes, Blick · 18 articles</summary>
+    <summary>Incident · SRF News, watson, watson Romandie, LFM, nau.ch, RTS, Le Nouvelliste, Blick Romandie, Swisscybersecurity.net, Inside IT, Netzwoche, Swiss IT Magazine, 20 minutes, Blick · 19 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:936b859e0828bf00</id>
+    <title>Zumikon ZH: Datenschutz – Gemeinde füllt 100 Seiten Formulare aus</title>
+    <link rel="alternate" href="https://www.nau.ch/ort/kusnacht-zh/zumikon-zh-datenschutz-gemeinde-fullt-100-seiten-formulare-aus-67218166"/>
+    <published>2026-12-21T14:35:01Z</published>
+    <updated>2026-12-21T14:35:01Z</updated>
+    <category term="other"/>
+    <summary>Context · nau.ch</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:00974dcc418df7a5</id>
@@ -195,6 +249,15 @@
     <updated>2026-12-21T11:10:40Z</updated>
     <category term="law"/>
     <summary>Law enforcement · tio.ch, Swissinfo, 20 Minuten, Blick Romandie, Swiss Federal Administration · 6 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:28cc1a056c00cfb7</id>
+    <title>Wegen Hackern: Marc Amacher zeigt Digitalisierung den Finger</title>
+    <link rel="alternate" href="https://www.nau.ch/people/aus-der-schweiz/wegen-hackern-marc-amacher-zeigt-digitalisierung-den-finger-67217969"/>
+    <published>2026-12-21T10:59:49Z</published>
+    <updated>2026-12-21T10:59:49Z</updated>
+    <category term="other"/>
+    <summary>Context · nau.ch</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:52818bfccfa3e112</id>
@@ -242,7 +305,7 @@
     <summary>Advisory · tio.ch</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:8e2098e1ecab1d39</id>
+    <id>tag:watch.lucienpannatier.ch,2026:118f5033dafdd7d4</id>
     <title>Cyberattacken im Stundentakt – «Staat muss aktiver werden»</title>
     <link rel="alternate" href="https://www.20min.ch/story/cybersicherheit-staat-muss-aktiver-werden-politik-fordert-reaktion-auf-hacks-103688277"/>
     <published>2026-12-16T15:30:13Z</published>
@@ -267,15 +330,6 @@
     <updated>2026-12-18T19:20:24Z</updated>
     <category term="incident"/>
     <summary>Incident · 20 Minuten, Blick, Inside IT, tio.ch, LFM, Blick Romandie · 8 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:1e657bd7a23353be</id>
-    <title>L'université de Bâle victime d'une cyberattaque</title>
-    <link rel="alternate" href="https://www.blick.ch/fr/suisse/universite-de-bale-54000-enregistrements-derobes/1jcmdlk"/>
-    <published>2026-12-18T18:47:52Z</published>
-    <updated>2026-12-18T18:47:52Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Blick Romandie</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:8c2854c847806bd8</id>
@@ -321,6 +375,15 @@
     <updated>2026-12-18T14:57:19Z</updated>
     <category term="advisory"/>
     <summary>Advisory · SRF News</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:10c8e6d1859aa537</id>
+    <title>Dieses Mal greifen Betrüger zu einem besonders gemeinen Trick</title>
+    <link rel="alternate" href="https://www.blick.ch/schweiz/betrugsmasche-domain-squatting-polizei-warnt/ekz9z6k"/>
+    <published>2026-12-18T14:20:26Z</published>
+    <updated>2026-12-18T14:20:26Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · Blick</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:df7787f8bc534db1</id>
@@ -393,68 +456,5 @@
     <updated>2026-12-18T08:50:01Z</updated>
     <category term="incident"/>
     <summary>Incident · Swissinfo</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:655c2cc7e247e7af</id>
-    <title>Des centaines de serveurs du groupe de cybercriminels Akira ont été saisis lors d'une opération internationale suite à un mandat suisse</title>
-    <link rel="alternate" href="https://www.letemps.ch/cyber/des-centaines-de-serveurs-du-groupe-de-cybercriminels-akira-ont-ete-saisis-lors-d-une-operation-internationale-suite-a-un-mandat-suisse"/>
-    <published>2026-12-11T21:23:14Z</published>
-    <updated>2026-12-18T05:05:57Z</updated>
-    <category term="law"/>
-    <summary>Law enforcement · SRF News, 20 Minuten, Swisscybersecurity.net, Netzwoche, NZZ, Inside IT, Le Temps, Swiss Federal Administration · 19 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:a44c69087a0a7500</id>
-    <title>Cyber-Alarm in der Schweiz – niemand ist mehr sicher!</title>
-    <link rel="alternate" href="https://www.blick.ch/digital/cyber-alarm-in-der-schweiz-diese-branchen-sind-betroffen/v35yrsz"/>
-    <published>2026-12-17T23:28:04Z</published>
-    <updated>2026-12-17T23:28:04Z</updated>
-    <category term="other"/>
-    <summary>Context · Blick</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:d645492270fd17ee</id>
-    <title>La police genevoise sensibilise les seniors contre les cyberescroqueries</title>
-    <link rel="alternate" href="https://www.rts.ch/info/regions/geneve/2026/article/la-police-genevoise-sensibilise-les-seniors-contre-les-cyberescroqueries-29451771.html?rts_source=rss_t"/>
-    <published>2026-12-17T20:42:42Z</published>
-    <updated>2026-12-17T20:42:42Z</updated>
-    <category term="advisory"/>
-    <summary>Advisory · RTS</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:9ca045d87aac6aba</id>
-    <title>Le Zoo de Zurich victime à son tour d'une cyberattaque</title>
-    <link rel="alternate" href="https://www.20min.ch/fr/story/zurich-le-zoo-de-zurich-victime-a-son-tour-d-une-cyberattaque-103687406"/>
-    <published>2026-12-17T18:49:12Z</published>
-    <updated>2026-12-17T18:49:12Z</updated>
-    <category term="incident"/>
-    <summary>Incident · 20 minutes</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:66a5b122051f97ec</id>
-    <title>En bref: Omega, Axpo, Swica… nouvelle série noire sur le front cyber suisse</title>
-    <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-17/en-bref-omega-axpo-swica-nouvelle-serie-noire-sur-le-front-cyber-suisse"/>
-    <published>2026-12-17T15:59:36Z</published>
-    <updated>2026-12-17T15:59:36Z</updated>
-    <category term="incident"/>
-    <summary>Incident · ICTjournal</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:343aa01d8713e49d</id>
-    <title>Record de cyberattaques signalées en Suisse, les agents IA aggravent la menace</title>
-    <link rel="alternate" href="https://www.ictjournal.ch/news/2026-12-17/record-de-cyberattaques-signalees-en-suisse-les-agents-ia-aggravent-la-menace"/>
-    <published>2026-12-17T13:57:07Z</published>
-    <updated>2026-12-17T13:57:07Z</updated>
-    <category term="other"/>
-    <summary>Context · ICTjournal</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:e4f3cae6e599bde7</id>
-    <title>Axpo victime d'une cyberattaque, ses infrastructures énergétiques fonctionnent normalement</title>
-    <link rel="alternate" href="https://www.rts.ch/info/economie/2026/article/axpo-victime-d-une-cyberattaque-29450533.html?rts_source=rss_t"/>
-    <published>2026-12-16T15:30:03Z</published>
-    <updated>2026-12-17T12:29:23Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Swiss IT Magazine, Swisscybersecurity.net, Netzwoche, Inside IT, RTS, SRF News, Le Nouvelliste, LFM, 20 Minuten · 9 articles</summary>
   </entry>
 </feed>
