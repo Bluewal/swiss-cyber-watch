@@ -135,6 +135,17 @@ class OneAnswer(unittest.TestCase):
         entry = rg.update_register([], items, registry, places, communes)[0]
         self.assertEqual((entry["org"], entry["place"], entry["head_office"]), ("Interdiscount", "Jegenstorf", True))
 
+    def test_the_head_office_before_a_town_an_article_names(self):
+        """NonStop Gym, 23.12.2026: "Lugano" was the dateline of the one article that named a town."""
+        communes = {"communes": [["Lugano", "TI", 8.95, 46.0], ["Sion", "VS", 7.36, 46.23]], "cantons": [["VS", "Sion", 7.36, 46.23, ["Valais"]]]}
+        for more, want in (({"ai_seat": "Sion"}, ("Sion", True)), ({}, ("Lugano", False)),
+                           ({"ai_seat": "Lugano"}, ("Lugano", False)),  # an article names it: not only the head office
+                           ({"ai_seat": "Valais"}, ("Lugano", False)),
+                           ({"ai_seat": "Sion", "read": {"ai_place": ""}}, ("Lugano", False))):  # a place given by hand wins
+            story = [item("a", "Muster", "2026-12-23", "a", ai_place="Lugano", **more)]
+            found = rg.describe(story, rg.Gazetteer(communes, {}), events.Registry())
+            self.assertEqual((found["place"], found["head_office"]), want, more)
+
 
 if __name__ == "__main__":
     unittest.main()
