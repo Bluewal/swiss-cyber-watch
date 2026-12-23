@@ -621,8 +621,7 @@ li.glow .new-pill { animation: pop .45s cubic-bezier(.2, .8, .2, 1) .3s both; }
 .calm .bars.claims li { animation: none; }
 @media (prefers-reduced-motion: reduce) { .bars.claims li, li.glow .new-pill { animation: none; } .bars.claims a { transition: none; } }
 /* "+N new" on the ransomware tile: claims of the last 24 hours (js/panels.js, newClaims). */
-.new-pill.rw-new { margin-left: 10px; vertical-align: middle; font-size: 11px; color: var(--warn); border-color: color-mix(in srgb, var(--warn) 55%, transparent);
-  background: color-mix(in srgb, var(--warn) 12%, transparent); }
+.new-pill.rw-new { margin-left: 10px; vertical-align: middle; font-size: 11px; color: var(--bg); border-color: var(--warn); background: var(--warn); }
 /* A claim of the last 24 hours: the map's ping, in the claims' colour, before its age. */
 .ping-inline.warn { background: var(--warn); }
 .ping-inline.warn::after { border-color: var(--warn); }
