@@ -1348,6 +1348,9 @@ class FollowUpTests(unittest.TestCase):
         self.assertTrue(collect.same_org(collect.org_key("Abacus"), collect.org_key("Abacus-Systeme")))
         self.assertTrue(collect.same_org(collect.org_key("Swica"), collect.org_key("SWICA AG")))
         self.assertFalse(collect.same_org(collect.org_key("Swiss Re"), collect.org_key("Swiss Life")))
+        for name in ("NonStop Gym", "Non Stop Gym SA", "Nonstop-Gym"):
+            self.assertTrue(collect.same_org(collect.org_key("NonStopGym"), collect.org_key(name)), name)
+        self.assertFalse(collect.same_org(collect.org_key("NonStopGym"), collect.org_key("Basefit Gym")))
         self.assertFalse(collect.same_org(collect.org_key(""), collect.org_key("Abacus")))
         self.assertEqual(collect.org_key("Stadt Zürich"), frozenset({"zurich"}))
 
