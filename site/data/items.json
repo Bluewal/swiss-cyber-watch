@@ -103,6 +103,9 @@
    "St. Gallen"
   ],
   "ai2": "2026-12-22",
+  "read": {
+   "ai_target": "Fischerei- und Jagdverwaltung"
+  },
   "same_as": "https://www.inside-it.ch/kantone-nehmen-nach-cyberangriff-fischerei-und-jagdverwaltung-vom-netz-20261215",
   "corrected": true,
   "org": "Fischerei- und Jagdverwaltung",
@@ -141,7 +144,7 @@
   "published": "2026-12-23T15:32:07Z",
   "category": "incident",
   "swiss": true,
-  "ai_seat": "Genève",
+  "ai_seat": "",
   "ai_seat_q": 1,
   "ai_category": "incident",
   "ai_model": "deepseek-v4.1-flash-1214",
@@ -156,6 +159,10 @@
    "Geneva"
   ],
   "ai2": "2026-12-22",
+  "read": {
+   "ai_place": "",
+   "ai_seat": "Genève"
+  },
   "corrected": true,
   "place_seat": true,
   "org": "NonStop Gym",
@@ -752,7 +759,6 @@
   "places": [
    "Lausanne"
   ],
-  "corrected": true,
   "recap": true,
   "place_seat": true,
   "org": "Vaudoise",
@@ -1082,6 +1088,9 @@
    "Lausanne"
   ],
   "recap": true,
+  "read": {
+   "ai_target": "Vaudoise"
+  },
   "same_as": "",
   "corrected": true,
   "place_seat": true,
@@ -1144,6 +1153,10 @@
    "Baden"
   ],
   "ai2": "2026-12-22",
+  "read": {
+   "ai_place": "",
+   "ai_seat": ""
+  },
   "corrected": true,
   "place_seat": true,
   "org": "Ikea",
@@ -1655,6 +1668,9 @@
   "places": [
    "Zurich"
   ],
+  "read": {
+   "ai_target": "Galaxus"
+  },
   "corrected": true,
   "place_seat": true,
   "org": "Galaxus",
@@ -2292,9 +2308,9 @@
   "places": [
    "Sion"
   ],
+  "ai2": "2026-12-20",
   "same_as": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/",
   "corrected": true,
-  "ai2": "2026-12-20",
   "org": "FMEP",
   "town": "Sion"
  },
@@ -2323,9 +2339,9 @@
   "places": [
    "Sion"
   ],
+  "ai2": "2026-12-20",
   "same_as": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/",
   "corrected": true,
-  "ai2": "2026-12-20",
   "org": "FMEP",
   "town": "Sion"
  },
@@ -2383,9 +2399,9 @@
   "places": [
    "Sion"
   ],
+  "ai2": "2026-12-20",
   "same_as": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/",
   "corrected": true,
-  "ai2": "2026-12-20",
   "org": "FMEP",
   "town": "Sion"
  },
@@ -2414,6 +2430,9 @@
   "places": [
    "Sion"
   ],
+  "read": {
+   "ai_target": "FMEP"
+  },
   "corrected": true,
   "org": "FMEP",
   "town": "Sion"
@@ -2508,9 +2527,14 @@
    "Saanen"
   ],
   "ai_target": "Feratel",
-  "corrected": true,
   "ai2": "2026-12-20",
   "ai_seat": "",
+  "read": {
+   "ai_target": "Feratel",
+   "ai_place": "Saanen",
+   "ai_seat": ""
+  },
+  "corrected": true,
   "org": "Feratel",
   "town": "Saanen"
  },
@@ -3387,6 +3411,9 @@
   "places": [
    "Zurich"
   ],
+  "read": {
+   "ai_target": "Aleno"
+  },
   "same_as": "https://www.20min.ch/story/cyberangriff-achtung-betrugsfalle-gastro-reservationssystem-gehackt-103686923",
   "corrected": true,
   "org": "Aleno",
@@ -3510,6 +3537,9 @@
   "places": [
    "Zurich"
   ],
+  "read": {
+   "ai_target": "Digitec Galaxus"
+  },
   "same_as": "https://www.20min.ch/fr/story/une-semaine-avant-noel-digitec-galaxus-victime-d-une-vaste-cyberattaque-103687522",
   "corrected": true,
   "place_seat": true,
@@ -3751,9 +3781,9 @@
   "places": [
    "Zurich"
   ],
+  "ai2": "2026-12-20",
   "same_as": "https://www.20min.ch/story/cyberangriff-achtung-betrugsfalle-gastro-reservationssystem-gehackt-103686923",
   "corrected": true,
-  "ai2": "2026-12-20",
   "org": "Aleno",
   "town": "Zurich"
  },
@@ -4228,11 +4258,11 @@
   "places": [
    "Zurich"
   ],
-  "same_as": "https://www.20min.ch/story/cyberangriff-achtung-betrugsfalle-gastro-reservationssystem-gehackt-103686923",
-  "corrected": true,
   "ai2": "2026-12-20",
   "ai_target": "Aleno",
   "ai_same": "b48e3ba219ee9b73",
+  "same_as": "https://www.20min.ch/story/cyberangriff-achtung-betrugsfalle-gastro-reservationssystem-gehackt-103686923",
+  "corrected": true,
   "org": "Aleno",
   "town": "Zurich"
  },
@@ -4259,6 +4289,10 @@
   ],
   "ai_seat": "Zürich",
   "ai_seat_q": 1,
+  "read": {
+   "ai_seat": "Zürich",
+   "ai_place": ""
+  },
   "corrected": true,
   "org": "Aleno",
   "town": "Zurich"
@@ -4300,11 +4334,11 @@
   "places": [
    "Zurich"
   ],
-  "corrected": true,
-  "same_as": "https://www.20min.ch/story/scam-versuche-hacking-welle-trifft-tausende-hotels-das-musst-du-jetzt-wissen-103686546",
   "ai2": "2026-12-20",
   "ai_target": "Dolder Grand",
   "ai_same": "00e67c4e5efc4c12",
+  "same_as": "https://www.20min.ch/story/scam-versuche-hacking-welle-trifft-tausende-hotels-das-musst-du-jetzt-wissen-103686546",
+  "corrected": true,
   "org": "Dolder Grand",
   "town": "Zurich"
  },
@@ -4363,9 +4397,9 @@
   "places": [
    "Zurich"
   ],
-  "corrected": true,
   "ai_seat": "Zürich",
   "ai_seat_q": 1,
+  "corrected": true,
   "org": "Dolder Grand",
   "town": "Zurich"
  },
@@ -4561,9 +4595,12 @@
   ],
   "ai_target": "Axpo",
   "ai_group": "",
-  "corrected": true,
   "ai_seat": "Baden",
   "ai_seat_q": 1,
+  "read": {
+   "ai_target": "Axpo"
+  },
+  "corrected": true,
   "place_seat": true,
   "org": "Axpo",
   "town": "Baden"
@@ -4779,8 +4816,11 @@
   ],
   "ai_group": "",
   "ai_target": "Terre des hommes",
-  "corrected": true,
   "ai_seat": "Lausanne",
+  "read": {
+   "ai_target": "Terre des hommes"
+  },
+  "corrected": true,
   "place_seat": true,
   "org": "Terre des hommes",
   "town": "Lausanne"
@@ -4821,8 +4861,8 @@
   "ai_group": "6f4fce817f17fab4",
   "ai_target": "tl",
   "ai_swiss": "no",
-  "corrected": true,
   "ai_seat": "Lausanne",
+  "corrected": true,
   "org": "Transports publics lausannois",
   "town": "Lausanne"
  },
@@ -4888,6 +4928,9 @@
   "ai_group": "",
   "ai_target": "Terre des hommes",
   "ai_seat": "Lausanne",
+  "read": {
+   "ai_target": "Terre des hommes"
+  },
   "corrected": true,
   "place_seat": true,
   "org": "Terre des hommes",
@@ -4925,12 +4968,12 @@
   "places": [
    "Vevey"
   ],
-  "corrected": true,
   "cluster": "eef7ac5e27b895bf",
-  "same_as": "https://www.letemps.ch/cyber/cybersecurite/cyberattaque-nestle-serait-victime-d-une-tentative-d-extorsion-de-80-millions-de-dollars",
   "ai2": "2026-12-20",
   "ai_target": "Nestlé",
   "ai_seat": "Vevey",
+  "same_as": "https://www.letemps.ch/cyber/cybersecurite/cyberattaque-nestle-serait-victime-d-une-tentative-d-extorsion-de-80-millions-de-dollars",
+  "corrected": true,
   "place_seat": true,
   "org": "Nestlé",
   "town": "Vevey"
@@ -5075,12 +5118,12 @@
   ],
   "ai_category": "incident",
   "ai_swiss": "unsure",
-  "same_as": "https://www.inside-it.ch/kantone-nehmen-nach-cyberangriff-fischerei-und-jagdverwaltung-vom-netz-20261215",
-  "corrected": true,
   "ai2": "2026-12-20",
   "ai_target": "Fischerei- und Jagdverwaltung",
   "ai_place": "St. Gallen",
   "ai_same": "b89b333e4f1f443e",
+  "same_as": "https://www.inside-it.ch/kantone-nehmen-nach-cyberangriff-fischerei-und-jagdverwaltung-vom-netz-20261215",
+  "corrected": true,
   "org": "Fischerei- und Jagdverwaltung",
   "town": "St. Gallen"
  },
