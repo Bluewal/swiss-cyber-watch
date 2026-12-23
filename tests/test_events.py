@@ -8,7 +8,10 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "collector"))
 import events as ev  # noqa: E402
 from common import fold  # noqa: E402
-from places import commune_index  # noqa: E402
+import collect  # noqa: E402
+from common import as_read  # noqa: E402
+from places import ai_places, commune_index, place_patterns  # noqa: E402
+from stories import check_stories  # noqa: E402
 
 
 def item(i, title, when, source="x", swiss=True):
@@ -90,11 +93,26 @@ class KnownSeats(unittest.TestCase):
         """Visilab, 23.12.2026: the model gave Dietikon on two of its five articles; it is based in Meyrin."""
         def item(**more):
             return {"category": "incident", "ai_target": "Visilab", "ai_place": "", "ai_seat": "Dietikon", **more}
-        items = [item(), item(ai_seat=""), item(ai_place="Sion"), item(corrected=True, ai_seat="Lugano"), item(ai_target="Rolex"),
+        items = [item(), item(ai_seat=""), item(ai_place="Sion"), item(read={"ai_seat": ""}, ai_seat="Lugano"), item(ai_target="Rolex"),
                  item(ai_target="Migros Vaud", ai_seat="Ecublens (VD)"), item(ai_target="Migros Vaud", ai_seat="")]
         ev.known_seats(items, {"Visilab": "Meyrin", "Migros": "Zürich"})
         self.assertEqual([i["ai_seat"] for i in items],
                          ["Meyrin", "Meyrin", "Dietikon", "Lugano", "Dietikon", "Ecublens (VD)", "Zürich"])
+
+    def test_what_is_taken_out_leaves_nothing(self):
+        """A correction or a seat removed from its list: the article is again as the model read it (23.12.2026: the value
+        set by hand stayed for good, and a head office given by hand did nothing when the model had read a place)."""
+        read = {"link": "https://e.ch/1", "category": "incident", "ai_target": "Muster", "ai_place": "Sion", "ai_seat": "Olten"}
+        for fix in ({"organisation": "Andere"}, {"seat": "Bern"}, {"place": "Bern"}, {"separate": True}, {"same_as": "https://e.ch/2"}):
+            item = dict(read)
+            for _ in range(2):  # two runs with it, then one without
+                as_read(item)
+                collect.apply_corrections([item], {"items": {read["link"]: fix}})
+                ev.known_seats([item], {"Muster": "Zug"})
+            if "seat" in fix:
+                self.assertEqual((item["ai_place"], item["ai_seat"]), ("", "Bern"))
+            as_read(item)
+            self.assertEqual(item, read, fix)
 
     def test_every_seat_is_a_known_municipality_and_no_place_word_is_an_organisation(self):
         """One list of head offices (entities.json); places.json holds places only. "Coop" in it had put Interdiscount in Basel."""
@@ -103,6 +121,42 @@ class KnownSeats(unittest.TestCase):
         self.assertEqual([n for n, seat in seats.items() if fold(seat) not in index], [])
         words = {fold(w.rstrip("*")) for p in load("site/data/places.json")["places"] for w in p["words"]}
         self.assertEqual([n for n in seats if fold(n) in words], [])
+
+
+class Municipalities(unittest.TestCase):
+    def test_a_name_that_only_holds_a_word_of_the_map(self):
+        load = lambda f: json.loads((ROOT / f).read_text(encoding="utf-8"))
+        cfg, communes = load("site/data/places.json"), load("collector/communes.json")
+        for name, never in (("Le Vaud", "Lausanne"), ("Port-Valais", "Sion"), ("Biel-Benken", "Biel"), ("Roche", "Basel")):
+            item = {"title": "", "places": [], "ai_place": name}
+            ai_places([item], cfg, place_patterns(cfg), communes)
+            self.assertTrue(item["places"] and never not in item["places"], (name, item["places"]))
+        self.assertEqual([r[0] for r in communes["communes"] if r[0].startswith("Comunanza")], [])  # shared land: it hid Lugano
+
+
+class Authorities(unittest.TestCase):
+    def test_a_town_hit_is_one_incident(self):
+        """Its name without "Ville de" was a place, too vague to tie two articles: one incident per outlet."""
+        def stories(*names):
+            items = [{"id": f"a{n}", "title": title, "link": f"https://e.ch/{n}", "source": f"s{n}", "kind": "press", "swiss": True,
+                      "published": f"2026-12-20T0{n}:00:00Z", "category": "incident", "ai_target": name, "places": []}
+                     for n, (name, title) in enumerate(names)]
+            registry = ev.group(items, frozenset({"lausanne", "zurich", "bern"}))
+            self.assertEqual(check_stories(items, frozenset({"lausanne", "zurich", "bern"}), registry), [])
+            return len({i["cluster"] for i in items})
+        self.assertEqual(stories(("Ville de Lausanne", "La Ville de Lausanne victime d'une cyberattaque"),
+                                 ("Ville de Lausanne", "Des pirates paralysent les services communaux"),
+                                 ("Stadt Lausanne", "Hackerangriff legt Stadtverwaltung lahm")), 1)
+        self.assertEqual(stories(("Kanton Bern", "Kanton Bern gehackt"), ("canton de Berne", "Vol de données à l'État")), 1)
+        self.assertEqual(stories(("Zurich", "Zurich victime d'un vol de données"), ("Stadt Zürich", "Stadt Zürich gehackt"),
+                                 ("Universität Zürich", "Datenleck an der Uni")), 3)
+
+    def test_joined_by_hand_to_an_expired_article(self):
+        items = [{"id": f"b{n}", "title": title, "link": f"https://e.ch/b{n}", "source": f"s{n}", "kind": "press", "swiss": True,
+                  "published": f"2026-12-2{n}T00:00:00Z", "category": "incident", "ai_target": name, "places": [],
+                  "same_as": "https://e.ch/gone"} for n, (name, title) in enumerate((("Alpha", "Alpha piratée"), ("Beta", "Beta gehackt")))]
+        ev.group(items)
+        self.assertEqual(len({i["cluster"] for i in items}), 1)
 
 
 class Grouping(unittest.TestCase):

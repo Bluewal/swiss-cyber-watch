@@ -144,6 +144,24 @@ def fetch(url: str, headers: dict | None = None) -> bytes:
     return data
 
 
+def by_hand(item: dict, field: str, value) -> None:
+    """A value set by hand over what was read (by the AI model): the answer read is kept aside, in "read"."""
+    item.setdefault("read", {}).setdefault(field, item.get(field))
+    item[field] = value
+
+
+def as_read(item: dict) -> None:
+    """The article without anything set by hand. Every run starts from here, then applies today's corrections and lists:
+    one that was taken out leaves nothing behind (until 23.12.2026 its value stayed)."""
+    for field, value in item.pop("read", {}).items():
+        if value is None:
+            item.pop(field, None)
+        else:
+            item[field] = value
+    for field in ("separate", "same_as", "corrected"):
+        item.pop(field, None)
+
+
 def write_json(path: Path, data, compact: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     if compact:
