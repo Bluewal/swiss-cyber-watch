@@ -102,8 +102,8 @@ def digest_data(items: list[dict], days: list[dt.date]) -> dict:
         if not recent:
             continue
         start = min(i["published"] for i in group)
-        org = next((i.get("ai_target") for i in [lead, *group] if i.get("ai_target")), "")
-        place = next((p for i in group for p in (i.get("places") or [])), "")
+        org = next((i.get("org") or i.get("ai_target") for i in [lead, *group] if i.get("org") or i.get("ai_target")), "")
+        place = next((i["town"] for i in group if i.get("town")), "") or next((p for i in group for p in (i.get("places") or [])), "")
         story = {"org": org, "place": place, "title": lead["title"], "link": lead["link"], "total": len(group),
                  "added": len(recent), "sources": list(dict.fromkeys(i["source_name"] for i in group)), "start": start}
         (fresh if day_of(start) in period else developing).append(story)

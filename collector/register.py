@@ -20,7 +20,7 @@ from pathlib import Path
 
 from common import SPACE_RE, fold, write_json
 from outputs import lead_item
-from places import CANTON_PREFIX, km, place_patterns, places_in
+from places import CANTON_PREFIX, ai_places, km, place_patterns, places_in
 
 ARTICLE_FIELDS = ("id", "published", "source", "source_name", "lang", "category", "title", "link")
 # More entries than this leaving in one run is a bug or a broken data file, not corrections: nothing is written.
@@ -125,6 +125,40 @@ def describe(story: list[dict], gazetteer: Gazetteer, registry, patterns=()) -> 
     # Whether a headline names it, as the press writes it: what any reader can check without opening the article.
     in_title = any(fold(n) in fold(i["title"]) for n in {org, *names} if n for i in story)
     return {"org": org, "place": place, "canton": canton, "head_office": bool(seat), "in_title": in_title}
+
+
+def settle_stories(items: list[dict], registry, places_cfg: dict, communes: dict) -> list[dict]:
+    """One organisation and one place for an incident, the register's (describe), written on all its articles for the
+    map, the list and the digests: "org", "town" (the municipality) and "places" (its point on the map). Each article
+    placed on its own put one attack in two towns (23.12.2026: Interdiscount in Basel, for "une filiale de la Coop", and
+    in Burgdorf). Returns the places that are not in places.json, to add to the map."""
+    gazetteer, patterns = Gazetteer(communes, places_cfg), place_patterns(places_cfg)
+    for item in items:
+        for key in ("org", "town"):
+            item.pop(key, None)
+    stories: dict[str, list[dict]] = {}
+    for item in sorted(items, key=lambda i: (i["published"], i["id"])):
+        if item["swiss"]:
+            stories.setdefault(item["cluster"], []).append(item)
+    extra: dict[str, dict] = {}
+    for story in stories.values():
+        if lead_item(story)["category"] != "incident":
+            continue
+        found = describe(story, gazetteer, registry, patterns)
+        point = {"title": "", "places": [], "ai_place": found["place"]}
+        extra.update((p["name"], p) for p in ai_places([point], places_cfg, patterns, communes))
+        # No municipality, only a canton: the point its articles name most.
+        point = point["places"][:1] or [p for p in [_most([n for i in story for n in i.get("places") or []])] if p]
+        for item in story:
+            item["places"] = list(point)
+            item.pop("place_seat", None)
+            if found["head_office"]:
+                item["place_seat"] = True
+            if found["org"]:
+                item["org"] = found["org"]
+            if found["place"]:
+                item["town"] = found["place"]
+    return list(extra.values())
 
 
 def _article(item: dict) -> dict:
