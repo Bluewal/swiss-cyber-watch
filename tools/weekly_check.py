@@ -157,11 +157,12 @@ def main() -> int:
     for start, orgs, places, count, first in sorted(inc_stories):
         details.append(f"| {start[:10]} | {', '.join(orgs) or '—'} | {', '.join(places) or '—'} | {count} | [{first['title']}]({first['link']}) |")
     # Possible duplicates the check cannot see: two stories whose organisations share a word.
+    ambiguous = collect.place_words(places_cfg)
     words = defaultdict(set)
     for start, orgs, _, _, first in inc_stories:
         for org in orgs:
-            for w in collect.org_key(org):
-                if len(w) >= 4:
+            for w in collect.org_key(org) - ambiguous:  # not a kind ("university") nor a place: two of a town are no clue
+                if len(w) >= 4 and not w.startswith("="):
                     words[w].add(first["cluster"])
     shared = {w: c for w, c in words.items() if len(c) > 1}
     problems += [f"two incident stories share the word '{w}' in their organisation: same organisation?"
