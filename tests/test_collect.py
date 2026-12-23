@@ -102,6 +102,23 @@ class TickerTests(unittest.TestCase):
         later = collect.merge(list(items.values()), [], now + dt.timedelta(days=1))
         self.assertEqual({i["id"]: i["published"] for i in later}["1"], collect.iso(now), "once, not at every run")
 
+    def test_an_article_rewritten_for_another_attack_is_dated_from_its_new_headline(self):
+        """20 Minutes, 22 and 23.12.2026: one article, its headline and address changed from Ikea to Visilab."""
+        def article(n, title, link, day, source="t"):
+            return {"id": str(n), "title": title, "link": link, "source": source, "source_name": "T", "kind": "press",
+                    "lang": "fr", "published": day, "category": "incident", "swiss": True}
+        opened, first = "2026-12-22T17:21:49Z", dt.datetime(2026, 12, 22, 17, 47, tzinfo=dt.timezone.utc)
+        now = first + dt.timedelta(hours=19)
+        stored = collect.merge([], [article(1, "Au tour d'Ikea", "https://e.ch/story/au-tour-d-ikea-103690284", opened),
+                                    article(2, "Läderach", "https://e.ch/laederach-20261222", opened)], first)
+        items = {i["id"]: i for i in collect.merge(stored, [
+            article(3, "Aussi chez Visilab", "https://e.ch/story/aussi-chez-visilab-103690284", opened),
+            article(4, "Bedag", "https://e.ch/bedag-20261222", opened),
+            article(5, "Swica", "https://f.ch/story/swica-103690284", opened, source="u"),
+            article(6, "Rolex", "https://e.ch/story/rolex-103690300", opened)], now)}
+        self.assertEqual(items["3"]["published"], collect.iso(now), "the same article, rewritten")
+        self.assertEqual({items[k]["published"] for k in "12456"}, {opened}, "the first headline, a date, another outlet, another article")
+
 
 class RuleTests(unittest.TestCase):
     def test_cyber_filter(self):

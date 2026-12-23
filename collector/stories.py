@@ -37,6 +37,14 @@ microsoft google apple windows linux android chatgpt bundesrat conseil federal f
 TICKER_LATE = dt.timedelta(hours=6)
 
 
+def story_number(item: dict) -> tuple[str, str] | None:
+    """The outlet and the number it gives the article, in its address: "...-103690284" (20 Minutes), "/984206371-..."
+    (watson). It stays when the headline, and the address with it, is rewritten.
+    Nine digits at least: eight are a date at Inside IT."""
+    found = re.search(r"(?:^|-)(\d{9,})(?:-|$)", item["link"].split("?")[0].rstrip("/").rsplit("/", 1)[-1])
+    return (item["source"], found[1]) if found else None
+
+
 def merge(existing: list[dict], new: list[dict], now: dt.datetime, ambiguous: frozenset = frozenset()) -> list[dict]:
     """Add new items, keep first_seen, drop expired ones, assign story clusters."""
     by_id = {item["id"]: item for item in existing}
@@ -49,11 +57,18 @@ def merge(existing: list[dict], new: list[dict], now: dt.datetime, ambiguous: fr
         item["first_seen"] = iso(now)
         by_id[item["id"]] = item
 
-    # A live ticker ("Datenleck bei Ikea +++ Vaudoise") gets a new headline, and at watson a new address, at each attack,
-    # but keeps the date it was opened: its headline is dated from when it was read, or today's incident would begin
-    # days ago (22.12.2026: the Vaudoise, then Ikea, "since 20 Dec").
+    # An article rewritten for each new attack keeps the date it was opened: its headline is dated from when it was read,
+    # or today's incident would begin days ago. Told by a live ticker's "+++" (22.12.2026: the Vaudoise, then Ikea, "since
+    # 20 Dec") or by the outlet's number, already read in another address (23.12.2026: 20 Minutes' article on Ikea and the
+    # Vaudoise, rewritten for Visilab, "since 22 Dec").
+    opened: dict[tuple, str] = {}
     for item in by_id.values():
-        if "+++" in item["title"] and parse_iso(item["first_seen"]) - parse_iso(item["published"]) > TICKER_LATE:
+        number = story_number(item)
+        if number:
+            opened[number] = min(opened.get(number, item["first_seen"]), item["first_seen"])
+    for item in by_id.values():
+        rewritten = "+++" in item["title"] or opened.get(story_number(item), item["first_seen"]) < item["first_seen"]
+        if rewritten and parse_iso(item["first_seen"]) - parse_iso(item["published"]) > TICKER_LATE:
             item["published"] = item["first_seen"]
 
     oldest = now - dt.timedelta(days=KEEP_DAYS)
