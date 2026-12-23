@@ -1,5 +1,25 @@
 [
  {
+  "id": "c80660d7127794af",
+  "title": "IT-Sicherheit war bisher Nebensache. Das rächt sich mit KI. Es ist Zeit für ein radikales Umdenken",
+  "link": "https://www.nzz.ch/pro/it-sicherheit-war-bisher-nebensache-das-raecht-sich-mit-ki-es-ist-zeit-fuer-ein-radikales-umdenken-ld.10098460",
+  "source": "nzz-tech",
+  "source_name": "NZZ",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-23T04:30:00Z",
+  "category": "other",
+  "swiss": false,
+  "ai_category": "other",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "no",
+  "ai_place": "",
+  "first_seen": "2026-12-23T04:47:52Z",
+  "places": [],
+  "cluster": "c80660d7127794af"
+ },
+ {
   "id": "65150da35e0184b6",
   "title": "Cyberattaques en Suisse: la liste des entreprises piratées s’allonge",
   "link": "https://www.lenouvelliste.ch/suisse/cyberattaques-en-suisse-la-liste-des-entreprises-piratees-sallonge-1526592",
