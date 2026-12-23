@@ -59,7 +59,7 @@ function slidePicks() {
    known one says how many were added. The about page has a button that turns it off and forgets the record.
    ids: seen so far. base: what the marks compare with, fixed until new data comes, so no mark goes out under the
    eyes. Until 22.12.2026 this followed "visits" (30 minutes, one hour): the band stayed after it had been read. */
-const SEEN_KEY = "scw-seen", SEEN_OFF_KEY = "scw-new-off";
+const SEEN_KEY = "scw-seen", SEEN_OFF_KEY = "scw-new-off", CLAIM_KEY = "scw-claim";
 const SEEN = { off: true, ids: new Set(), base: null, clusters: new Set(), feedFrom: null, oldest: new Map() };
 // The other stories of the feed follow a simpler rule: new until the page is loaded again. One time is kept, the
 // newest article shown. Back from an article opened in the same tab is not a new load: the marks stay.
@@ -92,7 +92,7 @@ const storedSeen = () => {
 function loadSeen() {
   try {
     SEEN.off = localStorage.getItem(SEEN_OFF_KEY) === "1";
-    if (SEEN.off) { localStorage.removeItem(SEEN_KEY); localStorage.removeItem(FEED_KEY); sessionStorage.removeItem(FEED_FROM_KEY); }
+    if (SEEN.off) { localStorage.removeItem(SEEN_KEY); localStorage.removeItem(CLAIM_KEY); localStorage.removeItem(FEED_KEY); sessionStorage.removeItem(FEED_FROM_KEY); }
     if (SEEN.off || !ITEMS.length) { SEEN.base = null; return; }
     let known = storedSeen();
     if (!known) {
