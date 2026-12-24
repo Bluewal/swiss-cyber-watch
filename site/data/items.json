@@ -1,5 +1,35 @@
 [
  {
+  "id": "607dae5ebece8ade",
+  "title": "Cyberangriffe und Datenlecks – Interdiscount ist Opfer einer Cyberattacke",
+  "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-interdiscount-ist-opfer-einer-cyberattacke",
+  "source": "srf",
+  "source_name": "SRF News",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-24T09:03:46Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Jegenstorf",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Interdiscount",
+  "ai_same": "984f6f59eb242a7a",
+  "first_seen": "2026-12-24T09:17:53Z",
+  "cluster": "984f6f59eb242a7a",
+  "places": [
+   "Burgdorf"
+  ],
+  "zefix": [],
+  "place_seat": true,
+  "org": "Interdiscount",
+  "town": "Jegenstorf"
+ },
+ {
   "id": "c5ccf8aa47f704b3",
   "title": "Aus Angst vor Cyberattacken: Mehrere Kantone schränken Onlinedienste temporär ein",
   "link": "https://www.watson.ch/schweiz/digital/464397215-solothurn-basel-genf-kantone-schraenken-onlinedienste-temporaer-ein",

@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-24T08:12:59Z</updated>
+  <updated>2026-12-24T09:03:46Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:984f6f59eb242a7a</id>
+    <title>Une filiale de la Coop visée par une cyberattaque</title>
+    <link rel="alternate" href="https://www.watson.ch/fr/suisse/technologie/776587488-interdiscount-a-ete-vise-par-une-cyberattaque"/>
+    <published>2026-12-23T17:35:21Z</published>
+    <updated>2026-12-24T09:03:46Z</updated>
+    <category term="incident"/>
+    <summary>Incident · SRF News, nau.ch, tio.ch, watson, watson Romandie · 8 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:118f5033dafdd7d4</id>
     <title>Aus Angst vor Cyberattacken: Mehrere Kantone schränken Onlinedienste temporär ein</title>
@@ -15,15 +24,6 @@
     <updated>2026-12-24T08:12:59Z</updated>
     <category term="policy"/>
     <summary>Policy · watson, 20 Minuten, Blick, SRF News · 4 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:984f6f59eb242a7a</id>
-    <title>Une filiale de la Coop visée par une cyberattaque</title>
-    <link rel="alternate" href="https://www.watson.ch/fr/suisse/technologie/776587488-interdiscount-a-ete-vise-par-une-cyberattaque"/>
-    <published>2026-12-23T17:35:21Z</published>
-    <updated>2026-12-24T08:02:05Z</updated>
-    <category term="incident"/>
-    <summary>Incident · nau.ch, tio.ch, watson, watson Romandie · 7 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:41f6d4de67c67aea</id>
