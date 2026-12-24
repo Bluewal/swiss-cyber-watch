@@ -1,5 +1,35 @@
 [
  {
+  "id": "d44f60c38ec6f1f2",
+  "title": "Interdiscount offenbar ebenfalls Opfer von Hackerangriff",
+  "link": "https://www.nau.ch/news/wirtschaft/interdiscount-offenbar-ebenfalls-opfer-von-hackerangriff-67219094",
+  "source": "nau",
+  "source_name": "nau.ch",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-24T00:28:52Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Jegenstorf",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Interdiscount",
+  "ai_same": "984f6f59eb242a7a",
+  "first_seen": "2026-12-24T00:47:49Z",
+  "cluster": "984f6f59eb242a7a",
+  "places": [
+   "Burgdorf"
+  ],
+  "zefix": [],
+  "place_seat": true,
+  "org": "Interdiscount",
+  "town": "Jegenstorf"
+ },
+ {
   "id": "23d98f97a5f6bf26",
   "title": "Gli ospedali svizzeri fanno gola agli hacker (e spesso non sanno come difendersi)",
   "link": "https://www.tio.ch/svizzera/attualita/1970204/informatici-attacchi-ospedali-dicembre-svizzera-infrastrutture-strutture-hacker-sanno",
