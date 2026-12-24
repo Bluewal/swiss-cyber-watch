@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-24T06:17:30Z</updated>
+  <updated>2026-12-24T07:40:07Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:984f6f59eb242a7a</id>
+    <title>Une filiale de la Coop visée par une cyberattaque</title>
+    <link rel="alternate" href="https://www.watson.ch/fr/suisse/technologie/776587488-interdiscount-a-ete-vise-par-une-cyberattaque"/>
+    <published>2026-12-23T17:35:21Z</published>
+    <updated>2026-12-24T07:40:07Z</updated>
+    <category term="incident"/>
+    <summary>Incident · tio.ch, watson, nau.ch, watson Romandie · 6 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:328eed158f5895f2</id>
     <title>Face aux cyberattaques, Berne recommande de constituer des réserves d'argent liquide</title>
@@ -15,15 +24,6 @@
     <updated>2026-12-24T06:17:30Z</updated>
     <category term="advisory"/>
     <summary>Advisory · RTS</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:984f6f59eb242a7a</id>
-    <title>Une filiale de la Coop visée par une cyberattaque</title>
-    <link rel="alternate" href="https://www.watson.ch/fr/suisse/technologie/776587488-interdiscount-a-ete-vise-par-une-cyberattaque"/>
-    <published>2026-12-23T17:35:21Z</published>
-    <updated>2026-12-24T00:28:52Z</updated>
-    <category term="incident"/>
-    <summary>Incident · nau.ch, watson, tio.ch, watson Romandie · 4 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:23d98f97a5f6bf26</id>
