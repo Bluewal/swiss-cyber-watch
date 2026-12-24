@@ -688,9 +688,9 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-24T20:17:51Z",
+  "generated": "2026-12-24T20:47:54Z",
   "7": {
-   "stories": 60,
+   "stories": 59,
    "incidents": 19,
    "incident_started": {
     "218b35aaa589f229": "2026-12-24T20:09:04Z",
@@ -748,7 +748,7 @@
    "places": [
     {
      "name": "Geneva",
-     "stories": 7,
+     "stories": 6,
      "incidents": 5,
      "last": "e168fd5f0693fd9e",
      "newest": "2026-12-23T17:28:11Z",
