@@ -2121,28 +2121,6 @@
    ]
   },
   {
-   "id": "7d8e7d0aed459ccd",
-   "start": "2026-11-24T00:00:00Z",
-   "org": "",
-   "place": "",
-   "canton": "",
-   "head_office": false,
-   "in_title": false,
-   "fixes": "",
-   "articles": [
-    {
-     "id": "7d8e7d0aed459ccd",
-     "published": "2026-11-24T00:00:00Z",
-     "source": "ofcs",
-     "source_name": "OFCS",
-     "lang": "fr",
-     "category": "incident",
-     "title": "Cyberattaques impliquant des agents IA : Premiers cas confirmés en Suisse",
-     "link": "https://www.bacs.admin.ch/fr/26-ki-agenten-1-fr"
-    }
-   ]
-  },
-  {
    "id": "6c27ce00c86f3140",
    "start": "2026-10-08T05:46:13Z",
    "org": "Publica",

@@ -26,6 +26,15 @@
     <summary>Incident · nau.ch, tio.ch, watson, watson Romandie · 7 articles</summary>
   </entry>
   <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:41f6d4de67c67aea</id>
+    <title>Swiss authorities advise public to keep cash reserves in case of cyberattacks</title>
+    <link rel="alternate" href="https://www.swissinfo.ch/eng/various/authorities-advise-keeping-cash-reserves-at-home-due-to-cyberattacks/92591882"/>
+    <published>2026-12-24T07:58:43Z</published>
+    <updated>2026-12-24T07:58:43Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · Swissinfo</summary>
+  </entry>
+  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:328eed158f5895f2</id>
     <title>Face aux cyberattaques, Berne recommande de constituer des réserves d'argent liquide</title>
     <link rel="alternate" href="https://www.rts.ch/info/suisse/2026/article/cyberattaques-l-ofae-recommande-une-reserve-d-argent-liquide-29457931.html?rts_source=rss_t"/>
@@ -447,14 +456,5 @@
     <updated>2026-12-18T11:06:20Z</updated>
     <category term="other"/>
     <summary>Context · SRF News</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:c0eae7fbccdffdf7</id>
-    <title>Plus aucune entreprise n'est à l'abri des cyberattaques en Suisse</title>
-    <link rel="alternate" href="https://www.blick.ch/fr/suisse/cyberattaques-les-pme-restaurants-et-hotels-plus-a-labri/l67s01j"/>
-    <published>2026-12-18T10:51:05Z</published>
-    <updated>2026-12-18T10:51:05Z</updated>
-    <category term="other"/>
-    <summary>Context · Blick Romandie</summary>
   </entry>
 </feed>

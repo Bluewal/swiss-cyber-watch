@@ -50,6 +50,26 @@
   "town": "Jegenstorf"
  },
  {
+  "id": "41f6d4de67c67aea",
+  "title": "Swiss authorities advise public to keep cash reserves in case of cyberattacks",
+  "link": "https://www.swissinfo.ch/eng/various/authorities-advise-keeping-cash-reserves-at-home-due-to-cyberattacks/92591882",
+  "source": "swissinfo",
+  "source_name": "Swissinfo",
+  "kind": "press",
+  "lang": "en",
+  "published": "2026-12-24T07:58:43Z",
+  "category": "advisory",
+  "swiss": true,
+  "ai_category": "advisory",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-24T08:47:53Z",
+  "places": [],
+  "cluster": "41f6d4de67c67aea"
+ },
+ {
   "id": "a5b8c7afaf20b94f",
   "title": "Interdiscount è vittima di un attacco informatico",
   "link": "https://www.tio.ch/svizzera/economia/1970350/attacco-interdiscount-incidente-informazioni-consegna",
@@ -8005,12 +8025,17 @@
   "kind": "official",
   "lang": "fr",
   "published": "2026-11-24T00:00:00Z",
-  "category": "incident",
+  "category": "other",
   "swiss": true,
   "first_seen": "2026-12-24T08:17:53Z",
-  "cluster": "7d8e7d0aed459ccd",
   "places": [],
-  "ai2": "2026-12-22"
+  "ai2": "2026-12-22",
+  "ai_category": "other",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "cluster": "7d8e7d0aed459ccd"
  },
  {
   "id": "dc1456a880415221",
