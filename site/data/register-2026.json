@@ -50,6 +50,26 @@
      "category": "incident",
      "title": "Hackerata anche RailAway, coinvolti circa 31'000 clienti FFS",
      "link": "https://www.tio.ch/svizzera/cronaca/1970383/ffs-dati-railaway-clienti-hackerata"
+    },
+    {
+     "id": "666763a910ee163a",
+     "published": "2026-12-24T16:01:00Z",
+     "source": "blick-fr",
+     "source_name": "Blick Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Une faille informatique touche 31'000 clients de RailAway",
+     "link": "https://www.blick.ch/fr/suisse/cff-une-faille-informatique-touche-31000-clients-de-railaway/pv9sqtp"
+    },
+    {
+     "id": "1ada2cc9c6c14b8c",
+     "published": "2026-12-24T16:17:54Z",
+     "source": "20min-fr",
+     "source_name": "20 minutes",
+     "lang": "fr",
+     "category": "incident",
+     "title": "RailAway, filiale des CFF, victime d'un vol de données",
+     "link": "https://www.20min.ch/fr/story/cyberattaques-par-precaution-des-cantons-reduisent-leurs-services-en-ligne-103690284"
     }
    ]
   },
