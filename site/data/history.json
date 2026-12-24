@@ -21,15 +21,15 @@
   "2026-12": {
    "complete": false,
    "press": {
-    "stories": 104,
+    "stories": 105,
     "by_category": {
      "incident": 40,
      "law": 6,
-     "advisory": 23,
+     "advisory": 24,
      "policy": 14,
      "other": 21
     },
-    "official": 11,
+    "official": 12,
     "partial": true
    },
    "ransomware_claims": 48,

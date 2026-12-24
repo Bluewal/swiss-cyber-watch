@@ -5,16 +5,25 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-24T07:40:07Z</updated>
+  <updated>2026-12-24T08:12:59Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:118f5033dafdd7d4</id>
+    <title>Aus Angst vor Cyberattacken: Mehrere Kantone schränken Onlinedienste temporär ein</title>
+    <link rel="alternate" href="https://www.watson.ch/schweiz/digital/464397215-solothurn-basel-genf-kantone-schraenken-onlinedienste-temporaer-ein"/>
+    <published>2026-12-16T15:30:13Z</published>
+    <updated>2026-12-24T08:12:59Z</updated>
+    <category term="policy"/>
+    <summary>Policy · watson, 20 Minuten, Blick, SRF News · 4 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:984f6f59eb242a7a</id>
     <title>Une filiale de la Coop visée par une cyberattaque</title>
     <link rel="alternate" href="https://www.watson.ch/fr/suisse/technologie/776587488-interdiscount-a-ete-vise-par-une-cyberattaque"/>
     <published>2026-12-23T17:35:21Z</published>
-    <updated>2026-12-24T07:40:07Z</updated>
+    <updated>2026-12-24T08:02:05Z</updated>
     <category term="incident"/>
-    <summary>Incident · tio.ch, watson, nau.ch, watson Romandie · 6 articles</summary>
+    <summary>Incident · nau.ch, tio.ch, watson, watson Romandie · 7 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:328eed158f5895f2</id>
@@ -24,6 +33,15 @@
     <updated>2026-12-24T06:17:30Z</updated>
     <category term="advisory"/>
     <summary>Advisory · RTS</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:aa2801db2a10aa33</id>
+    <title>Cybermenace accrue due aux agents IA : des mesures de protection supplémentaires sont nécessaires pendant les fêtes</title>
+    <link rel="alternate" href="https://www.bacs.admin.ch/fr/26-bedrohung-festtage-fr"/>
+    <published>2026-12-24T00:00:00Z</published>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · OFCS</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:23d98f97a5f6bf26</id>
@@ -323,15 +341,6 @@
     <summary>Advisory · tio.ch</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:118f5033dafdd7d4</id>
-    <title>Cyberattacken im Stundentakt – «Staat muss aktiver werden»</title>
-    <link rel="alternate" href="https://www.20min.ch/story/cybersicherheit-staat-muss-aktiver-werden-politik-fordert-reaktion-auf-hacks-103688277"/>
-    <published>2026-12-16T15:30:13Z</published>
-    <updated>2026-12-20T03:23:20Z</updated>
-    <category term="policy"/>
-    <summary>Policy · 20 Minuten, Blick, SRF News · 3 articles</summary>
-  </entry>
-  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:f4c7f9d3a0e89717</id>
     <title>Sonne, Schnee und Cybercrime</title>
     <link rel="alternate" href="https://www.blick.ch/wirtschaft/buchungsplattform-von-feratel-gehackt-touristiker-im-cyber-stress/4nq15f5"/>
@@ -445,15 +454,6 @@
     <link rel="alternate" href="https://www.blick.ch/fr/suisse/cyberattaques-les-pme-restaurants-et-hotels-plus-a-labri/l67s01j"/>
     <published>2026-12-18T10:51:05Z</published>
     <updated>2026-12-18T10:51:05Z</updated>
-    <category term="other"/>
-    <summary>Context · Blick Romandie</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:3383e483883ed5b0</id>
-    <title>Les cyberattaques inquiètent la population</title>
-    <link rel="alternate" href="https://www.blick.ch/fr/suisse/les-cyberattaques-se-multiplient-quen-pensent-les-suisses/7xmlw9p"/>
-    <published>2026-12-18T10:51:03Z</published>
-    <updated>2026-12-18T10:51:03Z</updated>
     <category term="other"/>
     <summary>Context · Blick Romandie</summary>
   </entry>

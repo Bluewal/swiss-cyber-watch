@@ -92,6 +92,16 @@
      "category": "incident",
      "title": "Interdiscount è vittima di un attacco informatico",
      "link": "https://www.tio.ch/svizzera/economia/1970350/attacco-interdiscount-incidente-informazioni-consegna"
+    },
+    {
+     "id": "119ab0098ea81eea",
+     "published": "2026-12-24T08:02:05Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberattacke trifft Interdiscount – Kundendaten geklaut",
+     "link": "https://www.nau.ch/news/schweiz/cyberattacke-trifft-interdiscount-kundendaten-geklaut-67219132"
     }
    ]
   },
@@ -2107,6 +2117,28 @@
      "title": "En bref: Nestlé, Bedag, Helsana, Manor… la Suisse face à une déferlante de cyberincidents",
      "link": "https://www.ictjournal.ch/news/2026-12-11/en-bref-nestle-bedag-helsana-manor-la-suisse-face-a-une-deferlante-de",
      "recap": true
+    }
+   ]
+  },
+  {
+   "id": "7d8e7d0aed459ccd",
+   "start": "2026-11-24T00:00:00Z",
+   "org": "",
+   "place": "",
+   "canton": "",
+   "head_office": false,
+   "in_title": false,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "7d8e7d0aed459ccd",
+     "published": "2026-11-24T00:00:00Z",
+     "source": "ofcs",
+     "source_name": "OFCS",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Cyberattaques impliquant des agents IA : Premiers cas confirmés en Suisse",
+     "link": "https://www.bacs.admin.ch/fr/26-ki-agenten-1-fr"
     }
    ]
   },

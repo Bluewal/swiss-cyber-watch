@@ -5,16 +5,16 @@
   <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed-incidents.xml"/>
-  <updated>2026-12-24T07:40:07Z</updated>
+  <updated>2026-12-24T08:02:05Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:984f6f59eb242a7a</id>
     <title>Une filiale de la Coop visée par une cyberattaque</title>
     <link rel="alternate" href="https://www.watson.ch/fr/suisse/technologie/776587488-interdiscount-a-ete-vise-par-une-cyberattaque"/>
     <published>2026-12-23T17:35:21Z</published>
-    <updated>2026-12-24T07:40:07Z</updated>
+    <updated>2026-12-24T08:02:05Z</updated>
     <category term="incident"/>
-    <summary>Incident · tio.ch, watson, nau.ch, watson Romandie · 6 articles</summary>
+    <summary>Incident · nau.ch, tio.ch, watson, watson Romandie · 7 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:dd4825a54e270e80</id>
@@ -366,6 +366,15 @@
     <updated>2026-12-09T10:19:34Z</updated>
     <category term="incident"/>
     <summary>Incident · Swiss IT Magazine</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:7d8e7d0aed459ccd</id>
+    <title>Cyberattaques impliquant des agents IA : Premiers cas confirmés en Suisse</title>
+    <link rel="alternate" href="https://www.bacs.admin.ch/fr/26-ki-agenten-1-fr"/>
+    <published>2026-11-24T00:00:00Z</published>
+    <updated>2026-11-24T00:00:00Z</updated>
+    <category term="incident"/>
+    <summary>Incident · OFCS</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:6c27ce00c86f3140</id>
