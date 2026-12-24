@@ -112,6 +112,26 @@
      "category": "incident",
      "title": "Cyberangriffe und Datenlecks – Interdiscount ist Opfer einer Cyberattacke",
      "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-interdiscount-ist-opfer-einer-cyberattacke"
+    },
+    {
+     "id": "71de2bd241bd2873",
+     "published": "2026-12-24T09:11:41Z",
+     "source": "watson-fr",
+     "source_name": "watson Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Origine de la cyberattaque contre Interdiscount inconnue",
+     "link": "https://www.watson.ch/fr/suisse/intelligence-artificielle/514243702-origine-de-la-cyberattaque-contre-interdiscount-inconnue"
+    },
+    {
+     "id": "64e130defbea8c84",
+     "published": "2026-12-24T09:27:30Z",
+     "source": "blick-fr",
+     "source_name": "Blick Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Interdiscount victime d’une cyberattaque, pirates non identifiés",
+     "link": "https://www.blick.ch/fr/suisse/coop-cyberattaque-chez-interdiscount-des-donnees-clients-compromises/w5361nx"
     }
    ]
   },
