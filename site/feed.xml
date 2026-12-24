@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-24T09:27:30Z</updated>
+  <updated>2026-12-24T15:07:01Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:5f31e53a174fda29</id>
+    <title>Une faille informatique touche 31'000 clients de RailAway</title>
+    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/une-faille-informatique-touche-31000-clients-de-railaway/"/>
+    <published>2026-12-24T15:00:30Z</published>
+    <updated>2026-12-24T15:07:01Z</updated>
+    <category term="incident"/>
+    <summary>Incident · LFM, nau.ch · 2 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:984f6f59eb242a7a</id>
     <title>Interdiscount victime d’une cyberattaque, pirates non identifiés</title>
@@ -447,14 +456,5 @@
     <updated>2026-12-18T12:05:21Z</updated>
     <category term="other"/>
     <summary>Context · Blick</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:ac773ae2a7afd92c</id>
-    <title>Datensicherheit 1985 – Vier Einsen genügten: Als Hacker die Schweiz knackten</title>
-    <link rel="alternate" href="https://www.srf.ch/radio-srf-musikwelle/datensicherheit-1985-vier-einsen-genuegten-als-hacker-die-schweiz-knackten"/>
-    <published>2026-12-18T11:06:20Z</published>
-    <updated>2026-12-18T11:06:20Z</updated>
-    <category term="other"/>
-    <summary>Context · SRF News</summary>
   </entry>
 </feed>

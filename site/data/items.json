@@ -1,5 +1,69 @@
 [
  {
+  "id": "c70087d0fb1f13d3",
+  "title": "Une faille informatique touche 31'000 clients de RailAway",
+  "link": "https://www.lfm.ch/actualite/suisse/une-faille-informatique-touche-31000-clients-de-railaway/",
+  "source": "lfm",
+  "source_name": "LFM",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-24T15:07:01Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Luzern",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "RailAway",
+  "ai_same": "",
+  "first_seen": "2026-12-24T15:17:58Z",
+  "cluster": "5f31e53a174fda29",
+  "places": [
+   "Lucerne"
+  ],
+  "zefix": [
+   "Luzern"
+  ],
+  "place_seat": true,
+  "org": "RailAway",
+  "town": "Lucerne"
+ },
+ {
+  "id": "5f31e53a174fda29",
+  "title": "Datenleck bei RailAway trifft rund 31'000 Kunden",
+  "link": "https://www.nau.ch/news/schweiz/datenleck-bei-railaway-trifft-rund-31000-kunden-67219219",
+  "source": "nau",
+  "source_name": "nau.ch",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-24T15:00:30Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Luzern",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "RailAway",
+  "ai_same": "",
+  "first_seen": "2026-12-24T15:17:58Z",
+  "cluster": "5f31e53a174fda29",
+  "places": [
+   "Lucerne"
+  ],
+  "zefix": [
+   "Luzern"
+  ],
+  "place_seat": true,
+  "org": "RailAway",
+  "town": "Lucerne"
+ },
+ {
   "id": "e8dc7a745872b310",
   "title": "Le ministère de l’Intérieur victime d'une cyberattaque",
   "link": "https://www.blick.ch/fr/monde/france/france-le-ministere-de-linterieur-victime-dune-cyberattaque/sq6yc7j",
