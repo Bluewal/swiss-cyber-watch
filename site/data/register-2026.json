@@ -30,6 +30,26 @@
      "category": "incident",
      "title": "Une faille informatique touche 31'000 clients de RailAway",
      "link": "https://www.lfm.ch/actualite/suisse/une-faille-informatique-touche-31000-clients-de-railaway/"
+    },
+    {
+     "id": "25a5078cb99d3b8d",
+     "published": "2026-12-24T15:16:05Z",
+     "source": "watson-de",
+     "source_name": "watson",
+     "lang": "de",
+     "category": "incident",
+     "title": "Rund 31'000 Kunden von Datenleck bei RailAway betroffen",
+     "link": "https://www.watson.ch/schweiz/digital/308146254-sicherheitsluecke-bei-railaway-31-000-kunden-betroffen"
+    },
+    {
+     "id": "a021caa5f331cb94",
+     "published": "2026-12-24T15:23:56Z",
+     "source": "tio-ticino",
+     "source_name": "tio.ch",
+     "lang": "it",
+     "category": "incident",
+     "title": "Hackerata anche RailAway, coinvolti circa 31'000 clienti FFS",
+     "link": "https://www.tio.ch/svizzera/cronaca/1970383/ffs-dati-railaway-clienti-hackerata"
     }
    ]
   },

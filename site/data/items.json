@@ -1,5 +1,69 @@
 [
  {
+  "id": "a021caa5f331cb94",
+  "title": "Hackerata anche RailAway, coinvolti circa 31'000 clienti FFS",
+  "link": "https://www.tio.ch/svizzera/cronaca/1970383/ffs-dati-railaway-clienti-hackerata",
+  "source": "tio-ticino",
+  "source_name": "tio.ch",
+  "kind": "press",
+  "lang": "it",
+  "published": "2026-12-24T15:23:56Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Luzern",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "RailAway",
+  "ai_same": "5f31e53a174fda29",
+  "first_seen": "2026-12-24T15:48:11Z",
+  "cluster": "5f31e53a174fda29",
+  "places": [
+   "Lucerne"
+  ],
+  "zefix": [
+   "Luzern"
+  ],
+  "place_seat": true,
+  "org": "RailAway",
+  "town": "Lucerne"
+ },
+ {
+  "id": "25a5078cb99d3b8d",
+  "title": "Rund 31'000 Kunden von Datenleck bei RailAway betroffen",
+  "link": "https://www.watson.ch/schweiz/digital/308146254-sicherheitsluecke-bei-railaway-31-000-kunden-betroffen",
+  "source": "watson-de",
+  "source_name": "watson",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-24T15:16:05Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Luzern",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "RailAway",
+  "ai_same": "5f31e53a174fda29",
+  "first_seen": "2026-12-24T15:48:11Z",
+  "cluster": "5f31e53a174fda29",
+  "places": [
+   "Lucerne"
+  ],
+  "zefix": [
+   "Luzern"
+  ],
+  "place_seat": true,
+  "org": "RailAway",
+  "town": "Lucerne"
+ },
+ {
   "id": "c70087d0fb1f13d3",
   "title": "Une faille informatique touche 31'000 clients de RailAway",
   "link": "https://www.lfm.ch/actualite/suisse/une-faille-informatique-touche-31000-clients-de-railaway/",
