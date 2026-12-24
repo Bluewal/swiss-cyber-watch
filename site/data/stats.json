@@ -448,7 +448,7 @@
   {
    "day": "2026-12-24",
    "incident": 0,
-   "other": 0
+   "other": 1
   }
  ],
  "ransomware": {
@@ -690,9 +690,9 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-24T06:17:55Z",
+  "generated": "2026-12-24T06:47:53Z",
   "7": {
-   "stories": 58,
+   "stories": 59,
    "incidents": 21,
    "incident_started": {
     "984f6f59eb242a7a": "2026-12-23T17:35:21Z",
@@ -783,6 +783,14 @@
      "started": "2026-12-22T14:19:07Z"
     },
     {
+     "name": "Bern",
+     "stories": 2,
+     "incidents": 1,
+     "last": "328eed158f5895f2",
+     "newest": "2026-12-24T06:17:30Z",
+     "started": "2026-12-22T13:50:14Z"
+    },
+    {
      "name": "Biel",
      "stories": 2,
      "incidents": 1,
@@ -813,14 +821,6 @@
      "last": "8de68ba7b245f461",
      "newest": "2026-12-21T11:10:40Z",
      "started": ""
-    },
-    {
-     "name": "Bern",
-     "stories": 1,
-     "incidents": 1,
-     "last": "982675a174028fd7",
-     "newest": "2026-12-23T17:16:02Z",
-     "started": "2026-12-22T13:50:14Z"
     },
     {
      "name": "Burgdorf",
@@ -857,7 +857,7 @@
    ]
   },
   "30": {
-   "stories": 103,
+   "stories": 104,
    "incidents": 40,
    "incident_started": {
     "984f6f59eb242a7a": "2026-12-23T17:35:21Z",
@@ -963,10 +963,10 @@
     },
     {
      "name": "Bern",
-     "stories": 5,
+     "stories": 6,
      "incidents": 4,
-     "last": "982675a174028fd7",
-     "newest": "2026-12-23T17:16:02Z",
+     "last": "328eed158f5895f2",
+     "newest": "2026-12-24T06:17:30Z",
      "started": "2026-12-22T13:50:14Z"
     },
     {
@@ -1124,7 +1124,7 @@
    ]
   },
   "90": {
-   "stories": 113,
+   "stories": 114,
    "incidents": 41,
    "incident_started": {
     "984f6f59eb242a7a": "2026-12-23T17:35:21Z",
@@ -1232,10 +1232,10 @@
     },
     {
      "name": "Bern",
-     "stories": 6,
+     "stories": 7,
      "incidents": 5,
-     "last": "982675a174028fd7",
-     "newest": "2026-12-23T17:16:02Z",
+     "last": "328eed158f5895f2",
+     "newest": "2026-12-24T06:17:30Z",
      "started": "2026-12-22T13:50:14Z"
     },
     {
