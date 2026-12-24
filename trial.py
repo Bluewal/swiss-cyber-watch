@@ -1,18 +1,13 @@
-import re, sys, html, json, collections
+import re, sys, html, json
 sys.path.insert(0, "collector")
 import collect
-rules = collect.Rules(json.load(open("collector/keywords.json")))
-cy = re.compile(r"hack|cyber|datenleck|datendieb|datenklau|ransom|phishing|online-?dienst|geoblock", re.I)
-T = "https://partner-feeds.publishing.tamedia.ch/rss/"
-for s in ("bernerzeitung", "bernerzeitung/bern", "bernerzeitung/region", "bernerzeitung/region/emmental", "bernerzeitung/region-bern", "bernerzeitung/emmental", "bernerzeitung/schweiz", "bernerzeitung/wirtschaft", "bernerzeitung/digital", "derbund", "derbund/bern", "tagesanzeiger", "tagesanzeiger/ticker", "tagesanzeiger/wirtschaft", "tagesanzeiger/schweiz", "tagesanzeiger/digital", "tagesanzeiger/zuerich"):
-    try: t = html.unescape(collect.fetch(T+s).decode("utf-8", "replace"))
-    except Exception as e: print("SRC", s, str(e)[:50]); continue
-    rows = []
-    for b in re.findall(r"<(?:item|entry)\b.*?</(?:item|entry)>", t, re.S):
-        g = lambda k: (re.search(rf"<{k}\b[^>]*>(.*?)</{k}>", b, re.S) or [0, ""])[1].replace("<![CDATA[", "").replace("]]>", "").strip()
-        l = re.search(r"https://www\.[a-z]+\.ch/[^\s<\"]+", b)
-        rows.append((g("pubDate") or g("published") or g("updated"), g("title"), g("description") or g("summary"), l and l.group(0)))
-    d = collections.Counter(r[0][:10] for r in rows)
-    print("SRC", s, len(rows), "items, days:", dict(sorted(d.items())[-6:]), "older:", len(d) - 6 if len(d) > 6 else 0)
-    for r in rows:
-        if cy.search(r[1] + r[2]): print("  CY", r[0][:16], r[1][:120], "|", (r[3] or "")[-60:])
+U = "https://www.20min.ch/story/cyberangriffe-weltweit-schweiz-unternehmen-datenklau-liveticker-103663215"
+t = collect.fetch(U).decode("utf-8", "replace")
+for s in re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', t, re.S):
+    try: d = json.loads(s)
+    except ValueError: print("SRC bad json"); continue
+    for x in (d if isinstance(d, list) else d.get("@graph", [d])):
+        ups = x.get("liveBlogUpdate")
+        if not ups: continue
+        print("SRC", x.get("@type"), "coverage", x.get("coverageStartTime"), x.get("coverageEndTime"), len(ups), "updates; keys", sorted(ups[0]))
+        for u in ups: print("  UP", (u.get("datePublished") or "?")[:16], "|", html.unescape(u.get("headline") or "").strip()[:110], "|", (u.get("url") or "")[-40:], "|", len(u.get("articleBody") or ""))
