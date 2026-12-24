@@ -124,8 +124,8 @@ main { padding-bottom: 40px; }
 /* Identity band: who the site is for on the left (mark, name, what it does), the state of the collection on
    the right (one status lamp, the sources, the last and next run with the run gauge), then what is new since
    the reader's previous visit and the latest OFCS alert, as two pills shown only when there is something.
-   The name takes the width it needs, the right side the rest: a long alert is cut, it never squeezes the name. */
-.idband { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; margin: 18px 0 20px;
+   The status line alone sets the width of the right side: a long alert is cut, it never squeezes the name. */
+.idband { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; margin: 18px 0 20px;
   border: 1px solid var(--border); border-radius: 14px; background: linear-gradient(180deg, var(--bg-elevated), var(--bg));
   box-shadow: 0 24px 60px -30px var(--shadow), inset 0 1px 0 var(--inner-light); }
 /* The terminal window's title bar, as in the first header: the command the site runs, for the eye only. */
@@ -163,7 +163,7 @@ main { padding-bottom: 40px; }
 /* Room for the final text from the first paint, so nothing below moves when the data arrives. */
 #p-status { display: inline-block; min-width: 11ch; }
 .id-st .now .next { display: inline-block; min-width: 18ch; white-space: pre; }
-.id-acts { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; max-width: 100%; }
+.id-acts { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; width: 0; min-width: 100%; }
 .pill { display: inline-flex; align-items: center; gap: 8px; max-width: min(100%, 480px); padding: 5px 12px; border-radius: 999px;
   font-size: 12px; text-decoration: none; transition: border-color .2s, background-color .2s; }
 .pill[hidden] { display: none; }
@@ -226,7 +226,7 @@ main { padding-bottom: 40px; }
   .id-mark { width: 40px; height: 40px; }
   .tagline { display: none; }
   .id-st { gap: 4px 14px; font-size: 12px; }
-  .id-st .now .next, .id-st .now .live { display: none; }
+  .id-st .now .next, .id-st .now .live, .id-st .now .lbl { display: none; }
   .pill { padding-inline: 10px; gap: 7px; }
 }
 /* The run gauge (js/top.js, runGauge): a hairline under "updated … · next in …", filling from the last
