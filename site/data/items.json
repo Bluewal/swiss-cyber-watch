@@ -1,5 +1,37 @@
 [
  {
+  "id": "0d8a7408f111af21",
+  "title": "Cyberattaques: ce partenaire des CFF a été piraté à son tour",
+  "link": "https://www.watson.ch/fr/suisse/voyage/311858197-cyberattaques-partenaire-des-cff-railaway-a-ete-pirate",
+  "source": "watson-fr",
+  "source_name": "watson Romandie",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-24T16:29:17Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Luzern",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "RailAway",
+  "ai_same": "5f31e53a174fda29",
+  "first_seen": "2026-12-24T16:47:54Z",
+  "cluster": "5f31e53a174fda29",
+  "places": [
+   "Lucerne"
+  ],
+  "zefix": [
+   "Luzern"
+  ],
+  "place_seat": true,
+  "org": "RailAway",
+  "town": "Lucerne"
+ },
+ {
   "id": "1ada2cc9c6c14b8c",
   "title": "RailAway, filiale des CFF, victime d'un vol de données",
   "link": "https://www.20min.ch/fr/story/cyberattaques-par-precaution-des-cantons-reduisent-leurs-services-en-ligne-103690284",
