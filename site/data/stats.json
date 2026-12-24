@@ -447,12 +447,12 @@
   },
   {
    "day": "2026-12-24",
-   "incident": 1,
-   "other": 3
+   "incident": 2,
+   "other": 4
   }
  ],
  "ransomware": {
-  "last30": 51,
+  "last30": 49,
   "ytd": 147,
   "year": 2026,
   "top_group_30d": {
@@ -496,9 +496,7 @@
     "week": "2026-11-23",
     "count": 3,
     "groups": {
-     "bravox": 1,
-     "qilin": 1,
-     "play": 1
+     "bravox": 1
     }
    },
    {
@@ -690,11 +688,12 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-24T19:47:52Z",
+  "generated": "2026-12-24T20:17:51Z",
   "7": {
-   "stories": 58,
-   "incidents": 18,
+   "stories": 60,
+   "incidents": 19,
    "incident_started": {
+    "218b35aaa589f229": "2026-12-24T20:09:04Z",
     "5f31e53a174fda29": "2026-12-24T15:00:30Z",
     "984f6f59eb242a7a": "2026-12-23T17:35:21Z",
     "dd4825a54e270e80": "2026-12-23T18:31:16Z",
@@ -721,6 +720,7 @@
    },
    "official": 3,
    "incident_stories": [
+    "218b35aaa589f229",
     "5f31e53a174fda29",
     "984f6f59eb242a7a",
     "dd4825a54e270e80",
@@ -853,9 +853,10 @@
    ]
   },
   "30": {
-   "stories": 107,
-   "incidents": 41,
+   "stories": 109,
+   "incidents": 42,
    "incident_started": {
+    "218b35aaa589f229": "2026-12-24T20:09:04Z",
     "5f31e53a174fda29": "2026-12-24T15:00:30Z",
     "984f6f59eb242a7a": "2026-12-23T17:35:21Z",
     "dd4825a54e270e80": "2026-12-23T18:31:16Z",
@@ -900,6 +901,7 @@
    },
    "official": 12,
    "incident_stories": [
+    "218b35aaa589f229",
     "5f31e53a174fda29",
     "984f6f59eb242a7a",
     "dd4825a54e270e80",
@@ -1122,9 +1124,10 @@
    ]
   },
   "90": {
-   "stories": 118,
-   "incidents": 42,
+   "stories": 120,
+   "incidents": 43,
    "incident_started": {
+    "218b35aaa589f229": "2026-12-24T20:09:04Z",
     "5f31e53a174fda29": "2026-12-24T15:00:30Z",
     "984f6f59eb242a7a": "2026-12-23T17:35:21Z",
     "dd4825a54e270e80": "2026-12-23T18:31:16Z",
@@ -1170,6 +1173,7 @@
    },
    "official": 22,
    "incident_stories": [
+    "218b35aaa589f229",
     "5f31e53a174fda29",
     "984f6f59eb242a7a",
     "dd4825a54e270e80",

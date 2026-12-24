@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed-incidents.xml"/>
-  <updated>2026-12-24T16:29:17Z</updated>
+  <updated>2026-12-24T20:11:59Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:218b35aaa589f229</id>
+    <title>McDrogerie et Benu.ch victimes d'une fuite de données</title>
+    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/mcdrogerie-et-benu-ch-victimes-dune-fuite-de-donnees/"/>
+    <published>2026-12-24T20:09:04Z</published>
+    <updated>2026-12-24T20:11:59Z</updated>
+    <category term="incident"/>
+    <summary>Incident · nau.ch, LFM · 2 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:5f31e53a174fda29</id>
     <title>Cyberattaques: ce partenaire des CFF a été piraté à son tour</title>

@@ -5,8 +5,26 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-24T16:29:17Z</updated>
+  <updated>2026-12-24T20:11:59Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:218b35aaa589f229</id>
+    <title>McDrogerie et Benu.ch victimes d'une fuite de données</title>
+    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/mcdrogerie-et-benu-ch-victimes-dune-fuite-de-donnees/"/>
+    <published>2026-12-24T20:09:04Z</published>
+    <updated>2026-12-24T20:11:59Z</updated>
+    <category term="incident"/>
+    <summary>Incident · nau.ch, LFM · 2 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:a38c706a947da30e</id>
+    <title>Comment éviter les arnaques lors de vos réservations de vacances?</title>
+    <link rel="alternate" href="https://www.blick.ch/fr/suisse/cyberattaques-les-hotels-suisses-vises-par-des-pirates/62mfh8h"/>
+    <published>2026-12-24T19:42:26Z</published>
+    <updated>2026-12-24T19:42:26Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · Blick Romandie</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:5f31e53a174fda29</id>
     <title>Cyberattaques: ce partenaire des CFF a été piraté à son tour</title>
@@ -438,23 +456,5 @@
     <updated>2026-12-18T14:04:00Z</updated>
     <category term="advisory"/>
     <summary>Advisory · Le Nouvelliste</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:db8c6947615798e7</id>
-    <title>Vaud présente son plan contre les cyberattaques</title>
-    <link rel="alternate" href="https://www.letemps.ch/cyber/cybersecurite/vaud-presente-son-plan-contre-les-cyberattaques"/>
-    <published>2026-12-18T12:03:40Z</published>
-    <updated>2026-12-18T13:45:20Z</updated>
-    <category term="policy"/>
-    <summary>Policy · Le Temps, LFM · 2 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:7d7f6cb8dc51ce91</id>
-    <title>Die grosse Hacker-Übersicht für die Schweiz</title>
-    <link rel="alternate" href="https://www.blick.ch/wirtschaft/hacker-angriffe-grosse-uebersicht-fuer-die-schweiz/mwqgl64"/>
-    <published>2026-12-18T12:05:21Z</published>
-    <updated>2026-12-18T12:05:21Z</updated>
-    <category term="other"/>
-    <summary>Context · Blick</summary>
   </entry>
 </feed>

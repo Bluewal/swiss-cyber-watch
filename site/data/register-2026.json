@@ -2,6 +2,38 @@
  "year": 2026,
  "incidents": [
   {
+   "id": "218b35aaa589f229",
+   "start": "2026-12-24T20:09:04Z",
+   "org": "McDrogerie",
+   "place": "",
+   "canton": "",
+   "head_office": false,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "218b35aaa589f229",
+     "published": "2026-12-24T20:09:04Z",
+     "source": "lfm",
+     "source_name": "LFM",
+     "lang": "fr",
+     "category": "incident",
+     "title": "McDrogerie et Benu.ch victimes d'une fuite de données",
+     "link": "https://www.lfm.ch/actualite/suisse/mcdrogerie-et-benu-ch-victimes-dune-fuite-de-donnees/"
+    },
+    {
+     "id": "a0ede40fd577d851",
+     "published": "2026-12-24T20:11:59Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Online-Shops McDrogerie und Benu.ch melden Datenabfluss",
+     "link": "https://www.nau.ch/news/schweiz/online-shops-mcdrogerie-und-benuch-melden-datenabfluss-67219239"
+    }
+   ]
+  },
+  {
    "id": "5f31e53a174fda29",
    "start": "2026-12-24T15:00:30Z",
    "org": "RailAway",
