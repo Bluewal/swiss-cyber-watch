@@ -11,7 +11,7 @@
   "category": "incident",
   "swiss": true,
   "ai_seat": "",
-  "ai_seat_q": 1,
+  "ai_seat_q": 2,
   "ai_category": "incident",
   "ai_model": "deepseek-v4.1-flash-1214",
   "ai_rev": "2026-12-18",
@@ -158,7 +158,7 @@
  },
  {
   "id": "1ada2cc9c6c14b8c",
-  "title": "RailAway, filiale des CFF, victime d'un vol de données",
+  "title": "France: un soupçon de piratage bloque le télépaiement des amendes",
   "link": "https://www.20min.ch/fr/story/cyberattaques-par-precaution-des-cantons-reduisent-leurs-services-en-ligne-103690284",
   "source": "20min-fr",
   "source_name": "20 minutes",
