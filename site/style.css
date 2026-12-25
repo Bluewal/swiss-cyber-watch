@@ -86,8 +86,18 @@ button, select, input { font: inherit; color: inherit; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--fg-strong); letter-spacing: .02em; }
 .brand:hover { color: var(--fg-strong); }
 /* The lamp by the name breathes; on the dashboard it follows the state of the collection (js/top.js). */
-.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); animation: pulse 2.4s ease-in-out infinite; }
-.dot.warn { background: var(--warn); box-shadow: 0 0 10px var(--warn); }
+/* The light of the site, one recipe: a tight halo and a wide faint one, in the element's colour (--c). It is lit when
+   something happened (an incident of the last 24 hours, an unusual day or month, something new to the reader, a
+   fault), never for decoration nor for the claims of criminals. What is fine stays unlit, but the lamp by the name. */
+.brand .dot, .id-st .st.warn, .lamp.ko, .lamp-inline.crit, .lamp-inline.on, .inc-row.recent .dot, .pill.visit .d, .pill.claim .d, .reg-days i, .reg-line li::before {
+  box-shadow: 0 0 4px color-mix(in srgb, var(--c) 70%, transparent), 0 0 14px color-mix(in srgb, var(--c) 38%, transparent); }
+/* Framed: lit from the inside, its line and its ground brighter, the halo faint. */
+.inc-row.recent .m .org, .pill.visit { border-color: color-mix(in srgb, var(--c) 65%, transparent); background: color-mix(in srgb, var(--c) 18%, transparent);
+  box-shadow: 0 0 3px color-mix(in srgb, var(--c) 30%, transparent), 0 0 17px color-mix(in srgb, var(--c) 25%, transparent); }
+.kpi.lit .num { text-shadow: 0 0 6px color-mix(in srgb, currentColor 22%, transparent), 0 0 26px color-mix(in srgb, currentColor 38%, transparent); }
+.chart rect.bar.lit { filter: drop-shadow(0 0 2px color-mix(in srgb, var(--c) 35%, transparent)) drop-shadow(0 0 9px color-mix(in srgb, var(--c) 38%, transparent)); }
+.dot { --c: var(--ok); width: 9px; height: 9px; border-radius: 50%; background: var(--c); animation: pulse 2.4s ease-in-out infinite; }
+.dot.warn { --c: var(--warn); }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 .periods { display: flex; gap: 18px; }
 
@@ -162,8 +172,8 @@ main { padding-bottom: 40px; }
 .id-st { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 6px 20px; font: 13px/1.6 var(--read); font-variant-numeric: tabular-nums; color: var(--fg); }
 .id-st .it { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; padding-bottom: 7px; }
 .id-st .st { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--fg-faint); }
-.id-st .st.ok { background: var(--ok); box-shadow: 0 0 9px var(--ok); }
-.id-st .st.warn { background: var(--warn); box-shadow: 0 0 9px var(--warn); }
+.id-st .st.ok { background: var(--ok); }
+.id-st .st.warn { --c: var(--warn); background: var(--c); }
 .id-st .warn { color: var(--warn); }
 .id-st .src { color: inherit; text-decoration: none; }
 .id-st .src.warn { color: var(--warn); }
@@ -172,7 +182,7 @@ main { padding-bottom: 40px; }
 .id-st .now #p-updated { color: var(--fg-strong); }
 /* A live lamp, in the accent, breathing slowly: the page keeps itself up to date. */
 .id-st .now .live { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 8px; vertical-align: 1px;
-  background: var(--blue); box-shadow: 0 0 8px var(--blue); animation: pulse 2.4s ease-in-out infinite; }
+  background: var(--blue); animation: pulse 2.4s ease-in-out infinite; }
 /* Room for the final text from the first paint, so nothing below moves when the data arrives. */
 #p-status { display: inline-block; min-width: 9ch; }
 .id-st .now .next { display: inline-block; min-width: 13.5ch; white-space: pre; }
@@ -183,13 +193,13 @@ main { padding-bottom: 40px; }
 .pill .d { width: 7px; height: 7px; border-radius: 50%; flex: none; }
 .pill .lbl { white-space: nowrap; }
 .pill .txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pill.visit { color: var(--blue); border: 1px solid color-mix(in srgb, var(--blue) 38%, transparent); background: color-mix(in srgb, var(--blue) 8%, transparent); }
-.pill.visit .d { background: var(--blue); box-shadow: 0 0 6px var(--blue); animation: pulse 2.4s ease-in-out 1s 3; }
+.pill.visit { --c: var(--blue); color: var(--c); border-width: 1px; border-style: solid; }
+.pill.visit .d { background: var(--c); animation: pulse 2.4s ease-in-out 1s 3; }
 /* The authorities: white and grey, as on their tile. Yellow is for the claims of criminals. */
 .pill.ofcs { color: var(--fg-strong); border: 1px solid color-mix(in srgb, var(--fg-dim) 60%, transparent); background: color-mix(in srgb, var(--fg-dim) 10%, transparent); }
 .pill.ofcs .d { background: var(--fg-strong); }
 .pill.claim { color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 38%, transparent); background: color-mix(in srgb, var(--warn) 8%, transparent); }
-.pill.claim .d { background: var(--warn); box-shadow: 0 0 6px var(--warn); animation: pulse 2.4s ease-in-out 1s 3; }
+.pill.claim .d { --c: var(--warn); background: var(--c); animation: pulse 2.4s ease-in-out 1s 3; }
 .pill.claim:hover, .pill.claim:focus-visible { border-color: var(--warn); }
 .pill.visit .lbl::after, .pill.claim .lbl::after, .pill.ofcs .lbl::after { content: " ·"; }
 .pill.visit:hover, .pill.visit:focus-visible { border-color: var(--blue); }
@@ -247,7 +257,6 @@ main { padding-bottom: 40px; }
    30 times a second (a quarter of the main thread, idle, measured 21.12.2026: laggy on Windows). */
 .run-gauge i { display: block; height: 100%; width: 100%; transform: scaleX(var(--now, 0)); transform-origin: left; border-radius: inherit;
   background: linear-gradient(90deg, color-mix(in srgb, var(--blue) 35%, transparent), var(--blue));
-  box-shadow: 0 0 6px color-mix(in srgb, var(--blue) 70%, transparent);
   animation: run-fill linear both; }
 @keyframes run-fill { from { transform: scaleX(var(--from, 0)); } to { transform: scaleX(1); } }
 .run-gauge.due i { transform: none; animation: run-due 1.8s ease-in-out infinite; }
@@ -359,14 +368,14 @@ main { padding-bottom: 40px; }
 .lg { white-space: nowrap; margin-right: 6px; }
 .lede .lg > span { margin-left: 0; }
 .panel-foot .lg, .lg:last-child { margin-right: 0; }
-.lamp-inline.crit { background: var(--crit); box-shadow: 0 0 6px var(--crit); }
+.lamp-inline.crit { --c: var(--crit); background: var(--c); }
 /* Legend of the map's sonar ping: a dot with the same expanding ring. */
 .ping-inline { display: inline-block; position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); margin: 0 5px 0 10px; }
 .ping-inline::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.4px solid var(--blue); animation: sonar-legend 3.5s ease-out infinite; }
 .ping-inline.inc { background: var(--crit); }
 .ping-inline.inc::after { border-color: var(--crit); }
 @keyframes sonar-legend { 0% { opacity: .9; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(2.4); } }
-.lamp-inline.on { background: var(--blue); box-shadow: 0 0 6px var(--blue); }
+.lamp-inline.on { --c: var(--blue); background: var(--c); }
 .panel-foot .ping-inline { margin-right: 4px; }
 .no-hits .panel-foot { display: none; }
 .no-place { color: var(--fg-dim); font-size: 13px; }
@@ -549,10 +558,10 @@ main { padding-bottom: 40px; }
 .inc-row summary::-webkit-details-marker { display: none; }
 .inc-row summary > :not(.dot) { grid-column: 2; }
 .inc-row .dot { grid-row: 1 / span 2; align-self: start; margin-top: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--fg-dim); opacity: .6; }
-.inc-row.recent .dot { background: var(--crit); opacity: 1; box-shadow: 0 0 6px var(--crit); }
-/* Incident first reported on an earlier day: amber dot and its first date above the headline, not the red of a new attack. */
-.inc-row.recent.update .dot { background: var(--warn); box-shadow: 0 0 6px var(--warn); }
-.inc-row .upd { color: var(--warn); font: 13px/1.6 var(--read); margin-bottom: -4px; }
+/* New: first reported in the last 24 hours, as on the map. A follow-up, grey, is news of an older one. */
+.inc-row.recent, .inc-row.recent .dot { --c: var(--crit); }
+.inc-row.recent .dot { background: var(--c); opacity: 1; }
+.inc-row .upd { color: var(--fg-dim); font: 13px/1.6 var(--read); margin-bottom: -4px; }
 /* Headlines in a reading font, at most two lines: the full title is in the open line and on the article. */
 .inc-row .t { font-family: var(--read); font-size: 15.5px; font-weight: 500; letter-spacing: 0; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .inc-row .t a { color: var(--fg-strong); padding-block: 3px; }  /* a touch target of 24 px or more */
@@ -560,8 +569,7 @@ main { padding-bottom: 40px; }
 .inc-row .m { color: var(--fg-dim); font: 13px/1.6 var(--read); }
 /* The organisation hit: in its own colour, so it does not read as the end of the headline above it. */
 .inc-row .m .org { display: inline-block; color: var(--org-fg); background: color-mix(in srgb, var(--crit) 10%, transparent); border: 1px solid color-mix(in srgb, var(--crit) 30%, transparent); border-radius: var(--radius-in); padding: 0 7px; margin-right: 4px; font: 500 12.5px/1.6 var(--mono); }
-/* A new incident with an article in the last 24 h: its name is lit, as its place is on the map. A follow-up is not. */
-.inc-row.recent:not(.update) .org { box-shadow: 0 0 14px color-mix(in srgb, var(--crit) 45%, transparent); }
+.inc-row.recent .m .org { color: color-mix(in srgb, var(--org-fg) 55%, var(--fg-strong)); }
 .inc-row summary:hover .dot { opacity: 1; }
 /* An incident opens softly: its articles fade in, and the room for them grows where the browser can do it. */
 @media (prefers-reduced-motion: no-preference) {
@@ -615,7 +623,6 @@ main { padding-bottom: 40px; }
 .chart rect.bar:hover { filter: brightness(1.25); }
 /* Light means that something happened: the places on the map, an incident's lamp, an unusual day or month. Never the
    ransomware claims, which are the word of criminals. */
-.chart rect.bar.lit { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--glow) 75%, transparent)); }
 @keyframes grow { from { transform: scaleY(0); } }
 /* Below the fold until seen (js/panels.js, holdUntilSeen): bars and lists wait, then grow in view. */
 .wait-view .chart rect.bar, .wait-view .bars li i { animation: none; transform: scale(0); }
@@ -789,8 +796,8 @@ li.glow .new-pill { animation: pop .45s cubic-bezier(.2, .8, .2, 1) .3s both; }
 .src-cols li b { margin-left: auto; color: var(--fg-dim); font-weight: 500; font-size: 12px; }
 .src-cols li b.err { color: var(--warn); }
 .lamp { display: inline-block; flex: none; width: 7px; height: 7px; border-radius: 50%; }
-.lamp.ok { background: var(--ok); box-shadow: 0 0 7px color-mix(in srgb, var(--ok) 70%, transparent); }
-.lamp.ko { background: var(--warn); box-shadow: 0 0 7px color-mix(in srgb, var(--warn) 70%, transparent); }
+.lamp.ok { background: var(--ok); }
+.lamp.ko { --c: var(--warn); background: var(--c); }
 /* Opened: the lamps light up one after the other, once. */
 @media (prefers-reduced-motion: no-preference) {
   .sources[open] .src-cols li { animation: src-in .35s ease-out both; }

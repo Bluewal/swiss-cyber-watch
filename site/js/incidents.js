@@ -4,7 +4,7 @@
 // The incident log: one line per story, grouped by the day of its latest article (today, yesterday, a
 // date), most recent first. A line opens to show every article of the story. Shown at first: every story
 // of today, at least INC_MIN lines and at most INC_MAX (fewer on a phone); the rest behind a button that
-// says how many of today's stories it hides. The red dot marks a story with an article in the last 24 h.
+// says how many of today's stories it hides. The red dot and the lit name mark an incident first reported in the last 24 h.
 const NARROW = window.matchMedia("(max-width: 860px)").matches;
 const INC_MIN = 5, INC_MAX = NARROW ? 6 : 9;
 
@@ -55,7 +55,7 @@ function statusPill(st) {
 function incidentLine(c, started) {
   const ordered = [c.latest, ...c.items.filter((i) => i !== c.latest)];
   const places = [...new Set(c.items.flatMap((i) => i.places || []))];
-  const s = c.sources.size, recent = Date.now() - Date.parse(c.newest.published) < 86400e3;
+  const s = c.sources.size, recent = Date.now() - Date.parse(started || c.newest.published) < 86400e3;
   // A follow-up of an incident first reported on an earlier day: said, so it does not read as a new attack.
   const since = started && dayKey(Date.parse(started)) !== dayKey(Date.parse(c.newest.published))
     ? new Date(started).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : null;
@@ -78,7 +78,7 @@ function incidentLine(c, started) {
   // The organisation hit, under the register's name for it, in bold first:
   // who was hit, readable whatever the headline's language.
   const org = storyOrg(c);
-  const row = el("details", { class: "inc-row" + (recent ? " recent" : "") + (since ? " update" : "") + (fresh ? " fresh" : ""),
+  const row = el("details", { class: "inc-row" + (recent ? " recent" : "") + (fresh ? " fresh" : ""),
                               "data-ids": c.items.map((i) => i.id.slice(0, 8)).join(" "), "data-places": places.join("|") },
     el("summary", {},
       el("span", { class: "dot", "aria-hidden": "true" }),
