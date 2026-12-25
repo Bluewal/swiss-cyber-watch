@@ -138,7 +138,6 @@ details.day:not([open]) > summary h2 { margin-bottom: 0; }
 details.day > summary h2::after { content: "+"; color: var(--fg-dim); font-size: 16px; margin-left: auto; }
 details.day[open] > summary h2::after { content: "–"; }
 details.day .day-n { color: var(--fg-dim); font-size: 12px; font-family: var(--mono); font-weight: 400; }
-.h2-spaced { margin-top: 18px !important; }
 
 main { padding-bottom: 40px; }
 
