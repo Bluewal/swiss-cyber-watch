@@ -18,6 +18,7 @@ function renderStatus() {
   if (!META.generated) {
     $("p-status").textContent = "waiting for first run";
     lamp.className = "st warn";
+    $("p-status-item").classList.add("warn");
     return;
   }
   const sources = META.sources || [];
@@ -42,19 +43,18 @@ function renderStatus() {
   $("p-sources-link").title = down.length ? `Not working: ${down.join(", ")}. Click for the list.` : "All sources working. Click for the list.";
   $("p-updated").textContent = updatedLabel(META.generated);
   const due = nextUpdate(META.generated);
-  $("p-next").textContent = nextLabel(due);
+  $("p-now").title = `Last collection ${updatedLabel(META.generated)}${nextLabel(due)}`;
   runGauge(Date.parse(META.generated), due);
   quietSources();
 }
 
-// The time to the next collection, as a thin line under "updated … · next in …": it fills from the
+// The time to the next collection, as a line of light along the foot of the title bar: it goes from the
 // last run to the next one. Drawn by a CSS animation started once per run (smooth, no timer); with reduced
 // motion, set once a minute by renderStatus. Hidden when no run is announced (late or failed).
 function runGauge(gen, due) {
-  const pill = document.querySelector(".id-st .now");
-  if (!pill) return;
-  let bar = pill.querySelector(".run-gauge");
-  if (!bar) { bar = el("span", { class: "run-gauge", "aria-hidden": "true" }, el("i")); pill.append(bar); }
+  const host = $("id-bar");
+  let bar = host.querySelector(".run-gauge");
+  if (!bar) { bar = el("span", { class: "run-gauge", "aria-hidden": "true" }, el("i")); host.append(bar); }
   bar.hidden = due === null;
   if (due === null) return;
   const now = Date.now(), done = Math.min(1, Math.max(0, (now - gen) / Math.max(1, due - gen)));
