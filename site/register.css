@@ -31,7 +31,7 @@
 .reg-days button:hover { background: color-mix(in srgb, var(--blue) 12%, transparent); }
 .reg-days button[aria-pressed="true"] { background: color-mix(in srgb, var(--blue) 22%, transparent); }
 .reg-days button[aria-pressed="true"] span { color: var(--fg-strong); }
-.reg-days i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--crit); }
+.reg-days i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--crit); box-shadow: 0 0 7px color-mix(in srgb, var(--crit) 70%, transparent); }
 .reg-days span span, .reg-days button span { margin-top: 3px; font-size: 10.5px; line-height: 1.3; color: var(--fg-dim); }
 
 .reg-box { border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); box-shadow: var(--lift); padding: 2px 20px; }

@@ -14,9 +14,10 @@ function dayKey(t) {
 }
 
 function dayLabel(t, now = Date.now()) {
-  if (dayKey(t) === dayKey(now)) return "today";
-  if (dayKey(t) === dayKey(now - 86400e3)) return "yesterday";
-  return new Date(t).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+  const date = new Date(t).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+  if (dayKey(t) === dayKey(now)) return `today · ${date}`;
+  if (dayKey(t) === dayKey(now - 86400e3)) return `yesterday · ${date}`;
+  return date;
 }
 
 // A new story lights up once, when it first appears; a redraw (period switch, fonts loaded, live update)
@@ -82,7 +83,8 @@ function incidentLine(c, started) {
     el("summary", {},
       el("span", { class: "dot", "aria-hidden": "true" }),
       // The fact only (first reported on an earlier day), not a claim that the new article brings news.
-      el("span", { class: "t" }, fresh ? statusPill(st) : null, since ? el("span", { class: "upd", text: `since ${since}` }) : null, recapPill(c.latest), link(c.latest.link, c.latest.title)),
+      since ? el("span", { class: "upd", text: `follow-up · first reported ${since}` }) : null,
+      el("span", { class: "t" }, fresh ? statusPill(st) : null, recapPill(c.latest), link(c.latest.link, c.latest.title)),
       el("span", { class: "m" }, org ? el("strong", { class: "org", translate: "no", text: org }) : null, org ? " " : null, ...rest)));
   if (fresh) glow(row, c.items[0].cluster);
   const ul = el("ul");

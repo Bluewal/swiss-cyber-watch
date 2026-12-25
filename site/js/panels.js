@@ -72,9 +72,11 @@ function chartBars({ root, W, H, padL, padB, padT, nice, slot }, series, labels)
       if (!v.value) continue;
       const h = ((H - padT - padB) * v.value) / nice;
       y -= h;
-      const r = withTip(svg("rect", { x, y, width: bw, height: h, rx: 1.5, fill: v.color, class: "bar" }), v.tip || `${s.label}: ${v.value} ${v.key}`);
+      const r = withTip(svg("rect", { x, y, width: bw, height: h, rx: 1.5, fill: v.color, class: v.glow ? "bar lit" : "bar" }), v.tip || `${s.label}: ${v.value} ${v.key}`);
+      if (v.glow) r.style.setProperty("--glow", v.glow);
       r.style.animationDelay = `${Math.round((idx / series.length) * 240)}ms`;  // one sweep, whatever the number of bars
-      root.append(r);
+      // A lit bar goes under the others: its light must not tint the bar beside it.
+      root.insertBefore(r, v.glow ? root.querySelector("rect.bar") : null);
       bars.push(r);
     }
     if (idx % every === 0) {
@@ -206,7 +208,7 @@ function renderRadar() {
       key, label: shortDate(key), short: shortDate(key),
       pickLabel: (row ? `${shortDate(key)}: ${row.rank ? `rank ${row.rank}` : "not in the top 100"} · ${share.toFixed(2)} %`
                       + (unusual(share) ? " · unusual" : "") : `${shortDate(key)}: no data`) + " · click to see the news around this day",
-      values: [{ key: "share", day: key, value: share, color: unusual(share) ? C.crit : C.blue,
+      values: [{ key: "share", day: key, value: share, color: unusual(share) ? C.crit : C.blue, glow: unusual(share) ? C.crit : null,
         tip: row ? `${shortDate(key)}: ${row.rank ? `rank ${row.rank}` : "not in the top 100"} · ${share.toFixed(2)} % of mitigated web attacks`
                    + (unusual(share) ? ` · unusual (over twice the typical ${typical.toFixed(2)} %)` : "")
                  : `${shortDate(key)}: no data` }],
@@ -269,11 +271,13 @@ function renderReports() {
   // A type and its share never part at the end of a line; the shares stand out, so the line is scanned, not read.
   $("reports-types").replaceChildren(el("b", { text: `${total} in ${last.year}` }),
     ...parts.map(([label, share]) => el("span", {}, `${label} `, el("b", { text: `${share} %` }))));
-  const months = reportMonths();
+  // A month over twice the usual level (the median of the months shown) glows: the rule of the web attacks.
+  const months = reportMonths(), usual = months.map((m) => m.n).sort((a, b) => a - b)[Math.floor(months.length / 2)];
   barChart($("reports-chart"), months.map(({ key, n }, i) => {
     const short = reportMonth(key, "short");
     return { label: `${reportMonth(key, "long")} ${key.slice(0, 4)}`, short: i === 0 || key.endsWith("-01") ? `${short} ${key.slice(2, 4)}` : short,
-      values: [{ key: "reports", value: n, color: i === months.length - 1 ? "var(--fg-strong)" : C.dim }] };
+      values: [{ key: "reports", value: n, color: i === months.length - 1 ? "var(--fg-strong)" : C.dim, glow: n > 2 * usual ? "var(--fg-strong)" : null,
+        tip: `${reportMonth(key, "long")} ${key.slice(0, 4)}: ${n} reports${n > 2 * usual ? ` · unusual (over twice the typical ${usual})` : ""}` }] };
   }), { height: 190, labels: 13, padL: 30, round: true });
 }
 
@@ -517,7 +521,7 @@ function renderFeed(period) {
           el("span", { text: ago(item.published) }),
           updated ? el("span", { text: `updated ${updated}` }) : null,
           // Three outlets, then how many more, on one line; the opened story lists them all.
-          others.length ? el("span", { title: others.join(", "), text: `also: ${others.slice(0, 3).join(", ")}${others.length > 3 ? ` +${others.length - 3}` : ""}` }) : null)));
+          others.length ? el("span", { class: "also", title: others.join(", "), text: `also: ${others.slice(0, 3).join(", ")}${others.length > 3 ? ` +${others.length - 3}` : ""}` }) : null)));
     if (fresh) glow(li, `feed:${c.items[0].cluster}`);
     feed.append(li);
   }
