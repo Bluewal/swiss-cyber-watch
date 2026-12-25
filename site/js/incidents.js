@@ -8,7 +8,8 @@
 // A line opens to show every article of the incident. Shown at first: every incident of today, at least INC_MIN and at
 // most INC_MAX (fewer on a phone); the rest behind a button that says how many of today's it hides. The red dot and
 // the lit name mark an incident first reported in the last 24 h; the yellow dot is lit for an article of the last 24 h.
-const NARROW = window.matchMedia("(max-width: 860px)").matches;
+// NARROW: the map is under the log, not beside it (style.css, .grid.board).
+const NARROW = window.matchMedia("(max-width: 1080px)").matches;
 const INC_MIN = NARROW ? 5 : 4, INC_MAX = NARROW ? 6 : 9;
 
 function dayKey(t) {
@@ -231,6 +232,7 @@ function renderIncidents(period) {
   // The first n incidents, and what was still in the news on the days shown whole.
   const log = el("div", { class: "inc-log" });
   const draw = (n) => {
+    const all = n >= total;
     log.replaceChildren();
     for (const d of days) {
       const rows = d.first.slice(0, n);
@@ -241,23 +243,25 @@ function renderIncidents(period) {
           el("div", { class: "inc-group" }, ...rows.map((e) => incidentLine(e.c, new Date(e.t).toISOString(), e.lead)),
             whole && d.still.length ? el("div", { class: "inc-stills" }, el("p", { text: "still in the news" }), ...d.still.map((e) => stillLine(e.c, e.item))) : null));
       }
-      if (!whole || (!n && !state.incOpen && total > first)) break;
+      if (!whole || (!n && !all)) break;
     }
   };
   box.append(log);
   // Beside the map (wide screens), older incidents fill the room left under today's, up to INC_MAX lines,
   // as long as the list stays within the map's own height.
-  let shown = state.incOpen ? total : NARROW ? first : Math.min(total, INC_MAX);
+  let shown = state.incOpen ? total : first;
   draw(shown);
   if (earlier.length) {
     const shown90 = ((STATS.periods || {})["90"] || {}).incident_started || {};
     box.append(el("div", { class: "inc-day" }, el("span", { text: "earlier" }), el("span", { text: `before the last ${state.days} days` })),
       el("div", { class: "inc-group" }, ...earlier.map((c) => incidentLine(c, shown90[c.items[0].cluster] || c.newest.published, c.latest, true))));
   }
-  if (!state.incOpen && !NARROW && shown > first) {
+  const most = Math.min(total, INC_MAX);
+  if (!state.incOpen && !NARROW && shown < most) {
     grid.classList.add("inc-measure");
     const room = grid.querySelector(".map-panel").offsetHeight, panel = box.closest(".inc-panel");
-    while (shown > first && panel.offsetHeight > room) draw(--shown);
+    while (shown < most && panel.offsetHeight <= room) draw(++shown);
+    if (shown > first && panel.offsetHeight > room) draw(--shown);
     grid.classList.remove("inc-measure");
   }
   const hiddenToday = Math.max(0, today - shown);
