@@ -52,22 +52,22 @@ function slidePicks() {
     if (!pick.classList.contains("ready")) requestAnimationFrame(() => requestAnimationFrame(() => pick.classList.add("ready")));
   }
 }
-/* What is new to this reader, like unread mail: an incident is new until its line in the log has been on screen
-   for three seconds. The browser keeps the articles of the incidents seen (short ids, a few kB);
-   it is never sent anywhere. By article, not by time: some incidents are recognised hours after their article was
-   read (3 of the first 25), and a time would pass them over in silence. A new incident holds no article seen; a
-   known one says how many were added. The about page has a button that turns it off and forgets the record.
-   ids: seen so far. base: what the marks compare with, fixed until new data comes, so no mark goes out under the
-   eyes. Until 22.12.2026 this followed "visits" (30 minutes, one hour): the band stayed after it had been read. */
-const SEEN_KEY = "scw-seen", SEEN_OFF_KEY = "scw-new-off", CLAIM_KEY = "scw-claim";
+/* What is new to this reader: what came since they last opened the page. The pill at the top names it; once that pill
+   has been on screen for two seconds (onceRead), everything on the page is known, and nothing is marked at the next
+   opening. Until 25.12.2026 each line of the log had to be on screen for three seconds: on a phone, an incident left
+   under "show older" stayed new for days, and the pill came back at every visit.
+   The browser keeps the articles of the incidents known (short ids, a few kB); it is never sent anywhere. By article,
+   not by time: some incidents are recognised hours after their article was read (3 of the first 25), and a time would
+   pass them over in silence. The about page has a button that turns it off and forgets the record.
+   ids: known so far. base: what the marks compare with, fixed until new data comes, so no mark goes out under the
+   eyes. Back from an article opened in the same tab is not a new opening: the marks stay. */
+const SEEN_KEY = "scw-seen", SEEN_OFF_KEY = "scw-new-off", CLAIM_KEY = "scw-claim", BASE_KEY = "scw-seen-from";
 const SEEN = { off: true, ids: new Set(), base: null, clusters: new Set(), feedFrom: null, oldest: new Map() };
-// The other stories of the feed follow a simpler rule: new until the page is loaded again. One time is kept, the
-// newest article shown. Back from an article opened in the same tab is not a new load: the marks stay.
+// The other stories of the feed: new until the page is loaded again. One time is kept, the newest article shown.
 const FEED_KEY = "scw-feed", FEED_FROM_KEY = "scw-feed-from";
 const readAt = (i) => Date.parse(i.first_seen || i.published);
-function loadFeedMark() {
-  const last = Number(localStorage.getItem(FEED_KEY)) || 0, nav = performance.getEntriesByType("navigation")[0];
-  const back = SEEN.feedFrom === null && nav && nav.type === "back_forward";
+function loadFeedMark(back) {
+  const last = Number(localStorage.getItem(FEED_KEY)) || 0;
   SEEN.feedFrom = (back && Number(sessionStorage.getItem(FEED_FROM_KEY))) || last || Infinity;  // first visit: nothing is new
   sessionStorage.setItem(FEED_FROM_KEY, String(SEEN.feedFrom));
   localStorage.setItem(FEED_KEY, String(ITEMS.reduce((t, i) => Math.max(t, readAt(i) || 0), last)));
@@ -92,7 +92,7 @@ const storedSeen = () => {
 function loadSeen() {
   try {
     SEEN.off = localStorage.getItem(SEEN_OFF_KEY) === "1";
-    if (SEEN.off) { localStorage.removeItem(SEEN_KEY); localStorage.removeItem(CLAIM_KEY); localStorage.removeItem(FEED_KEY); sessionStorage.removeItem(FEED_FROM_KEY); }
+    if (SEEN.off) { localStorage.removeItem(SEEN_KEY); localStorage.removeItem(CLAIM_KEY); localStorage.removeItem(FEED_KEY); sessionStorage.removeItem(FEED_FROM_KEY); sessionStorage.removeItem(BASE_KEY); }
     if (SEEN.off || !ITEMS.length) { SEEN.base = null; return; }
     let known = storedSeen();
     if (!known) {
@@ -102,9 +102,12 @@ function loadSeen() {
       localStorage.setItem(SEEN_KEY, known.join(" "));
       localStorage.removeItem("scw-visit");
     }
-    loadFeedMark();
+    const nav = performance.getEntriesByType("navigation")[0];
+    const back = SEEN.feedFrom === null && !!nav && nav.type === "back_forward", from = back && sessionStorage.getItem(BASE_KEY);
+    loadFeedMark(back);
     known.forEach((x) => SEEN.ids.add(x));
-    SEEN.base = new Set(SEEN.ids);
+    SEEN.base = new Set(from ? from.split(" ") : SEEN.ids);
+    sessionStorage.setItem(BASE_KEY, [...SEEN.base].join(" "));
     // Looked up in all the data, not only the period shown: a known incident with a fresh article stays known.
     SEEN.clusters = new Set(ITEMS.filter((i) => SEEN.base.has(short(i))).map((i) => i.cluster));
   } catch (e) { SEEN.off = true; SEEN.base = null; /* storage blocked: no marks */ }
@@ -117,6 +120,16 @@ function markSeen(ids) {
     if (SEEN.ids.size > 3000) { const kept = new Set(ITEMS.map(short)); SEEN.ids.forEach((x) => { if (!kept.has(x)) SEEN.ids.delete(x); }); }
     localStorage.setItem(SEEN_KEY, [...SEEN.ids].join(" "));
   } catch (e) { /* blocked */ }
+}
+// Calls back once a block has been on screen for two seconds, in a tab in front. Returns how to give up.
+function onceRead(node, done) {
+  let timer = 0, eye = null, inView = !("IntersectionObserver" in window);
+  const check = () => { clearTimeout(timer); if (inView && !document.hidden) timer = setTimeout(() => { stop(); done(); }, 2000); };
+  const stop = () => { clearTimeout(timer); if (eye) eye.disconnect(); document.removeEventListener("visibilitychange", check); };
+  document.addEventListener("visibilitychange", check);
+  if (inView) check();
+  else { eye = new IntersectionObserver((e) => { inView = e[e.length - 1].isIntersecting; check(); }, { threshold: 0.6 }); eye.observe(node); }
+  return stop;
 }
 const isNewItem = (i) => SEEN.base !== null && !SEEN.base.has(short(i));
 function storyStatus(c) {
