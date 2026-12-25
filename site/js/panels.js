@@ -261,8 +261,12 @@ const usualMonth = (months) => months.map((m) => m.n).sort((a, b) => a - b)[Math
 function renderReports() {
   const last = latestReports();
   if (!last) { $("reports-chart").replaceChildren(el("p", { class: "empty", text: "No data yet." })); return; }
+  // A month over twice the usual level (the median of the months shown) is lit, the rule of the web attacks, and the
+  // panel says so; else the same month a year earlier.
+  const months = reportMonths(), usual = usualMonth(months), odd = last.n > 2 * usual;
   $("reports-head").replaceChildren(el("b", { class: "rank", text: String(last.n) }), el("span", { text: `in ${last.month}` }),
-    last.before == null ? null : el("span", { class: "verdict", text: `${last.before} a year earlier` }));
+    odd ? el("span", { class: "verdict", text: `unusual · typical ${usual}` })
+      : last.before == null ? null : el("span", { class: "verdict", text: `${last.before} a year earlier` }));
   // One line, not a list: the site is about the incidents of the press. The types are published for the whole year.
   const total = Object.keys(REPORTS.months).filter((k) => k.startsWith(`${last.year}-`) && k <= last.key).reduce((sum, k) => sum + REPORTS.months[k], 0);
   const types = (REPORTS.types || {})[last.year] || [], vague = (t) => /^(other|unknown)$/i.test(t.name);
@@ -274,12 +278,10 @@ function renderReports() {
   // A type and its share never part at the end of a line; the shares stand out, so the line is scanned, not read.
   $("reports-types").replaceChildren(el("b", { text: `${total} in ${last.year}` }),
     ...parts.map(([label, share]) => el("span", {}, `${label} `, el("b", { text: `${share} %` }))));
-  // A month over twice the usual level (the median of the months shown) glows: the rule of the web attacks.
-  const months = reportMonths(), usual = usualMonth(months);
   barChart($("reports-chart"), months.map(({ key, n }, i) => {
     const short = reportMonth(key, "short");
     return { label: `${reportMonth(key, "long")} ${key.slice(0, 4)}`, short: i === 0 || key.endsWith("-01") ? `${short} ${key.slice(2, 4)}` : short,
-      values: [{ key: "reports", value: n, color: i === months.length - 1 ? "var(--fg-strong)" : C.dim, glow: n > 2 * usual ? "var(--fg-strong)" : null,
+      values: [{ key: "reports", value: n, color: i === months.length - 1 ? "var(--fg-strong)" : C.dim, glow: n > 2 * usual ? "color-mix(in srgb, var(--fg-strong) 60%, transparent)" : null,
         tip: `${reportMonth(key, "long")} ${key.slice(0, 4)}: ${n} reports${n > 2 * usual ? ` · unusual (over twice the typical ${usual})` : ""}` }] };
   }), { height: 190, labels: 13, padL: 30, round: true });
 }
