@@ -1,8 +1,21 @@
 /* Swiss Cyber Watch: start-up and live updates. */
 "use strict";
 
+// The feed's tabs that do not fit: an arrow on the side where there are more.
+function tabEdges() {
+  const chips = $("chips"), rest = chips.scrollWidth - chips.clientWidth - chips.scrollLeft;
+  $("tabs").classList.toggle("more-l", chips.scrollLeft > 4);
+  $("tabs").classList.toggle("more-r", rest > 4);
+}
+
 function bind() {
   bindBand();
+  $("chips").addEventListener("scroll", tabEdges, { passive: true });
+  window.addEventListener("resize", tabEdges);
+  document.querySelectorAll("#tabs .edge").forEach((b) => b.addEventListener("click", () => {
+    const chips = $("chips"), way = b.classList.contains("next") ? 1 : -1;
+    chips.scrollBy({ left: way * chips.clientWidth * .75, behavior: REDUCED ? "auto" : "smooth" });
+  }));
   document.querySelectorAll(".periods button").forEach((b) => b.addEventListener("click", () => {
     const days = Number(b.dataset.days);
     if (days === state.days) return;
