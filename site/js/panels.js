@@ -461,6 +461,11 @@ function renderFeed(period) {
     b.addEventListener("click", () => { state.cat = key; state.shown = PAGE; refilter($("chips")); });
     chips.append(b);
   }
+  slidePicks();
+  // On a phone the tabs slide sideways: the one picked is brought in full view.
+  const on = chips.querySelector(".active"), over = on.offsetLeft + on.offsetWidth + 18 - chips.clientWidth;
+  if (over > chips.scrollLeft) chips.scrollLeft = over;
+  else if (on.offsetLeft - 18 < chips.scrollLeft) chips.scrollLeft = on.offsetLeft - 18;
 
   const list = all.filter((c) => (state.cat === "all" ? shown(c) : c.latest.category === state.cat));
   $("feed-count").textContent = `(${list.length})`;

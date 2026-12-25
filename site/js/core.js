@@ -44,7 +44,7 @@ function easePanel(block, draw) {
 }
 // The blue of a switch, under the period picked (style.css, .pick): placed at once, then it slides.
 function slidePicks() {
-  for (const pick of document.querySelectorAll(".pick")) {
+  for (const pick of document.querySelectorAll(".pick, #chips")) {
     const on = pick.querySelector("button.active");
     if (!on || !on.offsetWidth) continue;
     pick.style.setProperty("--x", `${on.offsetLeft}px`);
