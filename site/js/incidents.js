@@ -275,7 +275,7 @@ function renderIncidents(period) {
 // with the period. Articles added to a known incident are left to the marks in the log: they come all day.
 let BAND = [], forgetBand = () => {};
 // Every incident of the page, those under "show older" too.
-const knowIncidents = () => markSeen(clusters(ITEMS).filter(isIncident).flatMap((c) => c.items).map(short));
+const incidentIds = () => clusters(ITEMS).filter(isIncident).flatMap((c) => c.items).map(short);
 function renderBand() {
   forgetBand();
   if (SEEN.base === null) { $("p-new").hidden = true; return; }
@@ -285,7 +285,7 @@ function renderBand() {
   $("p-new").hidden = !n;
   $("p-new").classList.remove("read");
   // No incident to name: the articles added to known ones are read with the log.
-  forgetBand = onceRead($(n ? "p-new" : "h-incidents"), knowIncidents);
+  forgetBand = onceRead($(n ? "p-new" : "h-incidents"), () => setShown("incidents", incidentIds()));
   if (!n) return;
   $("p-new-text").textContent = orgs.length ? orgs.join(", ") : `${n} incident${n > 1 ? "s" : ""}`;
   $("p-new-more").textContent = orgs.length && n > orgs.length ? `+${n - orgs.length}` : "";
@@ -295,7 +295,7 @@ function bindBand() {
   band.addEventListener("click", (e) => {
     e.preventDefault();
     band.classList.add("read");
-    knowIncidents();
+    markSeen(incidentIds());
     // One: straight to it. Several: the log, opened if one of them is below its fold.
     if (BAND.length === 1) { focusIncident(short(BAND[0].items[0])); return; }
     if (BAND.some((c) => !document.querySelector(`.inc-row[data-ids~="${short(c.items[0])}"]`))) {

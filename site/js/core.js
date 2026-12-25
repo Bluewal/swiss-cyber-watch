@@ -52,16 +52,16 @@ function slidePicks() {
     if (!pick.classList.contains("ready")) requestAnimationFrame(() => requestAnimationFrame(() => pick.classList.add("ready")));
   }
 }
-/* What is new to this reader: what came since they last opened the page. The pill at the top names it; once that pill
-   has been on screen for two seconds (onceRead), everything on the page is known, and nothing is marked at the next
-   opening. Until 25.12.2026 each line of the log had to be on screen for three seconds: on a phone, an incident left
-   under "show older" stayed new for days, and the pill came back at every visit.
+/* What is new to this reader: what came since they last opened the page. The pills at the top name it. Once a pill has
+   been on screen for two seconds (onceRead), it stays for half an hour, reloads included, or until it is followed;
+   then everything the page had is known. Until 25.12.2026 those two seconds were enough: a reload took away a pill
+   the reader had not noticed.
    The browser keeps the articles of the incidents known (short ids, a few kB); it is never sent anywhere. By article,
    not by time: some incidents are recognised hours after their article was read (3 of the first 25), and a time would
    pass them over in silence. The about page has a button that turns it off and forgets the record.
    ids: known so far. base: what the marks compare with, fixed until new data comes, so no mark goes out under the
-   eyes. Back from an article opened in the same tab is not a new opening: the marks stay. */
-const SEEN_KEY = "scw-seen", SEEN_OFF_KEY = "scw-new-off", CLAIM_KEY = "scw-claim", BASE_KEY = "scw-seen-from";
+   eyes. SHOWN_KEY: what a pill has shown and since when, for the incidents (ids) and the claims (time of the latest). */
+const SEEN_KEY = "scw-seen", SEEN_OFF_KEY = "scw-new-off", CLAIM_KEY = "scw-claim", SHOWN_KEY = "scw-shown", SHOWN_MS = 30 * 60e3;
 const SEEN = { off: true, ids: new Set(), base: null, clusters: new Set(), feedFrom: null, oldest: new Map() };
 // The other stories of the feed: new until the page is loaded again. One time is kept, the newest article shown.
 const FEED_KEY = "scw-feed", FEED_FROM_KEY = "scw-feed-from";
@@ -92,7 +92,7 @@ const storedSeen = () => {
 function loadSeen() {
   try {
     SEEN.off = localStorage.getItem(SEEN_OFF_KEY) === "1";
-    if (SEEN.off) { localStorage.removeItem(SEEN_KEY); localStorage.removeItem(CLAIM_KEY); localStorage.removeItem(FEED_KEY); sessionStorage.removeItem(FEED_FROM_KEY); sessionStorage.removeItem(BASE_KEY); }
+    if (SEEN.off) { localStorage.removeItem(SEEN_KEY); localStorage.removeItem(CLAIM_KEY); localStorage.removeItem(FEED_KEY); localStorage.removeItem(SHOWN_KEY); sessionStorage.removeItem(FEED_FROM_KEY); }
     if (SEEN.off || !ITEMS.length) { SEEN.base = null; return; }
     let known = storedSeen();
     if (!known) {
@@ -103,11 +103,10 @@ function loadSeen() {
       localStorage.removeItem("scw-visit");
     }
     const nav = performance.getEntriesByType("navigation")[0];
-    const back = SEEN.feedFrom === null && !!nav && nav.type === "back_forward", from = back && sessionStorage.getItem(BASE_KEY);
-    loadFeedMark(back);
+    loadFeedMark(SEEN.feedFrom === null && !!nav && nav.type === "back_forward");
     known.forEach((x) => SEEN.ids.add(x));
-    SEEN.base = new Set(from ? from.split(" ") : SEEN.ids);
-    sessionStorage.setItem(BASE_KEY, [...SEEN.base].join(" "));
+    markSeen(shownBefore("incidents"));
+    SEEN.base = new Set(SEEN.ids);
     // Looked up in all the data, not only the period shown: a known incident with a fresh article stays known.
     SEEN.clusters = new Set(ITEMS.filter((i) => SEEN.base.has(short(i))).map((i) => i.cluster));
   } catch (e) { SEEN.off = true; SEEN.base = null; /* storage blocked: no marks */ }
@@ -120,6 +119,24 @@ function markSeen(ids) {
     if (SEEN.ids.size > 3000) { const kept = new Set(ITEMS.map(short)); SEEN.ids.forEach((x) => { if (!kept.has(x)) SEEN.ids.delete(x); }); }
     localStorage.setItem(SEEN_KEY, [...SEEN.ids].join(" "));
   } catch (e) { /* blocked */ }
+}
+const readShown = () => { try { return JSON.parse(localStorage.getItem(SHOWN_KEY)) || {}; } catch (e) { return {}; } };
+// A pill has shown these: its half hour starts, and starts again only for something it had not shown.
+function setShown(kind, ids) {
+  try {
+    if (localStorage.getItem(SEEN_OFF_KEY) === "1") return;
+    const all = readShown(), had = new Set((all[kind] || {}).ids);
+    if (all[kind] && ids.every((x) => had.has(x))) return;
+    localStorage.setItem(SHOWN_KEY, JSON.stringify({ ...all, [kind]: { at: Date.now(), ids } }));
+  } catch (e) { /* blocked */ }
+}
+// What a pill showed more than half an hour ago: known from now on.
+function shownBefore(kind) {
+  const all = readShown(), one = all[kind];
+  if (!one || !Array.isArray(one.ids) || Date.now() - one.at < SHOWN_MS) return [];
+  delete all[kind];
+  localStorage.setItem(SHOWN_KEY, JSON.stringify(all));
+  return one.ids;
 }
 // Calls back once a block has been on screen for two seconds, in a tab in front. Returns how to give up.
 function onceRead(node, done) {
