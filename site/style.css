@@ -23,16 +23,15 @@
   --glow: rgba(46, 107, 212, .20);
   --top-bg: rgba(10, 14, 23, .82);
   --tint: rgba(255, 255, 255, .015);
-  --inner-light: rgba(255, 255, 255, .055);
-  /* The panels: lit from above, a thin light along their top edge, a soft shadow under them. */
+  /* The panels: lit from above, a soft shadow under them. */
   --panel-top: #111929;
   --panel-bottom: #0D1320;
   --panel: linear-gradient(180deg, var(--panel-top), var(--panel-bottom) 240px);
-  --lift: inset 0 1px 0 var(--inner-light), 0 16px 32px -26px var(--shadow);
+  --lift: 0 16px 32px -26px var(--shadow);
   --fill: rgba(130, 160, 205, .10);
-  /* Corners: nearly square, like a tool. Panels and tooltips, then what sits inside them. Pills and lamps stay round. */
-  --radius: 6px;
-  --radius-in: 4px;
+  /* Corners: panels and tooltips, then what sits inside them. Pills and lamps stay round. */
+  --radius: 10px;
+  --radius-in: 6px;
   --shadow: rgba(0, 0, 0, .9);
   --tip-shadow: rgba(0, 0, 0, .45);
   --partial: rgba(124, 139, 166, .07);
@@ -291,7 +290,7 @@ main { padding-bottom: 40px; }
 /* A period to pick, in the header of the block it commands (the log and its map; the web attacks). Tinted and outlined
    like the name of an organisation, in blue: a setting does not outshine the incidents. The blue slides to
    the one picked (js/core.js, slidePick, sets --x and --w). */
-.pick { position: relative; display: flex; border-radius: var(--radius); padding: 3px; background: var(--fill); }
+.pick { position: relative; display: flex; border-radius: calc(var(--radius-in) + 3px); padding: 3px; background: var(--fill); }
 .periods.pick { gap: 0; }
 .pick::before { content: ""; position: absolute; top: 3px; bottom: 3px; left: 0; width: var(--w, 0); transform: translateX(var(--x, 3px)); border-radius: var(--radius-in); background: color-mix(in srgb, var(--blue) 11%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 45%, transparent); }
 /* A touch of spring at the end of the slide. */
@@ -578,7 +577,7 @@ main { padding-bottom: 40px; }
 .inc-row li a:hover { color: var(--blue); }
 .inc-row .info { color: var(--fg-dim); font-size: 13px; }
 #inc-more.alert { color: var(--crit); border-color: color-mix(in srgb, var(--crit) 40%, transparent); }
-.incidents .inc-place { display: inline-flex; width: auto; gap: 6px; margin: 0 0 10px; }
+.incidents .inc-place { display: inline-flex; width: auto; align-self: start; gap: 6px; margin: 0 0 10px; }
 /* A quiet period (js/incidents.js, quietBlock): the fact, the state of the sources, the longer period by day. */
 .quiet { padding: 6px 0 14px; }
 .quiet-t { margin: 0; font-family: var(--read); font-size: 19px; line-height: 1.35; font-weight: 500; color: var(--fg-strong); text-wrap: balance; }
