@@ -108,7 +108,6 @@ async function applyUpdate() {
   renderStatus();
   renderSources();
   renderRansomware();
-  renderTicker();
   render();
   renderBand();
   renderClaimBand();
@@ -154,7 +153,6 @@ async function init() {
   renderStatus();
   renderSources();
   renderRansomware();
-  renderTicker();
   render();
   renderBand();
   renderClaimBand();

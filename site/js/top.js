@@ -1,39 +1,5 @@
-/* Swiss Cyber Watch: the top of the page: the ticker, the status of the collection, the run gauge and the opening. */
+/* Swiss Cyber Watch: the top of the page: the status of the collection, the run gauge and the opening. */
 "use strict";
-
-// On a touch screen, the ticker stops while a finger rests on it and for 3 seconds after, to read a title
-// (on a mouse, hover does it: style.css). Text that moves for more than 5 seconds can be paused (WCAG 2.2.2).
-let tickerTimer = 0;
-function tickerTouch() {
-  const box = document.querySelector(".ticker");
-  if (!box || box.dataset.touch) return;
-  box.dataset.touch = "1";
-  box.addEventListener("touchstart", () => { clearTimeout(tickerTimer); box.classList.add("held"); }, { passive: true });
-  const release = () => { clearTimeout(tickerTimer); tickerTimer = setTimeout(() => box.classList.remove("held"), 3000); };
-  box.addEventListener("touchend", release, { passive: true });
-  box.addEventListener("touchcancel", release, { passive: true });
-}
-
-function renderTicker() {
-  tickerTouch();
-  const track = $("ticker");
-  track.replaceChildren();
-  const recent = clusters(ITEMS.filter((i) => i.swiss && i.category !== "other"))
-    .sort((a, b) => b.newest.published.localeCompare(a.newest.published)).slice(0, 12);
-  // Unchanged after a live update: left running, so the scrolling text does not jump back to the start.
-  const sig = recent.map((c) => c.latest.link + c.latest.title).join("|");
-  if (track.dataset.sig === sig) return;
-  track.dataset.sig = sig;
-  const cls = { incident: "", law: "law", advisory: "adv", policy: "pol" };
-  for (const c of recent) {
-    const href = safeHref(c.latest.link);
-    const node = href ? el("a", { href, rel: "noopener noreferrer", class: cls[c.latest.category] || "" })
-                      : el("span", { class: cls[c.latest.category] || "" });
-    node.append(el("b", { text: (TAG_LABEL[c.latest.category] || "").toUpperCase() }), c.latest.title);
-    track.append(node);
-  }
-  track.style.animationDuration = `${Math.max(40, recent.length * 9)}s`;
-}
 
 // When each story began: its first article among those that `keep` accepts, over all stored articles
 // (a story that began before the period is a continuing one). Same rule as story_starts() in collector/stories.py.
