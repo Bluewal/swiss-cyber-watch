@@ -64,7 +64,7 @@ function runGauge(gen, due) {
   bar.dataset.due = String(due);
   const fill = bar.firstChild;
   fill.style.setProperty("--from", done.toFixed(3));
-  fill.style.animationDuration = `${Math.max(0, due - now)}ms`;
+  fill.style.animationDuration = `${Math.max(0, due - now)}ms, 1.6s`;  // run-fill, run-in
   fill.style.animationName = "none";
   void fill.offsetWidth;  // restart from the new run
   fill.style.animationName = "";
