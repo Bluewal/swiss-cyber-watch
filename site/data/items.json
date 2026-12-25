@@ -172,7 +172,7 @@
   "ai_target": "RailAway",
   "ai_same": "5f31e53a174fda29",
   "first_seen": "2026-12-24T16:47:54Z",
-  "cluster": "5f31e53a174fda29",
+  "cluster": "3590d81e57d26a74",
   "places": [
    "Lucerne"
   ],
@@ -204,7 +204,7 @@
   "ai_target": "RailAway",
   "ai_same": "5f31e53a174fda29",
   "first_seen": "2026-12-24T16:17:54Z",
-  "cluster": "5f31e53a174fda29",
+  "cluster": "3590d81e57d26a74",
   "places": [
    "Lucerne"
   ],
@@ -236,7 +236,7 @@
   "ai_target": "RailAway",
   "ai_same": "5f31e53a174fda29",
   "first_seen": "2026-12-24T16:17:54Z",
-  "cluster": "5f31e53a174fda29",
+  "cluster": "3590d81e57d26a74",
   "places": [
    "Lucerne"
   ],
@@ -268,7 +268,7 @@
   "ai_target": "RailAway",
   "ai_same": "5f31e53a174fda29",
   "first_seen": "2026-12-24T15:48:11Z",
-  "cluster": "5f31e53a174fda29",
+  "cluster": "3590d81e57d26a74",
   "places": [
    "Lucerne"
   ],
@@ -300,7 +300,7 @@
   "ai_target": "RailAway",
   "ai_same": "5f31e53a174fda29",
   "first_seen": "2026-12-24T15:48:11Z",
-  "cluster": "5f31e53a174fda29",
+  "cluster": "3590d81e57d26a74",
   "places": [
    "Lucerne"
   ],
@@ -332,7 +332,7 @@
   "ai_target": "RailAway",
   "ai_same": "",
   "first_seen": "2026-12-24T15:17:58Z",
-  "cluster": "5f31e53a174fda29",
+  "cluster": "3590d81e57d26a74",
   "places": [
    "Lucerne"
   ],
@@ -364,7 +364,7 @@
   "ai_target": "RailAway",
   "ai_same": "",
   "first_seen": "2026-12-24T15:17:58Z",
-  "cluster": "5f31e53a174fda29",
+  "cluster": "3590d81e57d26a74",
   "places": [
    "Lucerne"
   ],
@@ -489,6 +489,38 @@
   "place_seat": true,
   "org": "Interdiscount",
   "town": "Jegenstorf"
+ },
+ {
+  "id": "3590d81e57d26a74",
+  "title": "Cyberangriffe und Datenlecks – Datenleck bei RailAway trifft rund 31'000 Kundenkonten",
+  "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-datenleck-bei-railaway-trifft-rund-31-000-kundenkonten",
+  "source": "srf",
+  "source_name": "SRF News",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-24T09:03:46Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Luzern",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "RailAway",
+  "ai_same": "5f31e53a174fda29",
+  "first_seen": "2026-12-25T08:47:55Z",
+  "cluster": "3590d81e57d26a74",
+  "places": [
+   "Lucerne"
+  ],
+  "zefix": [
+   "Luzern"
+  ],
+  "place_seat": true,
+  "org": "RailAway",
+  "town": "Lucerne"
  },
  {
   "id": "c5ccf8aa47f704b3",

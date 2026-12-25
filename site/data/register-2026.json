@@ -55,7 +55,7 @@
   },
   {
    "id": "5f31e53a174fda29",
-   "start": "2026-12-24T15:00:30Z",
+   "start": "2026-12-24T09:03:46Z",
    "org": "RailAway",
    "place": "Lucerne",
    "canton": "LU",
@@ -63,6 +63,16 @@
    "in_title": true,
    "fixes": "",
    "articles": [
+    {
+     "id": "3590d81e57d26a74",
+     "published": "2026-12-24T09:03:46Z",
+     "source": "srf",
+     "source_name": "SRF News",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriffe und Datenlecks – Datenleck bei RailAway trifft rund 31'000 Kundenkonten",
+     "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-datenleck-bei-railaway-trifft-rund-31-000-kundenkonten"
+    },
     {
      "id": "5f31e53a174fda29",
      "published": "2026-12-24T15:00:30Z",
