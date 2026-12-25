@@ -693,11 +693,16 @@ li.glow .new-pill { animation: pop .45s cubic-bezier(.2, .8, .2, 1) .3s both; }
 
 /* Feed */
 /* The kinds as tabs: the one picked is underlined. On a phone they are one line that slides sideways. */
-#chips.chips { position: relative; gap: 4px 22px; margin: 0 0 4px; border-bottom: 1px solid var(--border); }
-#chips .chip { border: 0; border-radius: 0; padding: 7px 0 10px; background: none; color: var(--fg-dim); font-weight: 500; }
+/* One line at every width: what does not fit slides sideways, and only sideways (a single pixel of height too many
+   and a phone lets the finger drag the tabs up and down). */
+#chips.chips { position: relative; flex-wrap: nowrap; gap: 22px; margin: 0 0 4px; border-bottom: 1px solid var(--border); overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
+#chips.chips::-webkit-scrollbar { display: none; }
+#chips .chip { flex: none; white-space: nowrap; border: 0; border-radius: 0; padding: 7px 0 10px; background: none; color: var(--fg-dim); font-weight: 500; }
+#chips .chip:active { transform: none; }
+#chips .chip:focus-visible { outline-offset: -2px; }  /* inside the line, which cuts what sticks out */
 #chips .chip:hover, #chips .chip.active { color: var(--fg-strong); }
 /* The line slides to the tab picked (js/core.js, slidePicks, sets --x and --w). */
-#chips::before { content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; border-radius: 1px; width: var(--w, 0); transform: translateX(var(--x, 0)); background: var(--blue); }
+#chips::before { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; border-radius: 1px; width: var(--w, 0); transform: translateX(var(--x, 0)); background: var(--blue); }
 @media (prefers-reduced-motion: no-preference) { #chips.ready::before { transition: transform .25s cubic-bezier(.25, 1, .5, 1), width .25s cubic-bezier(.25, 1, .5, 1); } }
 .feed-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
 .panel .feed-head h2 { margin-bottom: 0; }
@@ -715,7 +720,7 @@ li.glow .new-pill { animation: pop .45s cubic-bezier(.2, .8, .2, 1) .3s both; }
 .chip.active { border-color: var(--blue); color: var(--fg-strong); background: color-mix(in srgb, var(--blue) 10%, transparent); }
 .chip.active b { color: var(--blue); }
 .feed { list-style: none; margin: 0; padding: 0; }
-.feed li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; padding: 13px 4px; border-top: 1px solid var(--border); animation: fadein .35s ease both; }
+.feed li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; padding: 10px 4px; border-top: 1px solid var(--border); animation: fadein .35s ease both; }
 @keyframes fadein { from { opacity: 0; transform: translateY(4px); } }
 .feed li.old { animation: none; }
 .feed.refilter li, .feed.refilter li.old { animation: refilter .22s ease-out both; }
@@ -725,7 +730,7 @@ li.glow .new-pill { animation: pop .45s cubic-bezier(.2, .8, .2, 1) .3s both; }
 .feed .title { font-family: var(--read); font-size: 15.5px; letter-spacing: 0; }
 .feed .title a { color: var(--fg-strong); }
 .feed .title a:hover { color: var(--blue); }
-.feed .info { color: var(--fg-dim); font: 13px/1.6 var(--read); margin-top: 3px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.feed .info { color: var(--fg-dim); font: 13px/1.6 var(--read); margin-top: 2px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 /* A dot between the pieces after the language tag: "20 minutes · 4 h ago" does not read as a duration. */
 .feed .info > span:not(.lang) + span::before { content: "·"; margin-right: 10px; opacity: .7; }
 .cat { font-weight: 700; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; padding: 1px 6px; border-radius: 4px; border: 1px solid currentColor; align-self: start; justify-self: start; margin-top: 3px; color: var(--fg-dim); }
@@ -820,12 +825,11 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
   .bars li { font-size: 11.5px; padding: 2px 6px; }
 
   /* feed: the category tag sits in front of the title instead of on its own line */
-  #chips.chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -18px; padding-inline: 18px; scroll-padding-inline: 18px; }
-  #chips.chips::-webkit-scrollbar { display: none; }
-  #chips .chip { flex: none; white-space: nowrap; min-height: 42px; }
+  #chips.chips { margin-inline: -18px; padding-inline: 18px; scroll-padding-inline: 18px; }
+  #chips .chip { min-height: 42px; }
   .feed li { display: block; padding: 12px 2px; }
   .feed .cat { float: left; margin: 3px 8px 0 0; }
-  .feed .title { line-height: 1.45; }
+  .feed .title { display: flow-root; line-height: 1.45; }  /* a long title stays beside its kind */
   .filters { width: 100%; }
   .filters input[type=search] { flex: 1 1 140px; min-width: 0; }
   .filters select { flex: 1 1 120px; min-width: 0; }

@@ -453,7 +453,8 @@ function renderFeed(period) {
   const shown = (c) => !browsing || c.latest.category !== "other";
   counts.all = all.filter(shown).length;
 
-  const chips = $("chips");
+  const chips = $("chips"), left = chips.dataset.cat === state.cat ? chips.scrollLeft : null;
+  chips.dataset.cat = state.cat;
   chips.replaceChildren();
   for (const [key, label] of CATS) {
     const b = el("button", { type: "button", class: "chip" + (state.cat === key ? " active" : ""), "aria-pressed": String(state.cat === key) },
@@ -462,9 +463,10 @@ function renderFeed(period) {
     chips.append(b);
   }
   slidePicks();
-  // On a phone the tabs slide sideways: the one picked is brought in full view.
+  // On a phone the tabs slide sideways: the one picked is brought in full view; new data leaves them where they are.
   const on = chips.querySelector(".active"), over = on.offsetLeft + on.offsetWidth + 18 - chips.clientWidth;
-  if (over > chips.scrollLeft) chips.scrollLeft = over;
+  if (left !== null) chips.scrollLeft = left;
+  else if (over > chips.scrollLeft) chips.scrollLeft = over;
   else if (on.offsetLeft - 18 < chips.scrollLeft) chips.scrollLeft = on.offsetLeft - 18;
 
   const list = all.filter((c) => (state.cat === "all" ? shown(c) : c.latest.category === state.cat));

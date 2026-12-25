@@ -86,7 +86,7 @@
   .reg-box th, .reg-box td { padding: 0; border: 0; }
   .reg-box .d, .reg-box .p, .reg-box .n { grid-row: 1; font-size: 12px; line-height: 1.6; color: var(--chart-dim); }
   .reg-box .p::before { content: "· "; }
-  .reg-box .p small { display: inline; font-size: 12px; color: inherit; }
+  .reg-box .p small { display: inline; font: inherit; color: inherit; }
   .reg-box .p small::before { content: " ("; } .reg-box .p small::after { content: ")"; }
   .reg-box .n span { display: inline; }
   .reg-box tbody th { grid-column: 1 / -1; margin-top: 4px; font-size: 15px; }
