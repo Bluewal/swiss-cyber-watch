@@ -79,13 +79,13 @@ function renderBrief() {
   const tile = (id, cls, label, value, bars, sub, go, source, full) => {
     let t = $(id);
     if (!t) {
-      t = el("a", { id, class: `kpi ${cls}`, href: "#" },
+      t = el("a", { id, class: `kpi ${cls}`, href: `#${go}` },
         // label: a string, or [optional start, words, optional end]: the optional parts are left out on narrow screens.
         el("div", { class: "k-top" }, Array.isArray(label)
           ? el("span", { class: "k-lbl" }, el("span", { class: "k-wide", text: label[0] }), label[1], el("span", { class: "k-wide k-end", text: label[2] || "" }))
           : el("span", { class: "k-lbl", text: label }), el("span", { class: "k-win" })),
         el("b", { class: "num" }, el("span", { class: "v" })), el("div", { class: "spark" }), el("div", { class: "k-meta" }));
-      t.addEventListener("click", (e) => { e.preventDefault(); goTo(go, source); });
+      t.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); goTo(go, source); });
     }
     // Each tile has its own period, always the same: the summary does not move with the period of the log.
     t.querySelector(".k-win").textContent = full || win;
@@ -94,8 +94,8 @@ function renderBrief() {
     countUp(t.querySelector(".num .v"), value);
     const spark = t.querySelector(".spark");
     spark.replaceChildren(bars);
-    // sub: a string, or [words shown on narrow screens only, words].
-    if (Array.isArray(sub)) t.querySelector(".k-meta").replaceChildren(el("span", { class: "k-narrow", text: sub[0] }), sub[1]);
+    // sub: a string, or [words left out on narrow screens, words].
+    if (Array.isArray(sub)) t.querySelector(".k-meta").replaceChildren(el("span", { class: "k-wide", text: sub[0] }), sub[1]);
     else t.querySelector(".k-meta").textContent = sub;
     return t;
   };
@@ -106,10 +106,10 @@ function renderBrief() {
   const latest = starts.length ? `latest ${ago(starts[starts.length - 1])}` : past.length ? `latest ${ago(past[past.length - 1])}` : "none in 90 days";
   // Without the collector's figures (file not loaded) there is no tile: a zero would be false.
   const tiles = !figures(TILE_DAYS) ? [] : [
-    // "Reported": counted from press and official reports, not every incident in Switzerland. On a phone the
-    // word moves from the label (it would wrap) to the line below.
+    // "Reported": counted from press and official reports, not every incident in Switzerland. On a phone
+    // the word would wrap: the title of the log, right below, says it.
     tile("k-inc", "crit", ["reported ", "incidents"], F.incidents || 0, dayBars(byDay(Object.values(F.incident_started || {})), C.crit, null, dim),
-      ["reported · ", `new · ${latest}`], "h-incidents"),
+      ["new · ", latest], "h-incidents"),
   ];
   const rwData = STATS.ransomware || {};
   if (tiles.length) tiles[0].classList.toggle("nil", !F.incidents);

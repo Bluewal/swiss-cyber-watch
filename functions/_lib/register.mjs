@@ -82,7 +82,7 @@ ${index ? `<link rel="canonical" href="${ORIGIN}${path}">` : '<meta name="robots
 <body>
 <header class="top">
   <div class="wrap topbar">
-    <a class="brand" href="/"><span class="dot" aria-hidden="true"></span><span class="brand-text">swiss-cyber-watch</span></a>
+    <a class="brand" href="/"><span class="dot" aria-hidden="true"></span><span class="brand-text" translate="no">swiss-cyber-watch</span></a>
     <div class="topnav"><nav class="periods" aria-label="Pages">${NAV.map(([href, name]) => `<a class="navlink${name === "register" ? " active" : ""}" href="${href}">${name}</a>`).join("")}</nav></div>
   </div>
 </header>

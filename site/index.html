@@ -38,9 +38,10 @@
 <script src="js/main.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#content">Skip to the content</a>
 <header class="top">
   <div class="wrap topbar">
-    <a class="brand" href="./"><span class="dot" aria-hidden="true"></span><span class="brand-text">swiss-cyber-watch</span></a>
+    <a class="brand" href="./"><span class="dot" aria-hidden="true"></span><span class="brand-text" translate="no">swiss-cyber-watch</span></a>
     <div class="topnav">
       <a class="navlink" href="about.html">about</a>
       <a class="navlink" href="/register" title="Every incident since the collection started, kept for good">register</a>
@@ -51,13 +52,13 @@
 </header>
 <div class="ticker" role="region" aria-label="Latest headlines"><div class="ticker-track" id="ticker"></div></div>
 
-<main class="wrap">
+<main class="wrap" id="content" tabindex="-1">
   <section class="idband" id="idband">
     <div class="id-bar" aria-hidden="true"><span class="lamp"></span><span class="lamp"></span><span class="lamp b"></span><span class="cmdline"><span class="host"><span class="u">blueteam</span>@<span class="p">swisscyberwat.ch</span>:~</span>$ <span class="typed">watch -n 1800 cyber --country CH</span><span class="cur"></span></span></div>
     <div class="id-l">
       <img class="id-mark" src="mark.svg" width="52" height="52" alt="">
       <div class="id-txt">
-        <h1 class="name">Swiss Cyber Watch</h1>
+        <h1 class="name" translate="no">Swiss Cyber Watch</h1>
         <p class="tagline">Swiss cyber incidents from the press: who was hit, where and when.</p>
       </div>
     </div>
