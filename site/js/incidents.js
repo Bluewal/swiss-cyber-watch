@@ -78,12 +78,12 @@ function incidentLine(c, started) {
   // The organisation hit, under the register's name for it, in bold first:
   // who was hit, readable whatever the headline's language.
   const org = storyOrg(c);
-  const row = el("details", { class: "inc-row" + (recent ? " recent" : "") + (fresh ? " fresh" : ""),
+  const row = el("details", { class: "inc-row" + (recent ? " recent" : since ? " follow" : "") + (fresh ? " fresh" : ""),
                               "data-ids": c.items.map((i) => i.id.slice(0, 8)).join(" "), "data-places": places.join("|") },
     el("summary", {},
       el("span", { class: "dot", "aria-hidden": "true" }),
       // The fact only (first reported on an earlier day), not a claim that the new article brings news.
-      since ? el("span", { class: "upd", text: `follow-up · first reported ${since}` }) : null,
+      since ? el("span", { class: "upd" }, el("b", { text: "follow-up" }), `first reported ${since}`) : null,
       el("span", { class: "t" }, fresh ? statusPill(st) : null, recapPill(c.latest), link(c.latest.link, c.latest.title)),
       el("span", { class: "m" }, org ? el("strong", { class: "org", translate: "no", text: org }) : null, org ? " " : null, ...rest)));
   if (fresh) glow(row, c.items[0].cluster);
@@ -171,8 +171,8 @@ function renderIncidents(period) {
   // A period that reaches back before the collection says so on the same line: the log never jumps.
   const followUps = F && !state.place ? all.length - (F.incidents || 0) : 0;
   if (F && !state.place && (F.incidents || followUps > 0)) {
-    const parts = [F.incidents ? " new" : "No new incident"];
-    if (followUps > 0) parts.push(`${followUps} follow-up${followUps > 1 ? "s" : ""} of earlier ${F.incidents ? "incidents" : "ones"}`);
+    const parts = [F.incidents ? ` new in ${state.days} days` : `No new incident in ${state.days} days`];
+    if (followUps > 0) parts.push(`${followUps} older, in the news again`);
     if (partialPeriod()) parts.push(`incomplete before ${shortDate(localDay(coverageStart()))}`);
     // The number runs from the one shown to the one of the period picked (21 -> 34).
     const n = el("span", { "data-v": String(LOG_COUNT || F.incidents) });

@@ -561,7 +561,10 @@ main { padding-bottom: 40px; }
 /* New: first reported in the last 24 hours, as on the map. A follow-up, grey, is news of an older one. */
 .inc-row.recent, .inc-row.recent .dot { --c: var(--crit); }
 .inc-row.recent .dot { background: var(--c); opacity: 1; }
-.inc-row .upd { color: var(--fg-dim); font: 13px/1.6 var(--read); margin-bottom: -4px; }
+.inc-row .upd { display: flex; align-items: center; gap: 8px; color: var(--fg-dim); font: 13px/1.6 var(--read); margin-bottom: 2px; }
+.inc-row .upd b { color: var(--fg); font: 500 11px/1.6 var(--mono); letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--control-line); border-radius: 4px; padding: 0 6px; }
+/* Its name in neutral: a red name is an attack first reported that day. */
+.inc-row.follow .m .org { color: var(--fg); background: var(--fill); border-color: color-mix(in srgb, var(--fg-dim) 35%, transparent); }
 /* Headlines in a reading font, at most two lines: the full title is in the open line and on the article. */
 .inc-row .t { font-family: var(--read); font-size: 15.5px; font-weight: 500; letter-spacing: 0; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .inc-row .t a { color: var(--fg-strong); padding-block: 3px; }  /* a touch target of 24 px or more */
