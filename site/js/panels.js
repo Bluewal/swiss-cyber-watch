@@ -344,7 +344,8 @@ const CLAIM_FRESH_MS = 24 * 3600e3;
 const freshClaim = (c) => Date.now() - Date.parse(c.at) <= CLAIM_FRESH_MS;
 
 // The pill at the top, for the claims new to this reader: one time is kept, the latest claim already seen (its own
-// time, not the visit's). Seen: the pill on screen (onceRead), or followed. First visit: none is new.
+// time, not the visit's). Seen: half an hour after the pill was on screen (core.js, SHOWN_KEY), or followed. First
+// visit: none is new.
 let forgetClaims = () => {};
 function renderClaimBand() {
   const pill = $("p-claim"), latest = ((STATS.ransomware || {}).latest_claims || []);
@@ -354,7 +355,9 @@ function renderClaimBand() {
   let n = 0;
   const seen = () => { try { if (localStorage.getItem(SEEN_OFF_KEY) !== "1") localStorage.setItem(CLAIM_KEY, latest[0].at); } catch (e) { /* blocked */ } };
   try {
-    const last = localStorage.getItem(CLAIM_KEY);
+    const [shown] = shownBefore("claims");
+    let last = localStorage.getItem(CLAIM_KEY);
+    if (shown && last !== null && shown > last) localStorage.setItem(CLAIM_KEY, last = shown);  // never back to an older one
     if (last === null) seen(); else n = latest.filter((c) => c.at > last).length;
   } catch (e) { return; }
   if (!n) return;
@@ -362,7 +365,7 @@ function renderClaimBand() {
   pill.hidden = false;
   pill.classList.remove("read");
   pill.onclick = (e) => { e.preventDefault(); seen(); pill.classList.add("read"); goTo("h-rw"); };
-  forgetClaims = onceRead(pill, seen);
+  forgetClaims = onceRead(pill, () => setShown("claims", [latest[0].at]));
 }
 
 function renderRansomware() {
