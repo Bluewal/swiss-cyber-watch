@@ -10,7 +10,7 @@
 // the lit name mark an incident first reported in the last 24 h; the yellow dot is lit for an article of the last 24 h.
 // NARROW: the map is under the log, not beside it (style.css, .grid.board).
 const NARROW = window.matchMedia("(max-width: 1080px)").matches;
-const INC_MIN = NARROW ? 5 : 4, INC_MAX = NARROW ? 6 : 9;
+const INC_MIN = NARROW ? 5 : 3, INC_MAX = NARROW ? 6 : 9;
 
 function dayKey(t) {
   const d = new Date(t);
@@ -134,10 +134,10 @@ function logDays(list, started) {
   return [...days.values()].sort(latest);
 }
 
-// A quiet period: fewer than QUIET_MIN incidents in the log (one more beside the map, where there is room).
+// A quiet period: fewer than QUIET_MIN incidents in the log.
 // It is then completed with the latest ones before
 // the period, under their own heading, so the log is never an empty box and never passes them off as recent.
-const QUIET_MIN = NARROW ? 3 : 4;
+const QUIET_MIN = 3;
 function earlierIncidents(shown, n) {
   const ids = new Set(shown.map((c) => c.items[0].cluster)), since = dataTime() - state.days * 86400e3;
   return clusters(ITEMS.filter((i) => i.swiss))

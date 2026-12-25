@@ -545,7 +545,9 @@ main { padding-bottom: 40px; }
   .places { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
   .places .place-btn { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; padding: 7px 8px; margin-inline: -8px; width: calc(100% + 16px);
     text-align: left; background: none; border-color: transparent; border-radius: var(--radius-in); }
-  .places:not(:has(li:nth-child(6))) { grid-template-columns: minmax(0, 1fr); }  /* a calm week: one line each */
+  /* Three rows at most, so the map stays the larger part of its panel: the six places most hit (the map has them all). */
+  .places li:nth-child(n + 7) { display: none; }
+  .places:not(:has(li:nth-child(4))) { grid-template-columns: minmax(0, 1fr); }  /* a calm week: one line each */
   .places li { border-top: 1px solid var(--border); }
   .places li.no-place { border: 0; justify-content: center; }
   .places .place-btn .who { display: block; grid-column: 1 / -1; color: var(--fg-dim); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
