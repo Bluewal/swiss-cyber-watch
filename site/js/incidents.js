@@ -153,6 +153,7 @@ function quietBlock() {
 let LOG_COUNT = 0;  // the number last shown above the log
 
 function renderIncidents(period) {
+  renderCommand();
   const box = $("incidents");
   // Same definition as the "incidents" key figure: Swiss-related stories whose headline reports an
   // incident. All of them, the most recently reported first, so the list and the figure always agree.
