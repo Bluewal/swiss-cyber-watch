@@ -247,12 +247,12 @@ main { padding-bottom: 40px; }
 /* The smallest phones: no room for the path, nor for the count beside the word of a fault. */
 @media (max-width: 374px) { .id-bar .path, .id-st:has(.it.warn) .src { display: none; } .id-st { gap: 10px; } }
 /* The run gauge (js/top.js, runGauge): along the foot of the title bar, a trail of light from the last collection to
-   the next, out of nothing up to a small bright tip. Due: the whole line, breathing until the new data arrives. */
+   the next, faint at its start (never lost on the bar's border), up to a small bright tip. Due: the whole line, breathing until the new data arrives. */
 .run-gauge { position: absolute; left: 0; right: 0; bottom: -7px; height: 13px; overflow: hidden; pointer-events: none; }
 /* Moved with transform, never width: a width animated for half an hour laid the whole page out about
    30 times a second (a quarter of the main thread, idle, measured 21.12.2026: laggy on Windows). */
 .run-gauge i { position: absolute; inset: 0; transform: translateX(calc((var(--now, 0) - 1) * 100%)); animation: run-fill linear both; }
-.run-gauge i::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--blue) 14%, transparent) 40%, color-mix(in srgb, var(--blue) 50%, transparent) 80%, var(--blue)); }
+.run-gauge i::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--blue) 30%, transparent) 40%, color-mix(in srgb, var(--blue) 55%, transparent) 80%, var(--blue)); }
 /* The tip: a long tail behind, a round head in front, so the light is not cut. */
 .run-gauge i::after { --g: color-mix(in srgb, var(--blue) 50%, transparent), transparent; content: ""; position: absolute; right: -8px; top: 0; width: 56px; height: 13px;
   background: radial-gradient(4px 1.5px at 48px 50%, var(--fg-strong), transparent),
