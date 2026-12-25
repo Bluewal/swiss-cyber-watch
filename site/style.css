@@ -30,7 +30,9 @@
   --panel: linear-gradient(180deg, var(--panel-top), var(--panel-bottom) 240px);
   --lift: inset 0 1px 0 var(--inner-light), 0 16px 32px -26px var(--shadow);
   --fill: rgba(130, 160, 205, .10);
-  --radius: 14px;
+  /* Corners: nearly square, like a tool. Panels and tooltips, then what sits inside them. Pills and lamps stay round. */
+  --radius: 6px;
+  --radius-in: 4px;
   --shadow: rgba(0, 0, 0, .9);
   --tip-shadow: rgba(0, 0, 0, .45);
   --partial: rgba(124, 139, 166, .07);
@@ -134,7 +136,7 @@ main { padding-bottom: 40px; }
   background: radial-gradient(640px 240px at 0 100%, color-mix(in srgb, var(--blue-deep) 15%, transparent), transparent 72%), var(--panel); }
 /* The terminal window's title bar, as in the first header: the command the site runs, for the eye only. */
 .id-bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding: 11px 16px; border-bottom: 1px solid var(--border);
-  border-radius: var(--radius) var(--radius) 0 0; background: var(--tint); font-size: 13px; color: var(--fg-dim); white-space: nowrap; overflow: hidden; }
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0; background: var(--tint); font-size: 13px; color: var(--fg-dim); white-space: nowrap; overflow: hidden; }
 .id-bar .lamp { width: 11px; height: 11px; border-radius: 50%; flex: none; background: var(--fg-faint); }
 .id-bar .lamp.b { background: var(--blue); }
 .id-bar .cmdline { margin-left: 8px; min-width: 0; overflow: hidden; }
@@ -278,13 +280,13 @@ main { padding-bottom: 40px; }
 .panel .p-head h2 { margin-bottom: 0; }
 /* A period to pick, in the header of the block it commands (the log and its map; the web attacks). The blue slides to
    the one picked (js/core.js, slidePick, sets --x and --w). */
-.pick { position: relative; display: flex; border-radius: 9px; padding: 3px; background: var(--fill); }
+.pick { position: relative; display: flex; border-radius: var(--radius); padding: 3px; background: var(--fill); }
 .periods.pick { gap: 0; }
-.pick::before { content: ""; position: absolute; top: 3px; bottom: 3px; left: 0; width: var(--w, 0); transform: translateX(var(--x, 3px)); border-radius: 7px; background: var(--blue); }
+.pick::before { content: ""; position: absolute; top: 3px; bottom: 3px; left: 0; width: var(--w, 0); transform: translateX(var(--x, 3px)); border-radius: var(--radius-in); background: var(--blue); }
 /* A touch of spring at the end of the slide. */
 .pick.ready::before { transition: transform .42s cubic-bezier(.34, 1.45, .5, 1), width .3s ease-out; }
 .pick .short { display: none; }
-.pick button { position: relative; background: none; border: 0; border-radius: 6px; cursor: pointer; padding: 5px 13px; font-family: var(--mono); font-size: 12.5px; color: var(--fg); white-space: nowrap; transition: color .2s ease; }
+.pick button { position: relative; background: none; border: 0; border-radius: var(--radius-in); cursor: pointer; padding: 5px 13px; font-family: var(--mono); font-size: 12.5px; color: var(--fg); white-space: nowrap; transition: color .2s ease; }
 .pick button:hover { color: var(--blue); }
 .pick button.active { color: var(--bg); }
 .pick button:active { transform: scale(.97); }
@@ -500,7 +502,7 @@ main { padding-bottom: 40px; }
 /* Names are outlined in the panel's colour, so the grid does not run through their letters. */
 .map text { fill: var(--fg-dim); font: var(--label, 15px) var(--mono); paint-order: stroke; stroke: var(--bg-elevated); stroke-width: 4px; stroke-linejoin: round; }
 .map-card { position: absolute; z-index: 2; width: max-content; max-width: min(300px, 92%);
-  background: var(--bg-panel); border: 1px solid var(--border-bright); border-radius: 8px; padding: 10px 12px;
+  background: var(--bg-panel); border: 1px solid var(--border-bright); border-radius: var(--radius); padding: 10px 12px;
   font: 12px/1.45 var(--mono); color: var(--fg); box-shadow: 0 8px 24px var(--tip-shadow); pointer-events: none; }
 .map-card .mc-head { display: flex; gap: 8px; align-items: baseline; color: var(--fg-strong); }
 .map-card .mc-new { color: var(--blue); font-size: 10.5px; }
@@ -513,7 +515,7 @@ main { padding-bottom: 40px; }
 .map .city-g:hover text { fill: var(--fg-strong); }
 .places { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
 .places li { display: flex; }
-.place-btn { font: 13px/1.6 var(--read); border: 1px solid transparent; border-radius: 8px; padding: 4px 11px; background: var(--fill); display: flex; gap: 8px; cursor: pointer; transition: border-color .2s, transform .12s ease-out; }
+.place-btn { font: 13px/1.6 var(--read); border: 1px solid transparent; border-radius: var(--radius-in); padding: 4px 11px; background: var(--fill); display: flex; gap: 8px; cursor: pointer; transition: border-color .2s, transform .12s ease-out; }
 .place-btn:hover { border-color: var(--border-bright); }
 .place-btn.active { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 10%, transparent); color: var(--fg-strong); }
 .place-btn b { font-weight: 600; color: var(--blue); }
@@ -546,7 +548,7 @@ main { padding-bottom: 40px; }
 .inc-row .t a:hover { color: var(--blue); }
 .inc-row .m { color: var(--fg-dim); font: 13px/1.6 var(--read); }
 /* The organisation hit: in its own colour, so it does not read as the end of the headline above it. */
-.inc-row .m .org { display: inline-block; color: var(--org-fg); background: color-mix(in srgb, var(--crit) 10%, transparent); border: 1px solid color-mix(in srgb, var(--crit) 30%, transparent); border-radius: 5px; padding: 0 7px; margin-right: 4px; font: 500 12.5px/1.6 var(--mono); }
+.inc-row .m .org { display: inline-block; color: var(--org-fg); background: color-mix(in srgb, var(--crit) 10%, transparent); border: 1px solid color-mix(in srgb, var(--crit) 30%, transparent); border-radius: var(--radius-in); padding: 0 7px; margin-right: 4px; font: 500 12.5px/1.6 var(--mono); }
 .inc-row summary:hover .dot { opacity: 1; }
 /* An incident opens softly: its articles fade in, and the room for them grows where the browser can do it. */
 @media (prefers-reduced-motion: no-preference) {
@@ -698,7 +700,7 @@ li.glow .new-pill { animation: pop .45s cubic-bezier(.2, .8, .2, 1) .3s both; }
    and a phone lets the finger drag the tabs up and down). */
 #chips.chips { position: relative; flex-wrap: nowrap; gap: 22px; margin: 0 0 4px; border-bottom: 1px solid var(--border); overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
 #chips.chips::-webkit-scrollbar { display: none; }
-#chips .chip { flex: none; white-space: nowrap; border: 0; border-radius: 0; padding: 7px 0 10px; background: none; color: var(--fg-dim); font-weight: 500; }
+#chips .chip { flex: none; white-space: nowrap; border: 0; border-radius: 0; padding: 7px 0 10px; background: none; color: var(--fg-dim); font: 500 13px/1.6 var(--mono); }
 #chips .chip:active { transform: none; }
 #chips .chip:focus-visible { outline-offset: -2px; }  /* inside the line, which cuts what sticks out */
 #chips .chip:hover, #chips .chip.active { color: var(--fg-strong); }
@@ -709,13 +711,13 @@ li.glow .new-pill { animation: pop .45s cubic-bezier(.2, .8, .2, 1) .3s both; }
 .panel .feed-head h2 { margin-bottom: 0; }
 .count { color: var(--fg-dim); font-family: var(--mono); font-weight: 400; font-size: 14px; }
 .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.filters select, .filters input[type=search] { background: var(--bg); border: 1px solid var(--control-line); border-radius: 6px; padding: 5px 9px; font-size: 12.5px; }
+.filters select, .filters input[type=search] { background: var(--bg); border: 1px solid var(--control-line); border-radius: var(--radius-in); padding: 5px 9px; font-size: 12.5px; }
 .filters select:hover, .filters input[type=search]:focus { border-color: var(--border-bright); }
 .filters input[type=search] { min-width: 180px; }
 .check { display: flex; gap: 7px; align-items: center; font: 13px/1.6 var(--read); color: var(--fg-dim); cursor: pointer; }
 .check input { accent-color: var(--blue); }
 .chips { display: flex; gap: 7px; flex-wrap: wrap; margin: 0 0 12px; }
-.chip { font: 13px/1.6 var(--read); color: var(--fg); border: 1px solid var(--border); border-radius: 8px; padding: 3px 9px; background: var(--tint); cursor: pointer; transition: border-color .2s, color .2s, transform .12s ease-out; }
+.chip { font: 13px/1.6 var(--read); color: var(--fg); border: 1px solid var(--border); border-radius: var(--radius-in); padding: 3px 9px; background: var(--tint); cursor: pointer; transition: border-color .2s, color .2s, transform .12s ease-out; }
 .chip:hover { border-color: var(--border-bright); }
 .chip b { font-weight: 400; color: var(--fg-dim); margin-left: 6px; }
 .chip.active { border-color: var(--blue); color: var(--fg-strong); background: color-mix(in srgb, var(--blue) 10%, transparent); }
@@ -742,7 +744,7 @@ li.glow .new-pill { animation: pop .45s cubic-bezier(.2, .8, .2, 1) .3s both; }
 .cat.policy { color: var(--kind-policy); }
 .cat.law { color: var(--kind-law); }
 .lang { font-size: 10px; color: var(--fg); border: 1px solid var(--border); border-radius: 3px; padding: 0 4px; }
-.more { display: block; margin: 14px auto 0; background: none; border: 1px solid var(--border); border-radius: 9px; padding: 7px 16px; cursor: pointer; color: var(--fg-dim); transition: transform .12s ease-out, border-color .2s, color .2s; }
+.more { display: block; margin: 14px auto 0; background: none; border: 1px solid var(--border); border-radius: var(--radius-in); padding: 7px 16px; cursor: pointer; color: var(--fg-dim); transition: transform .12s ease-out, border-color .2s, color .2s; }
 .more::before { content: "$ "; color: var(--ok); }
 .more:hover { border-color: var(--border-bright); color: var(--fg-strong); }
 .more[hidden] { display: none; }
@@ -913,7 +915,7 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
    row glows and fades back. --target-delay resumes the animation when the list is drawn again. */
 .inc-row.target { position: relative; animation: target-glow 3.2s ease-out var(--target-delay, 0s) both; border-radius: 6px; }
 .inc-row.target::before, .inc-row.target::after { content: ""; position: absolute; inset: -4px -8px; pointer-events: none; border: 2px solid var(--blue);
-  border-radius: 8px; opacity: 0; animation: lock 3.2s cubic-bezier(.2, .9, .3, 1) var(--target-delay, 0s) both;
+  border-radius: var(--radius); opacity: 0; animation: lock 3.2s cubic-bezier(.2, .9, .3, 1) var(--target-delay, 0s) both;
   -webkit-mask: linear-gradient(black 0 0) top left / 16px 16px no-repeat, linear-gradient(black 0 0) top right / 16px 16px no-repeat,
                 linear-gradient(black 0 0) bottom left / 16px 16px no-repeat, linear-gradient(black 0 0) bottom right / 16px 16px no-repeat;
           mask: linear-gradient(black 0 0) top left / 16px 16px no-repeat, linear-gradient(black 0 0) top right / 16px 16px no-repeat,
@@ -925,7 +927,7 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 
 /* A short message at the bottom of the screen (an incident link that no longer leads anywhere). */
 .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 50; max-width: min(92vw, 560px);
-  background: var(--bg-panel); color: var(--fg-strong); border: 1px solid var(--border-bright); border-radius: 8px; padding: 9px 14px;
+  background: var(--bg-panel); color: var(--fg-strong); border: 1px solid var(--border-bright); border-radius: var(--radius); padding: 9px 14px;
   font-size: 12.5px; box-shadow: 0 12px 30px -12px var(--shadow); animation: toast-in .35s cubic-bezier(.2, 1.2, .4, 1); transition: opacity .5s, transform .5s; }
 .toast .p { color: var(--blue); }
 .toast.out { opacity: 0; transform: translate(-50%, 8px); }
