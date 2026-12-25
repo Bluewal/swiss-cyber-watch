@@ -724,7 +724,8 @@ li.glow .new-pill { animation: pop .45s cubic-bezier(.2, .8, .2, 1) .3s both; }
 /* The kinds as tabs: the one picked is underlined. On a phone they are one line that slides sideways. */
 /* One line at every width: what does not fit slides sideways, and only sideways (a single pixel of height too many
    and a phone lets the finger drag the tabs up and down). */
-#chips.chips { position: relative; flex-wrap: nowrap; gap: 22px; margin: 0 0 4px; border-bottom: 1px solid var(--border); overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
+.tabs { position: relative; margin: 0 0 4px; border-bottom: 1px solid var(--border); }
+#chips.chips { position: relative; flex-wrap: nowrap; gap: 22px; margin: 0; overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
 #chips.chips::-webkit-scrollbar { display: none; }
 #chips .chip { flex: none; white-space: nowrap; border: 0; border-radius: 0; padding: 7px 0 10px; background: none; color: var(--fg-dim); font: 500 13px/1.6 var(--mono); }
 #chips .chip:active { transform: none; }
@@ -732,6 +733,17 @@ li.glow .new-pill { animation: pop .45s cubic-bezier(.2, .8, .2, 1) .3s both; }
 #chips .chip:hover, #chips .chip.active { color: var(--fg-strong); }
 /* The line slides to the tab picked (js/core.js, slidePicks, sets --x and --w). */
 #chips::before { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; border-radius: 1px; width: var(--w, 0); transform: translateX(var(--x, 0)); background: var(--blue); }
+/* Tabs beyond an edge: they fade out there, under an arrow that brings them (js/main.js, tabEdges). */
+#chips { --l: 0px; --r: 0px; }
+.tabs.more-l #chips { --l: 56px; }
+.tabs.more-r #chips { --r: 56px; }
+.tabs:is(.more-l, .more-r) #chips {
+  -webkit-mask-image: linear-gradient(90deg, transparent calc(var(--l) * .6), #000 var(--l), #000 calc(100% - var(--r)), transparent calc(100% - var(--r) * .6));
+  mask-image: linear-gradient(90deg, transparent calc(var(--l) * .6), #000 var(--l), #000 calc(100% - var(--r)), transparent calc(100% - var(--r) * .6)); }
+.tabs .edge { position: absolute; top: 0; bottom: 0; width: 40px; padding: 0 0 3px; border: 0; background: none; color: var(--blue); font: 500 20px/1 var(--mono); cursor: pointer; display: none; }
+.tabs .prev { left: 0; }
+.tabs .next { right: 0; }
+.tabs.more-l .prev, .tabs.more-r .next { display: block; }
 @media (prefers-reduced-motion: no-preference) { #chips.ready::before { transition: transform .25s cubic-bezier(.25, 1, .5, 1), width .25s cubic-bezier(.25, 1, .5, 1); } }
 .feed-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
 .panel .feed-head h2 { margin-bottom: 0; }
@@ -854,7 +866,8 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
   .bars li { font-size: 11.5px; padding: 2px 6px; }
 
   /* feed: the category tag sits in front of the title instead of on its own line */
-  #chips.chips { margin-inline: -18px; padding-inline: 18px; scroll-padding-inline: 18px; }
+  .tabs { margin-inline: -18px; }
+  #chips.chips { padding-inline: 18px; scroll-padding-inline: 18px; }
   #chips .chip { min-height: 42px; }
   .feed li { display: block; padding: 12px 2px; }
   .feed .cat { float: left; margin: 3px 8px 0 0; }
