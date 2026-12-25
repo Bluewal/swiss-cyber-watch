@@ -16,7 +16,7 @@ function storyStarts(keep) {
 function renderStatus() {
   const lamp = $("p-status-lamp");
   if (!META.generated) {
-    $("p-status").textContent = "waiting for first run";
+    $("p-status").textContent = "no data";
     lamp.className = "st warn";
     $("p-status-item").classList.add("warn");
     return;

@@ -14,6 +14,8 @@
 .reg-find label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--fg-dim); }
 .reg-find label:first-child { flex: 1 1 240px; max-width: 420px; }
 .reg-find input, .reg-find select { height: 44px; padding: 0 12px; border: 1px solid var(--control-line); border-radius: var(--radius-in); background: var(--bg-elevated); color: var(--fg-strong); font-size: 14px; }
+.reg-find select { padding-right: 34px; background: var(--arrow) no-repeat right 13px center / 9px 5px, var(--bg-elevated); }
+@media (pointer: coarse) { .reg-find input, .reg-find select { font-size: 16px; } }  /* under 16 px, Safari on iPhone zooms */
 .reg-find p { margin: 0; height: 44px; display: flex; align-items: center; font-size: 13px; color: var(--chart-dim); }
 #reg-none { margin: 32px 0 0; }
 
