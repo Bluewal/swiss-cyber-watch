@@ -1,5 +1,35 @@
 [
  {
+  "id": "ca6c2d9317cfdc46",
+  "title": "Data breach hits 31,000 Swiss railway customers",
+  "link": "https://www.swissinfo.ch/eng/tourism-trends/data-breach-hits-31000-swiss-railway-customers/92596076",
+  "source": "swissinfo",
+  "source_name": "Swissinfo",
+  "kind": "press",
+  "lang": "en",
+  "published": "2026-12-25T10:25:18Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "",
+  "ai_same": "3590d81e57d26a74",
+  "first_seen": "2026-12-25T11:47:53Z",
+  "cluster": "3590d81e57d26a74",
+  "places": [
+   "Lucerne"
+  ],
+  "ai2": "2026-12-22",
+  "place_seat": true,
+  "org": "RailAway",
+  "town": "Lucerne"
+ },
+ {
   "id": "811a990f32622c8a",
   "title": "Online-Shops McDrogerie und Benu.ch melden Datenabfluss",
   "link": "https://www.watson.ch/wirtschaft/schweiz/496618544-online-shops-mcdrogerie-und-benu-ch-melden-datenabfluss",
