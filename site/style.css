@@ -86,7 +86,9 @@ button, select, input { font: inherit; color: inherit; }
 .topbar { display: flex; align-items: center; justify-content: space-between; height: 56px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--fg-strong); letter-spacing: .02em; }
 .brand:hover { color: var(--fg-strong); }
+/* The lamp by the name breathes; on the dashboard it follows the state of the collection (js/top.js). */
 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); animation: pulse 2.4s ease-in-out infinite; }
+.dot.warn { background: var(--warn); box-shadow: 0 0 10px var(--warn); }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 .periods { display: flex; gap: 18px; }
 
@@ -101,6 +103,9 @@ button, select, input { font: inherit; color: inherit; }
 .prose-page { padding-top: 28px; max-width: 900px; font: 15.5px/1.6 var(--read); }
 .prose-page :is(.tag, .more, code) { font-family: var(--mono); }
 .prose-page .more { font-size: 14px; }
+/* The About page introduces the site: its mark and its name. */
+.about-top { display: flex; align-items: center; gap: 16px; margin: 0 0 20px; }
+.about-top img { width: 76px; height: 76px; flex: none; }
 .prose-page p { margin: 10px 0; }
 .prose-page strong { color: var(--fg-strong); font-weight: 500; }
 .steps { margin: 10px 0; padding-left: 22px; }
@@ -128,31 +133,33 @@ details.day .day-n { color: var(--fg-dim); font-size: 12px; font-family: var(--m
 
 main { padding-bottom: 40px; }
 
-/* Identity band: who the site is for on the left (mark, name, what it does), the state of the collection on
+/* Identity band, a terminal window: on the left the command, then its answer (the name, what the site does); the state of the collection on
    the right (one status lamp, the sources, the last and next run with the run gauge), then what is new since
    the reader's previous visit and the latest OFCS alert, as two pills shown only when there is something.
    The status line alone sets the width of the right side: a long alert is cut, it never squeezes the name. */
 .idband { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; margin: 18px 0 20px;
   border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--lift);
-  background: radial-gradient(640px 240px at 0 100%, color-mix(in srgb, var(--blue-deep) 15%, transparent), transparent 72%), var(--panel); }
-/* The terminal window's title bar, as in the first header: the command the site runs, for the eye only. */
-.id-bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding: 11px 16px; border-bottom: 1px solid var(--border);
-  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0; background: var(--tint); font-size: 13px; color: var(--fg-dim); white-space: nowrap; overflow: hidden; }
+  background: var(--panel); }
+/* The window's title bar. */
+.id-bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-bottom: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0; background: var(--tint); font-size: 12.5px; color: var(--fg-dim); white-space: nowrap; overflow: hidden; }
+.id-bar .path { margin-left: 8px; }
 .id-bar .lamp { width: 11px; height: 11px; border-radius: 50%; flex: none; background: var(--fg-faint); }
 .id-bar .lamp.b { background: var(--blue); }
-.id-bar .cmdline { margin-left: 8px; min-width: 0; overflow: hidden; }
-.id-bar .u { color: var(--ok); }
-.id-bar .p { color: var(--blue); }
-.id-bar .typed { color: var(--fg-strong); }
+/* The command says what the page shows: its period and its place (js/top.js, renderCommand). For the eye only. */
+.cmdline { margin: 0 0 7px; font-size: 13.5px; line-height: 1.5; color: var(--fg-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cmdline .u { color: var(--ok); }
+.cmdline .p { color: var(--blue); }
+.cmdline .typed { color: var(--fg-strong); }
+.cmdline .typed .on { animation: per-new .9s ease-out; }
+.cmdline .typed.no { color: var(--crit); }
 /* The cursor blinks a few times, then rests, as a terminal whose command has finished. */
-.id-bar .cur { display: inline-block; width: 8px; height: 1.05em; background: var(--blue); vertical-align: text-bottom; margin-left: 2px; animation: blink 1.05s steps(1) 4; }
+.cmdline .cur { display: inline-block; width: 8px; height: 1.05em; background: var(--blue); vertical-align: text-bottom; margin-left: 2px; animation: blink 1.05s steps(1) 4; }
 @keyframes blink { 50% { opacity: 0; } }
-.id-l { display: flex; align-items: center; gap: 18px; min-width: 0; padding: 22px 26px 24px; }
-.id-mark { width: 58px; height: 58px; flex: none; filter: drop-shadow(0 0 14px color-mix(in srgb, var(--blue) 28%, transparent)); }
-.id-txt { min-width: 0; }
+.id-l { min-width: 0; padding: 18px 26px 20px; }
 .name { font-family: var(--display); font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.08; color: var(--fg-strong); font-weight: 700; letter-spacing: -.035em; margin: 0; }
 .tagline { margin: 6px 0 0; color: var(--fg-dim); font-family: var(--read); font-size: 15px; line-height: 1.45; }
-.id-r { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; min-width: 0; padding: 22px 26px 24px 0; }
+.id-r { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; min-width: 0; padding: 18px 26px 20px 0; }
 .id-st { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 6px 20px; font: 13px/1.6 var(--read); font-variant-numeric: tabular-nums; color: var(--fg); }
 .id-st .it { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; padding-bottom: 7px; }
 .id-st .st { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--fg-faint); }
@@ -210,6 +217,8 @@ main { padding-bottom: 40px; }
 .js .idband { opacity: 0; transform: translateY(6px); transition: opacity .5s ease, transform .5s ease; }
 .js .idband.show { opacity: 1; transform: none; }
 .js .idband.still { transition: none; }
+/* Beside the status, on a narrower screen: the command without its refresh rate. */
+@media (min-width: 1101px) and (max-width: 1279px) { .cmdline .wide { display: none; } }
 /* Under 1100 px the status goes below the name, left-aligned. */
 @media (max-width: 1100px) {
   .idband { grid-template-columns: 1fr; }
@@ -217,15 +226,15 @@ main { padding-bottom: 40px; }
   .id-r, .id-acts { align-items: flex-start; }
   .id-st { justify-content: flex-start; }
 }
-/* Phone: a shorter title bar (the command alone), the name without its tagline, the status on one line. */
+/* Phone: a shorter title bar, the command without its host, the name without its tagline, the status on one line. */
 @media (max-width: 600px) {
   .idband { margin: 12px 0 10px; }
-  .id-bar { padding: 9px 14px; font-size: 12px; gap: 7px; }
+  .id-bar { padding: 7px 14px; font-size: 12px; gap: 7px; }
   .id-bar .lamp { width: 9px; height: 9px; }
-  .id-bar .host { display: none; }
-  .id-l { gap: 12px; padding: 14px 16px 10px; }
+  .cmdline { margin-bottom: 5px; font-size: clamp(11.5px, 3.4vw, 13px); }
+  .cmdline .host, .cmdline .wide { display: none; }
+  .id-l { padding: 13px 16px 9px; }
   .id-r { padding: 0 16px 14px; }
-  .id-mark { width: 40px; height: 40px; }
   .tagline { display: none; }
   .id-st { gap: 4px 14px; font-size: 12px; }
   .id-st .now .next, .id-st .now .live, .id-st .now .lbl { display: none; }
