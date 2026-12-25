@@ -50,6 +50,7 @@
     "https://www.tio.ch/ticino/attualita/1970251/attacco-informatico-a-nonstopgym-potrebbero-essere-stati-sottratti-i-nomi-dei-clienti": {"place": "", "note": "Lugano is only the article's dateline; NonStop Gym is based in Geneva"},
     "https://www.srf.ch/news/schweiz/auswirkung-hackerangriff-umsatzeinbussen-keine-fischereipatente-wegen-hackerangriff": {"organisation": "Fischerei- und Jagdverwaltung", "same_as": "https://www.inside-it.ch/kantone-nehmen-nach-cyberangriff-fischerei-und-jagdverwaltung-vom-netz-20261215", "note": "follow-up of the attack of 11 December on the fishing and hunting system of six cantons (#370)"},
     "https://www.nau.ch/news/schweiz/datendiebstahl-bei-der-sanatorium-kilchberg-ag-67218953": {"place": "Kilchberg (ZH)", "note": "Two municipalities have this name; the clinic is in the canton of Zürich (#383)"},
-    "https://www.swissinfo.ch/eng/foreign-affairs/swiss-foreign-minister-cassis-among-alleged-cyberattack-victims/92531546": {"hide": true, "note": "Alleged, and about a person: no organisation attacked"}
+    "https://www.swissinfo.ch/eng/foreign-affairs/swiss-foreign-minister-cassis-among-alleged-cyberattack-victims/92531546": {"hide": true, "note": "Alleged, and about a person: no organisation attacked"},
+    "https://www.20min.ch/fr/story/cyberattaques-par-precaution-des-cantons-reduisent-leurs-services-en-ligne-103690284": {"hide": true, "note": "A live ticker: the headline of this address changes with every attack, in Switzerland or not"}
   }
 }
