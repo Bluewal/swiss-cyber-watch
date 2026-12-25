@@ -53,18 +53,20 @@
 
 <main class="wrap" id="content" tabindex="-1">
   <section class="idband" id="idband">
-    <div class="id-bar" aria-hidden="true"><span class="lamp"></span><span class="lamp"></span><span class="lamp b"></span><span class="path">~/watch · zsh</span></div>
+    <div class="id-bar" id="id-bar">
+      <span class="win" aria-hidden="true"><span class="lamp"></span><span class="lamp"></span><span class="lamp b"></span><span class="path">~/watch<span class="zsh"> · zsh</span></span></span>
+      <div class="id-st" id="statusbar">
+        <span class="it" id="p-status-item"><span class="st" id="p-status-lamp"></span><span id="p-status">loading</span></span>
+        <a class="src" href="#sources-panel" id="p-sources-link"><span id="p-sources">–</span></a>
+        <span id="p-now"><span class="vh">updated </span><span id="p-updated">–</span></span>
+      </div>
+    </div>
     <div class="id-l">
       <div class="cmdline" id="cmdline" aria-hidden="true" translate="no"><span class="host"><span class="u">blueteam</span>@<span class="p">swisscyberwat.ch</span>:~</span>$ <span class="typed" id="typed">watch <span class="wide">-n 1800 </span>cyber --country CH --days 7</span><span class="cur"></span></div>
       <h1 class="name" translate="no">Swiss Cyber Watch</h1>
       <p class="tagline">Swiss cyber incidents from the press: who was hit, where and when.</p>
     </div>
     <div class="id-r">
-      <div class="id-st" id="statusbar">
-        <span class="it" id="p-status-item"><span class="st" id="p-status-lamp"></span><span id="p-status">loading</span></span>
-        <a class="it src" href="#sources-panel" id="p-sources-link"><span id="p-sources">–</span></a>
-        <span class="it now"><span class="live" aria-hidden="true"></span><span class="lbl">updated</span>&nbsp;<span id="p-updated">–</span><span class="next" id="p-next"></span></span>
-      </div>
       <div class="id-acts">
         <a class="pill visit" id="p-new" href="#h-incidents" hidden title="Incidents that came since you last opened this page. Only your browser keeps that; it can be turned off on the About page."><span class="d" aria-hidden="true"></span><span class="lbl">new to you</span><span class="txt" id="p-new-text"></span><span id="p-new-more"></span><span aria-hidden="true">→</span></a>
         <a class="pill claim" id="p-claim" href="#h-rw" hidden title="Ransomware claims that came since you last opened this page: claimed by criminal groups, not confirmed. Only your browser keeps that."><span class="d" aria-hidden="true"></span><span class="lbl">ransomware</span><span class="txt" id="p-claim-text"></span><span aria-hidden="true">→</span></a>
