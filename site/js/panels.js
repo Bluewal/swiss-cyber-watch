@@ -73,7 +73,7 @@ function chartBars({ root, W, H, padL, padB, padT, nice, slot }, series, labels)
       const h = ((H - padT - padB) * v.value) / nice;
       y -= h;
       const r = withTip(svg("rect", { x, y, width: bw, height: h, rx: 1.5, fill: v.color, class: v.glow ? "bar lit" : "bar" }), v.tip || `${s.label}: ${v.value} ${v.key}`);
-      if (v.glow) r.style.setProperty("--glow", v.glow);
+      if (v.glow) r.style.setProperty("--c", v.glow);
       r.style.animationDelay = `${Math.round((idx / series.length) * 240)}ms`;  // one sweep, whatever the number of bars
       // A lit bar goes under the others: its light must not tint the bar beside it.
       root.insertBefore(r, v.glow ? root.querySelector("rect.bar") : null);
@@ -255,6 +255,9 @@ function latestReports() {
   return { ...last, year, month: reportMonth(last.key, "long"), before };
 }
 
+// The usual level of the reports: the median of the months shown.
+const usualMonth = (months) => months.map((m) => m.n).sort((a, b) => a - b)[Math.floor(months.length / 2)];
+
 function renderReports() {
   const last = latestReports();
   if (!last) { $("reports-chart").replaceChildren(el("p", { class: "empty", text: "No data yet." })); return; }
@@ -272,7 +275,7 @@ function renderReports() {
   $("reports-types").replaceChildren(el("b", { text: `${total} in ${last.year}` }),
     ...parts.map(([label, share]) => el("span", {}, `${label} `, el("b", { text: `${share} %` }))));
   // A month over twice the usual level (the median of the months shown) glows: the rule of the web attacks.
-  const months = reportMonths(), usual = months.map((m) => m.n).sort((a, b) => a - b)[Math.floor(months.length / 2)];
+  const months = reportMonths(), usual = usualMonth(months);
   barChart($("reports-chart"), months.map(({ key, n }, i) => {
     const short = reportMonth(key, "short");
     return { label: `${reportMonth(key, "long")} ${key.slice(0, 4)}`, short: i === 0 || key.endsWith("-01") ? `${short} ${key.slice(2, 4)}` : short,

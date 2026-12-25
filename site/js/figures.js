@@ -112,7 +112,12 @@ function renderBrief() {
       ["new · ", latest], "h-incidents"),
   ];
   const rwData = STATS.ransomware || {};
-  if (tiles.length) tiles[0].classList.toggle("nil", !F.incidents);
+  // A figure is lit when it has just moved (style.css, .lit): an incident of the last 24 hours, a month of reports or
+  // the last day of web attacks over twice the usual level. Never the claims of criminals.
+  if (tiles.length) {
+    tiles[0].classList.toggle("nil", !F.incidents);
+    tiles[0].classList.toggle("lit", starts.length > 0 && Date.now() - Date.parse(starts[starts.length - 1]) < 86400e3);
+  }
   // Mandatory reports to the OFCS: the last whole month, whatever the period (published by month only), and the 13
   // months of the panel. In grey: not the press reports of the first tile. The tiles follow the panels, from the best
   // established to the least: the press, the authorities, the claims of criminals, the automated traffic.
@@ -122,6 +127,7 @@ function renderBrief() {
     tiles.push(tile("k-ofcs", "dim", ["", "critical infra", "structure"], reports.n,
       dayBars(months.map((m) => m.n), C.dim, months.map((m) => (m.key === reports.key ? "var(--fg-strong)" : C.dim))),
       "attacks reported by law", "h-reports", null, reportMonth(reports.key, "short")));
+    tiles[tiles.length - 1].classList.toggle("lit", reports.n > 2 * usualMonth(months));
   }
   if (claims != null) {
     const rw = rwData.daily90 || {};
@@ -151,6 +157,7 @@ function renderBrief() {
       `typical rank · ${n ? `${n} unusual ${n > 1 ? "days" : "day"}` : "no unusual day"}`, "h-radar", null, `${RADAR_DAYS}d`);
     const num = t.querySelector(".num .v");
     num.dataset.v = ""; num.textContent = rank ? ordinal(rank) : "100+";
+    t.classList.toggle("lit", odd[odd.length - 1]);
     tiles.push(t);
   }
   $("brief").replaceChildren(...tiles);
