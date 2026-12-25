@@ -32,14 +32,14 @@ PER_PERIOD = r"""() => {
   let begun = 0;
   for (const c of clusters(ITEMS.filter((i) => i.swiss))) if (starts.get(c.items[0].cluster) >= since) begun++;
   const incSince = Object.values(figures(90).incident_started).filter((t) => Date.parse(t) >= since).length;
-  const follow = document.querySelector("#incidents .inc-follow");
+  const follow = document.querySelector("#incidents .inc-count");
   return {
     F, F7: figures(7), claims: claimsInPeriod(), begun, incSince, stories: F.incident_stories.length,
-    listed: (() => { state.incOpen = true; renderIncidents(inPeriod(ITEMS)); const n = document.querySelectorAll("#incidents .inc-row").length; state.incOpen = false; renderIncidents(inPeriod(ITEMS)); return n; })(),
+    listed: (() => { state.incOpen = true; renderIncidents(inPeriod(ITEMS)); const n = new Set([...document.querySelectorAll("#incidents .inc-row, #incidents .inc-still")].map((r) => r.dataset.ids)).size; state.incOpen = false; renderIncidents(inPeriod(ITEMS)); return n; })(),
     follow: follow ? follow.textContent : "", map: document.querySelector(".map-panel .per").textContent,
     inc: num("k-inc"), incSum: sum("k-inc"), rw: tile("k-rw") ? tile("k-rw").querySelector(".num .v").textContent.trim() : null, rwSum: sum("k-rw"),
     rep: num("k-ofcs"), repHead: document.getElementById("reports-head").textContent,
-    repBar: [...document.querySelectorAll("#reports-chart rect.bar title")].map((t) => t.textContent).pop(),
+    repBar: [...document.querySelectorAll("#reports-chart rect.bar")].sort((a, b) => a.getBBox().x - b.getBBox().x).pop().textContent,  // a lit bar is drawn first
     fit: ["reports-chart", "daily-chart", "rw-chart", "radar-chart"].filter((id) => {
       const box = document.getElementById(id), drawn = box.querySelector("svg");
       return drawn && Math.abs(drawn.viewBox.baseVal.height - box.clientHeight) > 2;
