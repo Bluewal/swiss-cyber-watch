@@ -526,14 +526,14 @@ function drawPlace(name, row, cx, cy, { sweep, scanning, fx, pings }) {
   return { g, size, glow: { x: cx, y: cy, reach: 16 + size * 4, heat: ((fade - 0.35) / 0.65) ** 1.5 * 0.85 + 0.15 } };
 }
 
-/* The ten places with the most stories, as buttons under the map. */
+/* The ten places with the most stories, as buttons under the map; beside the log (wide screens), with who was hit there. */
 function placeList(counts) {
   const list = $("places");
   list.replaceChildren();
   const ranked = [...counts.entries()].sort((a, b) => b[1].stories - a[1].stories);
   for (const [name, row] of ranked.slice(0, 10)) {
     const btn = el("button", { type: "button", class: "place-btn" + (state.place === name ? " active" : ""), "aria-pressed": String(state.place === name), "data-place": name },
-      el("span", { text: name }), el("b", { text: String(row.stories) }));
+      el("span", { text: name }), el("b", { text: String(row.stories) }), row.orgs.length ? el("span", { class: "who", text: row.orgs.join(", ") }) : null);
     if (row.orgs.length) btn.title = row.orgs.join(", ");
     btn.addEventListener("click", () => selectPlace(state.place === name ? null : name));
     list.append(el("li", { class: row.incidents ? "inc" : "" }, btn));

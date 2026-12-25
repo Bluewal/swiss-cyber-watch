@@ -539,6 +539,17 @@ main { padding-bottom: 40px; }
 .place-btn.active { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 10%, transparent); color: var(--fg-strong); }
 .place-btn b { font-weight: 600; color: var(--blue); }
 .places li.inc .place-btn b { color: var(--crit); }
+.place-btn .who { display: none; }
+/* Beside the log, the room under the map says who was hit in each place. */
+@media (min-width: 1081px) {
+  .places { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+  .places .place-btn { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; padding: 7px 8px; margin-inline: -8px; width: calc(100% + 16px);
+    text-align: left; background: none; border-color: transparent; border-radius: var(--radius-in); }
+  .places li { border-top: 1px solid var(--border); }
+  .places .place-btn .who { display: block; grid-column: 1 / -1; color: var(--fg-dim); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .places .place-btn:hover { background: var(--fill); }
+  .places .place-btn.active { border-color: var(--blue); }
+}
 .map .city-g:focus-visible circle.city, .map .city-g.active circle.city { stroke: var(--fg-strong); stroke-width: 2; }
 .map .city-g.active text { fill: var(--fg-strong); }
 .place-filter { display: inline-flex; margin-left: 10px; vertical-align: middle; }
