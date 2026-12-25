@@ -99,7 +99,8 @@ button, select, input { font: inherit; color: inherit; }
 @media (max-width: 460px) { .topnav .periods .navlink:first-child { display: none; } }
 @media (max-width: 360px) { .topnav, .periods { gap: 10px; } .topnav .navlink { font-size: 12px; } }
 .prose-page { padding-top: 28px; max-width: 900px; font: 15.5px/1.6 var(--read); }
-.prose-page .tag { font-family: var(--mono); }
+.prose-page :is(.tag, .more, code) { font-family: var(--mono); }
+.prose-page .more { font-size: 14px; }
 .prose-page p { margin: 10px 0; }
 .prose-page strong { color: var(--fg-strong); font-weight: 500; }
 .steps { margin: 10px 0; padding-left: 22px; }
@@ -743,7 +744,7 @@ li.glow .new-pill { animation: pop .45s cubic-bezier(.2, .8, .2, 1) .3s both; }
 .cat.advisory { color: var(--kind-advisory); }
 .cat.policy { color: var(--kind-policy); }
 .cat.law { color: var(--kind-law); }
-.lang { font-size: 10px; color: var(--fg); border: 1px solid var(--border); border-radius: 3px; padding: 0 4px; }
+.lang { font: 10px/1.6 var(--mono); color: var(--fg); border: 1px solid var(--border); border-radius: 3px; padding: 0 4px; }
 .more { display: block; margin: 14px auto 0; background: none; border: 1px solid var(--border); border-radius: var(--radius-in); padding: 7px 16px; cursor: pointer; color: var(--fg-dim); transition: transform .12s ease-out, border-color .2s, color .2s; }
 .more::before { content: "$ "; color: var(--ok); }
 .more:hover { border-color: var(--border-bright); color: var(--fg-strong); }
@@ -805,7 +806,7 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
 
 /* Phone: same dashboard, less height. Header and key figures fit the first screen. */
 @media (max-width: 600px) {
-  .wrap { padding: 0 14px; }
+  .wrap { padding-inline: 14px; }
   .brand { font-size: 13px; white-space: nowrap; gap: 8px; }
   .topnav { gap: 14px; }
   .periods { gap: 10px; }
