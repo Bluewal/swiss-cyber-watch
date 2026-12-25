@@ -126,7 +126,7 @@ function renderBrief() {
     const months = reportMonths();
     tiles.push(tile("k-ofcs", "dim", ["", "critical infra", "structure"], reports.n,
       dayBars(months.map((m) => m.n), C.dim, months.map((m) => (m.key === reports.key ? "var(--fg-strong)" : C.dim))),
-      "attacks reported by law", "h-reports", null, reportMonth(reports.key, "short")));
+      `attacks · usually ${usualMonth(months)}`, "h-reports", null, reportMonth(reports.key, "short")));
     tiles[tiles.length - 1].classList.toggle("lit", reports.n > 2 * usualMonth(months));
   }
   if (claims != null) {
@@ -151,10 +151,10 @@ function renderBrief() {
     const ranks = keys.map((k) => rd[k] && rd[k].rank).filter(Boolean).sort((a, b) => a - b);
     const rank = ranks.length ? ranks[Math.floor(ranks.length / 2)] : null;
     const n = odd.filter(Boolean).length;
-    // The figure is the typical rank; the bars are the daily share (higher = more targeted), with the usual
+    // The figure is the median rank; the bars are the daily share (higher = more targeted), with the usual
     // share dashed, so a reader sees at once whether the period was quiet.
     const t = tile("k-web", "", "web attacks", 0, shareBars(shares, typical, odd),
-      `typical rank · ${n ? `${n} unusual ${n > 1 ? "days" : "day"}` : "no unusual day"}`, "h-radar", null, `${RADAR_DAYS}d`);
+      !rank ? "not in the top 100 targets" : n ? `most targeted · ${n} unusual ${n > 1 ? "days" : "day"}` : "most targeted country", "h-radar", null, `${RADAR_DAYS}d`);
     const num = t.querySelector(".num .v");
     num.dataset.v = ""; num.textContent = rank ? ordinal(rank) : "100+";
     t.classList.toggle("lit", odd[odd.length - 1]);
