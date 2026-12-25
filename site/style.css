@@ -35,7 +35,7 @@
   --shadow: rgba(0, 0, 0, .9);
   --tip-shadow: rgba(0, 0, 0, .45);
   --partial: rgba(124, 139, 166, .07);
-  --map-px: #202e4d;
+  --map-px: #2c4070;
   --org-fg: #F7A493;
   --chart-line: #c9d4e5;
   --chart-dim: #8FA3C7;
@@ -391,8 +391,10 @@ main { padding-bottom: 40px; }
 .chart .partial-label { fill: var(--fg-dim); font: 10.5px var(--mono); }
 
 /* Map */
-.map-panel { display: flex; flex-direction: column; }
-.map { position: relative; width: 100%; aspect-ratio: 16 / 10; --lit-max: 85%; }
+.map-panel { display: flex; flex-direction: column;
+  /* A blue ground behind the country, so that it stands out from the other panels. */
+  background: radial-gradient(90% 62% at 52% 40%, color-mix(in srgb, var(--blue) 17%, transparent), color-mix(in srgb, var(--blue) 6%, transparent) 55%, transparent), var(--panel); }
+.map { position: relative; width: 100%; aspect-ratio: 16 / 10; --lit-max: 92%; }
 /* The room a longer log leaves is shared above and under the map; its places and the legend end the panel. */
 .map-panel .map { margin-block: auto; }
 .map-panel .panel-foot { margin-bottom: 0; }
@@ -452,7 +454,7 @@ main { padding-bottom: 40px; }
 .map .city-g circle.city.inc { fill: color-mix(in srgb, var(--crit) var(--fade, 100%), var(--bg-elevated));
   filter: drop-shadow(0 0 5px color-mix(in srgb, var(--crit) calc(var(--fade, 100%) * .8), transparent)); }
 /* The point fades with age, its name much less: at 35 % a name could not be read (contrast under 2:1). */
-.map .city-g text { fill: color-mix(in srgb, var(--fg-dim) max(var(--fade, 100%), 82%), var(--bg-elevated)); }
+.map .city-g text { fill: color-mix(in srgb, var(--fg) max(var(--fade, 100%), 72%), var(--bg-elevated)); }
 .map .city-g:is(:hover, :focus-visible, .active) { --fade: 100%; }
 /* The grid lit around each place hit (js/map.js, renderMap): --lit from 0 to 1, by distance and age (up to --lit-max). */
 .map .px.lit { fill: color-mix(in srgb, var(--crit) calc(var(--lit) * var(--lit-max)), var(--map-px)); }
