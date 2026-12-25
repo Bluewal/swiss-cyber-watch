@@ -234,55 +234,33 @@ function renderIncidents(period) {
   more.textContent = state.incOpen ? "show less"
     : `show ${list.length - shown} ${hiddenToday ? "more" : "older"}` + (hiddenToday ? ` · ${hiddenToday} from today` : "");
   more.classList.toggle("alert", !state.incOpen && hiddenToday > 0);
-  watchRows();
 }
-
-// A line is seen once its headline has been on screen for three seconds, in a tab in front (core.js, SEEN).
-let rowEyes = null;
-const rowTimers = new Map();
-function watchRows() {
-  if (rowEyes) rowEyes.disconnect();
-  rowTimers.forEach(clearTimeout);
-  rowTimers.clear();
-  if (SEEN.base === null || document.hidden) return;
-  const ids = (head) => head.parentElement.dataset.ids.split(" ");
-  const heads = [...document.querySelectorAll("#incidents .inc-row > summary")].filter((h) => ids(h).some((x) => !SEEN.ids.has(x)));
-  if (!heads.length) return;
-  if (!("IntersectionObserver" in window)) { markSeen(heads.flatMap(ids)); return; }
-  rowEyes = new IntersectionObserver((entries) => {
-    for (const { target, isIntersecting } of entries) {
-      clearTimeout(rowTimers.get(target));
-      if (!isIntersecting) continue;
-      rowTimers.set(target, setTimeout(() => { rowEyes.unobserve(target); markSeen(ids(target)); bandDone(); }, 3000));
-    }
-  }, { threshold: 0.6, rootMargin: "-56px 0px 0px 0px" });
-  heads.forEach((h) => rowEyes.observe(h));
-}
-document.addEventListener("visibilitychange", watchRows);
 
 // The band at the top names the incidents new to this reader, on load and with new data only: it does not change
 // with the period. Articles added to a known incident are left to the marks in the log: they come all day.
-let BAND = [], bandInView = true;
+let BAND = [], forgetBand = () => {};
+// Every incident of the page, those under "show older" too.
+const knowIncidents = () => markSeen(clusters(ITEMS).filter(isIncident).flatMap((c) => c.items).map(short));
 function renderBand() {
+  forgetBand();
+  if (SEEN.base === null) { $("p-new").hidden = true; return; }
   const F = figures(), byId = swissStories(inPeriod(ITEMS));
   BAND = F ? F.incident_stories.map((id) => byId.get(id)).filter((c) => c && (storyStatus(c) || {}).kind === "new") : [];
   const orgs = [...new Set(BAND.map(storyOrg).filter(Boolean))].slice(0, 3), n = BAND.length;
   $("p-new").hidden = !n;
   $("p-new").classList.remove("read");
+  // No incident to name: the articles added to known ones are read with the log.
+  forgetBand = onceRead($(n ? "p-new" : "h-incidents"), knowIncidents);
   if (!n) return;
   $("p-new-text").textContent = orgs.length ? orgs.join(", ") : `${n} incident${n > 1 ? "s" : ""}`;
   $("p-new-more").textContent = orgs.length && n > orgs.length ? `+${n - orgs.length}` : "";
 }
-// All of them seen: the band goes once out of sight, or at the next load; its room stays, so nothing jumps.
-function bandDone() {
-  if (BAND.length && !bandInView && BAND.every((c) => c.items.some((i) => SEEN.ids.has(short(i))))) $("p-new").classList.add("read");
-}
 function bindBand() {
   const band = $("p-new");
-  if ("IntersectionObserver" in window) new IntersectionObserver((e) => { bandInView = e[e.length - 1].isIntersecting; bandDone(); }).observe(band);
   band.addEventListener("click", (e) => {
     e.preventDefault();
     band.classList.add("read");
+    knowIncidents();
     // One: straight to it. Several: the log, opened if one of them is below its fold.
     if (BAND.length === 1) { focusIncident(short(BAND[0].items[0])); return; }
     if (BAND.some((c) => !document.querySelector(`.inc-row[data-ids~="${short(c.items[0])}"]`))) {
