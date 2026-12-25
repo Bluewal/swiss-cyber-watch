@@ -1,12 +1,15 @@
-/* Swiss Cyber Watch: the incident log: one line per story, grouped by day, and what is new to the reader. */
+/* Swiss Cyber Watch: the incident log: who was hit, day by day, and what is new to the reader. */
 "use strict";
 
-// The incident log: one line per story, grouped by the day of its latest article (today, yesterday, a
-// date), most recent first. A line opens to show every article of the story. Shown at first: every story
-// of today, at least INC_MIN lines and at most INC_MAX (fewer on a phone); the rest behind a button that
-// says how many of today's stories it hides. The red dot and the lit name mark an incident first reported in the last 24 h.
+// The incident log, by day, the latest first. Under a day: the incidents first reported that day, the organisation
+// first; then, small, the incidents known before that the press wrote about again ("still in the news"). A fact, not a
+// judgement: no date or outlet tells whether an article brings news (four rules tried on 25.12.2026, each one wrong
+// somewhere), so the headline says it. An article of the same day joins its incident.
+// A line opens to show every article of the incident. Shown at first: every incident of today, at least INC_MIN and at
+// most INC_MAX (fewer on a phone); the rest behind a button that says how many of today's it hides. The red dot and
+// the lit name mark an incident first reported in the last 24 h; the yellow dot is lit for an article of the last 24 h.
 const NARROW = window.matchMedia("(max-width: 860px)").matches;
-const INC_MIN = 5, INC_MAX = NARROW ? 6 : 9;
+const INC_MIN = NARROW ? 5 : 4, INC_MAX = NARROW ? 6 : 9;
 
 function dayKey(t) {
   const d = new Date(t);
@@ -52,17 +55,18 @@ function statusPill(st) {
     : el("span", { class: "new-pill upd-pill", title: `${st.added} new article${st.added > 1 ? "s" : ""} since you last saw it`, text: `+${st.added}` });
 }
 
-function incidentLine(c, started) {
-  const ordered = [c.latest, ...c.items.filter((i) => i !== c.latest)];
-  const places = [...new Set(c.items.flatMap((i) => i.places || []))];
-  const s = c.sources.size, recent = Date.now() - Date.parse(started || c.newest.published) < 86400e3;
-  // A follow-up of an incident first reported on an earlier day: said, so it does not read as a new attack.
-  const since = started && dayKey(Date.parse(started)) !== dayKey(Date.parse(c.newest.published))
-    ? new Date(started).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : null;
+const linkedTo = (c) => ({ "data-ids": c.items.map((i) => i.id.slice(0, 8)).join(" "),
+  "data-places": [...new Set(c.items.flatMap((i) => i.places || []))].join("|") });
+
+// started: when it was first reported. lead: its headline. dated: no day above the line, so its age is written.
+function incidentLine(c, started, lead = c.latest, dated = false) {
+  const ordered = [lead, ...c.items.filter((i) => i !== lead)];
+  const place = c.items.flatMap((i) => i.places || [])[0];
+  const s = c.sources.size, recent = Date.now() - Date.parse(started) < 86400e3;
   // A place no article names, only where the organisation hit is based (collector: ai_seat), says so.
-  const seat = places[0] && !c.items.some((i) => (i.places || []).includes(places[0]) && !i.place_seat);
+  const seat = place && !c.items.some((i) => (i.places || []).includes(place) && !i.place_seat);
   // The municipality itself, as in the register; the map counts it at its nearest point.
-  const town = (c.items.find((i) => i.town) || {}).town || places[0];
+  const town = (c.items.find((i) => i.town) || {}).town || place;
   const where = town && (seat ? `${town} (head office)` : town);
   const st = storyStatus(c), fresh = st && st.kind === "new";
   // Each piece kept whole: a narrow screen breaks the line between pieces, never inside one ("5 h" / "ago").
@@ -70,22 +74,20 @@ function incidentLine(c, started) {
   const added = st && st.kind === "updated"
     ? el("span", { class: "seg added", title: `${st.added} new article${st.added > 1 ? "s" : ""} since you last saw it`, text: `+${st.added} new` }) : null;
   const rest = [];
-  for (const piece of [where, s > 1 ? `${s} sources` : outlet(c.latest), added, ago(c.newest.published)]) {
+  for (const piece of [s > 1 ? `${s} sources` : outlet(lead), added, recent || dated ? ago(started) : null]) {
     if (!piece) continue;
     if (rest.length) rest.push("\u00a0· ");
     rest.push(typeof piece === "string" ? el("span", { class: "seg", text: piece }) : piece);
   }
-  // The organisation hit, under the register's name for it, in bold first:
-  // who was hit, readable whatever the headline's language.
+  // The organisation hit, under the register's name for it, and where: first, readable whatever the headline's language.
   const org = storyOrg(c);
-  const row = el("details", { class: "inc-row" + (recent ? " recent" : since ? " follow" : "") + (fresh ? " fresh" : ""),
-                              "data-ids": c.items.map((i) => i.id.slice(0, 8)).join(" "), "data-places": places.join("|") },
+  const row = el("details", { class: "inc-row" + (recent ? " recent" : "") + (fresh ? " fresh" : ""), ...linkedTo(c) },
     el("summary", {},
       el("span", { class: "dot", "aria-hidden": "true" }),
-      // The fact only (first reported on an earlier day), not a claim that the new article brings news.
-      since ? el("span", { class: "upd" }, el("b", { text: "follow-up" }), `first reported ${since}`) : null,
-      el("span", { class: "t" }, fresh ? statusPill(st) : null, recapPill(c.latest), link(c.latest.link, c.latest.title)),
-      el("span", { class: "m" }, org ? el("strong", { class: "org", translate: "no", text: org }) : null, org ? " " : null, ...rest)));
+      el("span", { class: "who" }, fresh ? statusPill(st) : null, org ? el("strong", { class: "org", translate: "no", text: org }) : null,
+        where ? el("span", { class: "where", text: where }) : null),
+      el("span", { class: "t" }, recapPill(lead), link(lead.link, lead.title)),
+      el("span", { class: "m" }, ...rest)));
   if (fresh) glow(row, c.items[0].cluster);
   const ul = el("ul");
   for (const item of ordered) {
@@ -103,6 +105,32 @@ function incidentLine(c, started) {
     if (elapsed < TARGET_MS) { row.classList.add("target"); row.style.setProperty("--target-delay", `${-elapsed}ms`); }
   }
   return row;
+}
+
+// An incident known before, in the news again that day: its name and that day's headline.
+function stillLine(c, item) {
+  const org = storyOrg(c);
+  return el("div", { class: "inc-still" + (Date.now() - Date.parse(item.published) < 86400e3 ? " recent" : ""), ...linkedTo(c) },
+    el("span", { class: "dot", "aria-hidden": "true" }),
+    el("p", {}, org ? el("strong", { translate: "no", text: org }) : null, " ", recapPill(item), link(item.link, item.title)));
+}
+
+// The log by day, the latest first: { t, first: [incidents first reported that day], still: [in the news again] }.
+function logDays(list, started) {
+  const since = dataTime() - state.days * 86400e3, days = new Map();
+  const at = (t) => { const k = dayKey(t); if (!days.has(k)) days.set(k, { t, first: [], still: [] }); return days.get(k); };
+  for (const c of list) {
+    const byDay = new Map(), start = Date.parse(started(c));
+    for (const i of c.items) { const k = dayKey(Date.parse(i.published)); byDay.set(k, [...(byDay.get(k) || []), i]); }
+    if (start >= since) at(start).first.push({ c, t: start, lead: leadOf(byDay.get(dayKey(start)) || c.items) });
+    byDay.delete(dayKey(start));
+    // An article of another kind (a warning, a recap of the week) is not news of the incident, unless it is all there is.
+    const about = [...byDay.values()].map((items) => leadOf(items)), news = about.filter((i) => i.category === "incident" && !i.recap);
+    for (const i of news.length || start >= since ? news : about) at(Date.parse(i.published)).still.push({ c, item: i, t: Date.parse(i.published) });
+  }
+  const latest = (a, b) => b.t - a.t;
+  for (const d of days.values()) { d.first.sort(latest); d.still.sort(latest); }
+  return [...days.values()].sort(latest);
 }
 
 // A quiet period: fewer than QUIET_MIN incidents in the log (one more beside the map, where there is room).
@@ -166,19 +194,16 @@ function renderIncidents(period) {
   // A place picked on the map: its incidents only, with a chip to see them all again.
   const list = state.place ? all.filter((c) => clusterInPlace(c, state.place)) : all;
   box.replaceChildren();
-  // The figure counts incidents that began in the period; the log also lists later articles on earlier
-  // ones (marked "since …"). Said here, so the log and the figure never seem to disagree.
-  // A period that reaches back before the collection says so on the same line: the log never jumps.
-  const followUps = F && !state.place ? all.length - (F.incidents || 0) : 0;
-  if (F && !state.place && (F.incidents || followUps > 0)) {
-    const parts = [F.incidents ? ` new in ${state.days} days` : `No new incident in ${state.days} days`];
-    if (followUps > 0) parts.push(`${followUps} older, in the news again`);
-    if (partialPeriod()) parts.push(`incomplete before ${shortDate(localDay(coverageStart()))}`);
+  // The figure counts the incidents that began in the period: those named in red. Those in the news again are not
+  // counted. A period that reaches back before the collection says so on the same line: the log never jumps.
+  if (F && !state.place && list.length) {
     // The number runs from the one shown to the one of the period picked (21 -> 34).
-    const n = el("span", { "data-v": String(LOG_COUNT || F.incidents) });
+    const n = el("b", { "data-v": String(LOG_COUNT || F.incidents) });
     if (F.incidents) countUp(n, F.incidents);
     LOG_COUNT = F.incidents;
-    box.append(el("p", { class: "inc-follow" }, F.incidents ? n : null, parts.join(" · ")));
+    const partial = partialPeriod() ? ` · incomplete before ${shortDate(localDay(coverageStart()))}` : "";
+    box.append(el("p", { class: "inc-count" + (F.incidents ? "" : " nil") }, ...(F.incidents ? [n, el("span", { class: "k", text: "new" })] : ["no new incident"]),
+      el("span", { text: ` in ${state.days} days${partial}` })));
   }
   if (state.place) {
     const clear = el("button", { type: "button", class: "chip active inc-place", "aria-label": `Remove the ${state.place} filter` },
@@ -186,57 +211,60 @@ function renderIncidents(period) {
     clear.addEventListener("click", () => selectPlace(null, false));
     box.append(clear);
   }
-  const today = list.filter((c) => dayKey(Date.parse(c.newest.published)) === dayKey(Date.now())).length;
-  const first = Math.min(list.length, Math.max(INC_MIN, Math.min(today, INC_MAX)));
+  const started = (c) => (F && F.incident_started && F.incident_started[c.items[0].cluster]) || c.items[c.items.length - 1].published;
+  const days = logDays(list, started), total = days.reduce((n, d) => n + d.first.length, 0);
+  const now = dayKey(Date.now()), isToday = (d) => dayKey(d.t) === now;
+  const today = (days.find(isToday) || { first: [] }).first.length;
+  // Said only when the sources were read: a site that stopped collecting does not know.
+  const noneToday = !today && total > 0 && !state.place && Date.now() - Date.parse(META.generated) < STALE_MS;
+  if (noneToday && !days.some(isToday)) days.unshift({ t: Date.now(), first: [], still: [] });
+  const first = Math.min(total, Math.max(INC_MIN, Math.min(today, INC_MAX)));
   const more = $("inc-more");
   const grid = box.closest(".grid");
   // Opened on purpose, the list may run longer than the map beside it: the map panel then keeps its own height.
-  grid.classList.toggle("inc-open", state.incOpen && list.length > first);
+  grid.classList.toggle("inc-open", state.incOpen && total > first);
   const earlier = state.place || list.length >= QUIET_MIN ? [] : earlierIncidents(list, list.length ? QUIET_MIN - list.length : 3);
   if (!list.length) {
     if (state.place) box.append(el("p", { class: "empty", text: `no incident here in the last ${state.days} days` }));
     else { box.append(quietBlock()); quietSources(); }
   }
-  // Beside the map (wide screens), older stories fill the room left under today's, up to INC_MAX lines,
-  // as long as the list stays within the map's own height.
-  const fill = !state.incOpen && !NARROW;
-  let day = null, group = null;
-  const rows = [];
-  for (const c of state.incOpen ? list : list.slice(0, fill ? Math.max(first, Math.min(list.length, INC_MAX)) : first)) {
-    const t = Date.parse(c.newest.published), key = dayKey(t);
-    if (key !== day) {
-      day = key;
-      box.append(el("div", { class: "inc-day" }, el("span", { text: dayLabel(t) })));
-      group = el("div", { class: "inc-group" });
-      box.append(group);
+  // The first n incidents, and what was still in the news on the days shown whole.
+  const log = el("div", { class: "inc-log" });
+  const draw = (n) => {
+    log.replaceChildren();
+    for (const d of days) {
+      const rows = d.first.slice(0, n);
+      n -= rows.length;
+      const whole = rows.length === d.first.length;
+      if (rows.length || (whole && (d.still.length || isToday(d)))) {
+        log.append(el("div", { class: "inc-day" }, el("span", { text: dayLabel(d.t) }), noneToday && isToday(d) ? el("span", { text: "no new incident" }) : null),
+          el("div", { class: "inc-group" }, ...rows.map((e) => incidentLine(e.c, new Date(e.t).toISOString(), e.lead)),
+            whole && d.still.length ? el("div", { class: "inc-stills" }, el("p", { text: "still in the news" }), ...d.still.map((e) => stillLine(e.c, e.item))) : null));
+      }
+      if (!whole || (!n && !state.incOpen && total > first)) break;
     }
-    const row = incidentLine(c, F && F.incident_started ? F.incident_started[c.items[0].cluster] : null);
-    group.append(row);
-    rows.push(row);
-  }
+  };
+  box.append(log);
+  // Beside the map (wide screens), older incidents fill the room left under today's, up to INC_MAX lines,
+  // as long as the list stays within the map's own height.
+  let shown = state.incOpen ? total : NARROW ? first : Math.min(total, INC_MAX);
+  draw(shown);
   if (earlier.length) {
     const shown90 = ((STATS.periods || {})["90"] || {}).incident_started || {};
     box.append(el("div", { class: "inc-day" }, el("span", { text: "earlier" }), el("span", { text: `before the last ${state.days} days` })),
-      el("div", { class: "inc-group" }, ...earlier.map((c) => incidentLine(c, shown90[c.items[0].cluster] || null))));
+      el("div", { class: "inc-group" }, ...earlier.map((c) => incidentLine(c, shown90[c.items[0].cluster] || c.newest.published, c.latest, true))));
   }
-  if (fill && rows.length > first) {
+  if (!state.incOpen && !NARROW && shown > first) {
     grid.classList.add("inc-measure");
     const room = grid.querySelector(".map-panel").offsetHeight, panel = box.closest(".inc-panel");
-    // Down to 4 lines (all of today's, up to INC_MAX): the log ends with the map, the rest one click away.
-    const floor = Math.max(4, Math.min(today, INC_MAX));
-    while (rows.length > floor && panel.offsetHeight > room) {
-      const row = rows.pop(), g = row.parentElement;
-      row.remove();
-      if (!g.children.length) { g.previousElementSibling.remove(); g.remove(); }
-    }
+    while (shown > first && panel.offsetHeight > room) draw(--shown);
     grid.classList.remove("inc-measure");
   }
-  const shown = state.incOpen ? list.length : rows.length;
-  const hiddenToday = state.incOpen ? 0 : Math.max(0, today - shown);
-  more.hidden = state.incOpen ? list.length <= first : list.length <= shown;
+  const hiddenToday = Math.max(0, today - shown);
+  more.hidden = state.incOpen ? total <= first : total <= shown;
   more.textContent = state.incOpen ? "show less"
-    : `show ${list.length - shown} ${hiddenToday ? "more" : "older"}` + (hiddenToday ? ` · ${hiddenToday} from today` : "");
-  more.classList.toggle("alert", !state.incOpen && hiddenToday > 0);
+    : `show ${total - shown} ${hiddenToday ? "more" : "older"}` + (hiddenToday ? ` · ${hiddenToday} from today` : "");
+  more.classList.toggle("alert", hiddenToday > 0);
 }
 
 // The band at the top names the incidents new to this reader, on load and with new data only: it does not change

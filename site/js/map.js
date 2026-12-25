@@ -135,8 +135,10 @@ function toast(text) {
 function focusIncident(id8, scroll = true) {
   const item = ITEMS.find((i) => i.id.startsWith(id8));
   if (!item) { location.replace(`/register/incident-${id8}`); return; }  // articles leave after 120 days, the register keeps them
+  // The period that holds the day it was first reported, where its line is; failing that, its last article.
   const newest = Math.max(...ITEMS.filter((i) => i.cluster === item.cluster).map((i) => Date.parse(i.published)));
-  const age = (dataTime() - newest) / 86400e3;
+  const began = Date.parse((((STATS.periods || {})["90"] || {}).incident_started || {})[item.cluster]);
+  const age = (dataTime() - (dataTime() - began < 90 * 86400e3 ? began : newest)) / 86400e3;
   if (age > state.days) {
     const days = [7, 30, 90].find((d) => d >= age);
     if (!days) { toast("this incident is older than 90 days, the longest period shown"); return; }
@@ -348,11 +350,11 @@ function hotPlaces(names) {
   if (map) map.classList.toggle("hovering", any);
 }
 function hotRows(name) {
-  document.querySelectorAll(".inc-row").forEach((r) => r.classList.toggle("hot", !!name && (r.dataset.places || "").split("|").includes(name)));
+  document.querySelectorAll(".inc-row, .inc-still").forEach((r) => r.classList.toggle("hot", !!name && (r.dataset.places || "").split("|").includes(name)));
 }
 document.addEventListener("pointerover", (e) => {
   if (e.pointerType === "touch") return;
-  const row = e.target.closest && e.target.closest(".inc-row");
+  const row = e.target.closest && e.target.closest(".inc-row, .inc-still");
   if (row === hotPlaces.row) return;
   hotPlaces.row = row;
   hotPlaces(row && row.dataset.places ? row.dataset.places.split("|") : null);

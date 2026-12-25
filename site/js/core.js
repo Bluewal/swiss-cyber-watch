@@ -312,6 +312,11 @@ const LANG_RANK = { fr: 0, en: 1, de: 2, it: 3 };
 // The outlet, not the feed it was read in: "ICTjournal (news)" and "ICTjournal (articles)" are one, as in the register.
 const outlet = (item) => item.source_name.replace(/\s*\([^)]*\)$/, "");
 
+// The headline for a set of articles of one story. An incident report first (a story with one is an incident), a recap
+// after the others, then French, English, German, then the newest: same rule as lead_item() in collector/outputs.py.
+const leadOf = (list) => [...list].sort((a, b) =>
+  (a.category !== "incident") - (b.category !== "incident") || !!a.recap - !!b.recap
+  || (LANG_RANK[a.lang] ?? 3) - (LANG_RANK[b.lang] ?? 3) || b.published.localeCompare(a.published))[0];
 function clusters(items) {
   const map = new Map();
   for (const item of items) {
@@ -320,12 +325,7 @@ function clusters(items) {
   }
   return [...map.values()].map((list) => {
     list.sort((a, b) => b.published.localeCompare(a.published));
-    // An incident report first (a story with one is an incident), a recap after the others, then French, English, German, then
-    // the newest: same rule as lead_item() in collector/outputs.py.
-    const lead = [...list].sort((a, b) =>
-      (a.category !== "incident") - (b.category !== "incident") || !!a.recap - !!b.recap
-      || (LANG_RANK[a.lang] ?? 3) - (LANG_RANK[b.lang] ?? 3) || b.published.localeCompare(a.published))[0];
     // latest = the headline to display; newest = the most recent article, for ordering and dates.
-    return { items: list, latest: lead, newest: list[0], sources: new Set(list.map(outlet)) };
+    return { items: list, latest: leadOf(list), newest: list[0], sources: new Set(list.map(outlet)) };
   });
 }

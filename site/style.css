@@ -89,10 +89,10 @@ button, select, input { font: inherit; color: inherit; }
 /* The light of the site, one recipe: a tight halo and a wide faint one, in the element's colour (--c). It is lit when
    something happened (an incident of the last 24 hours, an unusual day or month, something new to the reader, a
    fault), never for decoration nor for the claims of criminals. What is fine stays unlit, but the lamp by the name. */
-.brand .dot, .id-st .st.warn, .lamp.ko, .lamp-inline.crit, .lamp-inline.on, .inc-row.recent .dot, .pill.visit .d, .pill.claim .d, .reg-days i, .reg-line li::before {
+.brand .dot, .id-st .st.warn, .lamp.ko, .lamp-inline.crit, .lamp-inline.on, .inc-row.recent .dot, .inc-still.recent .dot, .pill.visit .d, .pill.claim .d, .reg-days i, .reg-line li::before {
   box-shadow: 0 0 4px color-mix(in srgb, var(--c) 70%, transparent), 0 0 14px color-mix(in srgb, var(--c) 38%, transparent); }
 /* Framed: lit from the inside, its line and its ground brighter, the halo faint. */
-.inc-row.recent .m .org, .pill.visit { border-color: color-mix(in srgb, var(--c) 65%, transparent); background: color-mix(in srgb, var(--c) 18%, transparent);
+.inc-row.recent .org, .pill.visit { border-color: color-mix(in srgb, var(--c) 65%, transparent); background: color-mix(in srgb, var(--c) 18%, transparent);
   box-shadow: 0 0 3px color-mix(in srgb, var(--c) 30%, transparent), 0 0 17px color-mix(in srgb, var(--c) 25%, transparent); }
 .kpi.lit .num { text-shadow: 0 0 6px color-mix(in srgb, currentColor 22%, transparent), 0 0 26px color-mix(in srgb, currentColor 38%, transparent); }
 .chart rect.bar.lit { filter: drop-shadow(0 0 2px color-mix(in srgb, var(--c) 35%, transparent)) drop-shadow(0 0 9px color-mix(in srgb, var(--c) 38%, transparent)); }
@@ -312,12 +312,12 @@ main { padding-bottom: 40px; }
 /* The switch moves only what it commands (js/core.js, easePanel): the map says its new period, the lines fade in. */
 .moving .per.on { animation: per-new .7s ease-out; }
 @keyframes per-new { from { color: var(--fg-strong); text-shadow: 0 0 12px var(--blue); } }
-.moving .inc-follow, .moving .radar-head { animation: refilter .3s ease-out both; }
+.moving .inc-count, .moving .radar-head { animation: refilter .3s ease-out both; }
 .inc-row.row-in { animation: row-in .32s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 28ms); }
 @keyframes row-in { from { opacity: 0; transform: translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) {
   .pick.ready::before, .pick button { transition: none; }
-  .moving .per.on, .moving .inc-follow, .moving .radar-head, .inc-row.row-in { animation: none; }
+  .moving .per.on, .moving .inc-count, .moving .radar-head, .inc-row.row-in { animation: none; }
 }
 .per { font-family: var(--mono); font-weight: 400; letter-spacing: 0; line-height: 1.6; }
 .k-win { font-size: 12px; color: var(--fg-dim); }
@@ -392,9 +392,8 @@ main { padding-bottom: 40px; }
 /* Map */
 .map-panel { display: flex; flex-direction: column; }
 .map { position: relative; width: 100%; aspect-ratio: 16 / 10; --lit-max: 85%; }
-/* The map right under its title, then its places and the legend: a long incident log beside it leaves room
-   at the bottom of the panel, not a gap above the map. */
-.map-panel .map { margin-block: 6px 0; }
+/* The room a longer log leaves is shared above and under the map; its places and the legend end the panel. */
+.map-panel .map { margin-block: auto; }
 .map-panel .panel-foot { margin-bottom: 0; }
 /* Once the visitor opens the full incident list, the map panel keeps its own height instead of growing with it. */
 .grid.inc-open { align-items: start; }
@@ -557,22 +556,24 @@ main { padding-bottom: 40px; }
 .inc-row summary { display: grid; grid-template-columns: 8px minmax(0, 1fr); column-gap: 10px; row-gap: 6px; padding: 13px 0; cursor: pointer; list-style: none; }
 .inc-row summary::-webkit-details-marker { display: none; }
 .inc-row summary > :not(.dot) { grid-column: 2; }
-.inc-row .dot { grid-row: 1 / span 2; align-self: start; margin-top: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--fg-dim); opacity: .6; }
-/* New: first reported in the last 24 hours, as on the map. A follow-up, grey, is news of an older one. */
+.inc-row .dot { grid-row: 1 / span 2; align-self: start; margin-top: 10px; width: 7px; height: 7px; background: var(--crit); opacity: .45; animation: none; }
+/* New: first reported in the last 24 hours, as on the map. */
 .inc-row.recent, .inc-row.recent .dot { --c: var(--crit); }
-.inc-row.recent .dot { background: var(--c); opacity: 1; }
-.inc-row .upd { display: flex; align-items: center; gap: 8px; color: var(--fg-dim); font: 13px/1.6 var(--read); margin-bottom: 2px; }
-.inc-row .upd b { color: var(--fg); font: 500 11px/1.6 var(--mono); letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--control-line); border-radius: 4px; padding: 0 6px; }
-/* Its name in neutral: a red name is an attack first reported that day. */
-.inc-row.follow .m .org { color: var(--fg); background: var(--fill); border-color: color-mix(in srgb, var(--fg-dim) 35%, transparent); }
+.inc-row.recent .dot { opacity: 1; }
+/* Who was hit, and where; the headline under it; how many outlets, at the end of the first line where there is room. */
+.inc-row .who { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; color: var(--fg-dim); font: 13px/1.6 var(--read); }
+.inc-row .org { color: var(--org-fg); background: color-mix(in srgb, var(--crit) 10%, transparent); border: 1px solid color-mix(in srgb, var(--crit) 30%, transparent); border-radius: var(--radius-in); padding: 0 9px; font: 500 14px/1.65 var(--mono); }
+.inc-row.recent .org { color: color-mix(in srgb, var(--org-fg) 55%, var(--fg-strong)); }
 /* Headlines in a reading font, at most two lines: the full title is in the open line and on the article. */
 .inc-row .t { font-family: var(--read); font-size: 15.5px; font-weight: 500; letter-spacing: 0; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .inc-row .t a { color: var(--fg-strong); padding-block: 3px; }  /* a touch target of 24 px or more */
 .inc-row .t a:hover { color: var(--blue); }
 .inc-row .m { color: var(--fg-dim); font: 13px/1.6 var(--read); }
-/* The organisation hit: in its own colour, so it does not read as the end of the headline above it. */
-.inc-row .m .org { display: inline-block; color: var(--org-fg); background: color-mix(in srgb, var(--crit) 10%, transparent); border: 1px solid color-mix(in srgb, var(--crit) 30%, transparent); border-radius: var(--radius-in); padding: 0 7px; margin-right: 4px; font: 500 12.5px/1.6 var(--mono); }
-.inc-row.recent .m .org { color: color-mix(in srgb, var(--org-fg) 55%, var(--fg-strong)); }
+@media (min-width: 861px) {
+  .inc-row summary { grid-template-columns: 8px minmax(0, 1fr) auto; }
+  .inc-row summary > .t { grid-column: 2 / -1; }
+  .inc-row summary > .m { grid-area: 1 / 3; align-self: center; }
+}
 .inc-row summary:hover .dot { opacity: 1; }
 /* An incident opens softly: its articles fade in, and the room for them grows where the browser can do it. */
 @media (prefers-reduced-motion: no-preference) {
@@ -606,7 +607,20 @@ main { padding-bottom: 40px; }
 .quiet-ax { display: flex; justify-content: space-between; gap: 10px; margin-top: 8px; font-size: 12px; color: var(--fg-dim); }
 .quiet-ax b { font-weight: 500; color: var(--blue); }
 .quiet-go:hover b { color: var(--fg-strong); }
-.incidents .inc-follow { color: var(--fg-dim); font: 13px/1.6 var(--read); margin: 0 0 8px; }
+.inc-count { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; color: var(--fg-dim); font: 14px/1.6 var(--mono); margin: 0 0 16px; }
+.inc-count b { color: var(--crit); font: 700 22px/1.2 var(--display); }
+.inc-count .k { color: var(--crit); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+/* In the news again: smaller, in amber, no frame: not a new attack. Its dot is empty, and lit for an article of the last 24 h. */
+.inc-stills { padding: 10px 0 12px; }
+.inc-stills > p { margin: 0 0 3px; color: var(--warn); font: 500 12px/1.6 var(--mono); letter-spacing: .03em; }
+.inc-still { display: grid; grid-template-columns: 8px minmax(0, 1fr); column-gap: 10px; padding: 3px 0; border-radius: var(--radius-in); transition: background-color .2s; }
+.inc-still.hot { background-color: color-mix(in srgb, var(--warn) 12%, transparent); }
+.inc-still .dot { --c: var(--warn); box-sizing: border-box; width: 8px; height: 8px; margin-top: 7px; background: none; border: 1.5px solid var(--c); animation: none; }
+.inc-still.recent .dot { background: var(--c); }
+.inc-still p { margin: 0; color: var(--fg-dim); font: 14px/1.6 var(--read); }
+.inc-still strong { color: color-mix(in srgb, var(--warn) 72%, var(--fg-strong)); font: 500 13.5px/1.6 var(--mono); margin-right: 4px; }
+.inc-still a { color: inherit; text-decoration: none; }
+.inc-still a:hover { color: var(--blue); }
 /* Under the incident log: a missing incident can be reported (about.html#corrections). */
 
 /* Charts */
@@ -902,12 +916,11 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
 }
 
 /* Incidents first, the map beside them. */
-/* Two equal columns, each as wide as two key-figure tiles, with the same gap: the edges of the incident log
-   and the map fall under those of the tiles (the map was 10 % wider, its edge 20 px off theirs). */
-.grid.board { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+/* The map is the wider of the two: the log puts the name first, so it reads well in a narrower column. */
+.grid.board { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 /* The place list under the map: on a phone only (the points are small to tap there); on a wide screen the
    points and their card do the same. */
-@media (max-width: 960px) { .grid.board { grid-template-columns: 1fr; } }
+@media (max-width: 1080px) { .grid.board { grid-template-columns: 1fr; } }
 
 
 /* Press feedback: what is pressed gives way a little, as a physical button does. */
@@ -936,7 +949,7 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .visit-pref .muted { color: var(--fg-dim); font-size: 12.5px; }
 
 /* Incident meta: pieces kept whole; a known story's new articles in the accent, beside its sources. */
-.inc-row .m .seg { white-space: nowrap; }
+.inc-row .m .seg, .inc-row .where { white-space: nowrap; }
 .inc-row .m .added { color: var(--blue); }
 
 /* Link to one incident: a small button at the end of the opened story. The chain turns into a tick
