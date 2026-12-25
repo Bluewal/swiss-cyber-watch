@@ -126,13 +126,23 @@ function chartFocus({ root, W, padL, slot }, cols) {
   root.addEventListener("pointerleave", () => focus(-1));
 }
 
-/* One invisible target per day, full height: easier to hit than a thin bar, and keyboard reachable. */
+/* One invisible target per day, full height: easier to hit than a thin bar. On a keyboard the chart is one stop
+   (the newest day), and the arrow keys, Home and End go from day to day. */
 function chartTargets({ root, H, padL, padB, padT, slot }, series, onPick) {
+  const hits = [];
   series.forEach((s, idx) => {
     const hit = withTip(svg("rect", { x: padL + idx * slot, y: padT, width: slot, height: H - padT - padB, class: "hit",
-      tabindex: "0", role: "button", "aria-label": s.pickLabel || s.label }), s.pickLabel || s.label);
+      tabindex: idx === series.length - 1 ? "0" : "-1", role: "button", "aria-label": s.pickLabel || s.label }), s.pickLabel || s.label);
     hit.addEventListener("click", () => onPick(s));
-    hit.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(s); } });
+    hit.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(s); return; }
+      const to = { ArrowLeft: idx - 1, ArrowRight: idx + 1, Home: 0, End: hits.length - 1 }[e.key];
+      if (!hits[to]) return;
+      e.preventDefault();
+      hit.setAttribute("tabindex", "-1");
+      hits[to].setAttribute("tabindex", "0");
+      hits[to].focus();
+    });
+    hits.push(hit);
     root.append(hit);
   });
 }

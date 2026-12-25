@@ -83,7 +83,7 @@ function incidentLine(c, started) {
       el("span", { class: "dot", "aria-hidden": "true" }),
       // The fact only (first reported on an earlier day), not a claim that the new article brings news.
       el("span", { class: "t" }, fresh ? statusPill(st) : null, since ? el("span", { class: "upd", text: `since ${since}` }) : null, recapPill(c.latest), link(c.latest.link, c.latest.title)),
-      el("span", { class: "m" }, org ? el("strong", { class: "org", text: org }) : null, org ? " " : null, ...rest)));
+      el("span", { class: "m" }, org ? el("strong", { class: "org", translate: "no", text: org }) : null, org ? " " : null, ...rest)));
   if (fresh) glow(row, c.items[0].cluster);
   const ul = el("ul");
   for (const item of ordered) {
