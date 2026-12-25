@@ -251,12 +251,14 @@ main { padding-bottom: 40px; }
 .run-gauge { position: absolute; left: 0; right: 0; bottom: -7px; height: 13px; overflow: hidden; pointer-events: none; }
 /* Moved with transform, never width: a width animated for half an hour laid the whole page out about
    30 times a second (a quarter of the main thread, idle, measured 21.12.2026: laggy on Windows). */
-.run-gauge i { position: absolute; inset: 0; transform: translateX(calc((var(--now, 0) - 1) * 100%)); animation: run-fill linear both; }
+.run-gauge i { position: absolute; inset: 0; transform: translateX(calc((var(--now, 0) - 1) * 100%)); animation: run-fill linear both, run-in 1.6s cubic-bezier(.2, .7, .2, 1) both; }
 .run-gauge i::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--blue) 30%, transparent) 40%, color-mix(in srgb, var(--blue) 55%, transparent) 80%, var(--blue)); }
 /* The tip: a long tail behind, a round head in front, so the light is not cut. */
 .run-gauge i::after { --g: color-mix(in srgb, var(--blue) 50%, transparent), transparent; content: ""; position: absolute; right: -8px; top: 0; width: 56px; height: 13px;
   background: radial-gradient(4px 1.5px at 48px 50%, var(--fg-strong), transparent),
     radial-gradient(48px 5px at 100% 50%, var(--g)) 0 0 / 48px 100% no-repeat, radial-gradient(8px 5px at 0 50%, var(--g)) 100% 0 / 8px 100% no-repeat; }
+/* On arrival the light runs from the start of the line to where the run is. */
+@keyframes run-in { from { translate: calc(var(--from, 0) * -100%) 0; } }
 @keyframes run-fill { from { transform: translateX(calc((var(--from, 0) - 1) * 100%)); } to { transform: none; } }
 .run-gauge.due i { transform: none; animation: run-due 1.8s ease-in-out infinite; }
 @keyframes run-due { 50% { opacity: .4; } }
@@ -537,6 +539,19 @@ main { padding-bottom: 40px; }
 .place-btn.active { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 10%, transparent); color: var(--fg-strong); }
 .place-btn b { font-weight: 600; color: var(--blue); }
 .places li.inc .place-btn b { color: var(--crit); }
+.place-btn .who { display: none; }
+/* Beside the log, the room under the map says who was hit in each place. */
+@media (min-width: 1081px) {
+  .places { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+  .places .place-btn { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; padding: 7px 8px; margin-inline: -8px; width: calc(100% + 16px);
+    text-align: left; background: none; border-color: transparent; border-radius: var(--radius-in); }
+  .places:not(:has(li:nth-child(6))) { grid-template-columns: minmax(0, 1fr); }  /* a calm week: one line each */
+  .places li { border-top: 1px solid var(--border); }
+  .places li.no-place { border: 0; justify-content: center; }
+  .places .place-btn .who { display: block; grid-column: 1 / -1; color: var(--fg-dim); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .places .place-btn:hover { background: var(--fill); }
+  .places .place-btn.active { border-color: var(--blue); }
+}
 .map .city-g:focus-visible circle.city, .map .city-g.active circle.city { stroke: var(--fg-strong); stroke-width: 2; }
 .map .city-g.active text { fill: var(--fg-strong); }
 .place-filter { display: inline-flex; margin-left: 10px; vertical-align: middle; }
@@ -917,8 +932,8 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
 }
 
 /* Incidents first, the map beside them. */
-/* The map is the wider of the two: the log puts the name first, so it reads well in a narrower column. */
-.grid.board { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+/* Two halves: the gap falls under the one between the second and third key figures. */
+.grid.board { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 /* The place list under the map: on a phone only (the points are small to tap there); on a wide screen the
    points and their card do the same. */
 @media (max-width: 1080px) { .grid.board { grid-template-columns: 1fr; } }
