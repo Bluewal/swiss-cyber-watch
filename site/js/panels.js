@@ -467,11 +467,12 @@ function renderFeed(period) {
     chips.append(b);
   }
   slidePicks();
-  // On a phone the tabs slide sideways: the one picked is brought in full view; new data leaves them where they are.
-  const on = chips.querySelector(".active"), over = on.offsetLeft + on.offsetWidth + 18 - chips.clientWidth;
+  // On a phone the tabs slide sideways: the one picked is brought in full view, clear of the arrows; new data leaves them where they are.
+  const on = chips.querySelector(".active"), over = on.offsetLeft + on.offsetWidth + 60 - chips.clientWidth;
   if (left !== null) chips.scrollLeft = left;
   else if (over > chips.scrollLeft) chips.scrollLeft = over;
-  else if (on.offsetLeft - 18 < chips.scrollLeft) chips.scrollLeft = on.offsetLeft - 18;
+  else if (on.offsetLeft - 60 < chips.scrollLeft) chips.scrollLeft = on.offsetLeft - 60;
+  tabEdges();
 
   const list = all.filter((c) => (state.cat === "all" ? shown(c) : c.latest.category === state.cat));
   $("feed-count").textContent = `(${list.length})`;

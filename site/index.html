@@ -163,7 +163,11 @@
         <input type="search" id="f-search" placeholder="grep titles…" aria-label="Search titles">
       </div>
     </div>
-    <div class="chips" id="chips" role="group" aria-label="Category"></div>
+    <div class="tabs" id="tabs">
+      <div class="chips" id="chips" role="group" aria-label="Category"></div>
+      <button type="button" class="edge prev" tabindex="-1" aria-hidden="true">‹</button>
+      <button type="button" class="edge next" tabindex="-1" aria-hidden="true">›</button>
+    </div>
     <ol id="feed" class="feed"></ol>
     <button type="button" id="more" class="more" hidden>show more</button>
   </section>
