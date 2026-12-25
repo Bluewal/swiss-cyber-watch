@@ -214,38 +214,6 @@
   "town": "Lucerne"
  },
  {
-  "id": "1ada2cc9c6c14b8c",
-  "title": "Japon: cyberattaque contre le principal portail gouvernemental",
-  "link": "https://www.20min.ch/fr/story/cyberattaques-par-precaution-des-cantons-reduisent-leurs-services-en-ligne-103690284",
-  "source": "20min-fr",
-  "source_name": "20 minutes",
-  "kind": "press",
-  "lang": "fr",
-  "published": "2026-12-24T16:17:54Z",
-  "category": "incident",
-  "swiss": true,
-  "ai_seat": "Luzern",
-  "ai_seat_q": 1,
-  "ai_category": "incident",
-  "ai_model": "deepseek-v4.1-flash-1214",
-  "ai_rev": "2026-12-18",
-  "ai_swiss": "yes",
-  "ai_place": "",
-  "ai_target": "RailAway",
-  "ai_same": "5f31e53a174fda29",
-  "first_seen": "2026-12-24T16:17:54Z",
-  "cluster": "3590d81e57d26a74",
-  "places": [
-   "Lucerne"
-  ],
-  "zefix": [
-   "Luzern"
-  ],
-  "place_seat": true,
-  "org": "RailAway",
-  "town": "Lucerne"
- },
- {
   "id": "666763a910ee163a",
   "title": "Une faille informatique touche 31'000 clients de RailAway",
   "link": "https://www.blick.ch/fr/suisse/cff-une-faille-informatique-touche-31000-clients-de-railaway/pv9sqtp",
