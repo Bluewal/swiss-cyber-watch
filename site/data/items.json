@@ -1,5 +1,25 @@
 [
  {
+  "id": "817ce766aef692f8",
+  "title": "Hier haben Hacker bisher überall zugeschlagen",
+  "link": "https://www.nau.ch/news/schweiz/hier-haben-hacker-bisher-uberall-zugeschlagen-67219276",
+  "source": "nau",
+  "source_name": "nau.ch",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-25T16:10:31Z",
+  "category": "other",
+  "swiss": false,
+  "ai_category": "other",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "unsure",
+  "ai_place": "",
+  "first_seen": "2026-12-25T16:18:05Z",
+  "places": [],
+  "cluster": "817ce766aef692f8"
+ },
+ {
   "id": "ca6c2d9317cfdc46",
   "title": "Data breach hits 31,000 Swiss railway customers",
   "link": "https://www.swissinfo.ch/eng/tourism-trends/data-breach-hits-31000-swiss-railway-customers/92596076",

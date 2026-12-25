@@ -452,8 +452,8 @@
   }
  ],
  "ransomware": {
-  "last30": 49,
-  "ytd": 147,
+  "last30": 50,
+  "ytd": 148,
   "year": 2026,
   "top_group_30d": {
    "name": "ven0m",
@@ -539,9 +539,10 @@
    },
    {
     "week": "2026-12-21",
-    "count": 3,
+    "count": 4,
     "groups": {
      "2027 Dataleaks": 2,
+     "thegentlemen": 1,
      "Falcon": 1
     }
    }
@@ -580,7 +581,8 @@
    "2026-12-17": 1,
    "2026-12-19": 8,
    "2026-12-21": 2,
-   "2026-12-23": 1
+   "2026-12-23": 1,
+   "2026-12-25": 1
   },
   "top_groups_90d": [
    {
@@ -589,7 +591,7 @@
    },
    {
     "name": "thegentlemen",
-    "count": 6
+    "count": 7
    },
    {
     "name": "safepay",
@@ -644,6 +646,11 @@
   ],
   "latest_claims": [
    {
+    "at": "2026-12-25T14:11:07Z",
+    "group": "thegentlemen",
+    "sector": "Hospitality"
+   },
+   {
     "at": "2026-12-23T09:22:33Z",
     "group": "Falcon",
     "sector": "Professional Services"
@@ -677,20 +684,15 @@
     "at": "2026-12-19T21:18:18Z",
     "group": "ven0m",
     "sector": "Government & Defense"
-   },
-   {
-    "at": "2026-12-19T21:17:58Z",
-    "group": "ven0m",
-    "sector": "Government & Defense"
    }
   ],
   "attribution": "https://ransomware.live/"
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-25T15:47:50Z",
+  "generated": "2026-12-25T16:18:05Z",
   "7": {
-   "stories": 46,
+   "stories": 45,
    "incidents": 17,
    "incident_started": {
     "3590d81e57d26a74": "2026-12-24T09:03:46Z",
