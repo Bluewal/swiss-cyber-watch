@@ -560,6 +560,8 @@ main { padding-bottom: 40px; }
 .inc-row .m { color: var(--fg-dim); font: 13px/1.6 var(--read); }
 /* The organisation hit: in its own colour, so it does not read as the end of the headline above it. */
 .inc-row .m .org { display: inline-block; color: var(--org-fg); background: color-mix(in srgb, var(--crit) 10%, transparent); border: 1px solid color-mix(in srgb, var(--crit) 30%, transparent); border-radius: var(--radius-in); padding: 0 7px; margin-right: 4px; font: 500 12.5px/1.6 var(--mono); }
+/* A new incident with an article in the last 24 h: its name is lit, as its place is on the map. A follow-up is not. */
+.inc-row.recent:not(.update) .org { box-shadow: 0 0 14px color-mix(in srgb, var(--crit) 45%, transparent); }
 .inc-row summary:hover .dot { opacity: 1; }
 /* An incident opens softly: its articles fade in, and the room for them grows where the browser can do it. */
 @media (prefers-reduced-motion: no-preference) {
