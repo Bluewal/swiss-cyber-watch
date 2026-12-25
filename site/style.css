@@ -35,7 +35,7 @@
   --shadow: rgba(0, 0, 0, .9);
   --tip-shadow: rgba(0, 0, 0, .45);
   --partial: rgba(124, 139, 166, .07);
-  --map-px: #2c4070;
+  --map-px: #25365c;
   --org-fg: #F7A493;
   --chart-line: #c9d4e5;
   --chart-dim: #8FA3C7;
@@ -391,9 +391,7 @@ main { padding-bottom: 40px; }
 .chart .partial-label { fill: var(--fg-dim); font: 10.5px var(--mono); }
 
 /* Map */
-.map-panel { display: flex; flex-direction: column;
-  /* A blue ground behind the country, so that it stands out from the other panels. */
-  background: radial-gradient(90% 62% at 52% 40%, color-mix(in srgb, var(--blue) 17%, transparent), color-mix(in srgb, var(--blue) 6%, transparent) 55%, transparent), var(--panel); }
+.map-panel { display: flex; flex-direction: column; }
 .map { position: relative; width: 100%; aspect-ratio: 16 / 10; --lit-max: 92%; }
 /* The room a longer log leaves is shared above and under the map; its places and the legend end the panel. */
 .map-panel .map { margin-block: auto; }
