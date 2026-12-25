@@ -688,9 +688,9 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-25T10:47:54Z",
+  "generated": "2026-12-25T11:17:54Z",
   "7": {
-   "stories": 55,
+   "stories": 52,
    "incidents": 17,
    "incident_started": {
     "218b35aaa589f229": "2026-12-24T20:09:04Z",
@@ -812,14 +812,6 @@
      "incidents": 0,
      "last": "8de68ba7b245f461",
      "newest": "2026-12-21T11:10:40Z",
-     "started": ""
-    },
-    {
-     "name": "Biel",
-     "stories": 1,
-     "incidents": 0,
-     "last": "ac773ae2a7afd92c",
-     "newest": "2026-12-18T11:06:20Z",
      "started": ""
     },
     {
