@@ -10,6 +10,7 @@ function tabEdges() {
 
 function bind() {
   bindBand();
+  bindFind();
   $("chips").addEventListener("scroll", tabEdges, { passive: true });
   window.addEventListener("resize", tabEdges);
   document.querySelectorAll("#tabs .edge").forEach((b) => b.addEventListener("click", () => {
@@ -18,7 +19,8 @@ function bind() {
   }));
   document.querySelectorAll(".periods button").forEach((b) => b.addEventListener("click", () => {
     const days = Number(b.dataset.days);
-    if (days === state.days) return;
+    if (FIND) closeFind();
+    else if (days === state.days) return;
     // A new scan of the map; the grid's glow (kept, not redrawn) eases from the old period to the new one.
     MAP_SCAN = true;
     state.days = days;
@@ -170,6 +172,7 @@ async function init() {
   renderBand();
   renderClaimBand();
   FIRST_RENDER_DONE = true;
+  findFromHash();
   if (state.place) $("h-feed").scrollIntoView({ block: "start" });
   setInterval(renderStatus, 60e3);
   watchForUpdates();

@@ -33,6 +33,7 @@
 <script src="js/map.js" defer></script>
 <script src="js/top.js" defer></script>
 <script src="js/incidents.js" defer></script>
+<script src="js/find.js" defer></script>
 <script src="js/panels.js" defer></script>
 <script src="js/figures.js" defer></script>
 <script src="js/main.js" defer></script>
@@ -62,9 +63,15 @@
       </div>
     </div>
     <div class="id-l">
-      <div class="cmdline" id="cmdline" aria-hidden="true" translate="no"><span class="host"><span class="u">blueteam</span>@<span class="p">swisscyberwat.ch</span>:~</span>$ <span class="typed" id="typed">watch <span class="wide">-n 1800 </span>cyber --country CH --days 7</span><span class="cur"></span></div>
+      <form class="cmdline" id="cmdline" role="search" translate="no" autocomplete="off">
+        <span class="ps" aria-hidden="true"><span class="host"><span class="u">blueteam</span>@<span class="p">swisscyberwat.ch</span>:~</span>$</span>
+        <span class="idle" id="cmd-idle" aria-hidden="true"><span class="typed" id="typed">watch <span class="wide">-n 1800 </span><span class="mid">cyber </span>--country CH --days 7</span><span class="cur"></span></span>
+        <button type="button" class="find-go" id="find-go" aria-label="Search the incidents"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg><span>search</span><kbd aria-hidden="true">/</kbd></button>
+        <span class="find"><span aria-hidden="true">grep</span><input type="search" id="find" aria-label="Search the incidents: a company, a place, a canton, a word of a headline" aria-describedby="find-out" placeholder="valais" maxlength="60" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" id="find-x" aria-label="Close the search">✕</button></span>
+      </form>
       <h1 class="name" translate="no">Swiss Cyber Watch</h1>
       <p class="tagline">Swiss cyber incidents from the press: who was hit, where and when.</p>
+      <p class="find-out" id="find-out" role="status"></p>
     </div>
     <div class="id-r">
       <div class="id-acts">

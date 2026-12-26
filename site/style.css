@@ -164,7 +164,41 @@ main { padding-bottom: 40px; }
 .cmdline .p { color: var(--blue); }
 .cmdline .typed { color: var(--fg-strong); }
 .cmdline .typed .on { animation: per-new .9s ease-out; }
-.cmdline .typed.no { color: var(--crit); }
+/* The command is also the search (js/find.js): one click, or the / key, and it reads "grep". */
+.cmdline { display: flex; align-items: center; gap: 0 8px; min-height: 28px; overflow: visible; }
+.cmdline .idle { min-width: 0; overflow: hidden; text-overflow: ellipsis; cursor: text; }
+.find-go { flex: none; display: inline-flex; align-items: center; gap: 6px; margin-left: 6px; padding: 2px 8px; border: 1px solid var(--control-line); border-radius: var(--radius-in); background: var(--tint);
+  color: var(--fg); font: 12.5px/1.6 var(--read); cursor: pointer; transition: border-color .2s, color .2s; }
+.find-go:hover { border-color: var(--border-bright); color: var(--fg-strong); }
+.find-go svg, .find svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.find-go kbd { font: 11px/1.5 var(--mono); color: var(--fg-dim); border-left: 1px solid var(--border); padding-left: 7px; }
+.cmdline .find { display: none; flex: 0 1 460px; min-width: 0; align-items: center; gap: 8px; color: var(--fg-strong); }
+.find input { flex: 1; min-width: 0; padding: 2px 0; border: 0; border-bottom: 1px solid var(--blue); background: none; color: var(--fg-strong); font: inherit; caret-color: var(--blue); outline: 0; appearance: none; }
+.find input::-webkit-search-cancel-button { display: none; }
+.find input::placeholder { color: var(--fg-faint); }
+.find button { flex: none; border: 0; background: none; color: var(--fg-dim); font: inherit; padding: 2px 8px; cursor: pointer; }
+.find button:hover { color: var(--fg-strong); }
+.find-out { display: none; margin: 6px 0 0; color: var(--fg-dim); font: 15px/1.45 var(--read); }
+.find-out b { color: var(--crit); }
+.find-out.no { color: var(--crit); }
+.find-open .cmdline .find { display: flex; }
+.find-open .cmdline .idle, .find-open .find-go, .find-open .tagline { display: none; }
+.find-open .find-out { display: block; }
+.find-none { max-width: 46ch; margin-inline: auto; }
+.inc-found { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
+.incidents .inc-found .inc-place { margin: 0 0 0 4px; }
+.incidents .inc-found .inc-place b { font: inherit; letter-spacing: 0; }
+@media (max-width: 1499px) { .cmdline .wide { display: none; } }
+/* The period does not count while searching. */
+.finding .periods button.active { color: var(--fg-dim); }
+.finding .periods.pick::before { opacity: 0; }
+@media (max-width: 600px) {
+  .cmdline .idle { flex: 1; }
+  .find-go kbd, .cmdline .mid { display: none; }
+  .cmdline .find { flex: 1; }
+  .find input { font-size: 16px; }  /* under 16 px an iPhone zooms the page */
+  .finding .kpis { display: none; }  /* the answer right under the command, above the keyboard */
+}
 /* The cursor blinks a few times, then rests, as a terminal whose command has finished. */
 .cmdline .cur { display: inline-block; width: 8px; height: 1.05em; background: var(--blue); vertical-align: text-bottom; margin-left: 2px; animation: blink 1.05s steps(1) 4; }
 @keyframes blink { 50% { opacity: 0; } }
