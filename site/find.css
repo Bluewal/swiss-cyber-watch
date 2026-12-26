@@ -1,7 +1,7 @@
 /* Swiss Cyber Watch: the search of the dashboard (js/find.js). After style.css, whose colours it uses. */
 /* The command, the first line of the window, and what is under it its answer: it says what the page shows, its period and its place (js/top.js, renderCommand),
    and it is the search (js/find.js). The whole line is the button; opened, it reads "grep". */
-.cmdline { grid-column: 1 / -1; position: relative; display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 6px 0 0; padding: 0 26px; font-size: 13.5px; line-height: 1.5; color: var(--fg-dim); white-space: nowrap; }
+.cmdline { grid-column: 1 / -1; position: relative; display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 6px 0 0; padding: 0 26px; font-size: 13.5px; line-height: 1.5; color: var(--fg-dim); white-space: nowrap; overflow: hidden; }
 .cmdline .u { color: var(--ok); }
 .cmdline .p { color: var(--blue); }
 .cmdline .typed { color: var(--fg-strong); }
@@ -25,23 +25,20 @@
 .find button:hover, .find button:hover kbd { color: var(--fg-strong); }
 @media (hover: hover) and (pointer: fine) { .find button b { display: none; } }
 @media not ((hover: hover) and (pointer: fine)) { .cmdline kbd { display: none; } }
-.find-open .find { display: flex; animation: find-in .22s ease-out; }
+.find-open .find { display: flex; }
 .find-open .cmdline .idle, .find-open .find-go { display: none; }
-@keyframes find-in { from { opacity: 0; transform: translateX(-10px); } }
 /* sudo's own answer to those without the right. */
 .cmdline.no #find-said { position: static; width: auto; height: auto; clip-path: none; color: var(--crit); }
-/* Found: a light runs once along the foot of the command (js/find.js, flash). */
+/* Found: a light runs once along the foot of the command (js/find.js, replay). */
 .cmdline.found::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; pointer-events: none; transform: translateX(-100%); opacity: 0;
   background: linear-gradient(90deg, transparent 55%, var(--blue) 96%, var(--fg-strong)); animation: find-run .8s cubic-bezier(.3, .6, .3, 1); }
-.cmdline { overflow: hidden; }
 @keyframes find-run { 0% { transform: translateX(-100%); opacity: 1; } 75% { opacity: 1; } 100% { transform: none; opacity: 0; } }
 /* While searching: a new command, so the name goes, as the last answer in a cleared terminal; the key figures make way (kept where they were while they fade: what is below slides over them), and
    the word searched takes the place of the period, which does not count. */
-#brief { transition: opacity .2s ease, visibility 0s; }
 .finding:not(.folding) :is(.id-l, .id-r) { display: none; }
 .finding .cmdline { min-height: 54px; margin: 0; }
 .finding .inc-ways a.more { display: none; }
-.finding #brief { position: absolute; margin: 0; left: 24px; right: 24px; opacity: 0; visibility: hidden; transition: opacity .16s ease, visibility 0s .16s; }
+.finding #brief { position: absolute; margin: 0; left: 24px; right: 24px; visibility: hidden; }
 .find-chip { display: none; max-width: 60%; min-height: 34px; align-items: center; }
 .find-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .finding .find-chip { display: inline-flex; }
@@ -51,7 +48,7 @@
 .find-none { max-width: 52ch; margin: 0; color: var(--fg-dim); font: 15px/1.55 var(--read); }
 .find-feed { align-self: start; margin-top: 12px; padding: 4px 0; border: 0; background: none; color: var(--blue); font: 14px/1.6 var(--read); cursor: pointer; }
 .find-feed:hover { color: var(--fg-strong); }
-@media (prefers-reduced-motion: reduce) { .find-open .find, .cmdline.found::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .cmdline.found::after { animation: none; } }
 @media (max-width: 1100px) { .cmdline .wide { display: none; } }
 @media (max-width: 600px) {
   .cmdline { padding: 0 16px; font-size: clamp(11px, 3.2vw, 13px); }
@@ -73,13 +70,12 @@
   :is(.finding, .unfolding) #brief .kpi:nth-child(2) { transition-delay: 0s, .03s, .03s; }
   :is(.finding, .unfolding) #brief .kpi:nth-child(3) { transition-delay: 0s, .06s, .06s; }
   :is(.finding, .unfolding) #brief .kpi:nth-child(4) { transition-delay: 0s, .09s, .09s; }
-  .finding #brief { opacity: 1; transition: visibility 0s .3s; }
+  .finding #brief { transition: visibility 0s .3s; }
   /* Typed, not faded in. */
   .find-open .find > span:first-child { animation: find-type .2s steps(4) both; }
   .cmdline.back .typed { display: inline-block; vertical-align: bottom; animation: find-type .36s steps(24) both; }
   /* The marker runs over the word. */
   .row-in mark { animation: find-mark .34s ease-out .18s both; }
-  .find-chip { animation: per-new .5s ease-out; }
 }
 @keyframes find-gone { to { opacity: 0; transform: translateY(-8px); } }
 @keyframes find-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }

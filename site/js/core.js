@@ -342,9 +342,10 @@ function clusters(items) {
     if (!map.has(item.cluster)) map.set(item.cluster, []);
     map.get(item.cluster).push(item);
   }
-  return [...map.values()].map((list) => {
-    list.sort((a, b) => b.published.localeCompare(a.published));
-    // latest = the headline to display; newest = the most recent article, for ordering and dates.
-    return { items: list, latest: leadOf(list), newest: list[0], sources: new Set(list.map(outlet)) };
-  });
+  return [...map.values()].map(storyOf);
+}
+function storyOf(list) {
+  list.sort((a, b) => b.published.localeCompare(a.published));
+  // latest = the headline to display; newest = the most recent article, for ordering and dates.
+  return { items: list, latest: leadOf(list), newest: list[0], sources: new Set(list.map(outlet)) };
 }

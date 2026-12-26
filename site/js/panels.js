@@ -606,7 +606,7 @@ function renderPeriods() {
     b.hidden = days === 90 && !long && state.days !== 90;
   });
   slidePicks();
-  document.querySelectorAll(".per.on").forEach((e) => { e.textContent = FIND ? "all" : `${state.days}d`; });
+  document.querySelectorAll(".per.on").forEach((e) => { e.textContent = FIND ? "all dates" : `${state.days}d`; });
 }
 
 // The period picked commands the log and the map, beside it, and nothing else.

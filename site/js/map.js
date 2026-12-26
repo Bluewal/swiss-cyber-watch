@@ -12,8 +12,10 @@ const fold = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 function setPlaces(data) {
   CH_OUTLINE = (data && data.outline) || [];
   BASE_PLACES = ((data && data.places) || []).map((p) => [p.name, p.lon, p.lat]);
+  PLACE_WORDS = new Map(((data && data.places) || []).map((p) => [p.name, p.words.map((w) => w.replace("*", "")).join(" ")]));  // for the search (find.js)
   addExtraPlaces();
 }
+let PLACE_WORDS = new Map();
 // Plus the municipalities that only the AI model's answers name (collector: stats.extra_places).
 function addExtraPlaces() {
   const known = new Set(BASE_PLACES.map((p) => p[0]));
@@ -135,6 +137,7 @@ function toast(text) {
 // locked on (style.css, .inc-row.target), and its places answer on the map.
 function focusIncident(id8, scroll = true) {
   const item = ITEMS.find((i) => i.id.startsWith(id8));
+  if (FIND) closeFind();
   if (!item) { location.replace(`/register/incident-${id8}`); return; }  // articles leave after 120 days, the register keeps them
   // The period that holds the day it was first reported, where its line is; failing that, its last article.
   const newest = Math.max(...ITEMS.filter((i) => i.cluster === item.cluster).map((i) => Date.parse(i.published)));
