@@ -8,33 +8,30 @@
   "kind": "press",
   "lang": "de",
   "published": "2026-12-26T17:05:12Z",
-  "category": "incident",
+  "category": "policy",
   "swiss": true,
-  "ai_seat": "Luzern",
+  "ai_seat": "",
   "ai_seat_q": 1,
   "ai_category": "incident",
   "ai_model": "deepseek-v4.1-flash-1214",
   "ai_rev": "2026-12-18",
   "ai_swiss": "yes",
   "ai_place": "",
-  "ai_target": "RailAway",
+  "ai_target": "",
   "ai_same": "3590d81e57d26a74",
   "via": "ai",
   "first_seen": "2026-12-26T17:17:52Z",
-  "cluster": "3590d81e57d26a74",
-  "places": [
-   "Lucerne"
-  ],
+  "places": [],
   "ai2": "2026-12-22",
   "zefix": [
    "Luzern"
   ],
   "read": {
-   "ai_seat": ""
+   "ai_target": "RailAway"
   },
-  "place_seat": true,
-  "org": "RailAway",
-  "town": "Lucerne"
+  "same_as": "https://www.watson.ch/schweiz/digital/464397215-solothurn-basel-genf-kantone-schraenken-onlinedienste-temporaer-ein",
+  "corrected": true,
+  "cluster": "118f5033dafdd7d4"
  },
  {
   "id": "d7a6891099dcb5a7",
