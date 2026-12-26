@@ -152,7 +152,7 @@ function renderFound(box) {
   let head = "", group = null, fresh = 0;
   for (const c of list.slice(0, shown)) {
     const date = new Date(c.start), label = months ? date.toLocaleDateString("en-GB", { month: "long", year: "numeric" }) : `${dayLabel(c.start)}${date.getFullYear() === new Date().getFullYear() ? "" : ` ${date.getFullYear()}`}`;
-    if (label !== head) { head = label; group = el("div", { class: "inc-group" }); log.append(el("div", { class: "inc-day", "data-start": String(c.start) }, el("span", { text: label })), group); }
+    if (label !== head) { head = label; group = el("div", { class: "inc-group" }); log.append(el("div", { class: "inc-day" }, el("span", { text: label })), group); }
     const row = markWords(incidentLine(explained(c), date.toISOString()));
     if (months) row.querySelector(".m").prepend(el("span", { class: "seg", text: shortDate(localDay(c.start)) }), "\u00a0· ");
     LAST_FOUND.add(c.id);
@@ -163,7 +163,6 @@ function renderFound(box) {
     group.append(row);
   }
   box.replaceChildren(el("p", { class: "inc-count" }, el("b", { text: String(n) }), el("span", { class: "k", text: "found" }), el("span", {}, ` of ${INCIDENTS.length} in `, register)), log);
-  lightList();
 }
 // The name of the organisation opens the incident's page in the register, and slides there (find.css, register.css). The page
 // is told the search, and has the way back to it (register.js).

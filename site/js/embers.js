@@ -2,11 +2,11 @@
    cools, orange, red, dim, as the days go by; the line under the map is that scale, and slides through the period. */
 "use strict";
 
-const DAY_MS = 86400e3, WAVE_MS = 1100, WAVES_MAX = 5;  // a flood of incidents stays readable: five waves at once
+const DAY_MS = 86400e3, WAVE_MS = 1100, WAVES_MAX = 3, WAVE_GAP_MS = 150;  // a flood stays calm: three waves at once, never together
 // How strongly an incident shines, by its age in days; its colours, at the same ages: style.css, --ember-0 to --ember-6.
 const COOLING = [[0, 1], [1, .95], [2, .88], [3, .8], [5, .68], [7, .58], [14, .45]];
-const LIGHT = { hits: [], waves: [], at: null, auto: false, opened: false, seen: false, born: null, days: 0, hot: null, canvas: el("canvas", { class: "embers", "aria-hidden": "true" }),
-  bar: el("div", { class: "tl" }), run: 0, asked: false, eye: null, dots: null, layers: null, rgb: null };
+const LIGHT = { hits: [], waves: [], at: null, auto: false, opened: false, seen: false, born: null, drawn: 0, days: 0, hot: null, canvas: el("canvas", { class: "embers", "aria-hidden": "true" }),
+  bar: el("div", { class: "tl" }), run: 0, gliding: false, asked: false, eye: null, dots: null, layers: null, rgb: null };
 
 const cssColour = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const paint = (rgb) => "rgb" + `(${rgb.join(" ")})`;
@@ -57,6 +57,17 @@ function kindled(p, now) {
   if (k < 1) { const e = emberAt(p.age * k * k); return { rgb: e.rgb, heat: Math.min(1, k * 5) * e.heat }; }
   return p.age > ALIVE ? p.ember : { rgb: p.ember.rgb, heat: p.ember.heat * (1 + .2 * Math.sin(now / 900 + p.x)) };
 }
+/* What is drawn never jumps: each place glides to the light it should have, quicker to light up than to go out. */
+const RISE_MS = 90, FALL_MS = 170;
+function glide(p, now, dt) {
+  const aim = p.ember ? kindled(p, now) : { rgb: null, heat: 0 }, on = aim.heat > 0 ? 1 : 0;
+  const g = p.glow, rgb = aim.rgb || (g ? g.rgb : [0, 0, 0]);
+  if (!g || REDUCED) { p.glow = { rgb, heat: aim.heat, on }; return false; }
+  if (!g.on) g.rgb = rgb;
+  const k = 1 - Math.exp(-dt / (aim.heat >= g.heat ? RISE_MS : FALL_MS)), to = (a, b) => (Math.abs(b - a) < .004 ? b : a + (b - a) * k);
+  p.glow = { rgb: g.rgb.map((v, i) => (Math.abs(rgb[i] - v) < 1 ? rgb[i] : v + (rgb[i] - v) * k)), heat: to(g.heat, aim.heat), on: to(g.on, on) };
+  return p.glow.heat !== aim.heat || p.glow.on !== on || p.glow.rgb.some((v, i) => v !== rgb[i]);
+}
 /* About eleven pictures a second, only while the map is on screen and something is recent enough to breathe. */
 function breathe() {
   clearTimeout(LIGHT.breath);
@@ -73,26 +84,31 @@ function drawLight() {
   const cv = LIGHT.canvas, dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
   if (!cv.isConnected || !w || !h) return;
   if (!LIGHT.layers || LIGHT.layers.w !== w || LIGHT.layers.h !== h) { LIGHT.layers = mapLayers(w, h); cv.width = w; cv.height = h; }
-  const L = LIGHT.layers, out = L.img.data, lit = L.lit, now = performance.now(), hot = LIGHT.hot;
+  const L = LIGHT.layers, out = L.img.data, lit = L.lit, now = performance.now(), hot = LIGHT.hot, dt = Math.min(34, now - LIGHT.drawn);
+  let moving = false;
+  LIGHT.drawn = now;
   out.fill(0); lit.fill(0);
+  // Where two lights meet, their colours mix, each for its share: no edge between them.
   const add = (px, v, rgb) => {
-    if (v <= lit[px]) return;
-    lit[px] = v;
-    out.set(rgb, px * 4);
-    out[px * 4 + 3] = v * 255;
+    const i = px * 4, share = v / (lit[px] += v);
+    for (let j = 0; j < 3; j++) out[i + j] += (rgb[j] - out[i + j]) * share;
+    out[i + 3] += (255 - out[i + 3]) * v;
   };
   const far = (p) => hot && !hot.includes(p.name);  // an incident is pointed at: the other places step back
   for (const p of LIGHT.hits) {
-    if (!p.ember) continue;
-    const { rgb, heat } = p.now = kindled(p, now), reach = p.reach * (.75 + .6 * heat), power = Math.min(1, heat) * (far(p) ? .25 : 1);
+    if (glide(p, now, dt)) moving = true;
+    const { rgb, heat } = p.glow;
+    if (!heat) continue;
+    const reach = p.reach * (.75 + .6 * heat), power = Math.min(1, heat) * (far(p) ? .25 : 1);
     for (const n of p.near) if (n.dist < reach) add(n.px, (1 - n.dist / reach) ** 1.4 * power, rgb);
   }
   LIGHT.waves = LIGHT.waves.filter((v) => now - v.t < WAVE_MS);
   for (const v of LIGHT.waves) {
-    const k = Math.max(0, now - v.t) / WAVE_MS, front = 12 + 118 * (1 - (1 - k) ** 2), { rgb } = emberAt(k * 2.4);
+    if (now < v.t) continue;
+    const k = (now - v.t) / WAVE_MS, front = 12 + 118 * (1 - (1 - k) ** 2), { rgb } = emberAt(k * 2.4), power = .8 * Math.min(1, k * 8) * (1 - k);
     for (const d of LIGHT.dots.list) {
       const off = Math.abs(Math.hypot(d.x - v.x, d.y - v.y) - front);
-      if (off < 15) add(d.px, (1 - off / 15) * (1 - k) * .95, rgb);
+      if (off < 15) add(d.px, (1 - off / 15) * power, rgb);
     }
   }
   L.light.putImageData(L.img, 0, 0);
@@ -108,17 +124,18 @@ function drawLight() {
   // The places themselves: an edge in the panel's colour, so the point stays round over the dots, and a ring.
   const disc = (p, r, fill) => { ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(L.ox + p.x * L.s, L.oy + p.y * L.s, r * L.s, 0, 2 * Math.PI); ctx.fill(); };
   for (const p of LIGHT.hits) {
-    if (!p.ember || !p.now.heat) continue;
-    const named = (hot && hot.includes(p.name)) || state.place === p.name, r = p.size * (named ? 1.35 : 1);
-    ctx.globalAlpha = far(p) ? .35 : 1;
+    const { rgb, on } = p.glow;
+    if (!on) continue;
+    const named = (hot && hot.includes(p.name)) || state.place === p.name, r = p.size * (named ? 1.35 : 1) * (.55 + .45 * on);
+    ctx.globalAlpha = on * (far(p) ? .35 : 1);
     disc(p, r + 2, L.edge);
-    ctx.strokeStyle = named ? L.mark : paint(p.now.rgb);
+    ctx.strokeStyle = named ? L.mark : paint(rgb);
     ctx.lineWidth = (named ? 1.8 : 1.2) * L.s;
     ctx.stroke();
-    disc(p, r - .4, paint(p.now.rgb));
+    disc(p, r - .4, paint(rgb));
   }
   ctx.globalAlpha = 1;
-  if (LIGHT.waves.length || now - LIGHT.born < KINDLE_MS + SPREAD_MS) askLight();
+  if (moving || LIGHT.waves.length || now - LIGHT.born < KINDLE_MS + SPREAD_MS) askLight();
   else breathe();
 }
 function askLight() { if (!LIGHT.asked) { LIGHT.asked = true; requestAnimationFrame(drawLight); } }
@@ -126,8 +143,12 @@ function askLight() { if (!LIGHT.asked) { LIGHT.asked = true; requestAnimationFr
 /* A place answers with a wave through the dots: an incident reaching its day, a live update, a link opened. */
 function strike(names) {
   if (REDUCED) return;
-  for (const p of LIGHT.hits) if (names.has(p.name)) LIGHT.waves.push({ x: p.x, y: p.y, t: performance.now() });
-  LIGHT.waves = LIGHT.waves.slice(-WAVES_MAX);
+  const { waves } = LIGHT;
+  for (const p of LIGHT.hits) {
+    // Many at once: the others light up without a wave, and so does a close neighbour.
+    if (!names.has(p.name) || waves.length >= WAVES_MAX || waves.some((v) => Math.hypot(v.x - p.x, v.y - p.y) < 60)) continue;
+    waves.push({ x: p.x, y: p.y, t: Math.max(performance.now(), waves.length ? waves[waves.length - 1].t + WAVE_GAP_MS : 0) });
+  }
   askLight();
 }
 
@@ -149,14 +170,6 @@ function lightMap(waves) {
   askLight();
 }
 
-/* In the list, the line of a day has the colour of its age. */
-function lightList() {
-  document.querySelectorAll("#incidents .inc-day[data-start]").forEach((day) => {
-    const start = Number(day.dataset.start), age = dayKey(start) === dayKey(Date.now()) ? 0 : (Date.now() - start) / DAY_MS;
-    day.style.setProperty("--ember", paint(emberAt(age).rgb));
-  });
-}
-
 /* The line of time: the period up to now, a mark for each incident. Its trail is the scale of the colours. Drawn, as the
    map is, and moved by a pointer or the keyboard: the browser's own slider was laid out and painted again at each step,
    which cost more than all the light of the map. */
@@ -168,7 +181,7 @@ function timeLine(box) {
   const cv = el("canvas", { "aria-hidden": "true" }), when = el("span", { class: "tl-when" }), back = el("button", { type: "button", class: "tl-now", text: "back to now" });
   const line = el("div", { class: "tl-line", role: "slider", tabindex: "0", "aria-label": "Go back in time on the map", "aria-valuemin": "0", "aria-valuemax": "100" }, cv);
   const inks = { track: cssColour("--track"), mark: cssColour("--fg-strong"), ring: cssColour("--blue"), scale: COOLING.map(([d]) => [d * DAY_MS / span, paint(emberAt(d).rgb)]) };
-  let at = 1, size = "", said = "";
+  let at = 1, size = "", said = "", held = false, grip = 0;
   const draw = () => {
     const dpr = Math.min(2, window.devicePixelRatio || 1), full = line.clientWidth + 2 * TIME_PAD, w = full - 2 * TIME_PAD, y = TIME_H / 2, x = TIME_PAD + at * w;
     if (w <= 0) return;
@@ -181,7 +194,7 @@ function timeLine(box) {
     for (const [k, ink] of inks.scale) if (k <= 1) trail.addColorStop(k, ink);
     bit(TIME_PAD, x, y - 1.5, 3, trail);
     for (const s of starts) { const m = TIME_PAD + (s - from) / span * w; bit(m - .75, m + .75, y - 6.5, 13, inks.mark); }
-    for (const [r, ink] of [[7.5, inks.ring], [4.5, inks.mark]]) { c.fillStyle = ink; c.beginPath(); c.arc(x, y, r, 0, 2 * Math.PI); c.fill(); }
+    for (const [r, ink] of [[7.5 + 2 * grip, inks.ring], [4.5 + grip, inks.mark]]) { c.fillStyle = ink; c.beginPath(); c.arc(x, y, r, 0, 2 * Math.PI); c.fill(); }
   };
   const say = () => {
     const live = LIGHT.at === null, t = shownAt();
@@ -198,27 +211,44 @@ function timeLine(box) {
     at = Math.min(1, Math.max(0, v));
     LIGHT.at = at === 1 ? null : from + span * at;
     lightMap(waves); draw(); say();
+    document.body.classList.add("sliding");  // what pulses elsewhere rests meanwhile (style.css)
+    clearTimeout(LIGHT.rest);
+    LIGHT.rest = setTimeout(() => document.body.classList.remove("sliding"), 400);
   };
   const play = (a, ms) => {
     const t0 = performance.now(), step = (t) => {
       const k = Math.min(1, Math.max(0, (t - t0) / ms));
       if (k === 1) LIGHT.auto = false;
-      go(k === 1 ? 1 : a + (1 - a) * k);
+      go(k === 1 ? 1 : a + (1 - a) * (1 - Math.cos(Math.PI * k)) / 2);  // leaves gently, arrives gently
       if (k < 1) LIGHT.run = requestAnimationFrame(step);
     };
     cancelAnimationFrame(LIGHT.run);
     LIGHT.run = requestAnimationFrame(step);
   };
-  // One light a picture, however many moves the pointer sends; what pulses elsewhere rests meanwhile (style.css, .sliding).
-  let to = 0, asked = false;
-  const slide = (v) => {
+  // The point glides to where it is sent, one light a picture however many moves come: softly after a click or a key,
+  // then close behind the finger that holds it.
+  let to = 1, since = 0, last = 0;
+  const step = (t) => {
+    const dt = Math.min(34, Math.max(0, t - last)), k = 1 - Math.exp(-dt / (28 + 70 * Math.exp((since - t) / 180)));
+    last = t;
+    at += (to - at) * k;
+    grip += (Number(held) - grip) * (1 - Math.exp(-dt / 70));
+    if (Math.abs(to - at) < .0006) at = to;
+    if (Math.abs(held - grip) < .02) grip = Number(held);
+    go(at);
+    if (at !== to || grip !== Number(held)) LIGHT.run = requestAnimationFrame(step);
+    else LIGHT.gliding = false;
+  };
+  const move = () => {
+    if (LIGHT.gliding) return;
     cancelAnimationFrame(LIGHT.run);
+    LIGHT.gliding = true; last = performance.now();
+    LIGHT.run = requestAnimationFrame(step);
+  };
+  const slide = (v) => {
     LIGHT.auto = false; LIGHT.opened = true;
-    to = v;
-    if (!asked) { asked = true; requestAnimationFrame(() => { asked = false; go(to); }); }
-    document.body.classList.add("sliding");
-    clearTimeout(LIGHT.rest);
-    LIGHT.rest = setTimeout(() => document.body.classList.remove("sliding"), 400);
+    to = Math.min(1, Math.max(0, v));
+    if (REDUCED) go(to); else move();
   };
   let left = 0, wide = 1;
   const follow = (e) => { const v = (e.clientX - left) / wide; slide(v > .992 ? 1 : v); };
@@ -226,16 +256,19 @@ function timeLine(box) {
     if (e.button) return;
     ({ left, width: wide } = line.getBoundingClientRect());
     line.setPointerCapture(e.pointerId);
+    held = true; since = performance.now();
     follow(e);
   });
   line.addEventListener("pointermove", (e) => { if (line.hasPointerCapture(e.pointerId)) follow(e); });
+  line.addEventListener("lostpointercapture", () => { held = false; if (!REDUCED && !LIGHT.auto) { if (!LIGHT.gliding) to = at; move(); } });
   line.addEventListener("keydown", (e) => {
-    const day = DAY_MS / 4 / span, v = { ArrowLeft: at - day, ArrowDown: at - day, ArrowRight: at + day, ArrowUp: at + day, PageDown: at - 4 * day, PageUp: at + 4 * day, Home: 0, End: 1 }[e.key];
+    const at = to, day = DAY_MS / 4 / span, v = { ArrowLeft: at - day, ArrowDown: at - day, ArrowRight: at + day, ArrowUp: at + day, PageDown: at - 4 * day, PageUp: at + 4 * day, Home: 0, End: 1 }[e.key];
     if (v === undefined) return;
     e.preventDefault();
+    since = performance.now();
     slide(v);
   });
-  back.addEventListener("click", () => { line.focus({ preventScroll: true }); if (REDUCED) go(1); else play(at, 900); });
+  back.addEventListener("click", () => { line.focus({ preventScroll: true }); LIGHT.gliding = false; to = 1; if (REDUCED) go(1); else play(at, 700 + 900 * (1 - at)); });
   bar.replaceChildren(el("div", { class: "tl-head" }, when, back), line,
     el("div", { class: "tl-ends" }, el("span", { text: shortDate(localDay(from)) }), el("span", { text: "now" })));
   box.after(bar);
@@ -258,7 +291,7 @@ function openingFrom(from) {
 function setLight(box, hits) {
   cancelAnimationFrame(LIGHT.run);
   if (LIGHT.eye) LIGHT.eye.disconnect();
-  LIGHT.at = null; LIGHT.auto = false; LIGHT.hot = null; LIGHT.waves = [];
+  LIGHT.at = null; LIGHT.auto = false; LIGHT.gliding = false; LIGHT.hot = null; LIGHT.waves = [];
   LIGHT.hits = hits;
   for (const p of hits) {
     p.last = 0;
