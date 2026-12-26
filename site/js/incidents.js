@@ -18,7 +18,7 @@ function dayKey(t) {
 }
 
 function dayLabel(t, now = Date.now()) {
-  const date = new Date(t).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+  const date = writeHeading(new Date(t));
   if (dayKey(t) === dayKey(now)) return `today · ${date}`;
   if (dayKey(t) === dayKey(now - 86400e3)) return `yesterday · ${date}`;
   return date;

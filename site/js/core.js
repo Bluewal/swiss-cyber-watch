@@ -245,15 +245,24 @@ function nextLabel(due, now = Date.now()) {
   return ` · next in ${Math.floor(min / 60)} h ${String(min % 60).padStart(2, "0")}`;
 }
 
+// A way to write dates, prepared once: preparing it at every call took a quarter of the page's start on a slow phone.
+const dateWriter = (options) => {
+  const f = new Intl.DateTimeFormat("en-GB", options);
+  return (date) => (Number.isNaN(date.getTime()) ? "Invalid Date" : f.format(date));
+};
+const DAY_MONTH = { day: "numeric", month: "short" };
+const writeDay = dateWriter({ ...DAY_MONTH, timeZone: "UTC" }), writeLocalDay = dateWriter(DAY_MONTH);
+const writeWeekday = dateWriter({ weekday: "short", day: "numeric", timeZone: "UTC" });
+const writeHeading = dateWriter({ weekday: "short", ...DAY_MONTH });
+
 // A day ("2026-12-19") is a calendar date, shown as written; a time is shown in the reader's time zone.
 function shortDate(iso) {
-  const day = /^\d{4}-\d{2}-\d{2}$/.test(iso);
-  return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", ...(day ? { timeZone: "UTC" } : {}) });
+  return (/^\d{4}-\d{2}-\d{2}$/.test(iso) ? writeDay : writeLocalDay)(new Date(iso));
 }
 
 // A calendar day ("2026-12-14") as its weekday and day of the month: "Mon 14".
 function weekdayDate(day) {
-  return new Date(day).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", timeZone: "UTC" });
+  return writeWeekday(new Date(day));
 }
 
 // The reader's calendar day of a time, as "2026-12-19": the stories' charts count by it, like the day
@@ -345,7 +354,7 @@ function clusters(items) {
   return [...map.values()].map(storyOf);
 }
 function storyOf(list) {
-  list.sort((a, b) => b.published.localeCompare(a.published));
+  list.sort((a, b) => (a.published < b.published) - (a.published > b.published));
   // latest = the headline to display; newest = the most recent article, for ordering and dates.
   return { items: list, latest: leadOf(list), newest: list[0], sources: new Set(list.map(outlet)) };
 }
