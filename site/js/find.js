@@ -118,6 +118,16 @@ function markWords(node) {
   return node;
 }
 
+// The line says why it is there: when neither the name, the place nor the usual headline has the word, but the headline of
+// another of its articles does ("Une filiale de la Coop visée", for "vis"), that one is shown.
+function explained(c) {
+  const words = wordsIn(FIND), has = (text) => words.some((w) => ` ${wordsIn(text || "").join(" ")}`.includes(` ${w}`));
+  const { org, town, title } = c.latest;
+  if (has(org) || has(town) || has(title)) return c;
+  const other = c.items.find((i) => !i.recap && has(i.title));
+  return other ? { ...c, latest: other } : c;
+}
+
 /* The log while searching (js/incidents.js, renderIncidents). */
 const FIRST_FOUND = NARROW ? 5 : 4;  // then twenty at a time: a canton over a year is more than a list to unroll at once
 const foundHere = () => (state.place ? FOUND.filter((c) => clusterInPlace(c, state.place)) : FOUND);
@@ -144,7 +154,7 @@ function renderFound(box) {
   for (const c of list.slice(0, shown)) {
     const date = new Date(c.start), label = months ? date.toLocaleDateString("en-GB", { month: "long", year: "numeric" }) : `${dayLabel(c.start)}${date.getFullYear() === new Date().getFullYear() ? "" : ` ${date.getFullYear()}`}`;
     if (label !== head) { head = label; group = el("div", { class: "inc-group" }); log.append(el("div", { class: "inc-day" }, el("span", { text: label })), group); }
-    const row = markWords(incidentLine(c, date.toISOString()));
+    const row = markWords(incidentLine(explained(c), date.toISOString()));
     if (months) row.querySelector(".m").prepend(el("span", { class: "seg", text: shortDate(localDay(c.start)) }), "\u00a0· ");
     LAST_FOUND.add(c.id);
     // Only what the last letter brought moves.
@@ -217,6 +227,8 @@ function bindFind() {
   input.addEventListener("blur", () => setTimeout(() => { if (OPEN && !input.value.trim() && document.activeElement !== input) closeFind(); }, 150));
   // Enter: a phone's keyboard goes, and the whole answer shows.
   $("cmdline").addEventListener("submit", (e) => { e.preventDefault(); clearTimeout(timer); search(input.value); if (NARROW) input.blur(); });
+  // Back from an incident's page: Safari brings this page back with its results, but with the field emptied.
+  window.addEventListener("pageshow", (e) => { if (e.persisted) setTimeout(() => { if (OPEN && FIND && !input.value) input.value = FIND; }, 60); });
   document.addEventListener("keydown", (e) => {
     const typing = /^(INPUT|SELECT|TEXTAREA)$/.test((e.target || {}).tagName || "");
     if (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); window.scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" }); openFind(); }
