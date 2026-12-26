@@ -18,7 +18,8 @@ const code = ["core", "map", "incidents", "find"].map((n) => readFileSync(`${roo
   await loadIncidents();
   const out = {};
   for (const q of ${JSON.stringify(queries)}) out[q] = findIncidents(q).map((c) => c.items[0].org);
-  console.log(JSON.stringify({ total: INCIDENTS && INCIDENTS.length, out, places: (INCIDENTS || []).map((c) => [...storyPlaces(c)]) }));
+  const why = (q) => { FIND = q; return findIncidents(q).map((c) => explained(c).latest.title); };
+  console.log(JSON.stringify({ why: Object.fromEntries(${JSON.stringify(queries)}.map((q) => [q, why(q)])), total: INCIDENTS && INCIDENTS.length, out, places: (INCIDENTS || []).map((c) => [...storyPlaces(c)]) }));
 })()`);
 """
 
@@ -67,6 +68,15 @@ class Find(unittest.TestCase):
     def test_the_point_on_the_map_comes_from_the_page(self):
         item = {**REGISTER[3]["articles"][0], "swiss": True, "cluster": "x", "org": "Abacus", "town": "Wittenbach", "places": ["St. Gallen"]}
         self.assertEqual(ask([], [item])["places"][3], ["St. Gallen"])
+
+    def test_the_headline_shown_has_the_word(self):
+        two = entry("e", "Interdiscount", "Jegenstorf", "BE", "Interdiscount victime d'une cyberattaque")
+        two["articles"].append({**two["articles"][0], "id": "f" * 16, "published": "2026-12-19T10:00:00Z", "title": "Une filiale de la Coop visée"})
+        files = {"data/places.json": json.loads((ROOT / "site/data/places.json").read_text("utf-8")), "data/register-2026.json": {"year": 2026, "incidents": [two]}}
+        why = ask(["vis", "interdiscount", "jegenstorf"], files=files)["why"]
+        self.assertEqual(why["vis"], ["Une filiale de la Coop visée"])
+        for q in ("interdiscount", "jegenstorf"):  # the name or the place says it: the usual headline stays
+            self.assertEqual(why[q], ["Interdiscount victime d'une cyberattaque"], q)
 
     def test_register_not_read(self):
         self.assertIsNone(ask([], files={"data/places.json": {}})["total"])  # said on the page, never "nothing found"
