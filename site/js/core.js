@@ -190,9 +190,10 @@ function safeHref(url) {
   return /^https?:\/\//i.test(url || "") ? url : null;
 }
 
+/* A link out opens in a new tab: the dashboard stays where it was, with its period and its place. */
 function link(url, text) {
   const href = safeHref(url);
-  return href ? el("a", { href, rel: "noopener noreferrer", text }) : el("span", { text });
+  return href ? el("a", { href, target: "_blank", rel: "noopener noreferrer", text }) : el("span", { text });
 }
 
 // Under a day, in minutes or hours; beyond, in calendar days, like the day headings of the incident log
