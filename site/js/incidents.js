@@ -85,7 +85,7 @@ function incidentLine(c, started, lead = c.latest, dated = false) {
   const row = el("details", { class: "inc-row" + (recent ? " recent" : "") + (fresh ? " fresh" : ""), ...linkedTo(c) },
     el("summary", {},
       el("span", { class: "dot", "aria-hidden": "true" }),
-      el("span", { class: "who" }, fresh ? statusPill(st) : null, org ? el("strong", { class: "org", translate: "no", text: org }) : null,
+      el("span", { class: "who" }, org ? el("strong", { class: "org", translate: "no", text: org }) : null, fresh ? statusPill(st) : null,
         where ? el("span", { class: "where", text: where }) : null),
       el("span", { class: "t" }, recapPill(lead), link(lead.link, lead.title)),
       el("span", { class: "m" }, ...rest)));
