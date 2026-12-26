@@ -62,6 +62,12 @@
         <span id="p-now"><span class="vh">updated </span><span id="p-updated">–</span></span>
       </div>
     </div>
+    <form class="cmdline" id="cmdline" role="search" translate="no" autocomplete="off">
+      <span class="ps" aria-hidden="true"><span class="host"><span class="u">blueteam</span>@<span class="p">swisscyberwat.ch</span>:~</span>$</span>
+      <span class="idle" aria-hidden="true"><span class="typed" id="typed">watch <span class="wide">-n 1800 </span><span class="mid">cyber </span>--country CH --days 7</span><span class="cur"></span></span>
+      <button type="button" class="find-go" id="find-go" aria-label="Search the incidents"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg><span>search</span><kbd aria-hidden="true">/</kbd></button>
+      <span class="find"><span aria-hidden="true">grep</span><input type="search" id="find" aria-label="Search the incidents: a company, a place, a canton, a word of a headline" placeholder="a company, a place, a canton…" maxlength="60" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false"><span class="vh" id="find-said" role="status"></span><button type="button" id="find-x" aria-label="Close the search"><kbd>esc</kbd><b>✕</b></button></span>
+    </form>
     <div class="id-l">
       <h1 class="name" translate="no">Swiss Cyber Watch</h1>
       <p class="tagline">Swiss cyber incidents from the press: who was hit, where and when.</p>
@@ -73,12 +79,6 @@
         <a target="_blank" class="pill ofcs" id="p-alert" hidden rel="noopener noreferrer"><span class="d" aria-hidden="true"></span><span class="lbl">OFCS alert</span><span class="txt" id="p-alert-text"></span><span aria-hidden="true">↗</span></a>
       </div>
     </div>
-    <form class="cmdline" id="cmdline" role="search" translate="no" autocomplete="off">
-      <span class="ps" aria-hidden="true"><span class="host"><span class="u">blueteam</span>@<span class="p">swisscyberwat.ch</span>:~</span>$</span>
-      <span class="idle" aria-hidden="true"><span class="typed" id="typed">watch <span class="wide">-n 1800 </span><span class="mid">cyber </span>--country CH --days 7</span><span class="cur"></span></span>
-      <button type="button" class="find-go" id="find-go" aria-label="Search the incidents"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg><span>search</span><kbd aria-hidden="true">/</kbd></button>
-      <span class="find"><span aria-hidden="true">grep</span><input type="search" id="find" aria-label="Search the incidents: a company, a place, a canton, a word of a headline" placeholder="a company, a place, a canton…" maxlength="60" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false"><span class="vh" id="find-said" role="status"></span><button type="button" id="find-x" aria-label="Close the search"><kbd>esc</kbd><b>✕</b></button></span>
-    </form>
   </section>
 
   <section class="kpis" id="brief" aria-label="Key figures"></section>

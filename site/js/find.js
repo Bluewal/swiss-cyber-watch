@@ -8,15 +8,22 @@ const CANTONS = { AG: "aargau argovie argovia", AI: "appenzell", AR: "appenzell"
   NE: "neuchatel neuenburg", NW: "nidwalden nidwald", OW: "obwalden obwald", SG: "st. gallen saint-gall san gallo", SH: "schaffhausen schaffhouse sciaffusa", SO: "solothurn soleure soletta",
   SZ: "schwyz svitto", TG: "thurgau thurgovie turgovia", TI: "ticino tessin", UR: "uri", VD: "vaud waadt", VS: "valais wallis vallese", ZG: "zug zoug zugo", ZH: "zurich zurigo" };
 
-let FIND = "", FOUND = [], REGISTER = null, PLACE_WORDS = new Map();
+let FIND = "", FOUND = [], REGISTER = null, OLD = [], PLACE_WORDS = new Map();
 
 // What each article's incident is known by: its canton comes from the register's file, read when the search first opens.
 async function loadRegister() {
   if (REGISTER) return;
   REGISTER = new Map();
-  const year = new Date().getFullYear();
-  const [now, before, places] = await Promise.all([getJSON(`data/register-${year}.json`, null, false), new Date().getMonth() < 3 ? getJSON(`data/register-${year - 1}.json`, null, false) : null, getJSON("data/places.json", {})]);
-  for (const file of [now, before]) for (const e of (file && file.incidents) || []) for (const a of e.articles) REGISTER.set(a.id, e.canton);
+  const years = [];
+  for (let y = new Date().getFullYear(); y >= 2026; y--) years.push(y);
+  const [places, ...files] = await Promise.all([getJSON("data/places.json", {}), ...years.map((y) => getJSON(`data/register-${y}.json`, null, false))]);
+  const here = new Set(ITEMS.map((i) => i.id)), known = new Set(PLACES.map(([name]) => name));
+  OLD = [];
+  for (const e of files.flatMap((f) => (f && f.incidents) || [])) {
+    for (const a of e.articles) REGISTER.set(a.id, e.canton);
+    // The page's articles leave after 120 days, the register keeps them: an incident only it has is found all the same.
+    if (!e.articles.some((a) => here.has(a.id))) OLD.push(...e.articles.map((a) => ({ ...a, cluster: e.id, swiss: true, org: e.org, town: e.place, places: known.has(e.place) ? [e.place] : [], place_seat: e.head_office })));
+  }
   PLACE_WORDS = new Map((places.places || []).map((p) => [p.name, p.words.map((w) => w.replace("*", "")).join(" ")]));
   if (FIND) search(FIND);
 }
@@ -28,23 +35,24 @@ function textOf(c) {
 }
 
 // A word matches the start of a word: "bern" finds Bern and Berne, not "Hubernetes".
+const allIncidents = () => [...clusters(ITEMS.filter((i) => i.swiss)).filter((c) => c.latest.category === "incident"), ...clusters(OLD)];
 function findIncidents(query) {
   const words = fold(query).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
   if (!words.length) return [];
-  return clusters(ITEMS.filter((i) => i.swiss)).filter((c) => c.latest.category === "incident").filter((c) => {
+  return allIncidents().filter((c) => {
     const text = ` ${textOf(c).replace(/[^\p{L}\p{N}]+/gu, " ")}`;
     return words.every((w) => text.includes(` ${w}`));
   }).sort((a, b) => begun(b) - begun(a));
 }
 const begun = (c) => Date.parse((((STATS.periods || {})["90"] || {}).incident_started || {})[c.items[0].cluster] || c.items[c.items.length - 1].published);
 
-// Searching folds the key figures away, so the answer comes right under the command; it unfolds them after. What is
+// Searching folds the name and the key figures away, so the answer comes right under the command; it unfolds them after. What is
 // below slides from where it was (transform only: the page is laid out once, not at every frame).
 function refold(change) {
-  const line = $("cmdline"), below = [line, ...document.querySelectorAll("#brief ~ *")], top = (n) => n.getBoundingClientRect().top;
+  const below = [...document.querySelectorAll("#brief, #brief ~ *")], top = (n) => n.getBoundingClientRect().top;
   const was = below.map(top);
   change();
-  if (REDUCED || !line.animate) return;
+  if (REDUCED || !document.body.animate) return;
   below.forEach((n, i) => {
     const by = was[i] - top(n);
     if (Math.abs(by) > 1) n.animate([{ transform: `translateY(${by}px)` }, { transform: "none" }], { duration: 380, easing: "cubic-bezier(.2, .8, .2, 1)" });
@@ -113,10 +121,10 @@ function markWords(node) {
 let LAST_FOUND = new Set();
 function renderFound(box) {
   const list = state.place ? FOUND.filter((c) => clusterInPlace(c, state.place)) : FOUND, more = $("inc-more"), grid = box.closest(".grid");
-  const start = coverageStart(), since = start ? ` since ${shortDate(localDay(start))}` : "", n = list.length;
+  const n = list.length, of = [` ${n ? "of" : "in the"} ${allIncidents().length} ${n ? "in" : "incidents of"} `, el("a", { href: "/register", title: "Every incident since the collection started, kept for good", text: "the register" })];
   $("find-chip").firstChild.textContent = state.place ? `${FIND} · ${state.place}` : FIND;
   $("find-chip").setAttribute("aria-label", state.place ? `Remove the ${state.place} filter` : "Clear the search");
-  box.replaceChildren(el("p", { class: "inc-count" }, ...(n ? [el("b", { text: String(n) }), el("span", { class: "k", text: "found" }), el("span", { text: since })] : [`nothing found${since}`])));
+  box.replaceChildren(el("p", { class: "inc-count" }, ...(n ? [el("b", { text: String(n) }), el("span", { class: "k", text: "found" }), el("span", {}, ...of)] : [el("span", {}, "nothing found", ...of)])));
   const first = NARROW ? 5 : 4, shown = state.incOpen ? n : first, log = el("div", { class: "inc-log" }), was = LAST_FOUND;
   LAST_FOUND = new Set();
   let day = null, group = null, fresh = 0;
@@ -129,6 +137,7 @@ function renderFound(box) {
     if (!was.has(id)) { row.classList.add("row-in"); row.style.setProperty("--i", fresh++); }
     // One answer: opened, with every article on it.
     if (n === 1) row.open = true;
+    row.querySelector(".share-li").append(el("a", { class: "find-page", href: `/register/incident-${short(c.items[0])}`, text: "its page in the register →" }));
     group.append(row);
   }
   if (n) box.append(log);
@@ -198,7 +207,6 @@ function findFromHash() {
   let text = "";
   try { text = decodeURIComponent(m[1]).slice(0, 60); } catch (e) { return; }
   $("find").value = text;
-  loadRegister();
   document.body.classList.add("find-open");
-  search(text);
+  loadRegister().then(() => search(text));
 }
