@@ -1,5 +1,42 @@
 [
  {
+  "id": "78f0e28364fec806",
+  "title": "Behörden schalten ihre Webseiten über die Festtage ab",
+  "link": "https://www.blick.ch/politik/wegen-ki-agriffen-behoerden-schalten-ihre-webseiten-ab/28457cs",
+  "source": "blick-de",
+  "source_name": "Blick",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-26T17:05:12Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Luzern",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "RailAway",
+  "ai_same": "3590d81e57d26a74",
+  "via": "ai",
+  "first_seen": "2026-12-26T17:17:52Z",
+  "cluster": "3590d81e57d26a74",
+  "places": [
+   "Lucerne"
+  ],
+  "ai2": "2026-12-22",
+  "zefix": [
+   "Luzern"
+  ],
+  "read": {
+   "ai_seat": ""
+  },
+  "place_seat": true,
+  "org": "RailAway",
+  "town": "Lucerne"
+ },
+ {
   "id": "d7a6891099dcb5a7",
   "title": "Oberster Datenschützer schlägt wegen Kamera-Brillen Alarm",
   "link": "https://www.nau.ch/news/schweiz/oberster-datenschutzer-schlagt-wegen-kamera-brillen-alarm-67219391",
