@@ -20,8 +20,6 @@ function bind() {
   document.querySelectorAll(".periods button").forEach((b) => b.addEventListener("click", () => {
     const days = Number(b.dataset.days);
     if (days === state.days) return;
-    // A new scan of the map; the grid's glow (kept, not redrawn) eases from the old period to the new one.
-    MAP_SCAN = true;
     state.days = days;
     easePanel($("h-incidents").closest(".grid"), renderPeriod);
   }));
@@ -93,7 +91,7 @@ async function checkForUpdate() {
   }
 }
 
-// Places of the incident stories a live update brought (renderMap ripples them once).
+// Places of the incident stories a live update brought (renderMap sends a wave from each).
 const ARRIVED = new Set();
 const incidentStories = () => new Set(clusters(ITEMS.filter((i) => i.swiss)).filter((c) => c.latest.category === "incident")
   .map((c) => c.items[0].cluster));
@@ -166,7 +164,7 @@ async function init() {
     if (id8) focusIncident(id8); else selectPlace(placeFromHash(), true);
   });
   if (!Array.isArray(ITEMS)) ITEMS = [];
-  if (/^#find-/.test(location.hash)) mapSwept = true;  // opened on a search: the map answers it, without the opening sweep
+  if (/^#find-/.test(location.hash)) LIGHT.opened = true;  // opened on a search: the map answers it, nothing plays
   loadSeen();
   renderStatus();
   renderSources();

@@ -82,7 +82,7 @@
 @keyframes find-mark { from { background-size: 0 100%; } }
 /* The name of an incident found is the way to its page in the register, and slides there (as from the register's own list, register.css). */
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
-.inc-row a.org { text-decoration: none; transition: border-color .2s, color .2s; }
-.inc-row a.org::after { content: "→"; display: inline-block; margin-left: 7px; opacity: .7; transition: transform .2s; }
-.inc-row a.org:is(:hover, :focus-visible) { color: var(--fg-strong); border-color: var(--crit); }
+.inc-row a.org { text-decoration: none; transition: color .2s; }
+.inc-row a.org::after { content: "→"; display: inline-block; margin-left: 8px; color: var(--blue); transition: transform .2s; }
+.inc-row a.org:is(:hover, :focus-visible) { color: var(--blue); }
 .inc-row a.org:is(:hover, :focus-visible)::after { transform: translateX(3px); opacity: 1; }

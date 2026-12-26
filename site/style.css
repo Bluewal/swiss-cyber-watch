@@ -35,8 +35,19 @@
   --shadow: rgba(0, 0, 0, .9);
   --tip-shadow: rgba(0, 0, 0, .45);
   --partial: rgba(124, 139, 166, .07);
-  --map-px: #25365c;
-  --org-fg: #F7A493;
+  /* The map's dots, lit from above: the northernmost, the southernmost. */
+  --map-top: #42588A;
+  --map-low: #202E52;
+  /* An attack's light, from the hour it is reported to two weeks later: almost white, orange, red, dim. */
+  --ember-0: #FFE9DC;
+  --ember-1: #FFB48A;
+  --ember-2: #FF8653;
+  --ember-3: #F0563A;
+  --ember-4: #D0484A;
+  --ember-5: #B04B5E;
+  --ember-6: #8A5678;
+  --track: #232C3F;
+  --org-fg: #EAF1FB;
   --chart-line: #c9d4e5;
   --chart-dim: #8FA3C7;
   --selection: var(--blue-deep);
@@ -95,7 +106,7 @@ button, select, input { font: inherit; color: inherit; }
 .brand .dot, .id-st .st.warn, .lamp.ko, .lamp-inline.crit, .lamp-inline.on, .inc-row.recent .dot, .inc-still.recent .dot, .pill.visit .d, .pill.claim .d, .reg-days i, .reg-line li::before {
   box-shadow: 0 0 4px color-mix(in srgb, var(--c) 70%, transparent), 0 0 14px color-mix(in srgb, var(--c) 38%, transparent); }
 /* Framed: lit from the inside, its line and its ground brighter, the halo faint. */
-.inc-row.recent .org, .pill.visit { border-color: color-mix(in srgb, var(--c) 65%, transparent); background: color-mix(in srgb, var(--c) 18%, transparent);
+.pill.visit { border-color: color-mix(in srgb, var(--c) 65%, transparent); background: color-mix(in srgb, var(--c) 18%, transparent);
   box-shadow: 0 0 3px color-mix(in srgb, var(--c) 30%, transparent), 0 0 17px color-mix(in srgb, var(--c) 25%, transparent); }
 .kpi.lit .num { text-shadow: 0 0 6px color-mix(in srgb, currentColor 22%, transparent), 0 0 26px color-mix(in srgb, currentColor 38%, transparent); }
 .chart rect.bar.lit { filter: drop-shadow(0 0 2px color-mix(in srgb, var(--c) 35%, transparent)) drop-shadow(0 0 9px color-mix(in srgb, var(--c) 38%, transparent)); }
@@ -366,11 +377,8 @@ main { padding-bottom: 40px; }
 .ping-inline.inc::after { border-color: var(--crit); }
 @keyframes sonar-legend { 0% { opacity: .9; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(2.4); } }
 .lamp-inline.on { --c: var(--blue); background: var(--c); }
-.panel-foot .ping-inline { margin-right: 4px; }
 .no-hits .panel-foot { display: none; }
 .no-place { color: var(--fg-dim); font-size: 13px; }
-/* At the start of a legend, the dot lines up with the text below it (it was 10 px in, on a phone). */
-.panel-foot > .ping-inline:first-child { margin-left: 0; }
 .empty { color: var(--fg-dim); font-size: 13px; }
 .empty::before { content: "# "; color: var(--fg-faint); }
 
@@ -381,7 +389,7 @@ main { padding-bottom: 40px; }
 
 /* Map */
 .map-panel { display: flex; flex-direction: column; }
-.map { position: relative; width: 100%; aspect-ratio: 16 / 10; --lit-max: 92%; }
+.map { position: relative; width: 100%; aspect-ratio: 16 / 10; }
 /* The room a longer log leaves is shared above and under the map; its places and the legend end the panel. */
 .map-panel .map { margin-block: auto; }
 .map-panel .panel-foot { margin-bottom: 0; }
@@ -395,120 +403,20 @@ main { padding-bottom: 40px; }
 .inc-panel .incidents { flex: 1 1 auto; }
 .incidents:has(> .empty) { justify-content: center; align-items: center; text-align: center; min-height: 120px; }
 .map svg { width: 100%; height: 100%; }
-.map .px { fill: var(--map-px); }
-/* A period switch (js/map.js, MAP_SCAN): the old glow fades out over the new one (one layer, not 400 dot
-   transitions), and one ring spreads from the radar's centre, as a new scan. Live updates stay still. */
-.map .map-grid-old { position: absolute; inset: 0; pointer-events: none; animation: grid-out .5s ease-out both; }
-@keyframes grid-out { to { opacity: 0; } }
-.map .scan { fill: none; stroke: var(--blue); stroke-width: 2.5; transform-box: view-box; transform-origin: 50% 50%; animation: scan 1s linear both; }
-/* Each place answers once as the ring reaches it (js/map.js sets the delay from its distance to the centre). */
-.map .echo { fill: none; stroke: var(--crit); stroke-width: 1.6; opacity: 0; pointer-events: none;
-  transform-box: fill-box; transform-origin: center; animation: blip .9s ease-out both; }
-/* The ring stays inside the map (r = 377 map units: half its height at scale .53), fading before any edge
-   could cut it into arcs. */
-@keyframes scan { from { transform: scale(.04); opacity: .9; } 70% { opacity: .55; } to { transform: scale(.53); opacity: 0; } }
-/* Three layers, one over the other: the grid, the places and their names, the pings. */
-.map .map-grid { position: absolute; inset: 0; }
-/* Drawn without a sweep: the grid fades in once (js/map.js adds .grid-in). Never by default: the default would
-   replay the fade when the sweep's classes leave, the grid vanishing and coming back (21.12.2026). */
-.map .map-grid.grid-in { animation: fadein-grid .6s ease-out both; }
+/* The dots, their light and the points are one picture (js/embers.js); over it, the names and what the pointer meets. */
+.map .embers { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; animation: map-in .6s ease-out; }
+@keyframes map-in { from { opacity: 0; } }
 .map .map-main { position: relative; }
-@keyframes fadein-grid { from { opacity: 0; } }
-@keyframes pop { from { opacity: 0; transform: scale(.2); } }
-.map .city { fill: var(--blue); filter: drop-shadow(0 0 4px color-mix(in srgb, var(--blue) 80%, transparent)); }
-.map .city.inc { fill: var(--crit); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--crit) 80%, transparent)); }
-.map .ring { fill: none; stroke: var(--crit); stroke-width: 1.2; opacity: .7; }
-/* Sonar ping: only places with a story in the last 24 hours. */
-/* In a layer of their own over the map (js/map.js, .map-fx): a ring animated in the map's own drawing repainted
-   its 1,300 dots and glows every frame. */
-.map .map-fx { position: absolute; inset: 0; pointer-events: none; will-change: transform; }
-.map .ping { fill: none; stroke: var(--blue); stroke-width: 1.4; opacity: 0; transform-box: fill-box; transform-origin: center; animation: sonar 3.5s ease-out infinite; }
-.map .ping.inc { stroke: var(--crit); }
-@keyframes sonar { 0% { opacity: .9; transform: scale(.8); } 70%, 100% { opacity: 0; transform: scale(3.2); } }
-/* A new incident arriving with a live update: one wide ripple, then nothing. */
-.map .arrive { fill: none; stroke: var(--crit); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; animation: arrive 2.2s ease-out 2; }
-@keyframes arrive { 0% { opacity: 1; transform: scale(.6); } 100% { opacity: 0; transform: scale(6); } }
-/* An older place fades by its colour, towards the panel, not by transparency: a transparent point let the
-   grid show through it and its name. --fade comes from js/map.js: 100 % in the last 24 hours, down to 35 %.
-   Its glow fades with it. Hovered or picked, a place is at full strength. */
-.map .city-g { opacity: 1 !important; transition: opacity .2s; cursor: pointer; outline: none; }
-/* A point over the lit grid: a thin ring in the panel's colour around it, so its edge stays round (without
-   it, the grid's dots showing at its rim drew a hexagon on a large point). */
-.map .city-g circle.city { fill: color-mix(in srgb, var(--blue) var(--fade, 100%), var(--bg-elevated));
-  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--blue) calc(var(--fade, 100%) * .8), transparent));
-  stroke: var(--bg-elevated); stroke-width: 1.6px; paint-order: stroke;
-  transform-box: fill-box; transform-origin: center; transition: transform .2s ease-out; }
-.map .city-g circle.city.inc { fill: color-mix(in srgb, var(--crit) var(--fade, 100%), var(--bg-elevated));
-  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--crit) calc(var(--fade, 100%) * .8), transparent)); }
-/* The point fades with age, its name much less: at 35 % a name could not be read (contrast under 2:1). */
-.map .city-g text { fill: color-mix(in srgb, var(--fg) max(var(--fade, 100%), 72%), var(--bg-elevated)); }
-.map .city-g:is(:hover, :focus-visible, .active) { --fade: 100%; }
-/* The grid lit around each place hit (js/map.js, renderMap): --lit from 0 to 1, by distance and age (up to --lit-max). */
-.map .px.lit { fill: color-mix(in srgb, var(--crit) calc(var(--lit) * var(--lit-max)), var(--map-px)); }
-/* The radar sweep (js/map.js, renderMap and runSweep): the grid waits, unseen, until the map comes into view; then
-   a needle turns once around the middle of the country, a fading trail behind it, revealing the grid. */
-/* Waiting for the sweep, the grid is hidden. On the first sweep it is revealed under the needle by one conic
-   mask turning with it, a soft edge behind the needle: one animation, not one per dot (1,300 slowed modest
-   computers, 21.12.2026). Without @property, it fades in during the turn. */
-@property --sweep { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-.map.sweep-wait .map-grid { visibility: hidden; animation: none; }
-.map.sweeping.reveal .map-grid { animation: fadein-grid var(--turn, 1.3s) ease-in both; }
-/* Masked: the grid waits hidden, and its picture (js/map.js, gridCanvas) is revealed in its place. */
-.map.masked .map-grid { visibility: hidden; }
-.map .map-cv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.map.sweeping.reveal.masked .map-cv {
-  -webkit-mask-image: conic-gradient(from 0deg at 50% 50%, #000 calc(var(--sweep) - 14deg), transparent var(--sweep));
-  mask-image: conic-gradient(from 0deg at 50% 50%, #000 calc(var(--sweep) - 14deg), transparent var(--sweep));
-  animation: reveal var(--turn, 1.3s) linear both; }
-@keyframes reveal { from { --sweep: 0deg; } to { --sweep: 374deg; } }
-/* The afterglow (js/map.js, runSweep): the dots just behind the needle bright, fading over 50 degrees. */
-.map .map-glow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
-  -webkit-mask-image: conic-gradient(from 0deg at 50% 50%, transparent calc(var(--sweep) - 50deg), #000 calc(var(--sweep) - 2deg), transparent var(--sweep));
-  mask-image: conic-gradient(from 0deg at 50% 50%, transparent calc(var(--sweep) - 50deg), #000 calc(var(--sweep) - 2deg), transparent var(--sweep));
-  animation: glow-pass calc(var(--turn, 1.3s) * 430 / 374) linear both; }
-/* Same speed as the needle, but on past north, so the glowing band leaves the map instead of stopping there. */
-@keyframes glow-pass { from { --sweep: 0deg; } to { --sweep: 430deg; } }
-/* Swept: a place and its name appear as the needle reaches them (js/map.js sets --at), its rings after the turn.
-   By scale, not opacity: a place's opacity is held at full (below). */
-.map.sweep-wait .city-g { transform: scale(0); }
-.map.sweeping .city-g { transform-box: fill-box; transform-origin: center; animation: appear .3s ease-out var(--at, 0ms) both; }
-@keyframes appear { 0% { transform: scale(0); } 1% { transform: scale(.4); } 100% { transform: scale(1); } }
-.map.sweep-wait .map-fx, .map.sweeping .map-fx { visibility: hidden; }
-.map .sweep { display: none; pointer-events: none; }
-.map.sweeping .sweep { display: inline; transform-box: view-box; transform-origin: 320px 200px; animation: radar var(--turn, 1.3s) linear both; }
-.map .sweep-trail { fill: var(--blue); opacity: .07; }
-.map .sweep-needle { stroke: var(--blue); stroke-width: 1.5; opacity: .8; filter: drop-shadow(0 0 4px var(--blue)); }
-@keyframes radar { from { transform: rotate(0deg); opacity: 0; } 6% { opacity: 1; } 82% { opacity: 1; } to { transform: rotate(360deg); opacity: 0; } }
-/* Range rings, as on the logo: they come with the needle and fade with it (they do not turn). */
-.map.sweeping .sweep-rings { transform-box: view-box; transform-origin: 320px 200px; animation: rings calc(var(--turn, 1.3s) + .45s) ease-out both; }
-.map .sweep-rings circle { fill: none; stroke: var(--blue); stroke-width: 1; opacity: .16; }
-@keyframes rings { from { opacity: 0; transform: scale(.96); } 12% { opacity: 1; } 70% { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.06); } }
-/* The ending (js/map.js, runSweep): while the grid is swept it stays plain (its picture); as the needle
-   completes its turn, the picture fades out over the grid and its heat around the places, so the scan ends
-   on what it found. */
-.map .map-cv.out { opacity: 0; transition: opacity .9s ease-out; }
-/* The echo: a place hit answers once as the needle passes it, a ring opening from the point. */
-.map .blip { display: none; }
-.map.sweeping .blip { display: block; fill: none; stroke: var(--crit); stroke-width: 1.6; opacity: 0; pointer-events: none;
-  transform-box: fill-box; transform-origin: center; animation: blip .9s ease-out both; }
-@keyframes blip { 0% { opacity: .95; transform: scale(.7); } 100% { opacity: 0; transform: scale(3.4); } }
-/* Hovering an incident lights its places; hovering a place lights its incidents in the log. */
-.map .city-g.hot { --fade: 100%; }
-.map .city-g.hot circle.city { transform: scale(1.6); }
-/* Hovering an incident: its places stand out, the others step back. */
-.map.hovering .city-g:not(.hot) { opacity: .35 !important; }
-.map .city-g.hot circle.city.inc { filter: drop-shadow(0 0 9px var(--crit)); }
-.map .city-g.hot .ring { opacity: 1; stroke-width: 2; }
-.map .city-g.hot text { fill: var(--fg-strong); }
+.map .embers, .map .map-main { will-change: transform; }
+.map .city-g { cursor: pointer; outline: none; }
+.map .city-g.yet { visibility: hidden; }
+.map .city-g.far { opacity: .4; }
+.map .city { fill: transparent; }
+.map .city-g:is(:hover, :focus-visible, .active, .hot) text { fill: var(--fg-strong); }
 .inc-row > summary { transition: background-color .2s; border-radius: 6px; }
 .inc-row.hot > summary { background-color: color-mix(in srgb, var(--crit) 12%, transparent); }
-/* The legend of the map's heat: a small gradient from a place hit today to one hit two weeks ago. */
-.heat-scale { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; }
-.heat-scale i { display: inline-block; width: 56px; height: 6px; border-radius: 3px;
-  background: linear-gradient(90deg, var(--crit), color-mix(in srgb, var(--crit) 35%, var(--map-px)) 70%, var(--map-px)); }
-
 /* Names are outlined in the panel's colour, so the grid does not run through their letters. */
-.map text { fill: var(--fg-dim); font: var(--label, 15px) var(--mono); paint-order: stroke; stroke: var(--bg-elevated); stroke-width: 4px; stroke-linejoin: round; }
+.map text { fill: color-mix(in srgb, var(--fg) 85%, var(--bg-elevated)); font: var(--label, 15px) var(--mono); paint-order: stroke; stroke: var(--bg-elevated); stroke-width: 4px; stroke-linejoin: round; }
 .map-card { position: absolute; z-index: 2; width: max-content; max-width: min(300px, 92%);
   background: var(--bg-panel); border: 1px solid var(--border-bright); border-radius: var(--radius); padding: 10px 12px;
   font: 12px/1.45 var(--mono); color: var(--fg); box-shadow: 0 8px 24px var(--tip-shadow); pointer-events: none; }
@@ -520,7 +428,6 @@ main { padding-bottom: 40px; }
 .map-card .mc-orgs { color: var(--fg-strong); font-size: 12.5px; margin: 4px 0 2px; }
 .map-card .mc-title { color: var(--fg-strong); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .map-card .mc-meta, .map-card .mc-hint { color: var(--fg-dim); font-size: 11px; margin-top: 4px; }
-.map .city-g:hover text { fill: var(--fg-strong); }
 .places { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
 .places li { display: flex; }
 .place-btn { font: 13px/1.6 var(--read); border: 1px solid transparent; border-radius: var(--radius-in); padding: 4px 11px; background: var(--fill); display: flex; gap: 8px; cursor: pointer; transition: border-color .2s, transform .12s ease-out; }
@@ -544,7 +451,6 @@ main { padding-bottom: 40px; }
   .places .place-btn.active { border-color: var(--blue); }
 }
 .map .city-g:focus-visible circle.city, .map .city-g.active circle.city { stroke: var(--fg-strong); stroke-width: 2; }
-.map .city-g.active text { fill: var(--fg-strong); }
 .place-filter { display: inline-flex; margin-left: 10px; vertical-align: middle; }
 .feed-head h2 { display: inline; }
 
@@ -561,16 +467,10 @@ main { padding-bottom: 40px; }
 .inc-row summary { display: grid; grid-template-columns: 8px minmax(0, 1fr); column-gap: 10px; row-gap: 5px; padding: 13px 0; cursor: pointer; list-style: none; }
 .inc-row summary::-webkit-details-marker { display: none; }
 .inc-row summary > :not(.dot) { grid-column: 2; }
-.inc-row .dot { grid-row: 1 / span 2; align-self: start; margin-top: 12px; width: 7px; height: 7px; background: var(--crit); opacity: .45; animation: none; }
-/* New: first reported in the last 24 hours, as on the map. */
-.inc-row.recent, .inc-row.recent .dot { --c: var(--crit); }
-.inc-row.recent .dot { opacity: 1; }
+.inc-row .dot { grid-row: 1 / span 2; align-self: start; margin-top: 11px; width: 8px; height: 8px; background: var(--crit); opacity: .8; animation: none; }
 /* Who was hit, and where; the headline under it; how many outlets, at the end of the first line where there is room. */
 .inc-row .who { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; color: var(--fg-dim); font: 13px/1.6 var(--read); }
-.inc-row .org { color: var(--org-fg); background: color-mix(in srgb, var(--crit) 10%, transparent); border: 1px solid color-mix(in srgb, var(--crit) 30%, transparent); border-radius: var(--radius-in); padding: 0 10px; font: 600 16.5px/1.6 var(--mono); }
-/* The frame is for the last 24 hours, and for a name that opens its page (find.css). */
-.inc-row:not(.recent) strong.org { background: none; border-color: transparent; padding-inline: 0; margin-left: -1px; }
-.inc-row.recent .org { color: color-mix(in srgb, var(--org-fg) 55%, var(--fg-strong)); }
+.inc-row .org { color: var(--org-fg); font: 700 17px/1.6 var(--mono); }
 /* Headlines in a reading font, at most two lines: the full title is in the open line and on the article. */
 .inc-row .t { font-family: var(--read); font-size: 14.5px; font-weight: 400; letter-spacing: 0; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .inc-row .t a { color: var(--fg); padding-block: 3px; }  /* a touch target of 24 px or more */
@@ -616,17 +516,17 @@ main { padding-bottom: 40px; }
 .quiet-ax b { font-weight: 500; color: var(--blue); }
 .quiet-go:hover b { color: var(--fg-strong); }
 .inc-count { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; color: var(--fg-dim); font: 14px/1.6 var(--mono); margin: 0 0 16px; }
-.inc-count b { color: var(--crit); font: 700 22px/1.2 var(--display); }
-.inc-count .k { color: var(--crit); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
-/* In the news again: smaller, in amber, no frame: not a new attack. Its dot is empty, and lit for an article of the last 24 h. */
+/* Quiet: the red figure is the first tile's; this one follows the period picked. */
+.inc-count b { color: var(--fg-strong); font-weight: 700; }
+.inc-count .k { color: var(--fg); }
+/* In the news again: smaller, in grey, no lamp: not a new attack. */
 .inc-stills { padding: 10px 0 12px; }
-.inc-stills > p { margin: 0 0 3px; color: var(--warn); font: 500 12px/1.6 var(--mono); letter-spacing: .03em; }
+.inc-stills > p { margin: 0 0 3px; color: var(--fg-dim); font: 500 12px/1.6 var(--mono); letter-spacing: .03em; }
 .inc-still { display: grid; grid-template-columns: 8px minmax(0, 1fr); column-gap: 10px; padding: 3px 0; border-radius: var(--radius-in); transition: background-color .2s; }
-.inc-still.hot { background-color: color-mix(in srgb, var(--warn) 12%, transparent); }
-.inc-still .dot { --c: var(--warn); box-sizing: border-box; width: 8px; height: 8px; margin-top: 7px; background: none; border: 1.5px solid var(--c); animation: none; }
-.inc-still.recent .dot { background: var(--c); }
+.inc-still.hot { background-color: var(--fill); }
+.inc-still .dot { --c: var(--fg-dim); box-sizing: border-box; width: 8px; height: 8px; margin-top: 7px; background: none; border: 1.5px solid var(--c); animation: none; }
 .inc-still p { margin: 0; color: var(--fg-dim); font: 14px/1.6 var(--read); }
-.inc-still strong { color: color-mix(in srgb, var(--warn) 72%, var(--fg-strong)); font: 500 13.5px/1.6 var(--mono); margin-right: 4px; }
+.inc-still strong { color: var(--fg); font: 500 13.5px/1.6 var(--mono); margin-right: 4px; }
 .inc-still a { color: inherit; text-decoration: none; }
 .inc-still a:hover { color: var(--blue); }
 /* Under the incident log: a missing incident can be reported (about.html#corrections). */
@@ -735,12 +635,12 @@ li.glow .new-pill { animation: pop .45s cubic-bezier(.2, .8, .2, 1) .3s both; }
 
 /* Live updates and period switches */
 /* After the first render (body.calm), updates do not replay the opening animations. */
-.calm .map .map-grid.grid-in, .calm .chart rect.bar, .calm .bars li i { animation: none; }
+.calm .map .embers, .calm .chart rect.bar, .calm .bars li i { animation: none; }
 /* A period picked by the reader: the charts' bars, and the key figures' it changes, rise from a third of their
    height; the map answers with its scan (above). */
 .calm .moving .chart rect.bar { animation: shift .45s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes shift { from { transform: scaleY(.3); opacity: .35; } }
-@media (prefers-reduced-motion: reduce) { .calm .moving .chart rect.bar, .map .scan, .map .echo, .map .map-grid-old { animation: none; } .map .echo { display: none; } .map .map-grid-old { display: none; } }
+@media (prefers-reduced-motion: reduce) { .calm .moving .chart rect.bar, .map .embers { animation: none; } }
 
 /* Feed */
 /* The kinds as tabs: the one picked is underlined. On a phone they are one line that slides sideways. */
@@ -921,7 +821,6 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
 @media (max-width: 360px) { .split { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .map .ping { opacity: .55; transform: scale(1.6); stroke-dasharray: 2 3; }
   .ping-inline::after { opacity: .55; transform: scale(1.7); border-style: dashed; }
 }
 
@@ -1024,3 +923,29 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 /* On a touch screen, 16 px at least in a field: under it, Safari on iPhone zooms the page when it is tapped. */
 @media (pointer: coarse) { .filters select, .filters input[type=search] { font-size: 16px; } }
 ::placeholder { color: var(--fg-dim); opacity: 1; }
+
+/* The line of time under the map (js/embers.js): it slides through the period; its trail is the scale of the colours. */
+.map-panel, .tl { contain: layout; }
+.tl { margin: 4px 0 6px; font: 13px/1.6 var(--mono); }
+.tl-head { display: flex; justify-content: space-between; min-height: 24px; color: var(--blue); }
+.tl.past .tl-when { color: var(--fg-strong); }
+.tl-now { visibility: hidden; padding: 0; border: 0; background: none; color: var(--blue); font: inherit; cursor: pointer; }
+.tl-now::before { content: "\21BA  "; white-space: pre; }
+.tl.past .tl-now { visibility: visible; }
+.tl-line { position: relative; height: 34px; margin-block: 0; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: 0; border-radius: 6px; }
+.tl-line::after { content: ""; position: absolute; inset: -5px -10px; }  /* 44 px for a finger */
+.tl-line canvas { position: absolute; left: -10px; top: -5px; width: calc(100% + 20px); height: 44px; pointer-events: none; }
+.tl-line:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.tl-ends { display: flex; justify-content: space-between; color: var(--fg-dim); font-size: 12px; margin-top: -4px; }
+/* The list by day (js/embers.js, lightList): a day's line, from its date to how many are new, has the colour of its age,
+   as on the map. A lamp is an incident first reported that day, always red; what is only in the news again has none. */
+.inc-day { color: var(--fg-strong); }
+.inc-day[data-start]::after { background: linear-gradient(90deg, var(--ember), color-mix(in srgb, var(--ember) 35%, transparent)); }
+.inc-day span + span.n { color: var(--fg); }
+.inc-row .dot { opacity: 1; }
+.inc-stills > p, .inc-still { margin-left: 18px; }
+.inc-still { grid-template-columns: minmax(0, 1fr); }
+.inc-still .dot { display: none; }
+.inc-still strong { color: var(--fg); }
+/* While the reader slides, what pulses elsewhere holds its breath: all the machine's time is for the light. */
+.sliding :is(.idband, .brand, .kpis, .ping-inline), .sliding :is(.idband, .brand) *, .sliding .ping-inline::after { animation-play-state: paused; }
