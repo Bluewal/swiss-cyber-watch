@@ -7,7 +7,7 @@
 "use strict";
 (() => {
   if (!window.matchMedia("(dynamic-range: high)").matches || !window.CSS || !CSS.supports("dynamic-range-limit", "no-limit")) return;
-  const FORCE = 0.4, HALO = 0.12, DAY = 86400e3;
+  const FORCE = 0.4, HALO = 0.12, DAY = 86400e3, WAIT = 60;
 
   function light(host, colour, opacity, style) {
     const img = document.createElement("img");
@@ -45,11 +45,12 @@
   }
 
   // The map: the points are drawings (SVG), so their light is laid over it, in shares of its size. It fades with the age
-  // of the incident, as the point does (js/map.js, placeFade).
+  // of the incident, as the point does (js/map.js, placeFade), and comes with it, as the needle passes (--at).
   let layer = null, drawn = null;
+  const ageForce = (c) => ((parseFloat(c.parentNode.style.getPropertyValue("--fade")) - 35) / 65) ** 1.5, shines = (c) => ageForce(c) > 0.05;
   function places() {
     const map = document.getElementById("map"), root = map && map.querySelector(".map-main");
-    if (!root || map.matches(".sweep-wait, .sweeping")) { if (layer) layer.remove(); layer = drawn = null; return; }
+    if (!root || map.classList.contains("sweep-wait")) { if (layer) layer.remove(); layer = drawn = null; return; }
     const points = [...root.querySelectorAll(".city.inc")], key = points.map((c) => `${c.getAttribute("cx")} ${c.getAttribute("cy")} ${c.getAttribute("r")} ${c.parentNode.style.getPropertyValue("--fade")}`).join("|");
     if (key === drawn && layer.isConnected) return;
     if (layer) layer.remove();
@@ -58,14 +59,20 @@
     const { width, height } = root.viewBox.baseVal;  // as wide as the map and centred in its height, as the drawing is
     Object.assign(layer.style, { position: "absolute", left: "0", top: "50%", width: "100%", aspectRatio: `${width} / ${height}`, transform: "translateY(-50%)", pointerEvents: "none", containerType: "inline-size" });
     for (const c of points) {
-      const at = (name) => Number(c.getAttribute(name)), force = ((parseFloat(c.parentNode.style.getPropertyValue("--fade")) - 35) / 65) ** 1.5;
-      if (force > 0.05) point(layer, "red", `${(at("cx") / width) * 100}%`, `${(at("cy") / height) * 100}%`, `${(at("r") * 2 / width) * 100}cqw`, force);
+      const at = (name) => Number(c.getAttribute(name)), force = ageForce(c);
+      if (shines(c)) point(layer, "red", `${(at("cx") / width) * 100}%`, `${(at("cy") / height) * 100}%`, `${(at("r") * 2 / width) * 100}cqw`, force);
     }
     map.append(layer);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const begun = map.classList.contains("sweeping") ? WAIT : Infinity;  // the turn has begun WAIT ago
+    [...layer.children].forEach((img, i) => {
+      const at = parseFloat(points.filter(shines)[i >> 1].parentNode.style.getPropertyValue("--at")) || 0;
+      img.animate([{ opacity: 0 }, { opacity: img.style.opacity }], { duration: 300, delay: Math.max(0, at - begun), fill: "backwards", easing: "ease-out" });
+    });
   }
 
   let waiting = 0;
-  const later = () => { if (!waiting) waiting = setTimeout(() => { waiting = 0; lights(); }, 120); };
+  const later = () => { if (!waiting) waiting = setTimeout(() => { waiting = 0; lights(); }, WAIT); };
   new MutationObserver((changes) => { if (changes.some((c) => c.type === "attributes" || [...c.addedNodes].some((n) => n.className !== "hdr"))) later(); })
     .observe(document.querySelector("main"), { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden"] });
   later();
