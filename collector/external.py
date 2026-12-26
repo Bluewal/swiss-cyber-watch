@@ -6,11 +6,9 @@ from __future__ import annotations
 import datetime as dt
 import json
 import os
-import urllib.error
-import urllib.request
 from collections import Counter
 
-from common import FeedError, MAX_BYTES, TIMEOUT, USER_AGENT, UTC, fetch, iso, parse_date
+from common import FeedError, UTC, fetch, iso, parse_date
 
 
 def ransomware_aggregates(payload, now: dt.datetime) -> dict:
@@ -125,18 +123,7 @@ RADAR_MAX_CALLS = 100  # per run, so a first run back-fills 90 days and later ru
 
 
 def radar_fetch(url: str, token: str) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json",
-                                                   "Authorization": f"Bearer {token}"})
-    try:
-        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
-            data = response.read(MAX_BYTES + 1)
-    except urllib.error.HTTPError as exc:
-        raise FeedError(f"HTTP {exc.code}") from None
-    except (urllib.error.URLError, TimeoutError, OSError) as exc:
-        raise FeedError(type(exc).__name__) from None
-    if len(data) > MAX_BYTES:
-        raise FeedError("response too large")
-    return data
+    return fetch(url, headers={"Accept": "application/json", "Authorization": f"Bearer {token}"})
 
 
 def radar_day(payload) -> dict:

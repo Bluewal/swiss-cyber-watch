@@ -7,8 +7,9 @@ JSON files the dashboard reads (site/data/*.json).
 
 Standard library only, on purpose: nothing to install, nothing to audit
 beyond this folder. This file reads the feeds and runs everything in order (run); the rest is in
-common.py (helpers), stories.py (grouping), places.py, external.py (ransomware, Radar),
-outputs.py (files the site reads) and ai.py (the AI model).
+common.py (helpers), pages.py (sources with no feed), ai.py (the AI model), zefix.py (head offices), events.py
+(incidents), stories.py (other stories), places.py, external.py (ransomware, Radar), mandatory.py (OFCS reports),
+register.py (the register) and outputs.py (files the site reads).
 
 Ransomware data is reduced to aggregate counts before anything is written.
 No victim name ever reaches the output files or the repository.

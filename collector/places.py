@@ -58,12 +58,12 @@ def km(lon1: float, lat1: float, lon2: float, lat2: float) -> float:
     return math.hypot(dx, (lat2 - lat1) * 110.57)
 
 
-def ai_places(items: list[dict], places_cfg: dict, patterns, communes: dict) -> list[dict]:
+def ai_places(items: list[dict], places_cfg: dict, patterns, communes: dict, index: dict | None = None) -> list[dict]:
     """For the articles whose headline names no map place, the place the AI model read in the headline or
     teaser (ai_place): a map place it names (city, canton, head office: places.json), else a Swiss
     municipality (communes.json), counted at the map place within COMMUNE_KM, or as a place of its own.
-    Returns those places of their own, to add to the map."""
-    index = commune_index(communes)
+    Returns those places of their own, to add to the map. index: commune_index(communes), when already built."""
+    index = commune_index(communes) if index is None else index
     base = places_cfg.get("places", [])
     extra: dict[str, dict] = {}
     for item in items:

@@ -22,7 +22,10 @@ import json
 import os
 import re
 import urllib.error
+import urllib.parse
 import urllib.request
+
+from common import fold
 
 # Unified question: main model, then the fallback, used for the rest of the run when the main one fails
 # for any reason (retired, error, credits or budget used up). Both tested with tools/ai_unified_eval.py.
@@ -121,14 +124,12 @@ def generic_org(name: str | None) -> bool:
 
 def url_path(link: str) -> str:
     """The path of an article's address, without its domain: "/eng/various/cyberattack-data-on-valais/9257"."""
-    import urllib.parse
     return urllib.parse.urlparse(link).path
 
 
 def url_words(link: str | None) -> str:
     """The words of an article's address path ("/eng/various/cyberattack-data-on-valais/9257" ->
     "eng various cyberattack data on valais 9257"): where a name or place given by the model may be written."""
-    import urllib.parse
     path = urllib.parse.urlparse(link or "").path
     return " ".join(w for w in re.split(r"[/_\-.]+", urllib.parse.unquote(path)) if w)
 
@@ -307,9 +308,7 @@ def seat_of(answer: dict) -> str:
 
 def fold_name(name: str) -> str:
     """Lower case, accents off, spaces squeezed: "Genève" -> "geneve"."""
-    import unicodedata
-    plain = "".join(c for c in unicodedata.normalize("NFKD", name or "") if not unicodedata.combining(c))
-    return " ".join(plain.lower().split())
+    return " ".join(fold(name or "").split())
 
 
 def unified(items: list[dict], name_in, poster=None, known: list[tuple[str, str]] = ()) -> dict:

@@ -456,6 +456,13 @@ class PipelineTests(unittest.TestCase):
         with self.assertRaises(collect.FeedError):
             collect.radar_day({"success": False, "errors": [{"message": "auth"}]})
 
+    def test_radar_token_goes_in_the_header(self):
+        from unittest import mock
+        import external
+        with mock.patch("external.fetch", return_value=b"{}") as asked:
+            external.radar_fetch("https://api.cloudflare.com/x", "t")
+        asked.assert_called_once_with("https://api.cloudflare.com/x", headers={"Accept": "application/json", "Authorization": "Bearer t"})
+
     def test_radar_backfill_then_refresh(self):
         calls = []
         def fetcher(url, token):
