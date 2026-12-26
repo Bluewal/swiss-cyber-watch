@@ -243,7 +243,8 @@ function renderRadar() {
 
 /* The attacks critical infrastructure must report to the OFCS by law: whole months only, the month under way is not
    over. {key: "2026-11", month: "November", n, before: the same month a year earlier}, or null. */
-const reportMonth = (key, style) => new Date(`${key}-15T12:00:00Z`).toLocaleDateString("en-GB", { month: style, timeZone: "UTC" });
+const writeMonth = { long: dateWriter({ month: "long", timeZone: "UTC" }), short: dateWriter({ month: "short", timeZone: "UTC" }) };
+const reportMonth = (key, style) => writeMonth[style](new Date(`${key}-15T12:00:00Z`));
 function reportMonths() {
   const months = (REPORTS && REPORTS.months) || {}, now = new Date(dataTime()).toISOString().slice(0, 7);
   return Object.keys(months).filter((k) => k < now).sort().slice(-13).map((key) => ({ key, n: months[key] }));
