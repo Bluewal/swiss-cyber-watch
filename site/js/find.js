@@ -154,11 +154,12 @@ function renderFound(box) {
   }
   box.replaceChildren(el("p", { class: "inc-count" }, el("b", { text: String(n) }), el("span", { class: "k", text: "found" }), el("span", {}, ` of ${INCIDENTS.length} in `, register)), log);
 }
-// The name of the organisation opens the incident's page in the register, and slides there (find.css, register.css).
+// The name of the organisation opens the incident's page in the register, and slides there (find.css, register.css). The page
+// is told the search, and has the way back to it (register.js).
 function toRegister(row, c) {
   const org = row.querySelector("strong.org");
   if (!org) return;
-  const a = el("a", { class: "org", translate: "no", href: `/register/incident-${c.id.slice(0, 8)}`, title: "Its page in the register" }, ...org.childNodes);
+  const a = el("a", { class: "org", translate: "no", href: `/register/incident-${c.id.slice(0, 8)}#find-${encodeURIComponent(FIND)}`, title: "Its page in the register" }, ...org.childNodes);
   a.addEventListener("click", () => {
     document.querySelectorAll("a.org").forEach((x) => { x.style.viewTransitionName = ""; });
     a.style.viewTransitionName = "reg-org";

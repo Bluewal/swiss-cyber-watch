@@ -166,6 +166,7 @@ async function init() {
     if (id8) focusIncident(id8); else selectPlace(placeFromHash(), true);
   });
   if (!Array.isArray(ITEMS)) ITEMS = [];
+  if (/^#find-/.test(location.hash)) mapSwept = true;  // opened on a search: the map answers it, without the opening sweep
   loadSeen();
   renderStatus();
   renderSources();
