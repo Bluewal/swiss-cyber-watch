@@ -227,8 +227,10 @@ function bindFind() {
   input.addEventListener("blur", () => setTimeout(() => { if (OPEN && !input.value.trim() && document.activeElement !== input) closeFind(); }, 150));
   // Enter: a phone's keyboard goes, and the whole answer shows.
   $("cmdline").addEventListener("submit", (e) => { e.preventDefault(); clearTimeout(timer); search(input.value); if (NARROW) input.blur(); });
-  // Back from an incident's page: Safari brings this page back with its results, but with the field emptied.
-  window.addEventListener("pageshow", (e) => { if (e.persisted) setTimeout(() => { if (OPEN && FIND && !input.value) input.value = FIND; }, 60); });
+  // Back on this page, or in this tab: Safari can bring it back with its results, but with the field emptied.
+  const refill = () => setTimeout(() => { if (OPEN && FIND && !input.value) input.value = FIND; }, 60);
+  window.addEventListener("pageshow", refill);
+  document.addEventListener("visibilitychange", refill);
   document.addEventListener("keydown", (e) => {
     const typing = /^(INPUT|SELECT|TEXTAREA)$/.test((e.target || {}).tagName || "");
     if (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); window.scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" }); openFind(); }
