@@ -62,7 +62,7 @@ function slidePicks() {
    ids: known so far. base: what the marks compare with, fixed until new data comes, so no mark goes out under the
    eyes. SHOWN_KEY: what a pill has shown and since when, for the incidents (ids) and the claims (time of the latest). */
 const SEEN_KEY = "scw-seen", SEEN_OFF_KEY = "scw-new-off", CLAIM_KEY = "scw-claim", SHOWN_KEY = "scw-shown", SHOWN_MS = 30 * 60e3;
-const SEEN = { off: true, ids: new Set(), base: null, clusters: new Set(), feedFrom: null, oldest: new Map() };
+const SEEN = { off: true, ids: new Set(), base: null, clusters: new Set(), feedFrom: null, oldest: new Map(), first: false };
 // The other stories of the feed: new until the page is loaded again. One time is kept, the newest article shown.
 const FEED_KEY = "scw-feed", FEED_FROM_KEY = "scw-feed-from";
 const readAt = (i) => Date.parse(i.first_seen || i.published);
@@ -97,6 +97,7 @@ function loadSeen() {
     let known = storedSeen();
     if (!known) {
       // First visit: nothing is new. A reader from before this rule: what came after their last activity is.
+      SEEN.first = true;
       const last = (JSON.parse(localStorage.getItem("scw-visit") || "null") || {}).last || Infinity;
       known = clusters(ITEMS).filter(isIncident).flatMap((c) => c.items).filter((i) => Date.parse(i.first_seen || i.published) <= last).map(short);
       localStorage.setItem(SEEN_KEY, known.join(" "));
