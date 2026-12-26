@@ -1,4 +1,4 @@
-/* Swiss Cyber Watch — renders the static JSON written by the collector. Seven scripts, loaded in order
+/* Swiss Cyber Watch — renders the static JSON written by the collector. Eight scripts, loaded in order
    (index.html), sharing one scope: this one, the shared state and helpers, comes first.
    All feed text goes through textContent: nothing from a feed is ever parsed as HTML. */
 "use strict";

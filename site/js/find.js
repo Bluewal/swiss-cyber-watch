@@ -54,13 +54,11 @@ function refold(change) {
     band.animate([{ height: `${tall}px` }, { height: `${to}px` }], ease).finished.catch(() => {}).then(() => { if (run === FOLDS) document.body.classList.remove("folding", "unfolding"); });
     document.body.classList.add(to < tall ? "folding" : "unfolding");
   }
-  below.forEach((n, i) => {
-    const by = was[i] - top(n);
-    if (Math.abs(by) > 1) n.animate([{ transform: `translateY(${by}px)` }, { transform: "none" }], ease);
-  });
+  const by = below.map((n, i) => was[i] - top(n));  // all measured, then all moved: the page is laid out once
+  below.forEach((n, i) => { if (Math.abs(by[i]) > 1) n.animate([{ transform: `translateY(${by[i]}px)` }, { transform: "none" }], ease); });
 }
 
-let ANSWER = "", MAP_TIMER = 0;
+let ANSWER = "", MAP_TIMER = 0, ASKED = "";
 function search(text) {
   const query = text.trim(), was = FIND, sudo = /^sudo\b/i.test(query), body = document.body.classList;
   FIND = !sudo && query.length > 1 ? query : "";  // from two letters: one would light half the country
@@ -70,12 +68,15 @@ function search(text) {
     refold(() => { body.toggle("find-open", OPEN); body.toggle("finding", Boolean(FIND)); });
   }
   $("find-said").textContent = sudo ? "This incident will be reported." : FIND && INCIDENTS ? `${FOUND.length || "no"} incident${FOUND.length === 1 ? "" : "s"} found` : "";
-  if (!FIND && !was) return;
+  // The same word again (Enter, a space): what is shown stays, the lines opened too.
+  const asked = FIND && `${FIND} ${Boolean(INCIDENTS)} ${READING}`;
+  if (asked === ASKED) return;
+  ASKED = asked;
   SHOWN = 0;
   if (state.place) { state.place = null; renderFeed(ITEMS); }
   try { history.replaceState(null, "", FIND ? `#find-${encodeURIComponent(FIND)}` : location.pathname); } catch (e) { /* sandboxed frames; Safari, after 100 letters in half a minute */ }
   settle();
-  renderPeriods();
+  if (!was !== !FIND) renderPeriods();
   renderIncidents(inPeriod(ITEMS));
   // The log answers at every letter; the map once, when the typing rests, and only if the answer changed.
   clearTimeout(MAP_TIMER);
@@ -195,11 +196,12 @@ async function openFind(text = "") {
   search($("find").value);
 }
 function closeFind() {
+  const inside = document.activeElement.closest("#cmdline, .inc-panel");
   OPEN = false;
   $("find").value = "";
   search("");
   LAST_FOUND = new Set();
-  $("find").blur();
+  if (inside) $("find-go").focus({ preventScroll: true });  // for a keyboard: where the search was opened from
   replay($("cmdline"), "back");  // the usual command types itself back
 }
 
