@@ -84,7 +84,7 @@ function selectPlace(name, scroll = true) {
   state.place = name || null;
   state.shown = PAGE;
   try {
-    history.replaceState(null, "", state.place ? `#place-${placeSlug(state.place)}` : location.pathname);
+    if (!FIND) history.replaceState(null, "", state.place ? `#place-${placeSlug(state.place)}` : location.pathname);
   } catch (e) { /* sandboxed frames */ }
   // Update highlights in place: re-drawing the map would replay its entrance animation.
   document.querySelectorAll("[data-place]").forEach((n) => {
@@ -592,7 +592,7 @@ function renderMap(period) {
   ARRIVED.clear();
   placeList(counts);
   // Nothing to place: said in the list, and the legend of what is not there goes (style.css, .no-hits).
-  box.closest(".map-panel").classList.toggle("no-hits", !counts.size);
+  box.closest(".map-panel").classList.toggle("no-hits", !counts.size || Boolean(FIND));
   box.replaceChildren(...[GRID.layer, oldGlow, root, fx, card.node].filter(Boolean));
   box.onkeydown = (e) => { if (e.key === "Escape") card.hide(); };
   box.onclick = (e) => { if (!e.target.closest(".city-g")) card.hide(); };

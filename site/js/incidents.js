@@ -296,6 +296,7 @@ function bindBand() {
   band.addEventListener("click", (e) => {
     e.preventDefault();
     band.classList.add("read");
+    if (FIND) closeFind();
     markSeen(incidentIds());
     // One: straight to it. Several: the log, opened if one of them is below its fold.
     if (BAND.length === 1) { focusIncident(short(BAND[0].items[0])); return; }

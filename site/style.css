@@ -158,47 +158,60 @@ main { padding-bottom: 40px; }
 .id-bar .path { margin-left: 8px; }
 .id-bar .lamp { width: 11px; height: 11px; border-radius: 50%; flex: none; background: var(--fg-faint); }
 .id-bar .lamp.b { background: var(--blue); }
-/* The command says what the page shows: its period and its place (js/top.js, renderCommand). For the eye only. */
-.cmdline { margin: 0 0 7px; font-size: 13.5px; line-height: 1.5; color: var(--fg-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* The command, the foot of the window: it says what the page shows, its period and its place (js/top.js, renderCommand),
+   and it is the search (js/find.js). The whole line is the button; opened, it reads "grep". */
+.cmdline { grid-column: 1 / -1; position: relative; display: flex; align-items: center; gap: 8px; min-height: 46px; margin: 0; padding: 0 26px; border-top: 1px solid var(--border);
+  border-radius: 0 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px); background: var(--tint); font-size: 13.5px; line-height: 1.5; color: var(--fg-dim); white-space: nowrap; transition: background-color .2s, border-color .2s; }
 .cmdline .u { color: var(--ok); }
 .cmdline .p { color: var(--blue); }
 .cmdline .typed { color: var(--fg-strong); }
 .cmdline .typed .on { animation: per-new .9s ease-out; }
-/* The command is also the search (js/find.js): one click, or the / key, and it reads "grep". */
-.cmdline { display: flex; align-items: center; gap: 0 8px; min-height: 28px; overflow: visible; }
-.cmdline .idle { min-width: 0; overflow: hidden; text-overflow: ellipsis; cursor: text; }
-.find-go { flex: none; display: inline-flex; align-items: center; gap: 6px; margin-left: 6px; padding: 2px 8px; border: 1px solid var(--control-line); border-radius: var(--radius-in); background: var(--tint);
-  color: var(--fg); font: 12.5px/1.6 var(--read); cursor: pointer; transition: border-color .2s, color .2s; }
-.find-go:hover { border-color: var(--border-bright); color: var(--fg-strong); }
-.find-go svg, .find svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
-.find-go kbd { font: 11px/1.5 var(--mono); color: var(--fg-dim); border-left: 1px solid var(--border); padding-left: 7px; }
-.cmdline .find { display: none; flex: 0 1 460px; min-width: 0; align-items: center; gap: 8px; color: var(--fg-strong); }
-.find input { flex: 1; min-width: 0; padding: 2px 0; border: 0; border-bottom: 1px solid var(--blue); background: none; color: var(--fg-strong); font: inherit; caret-color: var(--blue); outline: 0; appearance: none; }
-.find input::-webkit-search-cancel-button { display: none; }
-.find input::placeholder { color: var(--fg-faint); }
-.find button { flex: none; border: 0; background: none; color: var(--fg-dim); font: inherit; padding: 2px 8px; cursor: pointer; }
-.find button:hover { color: var(--fg-strong); }
-.find-out { display: none; margin: 6px 0 0; color: var(--fg-dim); font: 15px/1.45 var(--read); }
-.find-out b { color: var(--crit); }
-.find-out.no { color: var(--crit); }
-.find-open .cmdline .find { display: flex; }
-.find-open .cmdline .idle, .find-open .find-go, .find-open .tagline { display: none; }
-.find-open .find-out { display: block; }
-.find-none { max-width: 46ch; margin-inline: auto; }
-.inc-found { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
-.incidents .inc-found .inc-place { margin: 0 0 0 4px; }
-.incidents .inc-found .inc-place b { font: inherit; letter-spacing: 0; }
-@media (max-width: 1499px) { .cmdline .wide { display: none; } }
-/* The period does not count while searching. */
-.finding .periods button.active { color: var(--fg-dim); }
-.finding .periods.pick::before { opacity: 0; }
-@media (max-width: 600px) {
-  .cmdline .idle { flex: 1; }
-  .find-go kbd, .cmdline .mid { display: none; }
-  .cmdline .find { flex: 1; }
-  .find input { font-size: 16px; }  /* under 16 px an iPhone zooms the page */
-  .finding .kpis { display: none; }  /* the answer right under the command, above the keyboard */
+.cmdline .idle { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.find-go { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 6px 0 6px 12px; border: 0; background: none; color: var(--fg); font: 13px/1.6 var(--read); cursor: text; transition: color .2s; }
+.find-go::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.find-go:focus-visible { outline: 0; }
+.find-go:focus-visible::after { outline: 2px solid var(--blue); outline-offset: -2px; border-radius: 0 0 var(--radius) var(--radius); }
+.find-go svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.cmdline kbd { padding: 1px 7px; border: 1px solid var(--control-line); border-radius: 5px; font: 11.5px/1.5 var(--mono); color: var(--fg-dim); }
+@media (hover: hover) and (pointer: fine) {
+  .cmdline:hover { background: color-mix(in srgb, var(--blue) 7%, transparent); }
+  .cmdline:hover .find-go { color: var(--fg-strong); }
 }
+.find { display: none; flex: 1; min-width: 0; align-items: center; gap: 8px; color: var(--fg-strong); }
+.find input { flex: 1; min-width: 0; height: 44px; margin: 0; padding: 0 0 1px; border: 0; background: none; color: var(--fg-strong); font: inherit; caret-color: var(--blue); outline: 0; appearance: none; }
+.find input::-webkit-search-cancel-button { display: none; }
+.find input::placeholder { color: var(--fg-dim); opacity: 1; }
+.find button { flex: none; min-width: 44px; height: 44px; padding: 0; text-align: right; border: 0; background: none; color: var(--fg-dim); font: inherit; cursor: pointer; }
+.find button b { font-weight: 400; }
+.find button:hover, .find button:hover kbd { color: var(--fg-strong); }
+@media (hover: hover) and (pointer: fine) { .find button b { display: none; } }
+@media not ((hover: hover) and (pointer: fine)) { .cmdline kbd { display: none; } }
+.find-open .cmdline { background: color-mix(in srgb, var(--blue) 7%, transparent); border-top-color: color-mix(in srgb, var(--blue) 45%, transparent); }
+.find-open .find { display: flex; animation: find-in .22s ease-out; }
+.find-open .cmdline .idle, .find-open .find-go { display: none; }
+@keyframes find-in { from { opacity: 0; transform: translateX(-10px); } }
+/* sudo's own answer to those without the right. */
+.cmdline.no #find-said { position: static; width: auto; height: auto; clip-path: none; color: var(--crit); }
+/* Found: a light runs once along the foot of the command (js/find.js, flash). */
+.cmdline.found::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; pointer-events: none; transform: translateX(-100%); opacity: 0;
+  background: linear-gradient(90deg, transparent 55%, var(--blue) 96%, var(--fg-strong)); animation: find-run .8s cubic-bezier(.3, .6, .3, 1); }
+.cmdline { overflow: hidden; }
+@keyframes find-run { 0% { transform: translateX(-100%); opacity: 1; } 75% { opacity: 1; } 100% { transform: none; opacity: 0; } }
+/* While searching: the key figures make way (kept where they were while they fade: what is below slides over them), and
+   the word searched takes the place of the period, which does not count. */
+#brief { transition: opacity .2s ease, visibility 0s; }
+.finding #brief { position: absolute; margin: 0; left: 24px; right: 24px; opacity: 0; visibility: hidden; transition: opacity .16s ease, visibility 0s .16s; }
+.find-chip { display: none; max-width: 60%; min-height: 34px; align-items: center; }
+.find-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.finding .find-chip { display: inline-flex; }
+.finding .inc-panel .periods { display: none; }
+.inc-panel .p-head { min-height: 34px; }
+.incidents mark { background: color-mix(in srgb, var(--blue) 30%, transparent); color: inherit; border-radius: 3px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--blue) 30%, transparent); }
+.find-none { max-width: 52ch; margin: 0; color: var(--fg-dim); font: 15px/1.55 var(--read); }
+.find-feed { align-self: start; margin-top: 12px; padding: 4px 0; border: 0; background: none; color: var(--blue); font: 14px/1.6 var(--read); cursor: pointer; }
+.find-feed:hover { color: var(--fg-strong); }
+@media (prefers-reduced-motion: reduce) { .find-open .find, .cmdline.found::after { animation: none; } }
+@media (max-width: 1100px) { .cmdline .wide { display: none; } }
 /* The cursor blinks a few times, then rests, as a terminal whose command has finished. */
 .cmdline .cur { display: inline-block; width: 8px; height: 1.05em; background: var(--blue); vertical-align: text-bottom; margin-left: 2px; animation: blink 1.05s steps(1) 4; }
 @keyframes blink { 50% { opacity: 0; } }
@@ -253,8 +266,6 @@ main { padding-bottom: 40px; }
 .js .idband { opacity: 0; transform: translateY(6px); transition: opacity .5s ease, transform .5s ease; }
 .js .idband.show { opacity: 1; transform: none; }
 .js .idband.still { transition: none; }
-/* Beside the pills, on a narrower screen: the command without its refresh rate. */
-@media (min-width: 1101px) and (max-width: 1279px) { .cmdline .wide { display: none; } }
 /* Under 1100 px the pills go below the name, left-aligned. */
 @media (max-width: 1100px) {
   .idband { grid-template-columns: 1fr; }
@@ -270,8 +281,12 @@ main { padding-bottom: 40px; }
   .id-bar .zsh, .id-st .it:not(.warn) #p-status, .id-bar:has(.it.warn) .path { display: none; }
   #p-sources { min-width: 0; }
   .id-bar .lamp { width: 9px; height: 9px; }
-  .cmdline { margin-bottom: 5px; font-size: clamp(11.5px, 3.4vw, 13px); }
-  .cmdline .host, .cmdline .wide { display: none; }
+  .cmdline { padding: 0 16px; font-size: clamp(11px, 3.2vw, 13px); }
+  .cmdline .host, .cmdline .mid { display: none; }
+  .find-open .cmdline { font-size: 16px; }  /* under 16 px an iPhone zooms the page */
+  /* The keyboard takes half the screen: the name and the pills make way too. */
+  .find-open .id-l, .find-open .id-r { display: none; }
+  .finding #brief { left: 14px; right: 14px; }
   .id-l { padding: 13px 16px 11px; }
   .id-r { padding: 0 16px 14px; }
   .tagline { display: none; }

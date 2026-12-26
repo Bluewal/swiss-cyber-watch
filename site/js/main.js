@@ -19,8 +19,7 @@ function bind() {
   }));
   document.querySelectorAll(".periods button").forEach((b) => b.addEventListener("click", () => {
     const days = Number(b.dataset.days);
-    if (FIND) closeFind();
-    else if (days === state.days) return;
+    if (days === state.days) return;
     // A new scan of the map; the grid's glow (kept, not redrawn) eases from the old period to the new one.
     MAP_SCAN = true;
     state.days = days;
