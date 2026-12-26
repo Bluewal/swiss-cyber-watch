@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 import email.utils
+import functools
 import html
 import json
 import re
@@ -33,6 +34,8 @@ the a an of to in on for and or is are was be by with from at as its it this tha
 
 
 
+# The same names and headlines are compared thousands of times in a run: each is worked out once.
+@functools.lru_cache(maxsize=50_000)
 def fold(text: str) -> str:
     """Lower-case and strip accents, so 'Sécurité' and 'securite' match."""
     text = unicodedata.normalize("NFKD", text)

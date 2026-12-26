@@ -11,6 +11,7 @@ It also holds what both use (org_key, same_org, the windows), the check of the s
 from __future__ import annotations
 
 import datetime as dt
+import functools
 import itertools
 import re
 from collections import Counter
@@ -248,6 +249,7 @@ PLACE_ALIASES = {other: name for name, others in {
 SAME_WORD = {**NAME_ALIASES, **PLACE_ALIASES, **KINDS}
 
 
+@functools.lru_cache(maxsize=50_000)
 def org_key(name: str) -> frozenset:
     """The words of an organisation's name, accents and case aside, without legal forms and articles:
     "Abacus Research AG" -> {abacus, research}, "Stadt Bern" and "Ville de Berne" -> {=town, bern}, the same in every
@@ -270,8 +272,9 @@ def same_org(a: frozenset, b: frozenset) -> bool:
     return bool(a and b) and (a <= b or b <= a or bool(_joined(a) & _joined(b)))
 
 
-def _joined(key: frozenset) -> set[str]:
-    return {"".join(words) for words in itertools.permutations(key)} if len(key) <= 4 else set()
+@functools.lru_cache(maxsize=50_000)
+def _joined(key: frozenset) -> frozenset:
+    return frozenset("".join(words) for words in itertools.permutations(key)) if len(key) <= 4 else frozenset()
 
 
 def place_words(places_cfg: dict) -> frozenset:

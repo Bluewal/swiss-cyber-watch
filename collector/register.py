@@ -20,7 +20,7 @@ from pathlib import Path
 
 from common import SPACE_RE, fold, write_json
 from outputs import lead_item
-from places import CANTON_PREFIX, ai_places, km, place_patterns, places_in
+from places import CANTON_PREFIX, ai_places, commune_index, km, place_patterns, places_in
 
 ARTICLE_FIELDS = ("id", "published", "source", "source_name", "lang", "category", "title", "link")
 # More entries than this leaving in one run is a bug or a broken data file, not corrections: nothing is written.
@@ -136,7 +136,7 @@ def settle_stories(items: list[dict], registry, places_cfg: dict, communes: dict
     map, the list and the digests: "org", "town" (the municipality) and "places" (its point on the map). Each article
     placed on its own put one attack in two towns (23.12.2026: Interdiscount in Basel, for "une filiale de la Coop", and
     in Burgdorf). Returns the places that are not in places.json, to add to the map."""
-    gazetteer, patterns = Gazetteer(communes, places_cfg), place_patterns(places_cfg)
+    gazetteer, patterns, index = Gazetteer(communes, places_cfg), place_patterns(places_cfg), commune_index(communes)
     for item in items:
         for key in ("org", "town"):
             item.pop(key, None)
@@ -150,7 +150,7 @@ def settle_stories(items: list[dict], registry, places_cfg: dict, communes: dict
             continue
         found = describe(story, gazetteer, registry, patterns)
         point = {"title": "", "places": [], "ai_place": found["place"]}
-        extra.update((p["name"], p) for p in ai_places([point], places_cfg, patterns, communes))
+        extra.update((p["name"], p) for p in ai_places([point], places_cfg, patterns, communes, index))
         # No municipality, only a canton: the point its articles name most.
         point = point["places"][:1] or [p for p in [_most([n for i in story for n in i.get("places") or []])] if p]
         for item in story:
