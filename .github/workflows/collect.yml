@@ -191,6 +191,9 @@ jobs:
           # Every page of the site, so a new page cannot be forgotten.
           sed -i "s#href=\"style.css\"#href=\"style.css?v=${css}\"#; s#href=\"/style.css\"#href=\"/style.css?v=${css}\"#" /tmp/out/*.html
           sed -i "s#src=\"about.js\"#src=\"about.js?v=${ab}\"#" /tmp/out/about.html
+          fi=$(sha256sum site/find.css | cut -c1-12)
+          sed -i "s#href=\"find.css\"#href=\"find.css?v=${fi}\"#" /tmp/out/index.html
+          grep -q "find.css?v=${fi}" /tmp/out/index.html || { echo "::error::index.html links find.css without its hash"; exit 1; }
           # The page's scripts (site/js/), each with its own hash; each must be linked from index.html.
           for f in site/js/*.js; do
             name=$(basename "$f"); h=$(sha256sum "$f" | cut -c1-12)

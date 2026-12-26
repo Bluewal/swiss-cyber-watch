@@ -150,6 +150,7 @@ function onceRead(node, done) {
 }
 const isNewItem = (i) => SEEN.base !== null && !SEEN.base.has(short(i));
 function storyStatus(c) {
+  if (c.items[0].old) return null;  // known by the register alone (find.js): long read, never "new"
   if (SEEN.base === null || !isIncident(c)) return null;
   const added = c.items.filter(isNewItem).length;
   if (!added) return null;

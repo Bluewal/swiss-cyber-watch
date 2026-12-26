@@ -40,7 +40,8 @@ function bind() {
   });
   $("inc-more").addEventListener("click", () => {
     const before = document.querySelectorAll("#incidents .inc-row").length;
-    state.incOpen = !state.incOpen;
+    if (FIND) moreFound();
+    state.incOpen = FIND ? SHOWN > 0 : !state.incOpen;
     renderIncidents(inPeriod(ITEMS));
     // Closed from the end of a long list: back to its start, not to whatever now stands at that height.
     const panel = $("h-incidents").closest("section");

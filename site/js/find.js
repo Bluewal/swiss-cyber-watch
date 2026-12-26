@@ -8,7 +8,7 @@ const CANTONS = { AG: "aargau argovie argovia", AI: "appenzell", AR: "appenzell"
   NE: "neuchatel neuenburg", NW: "nidwalden nidwald", OW: "obwalden obwald", SG: "st. gallen saint-gall san gallo", SH: "schaffhausen schaffhouse sciaffusa", SO: "solothurn soleure soletta",
   SZ: "schwyz svitto", TG: "thurgau thurgovie turgovia", TI: "ticino tessin", UR: "uri", VD: "vaud waadt", VS: "valais wallis vallese", ZG: "zug zoug zugo", ZH: "zurich zurigo" };
 
-let FIND = "", FOUND = [], REGISTER = null, OLD = [], PLACE_WORDS = new Map();
+let FIND = "", FOUND = [], REGISTER = null, OLD = [], PLACE_WORDS = new Map(), SHOWN = 0;
 
 // What each article's incident is known by: its canton comes from the register's file, read when the search first opens.
 async function loadRegister() {
@@ -22,40 +22,55 @@ async function loadRegister() {
   for (const e of files.flatMap((f) => (f && f.incidents) || [])) {
     for (const a of e.articles) REGISTER.set(a.id, e.canton);
     // The page's articles leave after 120 days, the register keeps them: an incident only it has is found all the same.
-    if (!e.articles.some((a) => here.has(a.id))) OLD.push(...e.articles.map((a) => ({ ...a, cluster: e.id, swiss: true, org: e.org, town: e.place, places: known.has(e.place) ? [e.place] : [], place_seat: e.head_office })));
+    if (!e.articles.some((a) => here.has(a.id))) OLD.push(...e.articles.map((a) => ({ ...a, old: true, cluster: e.id, swiss: true, org: e.org, town: e.place, places: known.has(e.place) ? [e.place] : [], place_seat: e.head_office })));
   }
   PLACE_WORDS = new Map((places.places || []).map((p) => [p.name, p.words.map((w) => w.replace("*", "")).join(" ")]));
   if (FIND) search(FIND);
 }
 
+// Folding a year of headlines at every letter would be felt: the text of an incident is made once.
+const TEXTS = new WeakMap(), INCIDENTS = { items: null, old: null, list: [] };
 function textOf(c) {
+  if (!TEXTS.has(c)) TEXTS.set(c, ` ${wordsOf(c).replace(/[^\p{L}\p{N}]+/gu, " ")}`);
+  return TEXTS.get(c);
+}
+function wordsOf(c) {
   const canton = c.items.map((i) => REGISTER && REGISTER.get(i.id)).find(Boolean) || "", places = [...storyPlaces(c)];
   // A recap names other organisations too: its headline would bring this incident for all of them.
   return fold([storyOrg(c), ...c.items.flatMap((i) => [i.org, i.town, i.recap ? "" : i.title]), ...places, ...places.map((p) => PLACE_WORDS.get(p)), canton && CANTONS[canton]].filter(Boolean).join(" · "));
 }
 
 // A word matches the start of a word: "bern" finds Bern and Berne, not "Hubernetes".
-const allIncidents = () => [...clusters(ITEMS.filter((i) => i.swiss)).filter((c) => c.latest.category === "incident"), ...clusters(OLD)];
+function allIncidents() {
+  if (INCIDENTS.items !== ITEMS || INCIDENTS.old !== OLD) {
+    Object.assign(INCIDENTS, { items: ITEMS, old: OLD, list: [...clusters(ITEMS.filter((i) => i.swiss)).filter((c) => c.latest.category === "incident"), ...clusters(OLD)] });
+  }
+  return INCIDENTS.list;
+}
 function findIncidents(query) {
   const words = fold(query).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
   if (!words.length) return [];
-  return allIncidents().filter((c) => {
-    const text = ` ${textOf(c).replace(/[^\p{L}\p{N}]+/gu, " ")}`;
-    return words.every((w) => text.includes(` ${w}`));
-  }).sort((a, b) => begun(b) - begun(a));
+  return allIncidents().filter((c) => words.every((w) => textOf(c).includes(` ${w}`))).sort((a, b) => begun(b) - begun(a));
 }
 const begun = (c) => Date.parse((((STATS.periods || {})["90"] || {}).incident_started || {})[c.items[0].cluster] || c.items[c.items.length - 1].published);
 
 // Searching folds the name and the key figures away, so the answer comes right under the command; it unfolds them after. What is
 // below slides from where it was (transform only: the page is laid out once, not at every frame).
+let FOLDS = 0;
 function refold(change) {
-  const below = [...document.querySelectorAll("#brief, #brief ~ *")], top = (n) => n.getBoundingClientRect().top;
-  const was = below.map(top);
+  const band = $("idband"), below = [...document.querySelectorAll("#brief ~ *")], top = (n) => n.getBoundingClientRect().top, run = ++FOLDS;
+  document.body.classList.remove("folding", "unfolding");
+  const tall = band.offsetHeight, was = below.map(top);
   change();
-  if (REDUCED || !document.body.animate) return;
+  if (REDUCED || !band.animate) return;
+  const to = band.offsetHeight, ease = { duration: 420, easing: "cubic-bezier(.3, .8, .2, 1)" };
+  if (to !== tall) {
+    band.animate([{ height: `${tall}px` }, { height: `${to}px` }], ease).finished.catch(() => {}).then(() => { if (run === FOLDS) document.body.classList.remove("folding", "unfolding"); });
+    document.body.classList.add(to < tall ? "folding" : "unfolding");
+  }
   below.forEach((n, i) => {
     const by = was[i] - top(n);
-    if (Math.abs(by) > 1) n.animate([{ transform: `translateY(${by}px)` }, { transform: "none" }], { duration: 380, easing: "cubic-bezier(.2, .8, .2, 1)" });
+    if (Math.abs(by) > 1) n.animate([{ transform: `translateY(${by}px)` }, { transform: "none" }], ease);
   });
 }
 
@@ -69,7 +84,7 @@ function search(text) {
   FOUND = FIND ? findIncidents(FIND) : [];
   if (!FIND && !had) return;
   if (state.place) { state.place = null; renderFeed(ITEMS); }
-  state.incOpen = false;
+  state.incOpen = false; SHOWN = 0;
   if (had !== Boolean(FIND)) refold(() => document.body.classList.toggle("finding", Boolean(FIND)));
   try { history.replaceState(null, "", FIND ? `#find-${encodeURIComponent(FIND)}` : location.pathname); } catch (e) { /* sandboxed frames */ }
   settle();
@@ -125,27 +140,46 @@ function renderFound(box) {
   $("find-chip").firstChild.textContent = state.place ? `${FIND} · ${state.place}` : FIND;
   $("find-chip").setAttribute("aria-label", state.place ? `Remove the ${state.place} filter` : "Clear the search");
   box.replaceChildren(el("p", { class: "inc-count" }, ...(n ? [el("b", { text: String(n) }), el("span", { class: "k", text: "found" }), el("span", {}, ...of)] : [el("span", {}, "nothing found", ...of)])));
-  const first = NARROW ? 5 : 4, shown = state.incOpen ? n : first, log = el("div", { class: "inc-log" }), was = LAST_FOUND;
+  // Four, then twenty at a time: a canton over a year is more than a list to unroll at once.
+  const first = NARROW ? 5 : 4, shown = Math.min(n, SHOWN || first), log = el("div", { class: "inc-log" }), was = LAST_FOUND;
+  const times = list.map(begun), months = n > 1 && times[0] - times[n - 1] > 45 * 86400e3;  // over a long time: a heading a month, the date on the line
   LAST_FOUND = new Set();
-  let day = null, group = null, fresh = 0;
-  for (const c of list.slice(0, shown)) {
-    const t = begun(c), k = dayKey(t), id = c.items[0].cluster;
-    if (k !== day) { day = k; group = el("div", { class: "inc-group" }); log.append(el("div", { class: "inc-day" }, el("span", { text: dayLabel(t) })), group); }
-    const row = markWords(incidentLine(c, new Date(t).toISOString()));
+  let head = null, group = null, fresh = 0;
+  list.slice(0, shown).forEach((c, i) => {
+    const t = times[i], id = c.items[0].cluster, date = new Date(t), old = date.getFullYear() !== new Date().getFullYear();
+    const label = months ? date.toLocaleDateString("en-GB", { month: "long", year: "numeric" }) : `${dayLabel(t)}${old ? ` ${date.getFullYear()}` : ""}`;
+    if (label !== head) { head = label; group = el("div", { class: "inc-group" }); log.append(el("div", { class: "inc-day" }, el("span", { text: label })), group); }
+    const row = markWords(incidentLine(c, date.toISOString()));
+    if (months) row.querySelector(".m").prepend(el("span", { class: "seg", text: shortDate(localDay(t)) }), "\u00a0· ");
     LAST_FOUND.add(id);
     // Only what the last letter brought moves.
-    if (!was.has(id)) { row.classList.add("row-in"); row.style.setProperty("--i", fresh++); }
+    if (!was.has(id)) { row.classList.add("row-in"); row.style.setProperty("--i", Math.min(fresh++, 8)); }
     // One answer: opened, with every article on it.
     if (n === 1) row.open = true;
-    row.querySelector(".share-li").append(el("a", { class: "find-page", href: `/register/incident-${short(c.items[0])}`, text: "its page in the register →" }));
+    toRegister(row, c);
     group.append(row);
-  }
+  });
   if (n) box.append(log);
   else box.append(el("p", { class: "find-none", text: "No press report read names such an incident. It does not prove that nothing happened." }), feedLink());
-  grid.classList.toggle("inc-open", n === 1 || (state.incOpen && n > first));
+  grid.classList.toggle("inc-open", n === 1 || shown > first);
   more.hidden = n <= first;
-  more.textContent = state.incOpen ? "show less" : `show ${n - first} older`;
+  more.textContent = shown < n ? `show ${Math.min(20, n - shown)} older${n - shown > 20 ? ` of ${n - shown}` : ""}` : "show less";
   more.classList.remove("alert");
+}
+function moreFound() {
+  const n = (state.place ? FOUND.filter((c) => clusterInPlace(c, state.place)) : FOUND).length, first = NARROW ? 5 : 4, now = SHOWN || first;
+  SHOWN = now < n ? now + 20 : 0;
+}
+// The name of the organisation opens the incident's page in the register, for good at the same address.
+function toRegister(row, c) {
+  const org = row.querySelector("strong.org"), item = c.items.find((i) => REGISTER && REGISTER.has(i.id));
+  if (!org || !item) return;
+  const a = el("a", { class: "org", translate: "no", href: `/register/incident-${short(item)}`, title: "Its page in the register" }, ...org.childNodes);
+  a.addEventListener("click", () => {
+    document.querySelectorAll("a.org").forEach((x) => { x.style.viewTransitionName = ""; });
+    a.style.viewTransitionName = "reg-org";
+  });
+  org.replaceWith(a);
 }
 // No incident, but the word is in other headlines (a warning, a law, a study): the feed has them.
 function feedLink() {
@@ -174,6 +208,10 @@ function closeFind() {
   LAST_FOUND = new Set();
   if (document.body.classList.contains("find-open")) refold(() => document.body.classList.remove("find-open"));
   $("find").blur();
+  // The usual command types itself back.
+  $("cmdline").classList.remove("back");
+  void $("cmdline").offsetWidth;
+  $("cmdline").classList.add("back");
 }
 
 function bindFind() {

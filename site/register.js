@@ -13,7 +13,7 @@
   if (title) {
     addEventListener("pageswap", (e) => {
       const to = e.activation?.entry?.url || "";
-      title.style.viewTransitionName = /\/register\/\d{4}$/.test(to.split(/[?#]/)[0]) && title.getBoundingClientRect().bottom > 0 ? "" : "none";
+      title.style.viewTransitionName = /\/(register\/\d{4})?$/.test(to.split(/[?#]/)[0]) && title.getBoundingClientRect().bottom > 0 ? "" : "none";
     });
     addEventListener("pagereveal", () => { title.style.viewTransitionName = ""; });  // a page the browser kept
   }

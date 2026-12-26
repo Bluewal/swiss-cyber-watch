@@ -158,61 +158,6 @@ main { padding-bottom: 40px; }
 .id-bar .path { margin-left: 8px; }
 .id-bar .lamp { width: 11px; height: 11px; border-radius: 50%; flex: none; background: var(--fg-faint); }
 .id-bar .lamp.b { background: var(--blue); }
-/* The command, the first line of the window, and what is under it its answer: it says what the page shows, its period and its place (js/top.js, renderCommand),
-   and it is the search (js/find.js). The whole line is the button; opened, it reads "grep". */
-.cmdline { grid-column: 1 / -1; position: relative; display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 6px 0 0; padding: 0 26px; font-size: 13.5px; line-height: 1.5; color: var(--fg-dim); white-space: nowrap; }
-.cmdline .u { color: var(--ok); }
-.cmdline .p { color: var(--blue); }
-.cmdline .typed { color: var(--fg-strong); }
-.cmdline .typed .on { animation: per-new .9s ease-out; }
-.cmdline .idle { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.find-go { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 6px 0 6px 12px; border: 0; background: none; color: var(--fg); font: 13px/1.6 var(--read); cursor: text; transition: color .2s; }
-.find-go::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-.find-go:focus-visible { outline: 0; }
-.find-go:focus-visible::after { outline: 2px solid var(--blue); outline-offset: -2px; border-radius: var(--radius); }
-.find-go svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
-.cmdline kbd { padding: 1px 7px; border: 1px solid var(--control-line); border-radius: 5px; font: 11.5px/1.5 var(--mono); color: var(--fg-dim); }
-@media (hover: hover) and (pointer: fine) {
-  .cmdline:hover .find-go { color: var(--fg-strong); }
-}
-.find { display: none; flex: 1; min-width: 0; align-items: center; gap: 8px; color: var(--fg-strong); }
-.find input { flex: 1; min-width: 0; height: 44px; margin: 0; padding: 0 0 1px; border: 0; background: none; color: var(--fg-strong); font: inherit; caret-color: var(--blue); outline: 0; appearance: none; }
-.find input::-webkit-search-cancel-button { display: none; }
-.find input::placeholder { color: var(--fg-dim); opacity: 1; }
-.find button { flex: none; min-width: 44px; height: 44px; padding: 0; text-align: right; border: 0; background: none; color: var(--fg-dim); font: inherit; cursor: pointer; }
-.find button b { font-weight: 400; }
-.find button:hover, .find button:hover kbd { color: var(--fg-strong); }
-@media (hover: hover) and (pointer: fine) { .find button b { display: none; } }
-@media not ((hover: hover) and (pointer: fine)) { .cmdline kbd { display: none; } }
-.find-open .find { display: flex; animation: find-in .22s ease-out; }
-.find-open .cmdline .idle, .find-open .find-go { display: none; }
-@keyframes find-in { from { opacity: 0; transform: translateX(-10px); } }
-/* sudo's own answer to those without the right. */
-.cmdline.no #find-said { position: static; width: auto; height: auto; clip-path: none; color: var(--crit); }
-/* Found: a light runs once along the foot of the command (js/find.js, flash). */
-.cmdline.found::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; pointer-events: none; transform: translateX(-100%); opacity: 0;
-  background: linear-gradient(90deg, transparent 55%, var(--blue) 96%, var(--fg-strong)); animation: find-run .8s cubic-bezier(.3, .6, .3, 1); }
-.cmdline { overflow: hidden; }
-@keyframes find-run { 0% { transform: translateX(-100%); opacity: 1; } 75% { opacity: 1; } 100% { transform: none; opacity: 0; } }
-/* While searching: a new command, so the name goes, as the last answer in a cleared terminal; the key figures make way (kept where they were while they fade: what is below slides over them), and
-   the word searched takes the place of the period, which does not count. */
-#brief { transition: opacity .2s ease, visibility 0s; }
-.finding .id-l, .finding .id-r { display: none; }
-.finding .cmdline { min-height: 54px; margin: 0; }
-.finding .inc-ways a.more { display: none; }
-.find-page { margin-left: 14px; color: var(--blue); font: 13px/1.6 var(--read); }
-.finding #brief { position: absolute; margin: 0; left: 24px; right: 24px; opacity: 0; visibility: hidden; transition: opacity .16s ease, visibility 0s .16s; }
-.find-chip { display: none; max-width: 60%; min-height: 34px; align-items: center; }
-.find-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.finding .find-chip { display: inline-flex; }
-.finding .inc-panel .periods { display: none; }
-.inc-panel .p-head { min-height: 34px; }
-.incidents mark { background: color-mix(in srgb, var(--blue) 30%, transparent); color: inherit; border-radius: 3px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--blue) 30%, transparent); }
-.find-none { max-width: 52ch; margin: 0; color: var(--fg-dim); font: 15px/1.55 var(--read); }
-.find-feed { align-self: start; margin-top: 12px; padding: 4px 0; border: 0; background: none; color: var(--blue); font: 14px/1.6 var(--read); cursor: pointer; }
-.find-feed:hover { color: var(--fg-strong); }
-@media (prefers-reduced-motion: reduce) { .find-open .find, .cmdline.found::after { animation: none; } }
-@media (max-width: 1100px) { .cmdline .wide { display: none; } }
 /* The cursor blinks a few times, then rests, as a terminal whose command has finished. */
 .cmdline .cur { display: inline-block; width: 8px; height: 1.05em; background: var(--blue); vertical-align: text-bottom; margin-left: 2px; animation: blink 1.05s steps(1) 4; }
 @keyframes blink { 50% { opacity: 0; } }
@@ -282,13 +227,6 @@ main { padding-bottom: 40px; }
   .id-bar .zsh, .id-st .it:not(.warn) #p-status, .id-bar:has(.it.warn) .path { display: none; }
   #p-sources { min-width: 0; }
   .id-bar .lamp { width: 9px; height: 9px; }
-  .cmdline { padding: 0 16px; font-size: clamp(11px, 3.2vw, 13px); }
-  .cmdline .host, .cmdline .mid { display: none; }
-  .find-open .cmdline { font-size: 16px; }  /* under 16 px an iPhone zooms the page */
-  /* The keyboard takes half the screen: the name and the pills make way too. */
-  .find-open .id-l, .find-open .id-r { display: none; }
-  .find-open .cmdline { min-height: 50px; margin: 0; }
-  .finding #brief { left: 14px; right: 14px; }
   .id-l { padding: 0 16px 11px; }
   .id-r { padding: 0 16px 14px; }
   .tagline { display: none; }
