@@ -30,9 +30,15 @@
   <h1 class="vh">What changed on Swiss Cyber Watch</h1>
   <section class="panel">
     <h2>Changelog</h2>
-    <p>Changes that affect what you see or how the figures are counted, newest day first, and within a day by kind; open a line for its details: <span class="tag ok">NEW</span> a feature, <span class="tag warn">CHANGED</span> a change of method or display, <span class="tag info">FIXED</span> a correction. A change of method can move the figures: compare periods with that in mind. Every change, including technical ones, is in the <a href="https://github.com/Bluewal/swiss-cyber-watch/commits/main" rel="noopener noreferrer">public history of the code</a>.</p>
+    <p>Changes that affect what you see or how the figures are counted, newest day first, and within a day by kind; open a line for its details: <span class="tag ok">NEW</span> a feature, <span class="tag warn">CHANGED</span> a change of method or display, <span class="tag info">FIXED</span> a correction. A change of method can move the figures: compare periods with that in mind. Every change, including technical ones, is in the <a target="_blank" href="https://github.com/Bluewal/swiss-cyber-watch/commits/main" rel="noopener noreferrer">public history of the code</a>.</p>
   </section>
 
+    <section class="panel">
+    <h2>26 December 2026</h2>
+    <ul class="steps changes">
+      <li><div class="chg"><span class="tag warn">CHANGED</span> <span class="chg-t">Articles and other links out open in a new tab: the dashboard stays where you left it.</span></div></li>
+    </ul>
+  </section>
     <section class="panel">
     <h2>25 December 2026</h2>
     <ul class="steps changes">
@@ -104,7 +110,7 @@
       <li><details class="chg"><summary><span class="tag ok">NEW</span> <strong>OFCS alerts</strong></summary><p>The current alerts of the Federal Office for Cybersecurity (vulnerabilities to patch, phishing in the name of authorities, scams) are listed with the source OFCS and a link to each, with the agreement of the OFCS; the latest one of the last 7 days is shown at the top. They count as official Swiss stories, never as incidents.</p></details></li>
       <li><details class="chg"><summary><span class="tag ok">NEW</span> <strong>"Recap" label</strong></summary><p>An article about several incidents (a roundup such as "En bref: Omega, Axpo, Swica…", an overview of the companies attacked, a live ticker) is marked RECAP: it belongs to each incident it names and is never counted as one more. An incident known only from a recap still counts, marked as such.</p></details></li>
       <li><details class="chg"><summary><span class="tag ok">NEW</span> <strong>The map's radar sweeps again when you pick a period</strong></summary><p>Not when the map is off screen, and never with reduced motion.</p></details></li>
-      <li><details class="chg"><summary><span class="tag warn">CHANGED</span> <strong>Incidents grouped by organisation, through a list of names</strong></summary><p>A reported incident is one organisation hit, with every article on it for 90 days. Names written differently are one organisation when they share a word, or once confirmed by hand in a <a href="https://github.com/Bluewal/swiss-cyber-watch/blob/main/collector/entities.json" rel="noopener noreferrer">public list</a>; the AI model can no longer join two organisations on its own. A roundup or live ticker belongs to every incident it names. Tested on the 230 articles of the day, checked by hand: 31 incidents, each one story, none mixed (one was before). Incident figures unchanged.</p></details></li>
+      <li><details class="chg"><summary><span class="tag warn">CHANGED</span> <strong>Incidents grouped by organisation, through a list of names</strong></summary><p>A reported incident is one organisation hit, with every article on it for 90 days. Names written differently are one organisation when they share a word, or once confirmed by hand in a <a target="_blank" href="https://github.com/Bluewal/swiss-cyber-watch/blob/main/collector/entities.json" rel="noopener noreferrer">public list</a>; the AI model can no longer join two organisations on its own. A roundup or live ticker belongs to every incident it names. Tested on the 230 articles of the day, checked by hand: 31 incidents, each one story, none mixed (one was before). Incident figures unchanged.</p></details></li>
       <li><details class="chg"><summary><span class="tag info">FIXED</span> <strong>Valais civil servants' data theft</strong></summary><p>An SRF article on it sat in the Galaxus story, which was then shown at Sion; it is now with the other articles on the theft. The French 20 minutes article on the hacked hotels is an incident again, with its German edition.</p></details></li>
       <li><details class="chg"><summary><span class="tag info">FIXED</span> <strong>Live tickers give no place</strong></summary><p>A ticker joining two incidents ("Uni Basel +++ Galaxus") placed Galaxus at Basel.</p></details></li>
       <li><details class="chg"><summary><span class="tag warn">CHANGED</span> <strong>Reports and warnings about Switzerland count as Swiss</strong></summary><p>An article that is not an incident is Swiss-related when it is about the situation in Switzerland (figures or a report of a Swiss authority, Swiss cases, advice for people in Switzerland), even when its headline does not say so. Incidents keep the strict rule. Tested before: reference 92/105, no incident added or removed.</p></details></li>
@@ -241,8 +247,8 @@
 
 <footer>
   <div class="wrap foot">
-    <span><span class="st">●</span> built by <a href="https://lucienpannatier.ch" rel="noopener">Lucien Pannatier</a></span>
-    <span><a href="./">dashboard</a> · <a href="about.html">about</a> · <a href="feed.xml">rss</a> (<a href="feed-incidents.xml">incidents only</a>) · <a href="https://github.com/Bluewal/swiss-cyber-watch" rel="noopener noreferrer">source code</a></span>
+    <span><span class="st">●</span> built by <a target="_blank" href="https://lucienpannatier.ch" rel="noopener">Lucien Pannatier</a></span>
+    <span><a href="./">dashboard</a> · <a href="about.html">about</a> · <a href="feed.xml">rss</a> (<a href="feed-incidents.xml">incidents only</a>) · <a target="_blank" href="https://github.com/Bluewal/swiss-cyber-watch" rel="noopener noreferrer">source code</a></span>
   </div>
 </footer>
 </body>

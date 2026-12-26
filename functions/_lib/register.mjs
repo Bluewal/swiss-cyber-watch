@@ -91,8 +91,8 @@ ${body}
 </main>
 <footer>
   <div class="wrap foot">
-    <span><span class="st">●</span> built by <a href="https://lucienpannatier.ch" rel="noopener">Lucien Pannatier</a></span>
-    <span><a href="/">dashboard</a> · <a href="/about">about</a> · <a href="/about#corrections">report an error</a> · <a href="/feed-incidents.xml">rss</a> · <a href="https://github.com/Bluewal/swiss-cyber-watch" rel="noopener noreferrer">source code</a> · titles belong to their publishers</span>
+    <span><span class="st">●</span> built by <a target="_blank" href="https://lucienpannatier.ch" rel="noopener">Lucien Pannatier</a></span>
+    <span><a href="/">dashboard</a> · <a href="/about">about</a> · <a href="/about#corrections">report an error</a> · <a href="/feed-incidents.xml">rss</a> · <a target="_blank" href="https://github.com/Bluewal/swiss-cyber-watch" rel="noopener noreferrer">source code</a> · titles belong to their publishers</span>
   </div>
 </footer>
 </body>
@@ -119,7 +119,7 @@ function row(e) {
 <td role="cell" class="d"><time datetime="${day}">${DAY(e.start)}</time></td>
 <th role="rowheader" scope="row"><a href="${address(e)}"><span>${esc(e.org)}</span></a></th>
 <td role="cell" class="p">${esc(e.place || (e.canton ? "canton" : "not named"))} <span>${esc(e.canton)}</span>${e.head_office ? "<small>head office</small>" : ""}</td>
-<td role="cell" class="t"><a href="${esc(safeUrl(a.link))}" rel="noopener noreferrer" lang="${esc(a.lang)}">${headline(a)}</a><small>${esc(outlet(a))}</small></td>
+<td role="cell" class="t"><a target="_blank" href="${esc(safeUrl(a.link))}" rel="noopener noreferrer" lang="${esc(a.lang)}">${headline(a)}</a><small>${esc(outlet(a))}</small></td>
 <td role="cell" class="n">${e.articles.length}<span> article${e.articles.length === 1 ? "" : "s"}</span></td>
 </tr>`;
 }
@@ -187,7 +187,7 @@ export function incidentPage(e, all, now) {
 ${again.length ? `<p class="reg-again">Also in the register: ${again.map((x) => `<a href="${address(x)}">${LONG_DAY(x.start)}</a>`).join(", ")}</p>` : ""}
 <h2>${e.articles.length === 1 ? "Article" : "Articles"}</h2>
 <ol class="reg-line">
-${e.articles.map((a) => `<li><time datetime="${esc(a.published)}">${DAY(a.published)} ${hour(a.published)}</time><div><a href="${esc(safeUrl(a.link))}" rel="noopener noreferrer" lang="${esc(a.lang)}">${headline(a)}</a><small>${esc(outlet(a))} · ${LANGUAGE[a.lang] || esc(a.lang)}${a.recap ? " · covers several incidents" : ""}</small></div></li>`).join("\n")}
+${e.articles.map((a) => `<li><time datetime="${esc(a.published)}">${DAY(a.published)} ${hour(a.published)}</time><div><a target="_blank" href="${esc(safeUrl(a.link))}" rel="noopener noreferrer" lang="${esc(a.lang)}">${headline(a)}</a><small>${esc(outlet(a))} · ${LANGUAGE[a.lang] || esc(a.lang)}${a.recap ? " · covers several incidents" : ""}</small></div></li>`).join("\n")}
 </ol>
 <p class="reg-note">As reported by the press, not verified by this site. The titles are the original ones and belong to their publishers. An error? <a href="/about#corrections">Report it</a>: corrections are public.</p>
 <nav class="reg-near" aria-label="Other incidents">${near(older, (t) => `← ${t}`)}${near(newer, (t) => `${t} →`)}</nav>

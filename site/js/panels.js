@@ -396,7 +396,7 @@ function renderRansomware() {
     alert.replaceChildren(el("span", { class: "ping-inline inc", "aria-hidden": "true" }), el("b", { text: `Over 2× the median (${Math.round(median)}/week): ` }),
       `${total} claims ${span}`,
       ...(top && count / knownTotal >= 0.4 ? [` · ${count}${knownTotal === total ? "" : " in 30 days"} by `,
-        el("a", { class: "g", href: `https://www.ransomware.live/group/${encodeURIComponent(top)}`, rel: "noopener noreferrer",
+        el("a", { class: "g", href: `https://www.ransomware.live/group/${encodeURIComponent(top)}`, target: "_blank", rel: "noopener noreferrer",
           title: `${top}'s profile on ransomware.live`, text: `${top} ↗` })] : []));
   }
 
@@ -412,7 +412,7 @@ function renderRansomware() {
       const bar = el("i");
       bar.style.width = `${(100 * r.count) / max}%`;
       const name = link && r.name !== "unknown"
-        ? el("a", { href: link(r.name), rel: "noopener noreferrer", title: `${r.name} on ransomware.live`, text: r.name })
+        ? el("a", { href: link(r.name), target: "_blank", rel: "noopener noreferrer", title: `${r.name} on ransomware.live`, text: r.name })
         : el("span", { text: r.name });
       box.append(el("li", {}, bar, name, el("b", { text: String(r.count) })));
     }
@@ -434,7 +434,7 @@ function renderRansomware() {
         el("span", { class: "d", text: isNew ? ago(c.at) : shortDate(c.at) }),
         el("span", { class: "g", text: c.group }),
         el("span", { class: "s", text: c.sector || "sector not given" }),
-        el("a", { href: `https://www.ransomware.live/group/${encodeURIComponent(c.group)}`, rel: "noopener noreferrer",
+        el("a", { href: `https://www.ransomware.live/group/${encodeURIComponent(c.group)}`, target: "_blank", rel: "noopener noreferrer",
           title: `${c.group}'s claims on ransomware.live`, "aria-label": `${c.group}'s claims on ransomware.live`, text: "↗" }));
       li.style.setProperty("--i", k);  // rows come in one after another (style.css)
       return li;
