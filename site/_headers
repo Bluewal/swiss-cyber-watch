@@ -30,6 +30,9 @@
 /find.css
   Cache-Control: no-cache
 
+/hdr.js
+  Cache-Control: no-cache
+
 /style.css
   Cache-Control: no-cache
 

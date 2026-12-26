@@ -78,6 +78,7 @@ ${index ? `<link rel="canonical" href="${ORIGIN}${path}">` : '<meta name="robots
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/register.css">
 <script src="/register.js" defer></script>
+<script src="/hdr.js" defer></script>
 </head>
 <body>
 <header class="top">
@@ -103,12 +104,12 @@ ${body}
 function dayStrip(entries, month) {
   const [y, m] = month.split("-").map(Number), last = new Date(Date.UTC(y, m, 0)).getUTCDate();
   const byDay = new Map();
-  for (const e of entries) byDay.set(ISO_DAY(e.start), (byDay.get(ISO_DAY(e.start)) || 0) + 1);
+  for (const e of entries) byDay.set(ISO_DAY(e.start), [...(byDay.get(ISO_DAY(e.start)) || []), e.start]);
   const cells = Array.from({ length: last }, (_, i) => {
-    const day = `${month}-${String(i + 1).padStart(2, "0")}`, n = byDay.get(day) || 0;
+    const day = `${month}-${String(i + 1).padStart(2, "0")}`, starts = byDay.get(day) || [], n = starts.length;
     const tick = i === 0 || (i + 1) % 5 === 0 ? i + 1 : "·";
     const label = `${DAY(`${day}T12:00:00Z`)}: ${plural(n, "incident")}`;
-    return n ? `<button type="button" data-day="${day}" aria-pressed="false" aria-label="${label}, show only them" title="${label}">${"<i></i>".repeat(n)}<span>${tick}</span></button>` : `<span class="none"><span>${tick}</span></span>`;
+    return n ? `<button type="button" data-day="${day}" aria-pressed="false" aria-label="${label}, show only them" title="${label}">${starts.map((t) => `<i data-t="${esc(t)}"></i>`).join("")}<span>${tick}</span></button>` : `<span class="none"><span>${tick}</span></span>`;
   });
   return `<div class="reg-days" role="group" aria-label="Incidents per day">${cells.join("")}</div>`;
 }
