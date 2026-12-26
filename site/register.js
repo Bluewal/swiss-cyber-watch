@@ -13,9 +13,22 @@
   if (title) {
     addEventListener("pageswap", (e) => {
       const to = e.activation?.entry?.url || "";
-      title.style.viewTransitionName = /\/register\/\d{4}$/.test(to.split(/[?#]/)[0]) && title.getBoundingClientRect().bottom > 0 ? "" : "none";
+      title.style.viewTransitionName = /\/(register\/\d{4})?$/.test(to.split(/[?#]/)[0]) && title.getBoundingClientRect().bottom > 0 ? "" : "none";
     });
     addEventListener("pagereveal", () => { title.style.viewTransitionName = ""; });  // a page the browser kept
+  }
+  // Come from a search of the dashboard: the way back leads to it, not to the list of the year.
+  const search = /^#find-(.+)$/.exec(location.hash), back = document.querySelector(".reg-back");
+  if (search && back) {
+    let word = "";
+    try { word = decodeURIComponent(search[1]).slice(0, 60); } catch (e) { /* a broken link: the usual way back */ }
+    if (word) {
+      back.textContent = `← search: ${word}`;
+      back.href = `/#find-${encodeURIComponent(word)}`;
+      // The page left, as it was; its address in a new tab.
+      back.addEventListener("click", (e) => { if (history.length > 1 && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); history.back(); } });
+      history.replaceState(null, "", location.pathname);  // the incident's own address, to share
+    }
   }
   if (!find) return;
   const q = document.getElementById("reg-q"), canton = document.getElementById("reg-c"), status = document.getElementById("reg-status");

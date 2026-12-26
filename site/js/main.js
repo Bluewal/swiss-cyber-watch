@@ -10,6 +10,7 @@ function tabEdges() {
 
 function bind() {
   bindBand();
+  bindFind();
   $("chips").addEventListener("scroll", tabEdges, { passive: true });
   window.addEventListener("resize", tabEdges);
   document.querySelectorAll("#tabs .edge").forEach((b) => b.addEventListener("click", () => {
@@ -39,7 +40,8 @@ function bind() {
   });
   $("inc-more").addEventListener("click", () => {
     const before = document.querySelectorAll("#incidents .inc-row").length;
-    state.incOpen = !state.incOpen;
+    if (FIND) SHOWN = (SHOWN || FIRST_FOUND) < foundHere().length ? (SHOWN || FIRST_FOUND) + 20 : 0;
+    state.incOpen = FIND ? SHOWN > 0 : !state.incOpen;
     renderIncidents(inPeriod(ITEMS));
     // Closed from the end of a long list: back to its start, not to whatever now stands at that height.
     const panel = $("h-incidents").closest("section");
@@ -117,6 +119,7 @@ async function applyUpdate() {
       .filter((c) => c.latest.category === "incident" && !before.has(c.items[0].cluster)).length;
     if (hiddenArrivals) document.title = `(${hiddenArrivals}) ${BASE_TITLE}`;
   }
+  if (INCIDENTS) await loadIncidents();  // the search, once used, answers from the new data too
   loadSeen();
   renderStatus();
   renderSources();
@@ -159,9 +162,11 @@ async function init() {
   state.place = placeFromHash();
   window.addEventListener("hashchange", () => {
     const id8 = incidentFromHash();
+    if (findFromHash()) return;
     if (id8) focusIncident(id8); else selectPlace(placeFromHash(), true);
   });
   if (!Array.isArray(ITEMS)) ITEMS = [];
+  if (/^#find-/.test(location.hash)) mapSwept = true;  // opened on a search: the map answers it, without the opening sweep
   loadSeen();
   renderStatus();
   renderSources();
@@ -170,6 +175,7 @@ async function init() {
   renderBand();
   renderClaimBand();
   FIRST_RENDER_DONE = true;
+  findFromHash();
   if (state.place) $("h-feed").scrollIntoView({ block: "start" });
   setInterval(renderStatus, 60e3);
   watchForUpdates();

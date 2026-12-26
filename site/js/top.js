@@ -72,29 +72,18 @@ function runGauge(gen, due) {
 
 // The command in the header says what the page shows: the period, and the place picked instead of the country.
 // Drawn by renderIncidents, which every change of either goes through.
-let COMMAND = "", SUDO = 0;
+let COMMAND = "";
 function renderCommand() {
   const where = state.place ? `--place ${placeSlug(state.place)}` : "--country CH", days = `--days ${state.days}`;
   const line = `${where} ${days}`, was = COMMAND;
   COMMAND = line;
-  if (SUDO || line === was) return;
+  if (line === was) return;
   const arg = (text) => el("span", was && !was.includes(text) ? { class: "on", text } : { text });  // what just changed lights up
   $("typed").className = "typed";
-  $("typed").replaceChildren("watch ", el("span", { class: "wide", text: "-n 1800 " }), "cyber ", arg(where), " ", arg(days));
-}
-
-// For who touches the command: sudo's own answer to those without the right. Then the command comes back.
-function sudo() {
-  if (SUDO) return;
-  const typed = $("typed"), text = "sudo watch", wait = (ms, then) => { SUDO = setTimeout(then, ms); };
-  const end = () => { SUDO = 0; COMMAND = ""; renderCommand(); };
-  const answer = () => { typed.className = "typed no"; typed.textContent = "This incident will be reported."; wait(3000, end); };
-  const type = (n) => { typed.textContent = text.slice(0, n); if (n < text.length) wait(70, () => type(n + 1)); else wait(600, answer); };
-  type(REDUCED ? text.length : 0);
+  $("typed").replaceChildren("watch ", el("span", { class: "wide", text: "-n 1800 " }), el("span", { class: "mid", text: "cyber " }), arg(where), " ", arg(days));
 }
 
 function boot() {
-  $("cmdline").addEventListener("click", sudo);
   // The band fades in once per visit; a reload or a return from the About page shows it at once.
   let seen = false;
   try { seen = sessionStorage.getItem("scw-booted") === "1"; sessionStorage.setItem("scw-booted", "1"); } catch (e) { /* storage blocked */ }

@@ -12,14 +12,15 @@ LITERAL = re.compile(r"#[0-9A-Fa-f]{3,8}\b|rgba?\(")
 class ColoursComeFromThePalette(unittest.TestCase):
     def test_stylesheet(self):
         bad = []
-        for n, line in enumerate((SITE / "style.css").read_text("utf-8").splitlines(), 1):
-            code = re.sub(r"/\*.*?\*/", "", line).strip()
-            if not LITERAL.search(code):
-                continue
-            # A mask only uses opacity, not colour: black in a mask means "shown", in any theme.
-            if code.startswith(("--", "mask", "-webkit-mask")):
-                continue
-            bad.append(f"style.css:{n}: {code[:100]}")
+        for sheet in ("style.css", "find.css"):
+            for n, line in enumerate((SITE / sheet).read_text("utf-8").splitlines(), 1):
+                code = re.sub(r"/\*.*?\*/", "", line).strip()
+                if not LITERAL.search(code):
+                    continue
+                # A mask only uses opacity, not colour: black in a mask means "shown", in any theme.
+                if code.startswith(("--", "mask", "-webkit-mask")):
+                    continue
+                bad.append(f"{sheet}:{n}: {code[:100]}")
         self.assertEqual(bad, [], "colour written straight into a rule: use a palette variable")
 
     def test_charts(self):

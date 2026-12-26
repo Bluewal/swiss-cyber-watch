@@ -1,4 +1,4 @@
-/* Swiss Cyber Watch — renders the static JSON written by the collector. Seven scripts, loaded in order
+/* Swiss Cyber Watch — renders the static JSON written by the collector. Eight scripts, loaded in order
    (index.html), sharing one scope: this one, the shared state and helpers, comes first.
    All feed text goes through textContent: nothing from a feed is ever parsed as HTML. */
 "use strict";
@@ -150,6 +150,7 @@ function onceRead(node, done) {
 }
 const isNewItem = (i) => SEEN.base !== null && !SEEN.base.has(short(i));
 function storyStatus(c) {
+  if (c.items[0].old) return null;  // known by the register alone (find.js): long read, never "new"
   if (SEEN.base === null || !isIncident(c)) return null;
   const added = c.items.filter(isNewItem).length;
   if (!added) return null;
@@ -341,9 +342,10 @@ function clusters(items) {
     if (!map.has(item.cluster)) map.set(item.cluster, []);
     map.get(item.cluster).push(item);
   }
-  return [...map.values()].map((list) => {
-    list.sort((a, b) => b.published.localeCompare(a.published));
-    // latest = the headline to display; newest = the most recent article, for ordering and dates.
-    return { items: list, latest: leadOf(list), newest: list[0], sources: new Set(list.map(outlet)) };
-  });
+  return [...map.values()].map(storyOf);
+}
+function storyOf(list) {
+  list.sort((a, b) => b.published.localeCompare(a.published));
+  // latest = the headline to display; newest = the most recent article, for ordering and dates.
+  return { items: list, latest: leadOf(list), newest: list[0], sources: new Set(list.map(outlet)) };
 }

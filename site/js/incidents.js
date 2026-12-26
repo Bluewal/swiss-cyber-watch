@@ -186,6 +186,7 @@ let LOG_COUNT = 0;  // the number last shown above the log
 function renderIncidents(period) {
   renderCommand();
   const box = $("incidents");
+  if (FIND) { renderFound(box); return; }
   // Same definition as the "incidents" key figure: Swiss-related stories whose headline reports an
   // incident. All of them, the most recently reported first, so the list and the figure always agree.
   const F = figures(), byId = swissStories(period);
@@ -295,6 +296,7 @@ function bindBand() {
   band.addEventListener("click", (e) => {
     e.preventDefault();
     band.classList.add("read");
+    if (FIND) closeFind();
     markSeen(incidentIds());
     // One: straight to it. Several: the log, opened if one of them is below its fold.
     if (BAND.length === 1) { focusIncident(short(BAND[0].items[0])); return; }

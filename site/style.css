@@ -158,20 +158,13 @@ main { padding-bottom: 40px; }
 .id-bar .path { margin-left: 8px; }
 .id-bar .lamp { width: 11px; height: 11px; border-radius: 50%; flex: none; background: var(--fg-faint); }
 .id-bar .lamp.b { background: var(--blue); }
-/* The command says what the page shows: its period and its place (js/top.js, renderCommand). For the eye only. */
-.cmdline { margin: 0 0 7px; font-size: 13.5px; line-height: 1.5; color: var(--fg-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cmdline .u { color: var(--ok); }
-.cmdline .p { color: var(--blue); }
-.cmdline .typed { color: var(--fg-strong); }
-.cmdline .typed .on { animation: per-new .9s ease-out; }
-.cmdline .typed.no { color: var(--crit); }
 /* The cursor blinks a few times, then rests, as a terminal whose command has finished. */
 .cmdline .cur { display: inline-block; width: 8px; height: 1.05em; background: var(--blue); vertical-align: text-bottom; margin-left: 2px; animation: blink 1.05s steps(1) 4; }
 @keyframes blink { 50% { opacity: 0; } }
-.id-l { min-width: 0; padding: 18px 26px 20px; }
+.id-l { min-width: 0; padding: 4px 26px 20px; }
 .name { font-family: var(--display); font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.08; color: var(--fg-strong); font-weight: 700; letter-spacing: -.035em; margin: 0; }
 .tagline { margin: 6px 0 0; color: var(--fg-dim); font-family: var(--read); font-size: 15px; line-height: 1.45; }
-.id-r { min-width: 0; max-width: 506px; padding: 18px 26px 20px 0; }
+.id-r { min-width: 0; max-width: 506px; padding: 4px 26px 20px 0; }
 /* The state of the collection, in the title bar: about the machine, so quiet, unless something is wrong. */
 .id-st { display: flex; align-items: center; gap: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .id-st .it { display: inline-flex; align-items: center; gap: 8px; }
@@ -219,8 +212,6 @@ main { padding-bottom: 40px; }
 .js .idband { opacity: 0; transform: translateY(6px); transition: opacity .5s ease, transform .5s ease; }
 .js .idband.show { opacity: 1; transform: none; }
 .js .idband.still { transition: none; }
-/* Beside the pills, on a narrower screen: the command without its refresh rate. */
-@media (min-width: 1101px) and (max-width: 1279px) { .cmdline .wide { display: none; } }
 /* Under 1100 px the pills go below the name, left-aligned. */
 @media (max-width: 1100px) {
   .idband { grid-template-columns: 1fr; }
@@ -236,9 +227,7 @@ main { padding-bottom: 40px; }
   .id-bar .zsh, .id-st .it:not(.warn) #p-status, .id-bar:has(.it.warn) .path { display: none; }
   #p-sources { min-width: 0; }
   .id-bar .lamp { width: 9px; height: 9px; }
-  .cmdline { margin-bottom: 5px; font-size: clamp(11.5px, 3.4vw, 13px); }
-  .cmdline .host, .cmdline .wide { display: none; }
-  .id-l { padding: 13px 16px 11px; }
+  .id-l { padding: 0 16px 11px; }
   .id-r { padding: 0 16px 14px; }
   .tagline { display: none; }
   .id-st { gap: 12px; }

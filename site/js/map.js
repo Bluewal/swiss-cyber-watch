@@ -12,8 +12,10 @@ const fold = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 function setPlaces(data) {
   CH_OUTLINE = (data && data.outline) || [];
   BASE_PLACES = ((data && data.places) || []).map((p) => [p.name, p.lon, p.lat]);
+  PLACE_WORDS = new Map(((data && data.places) || []).map((p) => [p.name, p.words.map((w) => w.replace("*", "")).join(" ")]));  // for the search (find.js)
   addExtraPlaces();
 }
+let PLACE_WORDS = new Map();
 // Plus the municipalities that only the AI model's answers name (collector: stats.extra_places).
 function addExtraPlaces() {
   const known = new Set(BASE_PLACES.map((p) => p[0]));
@@ -28,7 +30,8 @@ const storyPlaces = (c) => new Set(c.items.flatMap((i) => i.places || []));
 // The map: incident stories only, by place, with the organisations hit there (newest first).
 function incidentPlaces(period) {
   const inc = incidentSet(), counts = new Map(), F = figures();
-  for (const c of clusters(period.filter((i) => inc.has(i.cluster)))) {
+  // While searching, the incidents found, whatever the period (find.js).
+  for (const c of FIND ? FOUND : clusters(period.filter((i) => inc.has(i.cluster)))) {
     const org = storyOrg(c);  // as in the incident log
     for (const name of storyPlaces(c)) {
       const row = counts.get(name) || { stories: 0, incidents: 0, last: null, orgs: [], started: 0 };
@@ -83,7 +86,7 @@ function selectPlace(name, scroll = true) {
   state.place = name || null;
   state.shown = PAGE;
   try {
-    history.replaceState(null, "", state.place ? `#place-${placeSlug(state.place)}` : location.pathname);
+    if (!FIND) history.replaceState(null, "", state.place ? `#place-${placeSlug(state.place)}` : location.pathname);
   } catch (e) { /* sandboxed frames */ }
   // Update highlights in place: re-drawing the map would replay its entrance animation.
   document.querySelectorAll("[data-place]").forEach((n) => {
@@ -134,6 +137,7 @@ function toast(text) {
 // locked on (style.css, .inc-row.target), and its places answer on the map.
 function focusIncident(id8, scroll = true) {
   const item = ITEMS.find((i) => i.id.startsWith(id8));
+  if (FIND) closeFind();
   if (!item) { location.replace(`/register/incident-${id8}`); return; }  // articles leave after 120 days, the register keeps them
   // The period that holds the day it was first reported, where its line is; failing that, its last article.
   const newest = Math.max(...ITEMS.filter((i) => i.cluster === item.cluster).map((i) => Date.parse(i.published)));
@@ -490,6 +494,7 @@ function bindPlace(g, name, row, cx, cy, card) {
    the start of a shorter period). Counted in days, not as a share of the period: with incidents only, a share of
    30 or 90 days left every point bright. From the start of the incident, as its pings (incidentPlaces). */
 function placeFade(row) {
+  if (FIND) return 1;  // a search lights its answer, old or new
   const horizon = Math.min(state.days, 14);
   const age = Math.max(0, (Date.now() - row.started) / 86400e3 - 1) / Math.max(1, horizon - 1);
   return 1 - 0.65 * Math.min(1, age);
@@ -539,7 +544,7 @@ function placeList(counts) {
     list.append(el("li", { class: row.incidents ? "inc" : "" }, btn));
   }
   const F = figures(), none = F ? !F.incident_stories.length : true;
-  if (!ranked.length) list.append(el("li", { class: "no-place", text: !F || !ITEMS.length ? "Data not loaded" : none ? `No incident to place in the last ${state.days} days` : "No place known for these incidents yet" }));
+  if (!ranked.length) list.append(el("li", { class: "no-place", text: !F || !ITEMS.length ? "Data not loaded" : FIND ? (FOUND.length ? "No place known for these incidents" : "Nothing to place") : none ? `No incident to place in the last ${state.days} days` : "No place known for these incidents yet" }));
 }
 
 function renderMap(period) {
@@ -590,7 +595,7 @@ function renderMap(period) {
   ARRIVED.clear();
   placeList(counts);
   // Nothing to place: said in the list, and the legend of what is not there goes (style.css, .no-hits).
-  box.closest(".map-panel").classList.toggle("no-hits", !counts.size);
+  box.closest(".map-panel").classList.toggle("no-hits", !counts.size || Boolean(FIND));
   box.replaceChildren(...[GRID.layer, oldGlow, root, fx, card.node].filter(Boolean));
   box.onkeydown = (e) => { if (e.key === "Escape") card.hide(); };
   box.onclick = (e) => { if (!e.target.closest(".city-g")) card.hide(); };

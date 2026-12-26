@@ -29,10 +29,12 @@
 <link rel="alternate" type="application/atom+xml" title="Swiss Cyber Watch: incidents" href="feed-incidents.xml">
 <link rel="preload" href="fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="find.css">
 <script src="js/core.js" defer></script>
 <script src="js/map.js" defer></script>
 <script src="js/top.js" defer></script>
 <script src="js/incidents.js" defer></script>
+<script src="js/find.js" defer></script>
 <script src="js/panels.js" defer></script>
 <script src="js/figures.js" defer></script>
 <script src="js/main.js" defer></script>
@@ -61,8 +63,13 @@
         <span id="p-now"><span class="vh">updated </span><span id="p-updated">–</span></span>
       </div>
     </div>
+    <form class="cmdline" id="cmdline" role="search" translate="no" autocomplete="off">
+      <span class="ps" aria-hidden="true"><span class="host"><span class="u">blueteam</span>@<span class="p">swisscyberwat.ch</span>:~</span>$</span>
+      <span class="idle" aria-hidden="true"><span class="typed" id="typed">watch <span class="wide">-n 1800 </span><span class="mid">cyber </span>--country CH --days 7</span><span class="cur"></span></span>
+      <button type="button" class="find-go" id="find-go" aria-label="Search the incidents"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg><span>search</span><kbd aria-hidden="true">/</kbd></button>
+      <span class="find"><span aria-hidden="true">grep</span><input type="search" id="find" aria-label="Search the incidents: a company, a place, a canton, a word of a headline" placeholder="a company, a place, a canton…" maxlength="60" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false"><span class="vh" id="find-said" role="status"></span><button type="button" id="find-x" aria-label="Close the search"><kbd>esc</kbd><b>✕</b></button></span>
+    </form>
     <div class="id-l">
-      <div class="cmdline" id="cmdline" aria-hidden="true" translate="no"><span class="host"><span class="u">blueteam</span>@<span class="p">swisscyberwat.ch</span>:~</span>$ <span class="typed" id="typed">watch <span class="wide">-n 1800 </span>cyber --country CH --days 7</span><span class="cur"></span></div>
       <h1 class="name" translate="no">Swiss Cyber Watch</h1>
       <p class="tagline">Swiss cyber incidents from the press: who was hit, where and when.</p>
     </div>
@@ -86,6 +93,7 @@
           <button type="button" data-days="30">30<span class="long"> days</span><span class="short">d</span></button>
           <button type="button" data-days="90" hidden>90<span class="long"> days</span><span class="short">d</span></button>
         </div>
+        <button type="button" class="chip active find-chip" id="find-chip"><span></span><b aria-hidden="true">✕</b></button>
       </div>
       <div id="incidents" class="incidents"><p class="empty loading">Loading the incidents.</p></div>
       <div class="inc-ways"><button type="button" id="inc-more" class="more" hidden>show more</button>

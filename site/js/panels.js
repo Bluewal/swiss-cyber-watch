@@ -449,7 +449,7 @@ function feedClusters(period) {
   return clusters(period.filter((i) =>
     (!state.swiss || i.swiss) &&
     (!state.source || i.source === state.source) &&
-    (!q || i.title.toLowerCase().includes(q))))
+    (!q || fold(i.title).includes(fold(q)))))
     .filter((c) => !state.place || clusterInPlace(c, state.place))
     .filter((c) => !state.day || c.items.some((i) => nearDay(i.published, state.day)))
     .sort((a, b) => b.newest.published.localeCompare(a.newest.published));
@@ -606,7 +606,7 @@ function renderPeriods() {
     b.hidden = days === 90 && !long && state.days !== 90;
   });
   slidePicks();
-  document.querySelectorAll(".per.on").forEach((e) => { e.textContent = `${state.days}d`; });
+  document.querySelectorAll(".per.on").forEach((e) => { e.textContent = FIND ? "all dates" : `${state.days}d`; });
 }
 
 // The period picked commands the log and the map, beside it, and nothing else.
