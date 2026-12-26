@@ -82,7 +82,7 @@ function incidentLine(c, started, lead = c.latest, dated = false) {
   }
   // The organisation hit, under the register's name for it, and where: first, readable whatever the headline's language.
   const org = storyOrg(c);
-  const row = el("details", { class: "inc-row" + (recent ? " recent" : "") + (fresh ? " fresh" : ""), "data-start": String(Date.parse(started)), ...linkedTo(c) },
+  const row = el("details", { class: "inc-row" + (recent ? " recent" : "") + (fresh ? " fresh" : ""), ...linkedTo(c) },
     el("summary", {},
       el("span", { class: "dot", "aria-hidden": "true" }),
       el("span", { class: "who" }, org ? el("strong", { class: "org", translate: "no", text: org }) : null, fresh ? statusPill(st) : null,
@@ -240,7 +240,7 @@ function renderIncidents(period) {
       n -= rows.length;
       const whole = rows.length === d.first.length;
       if (rows.length || (whole && (d.still.length || isToday(d)))) {
-        log.append(el("div", { class: "inc-day", ...(d.first.length ? { "data-start": String(Math.max(...d.first.map((e) => e.t))) } : {}) }, el("span", { text: dayLabel(d.t) }), noneToday && isToday(d) ? el("span", { text: "no new incident" }) : d.first.length ? el("span", { class: "n", text: `${d.first.length} new` }) : null),
+        log.append(el("div", { class: "inc-day" }, el("span", { text: dayLabel(d.t) }), noneToday && isToday(d) ? el("span", { text: "no new incident" }) : d.first.length ? el("span", { class: "n", text: `${d.first.length} new` }) : null),
           el("div", { class: "inc-group" }, ...rows.map((e) => incidentLine(e.c, new Date(e.t).toISOString(), e.lead)),
             whole && d.still.length ? el("div", { class: "inc-stills" }, el("p", { text: "still in the news" }), ...d.still.map((e) => stillLine(e.c, e.item))) : null));
       }
@@ -270,7 +270,6 @@ function renderIncidents(period) {
   more.textContent = state.incOpen ? "show less"
     : `show ${total - shown} ${hiddenToday ? "more" : "older"}` + (hiddenToday ? ` · ${hiddenToday} from today` : "");
   more.classList.toggle("alert", hiddenToday > 0);
-  lightList();
 }
 
 // The band at the top names the incidents new to this reader, on load and with new data only: it does not change
