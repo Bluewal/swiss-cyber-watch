@@ -545,7 +545,7 @@
    }
   ],
   "daily90": {
-   "2026-09-28": 2,
+   "2026-09-28": 1,
    "2026-10-05": 3,
    "2026-10-08": 1,
    "2026-10-09": 1,
@@ -595,15 +595,15 @@
     "count": 4
    },
    {
-    "name": "safepay",
-    "count": 4
-   },
-   {
     "name": "bravox",
     "count": 3
    },
    {
     "name": "incransom",
+    "count": 3
+   },
+   {
+    "name": "safepay",
     "count": 3
    },
    {
@@ -621,15 +621,15 @@
     "count": 8
    },
    {
-    "name": "Other",
-    "count": 7
-   },
-   {
     "name": "Retail & E-Commerce",
     "count": 7
    },
    {
     "name": "Professional Services",
+    "count": 6
+   },
+   {
+    "name": "Other",
     "count": 6
    },
    {
@@ -687,7 +687,7 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-27T09:47:55Z",
+  "generated": "2026-12-27T10:17:51Z",
   "7": {
    "stories": 43,
    "incidents": 13,
