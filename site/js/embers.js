@@ -69,7 +69,7 @@ function shining(p, now) {
 /* The map keeps watch, on a quiet week too: now and then a soft light crosses the country, from west to east, in the
    colour of the dots, a little brighter. An incident on its way flares up and answers with a wave,
    then cools again. */
-const WATCH_EVERY = 16000, WATCH_MS = 4600, WATCH_LEAN = .3, WATCH_TAIL = 130;
+const WATCH_EVERY = 45000, WATCH_MS = 4600, WATCH_LEAN = .3, WATCH_TAIL = 130;
 function watchAt(x) {
   if (LIGHT.front === null) return 0;
   const behind = LIGHT.front - x;
