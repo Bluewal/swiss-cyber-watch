@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # The scripts share one scope, as on the page; what they touch of the browser at load is stubbed.
 RUN = """
 const { readFileSync } = require("node:fs"), { root, files, items, queries } = JSON.parse(readFileSync(0, "utf8"));
-globalThis.window = { matchMedia: () => ({ matches: false }) };
+globalThis.window = { matchMedia: () => ({ matches: false, addEventListener() {} }) };
 globalThis.document = { documentElement: { classList: { add() {} } }, title: "", addEventListener() {} };
 globalThis.fetch = async (path) => ({ ok: path in files, json: async () => files[path] });
 const code = ["core", "map", "incidents", "find"].map((n) => readFileSync(`${root}/site/js/${n}.js`, "utf8")).join("\\n");
