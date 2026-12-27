@@ -928,7 +928,7 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .board-side .chart.tall { position: relative; flex: 1 1 auto; height: auto; min-height: 210px; max-height: 420px; }
 .board-side .chart.tall svg { position: absolute; inset: 0; }
 .grid.whole { grid-template-columns: minmax(0, 1fr); }
-.grid.whole .chart.tall { height: 260px; }
+.grid.whole .chart.tall { height: 170px; }
 
 /* The period day by day. */
 .wk { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin: 0 0 16px; }
