@@ -1048,3 +1048,14 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
   .inc-cols { display: flex; justify-content: flex-end; margin: 0 0 2px; font: 11px/1 var(--mono); }
   .inc-cols .srcn { font: inherit; }
 }
+
+/* The day leads: the log is read by day, and its day was the smallest text of it (27.12.2026). */
+.inc-day { padding-top: 26px; align-items: baseline; }
+.inc-day::after { align-self: center; }
+.inc-day > span:first-child { font: 700 18px/1.4 var(--display); letter-spacing: -.01em; white-space: nowrap; }
+.inc-day .d-date { color: var(--fg-dim); font: 400 13px/1.4 var(--mono); letter-spacing: 0; margin-left: 4px; }
+.inc-day > span + span { white-space: nowrap; }
+.wk-l { color: var(--fg); }
+@media (max-width: 385px) { .inc-day > span:first-child { font-size: 16px; } .inc-day { gap: 8px; } }
+/* The smallest phones: "Today" alone when something is said at the end of its line. */
+@container (max-width: 285px) { .inc-day:has(> span + span) .d-date { display: none; } }

@@ -30,6 +30,12 @@ function dayLabel(t, now = Date.now()) {
   return date;
 }
 
+// The day as the heading of its incidents: "Today", then its date, quieter; an older day is its date.
+function dayHead(t) {
+  const [name, date] = dayLabel(t).split(" · ");
+  return el("span", { class: "d" }, date ? name[0].toUpperCase() + name.slice(1) : name, date ? el("span", { class: "d-date", text: ` ${date}` }) : null);
+}
+
 // A new story lights up once, when it first appears; a redraw (period switch, fonts loaded, live update)
 // continues the same animation instead of starting it again, and after it no longer glows.
 // A reload in the same visit keeps the "new" tags but does not light them up again (like the opening
@@ -334,7 +340,7 @@ function renderIncidents(period) {
       const seen = state.updOpen ? again : again.slice(0, UPD_MAX);
       if (rows.length || again.length || (whole && (isToday(d) || state.incDay))) {
         const none = !d.first.length && (state.incDay || (noneToday && isToday(d)));
-        log.append(el("div", { class: "inc-day" }, el("span", { text: dayLabel(d.t) }), none ? el("span", { text: "no new incident" }) : d.first.length ? el("span", { class: "n", text: `${d.first.length} new` }) : null),
+        log.append(el("div", { class: "inc-day" }, dayHead(d.t), none ? el("span", { text: "no new incident" }) : d.first.length ? el("span", { class: "n", text: `${d.first.length} new` }) : null),
           el("div", { class: "inc-group" }, ...rows.map((e) => incidentLine(e.c, new Date(e.t).toISOString(), e.lead)),
             ...seen.map((e) => updateLine(e.c, e.item, e.start)), again.length > UPD_MAX ? moreUpdates(again.length) : null));
       }
