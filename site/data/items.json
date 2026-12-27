@@ -1,5 +1,25 @@
 [
  {
+  "id": "79e80fd9ce128f9b",
+  "title": "Hacker bedrohen Luxusyachten – doch viele sparen beim Schutz",
+  "link": "https://www.20min.ch/story/cyberangriffe-hacker-bedrohen-luxusyachten-doch-viele-sparen-beim-schutz-103692132",
+  "source": "20min-de",
+  "source_name": "20 Minuten",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-27T07:09:22Z",
+  "category": "other",
+  "swiss": false,
+  "ai_category": "other",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "no",
+  "ai_place": "",
+  "first_seen": "2026-12-27T07:17:53Z",
+  "places": [],
+  "cluster": "79e80fd9ce128f9b"
+ },
+ {
   "id": "a37457235cd2efea",
   "title": "Cyberangriffe und Datenlecks – Hacker erbeuten Firmengelder bei Kryptobörse Coinbase",
   "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-hacker-erbeuten-firmengelder-bei-kryptoboerse-coinbase",
