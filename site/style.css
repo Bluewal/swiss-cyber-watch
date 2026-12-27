@@ -947,6 +947,9 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .inc-stills > p, .inc-still { margin-left: 18px; }
 .inc-still { grid-template-columns: minmax(0, 1fr); }
 .inc-still .dot { display: none; }
-.inc-still strong { color: var(--fg); }
+/* Two levels: what is new is bright, name and headline; what is only in the news again steps back into grey. */
+.inc-row .t a { color: color-mix(in srgb, var(--fg) 45%, var(--org-fg)); }
+.inc-row .t a:hover { color: var(--blue); }
+.inc-still strong { color: color-mix(in srgb, var(--fg) 35%, var(--fg-dim)); }
 /* While the reader slides, what pulses elsewhere holds its breath: all the machine's time is for the light. */
 .sliding :is(.idband, .brand, .kpis, .ping-inline), .sliding :is(.idband, .brand) *, .sliding .ping-inline::after { animation-play-state: paused; }

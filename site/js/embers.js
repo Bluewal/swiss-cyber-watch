@@ -2,7 +2,7 @@
    cools, orange, red, dim, as the days go by; the line under the map is that scale, and slides through the period. */
 "use strict";
 
-const DAY_MS = 86400e3, WAVE_MS = 1100, WAVES_MAX = 3, WAVE_GAP_MS = 150;  // a flood stays calm: three waves at once, never together
+const DAY_MS = 86400e3, WAVE_MS = 1100;
 // How strongly an incident shines, by its age in days; its colours, at the same ages: style.css, --ember-0 to --ember-6.
 const COOLING = [[0, 1], [1, .95], [2, .88], [3, .8], [5, .68], [7, .58], [14, .45]];
 const LIGHT = { hits: [], waves: [], at: null, auto: false, opened: false, seen: false, born: null, drawn: 0, days: 0, hot: null, canvas: el("canvas", { class: "embers", "aria-hidden": "true" }),
@@ -103,12 +103,14 @@ function drawLight() {
     for (const n of p.near) if (n.dist < reach) add(n.px, (1 - n.dist / reach) ** 1.4 * power, rgb);
   }
   LIGHT.waves = LIGHT.waves.filter((v) => now - v.t < WAVE_MS);
+  // Every place sends its own wave. Where two cross, the brighter one passes in front: that gives them their relief.
   for (const v of LIGHT.waves) {
-    if (now < v.t) continue;
-    const k = (now - v.t) / WAVE_MS, front = 12 + 118 * (1 - (1 - k) ** 2), { rgb } = emberAt(k * 2.4), power = .8 * Math.min(1, k * 8) * (1 - k);
-    for (const d of LIGHT.dots.list) {
-      const off = Math.abs(Math.hypot(d.x - v.x, d.y - v.y) - front);
-      if (off < 15) add(d.px, (1 - off / 15) * power, rgb);
+    const k = Math.max(0, now - v.t) / WAVE_MS, front = 12 + 118 * (1 - (1 - k) ** 2), power = .95 * (1 - k), { rgb } = emberAt(k * 2.4), { list } = LIGHT.dots;
+    for (let n = 0; n < list.length; n++) {
+      const off = Math.abs(v.dist[n] - front);
+      if (off >= 15) continue;
+      const i = list[n].px * 4, a = (1 - off / 15) * power * 255;
+      if (a > out[i + 3]) { out[i] = rgb[0]; out[i + 1] = rgb[1]; out[i + 2] = rgb[2]; out[i + 3] = a; }
     }
   }
   L.light.putImageData(L.img, 0, 0);
@@ -143,12 +145,8 @@ function askLight() { if (!LIGHT.asked) { LIGHT.asked = true; requestAnimationFr
 /* A place answers with a wave through the dots: an incident reaching its day, a live update, a link opened. */
 function strike(names) {
   if (REDUCED) return;
-  const { waves } = LIGHT;
-  for (const p of LIGHT.hits) {
-    // Many at once: the others light up without a wave, and so does a close neighbour.
-    if (!names.has(p.name) || waves.length >= WAVES_MAX || waves.some((v) => Math.hypot(v.x - p.x, v.y - p.y) < 60)) continue;
-    waves.push({ x: p.x, y: p.y, t: Math.max(performance.now(), waves.length ? waves[waves.length - 1].t + WAVE_GAP_MS : 0) });
-  }
+  const t = performance.now(), just = new Set(LIGHT.waves.filter((v) => t - v.t < 300).map((v) => v.dist));  // sliding back and forth
+  for (const p of LIGHT.hits) if (names.has(p.name) && !just.has(p.dist)) LIGHT.waves.push({ dist: p.dist, t });
   askLight();
 }
 
@@ -295,7 +293,8 @@ function setLight(box, hits) {
   LIGHT.hits = hits;
   for (const p of hits) {
     p.last = 0;
-    p.near = LIGHT.dots.list.map((d) => ({ px: d.px, dist: Math.hypot(d.x - p.x, d.y - p.y) })).filter((n) => n.dist < p.reach * 1.35);
+    p.dist = Float32Array.from(LIGHT.dots.list, (d) => Math.hypot(d.x - p.x, d.y - p.y));
+    p.near = LIGHT.dots.list.map((d, n) => ({ px: d.px, dist: p.dist[n] })).filter((n) => n.dist < p.reach * 1.35);
   }
   const line = timeLine(box), start = line && openingFrom(line.from);
   // The embers light up on opening and at each change of period; a live update leaves them as they are.
