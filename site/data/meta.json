@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T04:48:11Z",
+ "generated": "2026-12-27T05:17:52Z",
  "sources": [
   {
    "id": "admin-ch",
@@ -12,7 +12,7 @@
    "entries": 499,
    "kept": 13,
    "error": null,
-   "checked": "2026-12-27T04:48:11Z"
+   "checked": "2026-12-27T05:17:52Z"
   },
   {
    "id": "ofcs",
@@ -39,7 +39,7 @@
    "kept": 2,
    "error": null,
    "newest": "2026-12-26T22:04:43Z",
-   "checked": "2026-12-27T04:48:11Z"
+   "checked": "2026-12-27T05:17:52Z"
   },
   {
    "id": "blick-fr",
@@ -52,8 +52,8 @@
    "entries": 47,
    "kept": 0,
    "error": null,
-   "newest": "2026-12-27T02:09:35Z",
-   "checked": "2026-12-27T04:48:11Z"
+   "newest": "2026-12-27T05:07:39Z",
+   "checked": "2026-12-27T05:17:52Z"
   },
   {
    "id": "ictjournal",
@@ -80,7 +80,7 @@
    "kept": 0,
    "error": null,
    "newest": "2026-12-26T19:11:33Z",
-   "checked": "2026-12-27T04:48:11Z"
+   "checked": "2026-12-27T05:17:52Z"
   },
   {
    "id": "letemps-cyber",
@@ -93,7 +93,7 @@
    "entries": 21,
    "kept": 5,
    "error": null,
-   "checked": "2026-12-27T04:48:11Z"
+   "checked": "2026-12-27T05:17:52Z"
   },
   {
    "id": "lfm",
@@ -106,8 +106,8 @@
    "entries": 100,
    "kept": 4,
    "error": null,
-   "newest": "2026-12-27T02:45:28Z",
-   "checked": "2026-12-27T04:48:11Z"
+   "newest": "2026-12-27T05:13:57Z",
+   "checked": "2026-12-27T05:17:52Z"
   },
   {
    "id": "rts-tech",
@@ -120,7 +120,7 @@
    "entries": 75,
    "kept": 9,
    "error": null,
-   "checked": "2026-12-27T04:48:11Z"
+   "checked": "2026-12-27T05:17:52Z"
   },
   {
    "id": "watson-fr",
@@ -134,7 +134,7 @@
    "kept": 2,
    "error": null,
    "newest": "2026-12-26T21:18:07Z",
-   "checked": "2026-12-27T04:48:11Z"
+   "checked": "2026-12-27T05:17:52Z"
   },
   {
    "id": "20min-de",
@@ -148,7 +148,7 @@
    "kept": 15,
    "error": null,
    "newest": "2026-12-27T03:54:36Z",
-   "checked": "2026-12-27T04:48:11Z"
+   "checked": "2026-12-27T05:17:52Z"
   },
   {
    "id": "watson-de",
@@ -161,8 +161,8 @@
    "entries": 85,
    "kept": 1,
    "error": null,
-   "newest": "2026-12-27T04:33:50Z",
-   "checked": "2026-12-27T04:48:11Z"
+   "newest": "2026-12-27T05:05:55Z",
+   "checked": "2026-12-27T05:17:52Z"
   },
   {
    "id": "nau",
@@ -175,8 +175,8 @@
    "entries": 1000,
    "kept": 25,
    "error": null,
-   "newest": "2026-12-27T04:34:20Z",
-   "checked": "2026-12-27T04:48:11Z"
+   "newest": "2026-12-27T05:10:38Z",
+   "checked": "2026-12-27T05:17:52Z"
   },
   {
    "id": "blick-de",
@@ -190,7 +190,7 @@
    "kept": 1,
    "error": null,
    "newest": "2026-12-27T03:37:57Z",
-   "checked": "2026-12-27T04:48:11Z"
+   "checked": "2026-12-27T05:17:52Z"
   },
   {
    "id": "inside-it",
@@ -203,7 +203,7 @@
    "entries": 20,
    "kept": 3,
    "error": null,
-   "checked": "2026-12-27T04:48:11Z"
+   "checked": "2026-12-27T05:17:52Z"
   },
   {
    "id": "netzwoche",
@@ -229,7 +229,7 @@
    "entries": 99,
    "kept": 6,
    "error": null,
-   "checked": "2026-12-27T04:48:11Z"
+   "checked": "2026-12-27T05:17:52Z"
   },
   {
    "id": "srf",
@@ -243,7 +243,7 @@
    "kept": 1,
    "error": null,
    "newest": "2026-12-27T04:42:12Z",
-   "checked": "2026-12-27T04:48:11Z"
+   "checked": "2026-12-27T05:17:52Z"
   },
   {
    "id": "itmagazine",
@@ -283,7 +283,7 @@
    "kept": 0,
    "error": null,
    "newest": "2026-12-26T21:11:26Z",
-   "checked": "2026-12-27T04:48:11Z"
+   "checked": "2026-12-27T05:17:52Z"
   },
   {
    "id": "swissinfo",
@@ -297,7 +297,7 @@
    "kept": 1,
    "error": null,
    "newest": "2026-12-26T13:09:38Z",
-   "checked": "2026-12-27T04:48:11Z"
+   "checked": "2026-12-27T05:17:52Z"
   },
   {
    "id": "thelocal",
@@ -353,11 +353,11 @@
   "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
   "ok": true,
   "error": null,
-  "labelled": 2,
+  "labelled": 0,
   "fallback": false,
   "triage": {
    "waiting": 0,
-   "read": 15,
+   "read": 8,
    "picked": 0,
    "kept": 0,
    "error": null
@@ -372,7 +372,7 @@
   "gateway": {
    "ok": true,
    "error": null,
-   "checked": "2026-12-27T04:48:11Z"
+   "checked": "2026-12-27T05:17:52Z"
   }
  }
 }
