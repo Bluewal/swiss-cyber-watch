@@ -62,13 +62,10 @@ const linkedTo = (c) => ({ "data-ids": c.items.map((i) => i.id.slice(0, 8)).join
 // started: when it was first reported. lead: its headline. dated: no day above the line, so its age is written.
 function incidentLine(c, started, lead = c.latest, dated = false) {
   const ordered = [lead, ...c.items.filter((i) => i !== lead)];
-  const place = c.items.flatMap((i) => i.places || [])[0];
   const s = c.sources.size, recent = Date.now() - Date.parse(started) < 86400e3;
-  // A place no article names, only where the organisation hit is based (collector: ai_seat), says so.
-  const seat = place && !c.items.some((i) => (i.places || []).includes(place) && !i.place_seat);
-  // The municipality itself, as in the register; the map counts it at its nearest point.
-  const town = (c.items.find((i) => i.town) || {}).town || place;
-  const where = town && (seat ? `${town} (head office)` : town);
+  // Where the organisation is based (the map says it once for all): the municipality itself, as in the register; the map
+  // counts it at its nearest point.
+  const where = townOf(c);
   const st = storyStatus(c), fresh = st && st.kind === "new";
   // Each piece kept whole: a narrow screen breaks the line between pieces, never inside one ("5 h" / "ago").
   // A known story's new articles are counted here, beside its sources, not before its title.

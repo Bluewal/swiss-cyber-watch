@@ -27,6 +27,9 @@ function addExtraPlaces() {
 // (register.settle_stories); the page never matches titles itself.
 const storyPlaces = (c) => new Set(c.items.flatMap((i) => i.places || []));
 
+// The municipality of an incident, as in the register ("Köniz"), which the map may count at a larger town near it.
+const townOf = (c) => (c.items.find((i) => i.town) || {}).town || c.items.flatMap((i) => i.places || [])[0];
+
 // The map: incident stories only, by place, with the organisations hit there (newest first).
 function incidentPlaces(period) {
   const inc = incidentSet(), counts = new Map(), F = figures(), since = dataTime() - state.days * 86400e3;
@@ -46,7 +49,8 @@ function incidentPlaces(period) {
       row.ids.push(c.items[0].cluster);
       if (begun > row.started) row.started = begun;
       if (!row.started) row.started = Date.parse(c.newest.published);
-      row.orgs.push({ org, at: c.newest.published });
+      const town = townOf(c);
+      row.orgs.push({ org, at: c.newest.published, near: town && town !== name ? `${org} (${town})` : org });
       if (!row.last || c.newest.published > row.last.newest.published) { row.last = c; row.lastBegun = begun; }
       counts.set(name, row);
     }
@@ -55,7 +59,9 @@ function incidentPlaces(period) {
     row.newest = Date.parse(row.last.newest.published);
     row.fresh = Date.now() - row.started < 86400e3;            // a new incident: pings, "new · 24 h"
     row.again = !row.fresh && Date.now() - row.newest < 86400e3;  // an older one covered again today
-    row.orgs = [...new Set(row.orgs.sort((a, b) => b.at.localeCompare(a.at)).map((o) => o.org).filter(Boolean))];
+    row.orgs = row.orgs.filter((o) => o.org).sort((a, b) => b.at.localeCompare(a.at));
+    row.who = [...new Set(row.orgs.map((o) => o.near))];  // on the point's card, with the municipality when it is not the point's
+    row.orgs = [...new Set(row.orgs.map((o) => o.org))];
   }
   return counts;
 }
@@ -305,7 +311,7 @@ function mapCard(box) {
           : row.again ? el("span", { class: "mc-again", text: "covered again · 24 h" }) : null),
       el("div", { class: "mc-counts" },
         el("span", { class: "crit", text: `${row.incidents} incident${row.incidents === 1 ? "" : "s"}` })),
-      row.orgs.length ? el("div", { class: "mc-orgs", text: row.orgs.slice(0, 4).join(" · ") + (row.orgs.length > 4 ? ` · +${row.orgs.length - 4}` : "") }) : null,
+      row.who.length ? el("div", { class: "mc-orgs", text: row.who.slice(0, 4).join(" · ") + (row.who.length > 4 ? ` · +${row.who.length - 4}` : "") }) : null,
       el("div", { class: "mc-title", text: lead.title }),
       el("div", { class: "mc-meta", text: `${outlet(lead)} · ${ago(row.last.newest.published)}`
         + (row.lastBegun && dayKey(row.lastBegun) !== dayKey(row.newest) ? ` · first reported ${new Date(row.lastBegun).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}` : "") }),
