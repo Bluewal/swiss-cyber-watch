@@ -111,7 +111,7 @@ function dayStrip(days, begun, updates) {
       const dots = el("span", { class: "wk-dots" });
       for (let i = 0; i < Math.min(n, 14); i++) dots.append(el("span", { class: "wk-dot" }));
       if (!n) for (let i = 0; i < Math.min(upd, 6); i++) dots.append(el("span", { class: "wk-ring" }));
-      b.append(now ? el("span", { class: "wk-l" }, el("span", { class: "wk-long", text: "today" }), el("span", { class: "wk-short", text: "now" })) : el("span", { class: "wk-l", text: weekdayDate(d) }), dots,
+      b.append(now ? el("span", { class: "wk-l" }, el("span", { class: "wk-long", text: "today" }), el("span", { class: "wk-short", text: "now" })) : el("span", { class: "wk-l" }, weekdayDate(d).split(" ")[0], el("span", { class: "wk-date", text: ` ${weekdayDate(d).split(" ").slice(1).join(" ")}` })), dots,
         // "2 updates" where there is room, "+2" on a phone (style.css); a day with new ones shows those only.
         el("span", { class: "wk-n" + (upd && !n ? " upd" : "") }, ...(n || !upd ? [n ? String(n) : "–"]
           : [el("span", { class: "wk-long", text: `${upd} update${upd > 1 ? "s" : ""}` }), el("span", { class: "wk-short", text: `+${upd}` })])));

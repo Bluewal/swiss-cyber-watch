@@ -1005,14 +1005,6 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 /* A phone: the headline under the name, not under the ring. */
 @media (max-width: 860px) { .inc-upd .u-t { flex-basis: 100%; padding-left: 18px; } }
 .upd-more { align-self: flex-start; margin: 8px 0 4px 18px; }
-/* A phone: the seven days still side by side, the weekday over its date. */
-@media (max-width: 600px) {
-  .wk { gap: 4px; }
-  .wk-day { padding: 8px 5px; min-height: 80px; }
-  .wk-l { white-space: normal; line-height: 1.25; }
-  .wk-dots { gap: 3px; }
-  .wk-n { font-size: 13px; }
-}
 /* A day picked above the log: its lines come in one after the other; the day itself lights up softly. */
 .inc-day.row-in, .inc-upd.row-in { animation: row-in .32s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 28ms); }
 .wk-day.active { animation: wk-pick .3s ease-out; }
@@ -1028,3 +1020,19 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .wk:has(> :nth-child(8)) .wk-n .wk-short { display: inline; }
 /* A very long name breaks rather than widening the page. */
 .inc-row .org, .inc-upd .u-org { overflow-wrap: anywhere; min-width: 0; }
+/* A phone: a lamp a day, with its number inside: lit for new incidents, only a ring for updates. The points of the wide
+   boxes piled up three rows high there (27.12.2026); the dates are in the log, right under. */
+@container (max-width: 520px) {
+  .wk:not(.many) { gap: 2px; margin-bottom: 10px; }
+  .wk:not(.many) .wk-day { min-height: 0; padding: 8px 0; gap: 8px; align-items: center; border-color: transparent; background: none; }
+  .wk:not(.many) .wk-day.active { border-color: var(--blue); background: var(--glow); }
+  .wk:not(.many) :is(.wk-dots, .wk-date) { display: none; }
+  .wk:not(.many) .wk-l .wk-long { display: inline; }
+  .wk:not(.many) .wk-l .wk-short { display: none; }
+  .wk:not(.many) .wk-n { box-sizing: border-box; width: 34px; height: 34px; margin: 0; display: grid; place-items: center; border-radius: 50%; font-size: 15px;
+    /* mostly red: the ember of a fresh one is nearly white, as its number is */
+    background: color-mix(in srgb, color-mix(in srgb, var(--ember) 35%, var(--crit)) 70%, var(--bg-elevated)); }
+  .wk:not(.many) .wk-n.upd { background: none; border: 1.5px solid var(--again); font-size: 13px; }
+  .wk:not(.many) .wk-day.none .wk-n { background: none; }
+  .wk:not(.many) .wk-day.today:not(.none) .wk-n { box-shadow: 0 0 10px 1px color-mix(in srgb, var(--ember-2) 60%, transparent); }
+}
