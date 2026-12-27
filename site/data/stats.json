@@ -545,7 +545,7 @@
    }
   ],
   "daily90": {
-   "2026-09-28": 3,
+   "2026-09-28": 2,
    "2026-10-05": 3,
    "2026-10-08": 1,
    "2026-10-09": 1,
@@ -591,11 +591,11 @@
     "count": 7
    },
    {
-    "name": "safepay",
-    "count": 5
+    "name": "2027 Dataleaks",
+    "count": 4
    },
    {
-    "name": "2027 Dataleaks",
+    "name": "safepay",
     "count": 4
    },
    {
@@ -634,7 +634,7 @@
    },
    {
     "name": "Healthcare",
-    "count": 6
+    "count": 5
    },
    {
     "name": "Energy & Utilities",
@@ -687,7 +687,7 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-27T07:47:52Z",
+  "generated": "2026-12-27T08:17:53Z",
   "7": {
    "stories": 42,
    "incidents": 14,
