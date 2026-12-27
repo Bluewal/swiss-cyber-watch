@@ -1058,3 +1058,5 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .inc-row .srcn .u { color: var(--fg-dim); font: 400 12px/1.2 var(--mono); }
 @media (max-width: 600px) { .inc-row .srcn .u { font-size: 11px; letter-spacing: -.02em; } }
 .inc-log .inc-day.before { padding-top: 16px; }
+/* A phone: an update is two lines, its name and one line of its headline; days of updates alone pushed the new incidents down (27.12.2026). */
+@media (max-width: 600px) { .inc-upd .u-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
