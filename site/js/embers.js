@@ -20,32 +20,34 @@ function emberAt(age) {
   return { rgb: LIGHT.rgb[i - 1].map((v, j) => Math.round(v + (LIGHT.rgb[i][j] - v) * k)), heat: a[1] + (b[1] - a[1]) * k };
 }
 
-/* The country in dots, in map units: x, y, and the pixel each has in the small picture of the light. */
-function mapGrid({ sx, sy, r }) {
-  const { dots, cols, rows, step } = mapDots();
-  LIGHT.dots = { cols, rows, r, list: dots.map(([x, y, col, row]) => ({ x: sx(x), y: sy(y), px: col + row * cols })) };
-  const first = dots[0], at = LIGHT.dots.list[0], w = sx(first[0] + step) - at.x, h = sy(first[1] - step) - at.y;
-  LIGHT.dots.box = [at.x - (first[2] + .5) * w, at.y - (first[3] + .5) * h, cols * w, rows * h];
-}
+/* The country in dots, in map units. */
+function mapGrid({ sx, sy, r }) { LIGHT.dots = { r, list: mapDots().dots.map(([x, y]) => ({ x: sx(x), y: sy(y) })) }; }
 
-/* What stays the same whatever is lit, drawn once for a size: the plain dots, lit from above; the shape of the dots. */
-function mapLayers(w, h) {
-  const s = Math.min(w / MAP_W, h / MAP_H), ox = (w - MAP_W * s) / 2, oy = (h - MAP_H * s) / 2, { list, r, cols, rows, box } = LIGHT.dots;
-  const layer = (width, height, opts) => { const c = document.createElement("canvas"); c.width = width; c.height = height; return c.getContext("2d", opts); };
-  const round = (ctx, size, fill) => {
-    ctx.fillStyle = fill;
-    ctx.beginPath();
-    for (const d of list) { ctx.moveTo(ox + d.x * s + size, oy + d.y * s); ctx.arc(ox + d.x * s, oy + d.y * s, size, 0, 2 * Math.PI); }
-    ctx.fill();
-  };
-  const plain = layer(w, h), shape = layer(w, h), light = layer(cols, rows, { willReadFrequently: true });
-  const sky = plain.createLinearGradient(0, oy, 0, h - oy);
-  sky.addColorStop(0, cssColour("--map-top")); sky.addColorStop(1, cssColour("--map-low"));
-  round(plain, r * s, sky);
-  round(shape, r * s * 1.1, "black");
-  return { s, ox, oy, w, h, plain: plain.canvas, shape: shape.canvas, light, img: light.createImageData(cols, rows), lit: new Float32Array(cols * rows),
-    box: [ox + box[0] * s, oy + box[1] * s, box[2] * s, box[3] * s], edge: cssColour("--bg-elevated"), mark: cssColour("--fg-strong"), watch: rgbOf("--map-watch"), top: rgbOf("--map-top"), low: rgbOf("--map-low"),
-    up: new Float32Array(list.length), dx: new Float32Array(list.length), dy: new Float32Array(list.length) };
+/* What a picture of the map needs, made once for a size: its pixels; for each dot, its plain colour, the light on it
+   (red, green, blue, strength), how far a wave lifts it and pushes it. */
+function mapLayers(ctx, w, h) {
+  const s = Math.min(w / MAP_W, h / MAP_H), { list } = LIGHT.dots, top = rgbOf("--map-top"), low = rgbOf("--map-low"), img = ctx.createImageData(w, h);
+  const row = (n) => new Float32Array(list.length * n);
+  const plain = Float32Array.from({ length: list.length * 3 }, (_, i) => top[i % 3] + (low[i % 3] - top[i % 3]) * list[Math.floor(i / 3)].y / MAP_H);
+  return { ctx, s, ox: (w - MAP_W * s) / 2, oy: (h - MAP_H * s) / 2, w, h, img, px: new Uint32Array(img.data.buffer), plain, light: row(4), lit: row(1),
+    up: row(1), dx: row(1), dy: row(1), edge: rgbOf("--bg-elevated"), mark: rgbOf("--fg-strong"), watch: rgbOf("--map-watch") };
+}
+/* A round dot written straight into the pixels, soft at its edge: a thousand of them cost less than one canvas laid over
+   another. x, y, r in pixels of the picture; alpha from 0 to 1. */
+function stamp({ px, w, h }, x, y, r, red, green, blue, alpha) {
+  const ink = blue << 16 | green << 8 | red, out = r + .5, far = out * out, near = r > .5 ? (r - .5) ** 2 : 0;
+  const x0 = Math.max(0, Math.floor(x - out)), x1 = Math.min(w - 1, Math.ceil(x + out)), y1 = Math.min(h - 1, Math.ceil(y + out));
+  for (let j = Math.max(0, Math.floor(y - out)); j <= y1; j++) {
+    const dy = j + .5 - y, dy2 = dy * dy;
+    for (let i = x0, at = j * w + x0; i <= x1; i++, at++) {
+      const dx = i + .5 - x, d2 = dx * dx + dy2;
+      if (d2 >= far) continue;
+      const a = (d2 <= near ? 1 : out - Math.sqrt(d2)) * alpha, under = px[at], b = (under >>> 24) / 255;
+      if (a > .996 || !b) { px[at] = (a * 255 + .5) << 24 | ink; continue; }
+      const all = a + b * (1 - a), k = a / all, mix = (n, v) => (under >>> n & 255) * (1 - k) + v * k;
+      px[at] = (all * 255 + .5) << 24 | mix(16, blue) << 16 | mix(8, green) << 8 | mix(0, red);
+    }
+  }
 }
 
 /* An incident as it shines at this instant. When the map opens they light up one after the other, the oldest first,
@@ -101,50 +103,30 @@ function breathe() {
 document.addEventListener("visibilitychange", () => { if (!document.hidden) askLight(); });
 if ("IntersectionObserver" in window) new IntersectionObserver((es) => { LIGHT.seen = es[es.length - 1].isIntersecting; if (LIGHT.seen) askLight(); }).observe(LIGHT.canvas);
 
-/* The dots a wave lifts, and only those, are taken out of the picture and drawn again one by one: larger as they come
-   closer, smaller as they sink, pushed the way the wave goes. SWELL: the shape of a wave, a crest then a dip, by distance. */
-const RIDE = 4.2, SWELL_MIN = .04;
+/* The dots ride the waves: larger as they come closer, smaller as they sink, pushed the way the wave goes. SWELL: the shape
+   of a wave, a crest then a dip, by distance. */
+const RIDE = 4.2;
 const SWELL = Float32Array.from({ length: 129 }, (_, i) => { const u = i / 20 - 4; return Math.exp(-u * u * 1.4) - .35 * Math.exp(-((u + 1.9) ** 2)); });
 const within = (v, most) => Math.max(-most, Math.min(most, v));
-function ride(ctx, L, out) {
-  const { list, r } = LIGHT.dots, { s, ox, oy, up, top, low } = L, hole = Math.ceil(r * s * 2.3), moved = [];
-  for (let n = 0; n < list.length; n++) {
-    if (Math.abs(up[n]) < SWELL_MIN) continue;
-    moved.push(n);
-    ctx.clearRect(Math.round(ox + list[n].x * s - hole / 2), Math.round(oy + list[n].y * s - hole / 2), hole, hole);
-  }
-  let ink = "";
-  for (const n of moved) {
-    const d = list[n], i = d.px * 4, a = out[i + 3] / 255, k = Math.min(1, d.y / MAP_H);
-    const mix = (j) => { const plain = top[j] + (low[j] - top[j]) * k; return Math.round((plain + (out[i + j] - plain) * a) / 4) * 4; };
-    const own = paint([mix(0), mix(1), mix(2)]);
-    if (own !== ink) ctx.fillStyle = ink = own;
-    ctx.beginPath();
-    ctx.arc(ox + (d.x + within(L.dx[n], 6)) * s, oy + (d.y + within(L.dy[n], 6)) * s, r * s * (1 + .42 * Math.max(-.45, Math.min(1.1, up[n]))), 0, 2 * Math.PI);
-    ctx.fill();
-  }
-}
-
-/* The light is a tiny picture, one pixel per dot, enlarged then cut to the shape of the dots: the same cost, a few
-   copies, whether one place is lit or thirty. */
 function drawLight() {
   LIGHT.asked = false;
   const cv = LIGHT.canvas, dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
   if (!cv.isConnected || !w || !h) return;
-  if (!LIGHT.layers || LIGHT.layers.w !== w || LIGHT.layers.h !== h) { LIGHT.layers = mapLayers(w, h); cv.width = w; cv.height = h; }
-  const L = LIGHT.layers, out = L.img.data, lit = L.lit, now = performance.now(), hot = LIGHT.hot, dt = Math.min(34, now - LIGHT.drawn);
+  if (!LIGHT.layers || LIGHT.layers.w !== w || LIGHT.layers.h !== h) { cv.width = w; cv.height = h; LIGHT.layers = mapLayers(cv.getContext("2d"), w, h); }
+  const L = LIGHT.layers, { light, lit } = L, { list, r: size } = LIGHT.dots, now = performance.now(), hot = LIGHT.hot, dt = Math.min(34, now - LIGHT.drawn);
   let moving = false;
   LIGHT.drawn = now;
-  out.fill(0); lit.fill(0); L.up.fill(0); L.dx.fill(0); L.dy.fill(0);
+  for (const a of [L.px, light, lit, L.up, L.dx, L.dy]) a.fill(0);
   const gone = LIGHT.sweep === null ? 1 : (now - LIGHT.sweep) / WATCH_MS;
   if (gone >= 1) LIGHT.sweep = null;
   LIGHT.front = gone >= 1 ? null : -30 + gone * (MAP_W + MAP_H * WATCH_LEAN + WATCH_TAIL + 30);
   // Where two lights meet, their colours mix, each for its share: no edge between them.
-  const add = (px, v, rgb) => {
-    const i = px * 4, share = v / (lit[px] += v);
-    for (let j = 0; j < 3; j++) out[i + j] += (rgb[j] - out[i + j]) * share;
-    out[i + 3] += (255 - out[i + 3]) * v;
+  const add = (n, v, rgb) => {
+    const i = n * 4, share = v / (lit[n] += v);
+    for (let j = 0; j < 3; j++) light[i + j] += (rgb[j] - light[i + j]) * share;
+    light[i + 3] += (1 - light[i + 3]) * v;
   };
+  const over = (n, v, rgb) => { const i = n * 4; if (v > light[i + 3]) { light[i] = rgb[0]; light[i + 1] = rgb[1]; light[i + 2] = rgb[2]; light[i + 3] = v; } };
   // A place answers when it lights up on opening, then each time the watch passes over it.
   const answer = (p, sign, soft) => { if (p.answered !== sign) { p.answered = sign; LIGHT.waves.push({ x: p.x, y: p.y, dist: p.dist, t: now, soft }); } };
   if (!still()) for (const p of LIGHT.hits) {
@@ -158,54 +140,44 @@ function drawLight() {
     const { rgb, heat } = p.glow;
     if (!heat) continue;
     const reach = p.reach * (.75 + .6 * heat), power = Math.min(1, heat) * (far(p) ? .25 : 1);
-    for (const n of p.near) if (n.dist < reach) add(n.px, (1 - n.dist / reach) ** 1.4 * power, rgb);
+    for (const n of p.near) if (n.dist < reach) add(n.n, (1 - n.dist / reach) ** 1.4 * power, rgb);
   }
   LIGHT.waves = LIGHT.waves.filter((v) => now - v.t < WAVE_MS);
   // Every place sends its own wave. Where two cross, the brighter one passes in front: that gives them their relief.
   for (const v of LIGHT.waves) {
-    const k = Math.max(0, now - v.t) / WAVE_MS, front = 12 + 118 * (1 - (1 - k) ** 2), power = (v.soft || .95) * (1 - k), { rgb } = emberAt(k * 2.4), { list } = LIGHT.dots;
+    const k = Math.max(0, now - v.t) / WAVE_MS, front = 12 + 118 * (1 - (1 - k) ** 2), power = (v.soft || .95) * (1 - k), { rgb } = emberAt(k * 2.4);
     for (let n = 0; n < list.length; n++) {
       const u = (v.dist[n] - front) / 15;
       if (u > 2.4 || u < -4) continue;
       // The dots ride it: up and outwards on the crest, a little down behind it.
       const up = power * SWELL[Math.round((u + 4) * 20)], push = up * RIDE / (v.dist[n] || 1);
       L.up[n] += up; L.dx[n] += (list[n].x - v.x) * push; L.dy[n] += (list[n].y - v.y) * push;
-      const i = list[n].px * 4, a = (1 - Math.abs(u)) * power * 255;
-      if (a > out[i + 3]) { out[i] = rgb[0]; out[i + 1] = rgb[1]; out[i + 2] = rgb[2]; out[i + 3] = a; }
+      over(n, (1 - Math.abs(u)) * power, rgb);
     }
   }
-  if (LIGHT.front !== null) LIGHT.dots.list.forEach((d, n) => {
-    const x = d.x + d.y * WATCH_LEAN, w = watchAt(x), a = w * .62 * 255, i = d.px * 4;
-    if (!w) return;
+  if (LIGHT.front !== null) for (let n = 0; n < list.length; n++) {
+    const x = list[n].x + list[n].y * WATCH_LEAN, w = watchAt(x);
+    if (!w) continue;
     const up = .5 * Math.exp(-(((LIGHT.front - x) / 24) ** 2));
     L.up[n] += up; L.dx[n] += up * RIDE;
-    if (a > out[i + 3]) { out[i] = L.watch[0]; out[i + 1] = L.watch[1]; out[i + 2] = L.watch[2]; out[i + 3] = a; }
-  });
-  L.light.putImageData(L.img, 0, 0);
-  const ctx = cv.getContext("2d");
-  ctx.imageSmoothingEnabled = false;
-  ctx.globalCompositeOperation = "copy";
-  ctx.drawImage(L.light.canvas, ...L.box);
-  ctx.globalCompositeOperation = "destination-in";
-  ctx.drawImage(L.shape, 0, 0);
-  ctx.globalCompositeOperation = "destination-over";
-  ctx.drawImage(L.plain, 0, 0);
-  ctx.globalCompositeOperation = "source-over";
-  if (LIGHT.waves.length || LIGHT.front !== null) ride(ctx, L, out);
+    over(n, w * .62, L.watch);
+  }
+  const put = (x, y, r, [red, green, blue], alpha = 1) => stamp(L, L.ox + x * L.s, L.oy + y * L.s, r * L.s, red, green, blue, alpha), ink = [0, 0, 0];
+  for (let n = 0; n < list.length; n++) {
+    const a = light[n * 4 + 3];
+    for (let j = 0; j < 3; j++) ink[j] = L.plain[n * 3 + j] + (light[n * 4 + j] - L.plain[n * 3 + j]) * a;
+    put(list[n].x + within(L.dx[n], 6), list[n].y + within(L.dy[n], 6), size * (1 + .42 * Math.max(-.45, Math.min(1.1, L.up[n]))), ink);
+  }
   // The places themselves: an edge in the panel's colour, so the point stays round over the dots, and a ring.
-  const disc = (p, r, fill) => { ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(L.ox + p.x * L.s, L.oy + p.y * L.s, r * L.s, 0, 2 * Math.PI); ctx.fill(); };
   for (const p of LIGHT.hits) {
     const { rgb, on } = p.glow;
     if (!on) continue;
-    const named = (hot && hot.includes(p.name)) || state.place === p.name, r = p.size * (named ? 1.35 : 1) * (.55 + .45 * on);
-    ctx.globalAlpha = on * (far(p) ? .35 : 1);
-    disc(p, r + 2, L.edge);
-    ctx.strokeStyle = named ? L.mark : paint(rgb);
-    ctx.lineWidth = (named ? 1.8 : 1.2) * L.s;
-    ctx.stroke();
-    disc(p, r - .4, paint(rgb));
+    const named = (hot && hot.includes(p.name)) || state.place === p.name, r = p.size * (named ? 1.35 : 1) * (.55 + .45 * on), line = named ? .9 : .6, alpha = on * (far(p) ? .35 : 1);
+    put(p.x, p.y, r + 2 + line, named ? L.mark : rgb, alpha);
+    put(p.x, p.y, r + 2 - line, L.edge, alpha);
+    put(p.x, p.y, r - .4, rgb, alpha);
   }
-  ctx.globalAlpha = 1;
+  L.ctx.putImageData(L.img, 0, 0);
   if (moving || LIGHT.sweep !== null || LIGHT.waves.length || now - LIGHT.born < KINDLE_MS + SPREAD_MS) askLight();
   else breathe();
 }
@@ -364,7 +336,7 @@ function setLight(box, hits) {
   for (const p of hits) {
     p.last = 0;
     p.dist = Float32Array.from(LIGHT.dots.list, (d) => Math.hypot(d.x - p.x, d.y - p.y));
-    p.near = LIGHT.dots.list.map((d, n) => ({ px: d.px, dist: p.dist[n] })).filter((n) => n.dist < p.reach * 1.35);
+    p.near = LIGHT.dots.list.map((_, n) => ({ n, dist: p.dist[n] })).filter((n) => n.dist < p.reach * 1.35);
   }
   const line = timeLine(box), start = line && openingFrom(line.from);
   // The embers light up on opening and at each change of period; a live update leaves them as they are.

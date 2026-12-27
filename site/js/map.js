@@ -212,14 +212,8 @@ function mapDots() {
   const k = Math.cos((46.8 * Math.PI) / 180), step = 0.05;
   const poly = CH_OUTLINE.map(([lon, lat]) => [lon * k, lat]);
   const dots = [];
-  let cols = 0, rows = 0;
-  for (let lat = 47.84; lat >= 45.78; lat -= step, rows++) {
-    cols = 0;
-    for (let x = 5.9 * k; x <= 10.55 * k; x += step, cols++) {
-      if (inside(x, lat, poly)) dots.push([x, lat, cols, rows]);
-    }
-  }
-  MAP_DOTS = { dots, k, cols, rows, step };
+  for (let lat = 47.84; lat >= 45.78; lat -= step) for (let x = 5.9 * k; x <= 10.55 * k; x += step) if (inside(x, lat, poly)) dots.push([x, lat]);
+  MAP_DOTS = { dots, k };
   return MAP_DOTS;
 }
 
