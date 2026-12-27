@@ -1059,3 +1059,8 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 @media (max-width: 385px) { .inc-day > span:first-child { font-size: 16px; } .inc-day { gap: 8px; } }
 /* The smallest phones: "Today" alone when something is said at the end of its line. */
 @container (max-width: 285px) { .inc-day:has(> span + span) .d-date { display: none; } }
+/* Its heading separates the days; the room between them does not have to (27.12.2026). */
+.inc-log .inc-day { padding-top: 16px; }
+.inc-log .inc-day:first-child { padding-top: 0; }
+.inc-log .inc-group { margin-bottom: 0; padding-bottom: 0; }
+.inc-log .inc-upd { padding-block: 7px; }
