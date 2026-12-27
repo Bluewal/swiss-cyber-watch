@@ -324,8 +324,6 @@ function renderIncidents(period) {
     if (state.place) box.append(el("p", { class: "empty", text: `no incident here in the last ${state.days} days` }));
     else { box.append(quietBlock()); quietSources(); }
   }
-  // What the number at the end of each line counts.
-  if (total) box.append(el("div", { class: "inc-cols", "aria-hidden": "true" }, el("span", { class: "srcn", text: "sources" })));
   // The first n incidents, and what was still in the news on the days shown whole.
   const log = el("div", { class: "inc-log" });
   const draw = (n) => {

@@ -969,18 +969,13 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .inc-row .cv { display: flex; align-items: center; gap: 10px; margin-top: 3px; }
 .inc-row .who .seg { color: var(--fg-dim); white-space: nowrap; }
 .inc-row .who .added { color: var(--blue); }
-.inc-cols { display: none; }
 @media (min-width: 861px) {
   .inc-row summary { grid-template-columns: 8px minmax(0, 1fr) auto; column-gap: 16px; }
   .inc-row summary > .t { grid-column: 2; }
   .inc-row summary > .cv { grid-area: 1 / 3 / span 2; align-self: start; align-items: baseline; gap: 16px; margin-top: 4px; }
   .inc-row .srcn { min-width: 76px; text-align: right; overflow: hidden; text-overflow: ellipsis; max-width: 110px; }
   .inc-row .srcn b { font: 700 16px/1.2 var(--display); }
-  .inc-row .srcn .u { display: none; }
   .inc-row .srcn.one { color: var(--fg-strong); font: 700 13px/1.6 var(--display); }
-  /* Over the lines: the letter of each day, and what the number counts. */
-  .inc-cols { display: flex; justify-content: flex-end; gap: 16px; margin: 0 0 2px; color: var(--fg-dim); font: 11px/1 var(--mono); }
-  .inc-cols .srcn { min-width: 76px; text-align: right; font: inherit; }
 }
 
 /* An incident known before, written about again that day: one line, its name and that day's headline. */
@@ -1043,10 +1038,7 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
   .inc-row summary > .cv { grid-area: 1 / 3; align-self: start; margin-top: 5px; }
   .inc-row .srcn { max-width: 110px; overflow: hidden; text-overflow: ellipsis; text-align: right; }
   .inc-row .srcn b { font: 700 16px/1.2 var(--display); }
-  .inc-row .srcn .u { display: none; }
   .inc-row .srcn.one { color: var(--fg-strong); font: 700 12.5px/1.6 var(--display); }
-  .inc-cols { display: flex; justify-content: flex-end; margin: 0 0 2px; font: 11px/1 var(--mono); }
-  .inc-cols .srcn { font: inherit; }
 }
 
 /* The day leads: the log is read by day, and its day was the smallest text of it (27.12.2026). */
@@ -1064,3 +1056,6 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .inc-log .inc-day:first-child { padding-top: 0; }
 .inc-log .inc-group { margin-bottom: 0; padding-bottom: 0; }
 .inc-log .inc-upd { padding-block: 7px; }
+/* The number says what it counts, on its own line: a "sources" over the list stood above "no new incident" (27.12.2026). */
+.inc-row .srcn .u { color: var(--fg-dim); font: 400 12px/1.2 var(--mono); }
+@media (max-width: 600px) { .inc-row .srcn .u { font-size: 11px; letter-spacing: -.02em; } }
