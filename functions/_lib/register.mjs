@@ -120,7 +120,7 @@ function row(e) {
 <th role="rowheader" scope="row"><a href="${address(e)}"><span>${esc(e.org)}</span></a></th>
 <td role="cell" class="p">${esc(e.place || (e.canton ? "canton" : "not named"))} <span>${esc(e.canton)}</span>${e.head_office ? "<small>head office</small>" : ""}</td>
 <td role="cell" class="t"><a target="_blank" href="${esc(safeUrl(a.link))}" rel="noopener noreferrer" lang="${esc(a.lang)}">${headline(a)}</a><small>${esc(outlet(a))}</small></td>
-<td role="cell" class="n">${e.articles.length}<span> article${e.articles.length === 1 ? "" : "s"}</span></td>
+<td role="cell" class="n">${outlets(e).length}<span> source${outlets(e).length === 1 ? "" : "s"}</span></td>
 </tr>`;
 }
 
@@ -148,7 +148,7 @@ ${[...months].map(([m, list], i) => `<details class="reg-month"${i === 0 ? " ope
 <summary><h2>${MONTH(`${m}-15T12:00:00Z`)}</h2><span>${plural(list.length, "incident")}</span></summary>
 ${list.length > 1 ? dayStrip(list, m) : ""}
 <div class="reg-box"><table role="table">
-<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">reported</th><th role="columnheader" scope="col">organisation</th><th role="columnheader" scope="col">place</th><th role="columnheader" scope="col">headline</th><th role="columnheader" scope="col">articles</th></tr></thead>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">reported</th><th role="columnheader" scope="col">organisation</th><th role="columnheader" scope="col">place</th><th role="columnheader" scope="col">headline</th><th role="columnheader" scope="col">sources</th></tr></thead>
 <tbody role="rowgroup">
 ${list.map(row).join("\n")}
 </tbody></table></div>
