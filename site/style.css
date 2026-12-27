@@ -38,7 +38,6 @@
   /* The map's dots, lit from above: the northernmost, the southernmost. */
   --map-top: #42588A;
   --map-low: #202E52;
-  --map-watch: #9DB8EC;  /* the light that crosses it now and then */
   /* An attack's light, from the hour it is reported to two weeks later: almost white, orange, red, dim. */
   --ember-0: #FFE9DC;
   --ember-1: #FFB48A;
