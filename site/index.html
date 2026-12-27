@@ -101,26 +101,28 @@
       <a class="more" href="/register" title="Every incident since the collection started, kept for good">open the register</a></div>
       <p class="panel-foot">Press reports only, not verified by this site.</p>
     </section>
-    <section class="panel map-panel" aria-labelledby="h-map">
-      <div class="p-head">
-        <h2 id="h-map">Where in Switzerland</h2>
-        <span class="k-win per">by <span class="long">head office</span><span class="short">HQ</span> · <span class="per on">7d</span></span>
-      </div>
-      <div id="map" class="map" role="group" aria-label="Map of Switzerland: the incidents, at the head office of the organisation hit"></div>
-      <ol id="places" class="places"></ol>
-      <p class="panel-foot">Each light is a reported incident. It cools as the days go by.</p>
-    </section>
+    <div class="board-side">
+      <section class="panel map-panel" aria-labelledby="h-map">
+        <div class="p-head">
+          <h2 id="h-map">Where in Switzerland</h2>
+          <span class="k-win per">by <span class="long">head office</span><span class="short">HQ</span> · <span class="per on">7d</span></span>
+        </div>
+        <div id="map" class="map" role="group" aria-label="Map of Switzerland: the incidents, at the head office of the organisation hit"></div>
+        <ol id="places" class="places"></ol>
+        <p class="panel-foot">Each light is a reported incident. It cools as the days go by.</p>
+      </section>
+      <section class="panel chart-panel" aria-labelledby="h-daily">
+        <div class="p-head">
+          <h2 id="h-daily">Stories per day</h2>
+          <span class="k-win per" id="daily-since"></span>
+        </div>
+        <p class="lede"><span id="daily-unit"></span><span class="lg"><span class="lamp-inline crit"></span>incidents</span> <span class="lg"><span class="lamp-inline on"></span>other cyber stories</span></p>
+        <div id="daily-chart" class="chart tall" role="img" aria-label="Cyber stories per day"></div>
+      </section>
+    </div>
   </div>
 
   <div class="grid even">
-    <section class="panel chart-panel" aria-labelledby="h-daily">
-      <div class="p-head">
-        <h2 id="h-daily">Stories per day</h2>
-        <span class="k-win per" id="daily-since"></span>
-      </div>
-      <p class="lede"><span id="daily-unit"></span><span class="lg"><span class="lamp-inline crit"></span>incidents</span> <span class="lg"><span class="lamp-inline on"></span>other cyber stories</span></p>
-      <div id="daily-chart" class="chart tall" role="img" aria-label="Cyber stories per day"></div>
-    </section>
     <section class="panel chart-panel" aria-labelledby="h-reports">
       <div class="p-head">
         <h2 id="h-reports">Reported to the authorities</h2>
@@ -132,9 +134,6 @@
       <p class="radar-sum" id="reports-types"></p>
       <p class="source-note">Source: <a target="_blank" href="https://www.bacs.admin.ch/en/statistics-reporting-obligation" rel="noopener noreferrer">OFCS</a> · <a target="_blank" href="https://www.bacs.admin.ch/en/reporting-obligation" rel="noopener noreferrer">who must report, and how</a></p>
     </section>
-  </div>
-
-  <div class="grid even">
     <section class="panel" aria-labelledby="h-rw">
       <div class="p-head">
         <h2 id="h-rw">Ransomware in Switzerland</h2>
@@ -149,6 +148,9 @@
       </div></div>
       <p class="source-note">Source: <a target="_blank" id="rw-attr" href="https://ransomware.live/" rel="noopener noreferrer">Ransomware.live</a> · <a target="_blank" href="https://www.ransomware.live/map/CH" rel="noopener noreferrer">its map of Switzerland</a></p>
     </section>
+  </div>
+
+  <div class="grid whole">
     <section class="panel chart-panel" aria-labelledby="h-radar">
       <div class="p-head">
         <h2 id="h-radar">Web attacks on Swiss sites</h2>

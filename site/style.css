@@ -438,20 +438,6 @@ main { padding-bottom: 40px; }
 .place-btn b { font-weight: 600; color: var(--blue); }
 .places li.inc .place-btn b { color: var(--crit); }
 .place-btn .who { display: none; }
-/* Beside the log, the room under the map says who was hit in each place. */
-@media (min-width: 1081px) {
-  .places { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
-  .places .place-btn { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; padding: 7px 8px; margin-inline: -8px; width: calc(100% + 16px);
-    text-align: left; background: none; border-color: transparent; border-radius: var(--radius-in); }
-  /* Three rows at most, so the map stays the larger part of its panel: the six places most hit (the map has them all). */
-  .places li:nth-child(n + 9) { display: none; }
-  .places:not(:has(li:nth-child(4))) { grid-template-columns: minmax(0, 1fr); }  /* a calm week: one line each */
-  .places li { border-top: 1px solid var(--border); }
-  .places li.no-place { border: 0; justify-content: center; }
-  .places .place-btn .who { display: block; grid-column: 1 / -1; color: var(--fg-dim); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .places .place-btn:hover { background: var(--fill); }
-  .places .place-btn.active { border-color: var(--blue); }
-}
 .map .city-g:focus-visible circle.city, .map .city-g.active circle.city { stroke: var(--fg-strong); stroke-width: 2; }
 .place-filter { display: inline-flex; margin-left: 10px; vertical-align: middle; }
 .feed-head h2 { display: inline; }
@@ -927,16 +913,22 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 
 /* The incident log, redrawn (27.12.2026): the period day by day, one line an incident, the map beside it. */
 /* Incidents take three fifths of the width and the map two: a line needs the room for its name, place, headline and
-   sources. Under the map, the places and who was hit there; the log shows as many lines as that panel is tall
+   sources. Under the map, its places in small, then the stories per day; the log shows as many lines as that column is tall
    (js/incidents.js), so the two end together. A day picked, an incident or the whole list opened: each panel keeps its own height. */
 @media (min-width: 1081px) {
   .grid.board { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
   .grid.board:has(:is(.wk-day.active, .inc-row[open])) { align-items: start; }
-  /* Who was hit, readable beside the name of the place. */
-  /* One place a line, who was hit in full: the panel grows with the incidents, as the log beside it does. */
-  .places, .places:not(:has(li:nth-child(4))) { grid-template-columns: minmax(0, 1fr); }
-  .places .place-btn .who { color: var(--fg); white-space: normal; }
+  /* The map keeps its own height; the chart under it takes what a longer log leaves. */
+  .board-side .chart-panel { flex: 1 1 auto; }
 }
+
+.board-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.board-side .chart-panel { display: flex; flex-direction: column; }
+.board-side .chart-panel .lede { margin-top: 0; }
+.board-side .chart.tall { position: relative; flex: 1 1 auto; height: auto; min-height: 210px; max-height: 420px; }
+.board-side .chart.tall svg { position: absolute; inset: 0; }
+.grid.whole { grid-template-columns: minmax(0, 1fr); }
+.grid.whole .chart.tall { height: 260px; }
 
 /* The period day by day. */
 .wk { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin: 0 0 16px; }
@@ -951,13 +943,14 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .wk-dots { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px; min-height: 22px; }
 .wk-dot, .wk-ring { width: 9px; height: 9px; border-radius: 50%; box-sizing: border-box; }
 .wk-dot { background: var(--ember); }
-.wk-ring { border: 1.5px solid var(--ember); }
-.wk-day.today .wk-ring { border-color: var(--ember-1); }
+.wk-ring { border: 1.5px solid var(--again); }
 .wk-n { margin-top: auto; font: 700 15px/1.2 var(--display); }
 .wk-day.none .wk-n { color: var(--fg-dim); font-weight: 400; }
-.wk-n.upd { color: var(--fg); font-weight: 400; }
-.wk-day.today .wk-n.upd { color: var(--ember-1); font-weight: 700; }
+.wk-n.upd { color: var(--again); }
 .wk-short { display: none; }
+/* An update is orange, wherever it is: today in full, and it glows; the days before, a little less bright. */
+.inc-upd, .wk-day { --again: color-mix(in srgb, var(--ember-1) 78%, var(--bg-elevated)); }
+.inc-upd.now, .wk-day.today { --again: var(--ember-1); }
 /* What is of today glows, and nothing else: the light of the map, kept for the present. */
 .wk-day.today :is(.wk-dot, .wk-ring), .inc-upd.now .dot { box-shadow: 0 0 8px 1px color-mix(in srgb, var(--ember-2) 75%, transparent); }
 .wk-note { margin: -8px 0 14px; color: var(--fg-dim); font: 12.5px/1.6 var(--mono); }
@@ -997,10 +990,8 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .inc-upd a { text-decoration: none; }
 .inc-upd .u-t a { color: inherit; }
 .inc-upd a:hover { color: var(--blue); }
-.inc-upd .dot { --c: var(--crit); box-sizing: border-box; width: 8px; height: 8px; background: none; border: 1.5px solid var(--c); animation: none; flex: none; align-self: center; margin-top: 0; }
-.inc-upd .k { color: var(--fg-dim); font: 500 12px/1.6 var(--mono); }
-.inc-upd.now .dot { --c: var(--ember-1); }
-.inc-upd.now .k { color: var(--ember-1); }
+.inc-upd .dot { --c: var(--again); box-sizing: border-box; width: 8px; height: 8px; background: none; border: 1.5px solid var(--c); animation: none; flex: none; align-self: center; margin-top: 0; }
+.inc-upd .k { color: var(--again); font: 500 12px/1.6 var(--mono); }
 .inc-upd .u-org { color: var(--fg-strong); font: 700 14.5px/1.6 var(--mono); padding-block: 3px; }
 .inc-upd .u-t { color: var(--fg-dim); min-width: 0; }
 .inc-upd .u-t a { padding-block: 3px; }
@@ -1011,6 +1002,8 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
   .inc-upd .u-org { flex: 0 0 auto; max-width: 60%; }
   .inc-upd .u-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
+/* A phone: the headline under the name, not under the ring. */
+@media (max-width: 860px) { .inc-upd .u-t { flex-basis: 100%; padding-left: 18px; } }
 .upd-more { align-self: flex-start; margin: 8px 0 4px 18px; }
 /* A phone: the seven days still side by side, the weekday over its date. */
 @media (max-width: 600px) {
@@ -1034,4 +1027,4 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .wk:has(> :nth-child(8)) .wk-n .wk-long { display: none; }
 .wk:has(> :nth-child(8)) .wk-n .wk-short { display: inline; }
 /* A very long name breaks rather than widening the page. */
-.inc-row .org, .inc-upd .u-org, .places .who { overflow-wrap: anywhere; min-width: 0; }
+.inc-row .org, .inc-upd .u-org { overflow-wrap: anywhere; min-width: 0; }

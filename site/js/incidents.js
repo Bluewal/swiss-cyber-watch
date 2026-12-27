@@ -92,7 +92,8 @@ function pickLogDay(day, from = state.incDay) {
   if (box) box.focus({ preventScroll: true });
 }
 
-// The period day by day: a point per incident first reported that day, a ring per incident written about again.
+// The period day by day: a point per incident first reported that day; on a day with
+// none, a ring per incident written about again. Both in one box were hard to read (27.12.2026).
 function dayStrip(days, begun, updates) {
   const today = localDay(Date.now()), many = days.length > BOXES, most = Math.max(1, ...days.map((d) => begun.get(d) || 0));
   const strip = el("div", { class: "wk" + (many ? " many" : ""), role: "group", "aria-label": `New incidents per day, last ${state.days} days` });
@@ -109,9 +110,9 @@ function dayStrip(days, begun, updates) {
     } else {
       const dots = el("span", { class: "wk-dots" });
       for (let i = 0; i < Math.min(n, 14); i++) dots.append(el("span", { class: "wk-dot" }));
-      for (let i = 0; i < Math.min(upd, 3); i++) dots.append(el("span", { class: "wk-ring" }));
+      if (!n) for (let i = 0; i < Math.min(upd, 6); i++) dots.append(el("span", { class: "wk-ring" }));
       b.append(now ? el("span", { class: "wk-l" }, el("span", { class: "wk-long", text: "today" }), el("span", { class: "wk-short", text: "now" })) : el("span", { class: "wk-l", text: weekdayDate(d) }), dots,
-        // "2 updates" where there is room, "+2" on a phone (style.css); beside new ones, their rings say it.
+        // "2 updates" where there is room, "+2" on a phone (style.css); a day with new ones shows those only.
         el("span", { class: "wk-n" + (upd && !n ? " upd" : "") }, ...(n || !upd ? [n ? String(n) : "–"]
           : [el("span", { class: "wk-long", text: `${upd} update${upd > 1 ? "s" : ""}` }), el("span", { class: "wk-short", text: `+${upd}` })])));
     }
@@ -243,6 +244,16 @@ function quietBlock() {
   return block;
 }
 
+// The map and the chart under it stay as they are while the log gets shorter (a day picked) or longer (an incident or
+// the whole list opened): held at their height from the click, until the log shows the period again (renderIncidents).
+const side = () => document.querySelector(".board-side"), held = () => [side(), side().querySelector(".map-panel")];
+function holdSide() {
+  if (NARROW || side().style.minHeight) return;
+  held().map((n) => [n, n.offsetHeight]).forEach(([n, h]) => { n.style.minHeight = `${h}px`; });
+}
+// Both bound in main.js.
+const freeSide = () => held().forEach((n) => { n.style.minHeight = ""; });
+
 // Incidents written about again today: the first UPD_MAX, the rest behind a button.
 const UPD_MAX = 3;
 function moreUpdates(n) {
@@ -254,6 +265,7 @@ function moreUpdates(n) {
 function renderIncidents(period) {
   renderCommand();
   const box = $("incidents");
+  if (!state.incDay && !state.incOpen) freeSide();
   if (FIND) { renderFound(box); return; }
   // Same definition as the "incidents" key figure: Swiss-related stories whose headline reports an
   // incident. All of them, the most recently reported first, so the list and the figure always agree.
@@ -337,7 +349,7 @@ function renderIncidents(period) {
   const most = Math.min(total, INC_MAX);
   if (!state.incOpen && !state.incDay && !NARROW && shown < most) {
     grid.classList.add("inc-measure");
-    const room = grid.querySelector(".map-panel").offsetHeight, panel = box.closest(".inc-panel");
+    const room = grid.querySelector(".board-side").offsetHeight, panel = box.closest(".inc-panel");
     while (shown < most && panel.offsetHeight <= room) draw(++shown);
     if (shown > first && panel.offsetHeight > room) draw(--shown);
     grid.classList.remove("inc-measure");

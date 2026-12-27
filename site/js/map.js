@@ -351,7 +351,7 @@ function bindPlace(g, name, row, cx, cy, card) {
   g.addEventListener("blur", card.hide);
 }
 
-/* The ten places with the most stories, as buttons under the map; beside the log (wide screens), with who was hit there. */
+/* The ten places with the most stories, as buttons under the map. Who was hit is in the log, and on each point's card. */
 function placeList(counts) {
   const list = $("places");
   list.replaceChildren();
