@@ -3,8 +3,7 @@
 
 // The incident log, by day, the latest first. Above it, the period day by day: a point for each incident first reported
 // that day; a day picked there shows that day alone, in the log and on the map. Under a day: the incidents first
-// reported that day, the organisation first, the most covered first; each one on one line, once, with the days the
-// press wrote about it. Under today only: the incidents known before that the press wrote about again today
+// reported that day, the organisation first, the most covered first; each one on one line, once. Under today only: the incidents known before that the press wrote about again today
 // ("update"). A fact, not a judgement: no date or outlet tells whether an article brings news (four rules tried on 25.12.2026, each one wrong
 // somewhere), so the headline says it. An article of the same day joins its incident.
 // A line opens to show every article of the incident. Shown at first: every incident of today, at least INC_MIN and at
@@ -15,7 +14,7 @@
 // the map in the middle of an empty panel (27.12.2026). The page is drawn again after a resize (main.js).
 const NARROW_MQ = window.matchMedia("(max-width: 1080px)");
 let NARROW, INC_MIN, INC_MAX;
-const setNarrow = () => { NARROW = NARROW_MQ.matches; INC_MIN = NARROW ? 5 : 6; INC_MAX = NARROW ? 6 : 9; };
+const setNarrow = () => { NARROW = NARROW_MQ.matches; INC_MIN = NARROW ? 5 : 4; INC_MAX = NARROW ? 6 : 9; };
 setNarrow();
 NARROW_MQ.addEventListener("change", setNarrow);
 
@@ -82,6 +81,17 @@ let PICKED = false;  // a day was just picked or left: the log comes in line by 
 // The colour of a day: the map's own, from the hour of the report to two weeks later (embers.js).
 const dayInk = (day) => paint(emberAt(Math.max(0, (Date.parse(localDay(Date.now())) - Date.parse(day)) / 86400e3)).rgb);
 
+// A day picked: that day alone, in the log and on the map; picked again, or "show the whole week" under the log: every
+// day. The boxes are drawn again, so the keyboard is given back the one it was on.
+function pickLogDay(day, from = state.incDay) {
+  state.incDay = day; state.incOpen = false; state.updOpen = false;
+  PICKED = true;
+  renderPeriod();
+  PICKED = false;
+  const box = document.querySelector(`.wk-day[data-day="${from}"]`);
+  if (box) box.focus({ preventScroll: true });
+}
+
 // The period day by day: a point per incident first reported that day, a ring per incident written about again today.
 function dayStrip(days, begun, updates) {
   const today = localDay(Date.now()), many = days.length > BOXES, most = Math.max(1, ...days.map((d) => begun.get(d) || 0));
@@ -90,7 +100,7 @@ function dayStrip(days, begun, updates) {
     const n = begun.get(d) || 0, now = d === today, upd = now ? updates : 0;
     const said = `${weekdayDate(d)}: ${n ? `${n} new incident${n > 1 ? "s" : ""}` : "no new incident"}${upd ? `, ${upd} update${upd > 1 ? "s" : ""}` : ""}`;
     const b = el("button", { type: "button", class: "wk-day" + (now ? " today" : "") + (state.incDay === d ? " active" : "") + (n || upd ? "" : " none"),
-      "aria-pressed": String(state.incDay === d), "aria-label": said, title: said });
+      "aria-pressed": String(state.incDay === d), "aria-label": said, title: said, "data-day": d });
     b.style.setProperty("--ember", dayInk(d));
     if (many) {
       const bar = el("span", { class: "wk-bar" });
@@ -105,7 +115,7 @@ function dayStrip(days, begun, updates) {
         upd ? el("span", { class: "wk-n" + (n ? "" : " upd") }, n ? `${n} · ` : "", el("span", { class: "wk-long", text: `${upd} update${upd > 1 ? "s" : ""}` }), el("span", { class: "wk-short", text: `+${upd}` }))
           : el("span", { class: "wk-n", text: n ? String(n) : "–" }));
     }
-    b.addEventListener("click", () => { state.incDay = state.incDay === d ? null : d; state.incOpen = false; state.updOpen = false; PICKED = true; renderPeriod(); });
+    b.addEventListener("click", () => pickLogDay(state.incDay === d ? null : d, d));
     strip.append(b);
   }
   if (!many) return strip;
@@ -247,7 +257,6 @@ function quietBlock() {
   return block;
 }
 
-let LOG_COUNT = 0;  // the number of the period last drawn
 // Incidents written about again today: the first UPD_MAX, the rest behind a button.
 const UPD_MAX = 3;
 function moreUpdates(n) {
@@ -271,7 +280,6 @@ function renderIncidents(period) {
   box.replaceChildren();
   // The figure counts the incidents that began in the period: those named in red. Those in the news again are not
   // counted. A period that reaches back before the collection says so on the same line: the log never jumps.
-  if (F) LOG_COUNT = F.incidents;
   if (state.place) {
     const clear = el("button", { type: "button", class: "chip active inc-place", "aria-label": `Remove the ${state.place} filter` },
       `${state.place} · ${list.length} of ${all.length}`, el("b", { text: "✕" }));
@@ -285,8 +293,9 @@ function renderIncidents(period) {
   const begun = new Map(days.map((d) => [localDay(d.t), d.first.length]));
   const updated = new Set(((days.find(isToday) || {}).still || []).map((e) => e.c)).size;
   DAYS = logDaysShown(begun);
-  if (state.incDay && !DAYS.includes(state.incDay)) state.incDay = null;
-  if (F && ITEMS.length) {
+  if (state.incDay && !DAYS.includes(state.incDay)) { state.incDay = null; renderPeriods(); renderMap(period); }  // out of the period since
+  // Seven empty boxes would only repeat "No incident", said under them with the month day by day (quietBlock).
+  if (F && ITEMS.length && (list.length || state.place)) {
     box.append(dayStrip(DAYS, begun, updated));
     if (partialPeriod()) box.append(el("p", { class: "wk-note", text: `incomplete before ${shortDate(localDay(coverageStart()))}` }));
   }
@@ -294,9 +303,6 @@ function renderIncidents(period) {
   if (state.incDay) {
     days = days.filter((d) => localDay(d.t) === state.incDay);
     if (!days.length) days = [{ t: Date.parse(`${state.incDay}T12:00:00`), first: [], still: [] }];
-    const back = el("button", { type: "button", class: "chip active inc-place", "aria-label": "Show every day again" }, weekdayDate(state.incDay), el("b", { text: "✕" }));
-    back.addEventListener("click", () => { state.incDay = null; PICKED = true; renderPeriod(); });
-    box.append(back);
   }
   const total = days.reduce((n, d) => n + d.first.length, 0);
   const today = (days.find(isToday) || { first: [] }).first.length;
@@ -308,7 +314,7 @@ function renderIncidents(period) {
   const grid = box.closest(".grid");
   // Opened on purpose, the list may run longer than the map beside it: the map panel then keeps its own height.
   grid.classList.toggle("inc-open", state.incOpen && total > first);
-  const earlier = state.place || list.length >= QUIET_MIN ? [] : earlierIncidents(list, list.length ? QUIET_MIN - list.length : 3);
+  const earlier = state.place || state.incDay || list.length >= QUIET_MIN ? [] : earlierIncidents(list, list.length ? QUIET_MIN - list.length : 2);
   if (!list.length) {
     if (state.place) box.append(el("p", { class: "empty", text: `no incident here in the last ${state.days} days` }));
     else { box.append(quietBlock()); quietSources(); }
@@ -324,7 +330,7 @@ function renderIncidents(period) {
       const rows = d.first.slice(0, n);
       n -= rows.length;
       const whole = rows.length === d.first.length;
-      // An incident written about again is said under today only, once each: on its own line, the cells say the other days.
+      // An incident written about again is said under today only, once each: its own line says the other days (againNote).
       const again = isToday(d) && whole ? [...new Map(d.still.map((e) => [e.c, e])).values()] : [];
       const seen = state.updOpen ? again : again.slice(0, UPD_MAX);
       if (rows.length || again.length || (whole && (isToday(d) || state.incDay))) {
@@ -337,8 +343,6 @@ function renderIncidents(period) {
     }
   };
   box.append(log);
-  // Beside the map (wide screens), older incidents fill the room left under today's, up to INC_MAX lines,
-  // as long as the list stays within the map's own height.
   // Beside the map (wide screens), older incidents fill the room left under today's, up to INC_MAX lines,
   // as long as the list stays within the map panel's own height: the two panels end together, no empty room under either.
   let shown = state.incOpen || state.incDay ? total : first;
@@ -353,9 +357,6 @@ function renderIncidents(period) {
   }
   // A day picked or left: its lines come in one after the other (style.css, .row-in), as after a change of period.
   if (PICKED) log.querySelectorAll(".inc-day, .inc-row, .inc-upd").forEach((r, i) => { r.classList.add("row-in"); r.style.setProperty("--i", Math.min(i, 10)); });
-  PICKED = false;
-  // The map goes to the evening of the day picked (embers.js); back to now with every other draw.
-  if (state.incDay && LIGHT.toTime) { const [y, m, dd] = state.incDay.split("-").map(Number); LIGHT.toTime(Math.min(Date.now(), new Date(y, m - 1, dd + 1).getTime() - 1)); }
   if (earlier.length) {
     const shown90 = ((STATS.periods || {})["90"] || {}).incident_started || {};
     box.append(el("div", { class: "inc-day" }, el("span", { text: "earlier" }), el("span", { text: `before the last ${state.days} days` })),
@@ -366,6 +367,7 @@ function renderIncidents(period) {
   more.textContent = state.incOpen ? "show less"
     : `show ${total - shown} ${hiddenToday ? "more" : "older"}` + (hiddenToday ? ` · ${hiddenToday} from today` : "");
   more.classList.toggle("alert", hiddenToday > 0);
+  if (state.incDay) { more.hidden = false; more.textContent = state.days === 7 ? "show the whole week" : `show the ${state.days} days`; more.classList.remove("alert"); }
 }
 
 // The band at the top names the incidents new to this reader, on load and with new data only: it does not change
@@ -397,7 +399,7 @@ function bindBand() {
     // One: straight to it. Several: the log, opened if one of them is below its fold.
     if (BAND.length === 1) { focusIncident(short(BAND[0].items[0])); return; }
     if (BAND.some((c) => !document.querySelector(`.inc-row[data-ids~="${short(c.items[0])}"]`))) {
-      state.place = null; state.incOpen = true;
+      state.place = null; state.incDay = null; state.incOpen = true;
       renderPeriod();
     }
     goTo("h-incidents");

@@ -477,11 +477,9 @@ main { padding-bottom: 40px; }
 .inc-row .t a { color: var(--fg); padding-block: 3px; }  /* a touch target of 24 px or more */
 .inc-row .who:not(:has(.org)) + .t a { color: var(--fg-strong); font-weight: 500; }  /* no organisation named: the headline leads */
 .inc-row .t a:hover { color: var(--blue); }
-.inc-row .m { color: var(--fg-dim); font: 13px/1.6 var(--read); }
 @media (min-width: 861px) {
   .inc-row summary { grid-template-columns: 8px minmax(0, 1fr) auto; }
   .inc-row summary > .t { grid-column: 2 / -1; }
-  .inc-row summary > .m { grid-area: 1 / 3; align-self: center; }
 }
 .inc-row summary:hover .dot { opacity: 1; }
 /* An incident opens softly: its articles fade in, and the room for them grows where the browser can do it. */
@@ -861,8 +859,6 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .visit-pref .muted { color: var(--fg-dim); font-size: 12.5px; }
 
 /* Incident meta: pieces kept whole; a known story's new articles in the accent, beside its sources. */
-.inc-row .m .seg, .inc-row .where { white-space: nowrap; }
-.inc-row .m .added { color: var(--blue); }
 
 /* Link to one incident: a small button at the end of the opened story. The chain turns into a tick
    when the link is copied. */
@@ -926,18 +922,7 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 ::placeholder { color: var(--fg-dim); opacity: 1; }
 
 /* The line of time under the map (js/embers.js): it slides through the period; its trail is the scale of the colours. */
-.map-panel, .tl { contain: layout; }
-.tl { margin: 4px 0 6px; font: 13px/1.6 var(--mono); }
-.tl-head { display: flex; justify-content: space-between; min-height: 24px; color: var(--blue); }
-.tl.past .tl-when { color: var(--fg-strong); }
-.tl-now { visibility: hidden; opacity: 0; transition: opacity .25s ease-out, visibility 0s .25s; padding: 0; border: 0; background: none; color: var(--blue); font: inherit; cursor: pointer; }
-.tl-now::before { content: "\21BA  "; white-space: pre; }
-.tl.past .tl-now { visibility: visible; opacity: 1; transition-delay: 0s; }
-.tl-line { position: relative; height: 34px; margin-block: 0; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: 0; border-radius: 6px; }
-.tl-line::after { content: ""; position: absolute; inset: -5px -10px; }  /* 44 px for a finger */
-.tl-line canvas { position: absolute; left: -10px; top: -5px; width: calc(100% + 20px); height: 44px; pointer-events: none; }
-.tl-line:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
-.tl-ends { display: flex; justify-content: space-between; color: var(--fg-dim); font-size: 12px; margin-top: -4px; }
+.map-panel { contain: layout; }
 /* The list by day: a day's line crosses it, brighter near the date; the lines between incidents start at the names.
    Red is kept for the lamps: an incident first reported that day; what is only in the news again has none. */
 .inc-day { color: var(--fg-strong); padding-top: 22px; }
@@ -953,7 +938,6 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .inc-row .t a:hover { color: var(--blue); }
 .inc-still strong { color: color-mix(in srgb, var(--fg) 35%, var(--fg-dim)); }
 /* While the reader slides, what pulses elsewhere holds its breath: all the machine's time is for the light. */
-.sliding :is(.idband, .brand, .kpis, .ping-inline), .sliding :is(.idband, .brand) *, .sliding .ping-inline::after { animation-play-state: paused; }
 
 /* The incident log, redrawn (27.12.2026): the period day by day, one line an incident, the map beside it. */
 /* Incidents take three fifths of the width and the map two: a line needs the room for its name, place, headline and
@@ -963,10 +947,10 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
   .grid.board { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
   .grid.board:has(.wk-day.active) { align-items: start; }
   /* Who was hit, readable beside the name of the place. */
-  .places .place-btn .who { color: var(--fg); }
+  /* One place a line, who was hit in full: the panel grows with the incidents, as the log beside it does. */
+  .places, .places:not(:has(li:nth-child(4))) { grid-template-columns: minmax(0, 1fr); }
+  .places .place-btn .who { color: var(--fg); white-space: normal; }
 }
-/* The line of time under the map is gone: the days above the log move the map (js/incidents.js, dayStrip). */
-.tl { display: none; }
 
 /* The period day by day. */
 .wk { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin: 0 0 16px; }
@@ -1045,3 +1029,6 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .wk-day.active { animation: wk-pick .3s ease-out; }
 @keyframes wk-pick { from { background-color: transparent; } }
 @media (prefers-reduced-motion: reduce) { .inc-day.row-in, .inc-upd.row-in, .wk-day.active { animation: none; } }
+/* A day is picked: the others step back, so it shows that the log is only that day. */
+.wk:has(.wk-day.active) .wk-day:not(.active) { opacity: .6; }
+.wk:has(.wk-day.active) .wk-day:not(.active):is(:hover, :focus-visible) { opacity: 1; }

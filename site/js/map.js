@@ -41,6 +41,8 @@ function incidentPlaces(period) {
       || c.items.reduce((a, i) => (i.published < a ? i.published : a), c.items[0].published));
     // New in the period, as the list counts them; an earlier one still in the news is in the list only.
     if (!FIND && begun < since) continue;
+    // A day picked above the log (js/incidents.js): the places hit that day, as the log beside it.
+    if (!FIND && state.incDay && localDay(begun) !== state.incDay) continue;
     const org = storyOrg(c);  // as in the incident log
     for (const name of storyPlaces(c)) {
       const row = counts.get(name) || { stories: 0, incidents: 0, last: null, orgs: [], started: 0, starts: [], ids: [] };
@@ -159,7 +161,7 @@ function focusIncident(id8, scroll = true) {
     if (!days) { toast("this incident is older than 90 days, the longest period shown"); return; }
     state.days = days;
   }
-  state.place = null;
+  state.place = null; state.incDay = null;
   state.target = id8;
   state.targetAt = Date.now();
   render();
@@ -362,7 +364,7 @@ function placeList(counts) {
     list.append(el("li", { class: row.incidents ? "inc" : "" }, btn));
   }
   const F = figures(), none = F ? !F.incidents : true;
-  if (!ranked.length) list.append(el("li", { class: "no-place", text: !F || !ITEMS.length ? "Data not loaded" : FIND ? (FOUND.length ? "No place known for these incidents" : "Nothing to place") : none ? `No incident to place in the last ${state.days} days` : "No place known for these incidents yet" }));
+  if (!ranked.length) list.append(el("li", { class: "no-place", text: !F || !ITEMS.length ? "Data not loaded" : FIND ? (FOUND.length ? "No place known for these incidents" : "Nothing to place") : state.incDay ? `No new incident on ${weekdayDate(state.incDay)}` : none ? `No incident to place in the last ${state.days} days` : "No place known for these incidents yet" }));
 }
 
 function renderMap(period) {
@@ -390,7 +392,7 @@ function renderMap(period) {
   box.closest(".map-panel").classList.toggle("no-hits", !counts.size || Boolean(FIND));
   box.replaceChildren(LIGHT.canvas, root, card.node);
   setLight(box, hits);
-  if (FIND) strike(new Set(counts.keys()));
+  if (FIND || (PICKED && state.incDay)) strike(new Set(counts.keys()));  // a search or a day picked: its places answer
   if (ARRIVED.size) strike(ARRIVED);
   ARRIVED.clear();
   box.onkeydown = (e) => { if (e.key === "Escape") card.hide(); };

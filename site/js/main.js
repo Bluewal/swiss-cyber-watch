@@ -37,6 +37,7 @@ function bind() {
     timer = setTimeout(() => { state.q = e.target.value; state.shown = PAGE; renderFeed(ITEMS); }, 150);
   });
   $("inc-more").addEventListener("click", () => {
+    if (!FIND && state.incDay) { pickLogDay(null); return; }  // "show the whole week"
     const before = document.querySelectorAll("#incidents .inc-row").length;
     if (FIND) SHOWN = (SHOWN || FIRST_FOUND) < foundHere().length ? (SHOWN || FIRST_FOUND) + 20 : 0;
     state.incOpen = FIND ? SHOWN > 0 : !state.incOpen;

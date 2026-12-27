@@ -154,7 +154,7 @@ function renderFound(box) {
     const date = new Date(c.start), label = months ? date.toLocaleDateString("en-GB", { month: "long", year: "numeric" }) : `${dayLabel(c.start)}${date.getFullYear() === new Date().getFullYear() ? "" : ` ${date.getFullYear()}`}`;
     if (label !== head) { head = label; group = el("div", { class: "inc-group" }); log.append(el("div", { class: "inc-day" }, el("span", { text: label })), group); }
     const row = markWords(incidentLine(explained(c), date.toISOString()));
-    if (months) row.querySelector(".m").prepend(el("span", { class: "seg", text: shortDate(localDay(c.start)) }), "\u00a0· ");
+    if (months) row.querySelector(".who").append(el("span", { class: "seg", text: shortDate(localDay(c.start)) }));
     LAST_FOUND.add(c.id);
     // Only what the last letter brought moves.
     if (!was.has(c.id)) { row.classList.add("row-in"); row.style.setProperty("--i", Math.min(fresh++, 8)); }
