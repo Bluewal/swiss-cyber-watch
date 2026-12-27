@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-27T04:19:13Z</updated>
+  <updated>2026-12-27T09:26:00Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:f3251e71ce22f1f0</id>
+    <title>Cyberattaques: avec l'IA, changement de paradigme pour le Canton</title>
+    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/romandie/vaud/lausanne/cyberattaques-avec-lia-changement-de-paradigme-pour-le-canton/"/>
+    <published>2026-12-27T09:26:00Z</published>
+    <updated>2026-12-27T09:26:00Z</updated>
+    <category term="other"/>
+    <summary>Context · LFM</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:697256dd527d8ff8</id>
     <title>Spionagerisiko bei China-Autos – Schweizer Behörden prüfen kaum</title>
@@ -447,14 +456,5 @@
     <updated>2026-12-18T14:57:19Z</updated>
     <category term="advisory"/>
     <summary>Advisory · SRF News</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:10c8e6d1859aa537</id>
-    <title>Dieses Mal greifen Betrüger zu einem besonders gemeinen Trick</title>
-    <link rel="alternate" href="https://www.blick.ch/schweiz/betrugsmasche-domain-squatting-polizei-warnt/ekz9z6k"/>
-    <published>2026-12-18T14:20:26Z</published>
-    <updated>2026-12-18T14:20:26Z</updated>
-    <category term="advisory"/>
-    <summary>Advisory · Blick</summary>
   </entry>
 </feed>

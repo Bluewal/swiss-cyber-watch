@@ -1,5 +1,25 @@
 [
  {
+  "id": "f3251e71ce22f1f0",
+  "title": "Cyberattaques: avec l'IA, changement de paradigme pour le Canton",
+  "link": "https://www.lfm.ch/actualite/suisse/romandie/vaud/lausanne/cyberattaques-avec-lia-changement-de-paradigme-pour-le-canton/",
+  "source": "lfm",
+  "source_name": "LFM",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-27T09:26:00Z",
+  "category": "other",
+  "swiss": true,
+  "ai_category": "other",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-27T09:47:55Z",
+  "places": [],
+  "cluster": "f3251e71ce22f1f0"
+ },
+ {
   "id": "b9b437d48584dc3d",
   "title": "Les pirates des Caraïbes ont troqué le sabre contre le clavier",
   "link": "https://www.20min.ch/fr/story/cyberattaques-les-pirates-des-caraibes-ont-troque-le-sabre-contre-le-clavier-103692154",
