@@ -5,7 +5,7 @@
 const DAY_MS = 86400e3, WAVE_MS = 1100;
 // How strongly an incident shines, by its age in days; its colours, at the same ages: style.css, --ember-0 to --ember-6.
 const COOLING = [[0, 1], [1, .95], [2, .88], [3, .8], [5, .68], [7, .58], [14, .45]];
-const LIGHT = { hits: [], waves: [], at: null, auto: false, opened: false, seen: false, born: null, drawn: 0, days: 0, sweep: null, front: null, hot: null, canvas: el("canvas", { class: "embers", "aria-hidden": "true" }),
+const LIGHT = { hits: [], waves: [], at: null, auto: false, opened: false, seen: false, born: null, drawn: 0, days: 0, hot: null, canvas: el("canvas", { class: "embers", "aria-hidden": "true" }),
   bar: el("div", { class: "tl" }), run: 0, gliding: false, asked: false, eye: null, dots: null, layers: null, rgb: null };
 
 const cssColour = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -30,7 +30,7 @@ function mapLayers(ctx, w, h) {
   const row = (n) => new Float32Array(list.length * n);
   const plain = Float32Array.from({ length: list.length * 3 }, (_, i) => top[i % 3] + (low[i % 3] - top[i % 3]) * list[Math.floor(i / 3)].y / MAP_H);
   return { ctx, s, ox: (w - MAP_W * s) / 2, oy: (h - MAP_H * s) / 2, w, h, img, px: new Uint32Array(img.data.buffer), plain, light: row(4), lit: row(1),
-    up: row(1), dx: row(1), dy: row(1), edge: rgbOf("--bg-elevated"), mark: rgbOf("--fg-strong"), watch: rgbOf("--map-watch") };
+    up: row(1), dx: row(1), dy: row(1), edge: rgbOf("--bg-elevated"), mark: rgbOf("--fg-strong") };
 }
 /* A round dot written straight into the pixels, soft at its edge: a thousand of them cost less than one canvas laid over
    another. x, y, r in pixels of the picture; alpha from 0 to 1. */
@@ -51,37 +51,16 @@ function stamp({ px, w, h }, x, y, r, red, green, blue, alpha) {
 }
 
 /* An incident as it shines at this instant. When the map opens they light up one after the other, the oldest first,
-   each almost white, then cooling to its age. Afterwards the recent ones, three days at most, breathe like embers. */
-const KINDLE_MS = 1000, SPREAD_MS = 1400, BREATH_MS = 90, ALIVE = 3;
+   each almost white, then cooling to its age. Afterwards only what is new, less than a day, moves:
+   it breathes, and a short ring of light leaves it every few seconds. */
+const KINDLE_MS = 1000, SPREAD_MS = 1400, BREATH_MS = 90, ALIVE = 1, PULSE_MS = 3600;
 const still = () => REDUCED || FIND || LIGHT.at !== null;
 function kindled(p, now) {
-  const e = shining(p, now), up = watchAt(p.x + p.y * WATCH_LEAN);
-  if (!up || !e.heat || still()) return e;
-  return { rgb: emberAt(p.age * (1 - .85 * up)).rgb, heat: Math.min(1.25, e.heat + .4 * up) };
-}
-function shining(p, now) {
   if (still()) return p.ember;
   const k = (now - LIGHT.born - p.rank * SPREAD_MS) / KINDLE_MS;  // rank: from 0, the oldest, to 1
   if (k <= 0) return { rgb: p.ember.rgb, heat: 0 };
   if (k < 1) { const e = emberAt(p.age * k * k); return { rgb: e.rgb, heat: Math.min(1, k * 5) * e.heat }; }
-  return p.age > ALIVE ? p.ember : { rgb: p.ember.rgb, heat: p.ember.heat * (1 + .2 * Math.sin(now / 900 + p.x)) };
-}
-/* The map keeps watch, on a quiet week too: now and then a soft light crosses the country, from west to east, in the
-   colour of the dots, a little brighter. An incident on its way flares up and answers with a wave,
-   then cools again. */
-const WATCH_EVERY = 45000, WATCH_MS = 4600, WATCH_LEAN = .3, WATCH_TAIL = 130;
-function watchAt(x) {
-  if (LIGHT.front === null) return 0;
-  const behind = LIGHT.front - x;
-  return behind < 0 ? Math.max(0, 1 + behind / 26) : Math.max(0, 1 - behind / WATCH_TAIL) ** 2;
-}
-function keepWatch(wait = WATCH_EVERY) {
-  clearTimeout(LIGHT.watch);
-  if (REDUCED) return;
-  LIGHT.watch = setTimeout(() => {
-    if (LIGHT.seen && !document.hidden && !still() && !LIGHT.hot && !LIGHT.waves.length) { LIGHT.sweep = performance.now(); askLight(); }
-    keepWatch();
-  }, wait);
+  return p.age > ALIVE ? p.ember : { rgb: p.ember.rgb, heat: p.ember.heat * (1 + .25 * Math.sin((now % PULSE_MS) / PULSE_MS * 2 * Math.PI)) };
 }
 /* What is drawn never jumps: each place glides to the light it should have, quicker to light up than to go out. */
 const RISE_MS = 90, FALL_MS = 170;
@@ -117,9 +96,6 @@ function drawLight() {
   let moving = false;
   LIGHT.drawn = now;
   for (const a of [L.px, light, lit, L.up, L.dx, L.dy]) a.fill(0);
-  const gone = LIGHT.sweep === null ? 1 : (now - LIGHT.sweep) / WATCH_MS;
-  if (gone >= 1) LIGHT.sweep = null;
-  LIGHT.front = gone >= 1 ? null : -30 + gone * (MAP_W + MAP_H * WATCH_LEAN + WATCH_TAIL + 30);
   // Where two lights meet, their colours mix, each for its share: no edge between them.
   const add = (n, v, rgb) => {
     const i = n * 4, share = v / (lit[n] += v);
@@ -127,12 +103,17 @@ function drawLight() {
     light[i + 3] += (1 - light[i + 3]) * v;
   };
   const over = (n, v, rgb) => { const i = n * 4; if (v > light[i + 3]) { light[i] = rgb[0]; light[i + 1] = rgb[1]; light[i + 2] = rgb[2]; light[i + 3] = v; } };
-  // A place answers when it lights up on opening, then each time the watch passes over it.
-  const answer = (p, sign, soft, flat) => { if (p.answered !== sign) { p.answered = sign; LIGHT.waves.push({ x: p.x, y: p.y, dist: p.dist, t: now, soft, flat }); } };
+  // A place sends a wave as it lights up on opening; then, while it is new, a short ring every few seconds.
   if (!still()) for (const p of LIGHT.hits) {
     const lit = now - LIGHT.born - p.rank * SPREAD_MS;
-    if (lit >= 0 && lit < KINDLE_MS) answer(p, "lit", .9);
-    else if (LIGHT.front !== null && LIGHT.front >= p.x + p.y * WATCH_LEAN) answer(p, LIGHT.sweep, .55, true);
+    if (lit < 0 || lit >= KINDLE_MS || p.answered) continue;
+    p.answered = true;
+    LIGHT.waves.push({ x: p.x, y: p.y, dist: p.dist, t: now, soft: .9 });
+  }
+  const beat = Math.floor(now / PULSE_MS);
+  if (!still() && now - LIGHT.born > KINDLE_MS + SPREAD_MS) for (const p of LIGHT.hits) if (p.ember && p.age <= ALIVE && p.beat !== beat) {
+    if (p.beat !== undefined) LIGHT.waves.push({ x: p.x, y: p.y, dist: p.dist, t: now, soft: .75, flat: true, reach: 52 });
+    p.beat = beat;
   }
   const far = (p) => hot && !hot.includes(p.name);  // an incident is pointed at: the other places step back
   for (const p of LIGHT.hits) {
@@ -145,20 +126,16 @@ function drawLight() {
   LIGHT.waves = LIGHT.waves.filter((v) => now - v.t < WAVE_MS);
   // Every place sends its own wave. Where two cross, the brighter one passes in front: that gives them their relief.
   for (const v of LIGHT.waves) {
-    const k = Math.max(0, now - v.t) / WAVE_MS, front = 12 + 118 * (1 - (1 - k) ** 2), power = (v.soft || .95) * (1 - k), { rgb } = emberAt(k * 2.4);
+    const k = Math.max(0, now - v.t) / WAVE_MS, front = 12 + (v.reach || 118) * (1 - (1 - k) ** 2), power = (v.soft || .95) * (1 - k), { rgb } = emberAt(k * 2.4);
     for (let n = 0; n < list.length; n++) {
       const u = (v.dist[n] - front) / 15;
       if (u > 2.4 || u < -4) continue;
       over(n, (1 - Math.abs(u)) * power, rgb);
-      if (v.flat) continue;  // the watch, which comes back by itself, is only light
+      if (v.flat) continue;  // the ring of what is new, which comes back by itself, is only light
       // The dots ride the others: up and outwards on the crest, a little down behind it.
       const up = power * SWELL[Math.round((u + 4) * 20)], push = up * RIDE / (v.dist[n] || 1);
       L.up[n] += up; L.dx[n] += (list[n].x - v.x) * push; L.dy[n] += (list[n].y - v.y) * push;
     }
-  }
-  if (LIGHT.front !== null) for (let n = 0; n < list.length; n++) {
-    const w = watchAt(list[n].x + list[n].y * WATCH_LEAN);
-    if (w) over(n, w * .62, L.watch);
   }
   const put = (x, y, r, [red, green, blue], alpha = 1) => stamp(L, L.ox + x * L.s, L.oy + y * L.s, r * L.s, red, green, blue, alpha), ink = [0, 0, 0];
   for (let n = 0; n < list.length; n++) {
@@ -176,7 +153,7 @@ function drawLight() {
     put(p.x, p.y, r - .4, rgb, alpha);
   }
   L.ctx.putImageData(L.img, 0, 0);
-  if (moving || LIGHT.sweep !== null || LIGHT.waves.length || now - LIGHT.born < KINDLE_MS + SPREAD_MS) askLight();
+  if (moving || LIGHT.waves.length || now - LIGHT.born < KINDLE_MS + SPREAD_MS) askLight();
   else breathe();
 }
 function askLight() { if (!LIGHT.asked) { LIGHT.asked = true; requestAnimationFrame(drawLight); } }
@@ -330,7 +307,6 @@ function setLight(box, hits) {
   if (LIGHT.eye) LIGHT.eye.disconnect();
   LIGHT.at = null; LIGHT.auto = false; LIGHT.gliding = false; LIGHT.hot = null; LIGHT.waves = [];
   LIGHT.hits = hits;
-  keepWatch(7000);  // once the opening is over
   for (const p of hits) {
     p.last = 0;
     p.dist = Float32Array.from(LIGHT.dots.list, (d) => Math.hypot(d.x - p.x, d.y - p.y));
