@@ -20,7 +20,7 @@ function bind() {
   document.querySelectorAll(".periods button").forEach((b) => b.addEventListener("click", () => {
     const days = Number(b.dataset.days);
     if (days === state.days) return;
-    state.days = days;
+    state.days = days; state.incDay = null;
     easePanel($("h-incidents").closest(".grid"), renderPeriod);
   }));
   document.querySelectorAll("#radar-pick button").forEach((b) => b.addEventListener("click", () => {

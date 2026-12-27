@@ -191,7 +191,7 @@ const TIME_PAD = 10, TIME_H = 44;
 function timeLine(box) {
   const end = Date.now(), from = Math.max(end - state.days * DAY_MS, coverageStart() || 0), span = end - from, { bar } = LIGHT;
   const starts = LIGHT.hits.flatMap((p) => p.starts).filter((s) => s >= from);
-  if (!starts.length || FIND) { bar.remove(); LIGHT.redraw = null; return null; }
+  if (!starts.length || FIND) { bar.remove(); LIGHT.redraw = null; LIGHT.toTime = null; return null; }
   const cv = el("canvas", { "aria-hidden": "true" }), when = el("span", { class: "tl-when" }), back = el("button", { type: "button", class: "tl-now", text: "back to now" });
   const line = el("div", { class: "tl-line", role: "slider", tabindex: "0", "aria-label": "Go back in time on the map", "aria-valuemin": "0", "aria-valuemax": "100" }, cv);
   const inks = { track: cssColour("--track"), mark: cssColour("--fg-strong"), ring: cssColour("--blue"), scale: COOLING.map(([d]) => [d * DAY_MS / span, paint(emberAt(d).rgb)]) };
@@ -288,6 +288,8 @@ function timeLine(box) {
   box.after(bar);
   LIGHT.redraw = draw;
   LIGHT.slide = slide;
+  // A day picked above the incident log (incidents.js): the map as it was at that time, null for now.
+  LIGHT.toTime = (t) => slide(t === null ? 1 : (t - from) / span);
   draw(); say();
   return { from, span, play, go };
 }
