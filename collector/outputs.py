@@ -189,7 +189,9 @@ def period_figures(items: list[dict], patterns, now: dt.datetime, days: int) -> 
             row = places.setdefault(place["name"], {"name": place["name"], "stories": 0, "incidents": 0,
                                                     "last": cid, "newest": newest(group), "started": ""})
             row["stories"] += 1
-            if lead_item(group)["category"] == "incident":
+            # New in the period, as the key figure: the map's points add up to it (27.12.2026; earlier incidents still in
+            # the news used to count here and not there).
+            if lead_item(group)["category"] == "incident" and parse_iso(starts[cid]) >= since:
                 row["incidents"] += 1
                 # When the latest incident there began (its first article), not when it was last covered:
                 # a map says where and when it hit; a late repeat by another outlet is not a new attack.

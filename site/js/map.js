@@ -29,17 +29,19 @@ const storyPlaces = (c) => new Set(c.items.flatMap((i) => i.places || []));
 
 // The map: incident stories only, by place, with the organisations hit there (newest first).
 function incidentPlaces(period) {
-  const inc = incidentSet(), counts = new Map(), F = figures();
+  const inc = incidentSet(), counts = new Map(), F = figures(), since = dataTime() - state.days * 86400e3;
   // While searching, the incidents found, whatever the period (find.js).
   for (const c of FIND ? FOUND : clusters(period.filter((i) => inc.has(i.cluster)))) {
+    // When it began (first article), not when it was last covered: the map says where and when it hit; a late repeat by
+    // another outlet must not look like a new attack (21.12.2026, Rolex).
+    const begun = Date.parse((F && F.incident_started && F.incident_started[c.items[0].cluster])
+      || c.items.reduce((a, i) => (i.published < a ? i.published : a), c.items[0].published));
+    // New in the period, as the list counts them; an earlier one still in the news is in the list only.
+    if (!FIND && begun < since) continue;
     const org = storyOrg(c);  // as in the incident log
     for (const name of storyPlaces(c)) {
       const row = counts.get(name) || { stories: 0, incidents: 0, last: null, orgs: [], started: 0, starts: [], ids: [] };
       row.stories++; row.incidents++;
-      // When its latest incident began (first article), not when it was last covered: the map says where
-      // and when it hit; a late repeat by another outlet must not look like a new attack (21.12.2026, Rolex).
-      const begun = Date.parse((F && F.incident_started && F.incident_started[c.items[0].cluster])
-        || c.items.reduce((a, i) => (i.published < a ? i.published : a), c.items[0].published));
       row.starts.push(begun);
       row.ids.push(c.items[0].cluster);
       if (begun > row.started) row.started = begun;
@@ -353,7 +355,7 @@ function placeList(counts) {
     btn.addEventListener("click", () => selectPlace(state.place === name ? null : name));
     list.append(el("li", { class: row.incidents ? "inc" : "" }, btn));
   }
-  const F = figures(), none = F ? !F.incident_stories.length : true;
+  const F = figures(), none = F ? !F.incidents : true;
   if (!ranked.length) list.append(el("li", { class: "no-place", text: !F || !ITEMS.length ? "Data not loaded" : FIND ? (FOUND.length ? "No place known for these incidents" : "Nothing to place") : none ? `No incident to place in the last ${state.days} days` : "No place known for these incidents yet" }));
 }
 

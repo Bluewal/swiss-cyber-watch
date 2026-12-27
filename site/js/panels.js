@@ -379,6 +379,8 @@ function renderRansomware() {
     values: [{ key: "claims", value: w.count, color: odd[k] ? C.crit : C.warn }],
   })), { height: 150, labels: 7 });
 
+  $("rw-odd").hidden = !odd.some(Boolean);  // the red, explained as long as a week of it is shown
+
   // The alert: the last weeks are unusual. How many claims, the usual week, and the group behind most of
   // them (with its profile), when one group posted at least 40 % of them.
   const alert = $("rw-alert");
