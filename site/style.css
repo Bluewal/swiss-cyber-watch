@@ -230,7 +230,7 @@ main { padding-bottom: 40px; }
   .id-r { max-width: none; padding: 0 26px 22px; }
   .id-acts { align-items: flex-start; }
 }
-/* Phone: a shorter title bar, the command without its host, the name without its tagline. The word of the status only
+/* Phone: a shorter title bar, the command without its host, the first sentence of the tagline. The word of the status only
    when something is wrong (it then takes the room of the path): the lamp is enough. */
 @media (max-width: 600px) {
   .idband { margin: 12px 0 10px; }
@@ -241,7 +241,8 @@ main { padding-bottom: 40px; }
   .id-bar .lamp { width: 9px; height: 9px; }
   .id-l { padding: 0 16px 11px; }
   .id-r { padding: 0 16px 14px; }
-  .tagline { display: none; }
+  .tagline { font-size: 14px; margin-top: 3px; text-wrap: balance; }
+  .tagline span { display: none; }  /* a phone: the first sentence */
   .id-st { gap: 12px; }
   .pill { padding-inline: 10px; gap: 7px; }
 }
