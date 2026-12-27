@@ -13,7 +13,7 @@
 // the map in the middle of an empty panel (27.12.2026). The page is drawn again after a resize (main.js).
 const NARROW_MQ = window.matchMedia("(max-width: 1080px)");
 let NARROW, INC_MIN, INC_MAX;
-const setNarrow = () => { NARROW = NARROW_MQ.matches; INC_MIN = NARROW ? 5 : 3; INC_MAX = NARROW ? 6 : 9; };
+const setNarrow = () => { NARROW = NARROW_MQ.matches; INC_MIN = NARROW ? 5 : 2; INC_MAX = NARROW ? 6 : 9; };
 setNarrow();
 NARROW_MQ.addEventListener("change", setNarrow);
 
