@@ -913,7 +913,7 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 
 /* The incident log, redrawn (27.12.2026): the period day by day, one line an incident, the map beside it. */
 /* Incidents take three fifths of the width and the map two: a line needs the room for its name, place, headline and
-   sources. Under the map, its places in small, then the stories per day; the log shows as many lines as that column is tall
+   sources. Under the map, its places in small, then the official reports to the OFCS; the log shows as many lines as that column is tall
    (js/incidents.js), so the two end together. A day picked, an incident or the whole list opened: each panel keeps its own height. */
 @media (min-width: 1081px) {
   .grid.board { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
@@ -927,8 +927,6 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .board-side .chart-panel .lede { margin-top: 0; }
 .board-side .chart.tall { position: relative; flex: 1 1 auto; height: auto; min-height: 210px; max-height: 420px; }
 .board-side .chart.tall svg { position: absolute; inset: 0; }
-.grid.whole { grid-template-columns: minmax(0, 1fr); }
-.grid.whole .chart.tall { height: 170px; }
 
 /* The period day by day. */
 .wk { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin: 0 0 16px; }
@@ -1010,7 +1008,7 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .wk:has(.wk-day.active) .wk-day:not(.active):is(:hover, :focus-visible) { opacity: 1; }
 /* Words cut short where a box is too narrow for them: a phone, a tablet, or eight days in the period. */
 .inc-panel { container-type: inline-size; }
-@container (max-width: 660px) { .wk-long { display: none; } .wk-short { display: inline; } }
+@container (max-width: 715px) { .wk-long { display: none; } .wk-short { display: inline; } }
 .wk:has(> :nth-child(8)) .wk-n .wk-long { display: none; }
 .wk:has(> :nth-child(8)) .wk-n .wk-short { display: inline; }
 /* A very long name breaks rather than widening the page. */
@@ -1059,3 +1057,4 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 /* The number says what it counts, on its own line: a "sources" over the list stood above "no new incident" (27.12.2026). */
 .inc-row .srcn .u { color: var(--fg-dim); font: 400 12px/1.2 var(--mono); }
 @media (max-width: 600px) { .inc-row .srcn .u { font-size: 11px; letter-spacing: -.02em; } }
+.inc-log .inc-day.before { padding-top: 16px; }

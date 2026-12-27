@@ -319,7 +319,6 @@ function renderIncidents(period) {
   const grid = box.closest(".grid");
   // Opened on purpose, the list may run longer than the map beside it: the map panel then keeps its own height.
   grid.classList.toggle("inc-open", state.incOpen && total > first);
-  const earlier = state.place || state.incDay || list.length >= QUIET_MIN ? [] : earlierIncidents(list, list.length ? QUIET_MIN - list.length : 2);
   if (!list.length) {
     if (state.place) box.append(el("p", { class: "empty", text: `no incident here in the last ${state.days} days` }));
     else { box.append(quietBlock()); quietSources(); }
@@ -360,10 +359,22 @@ function renderIncidents(period) {
   }
   // A day picked or left: its lines come in one after the other (style.css, .row-in), as after a change of period.
   if (PICKED) log.querySelectorAll(".inc-day, .inc-row, .inc-upd").forEach((r, i) => { r.classList.add("row-in"); r.style.setProperty("--i", Math.min(i, 10)); });
-  if (earlier.length) {
-    const shown90 = ((STATS.periods || {})["90"] || {}).incident_started || {};
-    box.append(el("div", { class: "inc-day" }, el("span", { text: "earlier" }), el("span", { text: `before the last ${state.days} days` })),
-      el("div", { class: "inc-group" }, ...earlier.map((c) => incidentLine(c, shown90[c.items[0].cluster] || c.newest.published, c.latest, true))));
+  // A quiet period: the latest incidents before it, under their own heading. Beside the map, as many as there is room for.
+  if (!state.place && !state.incDay && shown >= total) {
+    const least = list.length >= QUIET_MIN ? 0 : list.length ? QUIET_MIN - list.length : 2;
+    const before = ((STATS.periods || {})["90"] || {}).incident_started || {}, group = el("div", { class: "inc-group" });
+    const lines = earlierIncidents(list, NARROW || state.incOpen ? least : Math.max(least, INC_MAX - total))
+      .map((c) => incidentLine(c, before[c.items[0].cluster] || c.newest.published, c.latest, true));
+    const part = el("div", { class: "inc-log" }, el("div", { class: "inc-day before" }, el("span", { text: "Earlier" }), el("span", { text: `before the last ${state.days} days` })), group);
+    group.append(...lines);
+    if (lines.length) box.append(part);
+    if (lines.length > least) {
+      grid.classList.add("inc-measure");
+      const room = side().offsetHeight, panel = box.closest(".inc-panel");
+      while (group.children.length > least && panel.offsetHeight > room) group.lastChild.remove();
+      if (!group.children.length) part.remove();
+      grid.classList.remove("inc-measure");
+    }
   }
   const hiddenToday = Math.max(0, today - shown);
   more.hidden = state.incOpen ? total <= first : total <= shown;

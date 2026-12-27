@@ -194,7 +194,7 @@ async function init() {
       lastWidth = window.innerWidth;
       settle();
       slidePicks();
-      renderRansomware(); renderRadar(); renderReports(); renderDaily(); renderIncidents(inPeriod(ITEMS));
+      renderRansomware(); renderRadar(); renderReports(); renderIncidents(inPeriod(ITEMS));
     }, 200);
   });
 }
