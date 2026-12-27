@@ -1,5 +1,25 @@
 [
  {
+  "id": "f895dc252718fc83",
+  "title": "China-Autos: Das Spionage-Risiko, über das kaum jemand spricht",
+  "link": "https://www.20min.ch/story/forscher-warnen-china-autos-das-spionage-risiko-ueber-das-kaum-jemand-spricht-103692184",
+  "source": "20min-de",
+  "source_name": "20 Minuten",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-27T18:46:34Z",
+  "category": "other",
+  "swiss": true,
+  "ai_category": "other",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-27T18:47:54Z",
+  "places": [],
+  "cluster": "697256dd527d8ff8"
+ },
+ {
   "id": "d9740a78d6d80f77",
   "title": "Falsche Standorte: Russische Hacker haben laut Bericht Flugdaten manipuliert",
   "link": "https://www.watson.ch/international/russland/309593155-bericht-britische-airlines-melden-mehr-als-2300-gps-stoerungen",

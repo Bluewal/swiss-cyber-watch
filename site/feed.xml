@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-27T09:26:00Z</updated>
+  <updated>2026-12-27T18:46:34Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:697256dd527d8ff8</id>
+    <title>China-Autos: Das Spionage-Risiko, über das kaum jemand spricht</title>
+    <link rel="alternate" href="https://www.20min.ch/story/forscher-warnen-china-autos-das-spionage-risiko-ueber-das-kaum-jemand-spricht-103692184"/>
+    <published>2026-12-27T04:19:13Z</published>
+    <updated>2026-12-27T18:46:34Z</updated>
+    <category term="other"/>
+    <summary>Context · 20 Minuten, watson · 2 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:f3251e71ce22f1f0</id>
     <title>Cyberattaques: avec l'IA, changement de paradigme pour le Canton</title>
@@ -15,15 +24,6 @@
     <updated>2026-12-27T09:26:00Z</updated>
     <category term="other"/>
     <summary>Context · LFM</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:697256dd527d8ff8</id>
-    <title>Spionagerisiko bei China-Autos – Schweizer Behörden prüfen kaum</title>
-    <link rel="alternate" href="https://www.watson.ch/schweiz/auto/146845446-chinesische-elektroautos-spionagerisiko-in-der-schweiz"/>
-    <published>2026-12-27T04:19:13Z</published>
-    <updated>2026-12-27T04:19:13Z</updated>
-    <category term="other"/>
-    <summary>Context · watson</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:118f5033dafdd7d4</id>
