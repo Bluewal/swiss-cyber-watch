@@ -603,6 +603,20 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(summary["counts"], {"stories": p["30"]["stories"], "incidents": p["30"]["incidents"]})
         self.assertEqual({m["name"]: m["stories"] for m in summary["map"]["places"]}, {"Bern": 2, "Geneva": 1})
 
+    def test_places_count_new_incidents_only(self):
+        # 27.12.2026: the map showed 17 incidents beside a list that said 13 new; earlier ones still in the news counted.
+        now = dt.datetime(2026, 12, 27, 12, tzinfo=dt.timezone.utc)
+        def item(k, cluster, days):
+            return {"id": k, "cluster": cluster, "title": k, "link": f"https://e.ch/{k}", "source": k, "source_name": k,
+                    "published": (now - dt.timedelta(days=days)).isoformat(), "lang": "fr", "category": "incident",
+                    "swiss": True, "kind": "press", "places": ["Bern"]}
+        items = [item("old", "old", 12), item("late", "old", 1), item("new", "new", 2)]
+        cfg = {"places": [{"name": "Bern", "lon": 7.4, "lat": 46.9, "words": ["bern"]}]}
+        p = collect.build_periods(items, cfg, now)
+        self.assertEqual(sorted(p["7"]["incident_stories"]), ["new", "old"])
+        self.assertEqual((p["7"]["incidents"], p["7"]["places"][0]["incidents"]), (1, 1))
+        self.assertEqual((p["30"]["incidents"], p["30"]["places"][0]["incidents"]), (2, 2))
+
     def test_unplaced_issues_open_once(self):
         import importlib.util, os
         spec = importlib.util.spec_from_file_location("unplaced", collect.ROOT / "tools" / "unplaced_issues.py")

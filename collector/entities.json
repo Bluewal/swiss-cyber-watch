@@ -18,6 +18,7 @@
   "BCVS": "Sion",
   "Bedag": "Bern",
   "BEKB": "Bern",
+  "Benu.ch": "Köniz",
   "Berner Kantonalbank": "Bern",
   "BKW": "Bern",
   "BLS": "Bern",
@@ -83,6 +84,8 @@
   "Luzerner Kantonalbank": "Luzern",
   "Läderach": "Glarus",
   "Manor": "Basel",
+  "McDrogerie": "Köniz",
+  "McDrogerie, Benu.ch": "Köniz",
   "Migros": "Zürich",
   "Mobiliar": "Bern",
   "Moncucco": "Lugano",
@@ -221,6 +224,15 @@
     "Chocolatier Läderach"
    ],
    "note": "10.12.2026; \"Chocolatier\" is what it does, not its name"
+  },
+  "health-and-life": {
+   "name": "McDrogerie, Benu.ch",
+   "aliases": [
+    "McDrogerie",
+    "McDrogerie.ch",
+    "Benu.ch"
+   ],
+   "note": "27.12.2026; two online shops of one company, Health and Life AG (Phoenix Pharma group): one attack, one incident"
   }
  }
 }

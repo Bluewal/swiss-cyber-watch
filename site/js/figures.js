@@ -9,7 +9,7 @@ function incidentSet() {
 
 // Each tile keeps its own period, whatever the one picked for the log and the map. Leak-site claims are counted over
 // 30 days: they are posted in bursts, often weeks after the attack, so a week says little. Web attacks: 30 too, for a recent state at the
-// top; their panel shows 90 days, all the history kept, over which the usual level is measured.
+// top; their panel opens on the same 30 days, so both give the same rank, and shows 90 on demand.
 const TILE_DAYS = 7, CLAIM_DAYS = 30, RADAR_DAYS = 30;
 
 // Leak-site claims over CLAIM_DAYS, as the collector counts them.
