@@ -9,8 +9,13 @@
 // most INC_MAX (fewer on a phone); the rest behind a button that says how many of today's it hides. The red dot and
 // the lit name mark an incident first reported in the last 24 h; the yellow dot is lit for an article of the last 24 h.
 // NARROW: the map is under the log, not beside it (style.css, .grid.board).
-const NARROW = window.matchMedia("(max-width: 1080px)").matches;
-const INC_MIN = NARROW ? 5 : 3, INC_MAX = NARROW ? 6 : 9;
+// Read again when the window crosses that width: opened narrow, then widened, the log kept the phone's length and left
+// the map in the middle of an empty panel (27.12.2026). The page is drawn again after a resize (main.js).
+const NARROW_MQ = window.matchMedia("(max-width: 1080px)");
+let NARROW, INC_MIN, INC_MAX;
+const setNarrow = () => { NARROW = NARROW_MQ.matches; INC_MIN = NARROW ? 5 : 3; INC_MAX = NARROW ? 6 : 9; };
+setNarrow();
+NARROW_MQ.addEventListener("change", setNarrow);
 
 function dayKey(t) {
   const d = new Date(t);
