@@ -278,11 +278,11 @@ function hotPlaces(names) {
   askLight();
 }
 function hotRows(name) {
-  document.querySelectorAll(".inc-row, .inc-still").forEach((r) => r.classList.toggle("hot", !!name && (r.dataset.places || "").split("|").includes(name)));
+  document.querySelectorAll(".inc-row, .inc-upd").forEach((r) => r.classList.toggle("hot", !!name && (r.dataset.places || "").split("|").includes(name)));
 }
 document.addEventListener("pointerover", (e) => {
   if (e.pointerType === "touch") return;
-  const row = e.target.closest && e.target.closest(".inc-row, .inc-still");
+  const row = e.target.closest && e.target.closest(".inc-row, .inc-upd");
   if (row === hotPlaces.row) return;
   hotPlaces.row = row;
   hotPlaces(row && row.dataset.places ? row.dataset.places.split("|") : null);
