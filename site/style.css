@@ -956,17 +956,10 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .sliding :is(.idband, .brand, .kpis, .ping-inline), .sliding :is(.idband, .brand) *, .sliding .ping-inline::after { animation-play-state: paused; }
 
 /* The incident log, redrawn (27.12.2026): the period day by day, one line an incident, the map beside it. */
-/* Incidents take two thirds of the width and the map one: a line needs the room for its name, place, headline, days and
-   sources. The map keeps its own height and stays in view while the log is read. */
+/* Incidents take three fifths of the width and the map two: a line needs the room for its name, place, headline and
+   sources. The map keeps its own height at the top of its column; under it, the places and who was hit there. */
 @media (min-width: 1081px) {
-  .grid.board { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
-  .map-panel { position: sticky; top: 76px; }
-  /* Under a narrower map, the places as on a phone: a name and its number, on one or two lines. */
-  .map-panel .places { display: flex; flex-wrap: wrap; gap: 7px; }
-  .map-panel .places li, .map-panel .places li.no-place { border: 0; }
-  .map-panel .places li:nth-child(n + 9) { display: flex; }
-  .map-panel .places .place-btn { display: flex; width: auto; margin: 0; padding: 4px 11px; background: var(--fill); }
-  .map-panel .places .place-btn .who { display: none; }
+  .grid.board { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
 }
 /* The line of time under the map is gone: the days above the log move the map (js/incidents.js, dayStrip). */
 .tl { display: none; }
@@ -990,7 +983,7 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .wk-n.upd { color: var(--ember-1); }
 .wk-short { display: none; }
 /* What is of today glows, and nothing else: the light of the map, kept for the present. */
-.wk-day.today .wk-dot, .wk-ring, .inc-upd .dot, .cov .hot { box-shadow: 0 0 8px 1px color-mix(in srgb, var(--ember-2) 75%, transparent); }
+.wk-day.today .wk-dot, .wk-ring, .inc-upd .dot, .again.hot::before { box-shadow: 0 0 8px 1px color-mix(in srgb, var(--ember-2) 75%, transparent); }
 .wk-note { margin: -8px 0 14px; color: var(--fg-dim); font: 12.5px/1.6 var(--mono); }
 /* A longer period: a bar a day. */
 .wk.many { gap: 2px; align-items: end; height: 56px; margin-bottom: 4px; }
@@ -1001,11 +994,10 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .wk.many .wk-day:hover .wk-bar, .wk.many .wk-day.active .wk-bar { background: var(--blue); }
 .wk-ends { display: flex; justify-content: space-between; margin: 0 0 14px; color: var(--fg-dim); font: 12px/1.6 var(--mono); }
 
-/* A line: the days it was written about, and by how many outlets, at its end. */
-.cov { display: grid; grid-auto-flow: column; grid-auto-columns: 11px; column-gap: 3.5px; }
-.cov > span { height: 16px; border-radius: 2px; background: var(--track); }
-.cov > .on { background: var(--crit); }
-.cov > .hot { background: var(--ember-1); }
+/* A line: whether the press came back to it, and by how many outlets, at its end. */
+.again { color: var(--chart-dim); font: 12px/1.5 var(--mono); white-space: nowrap; }
+.again.hot { color: var(--ember-1); }
+.again.hot::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--ember-1); vertical-align: 1px; }
 .srcn { color: var(--fg-dim); font: 12px/1.5 var(--mono); white-space: nowrap; }
 .srcn b { color: var(--fg-strong); font: 700 13px/1.5 var(--mono); }
 .inc-row .cv { display: flex; align-items: center; gap: 10px; margin-top: 3px; }
@@ -1015,14 +1007,13 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 @media (min-width: 861px) {
   .inc-row summary { grid-template-columns: 8px minmax(0, 1fr) auto; column-gap: 16px; }
   .inc-row summary > .t { grid-column: 2; }
-  .inc-row summary > .cv { grid-area: 1 / 3 / span 2; align-self: start; align-items: flex-start; gap: 16px; margin-top: 6px; }
+  .inc-row summary > .cv { grid-area: 1 / 3 / span 2; align-self: start; align-items: baseline; gap: 16px; margin-top: 4px; }
   .inc-row .srcn { min-width: 76px; text-align: right; overflow: hidden; text-overflow: ellipsis; max-width: 110px; }
   .inc-row .srcn b { font: 700 16px/1.2 var(--display); }
   .inc-row .srcn .u { display: none; }
   .inc-row .srcn.one { color: var(--fg-strong); font: 700 13px/1.6 var(--display); }
   /* Over the lines: the letter of each day, and what the number counts. */
   .inc-cols { display: flex; justify-content: flex-end; gap: 16px; margin: 0 0 2px; color: var(--fg-dim); font: 11px/1 var(--mono); }
-  .inc-cols .cov > span { height: auto; background: none; text-align: center; }
   .inc-cols .srcn { min-width: 76px; text-align: right; font: inherit; }
 }
 
@@ -1045,3 +1036,8 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
   .wk-long { display: none; }
   .wk-short { display: inline; }
 }
+/* A day picked above the log: its lines come in one after the other; the day itself lights up softly. */
+.inc-day.row-in, .inc-upd.row-in { animation: row-in .32s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 28ms); }
+.wk-day.active { animation: wk-pick .3s ease-out; }
+@keyframes wk-pick { from { background-color: transparent; } }
+@media (prefers-reduced-motion: reduce) { .inc-day.row-in, .inc-upd.row-in, .wk-day.active { animation: none; } }
