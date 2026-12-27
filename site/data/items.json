@@ -213,7 +213,7 @@
   "published": "2026-12-26T05:06:01Z",
   "category": "incident",
   "swiss": true,
-  "ai_seat": "",
+  "ai_seat": "Köniz",
   "ai_seat_q": 2,
   "ai_category": "incident",
   "ai_model": "deepseek-v4.1-flash-1214",
@@ -224,10 +224,17 @@
   "ai_same": "218b35aaa589f229",
   "first_seen": "2026-12-26T05:17:52Z",
   "cluster": "218b35aaa589f229",
-  "places": [],
+  "places": [
+   "Bern"
+  ],
   "ai2": "2026-12-22",
   "zefix": [],
-  "org": "McDrogerie"
+  "read": {
+   "ai_seat": ""
+  },
+  "place_seat": true,
+  "org": "McDrogerie, Benu.ch",
+  "town": "Köniz"
  },
  {
   "id": "817ce766aef692f8",
@@ -290,7 +297,7 @@
   "published": "2026-12-24T22:08:08Z",
   "category": "incident",
   "swiss": true,
-  "ai_seat": "Wil",
+  "ai_seat": "Köniz",
   "ai_seat_q": 2,
   "ai_category": "incident",
   "ai_model": "deepseek-v4.1-flash-1214",
@@ -301,10 +308,17 @@
   "ai_same": "218b35aaa589f229",
   "first_seen": "2026-12-24T22:47:50Z",
   "cluster": "218b35aaa589f229",
-  "places": [],
+  "places": [
+   "Bern"
+  ],
   "ai2": "2026-12-22",
   "zefix": [],
-  "org": "McDrogerie"
+  "read": {
+   "ai_seat": "Wil"
+  },
+  "place_seat": true,
+  "org": "McDrogerie, Benu.ch",
+  "town": "Köniz"
  },
  {
   "id": "b366abf6bd4d7ed0",
@@ -317,7 +331,7 @@
   "published": "2026-12-24T20:51:36Z",
   "category": "incident",
   "swiss": true,
-  "ai_seat": "",
+  "ai_seat": "Köniz",
   "ai_seat_q": 2,
   "ai_category": "incident",
   "ai_model": "deepseek-v4.1-flash-1214",
@@ -328,10 +342,17 @@
   "ai_same": "218b35aaa589f229",
   "first_seen": "2026-12-24T21:17:55Z",
   "cluster": "218b35aaa589f229",
-  "places": [],
+  "places": [
+   "Bern"
+  ],
   "ai2": "2026-12-22",
   "zefix": [],
-  "org": "McDrogerie"
+  "read": {
+   "ai_seat": ""
+  },
+  "place_seat": true,
+  "org": "McDrogerie, Benu.ch",
+  "town": "Köniz"
  },
  {
   "id": "e34c07febf5005c8",
@@ -368,7 +389,7 @@
   "published": "2026-12-24T20:11:59Z",
   "category": "incident",
   "swiss": true,
-  "ai_seat": "",
+  "ai_seat": "Köniz",
   "ai_seat_q": 2,
   "ai_category": "incident",
   "ai_model": "deepseek-v4.1-flash-1214",
@@ -379,10 +400,17 @@
   "ai_same": "",
   "first_seen": "2026-12-24T20:17:51Z",
   "cluster": "218b35aaa589f229",
-  "places": [],
+  "places": [
+   "Bern"
+  ],
   "ai2": "2026-12-22",
   "zefix": [],
-  "org": "McDrogerie"
+  "read": {
+   "ai_seat": ""
+  },
+  "place_seat": true,
+  "org": "McDrogerie, Benu.ch",
+  "town": "Köniz"
  },
  {
   "id": "218b35aaa589f229",
@@ -395,7 +423,7 @@
   "published": "2026-12-24T20:09:04Z",
   "category": "incident",
   "swiss": true,
-  "ai_seat": "",
+  "ai_seat": "Köniz",
   "ai_seat_q": 2,
   "ai_category": "incident",
   "ai_model": "deepseek-v4.1-flash-1214",
@@ -406,10 +434,17 @@
   "ai_same": "a0ede40fd577d851",
   "first_seen": "2026-12-24T20:17:51Z",
   "cluster": "218b35aaa589f229",
-  "places": [],
+  "places": [
+   "Bern"
+  ],
   "ai2": "2026-12-22",
   "zefix": [],
-  "org": "McDrogerie"
+  "read": {
+   "ai_seat": ""
+  },
+  "place_seat": true,
+  "org": "McDrogerie, Benu.ch",
+  "town": "Köniz"
  },
  {
   "id": "a38c706a947da30e",

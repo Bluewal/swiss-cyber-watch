@@ -4,10 +4,10 @@
   {
    "id": "218b35aaa589f229",
    "start": "2026-12-24T20:09:04Z",
-   "org": "McDrogerie",
-   "place": "",
-   "canton": "",
-   "head_office": false,
+   "org": "McDrogerie, Benu.ch",
+   "place": "Köniz",
+   "canton": "BE",
+   "head_office": true,
    "in_title": true,
    "fixes": "",
    "articles": [
