@@ -128,11 +128,11 @@ function drawLight() {
   };
   const over = (n, v, rgb) => { const i = n * 4; if (v > light[i + 3]) { light[i] = rgb[0]; light[i + 1] = rgb[1]; light[i + 2] = rgb[2]; light[i + 3] = v; } };
   // A place answers when it lights up on opening, then each time the watch passes over it.
-  const answer = (p, sign, soft) => { if (p.answered !== sign) { p.answered = sign; LIGHT.waves.push({ x: p.x, y: p.y, dist: p.dist, t: now, soft }); } };
+  const answer = (p, sign, soft, flat) => { if (p.answered !== sign) { p.answered = sign; LIGHT.waves.push({ x: p.x, y: p.y, dist: p.dist, t: now, soft, flat }); } };
   if (!still()) for (const p of LIGHT.hits) {
     const lit = now - LIGHT.born - p.rank * SPREAD_MS;
     if (lit >= 0 && lit < KINDLE_MS) answer(p, "lit", .9);
-    else if (LIGHT.front !== null && LIGHT.front >= p.x + p.y * WATCH_LEAN) answer(p, LIGHT.sweep, .7);
+    else if (LIGHT.front !== null && LIGHT.front >= p.x + p.y * WATCH_LEAN) answer(p, LIGHT.sweep, .55, true);
   }
   const far = (p) => hot && !hot.includes(p.name);  // an incident is pointed at: the other places step back
   for (const p of LIGHT.hits) {
@@ -149,18 +149,16 @@ function drawLight() {
     for (let n = 0; n < list.length; n++) {
       const u = (v.dist[n] - front) / 15;
       if (u > 2.4 || u < -4) continue;
-      // The dots ride it: up and outwards on the crest, a little down behind it.
+      over(n, (1 - Math.abs(u)) * power, rgb);
+      if (v.flat) continue;  // the watch, which comes back by itself, is only light
+      // The dots ride the others: up and outwards on the crest, a little down behind it.
       const up = power * SWELL[Math.round((u + 4) * 20)], push = up * RIDE / (v.dist[n] || 1);
       L.up[n] += up; L.dx[n] += (list[n].x - v.x) * push; L.dy[n] += (list[n].y - v.y) * push;
-      over(n, (1 - Math.abs(u)) * power, rgb);
     }
   }
   if (LIGHT.front !== null) for (let n = 0; n < list.length; n++) {
-    const x = list[n].x + list[n].y * WATCH_LEAN, w = watchAt(x);
-    if (!w) continue;
-    const up = .5 * Math.exp(-(((LIGHT.front - x) / 24) ** 2));
-    L.up[n] += up; L.dx[n] += up * RIDE;
-    over(n, w * .62, L.watch);
+    const w = watchAt(list[n].x + list[n].y * WATCH_LEAN);
+    if (w) over(n, w * .62, L.watch);
   }
   const put = (x, y, r, [red, green, blue], alpha = 1) => stamp(L, L.ox + x * L.s, L.oy + y * L.s, r * L.s, red, green, blue, alpha), ink = [0, 0, 0];
   for (let n = 0; n < list.length; n++) {
