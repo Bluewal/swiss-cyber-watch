@@ -452,8 +452,8 @@
   }
  ],
  "ransomware": {
-  "last30": 48,
-  "ytd": 147,
+  "last30": 49,
+  "ytd": 148,
   "year": 2026,
   "top_group_30d": {
    "name": "ven0m",
@@ -536,9 +536,10 @@
    },
    {
     "week": "2026-12-21",
-    "count": 3,
+    "count": 4,
     "groups": {
      "2027 Dataleaks": 2,
+     "Wasp": 1,
      "Falcon": 1
     }
    }
@@ -576,7 +577,8 @@
    "2026-12-17": 1,
    "2026-12-19": 8,
    "2026-12-21": 2,
-   "2026-12-23": 1
+   "2026-12-23": 1,
+   "2026-12-27": 1
   },
   "top_groups_90d": [
    {
@@ -640,6 +642,11 @@
   ],
   "latest_claims": [
    {
+    "at": "2026-12-27T21:05:25Z",
+    "group": "Wasp",
+    "sector": "Government & Defense"
+   },
+   {
     "at": "2026-12-23T09:22:33Z",
     "group": "Falcon",
     "sector": "Professional Services"
@@ -673,18 +680,13 @@
     "at": "2026-12-19T21:18:18Z",
     "group": "ven0m",
     "sector": "Government & Defense"
-   },
-   {
-    "at": "2026-12-19T21:17:58Z",
-    "group": "ven0m",
-    "sector": "Government & Defense"
    }
   ],
   "attribution": "https://ransomware.live/"
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-27T21:47:51Z",
+  "generated": "2026-12-27T22:17:55Z",
   "7": {
    "stories": 41,
    "incidents": 13,
