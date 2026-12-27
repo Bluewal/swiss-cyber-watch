@@ -8,7 +8,7 @@
 // tells whether an article brings news (four rules tried on 25.12.2026, each one wrong somewhere), so the headline says it. An article of the same day joins its incident.
 // A line opens to show every article of the incident. Shown at first: every incident of today, at least INC_MIN and at
 // most INC_MAX (fewer on a phone); the rest behind a button that says how many of today's it hides. The red dot and
-// the lit name mark an incident first reported in the last 24 h; the yellow dot is lit for an article of the last 24 h.
+// the lit name mark an incident first reported in the last 24 h; the orange ring glows for an update of today.
 // NARROW: the map is under the log, not beside it (style.css, .grid.board).
 // Read again when the window crosses that width: opened narrow, then widened, the log kept the phone's length and left
 // the map in the middle of an empty panel (27.12.2026). The page is drawn again after a resize (main.js).
