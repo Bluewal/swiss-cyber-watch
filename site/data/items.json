@@ -1,5 +1,25 @@
 [
  {
+  "id": "d9740a78d6d80f77",
+  "title": "Falsche Standorte: Russische Hacker haben laut Bericht Flugdaten manipuliert",
+  "link": "https://www.watson.ch/international/russland/309593155-bericht-britische-airlines-melden-mehr-als-2300-gps-stoerungen",
+  "source": "watson-de",
+  "source_name": "watson",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-27T10:07:28Z",
+  "category": "other",
+  "swiss": false,
+  "ai_category": "other",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "no",
+  "ai_place": "",
+  "first_seen": "2026-12-27T10:47:52Z",
+  "places": [],
+  "cluster": "d9740a78d6d80f77"
+ },
+ {
   "id": "f3251e71ce22f1f0",
   "title": "Cyberattaques: avec l'IA, changement de paradigme pour le Canton",
   "link": "https://www.lfm.ch/actualite/suisse/romandie/vaud/lausanne/cyberattaques-avec-lia-changement-de-paradigme-pour-le-canton/",
