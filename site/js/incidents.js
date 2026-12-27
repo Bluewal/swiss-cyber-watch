@@ -15,7 +15,7 @@
 // the map in the middle of an empty panel (27.12.2026). The page is drawn again after a resize (main.js).
 const NARROW_MQ = window.matchMedia("(max-width: 1080px)");
 let NARROW, INC_MIN, INC_MAX;
-const setNarrow = () => { NARROW = NARROW_MQ.matches; INC_MIN = NARROW ? 5 : 2; INC_MAX = NARROW ? 6 : 8; };
+const setNarrow = () => { NARROW = NARROW_MQ.matches; INC_MIN = NARROW ? 5 : 6; INC_MAX = NARROW ? 6 : 9; };
 setNarrow();
 NARROW_MQ.addEventListener("change", setNarrow);
 
@@ -339,9 +339,18 @@ function renderIncidents(period) {
   box.append(log);
   // Beside the map (wide screens), older incidents fill the room left under today's, up to INC_MAX lines,
   // as long as the list stays within the map's own height.
-  // Beside the log the map now keeps its own height (style.css, .grid.board): the log shows up to INC_MAX lines at once.
-  let shown = state.incOpen || state.incDay ? total : Math.max(first, Math.min(total, INC_MAX));
+  // Beside the map (wide screens), older incidents fill the room left under today's, up to INC_MAX lines,
+  // as long as the list stays within the map panel's own height: the two panels end together, no empty room under either.
+  let shown = state.incOpen || state.incDay ? total : first;
   draw(shown);
+  const most = Math.min(total, INC_MAX);
+  if (!state.incOpen && !state.incDay && !NARROW && shown < most) {
+    grid.classList.add("inc-measure");
+    const room = grid.querySelector(".map-panel").offsetHeight, panel = box.closest(".inc-panel");
+    while (shown < most && panel.offsetHeight <= room) draw(++shown);
+    if (shown > first && panel.offsetHeight > room) draw(--shown);
+    grid.classList.remove("inc-measure");
+  }
   // A day picked or left: its lines come in one after the other (style.css, .row-in), as after a change of period.
   if (PICKED) log.querySelectorAll(".inc-day, .inc-row, .inc-upd").forEach((r, i) => { r.classList.add("row-in"); r.style.setProperty("--i", Math.min(i, 10)); });
   PICKED = false;

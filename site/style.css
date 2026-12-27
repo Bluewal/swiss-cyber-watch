@@ -957,9 +957,13 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 
 /* The incident log, redrawn (27.12.2026): the period day by day, one line an incident, the map beside it. */
 /* Incidents take three fifths of the width and the map two: a line needs the room for its name, place, headline and
-   sources. The map keeps its own height at the top of its column; under it, the places and who was hit there. */
+   sources. Under the map, the places and who was hit there; the log shows as many lines as that panel is tall
+   (js/incidents.js), so the two end together. A day picked or the whole list opened: each panel keeps its own height. */
 @media (min-width: 1081px) {
-  .grid.board { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
+  .grid.board { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .grid.board:has(.wk-day.active) { align-items: start; }
+  /* Who was hit, readable beside the name of the place. */
+  .places .place-btn .who { color: var(--fg); }
 }
 /* The line of time under the map is gone: the days above the log move the map (js/incidents.js, dayStrip). */
 .tl { display: none; }
