@@ -33,7 +33,7 @@ UNIFIED_MODELS = ("@cf/deepseek-ai/deepseek-v4.1-flash-1214", "@cf/openai/gpt-os
 # Revision of the question and its rules, stored with every answer (ai_rev, with ai_model): answers are kept
 # for good, so this tells which version labelled which article. Bump it (today's date) whenever the prompt,
 # its options or the rules applied to its answers change.
-QUESTION_REV = "2026-12-18"
+QUESTION_REV = "2026-12-28"
 CATEGORIES = ("incident", "law", "advisory", "policy", "other", "offtopic")
 SWISS_ANSWERS = ("yes", "no", "unsure")
 BATCH = 20
@@ -67,6 +67,8 @@ URL = "https://gateway.ai.cloudflare.com/v1/{account}/{gateway}/workers-ai/v1/ch
 # - 2026-12-18: offtopic; the organisation is the one attacked, not one that warns ("presa di mira anche GastroSuisse"
 #   about the Aleno attack); an attack told as history is not an incident (SRF, "Datensicherheit 1985").
 # - 2026-12-20: "yes" wider for reports and warnings about Switzerland (BACS figures), never for incidents.
+# - 2026-12-28: an organisation facing many attacks, none successful, is not an incident (Swisscom's interview, corrected
+#   by hand three times): 3 runs, 100.7 of 114 against 99.0; the Swisscom headlines right every time, wrong twice before.
 # - Tried and not kept: the article's web address (20.12); a roundup answer (20.12, now read from the headline:
 #   events.title_format); a rule on unnamed suppliers (20.12); the whole question in 592 words instead of 1022 (22.12,
 #   3 runs: reference 96.0 of 110 against 97.7, fewer incidents missed, 1 against 3, but more added, 9.7 against 7.0,
@@ -91,6 +93,7 @@ Categories:
 - other: everything else: statistics and yearly figures (even record numbers of attacks), studies, surveys, explainers, interviews, opinion, business news, events.
 - offtopic: the article is not about cybersecurity, computer crime or digital security at all (sport, culture, health, politics, a person's portrait), even when a word such as vulnérabilité, attaque, virus, hacker or piratage appears in another sense. An article about cyber in any way is never offtopic: when unsure, choose one of the other categories.
 An attack told as history (an anniversary, an archive story, a look back over past years) is other: an incident is a recent attack.
+An organisation that says it faces many, growing or constant attacks (a flood, an explosion of attacks, "we are attacked every day"), with no attack said to have succeeded, is other: being targeted is not being breached.
 When unsure between incident and something else, choose the other one.
 A data leak published by attackers about a named organisation is an incident, and so is an attack on a named organisation claimed by attackers, even unconfirmed; an article about such an attack (its scale, its credibility, what was taken) is an incident too, but lawsuits and fines that follow it are other.
 A wave of attacks that actually hit organisations (thousands of hotels hacked) is an incident, even when the article mostly tells readers how to protect themselves; a scam aimed at the public with no organisation breached is advisory.

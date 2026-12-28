@@ -2,6 +2,28 @@
  "year": 2026,
  "incidents": [
   {
+   "id": "15256a7a1e0c969d",
+   "start": "2026-12-28T11:44:47Z",
+   "org": "Le Temps",
+   "place": "Geneva",
+   "canton": "GE",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "15256a7a1e0c969d",
+     "published": "2026-12-28T11:44:47Z",
+     "source": "letemps-cyber",
+     "source_name": "Le Temps (Cyber)",
+     "lang": "fr",
+     "category": "incident",
+     "title": "«Le Temps» a aussi été victime d'une cyberattaque",
+     "link": "https://www.letemps.ch/cyber/cybersecurite/le-temps-a-aussi-ete-victime-d-une-cyberattaque"
+    }
+   ]
+  },
+  {
    "id": "218b35aaa589f229",
    "start": "2026-12-24T20:09:04Z",
    "org": "McDrogerie, Benu.ch",

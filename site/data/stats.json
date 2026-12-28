@@ -447,8 +447,8 @@
   },
   {
    "day": "2026-12-28",
-   "incident": 0,
-   "other": 3
+   "incident": 1,
+   "other": 4
   }
  ],
  "ransomware": {
@@ -686,11 +686,12 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-28T11:17:56Z",
+  "generated": "2026-12-28T11:47:55Z",
   "7": {
-   "stories": 40,
-   "incidents": 13,
+   "stories": 42,
+   "incidents": 14,
    "incident_started": {
+    "15256a7a1e0c969d": "2026-12-28T11:44:47Z",
     "218b35aaa589f229": "2026-12-24T20:09:04Z",
     "3590d81e57d26a74": "2026-12-24T09:03:46Z",
     "984f6f59eb242a7a": "2026-12-23T17:35:21Z",
@@ -712,6 +713,7 @@
    },
    "official": 2,
    "incident_stories": [
+    "15256a7a1e0c969d",
     "218b35aaa589f229",
     "3590d81e57d26a74",
     "984f6f59eb242a7a",
@@ -742,11 +744,11 @@
     },
     {
      "name": "Geneva",
-     "stories": 4,
-     "incidents": 3,
-     "last": "e168fd5f0693fd9e",
-     "newest": "2026-12-23T17:28:11Z",
-     "started": "2026-12-23T15:26:46Z"
+     "stories": 5,
+     "incidents": 4,
+     "last": "15256a7a1e0c969d",
+     "newest": "2026-12-28T11:44:47Z",
+     "started": "2026-12-28T11:44:47Z"
     },
     {
      "name": "Zurich",
@@ -763,6 +765,14 @@
      "last": "e4f3cae6e599bde7",
      "newest": "2026-12-22T20:35:50Z",
      "started": "2026-12-22T14:19:07Z"
+    },
+    {
+     "name": "Lausanne",
+     "stories": 2,
+     "incidents": 1,
+     "last": "d556cbb653cf7cd4",
+     "newest": "2026-12-28T11:38:20Z",
+     "started": "2026-12-22T14:22:48Z"
     },
     {
      "name": "Lucerne",
@@ -797,14 +807,6 @@
      "started": "2026-12-23T17:35:21Z"
     },
     {
-     "name": "Lausanne",
-     "stories": 1,
-     "incidents": 1,
-     "last": "4d2493aa27829f71",
-     "newest": "2026-12-22T17:21:49Z",
-     "started": "2026-12-22T14:22:48Z"
-    },
-    {
      "name": "Zermatt",
      "stories": 1,
      "incidents": 1,
@@ -815,9 +817,10 @@
    ]
   },
   "30": {
-   "stories": 118,
-   "incidents": 44,
+   "stories": 120,
+   "incidents": 45,
    "incident_started": {
+    "15256a7a1e0c969d": "2026-12-28T11:44:47Z",
     "218b35aaa589f229": "2026-12-24T20:09:04Z",
     "3590d81e57d26a74": "2026-12-24T09:03:46Z",
     "984f6f59eb242a7a": "2026-12-23T17:35:21Z",
@@ -865,6 +868,7 @@
    },
    "official": 12,
    "incident_stories": [
+    "15256a7a1e0c969d",
     "218b35aaa589f229",
     "3590d81e57d26a74",
     "984f6f59eb242a7a",
@@ -929,18 +933,18 @@
     },
     {
      "name": "Geneva",
-     "stories": 8,
-     "incidents": 6,
-     "last": "e168fd5f0693fd9e",
-     "newest": "2026-12-23T17:28:11Z",
-     "started": "2026-12-23T15:26:46Z"
+     "stories": 9,
+     "incidents": 7,
+     "last": "15256a7a1e0c969d",
+     "newest": "2026-12-28T11:44:47Z",
+     "started": "2026-12-28T11:44:47Z"
     },
     {
      "name": "Lausanne",
-     "stories": 4,
+     "stories": 5,
      "incidents": 3,
-     "last": "4d2493aa27829f71",
-     "newest": "2026-12-22T17:21:49Z",
+     "last": "d556cbb653cf7cd4",
+     "newest": "2026-12-28T11:38:20Z",
      "started": "2026-12-22T14:22:48Z"
     },
     {
@@ -1098,9 +1102,10 @@
    ]
   },
   "90": {
-   "stories": 129,
-   "incidents": 45,
+   "stories": 131,
+   "incidents": 46,
    "incident_started": {
+    "15256a7a1e0c969d": "2026-12-28T11:44:47Z",
     "218b35aaa589f229": "2026-12-24T20:09:04Z",
     "3590d81e57d26a74": "2026-12-24T09:03:46Z",
     "984f6f59eb242a7a": "2026-12-23T17:35:21Z",
@@ -1149,6 +1154,7 @@
    },
    "official": 22,
    "incident_stories": [
+    "15256a7a1e0c969d",
     "218b35aaa589f229",
     "3590d81e57d26a74",
     "984f6f59eb242a7a",
@@ -1214,18 +1220,18 @@
     },
     {
      "name": "Geneva",
-     "stories": 8,
-     "incidents": 6,
-     "last": "e168fd5f0693fd9e",
-     "newest": "2026-12-23T17:28:11Z",
-     "started": "2026-12-23T15:26:46Z"
+     "stories": 9,
+     "incidents": 7,
+     "last": "15256a7a1e0c969d",
+     "newest": "2026-12-28T11:44:47Z",
+     "started": "2026-12-28T11:44:47Z"
     },
     {
      "name": "Lausanne",
-     "stories": 4,
+     "stories": 5,
      "incidents": 3,
-     "last": "4d2493aa27829f71",
-     "newest": "2026-12-22T17:21:49Z",
+     "last": "d556cbb653cf7cd4",
+     "newest": "2026-12-28T11:38:20Z",
      "started": "2026-12-22T14:22:48Z"
     },
     {
