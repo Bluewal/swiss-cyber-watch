@@ -975,6 +975,8 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .inc-row .cv { display: flex; align-items: center; gap: 10px; margin-top: 3px; }
 .inc-row .who .seg { color: var(--fg-dim); white-space: nowrap; }
 .inc-row .who .added { color: var(--ember-0); }
+.inc-row .who .back { color: var(--fg); }
+.inc-row.again .dot { background: none; box-sizing: border-box; border: 1.5px solid var(--ember); box-shadow: none; }
 .inc-row .who .updated.now { color: var(--fg-strong); }
 @media (min-width: 861px) {
   .inc-row summary { grid-template-columns: 8px minmax(0, 1fr) auto; column-gap: 16px; }
