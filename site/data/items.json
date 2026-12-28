@@ -1,5 +1,59 @@
 [
  {
+  "id": "15256a7a1e0c969d",
+  "title": "«Le Temps» a aussi été victime d'une cyberattaque",
+  "link": "https://www.letemps.ch/cyber/cybersecurite/le-temps-a-aussi-ete-victime-d-une-cyberattaque",
+  "source": "letemps-cyber",
+  "source_name": "Le Temps (Cyber)",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-28T11:44:47Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Genève",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Le Temps",
+  "ai_same": "",
+  "first_seen": "2026-12-28T11:47:55Z",
+  "cluster": "15256a7a1e0c969d",
+  "places": [
+   "Geneva"
+  ],
+  "zefix": [
+   "Genève"
+  ],
+  "place_seat": true,
+  "org": "Le Temps",
+  "town": "Geneva"
+ },
+ {
+  "id": "d556cbb653cf7cd4",
+  "title": "Cyberattaque? Le site de la Ville de Lausanne est inaccessible",
+  "link": "https://www.20min.ch/fr/story/cyberattaque-le-site-de-la-ville-de-lausanne-est-inaccessible-103692762",
+  "source": "20min-fr",
+  "source_name": "20 minutes",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-28T11:38:20Z",
+  "category": "other",
+  "swiss": true,
+  "ai_category": "other",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "Lausanne",
+  "first_seen": "2026-12-28T11:47:55Z",
+  "places": [
+   "Lausanne"
+  ],
+  "cluster": "d556cbb653cf7cd4"
+ },
+ {
   "id": "eda4476268792a04",
   "title": "Swiss financial regulator warns of growing cyber risks posed by AI",
   "link": "https://www.swissinfo.ch/eng/finance-banking/swiss-financial-regulator-warns-of-growing-cyber-risks-posed-by-ai/92604269",
