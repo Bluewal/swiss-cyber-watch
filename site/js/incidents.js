@@ -3,12 +3,12 @@
 
 // The incident log, by day, the latest first. Above it, the period day by day: a point for each incident first reported
 // that day; a day picked there shows that day alone, in the log and on the map. Under a day: the incidents first
-// reported that day, the organisation first, the most covered first; each one on one line, once. Then the
-// incidents known before that the press wrote about again that day ("update"). A fact, not a judgement: no date or outlet
-// tells whether an article brings news (four rules tried on 25.12.2026, each one wrong somewhere), so the headline says it. An article of the same day joins its incident.
+// reported that day, the organisation first, the most covered first; each one on one line, once. What the press wrote later
+// is on that line ("updated 26 Dec"), as on a status page, not under another day (28.12.2026). A fact, not a judgement: no
+// date or outlet tells whether an article brings news (four rules tried on 25.12.2026, each one wrong somewhere).
 // A line opens to show every article of the incident. Shown at first: every incident of today, at least INC_MIN and at
 // most INC_MAX (fewer on a phone); the rest behind a button that says how many of today's it hides. The red dot and
-// the lit name mark an incident first reported in the last 24 h; a grey ring, an update.
+// the lit name mark an incident first reported in the last 24 h.
 // NARROW: the map is under the log, not beside it (style.css, .grid.board).
 // Read again when the window crosses that width: opened narrow, then widened, the log kept the phone's length and left
 // the map in the middle of an empty panel (27.12.2026). The page is drawn again after a resize (main.js).
@@ -74,9 +74,9 @@ const linkedTo = (c) => ({ "data-ids": c.items.map((i) => i.id.slice(0, 8)).join
 // The days of the period, oldest first ("2026-12-21"), as the strip above the log shows them.
 // The period is counted in hours back from the last collection, so it starts in the middle of a day: that first day is
 // shown only when something happened in it.
-function logDaysShown(begun, updates) {
+function logDaysShown(begun) {
   const end = dataTime(), days = localDays(end - state.days * 86400e3, end);
-  if (days.length > state.days && !begun.get(days[0]) && !updates.get(days[0])) days.shift();
+  if (days.length > state.days && !begun.get(days[0])) days.shift();
   return days;
 }
 // Seven days fit as boxes; a longer period is drawn as bars.
@@ -90,7 +90,7 @@ const dayInk = (day) => paint(emberAt(Math.max(0, (Date.parse(localDay(Date.now(
 // A day picked: that day alone, in the log and on the map; picked again, or "show the whole week" under the log: every
 // day. The boxes are drawn again, so the keyboard is given back the one it was on.
 function pickLogDay(day, from = state.incDay) {
-  state.incDay = day; state.incOpen = false; state.updOpen = false;
+  state.incDay = day; state.incOpen = false;
   PICKED = true;
   renderPeriod();
   PICKED = false;
@@ -98,14 +98,13 @@ function pickLogDay(day, from = state.incDay) {
   if (box) box.focus({ preventScroll: true });
 }
 
-// The period day by day: a point per incident first reported that day, and nothing else. The updates are in the list, where
-// the word is written: a ring and "+1" here said nothing by themselves, and only on the days with no new incident (28.12.2026).
-function dayStrip(days, begun, updates) {
+// The period day by day: a point per incident first reported that day, and nothing else.
+function dayStrip(days, begun) {
   const today = localDay(Date.now()), many = days.length > BOXES, most = Math.max(1, ...days.map((d) => begun.get(d) || 0));
   const strip = el("div", { class: "wk" + (many ? " many" : ""), role: "group", "aria-label": `New incidents per day, last ${state.days} days` });
   for (const d of days) {
-    const n = begun.get(d) || 0, now = d === today, upd = updates.get(d) || 0;
-    const said = `${weekdayDate(d)}: ${n ? `${n} new incident${n > 1 ? "s" : ""}` : "no new incident"}${upd ? `, ${upd} update${upd > 1 ? "s" : ""}` : ""}`;
+    const n = begun.get(d) || 0, now = d === today;
+    const said = `${weekdayDate(d)}: ${n ? `${n} new incident${n > 1 ? "s" : ""}` : "no new incident"}`;
     const b = el("button", { type: "button", class: "wk-day" + (now ? " today" : "") + (state.incDay === d ? " active" : "") + (n ? "" : " none"),
       "aria-pressed": String(state.incDay === d), "aria-label": said, title: said, "data-day": d });
     b.style.setProperty("--ember", dayInk(d));
@@ -128,7 +127,9 @@ function dayStrip(days, begun, updates) {
 
 
 // started: when it was first reported. lead: its headline. dated: no day above the line, so its age is written.
-function incidentLine(c, started, lead = c.latest, dated = false) {
+// updated: its last article on a later day than the first ("updated 26 Dec"): an incident has one line, and what came after is
+// on it, not repeated under another day.
+function incidentLine(c, started, lead = c.latest, dated = false, updated = null) {
   const ordered = [lead, ...c.items.filter((i) => i !== lead)];
   const s = c.sources.size, recent = Date.now() - Date.parse(started) < 86400e3;
   // Where the organisation is based (the map says it once for all): the municipality itself, as in the register; the map
@@ -140,7 +141,9 @@ function incidentLine(c, started, lead = c.latest, dated = false) {
   const added = st && st.kind === "updated"
     ? el("span", { class: "seg added", title: `${st.added} new article${st.added > 1 ? "s" : ""} since you last saw it`, text: `+${st.added} new` }) : null;
   // On the first line, after the place: what is new to the reader, and its age where no day says it.
-  const rest = [added, recent || dated ? el("span", { class: "seg", text: ago(started) }) : null].filter(Boolean);
+  const rest = [added, recent || dated ? el("span", { class: "seg", text: ago(started) }) : null,
+    updated ? el("span", { class: "seg updated" + (localDay(updated.published) === localDay(Date.now()) ? " now" : ""), title: updated.title,
+      text: `updated ${localDay(updated.published) === localDay(Date.now()) ? ago(updated.published) : shortDate(localDay(updated.published))}` }) : null].filter(Boolean);
   // At the end of the line: by how many outlets it was reported.
   const count = el("span", { class: "srcn" + (s > 1 ? "" : " one"), title: s > 1 ? `${s} sources` : outlet(lead) },
     ...(s > 1 ? [el("b", { text: String(s) }), el("span", { class: "u", text: " sources" })] : [outlet(lead)]));
@@ -153,6 +156,7 @@ function incidentLine(c, started, lead = c.latest, dated = false) {
         where ? el("span", { class: "where", text: where }) : null, ...rest),
       el("span", { class: "t" }, recapPill(lead), link(lead.link, lead.title)),
       el("span", { class: "cv" }, count)));
+  row.style.setProperty("--ember", dayInk(localDay(started)));  // its age, as in the boxes and on the map
   if (fresh) glow(row, c.items[0].cluster);
   const ul = el("ul");
   for (const item of ordered) {
@@ -170,16 +174,6 @@ function incidentLine(c, started, lead = c.latest, dated = false) {
     if (elapsed < TARGET_MS) { row.classList.add("target"); row.style.setProperty("--target-delay", `${-elapsed}ms`); }
   }
   return row;
-}
-
-// An incident known before, written about again that day: its name, which leads to its own line (or to the register when
-// that line is no longer in the period), and that day's headline, which says what is new.
-function updateLine(c, item, started) {
-  const org = storyOrg(c), day = localDay(item.published);
-  return el("div", { class: "inc-upd" + (day === localDay(Date.now()) ? " now" : ""), ...linkedTo(c) },
-    el("span", { class: "dot", "aria-hidden": "true" }), el("span", { class: "k", text: "update" }),
-    org ? el("a", { class: "u-org", href: incidentHash(c), translate: "no", title: `first reported ${shortDate(localDay(started))}`, text: org }) : null,
-    el("span", { class: "u-t" }, recapPill(item), link(item.link, item.title)));
 }
 
 // The log by day, the latest first: { t, first: [incidents first reported that day], still: [in the news again] }.
@@ -257,14 +251,6 @@ function holdSide() {
 // Both bound in main.js.
 const freeSide = () => held().forEach((n) => { n.style.minHeight = ""; });
 
-// Incidents written about again today: the first UPD_MAX, the rest behind a button.
-const UPD_MAX = 3;
-function moreUpdates(n) {
-  const b = el("button", { type: "button", class: "more upd-more", text: state.updOpen ? "show fewer updates" : `show ${n - UPD_MAX} more update${n - UPD_MAX > 1 ? "s" : ""}` });
-  b.addEventListener("click", () => { state.updOpen = !state.updOpen; renderIncidents(inPeriod(ITEMS)); });
-  return b;
-}
-
 function renderIncidents(period) {
   renderCommand();
   const box = $("incidents");
@@ -292,15 +278,20 @@ function renderIncidents(period) {
   const now = dayKey(Date.now()), isToday = (d) => dayKey(d.t) === now;
   // The period day by day, above the log: counted over the whole list, whatever day is picked.
   const begun = new Map(days.map((d) => [localDay(d.t), d.first.length]));
-  const updates = new Map(days.map((d) => [localDay(d.t), new Set(d.still.map((e) => e.c)).size]));
-  const updated = updates.get(localDay(Date.now())) || 0;
-  DAYS = logDaysShown(begun, updates);
+  // The last time each incident was written about after its first day; those that began before the period come last.
+  const again = new Map();
+  for (const d of days) for (const e of d.still) if (!again.has(e.c)) again.set(e.c, e);
+  const since = dataTime() - state.days * 86400e3, older = state.incDay ? [] : [...again.values()].filter((e) => e.start < since);
+  // Those are told whole: all their articles, not only the ones of the period.
+  const whole = new Map(older.length ? clusters(ITEMS.filter((i) => i.swiss)).map((c) => [c.items[0].cluster, c]) : []);
+  DAYS = logDaysShown(begun);
   if (state.incDay && !DAYS.includes(state.incDay)) { state.incDay = null; renderPeriods(); renderMap(period); }  // out of the period since
   // Seven empty boxes would only repeat "No incident", said under them with the month day by day (quietBlock).
   if (F && ITEMS.length && (list.length || state.place)) {
-    box.append(dayStrip(DAYS, begun, updates));
+    box.append(dayStrip(DAYS, begun));
     if (partialPeriod()) box.append(el("p", { class: "wk-note", text: `incomplete before ${shortDate(localDay(coverageStart()))}` }));
   }
+  days = days.filter((d) => d.first.length || isToday(d));
   // A day picked above: that day alone, whole.
   if (state.incDay) {
     days = days.filter((d) => localDay(d.t) === state.incDay);
@@ -309,36 +300,35 @@ function renderIncidents(period) {
   const total = days.reduce((n, d) => n + d.first.length, 0);
   const today = (days.find(isToday) || { first: [] }).first.length;
   // Said only when the sources were read: a site that stopped collecting does not know.
-  const noneToday = !today && (total > 0 || updated > 0) && !state.place && !state.incDay && Date.now() - Date.parse(META.generated) < STALE_MS;
+  const noneToday = !today && (total > 0 || older.length > 0) && !state.place && !state.incDay && Date.now() - Date.parse(META.generated) < STALE_MS;
   if (noneToday && !days.some(isToday)) days.unshift({ t: Date.now(), first: [], still: [] });
   const first = Math.min(total, Math.max(INC_MIN, Math.min(today, INC_MAX)));
   const more = $("inc-more");
   const grid = box.closest(".grid");
   // Opened on purpose, the list may run longer than the map beside it: the map panel then keeps its own height.
-  grid.classList.toggle("inc-open", state.incOpen && total > first);
+  grid.classList.toggle("inc-open", state.incOpen && total + older.length > first);
   if (!list.length) {
     if (state.place) box.append(el("p", { class: "empty", text: `no incident here in the last ${state.days} days` }));
     else { box.append(quietBlock()); quietSources(); }
   }
-  // The first n incidents, and what was still in the news on the days shown whole.
+  // The first n incidents, one line each; then, once all are shown, the older ones the press came back to.
   const log = el("div", { class: "inc-log" });
+  const line = (e) => incidentLine(e.c, new Date(e.t).toISOString(), e.lead, false, (again.get(e.c) || {}).item);
   const draw = (n) => {
     const all = n >= total;
     log.replaceChildren();
     for (const d of days) {
       const rows = d.first.slice(0, n);
       n -= rows.length;
-      const whole = rows.length === d.first.length;
-      // An incident written about again: a line under each of those days, after the new ones.
-      const again = whole ? [...new Map(d.still.map((e) => [e.c, e])).values()] : [];
-      const seen = state.updOpen ? again : again.slice(0, UPD_MAX);
-      if (rows.length || again.length || (whole && (isToday(d) || state.incDay))) {
-        const none = !d.first.length && (state.incDay || (noneToday && isToday(d)));
-        log.append(el("div", { class: "inc-day" }, dayHead(d.t), none ? el("span", { text: "no new incident" }) : d.first.length ? el("span", { class: "n", text: `${d.first.length} new` }) : null),
-          el("div", { class: "inc-group" }, ...rows.map((e) => incidentLine(e.c, new Date(e.t).toISOString(), e.lead)),
-            ...seen.map((e) => updateLine(e.c, e.item, e.start)), again.length > UPD_MAX ? moreUpdates(again.length) : null));
+      if (rows.length || isToday(d) || state.incDay) {
+        log.append(el("div", { class: "inc-day" }, dayHead(d.t), d.first.length ? el("span", { class: "n", text: `${d.first.length} new` }) : el("span", { text: "no new incident" })),
+          el("div", { class: "inc-group" }, ...rows.map(line)));
       }
-      if (!whole || (!n && !all)) break;
+      if (rows.length < d.first.length || (!n && !all)) break;
+    }
+    if (all && older.length && (state.incOpen || !total)) {
+      log.append(el("div", { class: "inc-day before" }, el("span", { text: "Earlier" }), el("span", { text: `updated in the last ${state.days} days` })),
+        el("div", { class: "inc-group" }, ...older.map((e) => { const c = whole.get(e.c.items[0].cluster) || e.c; return incidentLine(c, new Date(e.start).toISOString(), leadOf(c.items), true, e.item); })));
     }
   };
   box.append(log);
@@ -355,7 +345,7 @@ function renderIncidents(period) {
     grid.classList.remove("inc-measure");
   }
   // A day picked or left: its lines come in one after the other (style.css, .row-in), as after a change of period.
-  if (PICKED) log.querySelectorAll(".inc-day, .inc-row, .inc-upd").forEach((r, i) => { r.classList.add("row-in"); r.style.setProperty("--i", Math.min(i, 10)); });
+  if (PICKED) log.querySelectorAll(".inc-day, .inc-row").forEach((r, i) => { r.classList.add("row-in"); r.style.setProperty("--i", Math.min(i, 10)); });
   // A quiet period: the latest incidents before it, under their own heading. Beside the map, as many as there is room for.
   if (!state.place && !state.incDay && shown >= total) {
     const least = list.length >= QUIET_MIN ? 0 : list.length ? QUIET_MIN - list.length : 2;
@@ -374,9 +364,10 @@ function renderIncidents(period) {
     }
   }
   const hiddenToday = Math.max(0, today - shown);
-  more.hidden = state.incOpen ? total <= first : total <= shown;
+  const left = total - shown + (state.incOpen || !total ? 0 : older.length);
+  more.hidden = state.incOpen ? total + older.length <= first : left <= 0;
   more.textContent = state.incOpen ? "show less"
-    : `show ${total - shown} ${hiddenToday ? "more" : "older"}` + (hiddenToday ? ` · ${hiddenToday} from today` : "");
+    : `show ${left} ${hiddenToday ? "more" : "older"}` + (hiddenToday ? ` · ${hiddenToday} from today` : "");
   more.classList.toggle("alert", hiddenToday > 0);
   if (state.incDay) { more.hidden = false; more.textContent = state.days === 7 ? "show the whole week" : `show the ${state.days} days`; more.classList.remove("alert"); }
 }
