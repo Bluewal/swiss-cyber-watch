@@ -1,36 +1,5 @@
 [
  {
-  "id": "01156ad2ef2a5cb9",
-  "title": "Gli hacker se la prendono anche con Losanna",
-  "link": "https://www.tio.ch/svizzera/cronaca/1970733/attacco-losanna-misure-servizi-citta",
-  "source": "tio-ticino",
-  "source_name": "tio.ch",
-  "kind": "press",
-  "lang": "it",
-  "published": "2026-12-28T16:14:10Z",
-  "category": "incident",
-  "swiss": true,
-  "ai_seat": "Lausanne",
-  "ai_seat_q": 1,
-  "ai_category": "incident",
-  "ai_model": "deepseek-v4.1-flash-1214",
-  "ai_rev": "2026-12-28",
-  "ai_swiss": "yes",
-  "ai_place": "Losanna",
-  "ai_target": "Losanna",
-  "ai_same": "c51d4273197eaeba",
-  "first_seen": "2026-12-28T15:17:51Z",
-  "cluster": "c51d4273197eaeba",
-  "places": [
-   "Lausanne"
-  ],
-  "zefix": [],
-  "same_as": "https://www.watson.ch/fr/suisse/vaud/526093714-le-site-de-la-ville-de-lausanne-pirate-par-des-hackers",
-  "corrected": true,
-  "org": "Ville de Lausanne",
-  "town": "Lausanne"
- },
- {
   "id": "ab19298ca04e679d",
   "title": "Des pirates informatiques s’en prennent au Temps",
   "link": "https://www.watson.ch/fr/suisse/medias/167593864-des-pirates-informatiques-s-en-prennent-au-temps",
@@ -61,6 +30,37 @@
   "place_seat": true,
   "org": "Le Temps",
   "town": "Geneva"
+ },
+ {
+  "id": "01156ad2ef2a5cb9",
+  "title": "Gli hacker se la prendono anche con Losanna",
+  "link": "https://www.tio.ch/svizzera/cronaca/1970733/attacco-losanna-misure-servizi-citta",
+  "source": "tio-ticino",
+  "source_name": "tio.ch",
+  "kind": "press",
+  "lang": "it",
+  "published": "2026-12-28T15:17:51Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Lausanne",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "Losanna",
+  "ai_target": "Losanna",
+  "ai_same": "c51d4273197eaeba",
+  "first_seen": "2026-12-28T15:17:51Z",
+  "cluster": "c51d4273197eaeba",
+  "places": [
+   "Lausanne"
+  ],
+  "zefix": [],
+  "same_as": "https://www.watson.ch/fr/suisse/vaud/526093714-le-site-de-la-ville-de-lausanne-pirate-par-des-hackers",
+  "corrected": true,
+  "org": "Ville de Lausanne",
+  "town": "Lausanne"
  },
  {
   "id": "33b304fe2ce4148f",
@@ -5683,37 +5683,6 @@
   "cluster": "3383e483883ed5b0"
  },
  {
-  "id": "7847e47f91d79cd4",
-  "title": "Cyberangriff trifft Lausanner Verkehrsbetriebe",
-  "link": "https://www.swisscybersecurity.net/news/2026-12-18/cyberangriff-trifft-lausanner-verkehrsbetriebe",
-  "source": "swisscybersecurity",
-  "source_name": "Swisscybersecurity.net",
-  "kind": "press",
-  "lang": "de",
-  "published": "2026-12-18T10:42:43Z",
-  "category": "incident",
-  "swiss": true,
-  "ai_seat": "Renens",
-  "ai_seat_q": 1,
-  "ai_category": "incident",
-  "ai_swiss": "yes",
-  "ai_place": "",
-  "ai_target": "Lausanner Verkehrsbetriebe",
-  "ai_same": "6f4fce817f17fab4",
-  "first_seen": "2026-12-18T10:18:07Z",
-  "cluster": "6f4fce817f17fab4",
-  "places": [
-   "Lausanne"
-  ],
-  "zefix": [],
-  "read": {
-   "ai_seat": "Lausanne"
-  },
-  "place_seat": true,
-  "org": "Transports publics lausannois",
-  "town": "Renens"
- },
- {
   "id": "061dffdb9fa66bb0",
   "title": "Galaxus meldet Cyberangriff auf Servicepartner",
   "link": "https://www.inside-it.ch/galaxus-meldet-cyberangriff-auf-servicepartner-20261218",
@@ -5796,6 +5765,37 @@
   "place_seat": true,
   "org": "Ti&m",
   "town": "Zurich"
+ },
+ {
+  "id": "7847e47f91d79cd4",
+  "title": "Cyberangriff trifft Lausanner Verkehrsbetriebe",
+  "link": "https://www.swisscybersecurity.net/news/2026-12-18/cyberangriff-trifft-lausanner-verkehrsbetriebe",
+  "source": "swisscybersecurity",
+  "source_name": "Swisscybersecurity.net",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-18T10:18:07Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Renens",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Lausanner Verkehrsbetriebe",
+  "ai_same": "6f4fce817f17fab4",
+  "first_seen": "2026-12-18T10:18:07Z",
+  "cluster": "6f4fce817f17fab4",
+  "places": [
+   "Lausanne"
+  ],
+  "zefix": [],
+  "read": {
+   "ai_seat": "Lausanne"
+  },
+  "place_seat": true,
+  "org": "Transports publics lausannois",
+  "town": "Renens"
  },
  {
   "id": "9749cf92f9fa2204",
@@ -6565,6 +6565,24 @@
   "town": "Baden"
  },
  {
+  "id": "2d8469f488e48e59",
+  "title": "Mehr gemeldete Cyberangriffe denn je - KI-Agenten verschärfen die Lage",
+  "link": "https://www.swisscybersecurity.net/news/2026-12-17/mehr-gemeldete-cyberangriffe-denn-je-ki-agenten-verschaerfen-die-lage",
+  "source": "swisscybersecurity",
+  "source_name": "Swisscybersecurity.net",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-17T10:47:44Z",
+  "category": "other",
+  "swiss": true,
+  "ai_category": "other",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-17T10:47:44Z",
+  "places": [],
+  "cluster": "655c2cc7e247e7af"
+ },
+ {
   "id": "2d4cb40c118488ba",
   "title": "Cyberangriff trifft Energiekonzern Axpo",
   "link": "https://www.swisscybersecurity.net/news/2026-12-17/cyberangriff-trifft-energiekonzern-axpo",
@@ -6572,7 +6590,7 @@
   "source_name": "Swisscybersecurity.net",
   "kind": "press",
   "lang": "de",
-  "published": "2026-12-17T11:44:18Z",
+  "published": "2026-12-17T10:47:44Z",
   "category": "incident",
   "swiss": true,
   "ai_category": "incident",
@@ -6589,24 +6607,6 @@
   "place_seat": true,
   "org": "Axpo",
   "town": "Baden"
- },
- {
-  "id": "2d8469f488e48e59",
-  "title": "Mehr gemeldete Cyberangriffe denn je - KI-Agenten verschärfen die Lage",
-  "link": "https://www.swisscybersecurity.net/news/2026-12-17/mehr-gemeldete-cyberangriffe-denn-je-ki-agenten-verschaerfen-die-lage",
-  "source": "swisscybersecurity",
-  "source_name": "Swisscybersecurity.net",
-  "kind": "press",
-  "lang": "de",
-  "published": "2026-12-17T11:22:05Z",
-  "category": "other",
-  "swiss": true,
-  "ai_category": "other",
-  "ai_swiss": "yes",
-  "ai_place": "",
-  "first_seen": "2026-12-17T10:47:44Z",
-  "places": [],
-  "cluster": "655c2cc7e247e7af"
  },
  {
   "id": "525d3d7760ed47f0",
@@ -7842,7 +7842,7 @@
   "source_name": "LFM",
   "kind": "press",
   "lang": "fr",
-  "published": "2026-12-14T14:50:46Z",
+  "published": "2026-12-14T14:50:05Z",
   "category": "incident",
   "swiss": true,
   "first_seen": "2026-12-14T14:50:05Z",
@@ -7924,7 +7924,7 @@
   "source_name": "Swisscybersecurity.net",
   "kind": "press",
   "lang": "de",
-  "published": "2026-12-14T11:55:14Z",
+  "published": "2026-12-14T11:46:54Z",
   "category": "policy",
   "swiss": true,
   "first_seen": "2026-12-14T11:46:54Z",
