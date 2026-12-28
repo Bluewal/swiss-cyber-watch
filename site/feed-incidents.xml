@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed-incidents.xml"/>
-  <updated>2026-12-28T16:17:08Z</updated>
+  <updated>2026-12-28T16:49:06Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:c51d4273197eaeba</id>
+    <title>La Ville de Lausanne visée à son tour par une cyberattaque</title>
+    <link rel="alternate" href="https://www.letemps.ch/cyber/cybersecurite/la-ville-de-lausanne-visee-a-son-tour-par-une-cyberattaque"/>
+    <published>2026-12-28T11:38:20Z</published>
+    <updated>2026-12-28T16:49:06Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Le Temps, tio.ch, Le Nouvelliste, nau.ch, watson, LFM, watson Romandie, 20 minutes · 8 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:15256a7a1e0c969d</id>
     <title>Des pirates informatiques s’en prennent au Temps</title>
@@ -15,15 +24,6 @@
     <updated>2026-12-28T16:17:08Z</updated>
     <category term="incident"/>
     <summary>Incident · nau.ch, watson Romandie, Blick Romandie, Le Temps · 4 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:c51d4273197eaeba</id>
-    <title>La Ville de Lausanne visée par une attaque informatique</title>
-    <link rel="alternate" href="https://www.lenouvelliste.ch/suisse/la-ville-de-lausanne-visee-par-une-attaque-informatique-1527039"/>
-    <published>2026-12-28T11:38:20Z</published>
-    <updated>2026-12-28T15:17:51Z</updated>
-    <category term="incident"/>
-    <summary>Incident · tio.ch, Le Nouvelliste, nau.ch, watson, LFM, watson Romandie, 20 minutes · 7 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:218b35aaa589f229</id>

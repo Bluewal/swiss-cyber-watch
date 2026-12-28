@@ -1,5 +1,34 @@
 [
  {
+  "id": "2a23aab5ac53b53c",
+  "title": "La Ville de Lausanne visée à son tour par une cyberattaque",
+  "link": "https://www.letemps.ch/cyber/cybersecurite/la-ville-de-lausanne-visee-a-son-tour-par-une-cyberattaque",
+  "source": "letemps-cyber",
+  "source_name": "Le Temps (Cyber)",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-28T16:49:06Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Lausanne",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "Lausanne",
+  "ai_target": "Ville de Lausanne",
+  "ai_same": "c51d4273197eaeba",
+  "first_seen": "2026-12-28T17:17:53Z",
+  "cluster": "c51d4273197eaeba",
+  "places": [
+   "Lausanne"
+  ],
+  "zefix": [],
+  "org": "Ville de Lausanne",
+  "town": "Lausanne"
+ },
+ {
   "id": "dab8e90c167a869f",
   "title": "«Le Temps» Opfer eines Cyberangriffs auf ihre Website",
   "link": "https://www.nau.ch/news/schweiz/le-temps-opfer-eines-cyberangriffs-auf-ihre-website-67219817",
