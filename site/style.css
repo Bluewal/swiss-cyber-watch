@@ -316,7 +316,7 @@ main { padding-bottom: 40px; }
 .pick::before { content: ""; position: absolute; top: 3px; bottom: 3px; left: 0; width: var(--w, 0); transform: translateX(var(--x, 3px)); border-radius: var(--radius-in); background: color-mix(in srgb, var(--blue) 11%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 45%, transparent); }
 /* A touch of spring at the end of the slide. */
 .pick.ready::before { transition: transform .42s cubic-bezier(.34, 1.45, .5, 1), width .3s ease-out; }
-.pick .short, .per .short, .pill .short { display: none; }
+.pick .short, .per .short { display: none; }
 .pick button { position: relative; background: none; border: 0; border-radius: var(--radius-in); cursor: pointer; padding: 5px 13px; font-family: var(--mono); font-size: 12.5px; color: var(--fg-dim); white-space: nowrap; transition: color .2s ease; }
 .pick button:hover { color: var(--fg-strong); }
 .pick button.active { color: var(--blue); }
@@ -381,7 +381,7 @@ main { padding-bottom: 40px; }
 /* A legend's sign and its words stay on one line; its margin is after it, so a line never starts indented. */
 .lg { white-space: nowrap; margin-right: 6px; }
 .lede .lg > span { margin-left: 0; }
-.panel-foot .lg, .lg:last-child { margin-right: 0; }
+.lg:last-child { margin-right: 0; }
 /* Legend of the map's sonar ping: a dot with the same expanding ring. */
 .ping-inline { display: inline-block; position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); margin: 0 5px 0 10px; }
 .ping-inline::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.4px solid var(--blue); animation: sonar-legend 3.5s ease-out infinite; }
@@ -754,7 +754,7 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
   .p-head .per { flex: none; margin-top: 3px; }
   .pick { flex: none; }
   .pick .long, .per .long, .pill .long { display: none; }
-  .pick .short, .per .short, .pill .short { display: inline; }
+  .pick .short, .per .short { display: inline; }
   .pick button { min-width: 44px; padding: 8px 10px; }
   .topnav .navlink { padding: 12px 0; }
   .chips .chip, .places button { min-height: 34px; display: inline-flex; align-items: center; }
@@ -898,7 +898,6 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 @media (pointer: coarse) { .filters select, .filters input[type=search] { font-size: 16px; } }
 ::placeholder { color: var(--fg-dim); opacity: 1; }
 
-/* The line of time under the map (js/embers.js): it slides through the period; its trail is the scale of the colours. */
 .map-panel { contain: layout; }
 /* The list by day: a day's line crosses it, brighter near the date; the lines between incidents start at the names.
    Red is kept for the lamps: an incident first reported that day; what is only in the news again has none. */
