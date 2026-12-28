@@ -386,7 +386,8 @@ function renderIncidents(period) {
 }
 
 // The band at the top names the incidents new to this reader, on load and with new data only: it does not change
-// with the period. Articles added to a known incident are left to the marks in the log: they come all day.
+// with the period. With none, those back in the news since the last visit (BACK_OUTLETS): one note for both, a new incident
+// first. Other articles added to a known incident are left to the marks in the log: they come all day.
 let BAND = [], forgetBand = () => {};
 // Every incident of the page, those under "show older" too.
 const incidentIds = () => clusters(ITEMS).filter(isIncident).flatMap((c) => c.items).map(short);
@@ -395,6 +396,11 @@ function renderBand() {
   if (SEEN.base === null) { $("p-new").hidden = true; return; }
   const F = figures(), byId = swissStories(inPeriod(ITEMS));
   BAND = F ? F.incident_stories.map((id) => byId.get(id)).filter((c) => c && (storyStatus(c) || {}).kind === "new") : [];
+  const back = !BAND.length && F ? logDays([...byId.values()].filter(isIncident), (c) => (F.incident_started || {})[c.items[0].cluster] || c.items[c.items.length - 1].published)
+    .flatMap((d) => d.still).filter((e) => e.back && e.c.items.some((i) => localDay(i.published) === localDay(e.item.published) && isNewItem(i))) : [];
+  if (back.length) BAND = [...new Set(back.map((e) => e.c))];
+  $("p-new").classList.toggle("again", back.length > 0);
+  $("p-new-lbl").textContent = back.length ? "back in the news" : "new to you";
   const orgs = [...new Set(BAND.map(storyOrg).filter(Boolean))].slice(0, 3), n = BAND.length;
   $("p-new").hidden = !n;
   $("p-new").classList.remove("read");

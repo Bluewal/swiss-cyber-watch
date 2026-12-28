@@ -210,6 +210,9 @@ main { padding-bottom: 40px; }
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 .pill:is(.visit, .claim) .d { background: var(--c); box-shadow: 0 0 8px 1px color-mix(in srgb, var(--c) 75%, transparent); animation: pulse 2.4s ease-in-out 1s 3; }
 .pill.visit .d { background: var(--ember-0); box-shadow: 0 0 9px 2px var(--c); }
+/* An incident known before, back in the news: the same red, cooler, and the ring of its line in the log. */
+.pill.visit.again { --c: var(--ember-4); --beam: 34%; }
+.pill.visit.again .d { background: none; box-sizing: border-box; border: 1.5px solid var(--ember-2); box-shadow: none; animation: none; }
 .pill:is(.visit, .claim):is(:hover, :focus-visible)::before { background: var(--c); }
 .pill .when::after { content: none !important; }
 .pill .when { color: var(--fg-dim); }
