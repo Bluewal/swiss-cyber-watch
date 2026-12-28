@@ -33,7 +33,18 @@ def by_headline(items: list[dict]) -> list[dict]:
 # The feeds below have made-up addresses: the rule "an article is on its outlet's own site" is off here, and tested in
 # test_hardening.py.
 SAME_SITE = mock.patch.object(collect, "domain", lambda url: "same")
-setUpModule, tearDownModule = SAME_SITE.start, SAME_SITE.stop
+ADDED_BY_HAND = collect.added_by_hand
+NOTHING_ADDED = mock.patch.object(collect, "added_by_hand", lambda *_: [])  # today's corrections.json stays out of the runs
+
+
+def setUpModule():
+    SAME_SITE.start()
+    NOTHING_ADDED.start()
+
+
+def tearDownModule():
+    NOTHING_ADDED.stop()
+    SAME_SITE.stop()
 
 RULES = collect.Rules(json.loads((collect.COLLECTOR / "keywords.json").read_text(encoding="utf-8")))
 
@@ -737,6 +748,39 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(out[0]["category"], "other")
         self.assertTrue(out[1]["swiss"])
         self.assertEqual(out[1]["category"], "other", "unknown categories are ignored")
+
+    def test_corrected_category_holds_for_the_same_news(self):
+        def article(n, org, seen, **more):
+            return {"link": f"https://e.ch/{n}", "category": "incident", "ai_category": "incident", "swiss": True,
+                    "ai_target": org, "first_seen": f"2026-12-{seen}:00:00Z", **more}
+        fixes = {"items": {"https://e.ch/1": {"category": "other"}, "https://e.ch/8": {"category": "law"}}}
+        items = [article(1, "Swisscom", "28T06", category="other"), article(2, "Swisscom", "28T07"),
+                 article(3, "Visana", "28T07"), article(4, "Swisscom", "31T07"),
+                 article(7, "Rolex", "20T06"), article(8, "Rolex", "21T06", category="law"), article(9, "Rolex", "21T07")]
+        collect.follow_category(items, fixes)
+        self.assertEqual({i["link"][-1]: i["category"] for i in items},
+                         {"1": "other", "2": "other", "3": "incident", "4": "incident",  # later: maybe a real attack
+                          "7": "incident", "8": "law", "9": "incident"})  # an incident was there before
+        items[1]["category"] = "incident"  # corrected by hand itself
+        collect.follow_category(items, {"items": {**fixes["items"], "https://e.ch/2": {"category": "incident"}}})
+        self.assertEqual(items[1]["category"], "incident")
+
+    def test_article_added_by_hand(self):
+        now = dt.datetime(2026, 12, 28, tzinfo=dt.timezone.utc)
+        known = {"s": {"id": "s", "name": "S", "kind": "press", "lang": "de"}}
+        added = {"https://e.ch/a": {"title": "Vorfall", "source": "s", "published": "2026-12-15T10:00:00Z"},
+                 "https://e.ch/old": {"title": "Alt", "source": "s", "published": "2026-01-15T10:00:00Z"},
+                 "https://e.ch/x": {"title": "X", "source": "gone", "published": "2026-12-15T10:00:00Z"}}
+        out = ADDED_BY_HAND({"added": added}, [], known, now)
+        self.assertEqual([i["link"] for i in out], ["https://e.ch/a"])
+        self.assertEqual(ADDED_BY_HAND({"added": added}, out, known, now), [], "once stored, not again")
+
+    def test_added_articles_have_a_known_source(self):
+        load = lambda name: json.loads((collect.COLLECTOR / name).read_text(encoding="utf-8"))
+        fixes, ids = load("corrections.json"), {s["id"] for s in load("sources.json")["feeds"]}
+        for link, given in fixes.get("added", {}).items():
+            self.assertIn(given["source"], ids)
+            self.assertIn(link, fixes["items"], "what it reports is said in items")
 
     def test_fallback_url(self):
         source = {"id": "t", "name": "Test", "kind": "press", "lang": "de", "scope": "security", "urls": ["bad", "good"]}

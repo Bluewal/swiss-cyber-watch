@@ -152,8 +152,11 @@ def dump(corrections: dict) -> str:
     """One line per article, so that every correction is one line in the history."""
     lines = [f"    {json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False)}"
              for k, v in corrections["items"].items()]
+    given = [f"    {json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False)}"
+             for k, v in corrections.get("added", {}).items()]
+    added = ",\n  \"added\": {\n" + ",\n".join(given) + "\n  }" if given else ""
     return ("{\n  \"_comment\": " + json.dumps(corrections["_comment"], ensure_ascii=False) + ",\n  \"items\": {\n"
-            + ",\n".join(lines) + "\n  }\n}\n")
+            + ",\n".join(lines) + "\n  }" + added + "\n}\n")
 
 
 def main() -> int:
