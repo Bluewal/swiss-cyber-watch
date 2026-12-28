@@ -47,18 +47,6 @@ function chartLevel({ W, H, padL, padB, padT, nice }, level, cls) {
   return withTip(svg("line", { x1: padL, x2: W, y1: y, y2: y, class: cls }), level.label);
 }
 
-/* Days before collection started: shaded and labelled, so nobody reads them as a trend.
-   A shaded zone (no frame, which read as the chart's border) and a marker where collection starts. */
-function chartPartial({ root, H, padL, padB, padT, slot }, days, of) {
-  const pw = days * slot;
-  root.append(svg("rect", { x: padL, y: padT, width: pw, height: H - padT - padB, class: "partial" }));
-  if (days < of) root.append(svg("line", { x1: padL + pw, x2: padL + pw, y1: padT, y2: H - padB, class: "partial-edge" }));
-  // The label inside the shaded zone only: the long one where it fits, a short one in a single narrow
-  // column (7 days: one day before the start), none below that.
-  const label = pw > 250 ? "incomplete · collection starts here →" : pw > 84 ? "incomplete →" : "";
-  if (label) root.append(chartText(label, { x: padL + pw - 6, y: padT + 14, "text-anchor": "end", class: "partial-label" }));
-}
-
 /* The bars, stacked, and the dates under them: [{bars, y}], the bars of each column and where they end. */
 function chartBars({ root, W, H, padL, padB, padT, nice, slot }, series, labels) {
   const bw = Math.max(1, slot * 0.72);
@@ -154,7 +142,6 @@ function barChart(container, series, opts) {
   container.replaceChildren();
   const frame = chartFrame(container, series, opts);
   chartGrid(frame, opts.unit);
-  if (opts.partial) chartPartial(frame, opts.partial, series.length);
   const cols = chartBars(frame, series, opts.labels);
   if (opts.oddBands) chartOddBands(frame, series, cols);
   // The reference level (e.g. the usual value), dashed over the bars.
