@@ -1,11 +1,6 @@
 {
  "daily": [
   {
-   "day": "2026-09-29",
-   "incident": 0,
-   "other": 0
-  },
-  {
    "day": "2026-09-30",
    "incident": 0,
    "other": 0
@@ -449,6 +444,11 @@
    "day": "2026-12-27",
    "incident": 0,
    "other": 2
+  },
+  {
+   "day": "2026-12-28",
+   "incident": 0,
+   "other": 0
   }
  ],
  "ransomware": {
@@ -460,10 +460,6 @@
    "count": 24
   },
   "weekly": [
-   {
-    "week": "2026-09-28",
-    "count": 3
-   },
    {
     "week": "2026-10-05",
     "count": 5
@@ -542,6 +538,10 @@
      "Wasp": 1,
      "Falcon": 1
     }
+   },
+   {
+    "week": "2026-12-28",
+    "count": 0
    }
   ],
   "daily90": {
@@ -686,9 +686,9 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-27T23:48:42Z",
+  "generated": "2026-12-28T00:17:55Z",
   "7": {
-   "stories": 41,
+   "stories": 40,
    "incidents": 13,
    "incident_started": {
     "218b35aaa589f229": "2026-12-24T20:09:04Z",
@@ -711,7 +711,7 @@
     "2709bbc9814dc983": "2026-12-17T18:59:43Z",
     "b713db85dd5836ef": "2026-12-19T11:38:33Z"
    },
-   "official": 3,
+   "official": 2,
    "incident_stories": [
     "218b35aaa589f229",
     "3590d81e57d26a74",
