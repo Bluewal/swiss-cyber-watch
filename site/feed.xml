@@ -5,8 +5,26 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-28T06:24:19Z</updated>
+  <updated>2026-12-28T06:55:37Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:de2749723d4e61a1</id>
+    <title>Swisscom sotto attacco hacker. «E non ne vediamo la fine»</title>
+    <link rel="alternate" href="https://www.tio.ch/svizzera/economia/1970626/swisscom-aeschlimann-ceo-ia-hacker-vediamo"/>
+    <published>2026-12-28T06:55:37Z</published>
+    <updated>2026-12-28T06:55:37Z</updated>
+    <category term="other"/>
+    <summary>Context · tio.ch</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:7831b4b0332d4bb2</id>
+    <title>Swisscom fait face à une explosion de cyberattaques</title>
+    <link rel="alternate" href="https://www.lenouvelliste.ch/suisse/cybercriminalite-swisscom-fait-face-a-une-explosion-de-cyberattaques-1526976"/>
+    <published>2026-12-27T04:42:12Z</published>
+    <updated>2026-12-28T06:40:42Z</updated>
+    <category term="other"/>
+    <summary>Context · Le Nouvelliste, watson, watson Romandie, nau.ch, Le Temps, LFM, SRF News · 7 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:880fc5ee99c01966</id>
     <title>Finma-Präsidentin warnt vor wachsenden Cyberrisiken durch KI</title>
@@ -15,15 +33,6 @@
     <updated>2026-12-28T06:24:19Z</updated>
     <category term="advisory"/>
     <summary>Advisory · nau.ch</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:7831b4b0332d4bb2</id>
-    <title>Swisscom fait face à une explosion de cyberattaques</title>
-    <link rel="alternate" href="https://www.watson.ch/fr/suisse/cybercrime/754484984-swisscom-fait-face-a-une-explosion-de-cyberattaques"/>
-    <published>2026-12-27T04:42:12Z</published>
-    <updated>2026-12-28T05:50:39Z</updated>
-    <category term="other"/>
-    <summary>Context · watson, watson Romandie, nau.ch, Le Temps, LFM, SRF News · 6 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:697256dd527d8ff8</id>
@@ -447,14 +456,5 @@
     <updated>2026-12-18T16:29:18Z</updated>
     <category term="incident"/>
     <summary>Incident · LFM, 20 minutes, Swisscybersecurity.net, Netzwoche, Inside IT, ICTjournal, Blick Romandie · 8 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:39caef6fc0a98194</id>
-    <title>Das sind die fiesesten Betrugsmaschen des Jahres</title>
-    <link rel="alternate" href="https://www.blick.ch/digital/betrug-2026-von-bookingcom-bis-zur-geklonten-ki-stimme/w9pq0fw"/>
-    <published>2026-12-18T15:59:48Z</published>
-    <updated>2026-12-18T15:59:48Z</updated>
-    <category term="advisory"/>
-    <summary>Advisory · Blick</summary>
   </entry>
 </feed>
