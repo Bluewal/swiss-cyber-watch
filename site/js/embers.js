@@ -53,7 +53,7 @@ function stamp({ px, w, h }, x, y, r, red, green, blue, alpha) {
 /* An incident as it shines at this instant. When the map opens they light up one after the other, the oldest first,
    each almost white, then cooling to its age. Afterwards only what is new, less than a day, moves:
    it breathes, and a short ring of light leaves it every few seconds. */
-const KINDLE_MS = 1000, SPREAD_MS = 1400, BREATH_MS = 90, ALIVE = 1, PULSE_MS = 3600;
+const KINDLE_MS = 1000, SPREAD_MS = 1400, BREATH_MS = 90, ALIVE = 1, PULSE_MS = 3600, WARM = 1.8, HALO = 14;
 const still = () => REDUCED || FIND || LIGHT.at !== null;
 function kindled(p, now) {
   if (still()) return p.ember;
@@ -121,7 +121,9 @@ function drawLight() {
     const { rgb, heat } = p.glow;
     if (!heat) continue;
     const reach = p.reach * (.75 + .6 * heat), power = Math.min(1, heat) * (far(p) ? .25 : 1);
-    for (const n of p.near) if (n.dist < reach) add(n.n, (1 - n.dist / reach) ** 1.4 * power, rgb);
+    // What is new is white at its heart only: on the blue dots white turns grey, so its light on them is orange.
+    const cast = p.age < WARM ? emberAt(WARM).rgb : rgb;
+    for (const n of p.near) if (n.dist < reach) add(n.n, (1 - n.dist / reach) ** 1.4 * power, cast);
   }
   LIGHT.waves = LIGHT.waves.filter((v) => now - v.t < WAVE_MS);
   // Every place sends its own wave. Where two cross, the brighter one passes in front: that gives them their relief.
@@ -138,6 +140,11 @@ function drawLight() {
     }
   }
   const put = (x, y, r, [red, green, blue], alpha = 1) => stamp(L, L.ox + x * L.s, L.oy + y * L.s, r * L.s, red, green, blue, alpha), ink = [0, 0, 0];
+  // Less than a day old: a halo of its own, behind the dots, so it shows even at the edge of the country (Geneva).
+  for (const p of LIGHT.hits) if (p.ember && p.age <= ALIVE && p.glow.on) {
+    const strength = .042 * Math.min(1.3, p.glow.heat) * (far(p) ? .3 : 1), warm = emberAt(WARM).rgb;
+    for (let k = 1; k <= HALO; k++) put(p.x, p.y, p.size + 2 + 27 * (k / HALO) ** 1.7, warm, strength);
+  }
   for (let n = 0; n < list.length; n++) {
     const a = light[n * 4 + 3];
     for (let j = 0; j < 3; j++) ink[j] = L.plain[n * 3 + j] + (light[n * 4 + j] - L.plain[n * 3 + j]) * a;

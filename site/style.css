@@ -103,7 +103,7 @@ button, select, input { font: inherit; color: inherit; }
 /* The light of the site, one recipe: a tight halo and a wide faint one, in the element's colour (--c). It is lit when
    something happened (an incident of the last 24 hours, an unusual day or month, something new to the reader, a
    fault), never for decoration nor for the claims of criminals. What is fine stays unlit, but the lamp by the name. */
-.brand .dot, .id-st .st.warn, .lamp.ko, .lamp-inline.crit, .lamp-inline.on, .inc-row.recent .dot, .inc-upd.now .dot, .pill.visit .d, .pill.claim .d, .reg-days i, .reg-line li::before {
+.brand .dot, .id-st .st.warn, .lamp.ko, .lamp-inline.crit, .lamp-inline.on, .pill.visit .d, .pill.claim .d, .reg-days i, .reg-line li::before {
   box-shadow: 0 0 4px color-mix(in srgb, var(--c) 70%, transparent), 0 0 14px color-mix(in srgb, var(--c) 38%, transparent); }
 /* Framed: lit from the inside, its line and its ground brighter, the halo faint. */
 .pill.visit { border-color: color-mix(in srgb, var(--c) 65%, transparent); background: color-mix(in srgb, var(--c) 18%, transparent);
@@ -952,7 +952,8 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .inc-upd, .wk-day { --again: color-mix(in srgb, var(--ember-1) 78%, var(--bg-elevated)); }
 .inc-upd.now, .wk-day.today { --again: var(--ember-1); }
 /* What is of today glows, and nothing else: the light of the map, kept for the present. */
-.wk-day.today :is(.wk-dot, .wk-ring), .inc-upd.now .dot { box-shadow: 0 0 8px 1px color-mix(in srgb, var(--ember-2) 75%, transparent); }
+.inc-row.recent .dot { background: var(--ember-0); }
+.wk-day.today :is(.wk-dot, .wk-ring), .inc-upd.now .dot, .inc-row.recent .dot { box-shadow: 0 0 8px 1px color-mix(in srgb, var(--ember-2) 75%, transparent); }
 .wk-note { margin: -8px 0 14px; color: var(--fg-dim); font: 12.5px/1.6 var(--mono); }
 /* A longer period: a bar a day. */
 .wk.many { gap: 2px; align-items: end; height: 56px; margin-bottom: 4px; }
