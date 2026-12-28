@@ -327,6 +327,13 @@ class ReferenceTests(unittest.TestCase):
                 self.assertIn("incident", line["category"])
                 self.assertTrue(collect.in_title(line["org"], line["title"]), line)
 
+    def test_a_rule_tried_goes_before_the_doubt_rule(self):
+        sys.path.insert(0, str(collect.ROOT / "tools"))
+        import ai_reference_eval as ref
+        prompt = collect.ai.UNIFIED_PROMPT
+        self.assertEqual(ref.with_rule(prompt, ""), prompt)
+        self.assertIn("Tried.\nWhen unsure between", ref.with_rule(prompt, "Tried."))
+
     def test_reference_scoring(self):
         sys.path.insert(0, str(Path(__file__).parent.parent / "tools"))
         import ai_reference_eval as ref
