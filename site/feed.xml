@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-27T18:46:34Z</updated>
+  <updated>2026-12-28T04:11:50Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:20021f03b8ce425c</id>
+    <title>Swisscom fait face à une explosion de cyberattaques</title>
+    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/swisscom-fait-face-a-une-explosion-de-cyberattaques/"/>
+    <published>2026-12-28T04:11:50Z</published>
+    <updated>2026-12-28T04:11:50Z</updated>
+    <category term="other"/>
+    <summary>Context · LFM</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:697256dd527d8ff8</id>
     <title>China-Autos: Das Spionage-Risiko, über das kaum jemand spricht</title>
@@ -443,15 +452,6 @@
     <id>tag:watch.lucienpannatier.ch,2026:af2a8ffd6d8713fb</id>
     <title>Cyberangriffe in der Schweiz – Gehackt: Das ist im Ernstfall wichtig</title>
     <link rel="alternate" href="https://www.srf.ch/news/ratgeber/cyberangriffe-in-der-schweiz-gehackt-das-ist-im-ernstfall-wichtig"/>
-    <published>2026-12-18T14:57:19Z</published>
-    <updated>2026-12-18T14:57:19Z</updated>
-    <category term="advisory"/>
-    <summary>Advisory · SRF News</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:266516843ffa0e7b</id>
-    <title>Cyberangriffe in der Schweiz – Was tun, wenn mich digitale Ausfälle und Angriffe betreffen?</title>
-    <link rel="alternate" href="https://www.srf.ch/news/ratgeber/cyberangriffe-in-der-schweiz-was-tun-wenn-mich-digitale-ausfaelle-und-angriffe-betreffen"/>
     <published>2026-12-18T14:57:19Z</published>
     <updated>2026-12-18T14:57:19Z</updated>
     <category term="advisory"/>
