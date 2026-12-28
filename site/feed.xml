@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-28T06:24:19Z</updated>
+  <updated>2026-12-28T06:40:42Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:563777ba5da1381d</id>
+    <title>Swisscom fait face à une explosion de cyberattaques</title>
+    <link rel="alternate" href="https://www.lenouvelliste.ch/suisse/cybercriminalite-swisscom-fait-face-a-une-explosion-de-cyberattaques-1526976"/>
+    <published>2026-12-27T04:42:12Z</published>
+    <updated>2026-12-28T06:40:42Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Le Nouvelliste, watson, watson Romandie, nau.ch, Le Temps, LFM, SRF News · 7 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:880fc5ee99c01966</id>
     <title>Finma-Präsidentin warnt vor wachsenden Cyberrisiken durch KI</title>
@@ -15,15 +24,6 @@
     <updated>2026-12-28T06:24:19Z</updated>
     <category term="advisory"/>
     <summary>Advisory · nau.ch</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:7831b4b0332d4bb2</id>
-    <title>Swisscom fait face à une explosion de cyberattaques</title>
-    <link rel="alternate" href="https://www.watson.ch/fr/suisse/cybercrime/754484984-swisscom-fait-face-a-une-explosion-de-cyberattaques"/>
-    <published>2026-12-27T04:42:12Z</published>
-    <updated>2026-12-28T05:50:39Z</updated>
-    <category term="other"/>
-    <summary>Context · watson, watson Romandie, nau.ch, Le Temps, LFM, SRF News · 6 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:697256dd527d8ff8</id>
@@ -44,7 +44,7 @@
     <summary>Context · LFM</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:90cbc76e283f33e8</id>
+    <id>tag:watch.lucienpannatier.ch,2026:118f5033dafdd7d4</id>
     <title>Behörden schalten ihre Webseiten über die Festtage ab</title>
     <link rel="alternate" href="https://www.blick.ch/politik/wegen-ki-agriffen-behoerden-schalten-ihre-webseiten-ab/28457cs"/>
     <published>2026-12-16T15:30:13Z</published>
