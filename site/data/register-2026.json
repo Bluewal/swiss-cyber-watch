@@ -1012,6 +1012,28 @@
    ]
   },
   {
+   "id": "957079de27c4995e",
+   "start": "2026-12-18T18:31:00Z",
+   "org": "Transa",
+   "place": "Zurich",
+   "canton": "ZH",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "f6033c38",
+   "articles": [
+    {
+     "id": "957079de27c4995e",
+     "published": "2026-12-18T18:31:00Z",
+     "source": "watson-de",
+     "source_name": "watson",
+     "lang": "de",
+     "category": "incident",
+     "title": "Auch Transa gehackt: Möglicherweise sind Kundendaten abgeflossen",
+     "link": "https://www.watson.ch/schweiz/digital/357588854-auch-transa-gehackt-moeglicherweise-sind-kundendaten-abgeflossen"
+    }
+   ]
+  },
+  {
    "id": "80b178ee6a3f47ef",
    "start": "2026-12-18T10:24:47Z",
    "org": "Ti&m",
@@ -1037,11 +1059,11 @@
    "id": "6483cab8b996c4ec",
    "start": "2026-12-18T08:50:01Z",
    "org": "SIG",
-   "place": "Geneva",
+   "place": "Vernier",
    "canton": "GE",
    "head_office": true,
    "in_title": true,
-   "fixes": "",
+   "fixes": "f729ba1e",
    "articles": [
     {
      "id": "6483cab8b996c4ec",
@@ -1619,9 +1641,9 @@
    "id": "6f4fce817f17fab4",
    "start": "2026-12-16T09:42:52Z",
    "org": "Transports publics lausannois",
-   "place": "Lausanne",
+   "place": "Renens",
    "canton": "VD",
-   "head_office": false,
+   "head_office": true,
    "in_title": true,
    "fixes": "",
    "articles": [
@@ -1778,6 +1800,28 @@
      "category": "incident",
      "title": "Auswirkung Hackerangriff – Umsatzeinbussen: Keine Fischereipatente wegen Hackerangriff",
      "link": "https://www.srf.ch/news/schweiz/auswirkung-hackerangriff-umsatzeinbussen-keine-fischereipatente-wegen-hackerangriff"
+    }
+   ]
+  },
+  {
+   "id": "d70d1f0eb01bec8d",
+   "start": "2026-12-15T10:00:00Z",
+   "org": "Kirchgemeinde Bremgarten",
+   "place": "Bremgarten",
+   "canton": "AG",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "5b1747d6",
+   "articles": [
+    {
+     "id": "d70d1f0eb01bec8d",
+     "published": "2026-12-15T10:00:00Z",
+     "source": "inside-it",
+     "source_name": "Inside IT",
+     "lang": "de",
+     "category": "incident",
+     "title": "Sicherheitsvorfall bei Kirchgemeinde Bremgarten",
+     "link": "https://www.inside-it.ch/sicherheitsvorfall-bei-kirchgemeinde-bremgarten-20261215"
     }
    ]
   },

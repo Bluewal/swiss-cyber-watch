@@ -197,6 +197,15 @@
     <summary>Incident · 20 Minuten, Blick, Inside IT, tio.ch, LFM, Blick Romandie · 8 articles</summary>
   </entry>
   <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:957079de27c4995e</id>
+    <title>Auch Transa gehackt: Möglicherweise sind Kundendaten abgeflossen</title>
+    <link rel="alternate" href="https://www.watson.ch/schweiz/digital/357588854-auch-transa-gehackt-moeglicherweise-sind-kundendaten-abgeflossen"/>
+    <published>2026-12-18T18:31:00Z</published>
+    <updated>2026-12-18T18:31:00Z</updated>
+    <category term="incident"/>
+    <summary>Incident · watson</summary>
+  </entry>
+  <entry>
     <id>tag:watch.lucienpannatier.ch,2026:6f4fce817f17fab4</id>
     <title>Cyberattaque au tl: des données clients ont été volées</title>
     <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/romandie/vaud/lausanne/cyberattaque-au-tl-des-donnees-clients-ont-ete-volees/"/>
@@ -303,6 +312,15 @@
     <updated>2026-12-15T19:57:00Z</updated>
     <category term="incident"/>
     <summary>Incident · Le Temps, The Local Switzerland, Swisscybersecurity.net, Netzwoche, RTS, 20 Minuten · 8 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:d70d1f0eb01bec8d</id>
+    <title>Sicherheitsvorfall bei Kirchgemeinde Bremgarten</title>
+    <link rel="alternate" href="https://www.inside-it.ch/sicherheitsvorfall-bei-kirchgemeinde-bremgarten-20261215"/>
+    <published>2026-12-15T10:00:00Z</published>
+    <updated>2026-12-15T10:00:00Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Inside IT</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:e049037578a11bf8</id>
