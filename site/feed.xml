@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-28T06:55:37Z</updated>
+  <updated>2026-12-28T10:37:00Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:eda4476268792a04</id>
+    <title>Swiss financial regulator warns of growing cyber risks posed by AI</title>
+    <link rel="alternate" href="https://www.swissinfo.ch/eng/finance-banking/swiss-financial-regulator-warns-of-growing-cyber-risks-posed-by-ai/92604269"/>
+    <published>2026-12-28T10:37:00Z</published>
+    <updated>2026-12-28T10:37:00Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · Swissinfo</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:de2749723d4e61a1</id>
     <title>Swisscom sotto attacco hacker. «E non ne vediamo la fine»</title>
@@ -447,14 +456,5 @@
     <updated>2026-12-18T18:42:23Z</updated>
     <category term="policy"/>
     <summary>Policy · 20 minutes</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:957079de27c4995e</id>
-    <title>Auch Transa gehackt: Möglicherweise sind Kundendaten abgeflossen</title>
-    <link rel="alternate" href="https://www.watson.ch/schweiz/digital/357588854-auch-transa-gehackt-moeglicherweise-sind-kundendaten-abgeflossen"/>
-    <published>2026-12-18T18:31:00Z</published>
-    <updated>2026-12-18T18:31:00Z</updated>
-    <category term="incident"/>
-    <summary>Incident · watson</summary>
   </entry>
 </feed>

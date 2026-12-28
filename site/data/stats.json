@@ -448,7 +448,7 @@
   {
    "day": "2026-12-28",
    "incident": 0,
-   "other": 2
+   "other": 3
   }
  ],
  "ransomware": {
@@ -686,9 +686,9 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-28T10:47:53Z",
+  "generated": "2026-12-28T11:17:56Z",
   "7": {
-   "stories": 42,
+   "stories": 40,
    "incidents": 13,
    "incident_started": {
     "218b35aaa589f229": "2026-12-24T20:09:04Z",
@@ -789,14 +789,6 @@
      "started": ""
     },
     {
-     "name": "Bellinzona",
-     "stories": 1,
-     "incidents": 0,
-     "last": "8de68ba7b245f461",
-     "newest": "2026-12-21T11:10:40Z",
-     "started": ""
-    },
-    {
      "name": "Burgdorf",
      "stories": 1,
      "incidents": 1,
@@ -823,7 +815,7 @@
    ]
   },
   "30": {
-   "stories": 117,
+   "stories": 118,
    "incidents": 44,
    "incident_started": {
     "218b35aaa589f229": "2026-12-24T20:09:04Z",
@@ -1106,7 +1098,7 @@
    ]
   },
   "90": {
-   "stories": 128,
+   "stories": 129,
    "incidents": 45,
    "incident_started": {
     "218b35aaa589f229": "2026-12-24T20:09:04Z",
