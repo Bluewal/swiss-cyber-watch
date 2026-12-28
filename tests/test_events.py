@@ -148,6 +148,13 @@ class Authorities(unittest.TestCase):
         self.assertEqual(stories(("Ville de Lausanne", "La Ville de Lausanne victime d'une cyberattaque"),
                                  ("Ville de Lausanne", "Des pirates paralysent les services communaux"),
                                  ("Stadt Lausanne", "Hackerangriff legt Stadtverwaltung lahm")), 1)
+        # "Losanna" alone (tio.ch, 28.12.2026) is the town's name in Italian: joined by the model's answer, not a new organisation.
+        items = [{"id": f"i{n}", "title": title, "link": f"https://e.ch/i{n}", "source": f"s{n}", "kind": "press", "swiss": True,
+                  "published": f"2026-12-28T1{n}:00:00Z", "category": "incident", "ai_target": name, "ai_same": same, "places": []}
+                 for n, (name, title, same) in enumerate((("Ville de Lausanne", "Des hackers piratent et menacent Lausanne", ""),
+                                                          ("Losanna", "Gli hacker se la prendono anche con Losanna", "i0")))]
+        ev.group(items, frozenset({"lausanne", "zurich", "bern"}))
+        self.assertEqual(len({i["cluster"] for i in items}), 1)
         self.assertEqual(stories(("Kanton Bern", "Kanton Bern gehackt"), ("canton de Berne", "Vol de données à l'État")), 1)
         self.assertEqual(stories(("Zurich", "Zurich victime d'un vol de données"), ("Stadt Zürich", "Stadt Zürich gehackt"),
                                  ("Universität Zürich", "Datenleck an der Uni")), 3)

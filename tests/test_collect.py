@@ -120,6 +120,12 @@ class TickerTests(unittest.TestCase):
         later = collect.merge(list(items.values()), [], now + dt.timedelta(days=1))
         self.assertEqual({i["id"]: i["published"] for i in later}["1"], collect.iso(now), "once, not at every run")
 
+    def test_never_published_after_it_was_read(self):
+        """tio.ch, 28.12.2026: the hour of Switzerland given as UTC."""
+        item = {"id": "a", "title": "Gli hacker a Losanna", "link": "https://e.ch/a", "source": "tio-ticino", "category": "incident",
+                "swiss": True, "published": collect.iso(NOW + dt.timedelta(minutes=56))}
+        self.assertEqual(collect.merge([], [item], NOW)[0]["published"], collect.iso(NOW))
+
     def test_an_article_rewritten_for_another_attack_is_dated_from_its_new_headline(self):
         """20 Minutes, 22 and 23.12.2026: one article, its headline and address changed from Ikea to Visilab."""
         def article(n, title, link, day, source="t"):

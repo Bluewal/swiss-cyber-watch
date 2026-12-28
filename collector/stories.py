@@ -73,6 +73,8 @@ def merge(existing: list[dict], new: list[dict], now: dt.datetime) -> list[dict]
         rewritten = "+++" in item["title"] or opened.get(story_number(item), item["first_seen"]) < item["first_seen"]
         if rewritten and parse_iso(item["first_seen"]) - parse_iso(item["published"]) > TICKER_LATE:
             item["published"] = item["first_seen"]
+        # Never published after it was read: tio.ch, 28.12.2026, gave the hour of Switzerland as UTC, an hour in the future.
+        item["published"] = min(item["published"], item["first_seen"])
 
     oldest = now - dt.timedelta(days=KEEP_DAYS)
     items = [i for i in by_id.values() if parse_iso(i["published"]) >= oldest]
@@ -240,12 +242,13 @@ KINDS = {word: "=" + kind for kind, words in {
     "university": "universitat universite universita university uni"}.items() for word in words.split()}
 # The places an authority, a hospital or a university is named by, in one form for every language.
 PLACE_ALIASES = {other: name for name, others in {
-    "geneve": "genf geneva ginevra", "basel": "bale basilea", "bern": "berne berna", "zurich": "zurigo",
+    "geneve": "genf geneva ginevra", "lausanne": "losanna", "basel": "bale basilea", "bern": "berne berna", "zurich": "zurigo",
     "luzern": "lucerne lucerna", "fribourg": "freiburg friburgo", "valais": "wallis vallese", "vaud": "waadt",
     "ticino": "tessin", "neuchatel": "neuenburg", "biel": "bienne", "sion": "sitten", "jura": "giura",
     "graubunden": "grisons grigioni", "solothurn": "soleure soletta", "aargau": "argovie argovia",
     "thurgau": "thurgovie turgovia", "schaffhausen": "schaffhouse sciaffusa", "zug": "zoug zugo", "glarus": "glaris",
-    "schwyz": "schwytz svitto", "nidwalden": "nidwald", "obwalden": "obwald"}.items() for other in others.split()}
+    "schwyz": "schwytz svitto", "chur": "coire coira",
+    "delemont": "delsberg", "murten": "morat", "sierre": "siders", "brig": "brigue briga", "nidwalden": "nidwald", "obwalden": "obwald"}.items() for other in others.split()}
 SAME_WORD = {**NAME_ALIASES, **PLACE_ALIASES, **KINDS}
 
 
