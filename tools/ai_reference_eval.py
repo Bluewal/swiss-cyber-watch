@@ -6,7 +6,9 @@ article is Swiss ("no" and "unsure" both count as not Swiss, unless the line acc
 incidents, the organisation as written in the headline. A line may accept two answers: the true
 borderline cases. Every miss is listed, to check by eye: a miss can also be a mistake in the reference.
 
-Env: CF_ACCOUNT_ID, CF_AIG_TOKEN, MODELS (comma-separated), REPEATS (runs per model, default 1), REASONING, REPORT_MD,
+RULE: one more sentence tried in the question, for this test only.
+
+Env: CF_ACCOUNT_ID, CF_AIG_TOKEN, RULE, MODELS (comma-separated), REPEATS (runs per model, default 1), REASONING, REPORT_MD,
 REPORT_JSON.
 """
 import json
@@ -41,13 +43,25 @@ def score(line: dict, answer: dict | None) -> list[str]:
     return wrong
 
 
+RULE_BEFORE = "When unsure between incident and something else"  # where a rule tried goes in the question
+
+
+def with_rule(prompt: str, rule: str) -> str:
+    if rule and RULE_BEFORE not in prompt:
+        raise SystemExit("the question has changed: no place found for the rule")
+    return prompt.replace(RULE_BEFORE, f"{rule}\n{RULE_BEFORE}", 1) if rule else prompt
+
+
 def main() -> int:
     from ai_unified_eval import run  # sets the manual test's call budget: only when a test runs
     lines = json.loads((ROOT / "tests" / "reference.json").read_text(encoding="utf-8"))["titles"]
     ai.REASONING = os.environ.get("REASONING") or ai.REASONING
+    rule = (os.environ.get("RULE") or "").strip()
+    ai.UNIFIED_PROMPT = with_rule(ai.UNIFIED_PROMPT, rule)
     repeats = int(os.environ.get("REPEATS") or 1)
     models = [m.strip() for m in (os.environ.get("MODELS") or ",".join(ai.UNIFIED_MODELS)).split(",") if m.strip()]
-    md = [f"# Reference test: {len(lines)} headlines checked by hand (reasoning {ai.REASONING})\n"]
+    md = [f"# Reference test: {len(lines)} headlines checked by hand (reasoning {ai.REASONING})\n"
+          + (f"\nRule tried: {rule}\n" if rule else "")]
     results = {}
     scores = {}
     for model, r in [(m, r) for m in models for r in range(repeats)]:

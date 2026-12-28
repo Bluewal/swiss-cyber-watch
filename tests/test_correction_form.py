@@ -108,7 +108,8 @@ class RunTests(unittest.TestCase):
             (data / "items.json").write_text(json.dumps(ITEMS))
             (data / "offtopic.json").write_text(json.dumps(DROPPED))
             corr = Path(tmp) / "corrections.json"
-            start = {"_comment": "c", "items": {"https://x.ch/zoo": {"swiss": True, "note": "kept"}}}
+            start = {"_comment": "c", "items": {"https://x.ch/zoo": {"swiss": True, "note": "kept"}},
+                     "added": {"https://x.ch/m": {"title": "T", "source": "s", "published": "2026-12-15T10:00:00Z"}}}
             corr.write_text(json.dumps(start))
             with mock.patch.object(ac, "CORRECTIONS", corr), mock.patch.object(ac, "DATA", data):
                 status, msg = self.run_issue(tmp, body("https://x.ch/gastro", "Join an incident", "Aleno", "only warns", now=True), 7)
@@ -132,6 +133,7 @@ class RunTests(unittest.TestCase):
                 status, _ = self.run_issue(tmp, text7, 7, event="reopened")
                 self.assertEqual(status, "changed")
                 self.assertEqual(json.loads(corr.read_text())["items"], start["items"])
+                self.assertEqual(json.loads(corr.read_text())["added"], start["added"], "left as it was")
                 # An issue never written (made before the workflow ran): reopening writes it.
                 status, msg = self.run_issue(tmp, body("https://x.ch/aleno", "Swiss: yes"), 9, event="reopened")
                 self.assertEqual(status, "changed")
