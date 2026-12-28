@@ -1,5 +1,34 @@
 [
  {
+  "id": "c51d4273197eaeba",
+  "title": "Des hackers piratent et menacent Lausanne: cellule de crise déployée",
+  "link": "https://www.watson.ch/fr/suisse/vaud/526093714-le-site-de-la-ville-de-lausanne-pirate-par-des-hackers",
+  "source": "watson-fr",
+  "source_name": "watson Romandie",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-28T13:56:01Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Lausanne",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "Lausanne",
+  "ai_target": "Ville de Lausanne",
+  "ai_same": "",
+  "first_seen": "2026-12-28T14:17:51Z",
+  "cluster": "c51d4273197eaeba",
+  "places": [
+   "Lausanne"
+  ],
+  "zefix": [],
+  "org": "Ville de Lausanne",
+  "town": "Lausanne"
+ },
+ {
   "id": "15256a7a1e0c969d",
   "title": "«Le Temps» a aussi été victime d’une cyberattaque",
   "link": "https://www.letemps.ch/cyber/cybersecurite/le-temps-a-aussi-ete-victime-d-une-cyberattaque",
@@ -51,7 +80,9 @@
   "places": [
    "Lausanne"
   ],
-  "cluster": "d556cbb653cf7cd4"
+  "cluster": "c51d4273197eaeba",
+  "org": "Ville de Lausanne",
+  "town": "Lausanne"
  },
  {
   "id": "eda4476268792a04",

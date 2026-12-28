@@ -447,8 +447,8 @@
   },
   {
    "day": "2026-12-28",
-   "incident": 1,
-   "other": 4
+   "incident": 2,
+   "other": 3
   }
  ],
  "ransomware": {
@@ -686,11 +686,12 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-28T13:47:51Z",
+  "generated": "2026-12-28T14:17:51Z",
   "7": {
    "stories": 41,
-   "incidents": 14,
+   "incidents": 15,
    "incident_started": {
+    "c51d4273197eaeba": "2026-12-28T11:38:20Z",
     "15256a7a1e0c969d": "2026-12-28T11:44:47Z",
     "218b35aaa589f229": "2026-12-24T20:09:04Z",
     "3590d81e57d26a74": "2026-12-24T09:03:46Z",
@@ -713,6 +714,7 @@
    },
    "official": 2,
    "incident_stories": [
+    "c51d4273197eaeba",
     "15256a7a1e0c969d",
     "218b35aaa589f229",
     "3590d81e57d26a74",
@@ -769,10 +771,10 @@
     {
      "name": "Lausanne",
      "stories": 2,
-     "incidents": 1,
-     "last": "d556cbb653cf7cd4",
-     "newest": "2026-12-28T11:38:20Z",
-     "started": "2026-12-22T14:22:48Z"
+     "incidents": 2,
+     "last": "c51d4273197eaeba",
+     "newest": "2026-12-28T13:56:01Z",
+     "started": "2026-12-28T11:38:20Z"
     },
     {
      "name": "Sion",
@@ -818,8 +820,9 @@
   },
   "30": {
    "stories": 120,
-   "incidents": 45,
+   "incidents": 46,
    "incident_started": {
+    "c51d4273197eaeba": "2026-12-28T11:38:20Z",
     "15256a7a1e0c969d": "2026-12-28T11:44:47Z",
     "218b35aaa589f229": "2026-12-24T20:09:04Z",
     "3590d81e57d26a74": "2026-12-24T09:03:46Z",
@@ -868,6 +871,7 @@
    },
    "official": 12,
    "incident_stories": [
+    "c51d4273197eaeba",
     "15256a7a1e0c969d",
     "218b35aaa589f229",
     "3590d81e57d26a74",
@@ -942,10 +946,10 @@
     {
      "name": "Lausanne",
      "stories": 5,
-     "incidents": 3,
-     "last": "d556cbb653cf7cd4",
-     "newest": "2026-12-28T11:38:20Z",
-     "started": "2026-12-22T14:22:48Z"
+     "incidents": 4,
+     "last": "c51d4273197eaeba",
+     "newest": "2026-12-28T13:56:01Z",
+     "started": "2026-12-28T11:38:20Z"
     },
     {
      "name": "Baden",
@@ -1103,8 +1107,9 @@
   },
   "90": {
    "stories": 131,
-   "incidents": 46,
+   "incidents": 47,
    "incident_started": {
+    "c51d4273197eaeba": "2026-12-28T11:38:20Z",
     "15256a7a1e0c969d": "2026-12-28T11:44:47Z",
     "218b35aaa589f229": "2026-12-24T20:09:04Z",
     "3590d81e57d26a74": "2026-12-24T09:03:46Z",
@@ -1154,6 +1159,7 @@
    },
    "official": 22,
    "incident_stories": [
+    "c51d4273197eaeba",
     "15256a7a1e0c969d",
     "218b35aaa589f229",
     "3590d81e57d26a74",
@@ -1229,10 +1235,10 @@
     {
      "name": "Lausanne",
      "stories": 5,
-     "incidents": 3,
-     "last": "d556cbb653cf7cd4",
-     "newest": "2026-12-28T11:38:20Z",
-     "started": "2026-12-22T14:22:48Z"
+     "incidents": 4,
+     "last": "c51d4273197eaeba",
+     "newest": "2026-12-28T13:56:01Z",
+     "started": "2026-12-28T11:38:20Z"
     },
     {
      "name": "Baden",

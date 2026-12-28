@@ -24,6 +24,38 @@
    ]
   },
   {
+   "id": "d556cbb653cf7cd4",
+   "start": "2026-12-28T11:38:20Z",
+   "org": "Ville de Lausanne",
+   "place": "Lausanne",
+   "canton": "VD",
+   "head_office": false,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "d556cbb653cf7cd4",
+     "published": "2026-12-28T11:38:20Z",
+     "source": "20min-fr",
+     "source_name": "20 minutes",
+     "lang": "fr",
+     "category": "other",
+     "title": "Cyberattaque? Le site de la Ville de Lausanne est inaccessible",
+     "link": "https://www.20min.ch/fr/story/cyberattaque-le-site-de-la-ville-de-lausanne-est-inaccessible-103692762"
+    },
+    {
+     "id": "c51d4273197eaeba",
+     "published": "2026-12-28T13:56:01Z",
+     "source": "watson-fr",
+     "source_name": "watson Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Des hackers piratent et menacent Lausanne: cellule de crise déployée",
+     "link": "https://www.watson.ch/fr/suisse/vaud/526093714-le-site-de-la-ville-de-lausanne-pirate-par-des-hackers"
+    }
+   ]
+  },
+  {
    "id": "218b35aaa589f229",
    "start": "2026-12-24T20:09:04Z",
    "org": "McDrogerie, Benu.ch",

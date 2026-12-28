@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-28T11:44:47Z</updated>
+  <updated>2026-12-28T13:56:01Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:c51d4273197eaeba</id>
+    <title>Des hackers piratent et menacent Lausanne: cellule de crise déployée</title>
+    <link rel="alternate" href="https://www.watson.ch/fr/suisse/vaud/526093714-le-site-de-la-ville-de-lausanne-pirate-par-des-hackers"/>
+    <published>2026-12-28T11:38:20Z</published>
+    <updated>2026-12-28T13:56:01Z</updated>
+    <category term="incident"/>
+    <summary>Incident · watson Romandie, 20 minutes · 2 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:15256a7a1e0c969d</id>
     <title>«Le Temps» a aussi été victime d’une cyberattaque</title>
@@ -15,15 +24,6 @@
     <updated>2026-12-28T11:44:47Z</updated>
     <category term="incident"/>
     <summary>Incident · Le Temps</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:d556cbb653cf7cd4</id>
-    <title>Cyberattaque? Le site de la Ville de Lausanne est inaccessible</title>
-    <link rel="alternate" href="https://www.20min.ch/fr/story/cyberattaque-le-site-de-la-ville-de-lausanne-est-inaccessible-103692762"/>
-    <published>2026-12-28T11:38:20Z</published>
-    <updated>2026-12-28T11:38:20Z</updated>
-    <category term="other"/>
-    <summary>Context · 20 minutes</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:eda4476268792a04</id>
