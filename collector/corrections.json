@@ -53,6 +53,7 @@
     "https://www.swissinfo.ch/eng/foreign-affairs/swiss-foreign-minister-cassis-among-alleged-cyberattack-victims/92531546": {"hide": true, "note": "Alleged, and about a person: no organisation attacked"},
     "https://www.20min.ch/fr/story/cyberattaques-par-precaution-des-cantons-reduisent-leurs-services-en-ligne-103690284": {"hide": true, "note": "A live ticker: the headline of this address changes with every attack, in Switzerland or not"},
     "https://www.blick.ch/politik/wegen-ki-agriffen-behoerden-schalten-ihre-webseiten-ab/28457cs": {"category": "policy", "organisation": "", "same_as": "https://www.watson.ch/schweiz/digital/464397215-solothurn-basel-genf-kantone-schraenken-onlinedienste-temporaer-ein", "note": "Authorities take their sites offline over the holidays, as a precaution; RailAway is only mentioned"},
-    "https://www.watson.ch/wirtschaft/digital/508524032-swisscom-sieht-sich-mit-einer-flut-von-cyberangriffen-konfrontiert": {"category": "other", "note": "Not an incident (#440)"}
+    "https://www.watson.ch/wirtschaft/digital/508524032-swisscom-sieht-sich-mit-einer-flut-von-cyberangriffen-konfrontiert": {"category": "other", "note": "Not an incident (#440)"},
+    "https://www.lenouvelliste.ch/suisse/cybercriminalite-swisscom-fait-face-a-une-explosion-de-cyberattaques-1526976": {"category": "other", "note": "Not an incident (#441)"}
   }
 }
