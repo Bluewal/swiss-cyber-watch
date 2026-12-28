@@ -1,5 +1,25 @@
 [
  {
+  "id": "92118c72731d3d7d",
+  "title": "Swisscom fait face à une explosion de cyberattaques",
+  "link": "https://www.watson.ch/fr/suisse/cybercrime/754484984-swisscom-fait-face-a-une-explosion-de-cyberattaques",
+  "source": "watson-fr",
+  "source_name": "watson Romandie",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-28T04:51:21Z",
+  "category": "other",
+  "swiss": true,
+  "ai_category": "other",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-28T05:17:54Z",
+  "places": [],
+  "cluster": "20021f03b8ce425c"
+ },
+ {
   "id": "4c3678cab1b3d1ed",
   "title": "Swisscom sieht sich mit einer Flut von Cyberangriffen konfrontiert",
   "link": "https://www.nau.ch/news/wirtschaft/swisscom-sieht-sich-mit-einer-flut-von-cyberangriffen-konfrontiert-67219677",
