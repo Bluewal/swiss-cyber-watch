@@ -8,7 +8,7 @@
 // tells whether an article brings news (four rules tried on 25.12.2026, each one wrong somewhere), so the headline says it. An article of the same day joins its incident.
 // A line opens to show every article of the incident. Shown at first: every incident of today, at least INC_MIN and at
 // most INC_MAX (fewer on a phone); the rest behind a button that says how many of today's it hides. The red dot and
-// the lit name mark an incident first reported in the last 24 h; the orange ring glows for an update of today.
+// the lit name mark an incident first reported in the last 24 h; a grey ring, an update.
 // NARROW: the map is under the log, not beside it (style.css, .grid.board).
 // Read again when the window crosses that width: opened narrow, then widened, the log kept the phone's length and left
 // the map in the middle of an empty panel (27.12.2026). The page is drawn again after a resize (main.js).
@@ -98,15 +98,15 @@ function pickLogDay(day, from = state.incDay) {
   if (box) box.focus({ preventScroll: true });
 }
 
-// The period day by day: a point per incident first reported that day; on a day with
-// none, a ring per incident written about again. Both in one box were hard to read (27.12.2026).
+// The period day by day: a point per incident first reported that day, and nothing else. The updates are in the list, where
+// the word is written: a ring and "+1" here said nothing by themselves, and only on the days with no new incident (28.12.2026).
 function dayStrip(days, begun, updates) {
   const today = localDay(Date.now()), many = days.length > BOXES, most = Math.max(1, ...days.map((d) => begun.get(d) || 0));
   const strip = el("div", { class: "wk" + (many ? " many" : ""), role: "group", "aria-label": `New incidents per day, last ${state.days} days` });
   for (const d of days) {
     const n = begun.get(d) || 0, now = d === today, upd = updates.get(d) || 0;
     const said = `${weekdayDate(d)}: ${n ? `${n} new incident${n > 1 ? "s" : ""}` : "no new incident"}${upd ? `, ${upd} update${upd > 1 ? "s" : ""}` : ""}`;
-    const b = el("button", { type: "button", class: "wk-day" + (now ? " today" : "") + (state.incDay === d ? " active" : "") + (n || upd ? "" : " none"),
+    const b = el("button", { type: "button", class: "wk-day" + (now ? " today" : "") + (state.incDay === d ? " active" : "") + (n ? "" : " none"),
       "aria-pressed": String(state.incDay === d), "aria-label": said, title: said, "data-day": d });
     b.style.setProperty("--ember", dayInk(d));
     if (many) {
@@ -116,11 +116,8 @@ function dayStrip(days, begun, updates) {
     } else {
       const dots = el("span", { class: "wk-dots" });
       for (let i = 0; i < Math.min(n, 14); i++) dots.append(el("span", { class: "wk-dot" }));
-      if (!n) for (let i = 0; i < Math.min(upd, 6); i++) dots.append(el("span", { class: "wk-ring" }));
       b.append(now ? el("span", { class: "wk-l" }, el("span", { class: "wk-long", text: "today" }), el("span", { class: "wk-short", text: "now" })) : el("span", { class: "wk-l" }, weekdayDate(d).split(" ")[0], el("span", { class: "wk-date", text: ` ${weekdayDate(d).split(" ").slice(1).join(" ")}` })), dots,
-        // "2 updates" where there is room, "+2" on a phone (style.css); a day with new ones shows those only.
-        el("span", { class: "wk-n" + (upd && !n ? " upd" : "") }, ...(n || !upd ? [n ? String(n) : "–"]
-          : [el("span", { class: "wk-long", text: `${upd} update${upd > 1 ? "s" : ""}` }), el("span", { class: "wk-short", text: `+${upd}` })])));
+        el("span", { class: "wk-n", text: n ? String(n) : "–" }));
     }
     b.addEventListener("click", () => pickLogDay(state.incDay === d ? null : d, d));
     strip.append(b);

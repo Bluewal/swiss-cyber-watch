@@ -48,7 +48,6 @@
   --ember-4: #D14C40;
   --ember-5: #B9473F;
   --ember-6: #A24440;
-  --update: #FFB48A;
   --track: #232C3F;
   --org-fg: #EAF1FB;
   --chart-line: #c9d4e5;
@@ -948,19 +947,17 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .wk-l { color: var(--fg-dim); white-space: nowrap; }
 .wk-day.today .wk-l { color: var(--blue); }
 .wk-dots { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px; min-height: 22px; }
-.wk-dot, .wk-ring { width: 9px; height: 9px; border-radius: 50%; box-sizing: border-box; }
+.wk-dot { width: 9px; height: 9px; border-radius: 50%; box-sizing: border-box; }
 .wk-dot { background: var(--ember); }
-.wk-ring { border: 1.5px solid var(--again); }
 .wk-n { margin-top: auto; font: 700 15px/1.2 var(--display); }
 .wk-day.none .wk-n { color: var(--fg-dim); font-weight: 400; }
-.wk-n.upd { color: var(--again); }
 .wk-short { display: none; }
-/* An update is orange, wherever it is: today in full, and it glows; the days before, a little less bright. */
-.inc-upd, .wk-day { --again: color-mix(in srgb, var(--update) 78%, var(--bg-elevated)); }
-.inc-upd.now, .wk-day.today { --again: var(--update); }
+/* An update is grey, a ring and its word: an incident already told, it comes after the new ones. Of today, a little brighter. */
+.inc-upd { --again: var(--fg-dim); }
+.inc-upd.now { --again: var(--fg); }
 /* What is of today glows, and nothing else: the light of the map, kept for the present. */
 .inc-row.recent .dot { background: var(--ember-0); }
-.wk-day.today :is(.wk-dot, .wk-ring), .inc-upd.now .dot, .inc-row.recent .dot { box-shadow: 0 0 8px 1px color-mix(in srgb, var(--ember-2) 75%, transparent); }
+.wk-day.today .wk-dot, .inc-row.recent .dot { box-shadow: 0 0 8px 1px color-mix(in srgb, var(--ember-2) 75%, transparent); }
 /* The colours of an age, said once, under the map. */
 .cooling { white-space: nowrap; }
 .cooling i { display: inline-block; width: 74px; height: 6px; margin: 0 5px; border-radius: 3px; vertical-align: 1px;
@@ -1023,8 +1020,6 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 /* Words cut short where a box is too narrow for them: a phone, a tablet, or eight days in the period. */
 .inc-panel { container-type: inline-size; }
 @container (max-width: 715px) { .wk-long { display: none; } .wk-short { display: inline; } }
-.wk:has(> :nth-child(8)) .wk-n .wk-long { display: none; }
-.wk:has(> :nth-child(8)) .wk-n .wk-short { display: inline; }
 /* A very long name breaks rather than widening the page. */
 .inc-row .org, .inc-upd .u-org { overflow-wrap: anywhere; min-width: 0; }
 /* A phone: a lamp a day, with its number inside: lit for new incidents, only a ring for updates. The points of the wide
@@ -1039,7 +1034,6 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
   .wk:not(.many) .wk-n { box-sizing: border-box; width: 34px; height: 34px; margin: 0; display: grid; place-items: center; border-radius: 50%; font-size: 15px;
     /* mostly red: the ember of a fresh one is nearly white, as its number is */
     background: color-mix(in srgb, color-mix(in srgb, var(--ember) 35%, var(--crit)) 70%, var(--bg-elevated)); }
-  .wk:not(.many) .wk-n.upd { background: none; border: 1.5px solid var(--again); font-size: 13px; }
   .wk:not(.many) .wk-day.none .wk-n { background: none; }
   .wk:not(.many) .wk-day.today:not(.none) .wk-n { box-shadow: 0 0 10px 1px color-mix(in srgb, var(--ember-2) 60%, transparent); }
 }
