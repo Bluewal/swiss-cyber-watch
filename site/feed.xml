@@ -5,25 +5,25 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-28T13:56:01Z</updated>
+  <updated>2026-12-28T14:28:14Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:c51d4273197eaeba</id>
-    <title>Des hackers piratent et menacent Lausanne: cellule de crise déployée</title>
-    <link rel="alternate" href="https://www.watson.ch/fr/suisse/vaud/526093714-le-site-de-la-ville-de-lausanne-pirate-par-des-hackers"/>
-    <published>2026-12-28T11:38:20Z</published>
-    <updated>2026-12-28T13:56:01Z</updated>
+    <id>tag:watch.lucienpannatier.ch,2026:15256a7a1e0c969d</id>
+    <title>«Le Temps» victime d'une cyberattaque</title>
+    <link rel="alternate" href="https://www.blick.ch/fr/suisse/le-temps-noms-prenoms-et-adresses-e-mail-derobes-apres-une-cyberattaque/whepzh2"/>
+    <published>2026-12-28T11:44:47Z</published>
+    <updated>2026-12-28T14:28:14Z</updated>
     <category term="incident"/>
-    <summary>Incident · watson Romandie, 20 minutes · 2 articles</summary>
+    <summary>Incident · Blick Romandie, Le Temps · 2 articles</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:15256a7a1e0c969d</id>
-    <title>«Le Temps» a aussi été victime d’une cyberattaque</title>
-    <link rel="alternate" href="https://www.letemps.ch/cyber/cybersecurite/le-temps-a-aussi-ete-victime-d-une-cyberattaque"/>
-    <published>2026-12-28T11:44:47Z</published>
-    <updated>2026-12-28T11:44:47Z</updated>
+    <id>tag:watch.lucienpannatier.ch,2026:c51d4273197eaeba</id>
+    <title>La Ville de Lausanne visée par une attaque informatique</title>
+    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/romandie/vaud/lausanne/la-ville-de-lausanne-visee-par-une-attaque-informatique/"/>
+    <published>2026-12-28T11:38:20Z</published>
+    <updated>2026-12-28T14:20:15Z</updated>
     <category term="incident"/>
-    <summary>Incident · Le Temps</summary>
+    <summary>Incident · LFM, watson Romandie, 20 minutes · 3 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:eda4476268792a04</id>

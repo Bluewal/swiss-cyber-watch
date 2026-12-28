@@ -20,6 +20,16 @@
      "category": "incident",
      "title": "«Le Temps» a aussi été victime d’une cyberattaque",
      "link": "https://www.letemps.ch/cyber/cybersecurite/le-temps-a-aussi-ete-victime-d-une-cyberattaque"
+    },
+    {
+     "id": "766d534b5d718c9b",
+     "published": "2026-12-28T14:28:14Z",
+     "source": "blick-fr",
+     "source_name": "Blick Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "«Le Temps» victime d'une cyberattaque",
+     "link": "https://www.blick.ch/fr/suisse/le-temps-noms-prenoms-et-adresses-e-mail-derobes-apres-une-cyberattaque/whepzh2"
     }
    ]
   },
@@ -52,6 +62,16 @@
      "category": "incident",
      "title": "Des hackers piratent et menacent Lausanne: cellule de crise déployée",
      "link": "https://www.watson.ch/fr/suisse/vaud/526093714-le-site-de-la-ville-de-lausanne-pirate-par-des-hackers"
+    },
+    {
+     "id": "d74cd209a3d19089",
+     "published": "2026-12-28T14:20:15Z",
+     "source": "lfm",
+     "source_name": "LFM",
+     "lang": "fr",
+     "category": "incident",
+     "title": "La Ville de Lausanne visée par une attaque informatique",
+     "link": "https://www.lfm.ch/actualite/suisse/romandie/vaud/lausanne/la-ville-de-lausanne-visee-par-une-attaque-informatique/"
     }
    ]
   },

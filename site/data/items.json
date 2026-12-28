@@ -1,5 +1,66 @@
 [
  {
+  "id": "766d534b5d718c9b",
+  "title": "«Le Temps» victime d'une cyberattaque",
+  "link": "https://www.blick.ch/fr/suisse/le-temps-noms-prenoms-et-adresses-e-mail-derobes-apres-une-cyberattaque/whepzh2",
+  "source": "blick-fr",
+  "source_name": "Blick Romandie",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-28T14:28:14Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Genève",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Le Temps",
+  "ai_same": "15256a7a1e0c969d",
+  "first_seen": "2026-12-28T14:47:53Z",
+  "cluster": "15256a7a1e0c969d",
+  "places": [
+   "Geneva"
+  ],
+  "zefix": [
+   "Genève"
+  ],
+  "place_seat": true,
+  "org": "Le Temps",
+  "town": "Geneva"
+ },
+ {
+  "id": "d74cd209a3d19089",
+  "title": "La Ville de Lausanne visée par une attaque informatique",
+  "link": "https://www.lfm.ch/actualite/suisse/romandie/vaud/lausanne/la-ville-de-lausanne-visee-par-une-attaque-informatique/",
+  "source": "lfm",
+  "source_name": "LFM",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-28T14:20:15Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Lausanne",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "Lausanne",
+  "ai_target": "Ville de Lausanne",
+  "ai_same": "c51d4273197eaeba",
+  "first_seen": "2026-12-28T14:47:53Z",
+  "cluster": "c51d4273197eaeba",
+  "places": [
+   "Lausanne"
+  ],
+  "zefix": [],
+  "org": "Ville de Lausanne",
+  "town": "Lausanne"
+ },
+ {
   "id": "c51d4273197eaeba",
   "title": "Des hackers piratent et menacent Lausanne: cellule de crise déployée",
   "link": "https://www.watson.ch/fr/suisse/vaud/526093714-le-site-de-la-ville-de-lausanne-pirate-par-des-hackers",
