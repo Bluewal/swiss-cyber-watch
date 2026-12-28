@@ -2,28 +2,6 @@
  "year": 2026,
  "incidents": [
   {
-   "id": "01156ad2ef2a5cb9",
-   "start": "2026-12-28T16:14:10Z",
-   "org": "Losanna",
-   "place": "Lausanne",
-   "canton": "VD",
-   "head_office": true,
-   "in_title": true,
-   "fixes": "",
-   "articles": [
-    {
-     "id": "01156ad2ef2a5cb9",
-     "published": "2026-12-28T16:14:10Z",
-     "source": "tio-ticino",
-     "source_name": "tio.ch",
-     "lang": "it",
-     "category": "incident",
-     "title": "Gli hacker se la prendono anche con Losanna",
-     "link": "https://www.tio.ch/svizzera/cronaca/1970733/attacco-losanna-misure-servizi-citta"
-    }
-   ]
-  },
-  {
    "id": "15256a7a1e0c969d",
    "start": "2026-12-28T11:44:47Z",
    "org": "Le Temps",
@@ -52,6 +30,16 @@
      "category": "incident",
      "title": "«Le Temps» victime d'une cyberattaque",
      "link": "https://www.blick.ch/fr/suisse/le-temps-noms-prenoms-et-adresses-e-mail-derobes-apres-une-cyberattaque/whepzh2"
+    },
+    {
+     "id": "ab19298ca04e679d",
+     "published": "2026-12-28T15:25:47Z",
+     "source": "watson-fr",
+     "source_name": "watson Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Des pirates informatiques s’en prennent au Temps",
+     "link": "https://www.watson.ch/fr/suisse/medias/167593864-des-pirates-informatiques-s-en-prennent-au-temps"
     }
    ]
   },
@@ -124,6 +112,16 @@
      "category": "incident",
      "title": "La Ville de Lausanne visée par une attaque informatique",
      "link": "https://www.lenouvelliste.ch/suisse/la-ville-de-lausanne-visee-par-une-attaque-informatique-1527039"
+    },
+    {
+     "id": "01156ad2ef2a5cb9",
+     "published": "2026-12-28T16:14:10Z",
+     "source": "tio-ticino",
+     "source_name": "tio.ch",
+     "lang": "it",
+     "category": "incident",
+     "title": "Gli hacker se la prendono anche con Losanna",
+     "link": "https://www.tio.ch/svizzera/cronaca/1970733/attacco-losanna-misure-servizi-citta"
     }
    ]
   },

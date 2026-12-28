@@ -20,13 +20,47 @@
   "ai_target": "Losanna",
   "ai_same": "c51d4273197eaeba",
   "first_seen": "2026-12-28T15:17:51Z",
-  "cluster": "01156ad2ef2a5cb9",
+  "cluster": "c51d4273197eaeba",
   "places": [
    "Lausanne"
   ],
-  "place_seat": true,
-  "org": "Losanna",
+  "same_as": "https://www.watson.ch/fr/suisse/vaud/526093714-le-site-de-la-ville-de-lausanne-pirate-par-des-hackers",
+  "corrected": true,
+  "zefix": [],
+  "org": "Ville de Lausanne",
   "town": "Lausanne"
+ },
+ {
+  "id": "ab19298ca04e679d",
+  "title": "Des pirates informatiques s’en prennent au Temps",
+  "link": "https://www.watson.ch/fr/suisse/medias/167593864-des-pirates-informatiques-s-en-prennent-au-temps",
+  "source": "watson-fr",
+  "source_name": "watson Romandie",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-28T15:25:47Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Genève",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Le Temps",
+  "ai_same": "15256a7a1e0c969d",
+  "first_seen": "2026-12-28T15:44:44Z",
+  "cluster": "15256a7a1e0c969d",
+  "places": [
+   "Geneva"
+  ],
+  "zefix": [
+   "Genève"
+  ],
+  "place_seat": true,
+  "org": "Le Temps",
+  "town": "Geneva"
  },
  {
   "id": "33b304fe2ce4148f",
