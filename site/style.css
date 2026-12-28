@@ -35,7 +35,6 @@
   --radius-in: 6px;
   --shadow: rgba(0, 0, 0, .9);
   --tip-shadow: rgba(0, 0, 0, .45);
-  --partial: rgba(124, 139, 166, .07);
   /* The map's dots, lit from above: the northernmost, the southernmost. */
   --map-top: #42588A;
   --map-low: #202E52;
@@ -105,7 +104,7 @@ button, select, input { font: inherit; color: inherit; }
 /* The light of the site, one recipe: a tight halo and a wide faint one, in the element's colour (--c). It is lit when
    something happened (an incident of the last 24 hours, an unusual day or month, something new to the reader, a
    fault), never for decoration nor for the claims of criminals. What is fine stays unlit, but the lamp by the name. */
-.brand .dot, .id-st .st.warn, .lamp.ko, .lamp-inline.crit, .lamp-inline.on, .reg-days i, .reg-line li::before {
+.brand .dot, .id-st .st.warn, .lamp.ko, .reg-days i, .reg-line li::before {
   box-shadow: 0 0 4px color-mix(in srgb, var(--c) 70%, transparent), 0 0 14px color-mix(in srgb, var(--c) 38%, transparent); }
 .kpi.lit .num { text-shadow: 0 0 6px color-mix(in srgb, currentColor 22%, transparent), 0 0 26px color-mix(in srgb, currentColor 38%, transparent); }
 .chart rect.bar.lit { filter: drop-shadow(0 0 2px color-mix(in srgb, var(--c) 35%, transparent)) drop-shadow(0 0 9px color-mix(in srgb, var(--c) 38%, transparent)); }
@@ -239,7 +238,7 @@ main { padding-bottom: 40px; }
   .id-r { max-width: none; padding: 0 26px 22px; }
   .id-acts { align-items: flex-start; }
 }
-/* Phone: a shorter title bar, the command without its host, the first sentence of the tagline. The word of the status only
+/* Phone: a shorter title bar, the command without its host, the start of the tagline. The word of the status only
    when something is wrong (it then takes the room of the path): the lamp is enough. */
 @media (max-width: 600px) {
   .idband { margin: 12px 0 10px; }
@@ -251,9 +250,12 @@ main { padding-bottom: 40px; }
   .id-l { padding: 0 16px 11px; }
   .id-r { padding: 0 16px 14px; }
   .tagline { font-size: 14px; margin-top: 3px; text-wrap: balance; }
-  .tagline span { display: none; }  /* a phone: the first sentence */
+  .tagline span { display: none; }  /* a phone: what it is, in one line */
   .id-st { gap: 12px; }
   .pill { padding-inline: 10px; gap: 7px; }
+  /* One note at a time: read, it gives its place to the next. */
+  .idband:has(+ .kpis:empty) .id-r { display: block; min-height: 48px; }
+  .pill:not([hidden], .read) ~ .pill, .pill.read:has(~ .pill:not([hidden], .read)) { display: none; }
 }
 /* The smallest phones: no room for the path, nor for the count beside the word of a fault. */
 @media (max-width: 374px) { .id-bar .path, .id-st:has(.it.warn) .src { display: none; } .id-st { gap: 10px; } }
@@ -288,7 +290,7 @@ main { padding-bottom: 40px; }
 /* Before the data: the tiles' room is kept, so the page does not jump down when they arrive (layout shift). */
 .kpis:empty { min-height: 181px; }
 @media (max-width: 1000px) { .kpis:empty { min-height: 378px; } }
-@media (max-width: 600px) { .kpis:empty { min-height: 319px; } }
+@media (max-width: 600px) { .kpis:empty { min-height: 221px; } }
 /* On narrower screens the incident list sits above the map: its room is kept too (about five stories). */
 @media (max-width: 1000px) { .incidents:has(> .empty.loading) { min-height: 620px; } }
 .kpi { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px 16px; background: var(--panel); box-shadow: var(--lift); color: inherit; text-decoration: none; transition: border-color .2s, transform .2s; }
@@ -303,8 +305,6 @@ main { padding-bottom: 40px; }
 .kpi.warn .k-lbl, .kpi.warn .num { color: var(--warn); }
 .kpi.dim .k-lbl { color: var(--fg-dim); }
 .kpi.dim .num { color: var(--fg-strong); }
-/* The period of a tile or a panel: blue when it follows the one picked at the top, grey when it has its own. */
-.k-win.on { color: var(--blue); }
 /* A panel's header: its title, then its period or the switch that picks it; under the title where both do not fit. */
 .p-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 12px; margin-bottom: 14px; }
 .panel .p-head h2 { margin-bottom: 0; }
@@ -344,11 +344,14 @@ main { padding-bottom: 40px; }
 @media (max-width: 1000px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) {
   .kpis { gap: 10px; margin-top: 10px; }
-  .kpi { padding: 14px 15px 13px; }
-  .kpi .num { font-size: 2rem; margin: 10px 0 9px; }
-  .spark { height: 22px; margin-bottom: 7px; }
-  .k-meta { font-size: 12.5px; white-space: normal; }
+  /* The bars beside the figure, not under it: the first incident is on the first screen. */
+  .kpi { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 8px 12px; padding: 11px 14px 10px; }
+  .k-top, .k-meta { grid-column: 1 / -1; }
+  .kpi .num { font-size: 1.85rem; margin: 0; }
+  .spark { height: 24px; margin: 0; }
+  .k-meta { font-size: 12.5px; }
 }
+@media (max-width: 374px) { .k-meta { white-space: normal; } }
 /* Key figure words that depend on the width (see tile() in js/figures.js). */
 /* The end of a long label ("critical infra-structure") only where it fits on one line. */
 @media (min-width: 1001px) and (max-width: 1240px) { .kpi .k-end { display: none; } }
@@ -375,28 +378,21 @@ main { padding-bottom: 40px; }
 .lede strong { color: var(--fg); font-weight: 500; }
 .subhead { font-size: 12px; color: var(--fg-dim); letter-spacing: .05em; margin: 18px 0 10px; display: flex; align-items: center; gap: 8px; }
 .subhead::before { content: "›"; color: var(--blue); font-weight: 700; }
-.lamp-inline { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin: 0 5px 0 10px; }
 /* A legend's sign and its words stay on one line; its margin is after it, so a line never starts indented. */
 .lg { white-space: nowrap; margin-right: 6px; }
 .lede .lg > span { margin-left: 0; }
 .panel-foot .lg, .lg:last-child { margin-right: 0; }
-.lamp-inline.crit { --c: var(--crit); background: var(--c); }
 /* Legend of the map's sonar ping: a dot with the same expanding ring. */
 .ping-inline { display: inline-block; position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); margin: 0 5px 0 10px; }
 .ping-inline::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.4px solid var(--blue); animation: sonar-legend 3.5s ease-out infinite; }
 .ping-inline.inc { background: var(--crit); }
 .ping-inline.inc::after { border-color: var(--crit); }
 @keyframes sonar-legend { 0% { opacity: .9; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(2.4); } }
-.lamp-inline.on { --c: var(--blue); background: var(--c); }
 .no-hits .panel-foot { display: none; }
 .no-place { color: var(--fg-dim); font-size: 13px; }
 .empty { color: var(--fg-dim); font-size: 13px; }
 .empty::before { content: "# "; color: var(--fg-faint); }
 
-/* Coverage */
-.chart rect.partial { fill: var(--partial); }
-.chart .partial-edge { stroke: var(--blue); stroke-width: 1; stroke-dasharray: 3 3; opacity: .7; }
-.chart .partial-label { fill: var(--fg-dim); font: 11px var(--mono); }
 
 /* Map */
 .map-panel { display: flex; flex-direction: column; }
@@ -455,8 +451,8 @@ main { padding-bottom: 40px; }
 /* Incidents */
 .incidents { display: flex; flex-direction: column; }
 /* Incident log: a day header, then one line per story; a line opens to list every article. */
-.inc-day { display: flex; align-items: center; gap: 10px; color: var(--fg); font: 500 13px/1.6 var(--mono); padding: 16px 0 1px; }
-.inc-day::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.inc-day { display: flex; align-items: baseline; gap: 10px; color: var(--fg-strong); font: 500 13px/1.6 var(--mono); padding: 16px 0 1px; }
+.inc-day::after { content: ""; flex: 1; align-self: center; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--fg-dim) 70%, transparent), var(--border)); }
 .inc-day span + span { order: 1; color: var(--fg-dim); font-weight: 400; }
 .inc-day:first-child { padding-top: 0; }
 .inc-row { border-bottom: 1px solid var(--border); scroll-margin-top: 76px; }
@@ -464,20 +460,15 @@ main { padding-bottom: 40px; }
 .inc-row summary { display: grid; grid-template-columns: 8px minmax(0, 1fr); column-gap: 10px; row-gap: 5px; padding: 13px 0; cursor: pointer; list-style: none; }
 .inc-row summary::-webkit-details-marker { display: none; }
 .inc-row summary > :not(.dot) { grid-column: 2; }
-.inc-row .dot { grid-row: 1 / span 2; align-self: start; margin-top: 11px; width: 8px; height: 8px; background: var(--crit); opacity: .8; animation: none; }
+.inc-row .dot { grid-row: 1 / span 2; align-self: start; margin-top: 11px; width: 8px; height: 8px; background: var(--ember, var(--crit)); animation: none; }
 /* Who was hit, and where; the headline under it; how many outlets, at the end of the first line where there is room. */
 .inc-row .who { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; color: var(--fg-dim); font: 13px/1.6 var(--read); }
 .inc-row .org { color: var(--org-fg); font: 700 17px/1.6 var(--mono); }
 /* Headlines in a reading font, at most two lines: the full title is in the open line and on the article. */
 .inc-row .t { font-family: var(--read); font-size: 14.5px; font-weight: 400; letter-spacing: 0; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.inc-row .t a { color: var(--fg); padding-block: 3px; }  /* a touch target of 24 px or more */
+.inc-row .t a { color: color-mix(in srgb, var(--fg) 45%, var(--org-fg)); padding-block: 3px; }  /* a touch target of 24 px or more */
 .inc-row .who:not(:has(.org)) + .t a { color: var(--fg-strong); font-weight: 500; }  /* no organisation named: the headline leads */
 .inc-row .t a:hover { color: var(--blue); }
-@media (min-width: 861px) {
-  .inc-row summary { grid-template-columns: 8px minmax(0, 1fr) auto; }
-  .inc-row summary > .t { grid-column: 2 / -1; }
-}
-.inc-row summary:hover .dot { opacity: 1; }
 /* An incident opens softly: its articles fade in, and the room for them grows where the browser can do it. */
 @media (prefers-reduced-motion: no-preference) {
   .inc-row[open] > ul { animation: inc-open .22s ease-out; }
@@ -514,7 +505,6 @@ main { padding-bottom: 40px; }
 /* Quiet: the red figure is the first tile's; this one follows the period picked. */
 .inc-count b { color: var(--fg-strong); font-weight: 700; }
 .inc-count .k { color: var(--fg); }
-/* Under the incident log: a missing incident can be reported (about.html#corrections). */
 
 /* Charts */
 .chart { width: 100%; height: 150px; }
@@ -912,15 +902,8 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .map-panel { contain: layout; }
 /* The list by day: a day's line crosses it, brighter near the date; the lines between incidents start at the names.
    Red is kept for the lamps: an incident first reported that day; what is only in the news again has none. */
-.inc-day { color: var(--fg-strong); padding-top: 22px; }
-.inc-day::after { background: linear-gradient(90deg, color-mix(in srgb, var(--fg-dim) 70%, transparent), var(--border)); }
 .inc-group .inc-row:not(:last-child) { border-image: linear-gradient(90deg, transparent 18px, var(--border) 18px) 1; }
 .inc-day span + span.n { color: var(--fg); }
-.inc-row .dot { opacity: 1; }
-/* Two levels: what is new is bright, name and headline; what is only in the news again steps back into grey. */
-.inc-row .t a { color: color-mix(in srgb, var(--fg) 45%, var(--org-fg)); }
-.inc-row .t a:hover { color: var(--blue); }
-/* While the reader slides, what pulses elsewhere holds its breath: all the machine's time is for the light. */
 
 /* The incident log, redrawn (27.12.2026): the period day by day, one line an incident, the map beside it. */
 /* Incidents take three fifths of the width and the map two: a line needs the room for its name, place, headline and
@@ -947,16 +930,14 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .wk-day:hover { border-color: var(--border-bright); }
 .wk-day.today { border-color: var(--border-bright); }
 .wk-day.active { border-color: var(--blue); background: var(--glow); }
-.wk-l { color: var(--fg-dim); white-space: nowrap; }
+.wk-l { color: var(--fg); white-space: nowrap; }
 .wk-day.today .wk-l { color: var(--blue); }
 .wk-dots { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px; min-height: 22px; }
-.wk-dot { width: 9px; height: 9px; border-radius: 50%; box-sizing: border-box; }
-.wk-dot { background: var(--ember); }
+.wk-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ember); }
 .wk-n { margin-top: auto; font: 700 15px/1.2 var(--display); }
 .wk-day.none .wk-n { color: var(--fg-dim); font-weight: 400; }
 .wk-short { display: none; }
 /* What is of today glows, and nothing else: the light of the map, kept for the present. */
-.inc-row .dot { background: var(--ember, var(--crit)); }
 .wk-day.today .wk-dot, .inc-row.recent .dot { box-shadow: 0 0 8px 1px color-mix(in srgb, var(--ember-2) 75%, transparent); }
 /* The colours of an age, said once, under the map. */
 .cooling { white-space: nowrap; }
@@ -989,12 +970,6 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
   .inc-row .srcn b { font: 700 16px/1.2 var(--display); }
   .inc-row .srcn.one { color: var(--fg-strong); font: 700 13px/1.6 var(--display); }
 }
-
-/* An incident known before, written about again that day: one line, its name and that day's headline. */
-/* Beside the map there is room for one line only: a long headline is cut, it is whole on the article. */
-@media (min-width: 861px) {
-}
-/* A phone: the headline under the name, not under the ring. */
 
 /* A day picked above the log: its lines come in one after the other; the day itself lights up softly. */
 .inc-day.row-in { animation: row-in .32s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 28ms); }
@@ -1035,12 +1010,9 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 }
 
 /* The day leads: the log is read by day, and its day was the smallest text of it (27.12.2026). */
-.inc-day { padding-top: 26px; align-items: baseline; }
-.inc-day::after { align-self: center; }
 .inc-day > span:first-child { font: 700 18px/1.4 var(--display); letter-spacing: -.01em; white-space: nowrap; }
 .inc-day .d-date { color: var(--fg-dim); font: 400 13px/1.4 var(--mono); letter-spacing: 0; margin-left: 4px; }
 .inc-day > span + span { white-space: nowrap; }
-.wk-l { color: var(--fg); }
 @media (max-width: 385px) { .inc-day > span:first-child { font-size: 16px; } .inc-day { gap: 8px; } }
 /* The smallest phones: "Today" alone when something is said at the end of its line. */
 @container (max-width: 285px) { .inc-day:has(> span + span) .d-date { display: none; } }
@@ -1053,5 +1025,4 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .inc-row .srcn .u { color: var(--fg-dim); font: 400 12px/1.2 var(--mono); }
 @media (max-width: 600px) { .inc-row .srcn .u { font-size: 11px; letter-spacing: -.02em; } }
 .inc-log .inc-day.before { padding-top: 16px; }
-/* A phone: an update is two lines, its name and one line of its headline; days of updates alone pushed the new incidents down (27.12.2026). */
 
