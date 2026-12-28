@@ -42,13 +42,12 @@
   /* An attack's light, from the hour it is reported to two weeks later: almost white, then the red of the incidents,
      darker and darker: one hue, so red says incident at any age and never drifts towards the blue of the map. */
   --ember-0: #FFE9DC;
-  --ember-1: #FF9A78;
-  --ember-2: #FA6A4B;
-  --ember-3: #EC5540;
-  --ember-4: #D14C40;
-  --ember-5: #B9473F;
-  --ember-6: #A24440;
-  --update: #FFB48A;
+  --ember-1: #FFA988;
+  --ember-2: #FF7856;
+  --ember-3: #F24D37;
+  --ember-4: #CE362E;
+  --ember-5: #A83231;
+  --ember-6: #833032;
   --track: #232C3F;
   --org-fg: #EAF1FB;
   --chart-line: #c9d4e5;
@@ -211,6 +210,9 @@ main { padding-bottom: 40px; }
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 .pill:is(.visit, .claim) .d { background: var(--c); box-shadow: 0 0 8px 1px color-mix(in srgb, var(--c) 75%, transparent); animation: pulse 2.4s ease-in-out 1s 3; }
 .pill.visit .d { background: var(--ember-0); box-shadow: 0 0 9px 2px var(--c); }
+/* An incident known before, back in the news: the same red, cooler, and the ring of its line in the log. */
+.pill.visit.again { --c: var(--ember-4); --beam: 34%; }
+.pill.visit.again .d { background: none; box-sizing: border-box; border: 1.5px solid var(--ember-2); box-shadow: none; animation: none; }
 .pill:is(.visit, .claim):is(:hover, :focus-visible)::before { background: var(--c); }
 .pill .when::after { content: none !important; }
 .pill .when { color: var(--fg-dim); }
@@ -948,19 +950,14 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .wk-l { color: var(--fg-dim); white-space: nowrap; }
 .wk-day.today .wk-l { color: var(--blue); }
 .wk-dots { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px; min-height: 22px; }
-.wk-dot, .wk-ring { width: 9px; height: 9px; border-radius: 50%; box-sizing: border-box; }
+.wk-dot { width: 9px; height: 9px; border-radius: 50%; box-sizing: border-box; }
 .wk-dot { background: var(--ember); }
-.wk-ring { border: 1.5px solid var(--again); }
 .wk-n { margin-top: auto; font: 700 15px/1.2 var(--display); }
 .wk-day.none .wk-n { color: var(--fg-dim); font-weight: 400; }
-.wk-n.upd { color: var(--again); }
 .wk-short { display: none; }
-/* An update is orange, wherever it is: today in full, and it glows; the days before, a little less bright. */
-.inc-upd, .wk-day { --again: color-mix(in srgb, var(--update) 78%, var(--bg-elevated)); }
-.inc-upd.now, .wk-day.today { --again: var(--update); }
 /* What is of today glows, and nothing else: the light of the map, kept for the present. */
-.inc-row.recent .dot { background: var(--ember-0); }
-.wk-day.today :is(.wk-dot, .wk-ring), .inc-upd.now .dot, .inc-row.recent .dot { box-shadow: 0 0 8px 1px color-mix(in srgb, var(--ember-2) 75%, transparent); }
+.inc-row .dot { background: var(--ember, var(--crit)); }
+.wk-day.today .wk-dot, .inc-row.recent .dot { box-shadow: 0 0 8px 1px color-mix(in srgb, var(--ember-2) 75%, transparent); }
 /* The colours of an age, said once, under the map. */
 .cooling { white-space: nowrap; }
 .cooling i { display: inline-block; width: 74px; height: 6px; margin: 0 5px; border-radius: 3px; vertical-align: 1px;
@@ -981,6 +978,9 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .inc-row .cv { display: flex; align-items: center; gap: 10px; margin-top: 3px; }
 .inc-row .who .seg { color: var(--fg-dim); white-space: nowrap; }
 .inc-row .who .added { color: var(--ember-0); }
+.inc-row .who .back { color: var(--fg); }
+.inc-row.again .dot { background: none; box-sizing: border-box; border: 1.5px solid var(--ember); box-shadow: none; }
+.inc-row .who .updated.now { color: var(--fg-strong); }
 @media (min-width: 861px) {
   .inc-row summary { grid-template-columns: 8px minmax(0, 1fr) auto; column-gap: 16px; }
   .inc-row summary > .t { grid-column: 2; }
@@ -991,43 +991,25 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 }
 
 /* An incident known before, written about again that day: one line, its name and that day's headline. */
-.inc-upd.hot { background-color: var(--fill); }
-.inc-upd { display: flex; border-radius: var(--radius-in); transition: background-color .2s; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding: 9px 0; border-bottom: 1px solid var(--border); font: 14px/1.6 var(--read); }
-.inc-upd:last-child { border-bottom: 0; }
-.inc-upd a { text-decoration: none; }
-.inc-upd .u-t a { color: inherit; }
-.inc-upd a:hover { color: var(--blue); }
-.inc-upd .dot { --c: var(--again); box-sizing: border-box; width: 8px; height: 8px; background: none; border: 1.5px solid var(--c); animation: none; flex: none; align-self: center; margin-top: 0; }
-.inc-upd .k { color: var(--again); font: 500 12px/1.6 var(--mono); }
-.inc-upd .u-org { color: var(--fg-strong); font: 700 14.5px/1.6 var(--mono); padding-block: 3px; }
-.inc-upd .u-t { color: var(--fg-dim); min-width: 0; }
-.inc-upd .u-t a { padding-block: 3px; }
 /* Beside the map there is room for one line only: a long headline is cut, it is whole on the article. */
 @media (min-width: 861px) {
-  .inc-upd { flex-wrap: nowrap; }
-  .inc-upd .k { flex: none; }
-  .inc-upd .u-org { flex: 0 0 auto; max-width: 60%; }
-  .inc-upd .u-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 /* A phone: the headline under the name, not under the ring. */
-@media (max-width: 860px) { .inc-upd .u-t { flex-basis: 100%; padding-left: 18px; } }
-.upd-more { align-self: flex-start; margin: 8px 0 4px 18px; }
+
 /* A day picked above the log: its lines come in one after the other; the day itself lights up softly. */
-.inc-day.row-in, .inc-upd.row-in { animation: row-in .32s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 28ms); }
+.inc-day.row-in { animation: row-in .32s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 28ms); }
 .wk-day.active { animation: wk-pick .3s ease-out; }
 @keyframes wk-pick { from { background-color: transparent; } }
-@media (prefers-reduced-motion: reduce) { .inc-day.row-in, .inc-upd.row-in, .wk-day.active { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .inc-day.row-in, .wk-day.active { animation: none; } }
 /* A day is picked: the others step back, so it shows that the log is only that day. */
 .wk:has(.wk-day.active) .wk-day:not(.active) { opacity: .6; }
 .wk:has(.wk-day.active) .wk-day:not(.active):is(:hover, :focus-visible) { opacity: 1; }
 /* Words cut short where a box is too narrow for them: a phone, a tablet, or eight days in the period. */
 .inc-panel { container-type: inline-size; }
 @container (max-width: 715px) { .wk-long { display: none; } .wk-short { display: inline; } }
-.wk:has(> :nth-child(8)) .wk-n .wk-long { display: none; }
-.wk:has(> :nth-child(8)) .wk-n .wk-short { display: inline; }
 /* A very long name breaks rather than widening the page. */
-.inc-row .org, .inc-upd .u-org { overflow-wrap: anywhere; min-width: 0; }
-/* A phone: a lamp a day, with its number inside: lit for new incidents, only a ring for updates. The points of the wide
+.inc-row .org { overflow-wrap: anywhere; min-width: 0; }
+/* A phone: a lamp a day, with its number inside: lit for new incidents. The points of the wide
    boxes piled up three rows high there (27.12.2026); the dates are in the log, right under. */
 @container (max-width: 520px) {
   .wk:not(.many) { gap: 2px; margin-bottom: 10px; }
@@ -1037,9 +1019,8 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
   .wk:not(.many) .wk-l .wk-long { display: inline; }
   .wk:not(.many) .wk-l .wk-short { display: none; }
   .wk:not(.many) .wk-n { box-sizing: border-box; width: 34px; height: 34px; margin: 0; display: grid; place-items: center; border-radius: 50%; font-size: 15px;
-    /* mostly red: the ember of a fresh one is nearly white, as its number is */
-    background: color-mix(in srgb, color-mix(in srgb, var(--ember) 35%, var(--crit)) 70%, var(--bg-elevated)); }
-  .wk:not(.many) .wk-n.upd { background: none; border: 1.5px solid var(--again); font-size: 13px; }
+    background: color-mix(in srgb, var(--ember) 88%, var(--bg-elevated)); }
+  .wk:not(.many) .wk-day.today:not(.none) .wk-n { color: var(--bg-elevated); }
   .wk:not(.many) .wk-day.none .wk-n { background: none; }
   .wk:not(.many) .wk-day.today:not(.none) .wk-n { box-shadow: 0 0 10px 1px color-mix(in srgb, var(--ember-2) 60%, transparent); }
 }
@@ -1067,10 +1048,10 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .inc-log .inc-day { padding-top: 16px; }
 .inc-log .inc-day:first-child { padding-top: 0; }
 .inc-log .inc-group { margin-bottom: 0; padding-bottom: 0; }
-.inc-log .inc-upd { padding-block: 7px; }
+
 /* The number says what it counts, on its own line: a "sources" over the list stood above "no new incident" (27.12.2026). */
 .inc-row .srcn .u { color: var(--fg-dim); font: 400 12px/1.2 var(--mono); }
 @media (max-width: 600px) { .inc-row .srcn .u { font-size: 11px; letter-spacing: -.02em; } }
 .inc-log .inc-day.before { padding-top: 16px; }
 /* A phone: an update is two lines, its name and one line of its headline; days of updates alone pushed the new incidents down (27.12.2026). */
-@media (max-width: 600px) { .inc-upd .u-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
+

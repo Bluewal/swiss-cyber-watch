@@ -28,7 +28,7 @@ PER_PERIOD = r"""() => {
   const follow = document.querySelector("#incidents .inc-count");
   return {
     F, F7: figures(7), claims: claimsInPeriod(), stories: F.incident_stories.length,
-    listed: (() => { state.incOpen = true; renderIncidents(inPeriod(ITEMS)); const n = new Set([...document.querySelectorAll("#incidents .inc-row, #incidents .inc-upd")].map((r) => r.dataset.ids)).size; state.incOpen = false; renderIncidents(inPeriod(ITEMS)); return n; })(),
+    listed: (() => { state.incOpen = true; renderIncidents(inPeriod(ITEMS)); const n = new Set([...document.querySelectorAll("#incidents .inc-row")].map((r) => r.dataset.ids)).size; state.incOpen = false; renderIncidents(inPeriod(ITEMS)); return n; })(),
     follow: follow ? follow.textContent : "", map: document.querySelector(".map-panel .per.on").textContent,
     inc: num("k-inc"), incSum: sum("k-inc"), rw: tile("k-rw") ? tile("k-rw").querySelector(".num .v").textContent.trim() : null, rwSum: sum("k-rw"),
     rep: num("k-ofcs"), repHead: document.getElementById("reports-head").textContent,
