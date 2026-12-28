@@ -19,6 +19,9 @@ on:
       repeats:
         description: "Reference test: runs per model (a run varies by 2 to 3 points: 3 to compare)"
         default: "1"
+      rule:
+        description: "Reference test: one more sentence tried in the question (empty = the collector's question)"
+        default: ""
       reasoning:
         description: "Reference test: how long the model thinks before it answers (low = the collector today)"
         type: choice
@@ -42,6 +45,7 @@ jobs:
           CF_AIG_TOKEN: ${{ secrets.CF_AIG_TOKEN }}
           MODELS: ${{ inputs.models }}
           REASONING: ${{ inputs.reasoning }}
+          RULE: ${{ inputs.rule }}
           REPEATS: ${{ inputs.repeats }}
           TEST: ${{ inputs.test }}
           REPORT_MD: ${{ runner.temp }}/report.md

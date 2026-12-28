@@ -21,11 +21,11 @@
   "2026-12": {
    "complete": false,
    "press": {
-    "stories": 115,
+    "stories": 118,
     "by_category": {
-     "incident": 42,
+     "incident": 44,
      "law": 6,
-     "advisory": 28,
+     "advisory": 29,
      "policy": 14,
      "other": 25
     },

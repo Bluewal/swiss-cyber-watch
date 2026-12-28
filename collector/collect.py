@@ -383,6 +383,44 @@ def apply_corrections(items: list[dict], corrections: dict) -> list[dict]:
     return out
 
 
+def follow_category(items: list[dict], corrections: dict) -> None:
+    """"Not an incident" said once holds for the next outlets telling the same news (28.12.2026: Swisscom facing many
+    attacks, corrected three times as each outlet's article came in). An article the AI model took for an incident of the
+    same organisation, read within SAME_NEWS of the corrected one, takes its category. Never when an incident of that
+    organisation was there before: the correction was then about one article, not about the news. A correction of the
+    article itself wins."""
+    fixes = corrections.get("items", {}) if isinstance(corrections, dict) else {}
+    by_hand_too = {link for link, fix in fixes.items() if isinstance(fix, dict) and fix.get("category") in CATEGORY_VALUES}
+    seen = lambda i: parse_iso(i["first_seen"])
+    waiting = [i for i in items if i["category"] == "incident" and i["swiss"] and i.get("ai_target")
+               and i["link"] not in by_hand_too]
+    for first in sorted((i for i in items if i["link"] in by_hand_too and i["category"] != "incident"
+                         and i.get("ai_category") == "incident" and i.get("ai_target")), key=seen):
+        same = [i for i in waiting if same_org(org_key(first["ai_target"]), org_key(i["ai_target"]))]
+        if any(seen(i) < seen(first) for i in same):
+            continue
+        for item in same:
+            if seen(item) - seen(first) <= SAME_NEWS:
+                item["category"] = first["category"]
+
+
+def added_by_hand(corrections: dict, existing: list[dict], known: dict, now: dt.datetime) -> list[dict]:
+    """Articles the collection missed (corrections.json, "added": address, title, source, published), as if their feed
+    had given them; what they say (category, organisation, seat) is in "items", like any correction."""
+    added = corrections.get("added", {}) if isinstance(corrections, dict) else {}
+    stored = {i["id"] for i in existing}
+    out = []
+    for link, given in added.items():
+        source = known.get(given.get("source"))
+        if (not source or item_id(link) in stored
+                or parse_iso(given["published"]) < now - dt.timedelta(days=KEEP_DAYS)):
+            continue
+        out.append({"id": item_id(link), "title": given["title"], "link": link, "source": source["id"],
+                    "source_name": source["name"], "kind": source["kind"], "lang": source["lang"],
+                    "published": given["published"], "category": "incident", "swiss": True, "via": "hand"})
+    return out
+
+
 def headline_places(title: str, patterns) -> list[str]:
     """The places a headline names. A roundup ("En bref: Omega, Axpo, Swica…") names several events: its
     places are theirs, not its own (17.12.2026: Omega shown at Baden and Winterthur, Axpo's and Swica's
@@ -392,6 +430,7 @@ def headline_places(title: str, patterns) -> list[str]:
 
 
 DUPLICATE_WINDOW = dt.timedelta(hours=48)
+SAME_NEWS = dt.timedelta(hours=48)  # follow_category
 FAILING_ALERT = dt.timedelta(hours=48)
 STALE_FEED = dt.timedelta(days=3)  # sources.json "daily": an outlet publishing every day with no article for so long
 GATEWAY_CHECK = dt.timedelta(hours=24)  # a run that called no model checks the AI gateway at most this often
@@ -524,7 +563,7 @@ def stored_items(data_dir: Path, known: dict, rules: Rules) -> list[dict]:
         source = known.get(item.get("source"))
         if not source:
             continue
-        if source["scope"] != "security" and item.get("via") != "ai" and not rules.is_cyber(item["title"]):
+        if source["scope"] != "security" and not item.get("via") and not rules.is_cyber(item["title"]):
             continue
         existing.append(item)
     return drop_duplicates(sorted(existing, key=lambda i: (i.get("first_seen") or i["published"], i["id"])))
@@ -682,7 +721,7 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
     def on_topic(items: list[dict]) -> list[dict]:
         return [i for i in items if i["id"] not in offtopic or i["link"] in restored]
 
-    new_items, fresh = match_stored(on_topic(new_items), existing)
+    new_items, fresh = match_stored(on_topic(new_items + added_by_hand(corrections, existing, known, now)), existing)
 
     # 3. Ask the AI model about the new ones. A rebuild never calls it.
     ai_status = previous_meta.get("ai")
@@ -706,6 +745,7 @@ def run(now: dt.datetime | None = None, fetcher=fetch, data_dir: Path = DATA, of
         item["source_name"] = known[item["source"]]["name"]  # a renamed source renames its old items
     places_cfg = load_json(data_dir / "places.json", {})
     items = merge(apply_corrections(existing, corrections), apply_corrections(new_items, corrections), now)
+    follow_category(items, corrections)
 
     # 5. Places: the headline's own, then those the AI model read, new ones being added to the map.
     patterns = place_patterns(places_cfg)

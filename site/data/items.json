@@ -1,5 +1,25 @@
 [
  {
+  "id": "eda4476268792a04",
+  "title": "Swiss financial regulator warns of growing cyber risks posed by AI",
+  "link": "https://www.swissinfo.ch/eng/finance-banking/swiss-financial-regulator-warns-of-growing-cyber-risks-posed-by-ai/92604269",
+  "source": "swissinfo",
+  "source_name": "Swissinfo",
+  "kind": "press",
+  "lang": "en",
+  "published": "2026-12-28T10:37:00Z",
+  "category": "advisory",
+  "swiss": true,
+  "ai_category": "advisory",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-28T11:17:56Z",
+  "places": [],
+  "cluster": "eda4476268792a04"
+ },
+ {
   "id": "de2749723d4e61a1",
   "title": "Swisscom sotto attacco hacker. «E non ne vediamo la fine»",
   "link": "https://www.tio.ch/svizzera/economia/1970626/swisscom-aeschlimann-ceo-ia-hacker-vediamo",
@@ -1110,7 +1130,7 @@
   "published": "2026-12-24T07:40:07Z",
   "category": "incident",
   "swiss": true,
-  "ai_seat": "",
+  "ai_seat": "Jegenstorf",
   "ai_seat_q": 1,
   "ai_category": "incident",
   "ai_model": "deepseek-v4.1-flash-1214",
@@ -1126,6 +1146,9 @@
   ],
   "ai2": "2026-12-22",
   "zefix": [],
+  "read": {
+   "ai_seat": ""
+  },
   "place_seat": true,
   "org": "Interdiscount",
   "town": "Jegenstorf"
@@ -1141,7 +1164,7 @@
   "published": "2026-12-24T07:36:28Z",
   "category": "incident",
   "swiss": true,
-  "ai_seat": "",
+  "ai_seat": "Jegenstorf",
   "ai_seat_q": 1,
   "ai_category": "incident",
   "ai_model": "deepseek-v4.1-flash-1214",
@@ -1157,6 +1180,9 @@
   ],
   "ai2": "2026-12-22",
   "zefix": [],
+  "read": {
+   "ai_seat": ""
+  },
   "place_seat": true,
   "org": "Interdiscount",
   "town": "Jegenstorf"
@@ -2072,7 +2098,7 @@
   "published": "2026-12-23T09:34:59Z",
   "category": "incident",
   "swiss": true,
-  "ai_seat": "",
+  "ai_seat": "Basel",
   "ai_seat_q": 1,
   "ai_category": "incident",
   "ai_model": "deepseek-v4.1-flash-1214",
@@ -2088,6 +2114,9 @@
   ],
   "ai2": "2026-12-22",
   "zefix": [],
+  "read": {
+   "ai_seat": ""
+  },
   "org": "Universität Basel",
   "town": "Basel"
  },
@@ -2342,7 +2371,7 @@
   "published": "2026-12-22T17:00:00Z",
   "category": "incident",
   "swiss": true,
-  "ai_seat": "",
+  "ai_seat": "Sion",
   "ai_seat_q": 1,
   "ai_category": "incident",
   "ai_model": "deepseek-v4.1-flash-1214",
@@ -2358,6 +2387,9 @@
   ],
   "ai2": "2026-12-22",
   "zefix": [],
+  "read": {
+   "ai_seat": ""
+  },
   "place_seat": true,
   "org": "FMEP",
   "town": "Sion"
@@ -3371,7 +3403,7 @@
   "published": "2026-12-21T15:38:54Z",
   "category": "incident",
   "swiss": false,
-  "ai_seat": "",
+  "ai_seat": "Spreitenbach",
   "ai_seat_q": 1,
   "ai_category": "incident",
   "ai_model": "deepseek-v4.1-flash-1214",
@@ -3381,8 +3413,14 @@
   "ai_target": "Ikea",
   "ai_same": "",
   "first_seen": "2026-12-23T21:17:54Z",
-  "places": [],
+  "places": [
+   "Baden"
+  ],
   "ai2": "2026-12-22",
+  "read": {
+   "ai_seat": ""
+  },
+  "place_seat": true,
   "cluster": "b820f0a7fc2e86c1"
  },
  {
@@ -4330,7 +4368,7 @@
   "published": "2026-12-20T09:44:34Z",
   "category": "incident",
   "swiss": true,
-  "ai_seat": "",
+  "ai_seat": "Sion",
   "ai_seat_q": 1,
   "ai_category": "incident",
   "ai_model": "deepseek-v4.1-flash-1214",
@@ -4346,6 +4384,9 @@
   ],
   "ai2": "2026-12-20",
   "zefix": [],
+  "read": {
+   "ai_seat": ""
+  },
   "place_seat": true,
   "org": "FMEP",
   "town": "Sion"
@@ -4361,7 +4402,7 @@
   "published": "2026-12-20T09:21:49Z",
   "category": "incident",
   "swiss": true,
-  "ai_seat": "",
+  "ai_seat": "Sion",
   "ai_seat_q": 1,
   "ai_category": "incident",
   "ai_model": "deepseek-v4.1-flash-1214",
@@ -4379,6 +4420,9 @@
   "zefix": [],
   "same_as": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/",
   "corrected": true,
+  "read": {
+   "ai_seat": ""
+  },
   "place_seat": true,
   "org": "FMEP",
   "town": "Sion"
@@ -4394,7 +4438,7 @@
   "published": "2026-12-20T08:41:50Z",
   "category": "incident",
   "swiss": true,
-  "ai_seat": "",
+  "ai_seat": "Sion",
   "ai_seat_q": 1,
   "ai_category": "incident",
   "ai_model": "deepseek-v4.1-flash-1214",
@@ -4410,7 +4454,8 @@
   ],
   "zefix": [],
   "read": {
-   "ai_target": "FMEP"
+   "ai_target": "FMEP",
+   "ai_seat": ""
   },
   "corrected": true,
   "place_seat": true,
@@ -4814,6 +4859,42 @@
   "town": "Zurich"
  },
  {
+  "id": "957079de27c4995e",
+  "title": "Auch Transa gehackt: Möglicherweise sind Kundendaten abgeflossen",
+  "link": "https://www.watson.ch/schweiz/digital/357588854-auch-transa-gehackt-moeglicherweise-sind-kundendaten-abgeflossen",
+  "source": "watson-de",
+  "source_name": "watson",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-18T18:31:00Z",
+  "category": "incident",
+  "swiss": true,
+  "via": "hand",
+  "first_seen": "2026-12-28T10:47:53Z",
+  "cluster": "957079de27c4995e",
+  "places": [
+   "Zurich"
+  ],
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_same": "957079de27c4995e",
+  "read": {
+   "ai_target": null,
+   "ai_seat": null,
+   "ai_place": null
+  },
+  "ai_target": "Transa",
+  "ai_seat": "Zürich",
+  "ai_place": "",
+  "corrected": true,
+  "place_seat": true,
+  "org": "Transa",
+  "town": "Zurich"
+ },
+ {
   "id": "303ec69a34bace4f",
   "title": "Cyberattaque au tl: des données clients ont été volées",
   "link": "https://www.lfm.ch/actualite/suisse/romandie/vaud/lausanne/cyberattaque-au-tl-des-donnees-clients-ont-ete-volees/",
@@ -4824,7 +4905,7 @@
   "published": "2026-12-18T16:29:18Z",
   "category": "incident",
   "swiss": true,
-  "ai_seat": "Lausanne",
+  "ai_seat": "Renens",
   "ai_seat_q": 1,
   "ai_category": "incident",
   "ai_model": "deepseek-v4.1-flash-1214",
@@ -4839,8 +4920,12 @@
    "Lausanne"
   ],
   "zefix": [],
+  "read": {
+   "ai_seat": "Lausanne"
+  },
+  "place_seat": true,
   "org": "Transports publics lausannois",
-  "town": "Lausanne"
+  "town": "Renens"
  },
  {
   "id": "72b48dc11109ff22",
@@ -4853,7 +4938,7 @@
   "published": "2026-12-18T16:12:20Z",
   "category": "incident",
   "swiss": true,
-  "ai_seat": "Lausanne",
+  "ai_seat": "Renens",
   "ai_seat_q": 1,
   "ai_category": "incident",
   "ai_model": "deepseek-v4.1-flash-1214",
@@ -4868,8 +4953,12 @@
    "Lausanne"
   ],
   "zefix": [],
+  "read": {
+   "ai_seat": "Lausanne"
+  },
+  "place_seat": true,
   "org": "Transports publics lausannois",
-  "town": "Lausanne"
+  "town": "Renens"
  },
  {
   "id": "39caef6fc0a98194",
@@ -5308,7 +5397,7 @@
   "published": "2026-12-18T10:42:43Z",
   "category": "incident",
   "swiss": true,
-  "ai_seat": "Lausanne",
+  "ai_seat": "Renens",
   "ai_seat_q": 1,
   "ai_category": "incident",
   "ai_swiss": "yes",
@@ -5321,8 +5410,12 @@
    "Lausanne"
   ],
   "zefix": [],
+  "read": {
+   "ai_seat": "Lausanne"
+  },
+  "place_seat": true,
   "org": "Transports publics lausannois",
-  "town": "Lausanne"
+  "town": "Renens"
  },
  {
   "id": "061dffdb9fa66bb0",
@@ -5477,7 +5570,7 @@
   "published": "2026-12-18T09:43:01Z",
   "category": "incident",
   "swiss": true,
-  "ai_seat": "Lausanne",
+  "ai_seat": "Renens",
   "ai_seat_q": 1,
   "ai_category": "incident",
   "ai_swiss": "yes",
@@ -5490,8 +5583,12 @@
    "Lausanne"
   ],
   "zefix": [],
+  "read": {
+   "ai_seat": "Lausanne"
+  },
+  "place_seat": true,
   "org": "Transports publics lausannois",
-  "town": "Lausanne"
+  "town": "Renens"
  },
  {
   "id": "6483cab8b996c4ec",
@@ -5504,7 +5601,7 @@
   "published": "2026-12-18T08:50:01Z",
   "category": "incident",
   "swiss": true,
-  "ai_seat": "Genève",
+  "ai_seat": "Vernier",
   "ai_seat_q": 1,
   "ai_category": "incident",
   "ai_swiss": "yes",
@@ -5517,9 +5614,14 @@
    "Geneva"
   ],
   "zefix": [],
+  "read": {
+   "ai_seat": "Genève",
+   "ai_place": ""
+  },
+  "corrected": true,
   "place_seat": true,
   "org": "SIG",
-  "town": "Geneva"
+  "town": "Vernier"
  },
  {
   "id": "77371e3007f31ffb",
@@ -5956,7 +6058,7 @@
   "published": "2026-12-17T15:19:32Z",
   "category": "incident",
   "swiss": true,
-  "ai_seat": "Lausanne",
+  "ai_seat": "Renens",
   "ai_seat_q": 1,
   "ai_category": "incident",
   "ai_swiss": "yes",
@@ -5969,8 +6071,12 @@
    "Lausanne"
   ],
   "zefix": [],
+  "read": {
+   "ai_seat": "Lausanne"
+  },
+  "place_seat": true,
   "org": "Transports publics lausannois",
-  "town": "Lausanne"
+  "town": "Renens"
  },
  {
   "id": "2d6c5d9e8ea97c83",
@@ -6384,6 +6490,10 @@
   "zefix": [],
   "same_as": "https://www.20min.ch/story/scam-versuche-hacking-welle-trifft-tausende-hotels-das-musst-du-jetzt-wissen-103686546",
   "corrected": true,
+  "read": {
+   "ai_seat": null
+  },
+  "ai_seat": "Zürich",
   "org": "Dolder Grand",
   "town": "Zurich"
  },
@@ -6552,10 +6662,14 @@
   ],
   "ai_target": "Les transports publics lausannois",
   "ai_group": "",
-  "ai_seat": "Lausanne",
+  "ai_seat": "Renens",
   "zefix": [],
+  "read": {
+   "ai_seat": "Lausanne"
+  },
+  "place_seat": true,
   "org": "Transports publics lausannois",
-  "town": "Lausanne"
+  "town": "Renens"
  },
  {
   "id": "09d26fd1b769fdaf",
@@ -6908,11 +7022,15 @@
   "ai_group": "6f4fce817f17fab4",
   "ai_target": "tl",
   "ai_swiss": "no",
-  "ai_seat": "Lausanne",
+  "ai_seat": "Renens",
   "zefix": [],
   "corrected": true,
+  "read": {
+   "ai_seat": "Lausanne"
+  },
+  "place_seat": true,
   "org": "Transports publics lausannois",
-  "town": "Lausanne"
+  "town": "Renens"
  },
  {
   "id": "2ed92de7617f1a0c",
@@ -6952,10 +7070,14 @@
   ],
   "ai_group": "",
   "ai_target": "Les transports publics lausannois",
-  "ai_seat": "Lausanne",
+  "ai_seat": "Renens",
   "zefix": [],
+  "read": {
+   "ai_seat": "Lausanne"
+  },
+  "place_seat": true,
   "org": "Transports publics lausannois",
-  "town": "Lausanne"
+  "town": "Renens"
  },
  {
   "id": "1c194a70cdcf98fe",
@@ -7191,6 +7313,42 @@
   "places": [],
   "ai_category": "advisory",
   "cluster": "552ba42371c39142"
+ },
+ {
+  "id": "d70d1f0eb01bec8d",
+  "title": "Sicherheitsvorfall bei Kirchgemeinde Bremgarten",
+  "link": "https://www.inside-it.ch/sicherheitsvorfall-bei-kirchgemeinde-bremgarten-20261215",
+  "source": "inside-it",
+  "source_name": "Inside IT",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-15T10:00:00Z",
+  "category": "incident",
+  "swiss": true,
+  "via": "hand",
+  "first_seen": "2026-12-28T10:47:53Z",
+  "cluster": "d70d1f0eb01bec8d",
+  "places": [
+   "Baden"
+  ],
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-18",
+  "ai_swiss": "yes",
+  "ai_same": "d70d1f0eb01bec8d",
+  "read": {
+   "ai_target": null,
+   "ai_seat": null,
+   "ai_place": null
+  },
+  "ai_target": "Kirchgemeinde Bremgarten",
+  "ai_seat": "Bremgarten",
+  "ai_place": "",
+  "corrected": true,
+  "place_seat": true,
+  "org": "Kirchgemeinde Bremgarten",
+  "town": "Bremgarten"
  },
  {
   "id": "82ddc87ab96e1242",
@@ -7624,7 +7782,7 @@
   "first_seen": "2026-12-14T11:46:54Z",
   "cluster": "0f5f1dfc2b1e0b64",
   "places": [
-   "St. Gallen"
+   "Bussnang"
   ],
   "ai_category": "incident",
   "ai_group": "",
