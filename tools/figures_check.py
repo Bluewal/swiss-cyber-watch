@@ -1,6 +1,6 @@
 """Do the figures and the lists of the page say the same thing, on the live data? Manual test (ai-eval.yml,
 test "figures"). Reads the public data of swisscyberwat.ch and redoes, in Python, what the page (site/js/) does with it:
-the incident log, the "Stories per day" chart, the incident tile and the map. Prints counts only, never a
+the incident log, the incident tile and the map. Prints counts only, never a
 title or an organisation: the run logs of the repository are public.
 """
 import datetime as dt
@@ -41,7 +41,7 @@ def main():
         lines.append(f"- {'ok' if ok else '**PROBLEM**'}: {text}")
 
     # Story starts: the earliest Swiss-related article of each story, whatever the period (story_starts,
-    # storyStarts in js/top.js).
+    # story_starts in collector/stories.py).
     starts = {}
     for i in items:
         if i["swiss"] and (i["cluster"] not in starts or i["published"] < starts[i["cluster"]]):
@@ -63,14 +63,6 @@ def main():
         check(not missing, f"every line of the log found in the page's data ({len(missing)} missing)")
         new = [c for c in ids if ts(F["incident_started"][c]) >= since]
         check(len(new) == F["incidents"], f"incident tile {F['incidents']} = lines without \"since\" {len(new)}")
-        # The "Stories per day" chart (renderDaily): stories begun in the period, incident by their lead.
-        chart = Counter()
-        for cid, group in swiss.items():
-            if ts(starts[cid]) >= since:
-                chart["incident" if lead_item(group)["category"] == "incident" else "other"] += 1
-        check(chart["incident"] == F["incidents"], f"chart's incident bars {chart['incident']} = tile {F['incidents']}")
-        check(chart["incident"] + chart["other"] <= F["stories"],
-              f"chart's stories {chart['incident'] + chart['other']} (begun in the period) <= stories {F['stories']}")
         # Every story the log lists is an incident by the page's own rule too.
         not_inc = [c for c in ids if c in swiss and lead_item(swiss[c])["category"] != "incident"]
         check(not not_inc, f"every logged story is an incident on the page ({len(not_inc)} not)")

@@ -1,4 +1,4 @@
-/* Swiss Cyber Watch: the panels below: charts, web attacks, mandatory reports, stories per day, ransomware, the feed, sources, the OFCS alert, render(). */
+/* Swiss Cyber Watch: the panels below: charts, web attacks, mandatory reports, ransomware, the feed, sources, the OFCS alert, render(). */
 "use strict";
 
 /* The frame of a bar chart, shared by its parts below: size, scale, steps. */
@@ -285,51 +285,6 @@ function renderReports() {
       values: [{ key: "reports", value: n, color: i === months.length - 1 ? "var(--fg-strong)" : C.dim, glow: n > 2 * usual ? "color-mix(in srgb, var(--fg-strong) 60%, transparent)" : null,
         tip: `${reportMonth(key, "long")} ${key.slice(0, 4)}: ${n} reports${n > 2 * usual ? ` · unusual (over twice the typical ${usual})` : ""}` }] };
   }), { height: 190, labels: 13, padL: 30, round: true });
-}
-
-function renderDaily() {
-  // Swiss-related stories since the collection started (90 days at most), on the day of their first article.
-  const byDay = new Map();
-  const starts = storyStarts((i) => i.swiss);
-  const oldest = dataTime() - 90 * 86400e3, start = coverageStart(), since = Math.max(oldest, start || oldest);
-  $("daily-since").textContent = since > oldest ? `since ${shortDate(localDay(since))}` : "90 days";
-  for (const c of clusters(ITEMS.filter((i) => i.swiss))) {
-    const begun = starts.get(c.items[0].cluster);
-    if (begun < since) continue;  // a continuing story: counted on the day it began, before the period
-    const day = localDay(begun);
-    const row = byDay.get(day) || { incident: 0, other: 0 };
-    row[c.latest.category === "incident" ? "incident" : "other"]++;
-    byDay.set(day, row);
-  }
-  // One bar per day; past six weeks one per week (blocks of 7 days ending today): more bars of a few pixels on
-  // counts of 0 to 15 only make a nervous comb.
-  const span = dataTime() - since > 42 * 86400e3 ? 7 : 1;
-  const weekly = span > 1;
-  $("h-daily").textContent = weekly ? "Stories per week" : "Stories per day";
-  $("daily-unit").textContent = weekly ? "By week, 7-day blocks ending today. " : "";
-  $("daily-chart").setAttribute("aria-label", weekly ? "Cyber stories per week" : "Cyber stories per day");
-  const series = [];
-  // The period is a rolling window (like the figures): it reaches into the day it starts, so that day
-  // has its bar too, or the chart would miss the stories begun early in the window.
-  const all = localDays(since, dataTime()), nDays = all.length;
-  for (let end = 0; end < nDays; end += span) {  // offsets in days back from the data's day, newest block first
-    const first = Math.min(nDays - 1, end + span - 1);  // the oldest block may be shorter
-    const days = all.slice(nDays - 1 - first, nDays - end);
-    const row = { incident: 0, other: 0 };
-    for (const key of days) { const r = byDay.get(key); if (r) { row.incident += r.incident; row.other += r.other; } }
-    const from = days[0], to = days[days.length - 1];
-    series.unshift({
-      key: to,
-      label: weekly ? `${shortDate(from)} – ${shortDate(to)}` : shortDate(to),
-      // A week: every day, by its weekday ("Mon 14"), as a week is thought of.
-      short: weekly ? shortDate(from) : all.length <= 14 ? weekdayDate(to) : shortDate(to),
-      values: [
-        { key: "other stories", value: row.other, color: C.blue },
-        { key: "incidents", value: row.incident, color: C.crit },
-      ],
-    });
-  }
-  barChart($("daily-chart"), series, { height: 150, labels: series.length <= 14 ? Math.min(series.length, 8) : 10 });
 }
 
 // Weeks of claims over twice the median week (and at least 5): an unusual stretch, as the Radar's days.
@@ -636,7 +591,6 @@ function render() {
   // A chart fills the height the panel beside it leaves: the fuller panel first, then the chart next to it.
   renderReports();
   renderRadar();
-  renderDaily();
   renderFeed(ITEMS);
   if (!RENDERED) holdUntilSeen();
   RENDERED = true;

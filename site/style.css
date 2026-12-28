@@ -954,6 +954,10 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 /* What is of today glows, and nothing else: the light of the map, kept for the present. */
 .inc-row.recent .dot { background: var(--ember-0); }
 .wk-day.today :is(.wk-dot, .wk-ring), .inc-upd.now .dot, .inc-row.recent .dot { box-shadow: 0 0 8px 1px color-mix(in srgb, var(--ember-2) 75%, transparent); }
+/* The colours of an age, said once, under the map. */
+.cooling { white-space: nowrap; }
+.cooling i { display: inline-block; width: 74px; height: 6px; margin: 0 5px; border-radius: 3px; vertical-align: 1px;
+  background: linear-gradient(90deg, var(--ember-0), var(--ember-1) 8%, var(--ember-2) 16%, var(--ember-3) 26%, var(--ember-4) 38%, var(--ember-5) 52%, var(--ember-6)); }
 .wk-note { margin: -8px 0 14px; color: var(--fg-dim); font: 12.5px/1.6 var(--mono); }
 /* A longer period: a bar a day. */
 .wk.many { gap: 2px; align-items: end; height: 56px; margin-bottom: 4px; }

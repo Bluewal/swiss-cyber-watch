@@ -50,10 +50,24 @@ function stamp({ px, w, h }, x, y, r, red, green, blue, alpha) {
   }
 }
 
+/* The halo of what is new, as around a flame: pale orange at the point, deeper outwards, and no edge where it ends. Its
+   strength is dithered by a hair, or so slow a fade would show its steps on a dark screen. */
+function halo({ px, w, h }, x, y, r, power) {
+  const near = emberAt(1).rgb, deep = emberAt(3).rgb;
+  for (let j = Math.max(0, Math.floor(y - r)); j < Math.min(h, y + r); j++) for (let i = Math.max(0, Math.floor(x - r)); i < Math.min(w, x + r); i++) {
+    const d = Math.hypot(i + .5 - x, j + .5 - y) / r;
+    if (d >= 1) continue;
+    const a = Math.min(255, (1 - d) ** 2.3 * power * 255 + (i * 7 + j * 13) % 16 / 16), at = j * w + i, k = Math.min(1, d * 1.9);
+    if (a < 1 || a < px[at] >>> 24) continue;  // two halos: the stronger one
+    const c = (n) => near[n] + (deep[n] - near[n]) * k;
+    px[at] = a << 24 | c(2) << 16 | c(1) << 8 | c(0);
+  }
+}
+
 /* An incident as it shines at this instant. When the map opens they light up one after the other, the oldest first,
    each almost white, then cooling to its age. Afterwards only what is new, less than a day, moves:
    it breathes, and a short ring of light leaves it every few seconds. */
-const KINDLE_MS = 1000, SPREAD_MS = 1400, BREATH_MS = 90, ALIVE = 1, PULSE_MS = 3600, WARM = 1.8, HALO = 14;
+const KINDLE_MS = 1000, SPREAD_MS = 1400, BREATH_MS = 90, ALIVE = 1, PULSE_MS = 3600, WARM = 1.8, HALO = 40;
 const still = () => REDUCED || FIND || LIGHT.at !== null;
 function kindled(p, now) {
   if (still()) return p.ember;
@@ -141,10 +155,8 @@ function drawLight() {
   }
   const put = (x, y, r, [red, green, blue], alpha = 1) => stamp(L, L.ox + x * L.s, L.oy + y * L.s, r * L.s, red, green, blue, alpha), ink = [0, 0, 0];
   // Less than a day old: a halo of its own, behind the dots, so it shows even at the edge of the country (Geneva).
-  for (const p of LIGHT.hits) if (p.ember && p.age <= ALIVE && p.glow.on) {
-    const strength = .042 * Math.min(1.3, p.glow.heat) * (far(p) ? .3 : 1), warm = emberAt(WARM).rgb;
-    for (let k = 1; k <= HALO; k++) put(p.x, p.y, p.size + 2 + 27 * (k / HALO) ** 1.7, warm, strength);
-  }
+  for (const p of LIGHT.hits) if (p.ember && p.age <= ALIVE && p.glow.on)
+    halo(L, L.ox + p.x * L.s, L.oy + p.y * L.s, HALO * L.s, .74 * Math.min(1.25, p.glow.heat) * p.glow.on * (far(p) ? .3 : 1));
   for (let n = 0; n < list.length; n++) {
     const a = light[n * 4 + 3];
     for (let j = 0; j < 3; j++) ink[j] = L.plain[n * 3 + j] + (light[n * 4 + j] - L.plain[n * 3 + j]) * a;

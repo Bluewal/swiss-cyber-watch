@@ -1,18 +1,6 @@
 /* Swiss Cyber Watch: the top of the page: the status of the collection, the run gauge and the opening. */
 "use strict";
 
-// When each story began: its first article among those that `keep` accepts, over all stored articles
-// (a story that began before the period is a continuing one). Same rule as story_starts() in collector/stories.py.
-function storyStarts(keep) {
-  const out = new Map();
-  for (const i of ITEMS) {
-    if (!keep(i)) continue;
-    const t = Date.parse(i.published);
-    if (!out.has(i.cluster) || t < out.get(i.cluster)) out.set(i.cluster, t);
-  }
-  return out;
-}
-
 function renderStatus() {
   const lamp = $("p-status-lamp");
   if (!META.generated) {
