@@ -296,34 +296,41 @@ function unusualWeeks(weekly) {
 
 // Claims of the last 24 hours: marked in the list, the same for every reader (the map's rule for incidents). What is
 // new to one reader is the pill at the top (renderClaimBand).
-const CLAIM_FRESH_MS = 24 * 3600e3;
+const CLAIM_FRESH_MS = 24 * 3600e3, CLAIM_NEWS_MS = 2 * CLAIM_FRESH_MS;
 const freshClaim = (c) => Date.now() - Date.parse(c.at) <= CLAIM_FRESH_MS;
 
 // The pill at the top, for the claims new to this reader: one time is kept, the latest claim already seen (its own
 // time, not the visit's). Seen: half an hour after the pill was on screen (core.js, SHOWN_KEY), or followed. First
-// visit: none is new.
+// visit, or a browser that keeps nothing: the claims of the last two days. It says what was claimed (its sector; the group is in the panel),
+// known before the press writes, and never a name.
 let forgetClaims = () => {};
 function renderClaimBand() {
   const pill = $("p-claim"), latest = ((STATS.ransomware || {}).latest_claims || []);
   forgetClaims();
   pill.hidden = true;
-  if (SEEN.base === null || !latest.length) return;
-  let n = 0;
+  if (!latest.length) return;
+  let n = latest.filter((c) => Date.now() - Date.parse(c.at) <= CLAIM_NEWS_MS).length;
   const seen = () => { try { if (localStorage.getItem(SEEN_OFF_KEY) !== "1") localStorage.setItem(CLAIM_KEY, latest[0].at); } catch (e) { /* blocked */ } };
   try {
     const [shown] = shownBefore("claims");
     let last = localStorage.getItem(CLAIM_KEY);
-    if (shown && last !== null && shown > last) localStorage.setItem(CLAIM_KEY, last = shown);  // never back to an older one
-    if (last === null) seen(); else n = latest.filter((c) => c.at > last).length;
-  } catch (e) { return; }
+    if (shown && (last === null || shown > last)) localStorage.setItem(CLAIM_KEY, last = shown);  // never back to an older one
+    if (last !== null) n = latest.filter((c) => c.at > last).length;
+    else if (!n) seen();
+  } catch (e) { /* blocked */ }
   if (!n) return;
-  $("p-claim-text").textContent = `${n >= latest.length ? `${n}+` : n} new claim${n > 1 ? "s" : ""}`;
+  $("p-claim-text").textContent = (latest[0].sector || "sector not given") + (n > 1 ? ` +${n - 1}` : "");
+  $("p-claim-when").textContent = ago(latest[0].at);
   pill.hidden = false;
   pill.classList.remove("read");
-  pill.onclick = (e) => { e.preventDefault(); seen(); pill.classList.add("read"); goTo("h-rw"); };
+  pill.onclick = (e) => { e.preventDefault(); seen(); pill.classList.add("read"); 
+    if (NARROW) $("rw-right-head").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });  // the claims themselves
+    else goTo("h-rw"); };
   forgetClaims = onceRead(pill, () => setShown("claims", [latest[0].at]));
 }
 
+// A dash separates the parts of "#:~:text=": written out in full inside one.
+const textPart = (s) => encodeURIComponent(s).replace(/-/g, "%2D");
 function renderRansomware() {
   const rw = STATS.ransomware;
   const chart = $("rw-chart");
@@ -376,11 +383,12 @@ function renderRansomware() {
     }
   };
   fill("rw-groups", rw.top_groups_90d || [], (g) => `https://www.ransomware.live/group/${encodeURIComponent(g)}`);
-  // The latest claims: date, group, sector, and the group's page at the source, which lists them with the
-  // victims' names. None here: the site names no victim of a claim. Before the first collection that keeps
+  // The latest claims: date, group, sector, and the source's list for Switzerland, at that group and day: who and by
+  // whom, in one place. None here: the site names no victim of a claim, not even in an address (a claim's own page
+  // holds the name in its address). A browser that does not know "#:~:text=" opens the list at its top. Before the first collection that keeps
   // them, the sectors as before.
   const claims = (rw.latest_claims || []).slice(0, 5);
-  $("rw-right-head").textContent = claims.length ? "latest claims" : "sectors · 90d";
+  $("rw-right-head").textContent = claims.length ? "latest claims · not confirmed" : "sectors · 90d";
   if (!claims.length) fill("rw-sectors", rw.top_sectors_90d || []);
   else {
     $("rw-sectors").classList.add("claims");
@@ -392,8 +400,8 @@ function renderRansomware() {
         el("span", { class: "d", text: isNew ? ago(c.at) : shortDate(c.at) }),
         el("span", { class: "g", text: c.group }),
         el("span", { class: "s", text: c.sector || "sector not given" }),
-        el("a", { href: `https://www.ransomware.live/group/${encodeURIComponent(c.group)}`, target: "_blank", rel: "noopener noreferrer",
-          title: `${c.group}'s claims on ransomware.live`, "aria-label": `${c.group}'s claims on ransomware.live`, text: "↗" }));
+        el("a", { href: `https://www.ransomware.live/map/CH#:~:text=${textPart(c.group)},${textPart(c.at.slice(0, 10))}`, target: "_blank", rel: "noopener noreferrer",
+          title: "See who, on ransomware.live", "aria-label": `See who ${c.group} claims, on ransomware.live`, text: "↗" }));
       li.style.setProperty("--i", k);  // rows come in one after another (style.css)
       return li;
     }));

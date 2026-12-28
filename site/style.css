@@ -205,6 +205,8 @@ main { padding-bottom: 40px; }
 .pill.claim { color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 38%, transparent); background: color-mix(in srgb, var(--warn) 8%, transparent); }
 .pill.claim .d { --c: var(--warn); background: var(--c); animation: pulse 2.4s ease-in-out 1s 3; }
 .pill.claim:hover, .pill.claim:focus-visible { border-color: var(--warn); }
+.pill .when::after { content: none !important; }
+.pill .when { opacity: .75; }
 .pill.visit .lbl::after, .pill.claim .lbl::after, .pill.ofcs .lbl::after { content: " ·"; }
 .pill.visit:hover, .pill.visit:focus-visible { border-color: var(--blue); }
 .pill.visit.read, .pill.claim.read { opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s .4s; }
@@ -306,7 +308,7 @@ main { padding-bottom: 40px; }
 .pick::before { content: ""; position: absolute; top: 3px; bottom: 3px; left: 0; width: var(--w, 0); transform: translateX(var(--x, 3px)); border-radius: var(--radius-in); background: color-mix(in srgb, var(--blue) 11%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 45%, transparent); }
 /* A touch of spring at the end of the slide. */
 .pick.ready::before { transition: transform .42s cubic-bezier(.34, 1.45, .5, 1), width .3s ease-out; }
-.pick .short, .per .short { display: none; }
+.pick .short, .per .short, .pill .short { display: none; }
 .pick button { position: relative; background: none; border: 0; border-radius: var(--radius-in); cursor: pointer; padding: 5px 13px; font-family: var(--mono); font-size: 12.5px; color: var(--fg-dim); white-space: nowrap; transition: color .2s ease; }
 .pick button:hover { color: var(--fg-strong); }
 .pick button.active { color: var(--blue); }
@@ -345,7 +347,7 @@ main { padding-bottom: 40px; }
 @media (max-width: 380px) { .kpi .k-lbl { font-size: 11px; letter-spacing: 0; } }
 @media (max-width: 600px) { .kpi .k-wide { display: none; } }
 /* A panel reached from a key figure or a place stops below the sticky top bar, not under it. */
-.panel, .panel h2[id] { scroll-margin-top: 72px; }
+.panel, .panel h2[id], #rw-right-head { scroll-margin-top: 72px; }
 
 /* Panels */
 .grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
@@ -753,8 +755,8 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
   .p-head:has(.pick) { align-items: center; }
   .p-head .per { flex: none; margin-top: 3px; }
   .pick { flex: none; }
-  .pick .long, .per .long { display: none; }
-  .pick .short, .per .short { display: inline; }
+  .pick .long, .per .long, .pill .long { display: none; }
+  .pick .short, .per .short, .pill .short { display: inline; }
   .pick button { min-width: 44px; padding: 8px 10px; }
   .topnav .navlink { padding: 12px 0; }
   .chips .chip, .places button { min-height: 34px; display: inline-flex; align-items: center; }
