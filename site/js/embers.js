@@ -1,8 +1,8 @@
 /* Swiss Cyber Watch: the light of the map. One rule: a colour is an age. A reported incident starts almost white, then
-   cools, orange, red, dim, as the days go by. */
+   is red, darker and darker as the days go by. */
 "use strict";
 
-const DAY_MS = 86400e3, WAVE_MS = 1100;
+const DAY_MS = 86400e3, WAVE_MS = 1100, RING_MS = 1900;
 // How strongly an incident shines, by its age in days; its colours, at the same ages: style.css, --ember-0 to --ember-6.
 const COOLING = [[0, 1], [1, .95], [2, .88], [3, .8], [5, .68], [7, .58], [14, .45]];
 const LIGHT = { hits: [], waves: [], at: null, opened: false, seen: false, born: null, drawn: 0, days: 0, hot: null, canvas: el("canvas", { class: "embers", "aria-hidden": "true" }),
@@ -61,6 +61,15 @@ function halo({ px, w, h }, x, y, r, power) {
     if (a < 1 || a < px[at] >>> 24) continue;  // two halos: the stronger one
     const c = (n) => near[n] + (deep[n] - near[n]) * k;
     px[at] = a << 24 | c(2) << 16 | c(1) << 8 | c(0);
+  }
+}
+
+/* A thin ring over the picture, soft on both sides. */
+function ring(L, x, y, r, half, rgb, alpha) {
+  const out = r + half + 1, y1 = Math.min(L.h - 1, Math.ceil(y + out)), x1 = Math.min(L.w - 1, Math.ceil(x + out));
+  for (let j = Math.max(0, Math.floor(y - out)); j <= y1; j++) for (let i = Math.max(0, Math.floor(x - out)); i <= x1; i++) {
+    const off = Math.abs(Math.hypot(i + .5 - x, j + .5 - y) - r) / (half + .5);
+    if (off < 1) stamp(L, i + .5, j + .5, .5, rgb[0], rgb[1], rgb[2], (1 - off) * alpha);
   }
 }
 
@@ -126,7 +135,7 @@ function drawLight() {
   }
   const beat = Math.floor(now / PULSE_MS);
   if (!still() && now - LIGHT.born > KINDLE_MS + SPREAD_MS) for (const p of LIGHT.hits) if (p.ember && p.age <= ALIVE && p.beat !== beat) {
-    if (p.beat !== undefined) LIGHT.waves.push({ x: p.x, y: p.y, dist: p.dist, t: now, soft: .75, flat: true, reach: 52 });
+    if (p.beat !== undefined) LIGHT.waves.push({ x: p.x, y: p.y, dist: p.dist, t: now, soft: .75, flat: true, reach: 22 });
     p.beat = beat;
   }
   const far = (p) => hot && !hot.includes(p.name);  // an incident is pointed at: the other places step back
@@ -139,10 +148,10 @@ function drawLight() {
     const cast = p.age < WARM ? emberAt(WARM).rgb : rgb;
     for (const n of p.near) if (n.dist < reach) add(n.n, (1 - n.dist / reach) ** 1.4 * power, cast);
   }
-  LIGHT.waves = LIGHT.waves.filter((v) => now - v.t < WAVE_MS);
+  LIGHT.waves = LIGHT.waves.filter((v) => now - v.t < (v.flat ? RING_MS : WAVE_MS));
   // Every place sends its own wave. Where two cross, the brighter one passes in front: that gives them their relief.
   for (const v of LIGHT.waves) {
-    const k = Math.max(0, now - v.t) / WAVE_MS, front = 12 + (v.reach || 118) * (1 - (1 - k) ** 2), power = (v.soft || .95) * (1 - k), { rgb } = emberAt(k * 2.4);
+    const k = Math.max(0, now - v.t) / (v.flat ? RING_MS : WAVE_MS), front = 12 + (v.reach || 118) * (1 - (1 - k) ** 2), power = (v.soft || .95) * (1 - k), { rgb } = emberAt(k * 2.4);
     for (let n = 0; n < list.length; n++) {
       const u = (v.dist[n] - front) / 15;
       if (u > 2.4 || u < -4) continue;
@@ -161,6 +170,11 @@ function drawLight() {
     const a = light[n * 4 + 3];
     for (let j = 0; j < 3; j++) ink[j] = L.plain[n * 3 + j] + (light[n * 4 + j] - L.plain[n * 3 + j]) * a;
     put(list[n].x + within(L.dx[n], 6), list[n].y + within(L.dy[n], 6), size * (1 + .42 * Math.max(-.45, Math.min(1.1, L.up[n]))), ink);
+  }
+  // The ring of what is new, in the air too: at the edge of the country there are few dots to carry it.
+  for (const v of LIGHT.waves) if (v.flat) {
+    const k = Math.max(0, now - v.t) / RING_MS;
+    ring(L, L.ox + v.x * L.s, L.oy + v.y * L.s, (9 + v.reach * (1 - (1 - k) ** 2)) * L.s, 1.1 * L.s, emberAt(1).rgb, .95 * (1 - k) ** 1.2);
   }
   // The places themselves: an edge in the panel's colour, so the point stays round over the dots, and a ring.
   for (const p of LIGHT.hits) {
