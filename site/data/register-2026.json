@@ -2,6 +2,28 @@
  "year": 2026,
  "incidents": [
   {
+   "id": "01156ad2ef2a5cb9",
+   "start": "2026-12-28T16:14:10Z",
+   "org": "Losanna",
+   "place": "Lausanne",
+   "canton": "VD",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "01156ad2ef2a5cb9",
+     "published": "2026-12-28T16:14:10Z",
+     "source": "tio-ticino",
+     "source_name": "tio.ch",
+     "lang": "it",
+     "category": "incident",
+     "title": "Gli hacker se la prendono anche con Losanna",
+     "link": "https://www.tio.ch/svizzera/cronaca/1970733/attacco-losanna-misure-servizi-citta"
+    }
+   ]
+  },
+  {
    "id": "15256a7a1e0c969d",
    "start": "2026-12-28T11:44:47Z",
    "org": "Le Temps",
@@ -72,6 +94,36 @@
      "category": "incident",
      "title": "La Ville de Lausanne visée par une attaque informatique",
      "link": "https://www.lfm.ch/actualite/suisse/romandie/vaud/lausanne/la-ville-de-lausanne-visee-par-une-attaque-informatique/"
+    },
+    {
+     "id": "8e55dedf5b5a336e",
+     "published": "2026-12-28T14:37:31Z",
+     "source": "watson-de",
+     "source_name": "watson",
+     "lang": "de",
+     "category": "incident",
+     "title": "Stadt Lausanne Opfer eines Cyberangriffs – Krisenstab einberufen",
+     "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-stadt-lausanne-betroffen"
+    },
+    {
+     "id": "419b17d5000367f6",
+     "published": "2026-12-28T14:59:22Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "IT der Stadt Lausanne Opfer eines Cyberangriffs",
+     "link": "https://www.nau.ch/news/europa/it-der-stadt-lausanne-opfer-eines-cyberangriffs-67219811"
+    },
+    {
+     "id": "33b304fe2ce4148f",
+     "published": "2026-12-28T15:10:51Z",
+     "source": "lenouvelliste",
+     "source_name": "Le Nouvelliste",
+     "lang": "fr",
+     "category": "incident",
+     "title": "La Ville de Lausanne visée par une attaque informatique",
+     "link": "https://www.lenouvelliste.ch/suisse/la-ville-de-lausanne-visee-par-une-attaque-informatique-1527039"
     }
    ]
   },
