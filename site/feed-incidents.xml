@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed-incidents.xml"/>
-  <updated>2026-12-26T05:06:01Z</updated>
+  <updated>2026-12-28T05:50:39Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:38790106096e86be</id>
+    <title>Swisscom sieht sich mit einer Flut von Cyberangriffen konfrontiert</title>
+    <link rel="alternate" href="https://www.watson.ch/wirtschaft/digital/508524032-swisscom-sieht-sich-mit-einer-flut-von-cyberangriffen-konfrontiert"/>
+    <published>2026-12-28T04:11:50Z</published>
+    <updated>2026-12-28T05:50:39Z</updated>
+    <category term="incident"/>
+    <summary>Incident · watson, watson Romandie, nau.ch, Le Temps, LFM · 5 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:218b35aaa589f229</id>
     <title>Pharmacies en ligne: Encore une cyberattaque en Suisse</title>

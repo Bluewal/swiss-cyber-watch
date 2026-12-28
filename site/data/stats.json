@@ -447,8 +447,8 @@
   },
   {
    "day": "2026-12-28",
-   "incident": 0,
-   "other": 1
+   "incident": 1,
+   "other": 0
   }
  ],
  "ransomware": {
@@ -686,11 +686,12 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-28T05:47:54Z",
+  "generated": "2026-12-28T06:17:52Z",
   "7": {
    "stories": 41,
-   "incidents": 13,
+   "incidents": 14,
    "incident_started": {
+    "38790106096e86be": "2026-12-28T04:11:50Z",
     "218b35aaa589f229": "2026-12-24T20:09:04Z",
     "3590d81e57d26a74": "2026-12-24T09:03:46Z",
     "984f6f59eb242a7a": "2026-12-23T17:35:21Z",
@@ -713,6 +714,7 @@
    },
    "official": 2,
    "incident_stories": [
+    "38790106096e86be",
     "218b35aaa589f229",
     "3590d81e57d26a74",
     "984f6f59eb242a7a",
@@ -743,20 +745,20 @@
      "started": "2026-12-23T15:26:46Z"
     },
     {
+     "name": "Bern",
+     "stories": 4,
+     "incidents": 3,
+     "last": "38790106096e86be",
+     "newest": "2026-12-28T05:50:39Z",
+     "started": "2026-12-28T04:11:50Z"
+    },
+    {
      "name": "Zurich",
      "stories": 4,
      "incidents": 3,
      "last": "dd4825a54e270e80",
      "newest": "2026-12-23T18:31:16Z",
      "started": "2026-12-23T18:31:16Z"
-    },
-    {
-     "name": "Bern",
-     "stories": 3,
-     "incidents": 2,
-     "last": "218b35aaa589f229",
-     "newest": "2026-12-26T05:06:01Z",
-     "started": "2026-12-24T20:09:04Z"
     },
     {
      "name": "Baden",
@@ -826,8 +828,9 @@
   },
   "30": {
    "stories": 112,
-   "incidents": 42,
+   "incidents": 43,
    "incident_started": {
+    "38790106096e86be": "2026-12-28T04:11:50Z",
     "218b35aaa589f229": "2026-12-24T20:09:04Z",
     "3590d81e57d26a74": "2026-12-24T09:03:46Z",
     "984f6f59eb242a7a": "2026-12-23T17:35:21Z",
@@ -873,6 +876,7 @@
    },
    "official": 12,
    "incident_stories": [
+    "38790106096e86be",
     "218b35aaa589f229",
     "3590d81e57d26a74",
     "984f6f59eb242a7a",
@@ -926,20 +930,20 @@
      "started": "2026-12-23T18:31:16Z"
     },
     {
+     "name": "Bern",
+     "stories": 8,
+     "incidents": 6,
+     "last": "38790106096e86be",
+     "newest": "2026-12-28T05:50:39Z",
+     "started": "2026-12-28T04:11:50Z"
+    },
+    {
      "name": "Geneva",
      "stories": 8,
      "incidents": 6,
      "last": "e168fd5f0693fd9e",
      "newest": "2026-12-23T17:28:11Z",
      "started": "2026-12-23T15:26:46Z"
-    },
-    {
-     "name": "Bern",
-     "stories": 7,
-     "incidents": 5,
-     "last": "218b35aaa589f229",
-     "newest": "2026-12-26T05:06:01Z",
-     "started": "2026-12-24T20:09:04Z"
     },
     {
      "name": "Lausanne",
@@ -1097,8 +1101,9 @@
   },
   "90": {
    "stories": 123,
-   "incidents": 43,
+   "incidents": 44,
    "incident_started": {
+    "38790106096e86be": "2026-12-28T04:11:50Z",
     "218b35aaa589f229": "2026-12-24T20:09:04Z",
     "3590d81e57d26a74": "2026-12-24T09:03:46Z",
     "984f6f59eb242a7a": "2026-12-23T17:35:21Z",
@@ -1145,6 +1150,7 @@
    },
    "official": 22,
    "incident_stories": [
+    "38790106096e86be",
     "218b35aaa589f229",
     "3590d81e57d26a74",
     "984f6f59eb242a7a",
@@ -1200,11 +1206,11 @@
     },
     {
      "name": "Bern",
-     "stories": 8,
-     "incidents": 6,
-     "last": "218b35aaa589f229",
-     "newest": "2026-12-26T05:06:01Z",
-     "started": "2026-12-24T20:09:04Z"
+     "stories": 9,
+     "incidents": 7,
+     "last": "38790106096e86be",
+     "newest": "2026-12-28T05:50:39Z",
+     "started": "2026-12-28T04:11:50Z"
     },
     {
      "name": "Geneva",

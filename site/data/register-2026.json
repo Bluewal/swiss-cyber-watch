@@ -2,6 +2,68 @@
  "year": 2026,
  "incidents": [
   {
+   "id": "20021f03b8ce425c",
+   "start": "2026-12-28T04:11:50Z",
+   "org": "Swisscom",
+   "place": "Ittigen",
+   "canton": "BE",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "20021f03b8ce425c",
+     "published": "2026-12-28T04:11:50Z",
+     "source": "lfm",
+     "source_name": "LFM",
+     "lang": "fr",
+     "category": "other",
+     "title": "Swisscom fait face à une explosion de cyberattaques",
+     "link": "https://www.lfm.ch/actualite/suisse/swisscom-fait-face-a-une-explosion-de-cyberattaques/"
+    },
+    {
+     "id": "cfee29fd7dd72cf5",
+     "published": "2026-12-28T04:30:10Z",
+     "source": "letemps-cyber",
+     "source_name": "Le Temps (Cyber)",
+     "lang": "fr",
+     "category": "other",
+     "title": "Christoph Aeschlimann, directeur de Swisscom: «Nous faisons face à une explosion des cyberattaques, et nous n’en voyons pas la fin»",
+     "link": "https://www.letemps.ch/cyber/cybersecurite/christoph-aeschlimann-directeur-de-swisscom-nous-faisons-face-a-une-explosion-des-cyberattaques-et-nous-n-en-voyons-pas-la-fin"
+    },
+    {
+     "id": "4c3678cab1b3d1ed",
+     "published": "2026-12-28T04:37:20Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "other",
+     "title": "Swisscom sieht sich mit einer Flut von Cyberangriffen konfrontiert",
+     "link": "https://www.nau.ch/news/wirtschaft/swisscom-sieht-sich-mit-einer-flut-von-cyberangriffen-konfrontiert-67219677"
+    },
+    {
+     "id": "92118c72731d3d7d",
+     "published": "2026-12-28T04:51:21Z",
+     "source": "watson-fr",
+     "source_name": "watson Romandie",
+     "lang": "fr",
+     "category": "other",
+     "title": "Swisscom fait face à une explosion de cyberattaques",
+     "link": "https://www.watson.ch/fr/suisse/cybercrime/754484984-swisscom-fait-face-a-une-explosion-de-cyberattaques"
+    },
+    {
+     "id": "38790106096e86be",
+     "published": "2026-12-28T05:50:39Z",
+     "source": "watson-de",
+     "source_name": "watson",
+     "lang": "de",
+     "category": "incident",
+     "title": "Swisscom sieht sich mit einer Flut von Cyberangriffen konfrontiert",
+     "link": "https://www.watson.ch/wirtschaft/digital/508524032-swisscom-sieht-sich-mit-einer-flut-von-cyberangriffen-konfrontiert"
+    }
+   ]
+  },
+  {
    "id": "218b35aaa589f229",
    "start": "2026-12-24T20:09:04Z",
    "org": "McDrogerie, Benu.ch",
