@@ -8,7 +8,7 @@
   "kind": "press",
   "lang": "fr",
   "published": "2026-12-28T06:40:42Z",
-  "category": "incident",
+  "category": "other",
   "swiss": true,
   "ai_seat": "Ittigen",
   "ai_seat_q": 1,
@@ -20,13 +20,12 @@
   "ai_target": "Swisscom",
   "ai_same": "",
   "first_seen": "2026-12-28T06:47:54Z",
-  "cluster": "563777ba5da1381d",
   "places": [
    "Bern"
   ],
+  "corrected": true,
   "place_seat": true,
-  "org": "Swisscom",
-  "town": "Ittigen"
+  "cluster": "7831b4b0332d4bb2"
  },
  {
   "id": "880fc5ee99c01966",
@@ -72,11 +71,9 @@
   "places": [
    "Bern"
   ],
-  "cluster": "563777ba5da1381d",
   "corrected": true,
   "place_seat": true,
-  "org": "Swisscom",
-  "town": "Ittigen"
+  "cluster": "7831b4b0332d4bb2"
  },
  {
   "id": "92118c72731d3d7d",
@@ -95,13 +92,8 @@
   "ai_swiss": "yes",
   "ai_place": "",
   "first_seen": "2026-12-28T05:17:54Z",
-  "places": [
-   "Bern"
-  ],
-  "cluster": "563777ba5da1381d",
-  "place_seat": true,
-  "org": "Swisscom",
-  "town": "Ittigen"
+  "places": [],
+  "cluster": "7831b4b0332d4bb2"
  },
  {
   "id": "4c3678cab1b3d1ed",
@@ -120,13 +112,8 @@
   "ai_swiss": "yes",
   "ai_place": "",
   "first_seen": "2026-12-28T04:47:50Z",
-  "places": [
-   "Bern"
-  ],
-  "cluster": "563777ba5da1381d",
-  "place_seat": true,
-  "org": "Swisscom",
-  "town": "Ittigen"
+  "places": [],
+  "cluster": "7831b4b0332d4bb2"
  },
  {
   "id": "cfee29fd7dd72cf5",
@@ -145,13 +132,8 @@
   "ai_swiss": "yes",
   "ai_place": "",
   "first_seen": "2026-12-28T04:47:50Z",
-  "places": [
-   "Bern"
-  ],
-  "cluster": "563777ba5da1381d",
-  "place_seat": true,
-  "org": "Swisscom",
-  "town": "Ittigen"
+  "places": [],
+  "cluster": "7831b4b0332d4bb2"
  },
  {
   "id": "20021f03b8ce425c",
@@ -170,13 +152,8 @@
   "ai_swiss": "yes",
   "ai_place": "",
   "first_seen": "2026-12-28T04:18:05Z",
-  "places": [
-   "Bern"
-  ],
-  "cluster": "563777ba5da1381d",
-  "place_seat": true,
-  "org": "Swisscom",
-  "town": "Ittigen"
+  "places": [],
+  "cluster": "7831b4b0332d4bb2"
  },
  {
   "id": "f895dc252718fc83",
@@ -324,13 +301,8 @@
   "ai_swiss": "yes",
   "ai_place": "",
   "first_seen": "2026-12-28T06:31:54Z",
-  "places": [
-   "Bern"
-  ],
-  "cluster": "563777ba5da1381d",
-  "place_seat": true,
-  "org": "Swisscom",
-  "town": "Ittigen"
+  "places": [],
+  "cluster": "7831b4b0332d4bb2"
  },
  {
   "id": "697256dd527d8ff8",
@@ -404,7 +376,7 @@
   },
   "same_as": "https://www.watson.ch/schweiz/digital/464397215-solothurn-basel-genf-kantone-schraenken-onlinedienste-temporaer-ein",
   "corrected": true,
-  "cluster": "118f5033dafdd7d4"
+  "cluster": "90cbc76e283f33e8"
  },
  {
   "id": "d7a6891099dcb5a7",
@@ -1047,7 +1019,7 @@
   "ai_place": "",
   "first_seen": "2026-12-24T08:17:53Z",
   "places": [],
-  "cluster": "118f5033dafdd7d4"
+  "cluster": "90cbc76e283f33e8"
  },
  {
   "id": "119ab0098ea81eea",
@@ -1634,7 +1606,7 @@
   "ai_place": "",
   "first_seen": "2026-12-23T15:18:06Z",
   "places": [],
-  "cluster": "118f5033dafdd7d4"
+  "cluster": "90cbc76e283f33e8"
  },
  {
   "id": "227503896834d07b",
@@ -1999,7 +1971,7 @@
   "ai_place": "",
   "first_seen": "2026-12-23T21:17:54Z",
   "places": [],
-  "cluster": "118f5033dafdd7d4"
+  "cluster": "90cbc76e283f33e8"
  },
  {
   "id": "74cb4222b6b0bb8f",
@@ -3044,7 +3016,7 @@
   "ai_place": "",
   "first_seen": "2026-12-22T12:47:52Z",
   "places": [],
-  "cluster": "118f5033dafdd7d4"
+  "cluster": "90cbc76e283f33e8"
  },
  {
   "id": "66fd22b9a4253e3c",
@@ -3132,7 +3104,7 @@
   "ai_place": "",
   "first_seen": "2026-12-22T10:17:54Z",
   "places": [],
-  "cluster": "118f5033dafdd7d4"
+  "cluster": "90cbc76e283f33e8"
  },
  {
   "id": "1f16b045ef727593",
@@ -4459,7 +4431,7 @@
   "ai_place": "",
   "first_seen": "2026-12-20T03:47:51Z",
   "places": [],
-  "cluster": "118f5033dafdd7d4"
+  "cluster": "90cbc76e283f33e8"
  },
  {
   "id": "934f25e2fd38a896",
@@ -5725,7 +5697,7 @@
   "ai_place": "",
   "first_seen": "2026-12-18T04:47:48Z",
   "places": [],
-  "cluster": "655c2cc7e247e7af"
+  "cluster": "5d94ca01e2e0460a"
  },
  {
   "id": "a44c69087a0a7500",
@@ -5761,7 +5733,7 @@
   "ai_place": "",
   "first_seen": "2026-12-18T05:48:03Z",
   "places": [],
-  "cluster": "118f5033dafdd7d4"
+  "cluster": "90cbc76e283f33e8"
  },
  {
   "id": "d645492270fd17ee",
@@ -5990,7 +5962,7 @@
   "ai_place": "",
   "first_seen": "2026-12-23T13:48:05Z",
   "places": [],
-  "cluster": "655c2cc7e247e7af"
+  "cluster": "2d6c5d9e8ea97c83"
  },
  {
   "id": "2af0800cbcc82716",
@@ -6621,7 +6593,7 @@
   "first_seen": "2026-12-16T15:47:49Z",
   "places": [],
   "corrected": true,
-  "cluster": "118f5033dafdd7d4"
+  "cluster": "90cbc76e283f33e8"
  },
  {
   "id": "e4f3cae6e599bde7",
