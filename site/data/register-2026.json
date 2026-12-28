@@ -2,6 +2,28 @@
  "year": 2026,
  "incidents": [
   {
+   "id": "5e05d0502a8b878c",
+   "start": "2026-12-28T23:18:02Z",
+   "org": "Datasport",
+   "place": "Obergerlafingen",
+   "canton": "SO",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "5e05d0502a8b878c",
+     "published": "2026-12-28T23:18:02Z",
+     "source": "lfm",
+     "source_name": "LFM",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Plus d'un million de données dérobées chez Datasport",
+     "link": "https://www.lfm.ch/actualite/sport/plus-dun-million-de-donnees-derobees-chez-datasport/"
+    }
+   ]
+  },
+  {
    "id": "15256a7a1e0c969d",
    "start": "2026-12-28T11:44:47Z",
    "org": "Le Temps",

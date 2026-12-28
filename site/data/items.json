@@ -1,5 +1,41 @@
 [
  {
+  "id": "5e05d0502a8b878c",
+  "title": "Plus d'un million de données dérobées chez Datasport",
+  "link": "https://www.lfm.ch/actualite/sport/plus-dun-million-de-donnees-derobees-chez-datasport/",
+  "source": "lfm",
+  "source_name": "LFM",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-28T23:18:02Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Obergerlafingen",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Datasport",
+  "ai_same": "",
+  "first_seen": "2026-12-28T23:47:52Z",
+  "cluster": "5e05d0502a8b878c",
+  "places": [
+   "Burgdorf"
+  ],
+  "ai2": "2026-12-22",
+  "zefix": [
+   "Obergerlafingen"
+  ],
+  "read": {
+   "ai_seat": ""
+  },
+  "place_seat": true,
+  "org": "Datasport",
+  "town": "Obergerlafingen"
+ },
+ {
   "id": "2a23aab5ac53b53c",
   "title": "La Ville de Lausanne visée à son tour par une cyberattaque",
   "link": "https://www.letemps.ch/cyber/cybersecurite/la-ville-de-lausanne-visee-a-son-tour-par-une-cyberattaque",
