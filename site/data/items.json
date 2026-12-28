@@ -1,5 +1,37 @@
 [
  {
+  "id": "dab8e90c167a869f",
+  "title": "«Le Temps» Opfer eines Cyberangriffs auf ihre Website",
+  "link": "https://www.nau.ch/news/schweiz/le-temps-opfer-eines-cyberangriffs-auf-ihre-website-67219817",
+  "source": "nau",
+  "source_name": "nau.ch",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-28T16:17:08Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Genève",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Le Temps",
+  "ai_same": "15256a7a1e0c969d",
+  "first_seen": "2026-12-28T16:47:55Z",
+  "cluster": "15256a7a1e0c969d",
+  "places": [
+   "Geneva"
+  ],
+  "zefix": [
+   "Genève"
+  ],
+  "place_seat": true,
+  "org": "Le Temps",
+  "town": "Geneva"
+ },
+ {
   "id": "ab19298ca04e679d",
   "title": "Des pirates informatiques s’en prennent au Temps",
   "link": "https://www.watson.ch/fr/suisse/medias/167593864-des-pirates-informatiques-s-en-prennent-au-temps",
