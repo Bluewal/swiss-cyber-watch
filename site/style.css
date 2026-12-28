@@ -38,14 +38,16 @@
   /* The map's dots, lit from above: the northernmost, the southernmost. */
   --map-top: #42588A;
   --map-low: #202E52;
-  /* An attack's light, from the hour it is reported to two weeks later: almost white, orange, red, dim. */
+  /* An attack's light, from the hour it is reported to two weeks later: almost white, then the red of the incidents,
+     darker and darker: one hue, so red says incident at any age and never drifts towards the blue of the map. */
   --ember-0: #FFE9DC;
-  --ember-1: #FFB48A;
-  --ember-2: #FF8653;
-  --ember-3: #F0563A;
-  --ember-4: #D0484A;
-  --ember-5: #B04B5E;
-  --ember-6: #8A5678;
+  --ember-1: #FF9A78;
+  --ember-2: #FA6A4B;
+  --ember-3: #EC5540;
+  --ember-4: #D14C40;
+  --ember-5: #B9473F;
+  --ember-6: #A24440;
+  --update: #FFB48A;
   --track: #232C3F;
   --org-fg: #EAF1FB;
   --chart-line: #c9d4e5;
@@ -949,8 +951,8 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .wk-n.upd { color: var(--again); }
 .wk-short { display: none; }
 /* An update is orange, wherever it is: today in full, and it glows; the days before, a little less bright. */
-.inc-upd, .wk-day { --again: color-mix(in srgb, var(--ember-1) 78%, var(--bg-elevated)); }
-.inc-upd.now, .wk-day.today { --again: var(--ember-1); }
+.inc-upd, .wk-day { --again: color-mix(in srgb, var(--update) 78%, var(--bg-elevated)); }
+.inc-upd.now, .wk-day.today { --again: var(--update); }
 /* What is of today glows, and nothing else: the light of the map, kept for the present. */
 .inc-row.recent .dot { background: var(--ember-0); }
 .wk-day.today :is(.wk-dot, .wk-ring), .inc-upd.now .dot, .inc-row.recent .dot { box-shadow: 0 0 8px 1px color-mix(in srgb, var(--ember-2) 75%, transparent); }
