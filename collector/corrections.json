@@ -58,7 +58,8 @@
     "https://www.tio.ch/svizzera/economia/1970626/swisscom-aeschlimann-ceo-ia-hacker-vediamo": {"category": "other", "note": "Not an incident (#442)"},
     "https://www.inside-it.ch/sicherheitsvorfall-bei-kirchgemeinde-bremgarten-20261215": {"category": "incident", "swiss": true, "organisation": "Kirchgemeinde Bremgarten", "seat": "Bremgarten", "note": "Missed: no cyber word in the headline, before the AI model read such headlines (21.12.2026). The Roman Catholic parish, canton of Aargau"},
     "https://www.watson.ch/schweiz/digital/357588854-auch-transa-gehackt-moeglicherweise-sind-kundendaten-abgeflossen": {"category": "incident", "swiss": true, "organisation": "Transa", "seat": "Zürich", "note": "Missed: watson in German is read since 22.12.2026. Head office in Zurich, as the article says"},
-    "https://www.swissinfo.ch/eng/various/geneva-sig-falls-victim-to-a-customer-data-breach/92562402": {"seat": "Vernier", "note": "Services industriels de Genève: head office at Le Lignon, Vernier (not Geneva); SIG alone is also a packaging company"}
+    "https://www.swissinfo.ch/eng/various/geneva-sig-falls-victim-to-a-customer-data-breach/92562402": {"seat": "Vernier", "note": "Services industriels de Genève: head office at Le Lignon, Vernier (not Geneva); SIG alone is also a packaging company"},
+    "https://www.tio.ch/svizzera/cronaca/1970733/attacco-losanna-misure-servizi-citta": {"same_as": "https://www.watson.ch/fr/suisse/vaud/526093714-le-site-de-la-ville-de-lausanne-pirate-par-des-hackers", "note": "Join an incident (#451)"}
   },
   "added": {
     "https://www.inside-it.ch/sicherheitsvorfall-bei-kirchgemeinde-bremgarten-20261215": {"title": "Sicherheitsvorfall bei Kirchgemeinde Bremgarten", "source": "inside-it", "published": "2026-12-15T10:00:00Z"},
