@@ -4,7 +4,6 @@ Opens the dashboard (site/ with the data in site/data) in a headless Chromium an
   - each tile's number is the collector's figure (stats.json, periods) or the same claims count;
   - the bars of the incidents and ransomware tiles add up to their number;
   - the mandatory reports: the tile, the panel and the last bar show the same month and number;
-  - the "Stories per day" chart adds up to the incidents and the stories begun since the collection started;
   - the web-attacks tile shows the same rank as the line above the Radar chart.
 Read-only. Needs Playwright with Chromium (pip install playwright; python -m playwright install chromium).
 
@@ -26,26 +25,19 @@ PER_PERIOD = r"""() => {
   const F = figures() || {}, tile = (id) => document.getElementById(id);
   const num = (id) => tile(id) ? tile(id).querySelector(".num").textContent.trim() : null;
   const sum = (id) => { const s = tile(id) && tile(id).querySelector(".spark svg"); return s ? Number(s.dataset.sum) : null; };
-  const tips = [...document.querySelectorAll("#daily-chart rect.bar title")].map((t) => t.textContent);
-  const count = (re) => tips.reduce((a, t) => { const m = t.match(re); return a + (m ? Number(m[1]) : 0); }, 0);
-  const since = Math.max(dataTime() - 90 * 86400e3, coverageStart() || 0), starts = storyStarts((i) => i.swiss);
-  let begun = 0;
-  for (const c of clusters(ITEMS.filter((i) => i.swiss))) if (starts.get(c.items[0].cluster) >= since) begun++;
-  const incSince = Object.values(figures(90).incident_started).filter((t) => Date.parse(t) >= since).length;
   const follow = document.querySelector("#incidents .inc-count");
   return {
-    F, F7: figures(7), claims: claimsInPeriod(), begun, incSince, stories: F.incident_stories.length,
-    listed: (() => { state.incOpen = true; renderIncidents(inPeriod(ITEMS)); const n = new Set([...document.querySelectorAll("#incidents .inc-row, #incidents .inc-still")].map((r) => r.dataset.ids)).size; state.incOpen = false; renderIncidents(inPeriod(ITEMS)); return n; })(),
-    follow: follow ? follow.textContent : "", map: document.querySelector(".map-panel .per").textContent,
+    F, F7: figures(7), claims: claimsInPeriod(), stories: F.incident_stories.length,
+    listed: (() => { state.incOpen = true; renderIncidents(inPeriod(ITEMS)); const n = new Set([...document.querySelectorAll("#incidents .inc-row, #incidents .inc-upd")].map((r) => r.dataset.ids)).size; state.incOpen = false; renderIncidents(inPeriod(ITEMS)); return n; })(),
+    follow: follow ? follow.textContent : "", map: document.querySelector(".map-panel .per.on").textContent,
     inc: num("k-inc"), incSum: sum("k-inc"), rw: tile("k-rw") ? tile("k-rw").querySelector(".num .v").textContent.trim() : null, rwSum: sum("k-rw"),
     rep: num("k-ofcs"), repHead: document.getElementById("reports-head").textContent,
     repBar: [...document.querySelectorAll("#reports-chart rect.bar")].sort((a, b) => a.getBBox().x - b.getBBox().x).pop().textContent,  // a lit bar is drawn first
-    fit: ["reports-chart", "daily-chart", "rw-chart", "radar-chart"].filter((id) => {
+    fit: ["reports-chart", "rw-chart", "radar-chart"].filter((id) => {
       const box = document.getElementById(id), drawn = box.querySelector("svg");
       return drawn && Math.abs(drawn.viewBox.baseVal.height - box.clientHeight) > 2;
     }),
     web: num("k-web"), radarText: document.getElementById("radar-head").textContent,
-    chartInc: count(/: (\d+) incidents?$/), chartOther: count(/: (\d+) other stor/),
   };
 }"""
 
@@ -95,8 +87,6 @@ def main() -> int:
             if r["rep"] is not None:
                 check(f"{d} mandatory reports", r["repHead"].startswith(r["rep"]) and f": {r['rep']} reports" in r["repBar"],
                       f"tile {r['rep']}, panel {r['repHead']!r}, last bar {r['repBar']!r}")
-            check(f"{d} stories chart", r["chartInc"] == r["incSince"] and r["chartInc"] + r["chartOther"] == r["begun"],
-                  f"incidents {r['chartInc']} (begun since the start {r['incSince']}), stories {r['chartInc'] + r['chartOther']} (begun {r['begun']})")
             if r["web"] is not None:
                 m = re.search(r"^(\d+(?:st|nd|rd|th))", r["radarText"])
                 check(f"{d} web attacks tile", bool(m) and m.group(1) == r["web"],

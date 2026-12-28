@@ -20,7 +20,7 @@ function bind() {
   document.querySelectorAll(".periods button").forEach((b) => b.addEventListener("click", () => {
     const days = Number(b.dataset.days);
     if (days === state.days) return;
-    state.days = days;
+    state.days = days; state.incDay = null;
     easePanel($("h-incidents").closest(".grid"), renderPeriod);
   }));
   document.querySelectorAll("#radar-pick button").forEach((b) => b.addEventListener("click", () => {
@@ -36,7 +36,10 @@ function bind() {
     clearTimeout(timer);
     timer = setTimeout(() => { state.q = e.target.value; state.shown = PAGE; renderFeed(ITEMS); }, 150);
   });
+  document.querySelector(".inc-panel").addEventListener("click", holdSide, true);
+  window.addEventListener("resize", freeSide);
   $("inc-more").addEventListener("click", () => {
+    if (!FIND && state.incDay) { pickLogDay(null); return; }  // "show the whole week"
     const before = document.querySelectorAll("#incidents .inc-row").length;
     if (FIND) SHOWN = (SHOWN || FIRST_FOUND) < foundHere().length ? (SHOWN || FIRST_FOUND) + 20 : 0;
     state.incOpen = FIND ? SHOWN > 0 : !state.incOpen;
@@ -191,7 +194,7 @@ async function init() {
       lastWidth = window.innerWidth;
       settle();
       slidePicks();
-      renderRansomware(); renderRadar(); renderReports(); renderDaily(); renderIncidents(inPeriod(ITEMS));
+      renderRansomware(); renderRadar(); renderReports(); renderIncidents(inPeriod(ITEMS));
     }, 200);
   });
 }

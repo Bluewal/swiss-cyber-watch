@@ -1,4 +1,4 @@
-/* Swiss Cyber Watch: the panels below: charts, web attacks, mandatory reports, stories per day, ransomware, the feed, sources, the OFCS alert, render(). */
+/* Swiss Cyber Watch: the panels below: charts, web attacks, mandatory reports, ransomware, the feed, sources, the OFCS alert, render(). */
 "use strict";
 
 /* The frame of a bar chart, shared by its parts below: size, scale, steps. */
@@ -287,51 +287,6 @@ function renderReports() {
   }), { height: 190, labels: 13, padL: 30, round: true });
 }
 
-function renderDaily() {
-  // Swiss-related stories since the collection started (90 days at most), on the day of their first article.
-  const byDay = new Map();
-  const starts = storyStarts((i) => i.swiss);
-  const oldest = dataTime() - 90 * 86400e3, start = coverageStart(), since = Math.max(oldest, start || oldest);
-  $("daily-since").textContent = since > oldest ? `since ${shortDate(localDay(since))}` : "90 days";
-  for (const c of clusters(ITEMS.filter((i) => i.swiss))) {
-    const begun = starts.get(c.items[0].cluster);
-    if (begun < since) continue;  // a continuing story: counted on the day it began, before the period
-    const day = localDay(begun);
-    const row = byDay.get(day) || { incident: 0, other: 0 };
-    row[c.latest.category === "incident" ? "incident" : "other"]++;
-    byDay.set(day, row);
-  }
-  // One bar per day; past six weeks one per week (blocks of 7 days ending today): more bars of a few pixels on
-  // counts of 0 to 15 only make a nervous comb.
-  const span = dataTime() - since > 42 * 86400e3 ? 7 : 1;
-  const weekly = span > 1;
-  $("h-daily").textContent = weekly ? "Stories per week" : "Stories per day";
-  $("daily-unit").textContent = weekly ? "By week, 7-day blocks ending today. " : "";
-  $("daily-chart").setAttribute("aria-label", weekly ? "Cyber stories per week" : "Cyber stories per day");
-  const series = [];
-  // The period is a rolling window (like the figures): it reaches into the day it starts, so that day
-  // has its bar too, or the chart would miss the stories begun early in the window.
-  const all = localDays(since, dataTime()), nDays = all.length;
-  for (let end = 0; end < nDays; end += span) {  // offsets in days back from the data's day, newest block first
-    const first = Math.min(nDays - 1, end + span - 1);  // the oldest block may be shorter
-    const days = all.slice(nDays - 1 - first, nDays - end);
-    const row = { incident: 0, other: 0 };
-    for (const key of days) { const r = byDay.get(key); if (r) { row.incident += r.incident; row.other += r.other; } }
-    const from = days[0], to = days[days.length - 1];
-    series.unshift({
-      key: to,
-      label: weekly ? `${shortDate(from)} – ${shortDate(to)}` : shortDate(to),
-      // A week: every day, by its weekday ("Mon 14"), as a week is thought of.
-      short: weekly ? shortDate(from) : all.length <= 14 ? weekdayDate(to) : shortDate(to),
-      values: [
-        { key: "other stories", value: row.other, color: C.blue },
-        { key: "incidents", value: row.incident, color: C.crit },
-      ],
-    });
-  }
-  barChart($("daily-chart"), series, { height: 190, labels: series.length <= 14 ? Math.min(series.length, 8) : 10 });
-}
-
 // Weeks of claims over twice the median week (and at least 5): an unusual stretch, as the Radar's days.
 function unusualWeeks(weekly) {
   const counts = weekly.map((w) => w.count).sort((a, b) => a - b), n = counts.length;
@@ -341,34 +296,41 @@ function unusualWeeks(weekly) {
 
 // Claims of the last 24 hours: marked in the list, the same for every reader (the map's rule for incidents). What is
 // new to one reader is the pill at the top (renderClaimBand).
-const CLAIM_FRESH_MS = 24 * 3600e3;
+const CLAIM_FRESH_MS = 24 * 3600e3, CLAIM_NEWS_MS = 2 * CLAIM_FRESH_MS;
 const freshClaim = (c) => Date.now() - Date.parse(c.at) <= CLAIM_FRESH_MS;
 
 // The pill at the top, for the claims new to this reader: one time is kept, the latest claim already seen (its own
 // time, not the visit's). Seen: half an hour after the pill was on screen (core.js, SHOWN_KEY), or followed. First
-// visit: none is new.
+// visit, or a browser that keeps nothing: the claims of the last two days. It says what was claimed (its sector; the group is in the panel),
+// known before the press writes, and never a name.
 let forgetClaims = () => {};
 function renderClaimBand() {
   const pill = $("p-claim"), latest = ((STATS.ransomware || {}).latest_claims || []);
   forgetClaims();
   pill.hidden = true;
-  if (SEEN.base === null || !latest.length) return;
-  let n = 0;
+  if (!latest.length) return;
+  let n = latest.filter((c) => Date.now() - Date.parse(c.at) <= CLAIM_NEWS_MS).length;
   const seen = () => { try { if (localStorage.getItem(SEEN_OFF_KEY) !== "1") localStorage.setItem(CLAIM_KEY, latest[0].at); } catch (e) { /* blocked */ } };
   try {
     const [shown] = shownBefore("claims");
     let last = localStorage.getItem(CLAIM_KEY);
-    if (shown && last !== null && shown > last) localStorage.setItem(CLAIM_KEY, last = shown);  // never back to an older one
-    if (last === null) seen(); else n = latest.filter((c) => c.at > last).length;
-  } catch (e) { return; }
+    if (shown && (last === null || shown > last)) localStorage.setItem(CLAIM_KEY, last = shown);  // never back to an older one
+    if (last !== null) n = latest.filter((c) => c.at > last).length;
+    else if (!n) seen();
+  } catch (e) { /* blocked */ }
   if (!n) return;
-  $("p-claim-text").textContent = `${n >= latest.length ? `${n}+` : n} new claim${n > 1 ? "s" : ""}`;
+  $("p-claim-text").textContent = (latest[0].sector || "sector not given") + (n > 1 ? ` +${n - 1}` : "");
+  $("p-claim-when").textContent = ago(latest[0].at);
   pill.hidden = false;
   pill.classList.remove("read");
-  pill.onclick = (e) => { e.preventDefault(); seen(); pill.classList.add("read"); goTo("h-rw"); };
+  pill.onclick = (e) => { e.preventDefault(); seen(); pill.classList.add("read"); 
+    if (NARROW) $("rw-right-head").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });  // the claims themselves
+    else goTo("h-rw"); };
   forgetClaims = onceRead(pill, () => setShown("claims", [latest[0].at]));
 }
 
+// A dash separates the parts of "#:~:text=": written out in full inside one.
+const textPart = (s) => encodeURIComponent(s).replace(/-/g, "%2D");
 function renderRansomware() {
   const rw = STATS.ransomware;
   const chart = $("rw-chart");
@@ -421,11 +383,12 @@ function renderRansomware() {
     }
   };
   fill("rw-groups", rw.top_groups_90d || [], (g) => `https://www.ransomware.live/group/${encodeURIComponent(g)}`);
-  // The latest claims: date, group, sector, and the group's page at the source, which lists them with the
-  // victims' names. None here: the site names no victim of a claim. Before the first collection that keeps
+  // The latest claims: date, group, sector, and the source's list for Switzerland, at that group and day: who and by
+  // whom, in one place. None here: the site names no victim of a claim, not even in an address (a claim's own page
+  // holds the name in its address). A browser that does not know "#:~:text=" opens the list at its top. Before the first collection that keeps
   // them, the sectors as before.
   const claims = (rw.latest_claims || []).slice(0, 5);
-  $("rw-right-head").textContent = claims.length ? "latest claims" : "sectors · 90d";
+  $("rw-right-head").textContent = claims.length ? "latest claims · not confirmed" : "sectors · 90d";
   if (!claims.length) fill("rw-sectors", rw.top_sectors_90d || []);
   else {
     $("rw-sectors").classList.add("claims");
@@ -437,8 +400,8 @@ function renderRansomware() {
         el("span", { class: "d", text: isNew ? ago(c.at) : shortDate(c.at) }),
         el("span", { class: "g", text: c.group }),
         el("span", { class: "s", text: c.sector || "sector not given" }),
-        el("a", { href: `https://www.ransomware.live/group/${encodeURIComponent(c.group)}`, target: "_blank", rel: "noopener noreferrer",
-          title: `${c.group}'s claims on ransomware.live`, "aria-label": `${c.group}'s claims on ransomware.live`, text: "↗" }));
+        el("a", { href: `https://www.ransomware.live/map/CH#:~:text=${textPart(c.group)},${textPart(c.at.slice(0, 10))}`, target: "_blank", rel: "noopener noreferrer",
+          title: "See who, on ransomware.live", "aria-label": `See who ${c.group} claims, on ransomware.live`, text: "↗" }));
       li.style.setProperty("--i", k);  // rows come in one after another (style.css)
       return li;
     }));
@@ -609,7 +572,7 @@ function renderPeriods() {
     b.hidden = days === 90 && !long && state.days !== 90;
   });
   slidePicks();
-  document.querySelectorAll(".per.on").forEach((e) => { e.textContent = FIND ? "all dates" : `${state.days}d`; });
+  document.querySelectorAll(".per.on").forEach((e) => { e.textContent = FIND ? "all dates" : state.incDay ? weekdayDate(state.incDay) : `${state.days}d`; });
 }
 
 // The period picked commands the log and the map, beside it, and nothing else.
@@ -627,7 +590,6 @@ function render() {
   renderPeriod();
   // A chart fills the height the panel beside it leaves: the fuller panel first, then the chart next to it.
   renderReports();
-  renderDaily();
   renderRadar();
   renderFeed(ITEMS);
   if (!RENDERED) holdUntilSeen();

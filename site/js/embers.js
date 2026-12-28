@@ -1,12 +1,12 @@
 /* Swiss Cyber Watch: the light of the map. One rule: a colour is an age. A reported incident starts almost white, then
-   cools, orange, red, dim, as the days go by; the line under the map is that scale, and slides through the period. */
+   cools, orange, red, dim, as the days go by. */
 "use strict";
 
 const DAY_MS = 86400e3, WAVE_MS = 1100;
 // How strongly an incident shines, by its age in days; its colours, at the same ages: style.css, --ember-0 to --ember-6.
 const COOLING = [[0, 1], [1, .95], [2, .88], [3, .8], [5, .68], [7, .58], [14, .45]];
-const LIGHT = { hits: [], waves: [], at: null, auto: false, opened: false, seen: false, born: null, drawn: 0, days: 0, hot: null, canvas: el("canvas", { class: "embers", "aria-hidden": "true" }),
-  bar: el("div", { class: "tl" }), run: 0, gliding: false, asked: false, eye: null, dots: null, layers: null, rgb: null };
+const LIGHT = { hits: [], waves: [], at: null, opened: false, seen: false, born: null, drawn: 0, days: 0, hot: null, canvas: el("canvas", { class: "embers", "aria-hidden": "true" }),
+  run: 0, asked: false, eye: null, dots: null, layers: null, rgb: null };
 
 const cssColour = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const rgbOf = (name) => cssColour(name).slice(1).match(/../g).map((h) => parseInt(h, 16));
@@ -50,10 +50,24 @@ function stamp({ px, w, h }, x, y, r, red, green, blue, alpha) {
   }
 }
 
+/* The halo of what is new, as around a flame: pale orange at the point, deeper outwards, and no edge where it ends. Its
+   strength is dithered by a hair, or so slow a fade would show its steps on a dark screen. */
+function halo({ px, w, h }, x, y, r, power) {
+  const near = emberAt(1).rgb, deep = emberAt(3).rgb;
+  for (let j = Math.max(0, Math.floor(y - r)); j < Math.min(h, y + r); j++) for (let i = Math.max(0, Math.floor(x - r)); i < Math.min(w, x + r); i++) {
+    const d = Math.hypot(i + .5 - x, j + .5 - y) / r;
+    if (d >= 1) continue;
+    const a = Math.min(255, (1 - d) ** 2.3 * power * 255 + (i * 7 + j * 13) % 16 / 16), at = j * w + i, k = Math.min(1, d * 1.9);
+    if (a < 1 || a < px[at] >>> 24) continue;  // two halos: the stronger one
+    const c = (n) => near[n] + (deep[n] - near[n]) * k;
+    px[at] = a << 24 | c(2) << 16 | c(1) << 8 | c(0);
+  }
+}
+
 /* An incident as it shines at this instant. When the map opens they light up one after the other, the oldest first,
    each almost white, then cooling to its age. Afterwards only what is new, less than a day, moves:
    it breathes, and a short ring of light leaves it every few seconds. */
-const KINDLE_MS = 1000, SPREAD_MS = 1400, BREATH_MS = 90, ALIVE = 1, PULSE_MS = 3600;
+const KINDLE_MS = 1000, SPREAD_MS = 1400, BREATH_MS = 90, ALIVE = 1, PULSE_MS = 3600, WARM = 1.8, HALO = 40;
 const still = () => REDUCED || FIND || LIGHT.at !== null;
 function kindled(p, now) {
   if (still()) return p.ember;
@@ -121,7 +135,9 @@ function drawLight() {
     const { rgb, heat } = p.glow;
     if (!heat) continue;
     const reach = p.reach * (.75 + .6 * heat), power = Math.min(1, heat) * (far(p) ? .25 : 1);
-    for (const n of p.near) if (n.dist < reach) add(n.n, (1 - n.dist / reach) ** 1.4 * power, rgb);
+    // What is new is white at its heart only: on the blue dots white turns grey, so its light on them is orange.
+    const cast = p.age < WARM ? emberAt(WARM).rgb : rgb;
+    for (const n of p.near) if (n.dist < reach) add(n.n, (1 - n.dist / reach) ** 1.4 * power, cast);
   }
   LIGHT.waves = LIGHT.waves.filter((v) => now - v.t < WAVE_MS);
   // Every place sends its own wave. Where two cross, the brighter one passes in front: that gives them their relief.
@@ -138,6 +154,9 @@ function drawLight() {
     }
   }
   const put = (x, y, r, [red, green, blue], alpha = 1) => stamp(L, L.ox + x * L.s, L.oy + y * L.s, r * L.s, red, green, blue, alpha), ink = [0, 0, 0];
+  // Less than a day old: a halo of its own, behind the dots, so it shows even at the edge of the country (Geneva).
+  for (const p of LIGHT.hits) if (p.ember && p.age <= ALIVE && p.glow.on)
+    halo(L, L.ox + p.x * L.s, L.oy + p.y * L.s, HALO * L.s, .74 * Math.min(1.25, p.glow.heat) * p.glow.on * (far(p) ? .3 : 1));
   for (let n = 0; n < list.length; n++) {
     const a = light[n * 4 + 3];
     for (let j = 0; j < 3; j++) ink[j] = L.plain[n * 3 + j] + (light[n * 4 + j] - L.plain[n * 3 + j]) * a;
@@ -161,12 +180,12 @@ function askLight() { if (!LIGHT.asked) { LIGHT.asked = true; requestAnimationFr
 /* A place answers with a wave through the dots: an incident reaching its day, a live update, a link opened. */
 function strike(names) {
   if (REDUCED) return;
-  const t = performance.now(), just = new Set(LIGHT.waves.filter((v) => t - v.t < 300).map((v) => v.dist));  // sliding back and forth
+  const t = performance.now(), just = new Set(LIGHT.waves.filter((v) => t - v.t < 300).map((v) => v.dist));
   for (const p of LIGHT.hits) if (names.has(p.name) && !just.has(p.dist)) LIGHT.waves.push({ x: p.x, y: p.y, dist: p.dist, t });
   askLight();
 }
 
-/* The moment shown: the one chosen on the line, else now. */
+/* The moment shown: the one the opening has reached, else now. */
 const shownAt = () => LIGHT.at === null ? Date.now() : LIGHT.at;
 
 function lightMap(waves) {
@@ -184,118 +203,21 @@ function lightMap(waves) {
   askLight();
 }
 
-/* The line of time: the period up to now, a mark for each incident. Its trail is the scale of the colours. Drawn, as the
-   map is, and moved by a pointer or the keyboard: the browser's own slider was laid out and painted again at each step,
-   which cost more than all the light of the map. */
-const TIME_PAD = 10, TIME_H = 44;
-function timeLine(box) {
-  const end = Date.now(), from = Math.max(end - state.days * DAY_MS, coverageStart() || 0), span = end - from, { bar } = LIGHT;
-  const starts = LIGHT.hits.flatMap((p) => p.starts).filter((s) => s >= from);
-  if (!starts.length || FIND) { bar.remove(); LIGHT.redraw = null; return null; }
-  const cv = el("canvas", { "aria-hidden": "true" }), when = el("span", { class: "tl-when" }), back = el("button", { type: "button", class: "tl-now", text: "back to now" });
-  const line = el("div", { class: "tl-line", role: "slider", tabindex: "0", "aria-label": "Go back in time on the map", "aria-valuemin": "0", "aria-valuemax": "100" }, cv);
-  const inks = { track: cssColour("--track"), mark: cssColour("--fg-strong"), ring: cssColour("--blue"), scale: COOLING.map(([d]) => [d * DAY_MS / span, paint(emberAt(d).rgb)]) };
-  let at = 1, size = "", said = "", held = false, grip = 0;
-  const draw = () => {
-    const dpr = Math.min(2, window.devicePixelRatio || 1), full = line.clientWidth + 2 * TIME_PAD, w = full - 2 * TIME_PAD, y = TIME_H / 2, x = TIME_PAD + at * w;
-    if (w <= 0) return;
-    if (size !== `${full} ${dpr}`) { size = `${full} ${dpr}`; cv.width = Math.round(full * dpr); cv.height = TIME_H * dpr; }
-    const c = cv.getContext("2d"), bit = (a, b, top, h, ink) => { c.fillStyle = ink; c.fillRect(a, top, b - a, h); };
-    c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    c.clearRect(0, 0, full, TIME_H);
-    bit(TIME_PAD, TIME_PAD + w, y - 1.5, 3, inks.track);
-    const trail = c.createLinearGradient(x, 0, x - w, 0);
-    for (const [k, ink] of inks.scale) if (k <= 1) trail.addColorStop(k, ink);
-    bit(TIME_PAD, x, y - 1.5, 3, trail);
-    for (const s of starts) { const m = TIME_PAD + (s - from) / span * w; bit(m - .75, m + .75, y - 6.5, 13, inks.mark); }
-    for (const [r, ink] of [[7.5 + 2 * grip, inks.ring], [4.5 + grip, inks.mark]]) { c.fillStyle = ink; c.beginPath(); c.arc(x, y, r, 0, 2 * Math.PI); c.fill(); }
+/* The opening: the map from a moment of the period up to now, each incident lighting up on its day. */
+function playFrom(from, ms) {
+  const t0 = performance.now(), end = Date.now(), step = (t) => {
+    const k = Math.min(1, Math.max(0, (t - t0) / ms));
+    LIGHT.at = k === 1 ? null : from + (end - from) * (1 - Math.cos(Math.PI * k)) / 2;  // leaves gently, arrives gently
+    lightMap(true);
+    if (k < 1) LIGHT.run = requestAnimationFrame(step);
   };
-  const say = () => {
-    const live = LIGHT.at === null, t = shownAt();
-    const text = live ? `slide the ${state.days === 7 ? "week" : "days"} \u2194`
-      : `${new Date(t).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })} · ${starts.filter((s) => s <= t).length} on the map`;
-    if (said === text) return;
-    said = text;
-    when.textContent = text;
-    bar.classList.toggle("past", !live && !LIGHT.auto);
-    line.setAttribute("aria-valuenow", String(Math.round(at * 100)));
-    line.setAttribute("aria-valuetext", live ? "now" : text);
-  };
-  const go = (v, waves = !REDUCED) => {
-    at = Math.min(1, Math.max(0, v));
-    LIGHT.at = at === 1 ? null : from + span * at;
-    lightMap(waves); draw(); say();
-    document.body.classList.add("sliding");  // what pulses elsewhere rests meanwhile (style.css)
-    clearTimeout(LIGHT.rest);
-    LIGHT.rest = setTimeout(() => document.body.classList.remove("sliding"), 400);
-  };
-  const play = (a, ms) => {
-    const t0 = performance.now(), step = (t) => {
-      const k = Math.min(1, Math.max(0, (t - t0) / ms));
-      if (k === 1) LIGHT.auto = false;
-      go(k === 1 ? 1 : a + (1 - a) * (1 - Math.cos(Math.PI * k)) / 2);  // leaves gently, arrives gently
-      if (k < 1) LIGHT.run = requestAnimationFrame(step);
-    };
-    cancelAnimationFrame(LIGHT.run);
-    LIGHT.run = requestAnimationFrame(step);
-  };
-  // The point glides to where it is sent, one light a picture however many moves come: softly after a click or a key,
-  // then close behind the finger that holds it.
-  let to = 1, since = 0, last = 0;
-  const step = (t) => {
-    const dt = Math.min(34, Math.max(0, t - last)), k = 1 - Math.exp(-dt / (28 + 70 * Math.exp((since - t) / 180)));
-    last = t;
-    at += (to - at) * k;
-    grip += (Number(held) - grip) * (1 - Math.exp(-dt / 70));
-    if (Math.abs(to - at) < .0006) at = to;
-    if (Math.abs(held - grip) < .02) grip = Number(held);
-    go(at);
-    if (at !== to || grip !== Number(held)) LIGHT.run = requestAnimationFrame(step);
-    else LIGHT.gliding = false;
-  };
-  const move = () => {
-    if (LIGHT.gliding) return;
-    cancelAnimationFrame(LIGHT.run);
-    LIGHT.gliding = true; last = performance.now();
-    LIGHT.run = requestAnimationFrame(step);
-  };
-  const slide = (v) => {
-    LIGHT.auto = false; LIGHT.opened = true;
-    to = Math.min(1, Math.max(0, v));
-    if (REDUCED) go(to); else move();
-  };
-  let left = 0, wide = 1;
-  const follow = (e) => { const v = (e.clientX - left) / wide; slide(v > .992 ? 1 : v); };
-  line.addEventListener("pointerdown", (e) => {
-    if (e.button) return;
-    ({ left, width: wide } = line.getBoundingClientRect());
-    line.setPointerCapture(e.pointerId);
-    held = true; since = performance.now();
-    follow(e);
-  });
-  line.addEventListener("pointermove", (e) => { if (line.hasPointerCapture(e.pointerId)) follow(e); });
-  line.addEventListener("lostpointercapture", () => { held = false; if (!REDUCED && !LIGHT.auto) { if (!LIGHT.gliding) to = at; move(); } });
-  line.addEventListener("keydown", (e) => {
-    const at = to, day = DAY_MS / 4 / span, v = { ArrowLeft: at - day, ArrowDown: at - day, ArrowRight: at + day, ArrowUp: at + day, PageDown: at - 4 * day, PageUp: at + 4 * day, Home: 0, End: 1 }[e.key];
-    if (v === undefined) return;
-    e.preventDefault();
-    since = performance.now();
-    slide(v);
-  });
-  back.addEventListener("click", () => { line.focus({ preventScroll: true }); LIGHT.gliding = false; to = 1; if (REDUCED) go(1); else play(at, 700 + 900 * (1 - at)); });
-  bar.replaceChildren(el("div", { class: "tl-head" }, when, back), line,
-    el("div", { class: "tl-ends" }, el("span", { text: shortDate(localDay(from)) }), el("span", { text: "now" })));
-  box.after(bar);
-  LIGHT.redraw = draw;
-  LIGHT.slide = slide;
-  draw(); say();
-  return { from, span, play, go };
+  LIGHT.run = requestAnimationFrame(step);
 }
 
 /* What moves by itself, once per page, as the map comes into view: the whole period on a first visit; then only what
    came since the last one (SEEN, core.js). Nothing new, or the marks turned off: the map is simply there. */
 function openingFrom(from) {
-  if (LIGHT.opened || REDUCED || FIND || state.place || SEEN.off || !("IntersectionObserver" in window)) return null;
+  if (LIGHT.opened || REDUCED || FIND || state.place || state.incDay || SEEN.off || !("IntersectionObserver" in window)) return null;
   if (SEEN.first) return from;
   const fresh = new Set(clusters(ITEMS.filter((i) => i.swiss)).filter((c) => (storyStatus(c) || {}).kind === "new").map((c) => c.items[0].cluster));
   const starts = LIGHT.hits.flatMap((p) => p.starts.filter((_, i) => fresh.has(p.ids[i]))).filter((s) => s >= from);
@@ -305,14 +227,15 @@ function openingFrom(from) {
 function setLight(box, hits) {
   cancelAnimationFrame(LIGHT.run);
   if (LIGHT.eye) LIGHT.eye.disconnect();
-  LIGHT.at = null; LIGHT.auto = false; LIGHT.gliding = false; LIGHT.hot = null; LIGHT.waves = [];
+  LIGHT.at = null; LIGHT.hot = null; LIGHT.waves = [];
   LIGHT.hits = hits;
   for (const p of hits) {
     p.last = 0;
     p.dist = Float32Array.from(LIGHT.dots.list, (d) => Math.hypot(d.x - p.x, d.y - p.y));
     p.near = LIGHT.dots.list.map((_, n) => ({ n, dist: p.dist[n] })).filter((n) => n.dist < p.reach * 1.35);
   }
-  const line = timeLine(box), start = line && openingFrom(line.from);
+  const end = Date.now(), from = Math.max(end - state.days * DAY_MS, coverageStart() || 0);
+  const start = hits.some((p) => p.starts.some((t) => t >= from)) ? openingFrom(from) : null;
   // The embers light up on opening and at each change of period; a live update leaves them as they are.
   const anew = LIGHT.days !== state.days;
   LIGHT.days = state.days;
@@ -321,10 +244,9 @@ function setLight(box, hits) {
   else if (LIGHT.opened || !("IntersectionObserver" in window)) LIGHT.born = performance.now();
   else { LIGHT.born = Infinity; whenSeen(box, () => { LIGHT.born = performance.now(); askLight(); }); }
   if (start === null) { lightMap(false); return; }
-  LIGHT.auto = true;
-  const a = Math.min(.999, (start - line.from) / line.span);
-  line.go(a, false);
-  whenSeen(box, () => line.play(a, 1200 + 1400 * (1 - a)));
+  LIGHT.at = start;
+  lightMap(false);
+  whenSeen(box, () => playFrom(start, 1200 + 1400 * (end - start) / (end - from)));
 }
 function whenSeen(box, then) {
   LIGHT.eye = new IntersectionObserver((es) => {
@@ -335,4 +257,4 @@ function whenSeen(box, then) {
   }, { threshold: .4 });
   LIGHT.eye.observe(box);
 }
-if ("ResizeObserver" in window) new ResizeObserver(() => { askLight(); if (LIGHT.redraw) LIGHT.redraw(); }).observe(LIGHT.canvas);
+if ("ResizeObserver" in window) new ResizeObserver(askLight).observe(LIGHT.canvas);
