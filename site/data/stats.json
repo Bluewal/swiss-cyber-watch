@@ -767,14 +767,6 @@
      "started": "2026-12-22T14:19:07Z"
     },
     {
-     "name": "Burgdorf",
-     "stories": 2,
-     "incidents": 2,
-     "last": "5e05d0502a8b878c",
-     "newest": "2026-12-29T05:32:37Z",
-     "started": "2026-12-28T23:18:02Z"
-    },
-    {
      "name": "Lausanne",
      "stories": 2,
      "incidents": 2,
@@ -799,12 +791,28 @@
      "started": ""
     },
     {
+     "name": "Burgdorf",
+     "stories": 1,
+     "incidents": 1,
+     "last": "984f6f59eb242a7a",
+     "newest": "2026-12-24T09:27:30Z",
+     "started": "2026-12-23T17:35:21Z"
+    },
+    {
      "name": "Lucerne",
      "stories": 1,
      "incidents": 1,
      "last": "3590d81e57d26a74",
      "newest": "2026-12-25T10:25:18Z",
      "started": "2026-12-24T09:03:46Z"
+    },
+    {
+     "name": "Solothurn",
+     "stories": 1,
+     "incidents": 1,
+     "last": "5e05d0502a8b878c",
+     "newest": "2026-12-29T05:32:37Z",
+     "started": "2026-12-28T23:18:02Z"
     },
     {
      "name": "Zermatt",
@@ -968,14 +976,6 @@
      "started": "2026-12-17T15:59:36Z"
     },
     {
-     "name": "Burgdorf",
-     "stories": 2,
-     "incidents": 2,
-     "last": "5e05d0502a8b878c",
-     "newest": "2026-12-29T05:32:37Z",
-     "started": "2026-12-28T23:18:02Z"
-    },
-    {
      "name": "Lucerne",
      "stories": 2,
      "incidents": 1,
@@ -1014,6 +1014,14 @@
      "last": "8de68ba7b245f461",
      "newest": "2026-12-21T11:10:40Z",
      "started": ""
+    },
+    {
+     "name": "Burgdorf",
+     "stories": 1,
+     "incidents": 1,
+     "last": "984f6f59eb242a7a",
+     "newest": "2026-12-24T09:27:30Z",
+     "started": "2026-12-23T17:35:21Z"
     },
     {
      "name": "Bussnang",
@@ -1070,6 +1078,14 @@
      "last": "f4c7f9d3a0e89717",
      "newest": "2026-12-19T15:32:15Z",
      "started": "2026-12-19T15:32:15Z"
+    },
+    {
+     "name": "Solothurn",
+     "stories": 1,
+     "incidents": 1,
+     "last": "5e05d0502a8b878c",
+     "newest": "2026-12-29T05:32:37Z",
+     "started": "2026-12-28T23:18:02Z"
     },
     {
      "name": "St. Gallen",
@@ -1259,14 +1275,6 @@
      "started": "2026-12-17T15:59:36Z"
     },
     {
-     "name": "Burgdorf",
-     "stories": 2,
-     "incidents": 2,
-     "last": "5e05d0502a8b878c",
-     "newest": "2026-12-29T05:32:37Z",
-     "started": "2026-12-28T23:18:02Z"
-    },
-    {
      "name": "Lucerne",
      "stories": 2,
      "incidents": 1,
@@ -1305,6 +1313,14 @@
      "last": "8de68ba7b245f461",
      "newest": "2026-12-21T11:10:40Z",
      "started": ""
+    },
+    {
+     "name": "Burgdorf",
+     "stories": 1,
+     "incidents": 1,
+     "last": "984f6f59eb242a7a",
+     "newest": "2026-12-24T09:27:30Z",
+     "started": "2026-12-23T17:35:21Z"
     },
     {
      "name": "Bussnang",
@@ -1361,6 +1377,14 @@
      "last": "f4c7f9d3a0e89717",
      "newest": "2026-12-19T15:32:15Z",
      "started": "2026-12-19T15:32:15Z"
+    },
+    {
+     "name": "Solothurn",
+     "stories": 1,
+     "incidents": 1,
+     "last": "5e05d0502a8b878c",
+     "newest": "2026-12-29T05:32:37Z",
+     "started": "2026-12-28T23:18:02Z"
     },
     {
      "name": "St. Gallen",
