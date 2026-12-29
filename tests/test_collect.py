@@ -1487,8 +1487,8 @@ class AIPlaceTests(unittest.TestCase):
         items[5]["places"] = ["Lucerne"]
         extra = collect.ai_places(items, self.CFG, collect.place_patterns(self.CFG), self.COMMUNES)
         self.assertEqual([i["places"] for i in items],
-                         [["Altishofen"], ["Lucerne"], ["Lausanne"], [], ["Chapelle"], ["Lucerne"], ["Lucerne"]])
-        self.assertEqual([p["name"] for p in extra], ["Altishofen", "Chapelle"])
+                         [["Altishofen"], ["Lucerne"], ["Lausanne"], [], ["Chapelle"], ["Lucerne"], ["Stans"]])
+        self.assertEqual([p["name"] for p in extra], ["Altishofen", "Chapelle", "Stans"])
         patterns = collect.place_patterns({"places": self.CFG["places"] + extra})
         self.assertEqual(collect.places_in("Altishofen", patterns), [], "an added place never matches a title")
 
