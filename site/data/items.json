@@ -1,5 +1,37 @@
 [
  {
+  "id": "912b14217309ed4a",
+  "title": "Nach Cyberattacke auf Landi: Unbefugte greifen auf Daten zu",
+  "link": "https://www.watson.ch/schweiz/datenschutz/189187392-nach-cyberattacke-auf-landi-unbefugte-greifen-auf-daten-zu",
+  "source": "watson-de",
+  "source_name": "watson",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-29T08:53:52Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Dotzigen",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Landi",
+  "ai_same": "5dde7c136199b363",
+  "first_seen": "2026-12-29T09:17:57Z",
+  "cluster": "5dde7c136199b363",
+  "places": [
+   "Biel"
+  ],
+  "zefix": [
+   "Dotzigen"
+  ],
+  "place_seat": true,
+  "org": "Landi",
+  "town": "Dotzigen"
+ },
+ {
   "id": "7b0c1e16d43a6703",
   "title": "Nach Cyberattacke auf Landi: Unbefugte greifen auf Daten zu",
   "link": "https://www.nau.ch/news/wirtschaft/nach-cyberattacke-auf-landi-unbefugte-greifen-auf-daten-zu-67219922",
