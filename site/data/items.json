@@ -1,5 +1,25 @@
 [
  {
+  "id": "9dc40132992e2988",
+  "title": "Attention aux arnaques à la fausse facture",
+  "link": "https://www.watson.ch/fr/suisse/arnaque/181993303-attention-aux-arnaques-a-la-fausse-facture",
+  "source": "watson-fr",
+  "source_name": "watson Romandie",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-29T13:02:17Z",
+  "category": "advisory",
+  "swiss": true,
+  "ai_category": "advisory",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-29T13:18:09Z",
+  "places": [],
+  "cluster": "9dc40132992e2988"
+ },
+ {
   "id": "cd5d64acf0cc7cba",
   "title": "Cyberattaques pendant les fêtes: Genève restreint l’accès à certains services, le Valais «prend des mesures»",
   "link": "https://www.lenouvelliste.ch/valais/cyberattaques-pendant-les-fetes-geneve-restreint-lacces-a-certains-services-le-valais-prend-des-mesures-1527123",

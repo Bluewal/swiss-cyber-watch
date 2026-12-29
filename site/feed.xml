@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-29T12:30:56Z</updated>
+  <updated>2026-12-29T13:02:17Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:9dc40132992e2988</id>
+    <title>Attention aux arnaques à la fausse facture</title>
+    <link rel="alternate" href="https://www.watson.ch/fr/suisse/arnaque/181993303-attention-aux-arnaques-a-la-fausse-facture"/>
+    <published>2026-12-29T13:02:17Z</published>
+    <updated>2026-12-29T13:02:17Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · watson Romandie</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:cd5d64acf0cc7cba</id>
     <title>Cyberattaques pendant les fêtes: Genève restreint l’accès à certains services, le Valais «prend des mesures»</title>
@@ -447,14 +456,5 @@
     <updated>2026-12-21T16:01:44Z</updated>
     <category term="incident"/>
     <summary>Incident · Blick</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:2709bbc9814dc983</id>
-    <title>Le bilan de la cyberattaque contre Galaxus revu à la baisse</title>
-    <link rel="alternate" href="https://www.watson.ch/fr/suisse/securite/335143735-le-bilan-de-la-cyberattaque-contre-galaxus-revu-a-la-baisse"/>
-    <published>2026-12-17T18:59:43Z</published>
-    <updated>2026-12-21T14:57:02Z</updated>
-    <category term="incident"/>
-    <summary>Incident · SRF News, watson, watson Romandie, LFM, nau.ch, RTS, Le Nouvelliste, Blick Romandie, Swisscybersecurity.net, Inside IT, Netzwoche, Swiss IT Magazine, 20 minutes, Blick · 19 articles</summary>
   </entry>
 </feed>
