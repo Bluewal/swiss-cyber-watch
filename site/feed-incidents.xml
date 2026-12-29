@@ -5,8 +5,26 @@
   <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed-incidents.xml"/>
-  <updated>2026-12-29T07:47:56Z</updated>
+  <updated>2026-12-29T08:44:19Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:5dde7c136199b363</id>
+    <title>Nach Cyberattacke auf Landi: Unbefugte greifen auf Daten zu</title>
+    <link rel="alternate" href="https://www.nau.ch/news/wirtschaft/nach-cyberattacke-auf-landi-unbefugte-greifen-auf-daten-zu-67219922"/>
+    <published>2026-12-29T08:42:09Z</published>
+    <updated>2026-12-29T08:44:19Z</updated>
+    <category term="incident"/>
+    <summary>Incident · nau.ch, SRF News · 2 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:6f4fce817f17fab4</id>
+    <title>Les perturbations numériques se prolongent pour les usagers des TL et des TPG</title>
+    <link rel="alternate" href="https://www.rts.ch/info/suisse/2026/article/cyberattaque-les-perturbations-se-prolongent-pour-les-tl-et-les-tpg-29461214.html?rts_source=rss_t"/>
+    <published>2026-12-16T09:42:52Z</published>
+    <updated>2026-12-29T08:43:38Z</updated>
+    <category term="incident"/>
+    <summary>Incident · RTS, LFM, 20 minutes, Swisscybersecurity.net, Netzwoche, Inside IT, ICTjournal, Blick Romandie · 9 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:5e05d0502a8b878c</id>
     <title>Datasport: les données de 100’000 personnes volées</title>
@@ -231,15 +249,6 @@
     <updated>2026-12-18T18:31:00Z</updated>
     <category term="incident"/>
     <summary>Incident · watson</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:6f4fce817f17fab4</id>
-    <title>Cyberattaque au tl: des données clients ont été volées</title>
-    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/romandie/vaud/lausanne/cyberattaque-au-tl-des-donnees-clients-ont-ete-volees/"/>
-    <published>2026-12-16T09:42:52Z</published>
-    <updated>2026-12-18T16:29:18Z</updated>
-    <category term="incident"/>
-    <summary>Incident · LFM, 20 minutes, Swisscybersecurity.net, Netzwoche, Inside IT, ICTjournal, Blick Romandie · 8 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:80b178ee6a3f47ef</id>

@@ -2,6 +2,38 @@
  "year": 2026,
  "incidents": [
   {
+   "id": "5dde7c136199b363",
+   "start": "2026-12-29T08:42:09Z",
+   "org": "Landi",
+   "place": "Dotzigen",
+   "canton": "BE",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "5dde7c136199b363",
+     "published": "2026-12-29T08:42:09Z",
+     "source": "srf",
+     "source_name": "SRF News",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriffe und Datenlecks – Sicherheitsvorfall bei Landi: Hacker gelangen an Kundendaten",
+     "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-sicherheitsvorfall-bei-landi-hacker-gelangen-an-kundendaten"
+    },
+    {
+     "id": "7b0c1e16d43a6703",
+     "published": "2026-12-29T08:44:19Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Nach Cyberattacke auf Landi: Unbefugte greifen auf Daten zu",
+     "link": "https://www.nau.ch/news/wirtschaft/nach-cyberattacke-auf-landi-unbefugte-greifen-auf-daten-zu-67219922"
+    }
+   ]
+  },
+  {
    "id": "5e05d0502a8b878c",
    "start": "2026-12-28T23:18:02Z",
    "org": "Datasport",
@@ -1962,6 +1994,16 @@
      "category": "incident",
      "title": "Cyberattaque au tl: des données clients ont été volées",
      "link": "https://www.lfm.ch/actualite/suisse/romandie/vaud/lausanne/cyberattaque-au-tl-des-donnees-clients-ont-ete-volees/"
+    },
+    {
+     "id": "c3afb9d9093bd2c7",
+     "published": "2026-12-29T08:43:38Z",
+     "source": "rts-tech",
+     "source_name": "RTS",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Les perturbations numériques se prolongent pour les usagers des TL et des TPG",
+     "link": "https://www.rts.ch/info/suisse/2026/article/cyberattaque-les-perturbations-se-prolongent-pour-les-tl-et-les-tpg-29461214.html?rts_source=rss_t"
     }
    ]
   },

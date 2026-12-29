@@ -5,8 +5,26 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-29T07:47:56Z</updated>
+  <updated>2026-12-29T08:44:19Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:5dde7c136199b363</id>
+    <title>Nach Cyberattacke auf Landi: Unbefugte greifen auf Daten zu</title>
+    <link rel="alternate" href="https://www.nau.ch/news/wirtschaft/nach-cyberattacke-auf-landi-unbefugte-greifen-auf-daten-zu-67219922"/>
+    <published>2026-12-29T08:42:09Z</published>
+    <updated>2026-12-29T08:44:19Z</updated>
+    <category term="incident"/>
+    <summary>Incident · nau.ch, SRF News · 2 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:6f4fce817f17fab4</id>
+    <title>Les perturbations numériques se prolongent pour les usagers des TL et des TPG</title>
+    <link rel="alternate" href="https://www.rts.ch/info/suisse/2026/article/cyberattaque-les-perturbations-se-prolongent-pour-les-tl-et-les-tpg-29461214.html?rts_source=rss_t"/>
+    <published>2026-12-16T09:42:52Z</published>
+    <updated>2026-12-29T08:43:38Z</updated>
+    <category term="incident"/>
+    <summary>Incident · RTS, LFM, 20 minutes, Swisscybersecurity.net, Netzwoche, Inside IT, ICTjournal, Blick Romandie · 9 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:5e05d0502a8b878c</id>
     <title>Datasport: les données de 100’000 personnes volées</title>
@@ -438,23 +456,5 @@
     <updated>2026-12-21T10:20:02Z</updated>
     <category term="incident"/>
     <summary>Incident · RTS, LFM, watson Romandie, Le Temps, Blick Romandie, 20 minutes · 6 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:fda2024acd2e0f5e</id>
-    <title>Le PFPDT et privatim actualisent le guide relatif à la protection des données lors des élections et votations et abordent l'IA et les deepfakes</title>
-    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/3oLj6tiON-Eh"/>
-    <published>2026-12-21T00:00:00Z</published>
-    <updated>2026-12-21T00:00:00Z</updated>
-    <category term="policy"/>
-    <summary>Policy · Swiss Federal Administration</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:86deb553e5a23fd5</id>
-    <title>Votre réservation de ski pourrait servir à vous arnaquer sur WhatsApp</title>
-    <link rel="alternate" href="https://www.blick.ch/fr/suisse/ski-votre-reservation-pourrait-servir-a-vous-arnaquer-sur-whatsapp/wh842nw"/>
-    <published>2026-12-20T20:06:13Z</published>
-    <updated>2026-12-20T20:06:13Z</updated>
-    <category term="advisory"/>
-    <summary>Advisory · Blick Romandie</summary>
   </entry>
 </feed>
