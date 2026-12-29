@@ -5,25 +5,25 @@
   <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed-incidents.xml"/>
-  <updated>2026-12-29T11:38:26Z</updated>
+  <updated>2026-12-29T12:11:58Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:5dde7c136199b363</id>
-    <title>Volg interrompt la vente en ligne, vol de données chez Landi</title>
-    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/volg-interrompt-la-vente-en-ligne-vol-de-donnees-chez-landi/"/>
-    <published>2026-12-29T08:42:09Z</published>
-    <updated>2026-12-29T11:38:26Z</updated>
-    <category term="incident"/>
-    <summary>Incident · LFM, watson, nau.ch, SRF News · 4 articles</summary>
-  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:f05b7131e19ba438</id>
     <title>Stiftung für Konsumentenschutz: Datenleck im Newsletter-System</title>
-    <link rel="alternate" href="https://www.watson.ch/schweiz/digital/377824613-stiftung-fuer-konsumentenschutz-datenleck-im-newsletter-system"/>
+    <link rel="alternate" href="https://www.nau.ch/news/schweiz/stiftung-fur-konsumentenschutz-datenleck-im-newsletter-system-67219988"/>
     <published>2026-12-29T10:38:04Z</published>
-    <updated>2026-12-29T10:38:04Z</updated>
+    <updated>2026-12-29T12:11:58Z</updated>
     <category term="incident"/>
-    <summary>Incident · watson</summary>
+    <summary>Incident · nau.ch, watson · 2 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:5dde7c136199b363</id>
+    <title>Volg interrompt la vente en ligne, vol de données chez Landi</title>
+    <link rel="alternate" href="https://www.lenouvelliste.ch/suisse/cybersecurite-volg-interrompt-la-vente-en-ligne-vol-de-donnees-chez-landi-1527129"/>
+    <published>2026-12-29T08:42:09Z</published>
+    <updated>2026-12-29T12:11:38Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Le Nouvelliste, LFM, watson, nau.ch, SRF News · 5 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:6f4fce817f17fab4</id>
