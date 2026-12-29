@@ -448,12 +448,12 @@
   {
    "day": "2026-12-29",
    "incident": 2,
-   "other": 7
+   "other": 8
   }
  ],
  "ransomware": {
   "last30": 49,
-  "ytd": 148,
+  "ytd": 147,
   "year": 2026,
   "top_group_30d": {
    "name": "ven0m",
@@ -686,10 +686,10 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-29T13:47:53Z",
+  "generated": "2026-12-29T14:18:06Z",
   "7": {
    "stories": 47,
-   "incidents": 17,
+   "incidents": 16,
    "incident_started": {
     "f05b7131e19ba438": "2026-12-29T10:38:04Z",
     "5dde7c136199b363": "2026-12-29T08:42:09Z",
@@ -743,7 +743,7 @@
     {
      "name": "Bern",
      "stories": 6,
-     "incidents": 3,
+     "incidents": 2,
      "last": "f05b7131e19ba438",
      "newest": "2026-12-29T12:11:58Z",
      "started": "2026-12-29T10:38:04Z"
@@ -765,14 +765,6 @@
      "started": "2026-12-28T11:38:20Z"
     },
     {
-     "name": "Sion",
-     "stories": 3,
-     "incidents": 0,
-     "last": "cd5d64acf0cc7cba",
-     "newest": "2026-12-29T12:30:56Z",
-     "started": ""
-    },
-    {
      "name": "Zurich",
      "stories": 3,
      "incidents": 3,
@@ -787,6 +779,14 @@
      "last": "e4f3cae6e599bde7",
      "newest": "2026-12-22T20:35:50Z",
      "started": "2026-12-22T14:19:07Z"
+    },
+    {
+     "name": "Sion",
+     "stories": 2,
+     "incidents": 0,
+     "last": "cd5d64acf0cc7cba",
+     "newest": "2026-12-29T12:30:56Z",
+     "started": ""
     },
     {
      "name": "Basel",
@@ -839,7 +839,7 @@
    ]
   },
   "30": {
-   "stories": 130,
+   "stories": 131,
    "incidents": 49,
    "incident_started": {
     "f05b7131e19ba438": "2026-12-29T10:38:04Z",
@@ -1140,7 +1140,7 @@
    ]
   },
   "90": {
-   "stories": 141,
+   "stories": 142,
    "incidents": 50,
    "incident_started": {
     "f05b7131e19ba438": "2026-12-29T10:38:04Z",

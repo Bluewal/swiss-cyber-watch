@@ -20,6 +20,26 @@
   "cluster": "528f68a22afd630e"
  },
  {
+  "id": "d9ed0f7ab2919060",
+  "title": "Swiss authorities warn against malware spreading via fake online invoices",
+  "link": "https://www.swissinfo.ch/eng/various/cybercriminals-are-spreading-malware-via-links-in-invoices/92610242",
+  "source": "swissinfo",
+  "source_name": "Swissinfo",
+  "kind": "press",
+  "lang": "en",
+  "published": "2026-12-29T13:11:16Z",
+  "category": "advisory",
+  "swiss": true,
+  "ai_category": "advisory",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-29T14:18:06Z",
+  "places": [],
+  "cluster": "d9ed0f7ab2919060"
+ },
+ {
   "id": "9dc40132992e2988",
   "title": "Attention aux arnaques à la fausse facture",
   "link": "https://www.watson.ch/fr/suisse/arnaque/181993303-attention-aux-arnaques-a-la-fausse-facture",
