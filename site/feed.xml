@@ -5,8 +5,35 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-29T10:38:04Z</updated>
+  <updated>2026-12-29T11:38:26Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:5dde7c136199b363</id>
+    <title>Volg interrompt la vente en ligne, vol de données chez Landi</title>
+    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/volg-interrompt-la-vente-en-ligne-vol-de-donnees-chez-landi/"/>
+    <published>2026-12-29T08:42:09Z</published>
+    <updated>2026-12-29T11:38:26Z</updated>
+    <category term="incident"/>
+    <summary>Incident · LFM, watson, nau.ch, SRF News · 4 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:f995707d291fd64f</id>
+    <title>Bund warnt: Cyberkriminelle verbreiten Schadsoftware über Rechnungs-Links</title>
+    <link rel="alternate" href="https://www.watson.ch/schweiz/digital/534270110-bund-warnt-cyberkriminelle-verbreiten-schadsoftware-ueber-rechnungs-links"/>
+    <published>2026-12-29T11:27:37Z</published>
+    <updated>2026-12-29T11:27:37Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · watson</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:db06c065cc867828</id>
+    <title>False fatture via e-mail: così i cybercriminali rubano le password</title>
+    <link rel="alternate" href="https://www.tio.ch/svizzera/attualita/1970898/fatture-dati-password-e-mail-criminali"/>
+    <published>2026-12-29T11:23:03Z</published>
+    <updated>2026-12-29T11:23:03Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · tio.ch</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:f05b7131e19ba438</id>
     <title>Stiftung für Konsumentenschutz: Datenleck im Newsletter-System</title>
@@ -24,15 +51,6 @@
     <updated>2026-12-29T10:12:45Z</updated>
     <category term="other"/>
     <summary>Context · Le Nouvelliste, LFM · 2 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:5dde7c136199b363</id>
-    <title>Nach Cyberattacke auf Landi: Unbefugte greifen auf Daten zu</title>
-    <link rel="alternate" href="https://www.watson.ch/schweiz/datenschutz/189187392-nach-cyberattacke-auf-landi-unbefugte-greifen-auf-daten-zu"/>
-    <published>2026-12-29T08:42:09Z</published>
-    <updated>2026-12-29T08:53:52Z</updated>
-    <category term="incident"/>
-    <summary>Incident · watson, nau.ch, SRF News · 3 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:6f4fce817f17fab4</id>
@@ -438,23 +456,5 @@
     <updated>2026-12-21T12:39:00Z</updated>
     <category term="law"/>
     <summary>Law enforcement · Blick</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:8de68ba7b245f461</id>
-    <title>Des pirates russes rançonnaient des sociétés suisses en cryptomonnaie</title>
-    <link rel="alternate" href="https://www.blick.ch/fr/suisse/cryptomonnaie-des-pirates-russes-ranconnaient-des-societes-suisses/3yzsgnc"/>
-    <published>2026-12-17T00:00:00Z</published>
-    <updated>2026-12-21T11:10:40Z</updated>
-    <category term="law"/>
-    <summary>Law enforcement · tio.ch, Swissinfo, 20 Minuten, Blick Romandie, Swiss Federal Administration · 6 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:28cc1a056c00cfb7</id>
-    <title>Wegen Hackern: Marc Amacher zeigt Digitalisierung den Finger</title>
-    <link rel="alternate" href="https://www.nau.ch/people/aus-der-schweiz/wegen-hackern-marc-amacher-zeigt-digitalisierung-den-finger-67217969"/>
-    <published>2026-12-21T10:59:49Z</published>
-    <updated>2026-12-21T10:59:49Z</updated>
-    <category term="other"/>
-    <summary>Context · nau.ch</summary>
   </entry>
 </feed>
