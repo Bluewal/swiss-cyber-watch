@@ -1,5 +1,37 @@
 [
  {
+  "id": "f05b7131e19ba438",
+  "title": "Stiftung für Konsumentenschutz: Datenleck im Newsletter-System",
+  "link": "https://www.watson.ch/schweiz/digital/377824613-stiftung-fuer-konsumentenschutz-datenleck-im-newsletter-system",
+  "source": "watson-de",
+  "source_name": "watson",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-29T10:38:04Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Bern",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Stiftung für Konsumentenschutz",
+  "ai_same": "",
+  "first_seen": "2026-12-29T11:17:55Z",
+  "cluster": "f05b7131e19ba438",
+  "places": [
+   "Bern"
+  ],
+  "zefix": [
+   "Bern"
+  ],
+  "place_seat": true,
+  "org": "Stiftung für Konsumentenschutz",
+  "town": "Bern"
+ },
+ {
   "id": "d06c50c4cf07d7aa",
   "title": "Face aux cyberattaques, le cash retrouve sa valeur aux yeux des Suisses",
   "link": "https://www.lenouvelliste.ch/suisse/face-aux-cyberattaques-le-cash-retrouve-sa-valeur-aux-yeux-des-suisses-1527113",
@@ -78,6 +110,30 @@
   "first_seen": "2026-12-29T10:17:56Z",
   "places": [],
   "cluster": "12832d902cd4ae5b"
+ },
+ {
+  "id": "212ad093f90d0a83",
+  "title": "Ein Hackerangriff trifft Millionen – und kaum jemand kennt die Firma dahinter",
+  "link": "https://www.watson.ch/digital/datenschutz/850452322-warum-ein-hack-bei-einem-online-shop-dienstleister-millionen-trifft",
+  "source": "watson-de",
+  "source_name": "watson",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-29T09:43:59Z",
+  "category": "incident",
+  "swiss": false,
+  "ai_seat": "",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "no",
+  "ai_place": "",
+  "ai_target": "Yotpo",
+  "ai_same": "",
+  "first_seen": "2026-12-29T11:17:55Z",
+  "places": [],
+  "cluster": "212ad093f90d0a83"
  },
  {
   "id": "1bc3e9065dd98949",
