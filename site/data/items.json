@@ -1,5 +1,75 @@
 [
  {
+  "id": "22b83da6cdc0d31e",
+  "title": "Plus d'un million de données dérobées chez Datasport",
+  "link": "https://www.blick.ch/fr/suisse/datasport-plus-dun-million-de-donnees-derobees/76q5gk2",
+  "source": "blick-fr",
+  "source_name": "Blick Romandie",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-29T07:11:50Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Obergerlafingen",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Datasport",
+  "ai_same": "5e05d0502a8b878c",
+  "first_seen": "2026-12-29T07:17:55Z",
+  "cluster": "5e05d0502a8b878c",
+  "places": [
+   "Solothurn"
+  ],
+  "zefix": [
+   "Obergerlafingen"
+  ],
+  "read": {
+   "ai_seat": "Zürich"
+  },
+  "place_seat": true,
+  "org": "Datasport",
+  "town": "Obergerlafingen"
+ },
+ {
+  "id": "e3be5037ed02a2fd",
+  "title": "Plus d’un million de données dérobées chez Datasport",
+  "link": "https://www.lenouvelliste.ch/monde/cybersecurite-plus-dun-million-de-donnees-derobees-chez-datasport-1527082",
+  "source": "lenouvelliste",
+  "source_name": "Le Nouvelliste",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-29T06:56:00Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Obergerlafingen",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Datasport",
+  "ai_same": "5e05d0502a8b878c",
+  "first_seen": "2026-12-29T07:17:55Z",
+  "cluster": "5e05d0502a8b878c",
+  "places": [
+   "Solothurn"
+  ],
+  "zefix": [
+   "Obergerlafingen"
+  ],
+  "read": {
+   "ai_seat": "Zürich"
+  },
+  "place_seat": true,
+  "org": "Datasport",
+  "town": "Obergerlafingen"
+ },
+ {
   "id": "a8870b0f186e930b",
   "title": "Hacker stehlen über eine Million Daten bei Datasport",
   "link": "https://www.nau.ch/news/schweiz/hacker-stehlen-uber-eine-million-daten-bei-datasport-67219867",

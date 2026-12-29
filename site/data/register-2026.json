@@ -50,6 +50,26 @@
      "category": "incident",
      "title": "Hacker stehlen über eine Million Daten bei Datasport",
      "link": "https://www.nau.ch/news/schweiz/hacker-stehlen-uber-eine-million-daten-bei-datasport-67219867"
+    },
+    {
+     "id": "e3be5037ed02a2fd",
+     "published": "2026-12-29T06:56:00Z",
+     "source": "lenouvelliste",
+     "source_name": "Le Nouvelliste",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Plus d’un million de données dérobées chez Datasport",
+     "link": "https://www.lenouvelliste.ch/monde/cybersecurite-plus-dun-million-de-donnees-derobees-chez-datasport-1527082"
+    },
+    {
+     "id": "22b83da6cdc0d31e",
+     "published": "2026-12-29T07:11:50Z",
+     "source": "blick-fr",
+     "source_name": "Blick Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Plus d'un million de données dérobées chez Datasport",
+     "link": "https://www.blick.ch/fr/suisse/datasport-plus-dun-million-de-donnees-derobees/76q5gk2"
     }
    ]
   },
