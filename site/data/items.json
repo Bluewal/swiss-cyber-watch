@@ -1,5 +1,77 @@
 [
  {
+  "id": "a8870b0f186e930b",
+  "title": "Hacker stehlen über eine Million Daten bei Datasport",
+  "link": "https://www.nau.ch/news/schweiz/hacker-stehlen-uber-eine-million-daten-bei-datasport-67219867",
+  "source": "nau",
+  "source_name": "nau.ch",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-29T05:32:37Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Obergerlafingen",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Datasport",
+  "ai_same": "5e05d0502a8b878c",
+  "first_seen": "2026-12-29T05:47:55Z",
+  "cluster": "5e05d0502a8b878c",
+  "places": [
+   "Burgdorf"
+  ],
+  "ai2": "2026-12-22",
+  "zefix": [
+   "Obergerlafingen"
+  ],
+  "read": {
+   "ai_seat": ""
+  },
+  "place_seat": true,
+  "org": "Datasport",
+  "town": "Obergerlafingen"
+ },
+ {
+  "id": "7e842a38aa2b233e",
+  "title": "Plus d'un million de données dérobées chez Datasport",
+  "link": "https://www.watson.ch/fr/suisse/cybercrime/956542079-plus-d-un-million-de-donnees-derobees-chez-datasport",
+  "source": "watson-fr",
+  "source_name": "watson Romandie",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-29T05:03:26Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Obergerlafingen",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Datasport",
+  "ai_same": "5e05d0502a8b878c",
+  "first_seen": "2026-12-29T05:47:55Z",
+  "cluster": "5e05d0502a8b878c",
+  "places": [
+   "Burgdorf"
+  ],
+  "ai2": "2026-12-22",
+  "zefix": [
+   "Obergerlafingen"
+  ],
+  "read": {
+   "ai_seat": ""
+  },
+  "place_seat": true,
+  "org": "Datasport",
+  "town": "Obergerlafingen"
+ },
+ {
   "id": "1fb5ed0fc4cc083d",
   "title": "Ex-Armeechef zur Cybergefahr – «Im Cyberraum ist es wie in einem Krieg»",
   "link": "https://www.srf.ch/news/schweiz/ex-armeechef-zur-cybergefahr-im-cyberraum-ist-es-wie-in-einem-krieg",
