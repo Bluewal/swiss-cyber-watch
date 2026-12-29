@@ -132,6 +132,16 @@
      "category": "incident",
      "title": "Datasport: les données de 100’000 personnes volées",
      "link": "https://www.20min.ch/fr/story/cyberattaques-datasport-les-donnees-de-100-000-personnes-volees-103690284"
+    },
+    {
+     "id": "11fe0c154f967db6",
+     "published": "2026-12-29T08:40:00Z",
+     "source": "swissinfo",
+     "source_name": "Swissinfo",
+     "lang": "en",
+     "category": "incident",
+     "title": "Cyber attackers steal over one million profiles from Swiss sports platform",
+     "link": "https://www.swissinfo.ch/eng/various/over-a-million-records-stolen-from-datasport/92608758"
     }
    ]
   },
