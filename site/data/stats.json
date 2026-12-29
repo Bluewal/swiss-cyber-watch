@@ -686,13 +686,13 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-29T14:18:06Z",
+  "generated": "2026-12-29T14:47:54Z",
   "7": {
    "stories": 47,
-   "incidents": 16,
+   "incidents": 14,
    "incident_started": {
-    "f05b7131e19ba438": "2026-12-29T10:38:04Z",
     "5dde7c136199b363": "2026-12-29T08:42:09Z",
+    "f05b7131e19ba438": "2026-12-29T10:38:04Z",
     "6f4fce817f17fab4": "2026-12-16T09:42:52Z",
     "5e05d0502a8b878c": "2026-12-28T23:18:02Z",
     "c51d4273197eaeba": "2026-12-28T11:38:20Z",
@@ -716,8 +716,8 @@
    },
    "official": 2,
    "incident_stories": [
-    "f05b7131e19ba438",
     "5dde7c136199b363",
+    "f05b7131e19ba438",
     "6f4fce817f17fab4",
     "5e05d0502a8b878c",
     "c51d4273197eaeba",
@@ -759,7 +759,7 @@
     {
      "name": "Lausanne",
      "stories": 3,
-     "incidents": 2,
+     "incidents": 1,
      "last": "6f4fce817f17fab4",
      "newest": "2026-12-29T08:43:38Z",
      "started": "2026-12-28T11:38:20Z"
@@ -775,10 +775,10 @@
     {
      "name": "Baden",
      "stories": 2,
-     "incidents": 1,
+     "incidents": 0,
      "last": "e4f3cae6e599bde7",
      "newest": "2026-12-22T20:35:50Z",
-     "started": "2026-12-22T14:19:07Z"
+     "started": ""
     },
     {
      "name": "Sion",
@@ -801,7 +801,7 @@
      "stories": 1,
      "incidents": 1,
      "last": "5dde7c136199b363",
-     "newest": "2026-12-29T12:11:38Z",
+     "newest": "2026-12-29T14:34:59Z",
      "started": "2026-12-29T08:42:09Z"
     },
     {
@@ -842,8 +842,8 @@
    "stories": 131,
    "incidents": 49,
    "incident_started": {
-    "f05b7131e19ba438": "2026-12-29T10:38:04Z",
     "5dde7c136199b363": "2026-12-29T08:42:09Z",
+    "f05b7131e19ba438": "2026-12-29T10:38:04Z",
     "6f4fce817f17fab4": "2026-12-16T09:42:52Z",
     "5e05d0502a8b878c": "2026-12-28T23:18:02Z",
     "c51d4273197eaeba": "2026-12-28T11:38:20Z",
@@ -894,8 +894,8 @@
    },
    "official": 12,
    "incident_stories": [
-    "f05b7131e19ba438",
     "5dde7c136199b363",
+    "f05b7131e19ba438",
     "6f4fce817f17fab4",
     "5e05d0502a8b878c",
     "c51d4273197eaeba",
@@ -990,7 +990,7 @@
      "stories": 3,
      "incidents": 2,
      "last": "5dde7c136199b363",
-     "newest": "2026-12-29T12:11:38Z",
+     "newest": "2026-12-29T14:34:59Z",
      "started": "2026-12-29T08:42:09Z"
     },
     {
@@ -1143,8 +1143,8 @@
    "stories": 142,
    "incidents": 50,
    "incident_started": {
-    "f05b7131e19ba438": "2026-12-29T10:38:04Z",
     "5dde7c136199b363": "2026-12-29T08:42:09Z",
+    "f05b7131e19ba438": "2026-12-29T10:38:04Z",
     "6f4fce817f17fab4": "2026-12-16T09:42:52Z",
     "5e05d0502a8b878c": "2026-12-28T23:18:02Z",
     "c51d4273197eaeba": "2026-12-28T11:38:20Z",
@@ -1196,8 +1196,8 @@
    },
    "official": 22,
    "incident_stories": [
-    "f05b7131e19ba438",
     "5dde7c136199b363",
+    "f05b7131e19ba438",
     "6f4fce817f17fab4",
     "5e05d0502a8b878c",
     "c51d4273197eaeba",
@@ -1293,7 +1293,7 @@
      "stories": 3,
      "incidents": 2,
      "last": "5dde7c136199b363",
-     "newest": "2026-12-29T12:11:38Z",
+     "newest": "2026-12-29T14:34:59Z",
      "started": "2026-12-29T08:42:09Z"
     },
     {

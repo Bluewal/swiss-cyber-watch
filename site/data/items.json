@@ -1,5 +1,37 @@
 [
  {
+  "id": "dd957d11f5d6dd3b",
+  "title": "MELDUNGEN SCHWEIZ - Landi von Cyberattacke betroffen – Kundendaten aus Onlineshop abgeflossen",
+  "link": "https://www.nzz.ch/schweiz/schweiz-die-neuesten-meldungen-ld.10096711",
+  "source": "nzz-tech",
+  "source_name": "NZZ",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-29T14:34:59Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Dotzigen",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Landi",
+  "ai_same": "5dde7c136199b363",
+  "first_seen": "2026-12-29T14:47:54Z",
+  "cluster": "5dde7c136199b363",
+  "places": [
+   "Biel"
+  ],
+  "zefix": [
+   "Dotzigen"
+  ],
+  "place_seat": true,
+  "org": "Landi",
+  "town": "Dotzigen"
+ },
+ {
   "id": "528f68a22afd630e",
   "title": "En cas de cyberattaque bancaire, comment se faire rembourser et éviter le pire?",
   "link": "https://www.rts.ch/info/economie/2026/article/fraude-bancaire-comment-se-faire-rembourser-par-sa-banque-29461343.html?rts_source=rss_t",
