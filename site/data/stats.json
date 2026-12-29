@@ -686,9 +686,9 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-29T10:17:56Z",
+  "generated": "2026-12-29T10:47:57Z",
   "7": {
-   "stories": 42,
+   "stories": 41,
    "incidents": 16,
    "incident_started": {
     "5dde7c136199b363": "2026-12-29T08:42:09Z",
