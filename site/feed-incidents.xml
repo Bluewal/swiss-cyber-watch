@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed-incidents.xml"/>
-  <updated>2026-12-29T14:34:59Z</updated>
+  <updated>2026-12-29T16:00:19Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:1c9a7a418eeda7d9</id>
+    <title>Vous faites vos achats en ligne? Alors ce piratage vous concerne probablement</title>
+    <link rel="alternate" href="https://www.watson.ch/fr/suisse/shopping/204832550-ikea-casio-ce-piratage-touche-des-millions-de-personnes"/>
+    <published>2026-12-22T14:19:07Z</published>
+    <updated>2026-12-29T16:00:19Z</updated>
+    <category term="incident"/>
+    <summary>Incident · watson Romandie, Le Nouvelliste, RTS, Swissinfo, LFM, watson, nau.ch, Blick Romandie, tio.ch, SRF News, Blick · 11 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:5dde7c136199b363</id>
     <title>Volg interrompt la vente en ligne, vol de données chez Landi</title>
@@ -168,15 +177,6 @@
     <updated>2026-12-22T20:35:50Z</updated>
     <category term="incident"/>
     <summary>Incident · nau.ch, Swiss IT Magazine, Swisscybersecurity.net, Netzwoche, Inside IT, RTS, SRF News, Le Nouvelliste, LFM, 20 Minuten · 10 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:1c9a7a418eeda7d9</id>
-    <title>Plus 720'000 clients d'Ikea en Suisse victimes d'un vol de données majeur!</title>
-    <link rel="alternate" href="https://www.blick.ch/fr/suisse/ikea-une-cyberattaque-touche-723000-clients-en-suisse/ht30p1s"/>
-    <published>2026-12-22T14:19:07Z</published>
-    <updated>2026-12-22T18:54:59Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Le Nouvelliste, RTS, Swissinfo, LFM, watson, nau.ch, Blick Romandie, tio.ch, SRF News, Blick · 10 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:4d2493aa27829f71</id>
