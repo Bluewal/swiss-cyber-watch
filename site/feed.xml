@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-29T12:11:58Z</updated>
+  <updated>2026-12-29T12:30:56Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:cd5d64acf0cc7cba</id>
+    <title>Cyberattaques pendant les fêtes: Genève restreint l’accès à certains services, le Valais «prend des mesures»</title>
+    <link rel="alternate" href="https://www.lenouvelliste.ch/valais/cyberattaques-pendant-les-fetes-geneve-restreint-lacces-a-certains-services-le-valais-prend-des-mesures-1527123"/>
+    <published>2026-12-29T12:30:56Z</published>
+    <updated>2026-12-29T12:30:56Z</updated>
+    <category term="policy"/>
+    <summary>Policy · Le Nouvelliste</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:f05b7131e19ba438</id>
     <title>Stiftung für Konsumentenschutz: Datenleck im Newsletter-System</title>
@@ -447,14 +456,5 @@
     <updated>2026-12-21T14:57:02Z</updated>
     <category term="incident"/>
     <summary>Incident · SRF News, watson, watson Romandie, LFM, nau.ch, RTS, Le Nouvelliste, Blick Romandie, Swisscybersecurity.net, Inside IT, Netzwoche, Swiss IT Magazine, 20 minutes, Blick · 19 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:936b859e0828bf00</id>
-    <title>Zumikon ZH: Datenschutz – Gemeinde füllt 100 Seiten Formulare aus</title>
-    <link rel="alternate" href="https://www.nau.ch/ort/kusnacht-zh/zumikon-zh-datenschutz-gemeinde-fullt-100-seiten-formulare-aus-67218166"/>
-    <published>2026-12-21T14:35:01Z</published>
-    <updated>2026-12-21T14:35:01Z</updated>
-    <category term="other"/>
-    <summary>Context · nau.ch</summary>
   </entry>
 </feed>

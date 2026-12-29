@@ -1,5 +1,28 @@
 [
  {
+  "id": "cd5d64acf0cc7cba",
+  "title": "Cyberattaques pendant les fêtes: Genève restreint l’accès à certains services, le Valais «prend des mesures»",
+  "link": "https://www.lenouvelliste.ch/valais/cyberattaques-pendant-les-fetes-geneve-restreint-lacces-a-certains-services-le-valais-prend-des-mesures-1527123",
+  "source": "lenouvelliste",
+  "source_name": "Le Nouvelliste",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-29T12:30:56Z",
+  "category": "policy",
+  "swiss": true,
+  "ai_category": "policy",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-29T12:47:53Z",
+  "places": [
+   "Geneva",
+   "Sion"
+  ],
+  "cluster": "cd5d64acf0cc7cba"
+ },
+ {
   "id": "be30c8249d64db32",
   "title": "Stiftung für Konsumentenschutz: Datenleck im Newsletter-System",
   "link": "https://www.nau.ch/news/schweiz/stiftung-fur-konsumentenschutz-datenleck-im-newsletter-system-67219988",

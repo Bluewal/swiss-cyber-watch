@@ -448,7 +448,7 @@
   {
    "day": "2026-12-29",
    "incident": 2,
-   "other": 5
+   "other": 6
   }
  ],
  "ransomware": {
@@ -686,9 +686,9 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-29T12:17:52Z",
+  "generated": "2026-12-29T12:47:53Z",
   "7": {
-   "stories": 45,
+   "stories": 46,
    "incidents": 17,
    "incident_started": {
     "f05b7131e19ba438": "2026-12-29T10:38:04Z",
@@ -750,10 +750,10 @@
     },
     {
      "name": "Geneva",
-     "stories": 4,
+     "stories": 5,
      "incidents": 3,
-     "last": "15256a7a1e0c969d",
-     "newest": "2026-12-28T16:17:08Z",
+     "last": "cd5d64acf0cc7cba",
+     "newest": "2026-12-29T12:30:56Z",
      "started": "2026-12-28T11:44:47Z"
     },
     {
@@ -763,6 +763,14 @@
      "last": "6f4fce817f17fab4",
      "newest": "2026-12-29T08:43:38Z",
      "started": "2026-12-28T11:38:20Z"
+    },
+    {
+     "name": "Sion",
+     "stories": 3,
+     "incidents": 0,
+     "last": "cd5d64acf0cc7cba",
+     "newest": "2026-12-29T12:30:56Z",
+     "started": ""
     },
     {
      "name": "Zurich",
@@ -779,14 +787,6 @@
      "last": "e4f3cae6e599bde7",
      "newest": "2026-12-22T20:35:50Z",
      "started": "2026-12-22T14:19:07Z"
-    },
-    {
-     "name": "Sion",
-     "stories": 2,
-     "incidents": 0,
-     "last": "abee10c6c94d2bd8",
-     "newest": "2026-12-22T17:00:00Z",
-     "started": ""
     },
     {
      "name": "Basel",
@@ -839,7 +839,7 @@
    ]
   },
   "30": {
-   "stories": 128,
+   "stories": 129,
    "incidents": 49,
    "incident_started": {
     "f05b7131e19ba438": "2026-12-29T10:38:04Z",
@@ -963,10 +963,10 @@
     },
     {
      "name": "Geneva",
-     "stories": 9,
+     "stories": 10,
      "incidents": 7,
-     "last": "15256a7a1e0c969d",
-     "newest": "2026-12-28T16:17:08Z",
+     "last": "cd5d64acf0cc7cba",
+     "newest": "2026-12-29T12:30:56Z",
      "started": "2026-12-28T11:44:47Z"
     },
     {
@@ -994,20 +994,20 @@
      "started": "2026-12-29T08:42:09Z"
     },
     {
+     "name": "Sion",
+     "stories": 3,
+     "incidents": 1,
+     "last": "cd5d64acf0cc7cba",
+     "newest": "2026-12-29T12:30:56Z",
+     "started": "2026-12-20T08:41:50Z"
+    },
+    {
      "name": "Lucerne",
      "stories": 2,
      "incidents": 1,
      "last": "3590d81e57d26a74",
      "newest": "2026-12-25T10:25:18Z",
      "started": "2026-12-24T09:03:46Z"
-    },
-    {
-     "name": "Sion",
-     "stories": 2,
-     "incidents": 1,
-     "last": "abee10c6c94d2bd8",
-     "newest": "2026-12-22T17:00:00Z",
-     "started": "2026-12-20T08:41:50Z"
     },
     {
      "name": "Altishofen",
@@ -1140,7 +1140,7 @@
    ]
   },
   "90": {
-   "stories": 139,
+   "stories": 140,
    "incidents": 50,
    "incident_started": {
     "f05b7131e19ba438": "2026-12-29T10:38:04Z",
@@ -1266,10 +1266,10 @@
     },
     {
      "name": "Geneva",
-     "stories": 9,
+     "stories": 10,
      "incidents": 7,
-     "last": "15256a7a1e0c969d",
-     "newest": "2026-12-28T16:17:08Z",
+     "last": "cd5d64acf0cc7cba",
+     "newest": "2026-12-29T12:30:56Z",
      "started": "2026-12-28T11:44:47Z"
     },
     {
@@ -1297,20 +1297,20 @@
      "started": "2026-12-29T08:42:09Z"
     },
     {
+     "name": "Sion",
+     "stories": 3,
+     "incidents": 1,
+     "last": "cd5d64acf0cc7cba",
+     "newest": "2026-12-29T12:30:56Z",
+     "started": "2026-12-20T08:41:50Z"
+    },
+    {
      "name": "Lucerne",
      "stories": 2,
      "incidents": 1,
      "last": "3590d81e57d26a74",
      "newest": "2026-12-25T10:25:18Z",
      "started": "2026-12-24T09:03:46Z"
-    },
-    {
-     "name": "Sion",
-     "stories": 2,
-     "incidents": 1,
-     "last": "abee10c6c94d2bd8",
-     "newest": "2026-12-22T17:00:00Z",
-     "started": "2026-12-20T08:41:50Z"
     },
     {
      "name": "Altishofen",
