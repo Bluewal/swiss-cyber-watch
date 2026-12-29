@@ -448,7 +448,6 @@
     "st.gallen",
     "sankt gallen",
     "saint-gall",
-    "appenzell",
     "san gallo",
     "st. galler",
     "st.galler",
@@ -568,6 +567,16 @@
    "words": [
     "thun",
     "thoune"
+   ]
+  },
+  {
+   "name": "Solothurn",
+   "lon": 7.53,
+   "lat": 47.208,
+   "words": [
+    "solothurn",
+    "soleure",
+    "soletta"
    ]
   },
   {

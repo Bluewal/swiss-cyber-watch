@@ -132,6 +132,12 @@ class Municipalities(unittest.TestCase):
             item = {"title": "", "places": [], "ai_place": name}
             ai_places([item], cfg, place_patterns(cfg), communes)
             self.assertTrue(item["places"] and never not in item["places"], (name, item["places"]))
+        # In its own canton, or next to the border; and each canton is found, by all its names (29.12.2026).
+        for name, there in (("Obergerlafingen", "Solothurn"), ("Olten", "Olten"), ("Herisau", "Herisau"), ("Allschwil", "Basel"),
+                            ("Jegenstorf", "Burgdorf"), ("Visp", "Brig"), *((n, None) for c in communes["cantons"] for n in c[4])):
+            item = {"title": "", "places": [], "ai_place": name}
+            ai_places([item], cfg, place_patterns(cfg), communes)
+            self.assertTrue(item["places"] and there in (None, *item["places"]), (name, item["places"]))
         self.assertEqual([r[0] for r in communes["communes"] if r[0].startswith("Comunanza")], [])  # shared land: it hid Lugano
 
 

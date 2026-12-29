@@ -28,7 +28,8 @@ def places_in(title: str, patterns) -> list[str]:
     return [place["name"] for place, rx in patterns if rx.search(text)]
 
 
-COMMUNE_KM = 15  # a municipality this close to a map place counts at that place (as head offices do)
+COMMUNE_KM = 15  # a municipality this close to a map place of its canton counts at that place (as head offices do)
+BORDER_KM = 7  # and this close to one of another canton: Allschwil (BL) is Basel, but Olten (SO) is not Aarau
 
 
 def commune_index(communes: dict) -> dict[str, tuple[str, float, float]]:
@@ -58,13 +59,36 @@ def km(lon1: float, lat1: float, lon2: float, lat2: float) -> float:
     return math.hypot(dx, (lat2 - lat1) * 110.57)
 
 
+def map_cantons(base: list[dict], rows: list) -> dict[str, str]:
+    """Map place -> its canton: that of the municipality of the same name there, else of the nearest."""
+    out = {}
+    for place in base:
+        words = {fold(place["name"]), *map(fold, place.get("words", []))}
+        for name, canton, lon, lat in rows:
+            if {fold(name), *fold(name).split("/")} & words and km(lon, lat, place["lon"], place["lat"]) <= 5:
+                out.setdefault(place["name"], canton)
+        if place["name"] not in out and rows:  # "Brig" is in "Brig-Glis": the canton of the nearest one
+            out[place["name"]] = min(rows, key=lambda r: km(r[2], r[3], place["lon"], place["lat"]))[1]
+    return out
+
+
+def map_place(lon: float, lat: float, base: list[dict], cantons: dict[str, str], canton: str | None) -> str | None:
+    """The map place a municipality counts at: the nearest of its canton within COMMUNE_KM, else one of another
+    canton within BORDER_KM, else none: it is a place of its own (Obergerlafingen, SO, was at Burgdorf, BE, 29.12.2026)."""
+    near = sorted((km(lon, lat, p["lon"], p["lat"]), p["name"]) for p in base)
+    own = [n for d, n in near if d <= COMMUNE_KM and cantons.get(n) == canton]
+    return next(iter(own), None) or next((n for d, n in near if d <= BORDER_KM), None)
+
+
 def ai_places(items: list[dict], places_cfg: dict, patterns, communes: dict, index: dict | None = None) -> list[dict]:
     """For the articles whose headline names no map place, the place the AI model read in the headline or
     teaser (ai_place): a map place it names (city, canton, head office: places.json), else a Swiss
-    municipality (communes.json), counted at the map place within COMMUNE_KM, or as a place of its own.
+    municipality (communes.json), counted at a map place near it (map_place), or as a place of its own.
     Returns those places of their own, to add to the map. index: commune_index(communes), when already built."""
     index = commune_index(communes) if index is None else index
     base = places_cfg.get("places", [])
+    rows = communes.get("communes", []) if isinstance(communes, dict) else []
+    cantons, canton_at = map_cantons(base, rows), {(lon, lat): canton for _name, canton, lon, lat in rows}
     extra: dict[str, dict] = {}
     for item in items:
         # The place written in the headline or teaser, else where the organisation hit is based (ai_seat).
@@ -80,9 +104,9 @@ def ai_places(items: list[dict], places_cfg: dict, patterns, communes: dict, ind
         named = places_in(where, patterns)
         if commune and (not named or not any(key == fold(w) for p in base if p["name"] in named for w in (p["name"], *p["words"]))):
             name, lon, lat = commune
-            near = min(base, key=lambda p: km(lon, lat, p["lon"], p["lat"]), default=None)
-            if near and km(lon, lat, near["lon"], near["lat"]) <= COMMUNE_KM:
-                named = [near["name"]]
+            near = map_place(lon, lat, base, cantons, canton_at.get((lon, lat)))
+            if near:
+                named = [near]
             else:
                 extra.setdefault(name, {"name": name, "lon": lon, "lat": lat, "words": [], "ai": True})
                 named = [name]
