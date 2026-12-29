@@ -686,9 +686,9 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-29T16:47:58Z",
+  "generated": "2026-12-29T17:17:55Z",
   "7": {
-   "stories": 45,
+   "stories": 44,
    "incidents": 13,
    "incident_started": {
     "1c9a7a418eeda7d9": "2026-12-22T14:19:07Z",
@@ -710,8 +710,7 @@
     "74cb4222b6b0bb8f": "2026-12-23T11:33:15Z",
     "1e657bd7a23353be": "2026-12-18T18:47:52Z",
     "e4f3cae6e599bde7": "2026-12-16T15:30:03Z",
-    "4d2493aa27829f71": "2026-12-22T14:22:48Z",
-    "abee10c6c94d2bd8": "2026-12-20T08:41:50Z"
+    "4d2493aa27829f71": "2026-12-22T14:22:48Z"
    },
    "official": 2,
    "incident_stories": [
@@ -734,8 +733,7 @@
     "74cb4222b6b0bb8f",
     "1e657bd7a23353be",
     "e4f3cae6e599bde7",
-    "4d2493aa27829f71",
-    "abee10c6c94d2bd8"
+    "4d2493aa27829f71"
    ],
    "places": [
     {
@@ -768,14 +766,6 @@
      "incidents": 0,
      "last": "1c9a7a418eeda7d9",
      "newest": "2026-12-29T16:00:19Z",
-     "started": ""
-    },
-    {
-     "name": "Sion",
-     "stories": 2,
-     "incidents": 0,
-     "last": "cd5d64acf0cc7cba",
-     "newest": "2026-12-29T12:30:56Z",
      "started": ""
     },
     {
@@ -817,6 +807,14 @@
      "last": "3590d81e57d26a74",
      "newest": "2026-12-25T10:25:18Z",
      "started": "2026-12-24T09:03:46Z"
+    },
+    {
+     "name": "Sion",
+     "stories": 1,
+     "incidents": 0,
+     "last": "cd5d64acf0cc7cba",
+     "newest": "2026-12-29T12:30:56Z",
+     "started": ""
     },
     {
      "name": "Solothurn",
