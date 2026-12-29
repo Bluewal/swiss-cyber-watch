@@ -686,10 +686,10 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-29T14:47:54Z",
+  "generated": "2026-12-29T15:17:59Z",
   "7": {
-   "stories": 47,
-   "incidents": 14,
+   "stories": 46,
+   "incidents": 13,
    "incident_started": {
     "5dde7c136199b363": "2026-12-29T08:42:09Z",
     "f05b7131e19ba438": "2026-12-29T10:38:04Z",
@@ -711,8 +711,7 @@
     "e4f3cae6e599bde7": "2026-12-16T15:30:03Z",
     "1c9a7a418eeda7d9": "2026-12-22T14:19:07Z",
     "4d2493aa27829f71": "2026-12-22T14:22:48Z",
-    "abee10c6c94d2bd8": "2026-12-20T08:41:50Z",
-    "d3eb4943a33d1522": "2026-12-22T14:52:45Z"
+    "abee10c6c94d2bd8": "2026-12-20T08:41:50Z"
    },
    "official": 2,
    "incident_stories": [
@@ -736,8 +735,7 @@
     "e4f3cae6e599bde7",
     "1c9a7a418eeda7d9",
     "4d2493aa27829f71",
-    "abee10c6c94d2bd8",
-    "d3eb4943a33d1522"
+    "abee10c6c94d2bd8"
    ],
    "places": [
     {
@@ -765,14 +763,6 @@
      "started": "2026-12-28T11:38:20Z"
     },
     {
-     "name": "Zurich",
-     "stories": 3,
-     "incidents": 3,
-     "last": "dd4825a54e270e80",
-     "newest": "2026-12-23T18:31:16Z",
-     "started": "2026-12-23T18:31:16Z"
-    },
-    {
      "name": "Baden",
      "stories": 2,
      "incidents": 0,
@@ -787,6 +777,14 @@
      "last": "cd5d64acf0cc7cba",
      "newest": "2026-12-29T12:30:56Z",
      "started": ""
+    },
+    {
+     "name": "Zurich",
+     "stories": 2,
+     "incidents": 2,
+     "last": "dd4825a54e270e80",
+     "newest": "2026-12-23T18:31:16Z",
+     "started": "2026-12-23T18:31:16Z"
     },
     {
      "name": "Basel",
