@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-29T04:03:02Z</updated>
+  <updated>2026-12-29T04:46:55Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:1fb5ed0fc4cc083d</id>
+    <title>Ex-Armeechef zur Cybergefahr – «Im Cyberraum ist es wie in einem Krieg»</title>
+    <link rel="alternate" href="https://www.srf.ch/news/schweiz/ex-armeechef-zur-cybergefahr-im-cyberraum-ist-es-wie-in-einem-krieg"/>
+    <published>2026-12-29T04:46:55Z</published>
+    <updated>2026-12-29T04:46:55Z</updated>
+    <category term="other"/>
+    <summary>Context · SRF News</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:5e05d0502a8b878c</id>
     <title>Plus d'un million de données dérobées chez Datasport</title>
@@ -447,14 +456,5 @@
     <updated>2026-12-20T20:06:13Z</updated>
     <category term="advisory"/>
     <summary>Advisory · Blick Romandie</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:a2c77db970b2c774</id>
-    <title>Cyberattacchi e truffe su Twint: come reagire prima, durante e dopo</title>
-    <link rel="alternate" href="https://www.tio.ch/svizzera/attualita/1969415/essere-dati-bacs-possono-attacchi-informatici-privati-fare"/>
-    <published>2026-12-20T18:00:00Z</published>
-    <updated>2026-12-20T18:00:00Z</updated>
-    <category term="advisory"/>
-    <summary>Advisory · tio.ch</summary>
   </entry>
 </feed>

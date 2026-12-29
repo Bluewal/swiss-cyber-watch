@@ -1,5 +1,25 @@
 [
  {
+  "id": "1fb5ed0fc4cc083d",
+  "title": "Ex-Armeechef zur Cybergefahr – «Im Cyberraum ist es wie in einem Krieg»",
+  "link": "https://www.srf.ch/news/schweiz/ex-armeechef-zur-cybergefahr-im-cyberraum-ist-es-wie-in-einem-krieg",
+  "source": "srf",
+  "source_name": "SRF News",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-29T04:46:55Z",
+  "category": "other",
+  "swiss": true,
+  "ai_category": "other",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-29T04:47:55Z",
+  "places": [],
+  "cluster": "1fb5ed0fc4cc083d"
+ },
+ {
   "id": "7ed74015a08ebfe3",
   "title": "Cyberangriffe und Datenlecks – Hacker stehlen über eine Million Daten bei Datasport",
   "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-hacker-stehlen-ueber-eine-million-daten-bei-datasport",
