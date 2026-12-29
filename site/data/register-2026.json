@@ -70,6 +70,26 @@
      "category": "incident",
      "title": "Plus d'un million de données dérobées chez Datasport",
      "link": "https://www.blick.ch/fr/suisse/datasport-plus-dun-million-de-donnees-derobees/76q5gk2"
+    },
+    {
+     "id": "49b8ef24a6ef10b8",
+     "published": "2026-12-29T07:27:04Z",
+     "source": "tio-ticino",
+     "source_name": "tio.ch",
+     "lang": "it",
+     "category": "incident",
+     "title": "Datasport vittima di un attacco informatico",
+     "link": "https://www.tio.ch/svizzera/cronaca/1970832/dati-societa-attacco-datasport-vittima"
+    },
+    {
+     "id": "fed6c41406cf1d0d",
+     "published": "2026-12-29T07:47:56Z",
+     "source": "20min-fr",
+     "source_name": "20 minutes",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Datasport: les données de 100’000 personnes volées",
+     "link": "https://www.20min.ch/fr/story/cyberattaques-datasport-les-donnees-de-100-000-personnes-volees-103690284"
     }
    ]
   },

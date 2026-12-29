@@ -1,5 +1,75 @@
 [
  {
+  "id": "fed6c41406cf1d0d",
+  "title": "Datasport: les données de 100’000 personnes volées",
+  "link": "https://www.20min.ch/fr/story/cyberattaques-datasport-les-donnees-de-100-000-personnes-volees-103690284",
+  "source": "20min-fr",
+  "source_name": "20 minutes",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-29T07:47:56Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Obergerlafingen",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Datasport",
+  "ai_same": "5e05d0502a8b878c",
+  "first_seen": "2026-12-29T07:47:56Z",
+  "cluster": "5e05d0502a8b878c",
+  "places": [
+   "Solothurn"
+  ],
+  "zefix": [
+   "Obergerlafingen"
+  ],
+  "read": {
+   "ai_seat": "Zürich"
+  },
+  "place_seat": true,
+  "org": "Datasport",
+  "town": "Obergerlafingen"
+ },
+ {
+  "id": "49b8ef24a6ef10b8",
+  "title": "Datasport vittima di un attacco informatico",
+  "link": "https://www.tio.ch/svizzera/cronaca/1970832/dati-societa-attacco-datasport-vittima",
+  "source": "tio-ticino",
+  "source_name": "tio.ch",
+  "kind": "press",
+  "lang": "it",
+  "published": "2026-12-29T07:27:04Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Obergerlafingen",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Datasport",
+  "ai_same": "5e05d0502a8b878c",
+  "first_seen": "2026-12-29T07:47:56Z",
+  "cluster": "5e05d0502a8b878c",
+  "places": [
+   "Solothurn"
+  ],
+  "zefix": [
+   "Obergerlafingen"
+  ],
+  "read": {
+   "ai_seat": "Zürich"
+  },
+  "place_seat": true,
+  "org": "Datasport",
+  "town": "Obergerlafingen"
+ },
+ {
   "id": "22b83da6cdc0d31e",
   "title": "Plus d'un million de données dérobées chez Datasport",
   "link": "https://www.blick.ch/fr/suisse/datasport-plus-dun-million-de-donnees-derobees/76q5gk2",
