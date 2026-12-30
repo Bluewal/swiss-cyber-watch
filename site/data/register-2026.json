@@ -348,6 +348,36 @@
      "category": "incident",
      "title": "La Ville de Lausanne visée à son tour par une cyberattaque",
      "link": "https://www.letemps.ch/cyber/cybersecurite/la-ville-de-lausanne-visee-a-son-tour-par-une-cyberattaque"
+    },
+    {
+     "id": "db9d11aedb842e18",
+     "published": "2026-12-30T08:54:07Z",
+     "source": "blick-fr",
+     "source_name": "Blick Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "La capitale vaudoise confirme un vol de données personnelles",
+     "link": "https://www.blick.ch/fr/suisse/romande/cyberattaque-a-lausanne-des-donnees-personnelles-volees/w7kl8wq"
+    },
+    {
+     "id": "e527d583935444e5",
+     "published": "2026-12-30T09:05:13Z",
+     "source": "lfm",
+     "source_name": "LFM",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Ville de Lausanne: vol de données confirmé lors de la cyberattaque",
+     "link": "https://www.lfm.ch/actualite/suisse/romandie/vaud/lausanne/ville-de-lausanne-vol-de-donnees-confirme-lors-de-la-cyberattaque/"
+    },
+    {
+     "id": "45e012a87ea01944",
+     "published": "2026-12-30T09:13:12Z",
+     "source": "20min-fr",
+     "source_name": "20 minutes",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Des données personnelles ont bel et bien été dérobées",
+     "link": "https://www.20min.ch/fr/story/cyberattaque-a-lausanne-des-donnees-personnelles-ont-bel-et-bien-ete-derobees-103694063"
     }
    ]
   },
