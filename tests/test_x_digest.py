@@ -43,7 +43,22 @@ class Digest(unittest.TestCase):
         self.assertEqual(d["articles"], 4)
         post = X.compose(d)
         self.assertIn("· Galaxus (Zurich) · 2 outlets", post)
-        self.assertIn("· tl (Lausanne) · +1", post)
+        self.assertIn("Developing (new articles)\n· tl (Lausanne)\n", post)
+
+    def test_back_in_the_news(self):
+        """30.12.2026: Mobiliar, 700,000 customers, would have come under a green "No new incident reported"."""
+        items = [item("m", "2026-12-11", org="Mobiliar", places=["Bern"]),
+                 *(item("m", "2026-12-30", org="Mobiliar", source=s) for s in ("NZZ", "RTS", "LFM")),
+                 item("i", "2026-12-22", org="Ikea"), item("i", "2026-12-30", org="Ikea", source="RTS")]
+        post = X.compose(X.digest_data(items, [D(2026, 12, 30)]))
+        self.assertIn("Back in the news\n· Mobiliar (Bern) · 3 outlets\n\nNo new incident\n", post)
+        self.assertNotIn(X.CALM, post)
+        self.assertNotIn("Ikea", post)
+        # A new incident comes first; the day after the first report is not "back".
+        post = X.compose(X.digest_data([*items, item("n", "2026-12-30", org="Landi")], [D(2026, 12, 30)]))
+        self.assertLess(post.index("Landi"), post.index("Mobiliar"))
+        items[0]["published"] = "2026-12-29T09:00:00Z"
+        self.assertIn("Developing", X.compose(X.digest_data(items, [D(2026, 12, 30)])))
 
     def test_x_length(self):
         self.assertEqual(X.x_length("abc"), 3)
