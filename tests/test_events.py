@@ -165,6 +165,19 @@ class Authorities(unittest.TestCase):
         self.assertEqual(stories(("Zurich", "Zurich victime d'un vol de données"), ("Stadt Zürich", "Stadt Zürich gehackt"),
                                  ("Universität Zürich", "Datenleck an der Uni")), 3)
 
+    def test_the_same_name_with_another_ending(self):
+        """"Mobiliare" at tio.ch (30.12.2026): the model said "same" as Mobiliar, and it was refused for want of a word in common."""
+        def stories(first, second, same):
+            items = [{"id": f"i{n}", "title": f"{name}: 700'000", "link": f"https://e.ch/i{n}", "source": f"s{n}", "kind": "press", "swiss": True,
+                      "published": f"2026-12-30T1{n}:00:00Z", "category": "incident", "ai_target": name, "ai_same": link, "places": []}
+                     for n, (name, link) in enumerate(((first, ""), (second, same)))]
+            ev.group(items)
+            return len({i["cluster"] for i in items})
+        self.assertEqual(stories("Mobiliar", "Mobiliare", "i0"), 1)
+        self.assertEqual(stories("Mobiliar", "Mobiliare", ""), 2)  # the spelling alone joins nothing
+        self.assertEqual(stories("Ikea Schweiz", "Vaudoise Assurances", "i0"), 2)
+        self.assertEqual(stories("Interdiscount", "Interhome", "i0"), 2)
+
     def test_joined_by_hand_to_an_expired_article(self):
         items = [{"id": f"b{n}", "title": title, "link": f"https://e.ch/b{n}", "source": f"s{n}", "kind": "press", "swiss": True,
                   "published": f"2026-12-2{n}T00:00:00Z", "category": "incident", "ai_target": name, "places": [],
