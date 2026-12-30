@@ -1,5 +1,6 @@
 """The event grouping (collector/events.py): python3 -m unittest tests.test_events"""
 import json
+import os
 import sys
 import unittest
 from pathlib import Path
@@ -582,6 +583,35 @@ class GatewayHealth(unittest.TestCase):
         self.ai = ai
         self.calls = ai.calls
         self.addCleanup(setattr, ai, "calls", self.calls)
+
+    def test_article_read_before_a_new_incident_is_shown(self):
+        """30.12.2026: Viseca switched a web service off as a precaution, listed as an attack."""
+        import ai
+        os.environ.update(CLOUDFLARE_ACCOUNT_ID="a", CF_AIG_TOKEN="t")
+        self.addCleanup(lambda: [os.environ.pop(k, None) for k in ("CLOUDFLARE_ACCOUNT_ID", "CF_AIG_TOKEN")])
+
+        def article(n, **more):
+            return {"id": n, "title": f"Headline {n}", "link": f"https://e.ch/{n}", "source": "w", "category": "incident",
+                    "ai_category": "incident", "swiss": True, "published": f"2026-12-30T1{n}:00:00Z", "first_seen": "2026-12-30T16:00:00Z", **more}
+        items = [article("0"), article("1"), article("2"), article("3", ai_same="x"), article("4", corrected=True),
+                 article("5", source="srf"), article("6", first_seen="2026-12-28T10:00:00Z"), article("7")]
+        texts = {"0": "Es liegt kein konkreter Sicherheitsvorfall vor, die Massnahme ist präventiv.", "1": "Unbekannte haben Daten gestohlen.",
+                 "2": "Der Dienst ist nicht erreichbar.", "7": ""}
+        asked = []
+
+        def poster(url, token, payload):
+            lines = [json.loads(line.split(". ", 1)[1]) for line in payload["messages"][1]["content"].splitlines()]
+            asked.extend(x["headline"][-1] for x in lines)
+            say = {"0": ("no", "kein konkreter Sicherheitsvorfall vor"), "1": ("yes", None),
+                   "2": ("no", "Es gab keinen Angriff auf uns")}  # words the article does not have: only a doubt
+            return {"choices": [{"message": {"content": json.dumps({"items": [
+                {"i": n, "attack": say[x["headline"][-1]][0], "words": say[x["headline"][-1]][1]} for n, x in enumerate(lines)]})}}]}
+        ask = lambda: ai.confirm(items, {"w": {"pages": True}, "srf": {}}, "2026-12-29T16:00:00Z", lambda link: texts[link[-1]], poster)
+        self.assertEqual(ask(), {"asked": 3, "refused": 1, "error": None})
+        self.assertEqual(sorted(asked), ["0", "1", "2"])
+        self.assertEqual([i["category"] for i in items], ["other"] + ["incident"] * 7)
+        self.assertEqual([i.get("ai_attack") for i in items], ["no", "yes", "unsure", None, None, None, None, ""])
+        self.assertEqual(ask()["asked"], 0)  # once each
 
     def test_second_question_429_is_blocked_and_reported(self):
         import datetime as dt
