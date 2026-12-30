@@ -14,16 +14,7 @@
     <published>2026-12-11T11:17:52Z</published>
     <updated>2026-12-30T10:44:57Z</updated>
     <category term="incident"/>
-    <summary>Incident · LFM, SRF News, Blick, nau.ch, watson, Swisscybersecurity.net, Netzwoche, Inside IT · 9 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:b8e4cf72c1418862</id>
-    <title>Mobiliare: quasi 700'000 clienti colpiti dall'attacco informatico</title>
-    <link rel="alternate" href="https://www.tio.ch/svizzera/cronaca/1971053/clienti-attacco-colpiti-sicurezza-servizi"/>
-    <published>2026-12-30T10:26:02Z</published>
-    <updated>2026-12-30T10:26:02Z</updated>
-    <category term="incident"/>
-    <summary>Incident · tio.ch</summary>
+    <summary>Incident · LFM, SRF News, tio.ch, Blick, nau.ch, watson, Swisscybersecurity.net, Netzwoche, Inside IT · 10 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:c51d4273197eaeba</id>
@@ -456,5 +447,14 @@
     <updated>2026-12-09T10:19:34Z</updated>
     <category term="incident"/>
     <summary>Incident · Swiss IT Magazine</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:6c27ce00c86f3140</id>
+    <title>Cyberattaque contre un fournisseur de logiciel: Publica soumet sa gestion des données personnelles et ses contrôles de sécurité à un examen externe</title>
+    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/A40p0VPerHSv"/>
+    <published>2026-10-08T05:46:13Z</published>
+    <updated>2026-11-19T00:00:00Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Swiss Federal Administration, 20 Minuten · 2 articles</summary>
   </entry>
 </feed>

@@ -2,28 +2,6 @@
  "year": 2026,
  "incidents": [
   {
-   "id": "b8e4cf72c1418862",
-   "start": "2026-12-30T10:26:02Z",
-   "org": "Mobiliare",
-   "place": "Bern",
-   "canton": "BE",
-   "head_office": true,
-   "in_title": true,
-   "fixes": "",
-   "articles": [
-    {
-     "id": "b8e4cf72c1418862",
-     "published": "2026-12-30T10:26:02Z",
-     "source": "tio-ticino",
-     "source_name": "tio.ch",
-     "lang": "it",
-     "category": "incident",
-     "title": "Mobiliare: quasi 700'000 clienti colpiti dall'attacco informatico",
-     "link": "https://www.tio.ch/svizzera/cronaca/1971053/clienti-attacco-colpiti-sicurezza-servizi"
-    }
-   ]
-  },
-  {
    "id": "f05b7131e19ba438",
    "start": "2026-12-29T10:38:04Z",
    "org": "Stiftung für Konsumentenschutz",
@@ -2492,6 +2470,16 @@
      "category": "incident",
      "title": "700'000 Kundendaten bei Cyberangriff gegen Mobiliar betroffen",
      "link": "https://www.blick.ch/schweiz/cyberattacke-auf-mobiliar-daten-von-700000-kunden-betroffen/f2944t7"
+    },
+    {
+     "id": "b8e4cf72c1418862",
+     "published": "2026-12-30T10:26:02Z",
+     "source": "tio-ticino",
+     "source_name": "tio.ch",
+     "lang": "it",
+     "category": "incident",
+     "title": "Mobiliare: quasi 700'000 clienti colpiti dall'attacco informatico",
+     "link": "https://www.tio.ch/svizzera/cronaca/1971053/clienti-attacco-colpiti-sicurezza-servizi"
     },
     {
      "id": "788f3a16acf6d5a8",
