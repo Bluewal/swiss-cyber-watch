@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T18:48:07Z",
+ "generated": "2026-12-30T19:17:53Z",
  "sources": [
   {
    "id": "admin-ch",
@@ -12,7 +12,7 @@
    "entries": 499,
    "kept": 13,
    "error": null,
-   "checked": "2026-12-30T18:48:07Z"
+   "checked": "2026-12-30T19:17:53Z"
   },
   {
    "id": "ofcs",
@@ -38,8 +38,8 @@
    "entries": 121,
    "kept": 3,
    "error": null,
-   "newest": "2026-12-30T18:47:40Z",
-   "checked": "2026-12-30T18:48:07Z"
+   "newest": "2026-12-30T18:57:12Z",
+   "checked": "2026-12-30T19:17:53Z"
   },
   {
    "id": "blick-fr",
@@ -52,8 +52,8 @@
    "entries": 44,
    "kept": 2,
    "error": null,
-   "newest": "2026-12-30T18:02:43Z",
-   "checked": "2026-12-30T18:48:07Z"
+   "newest": "2026-12-30T18:52:59Z",
+   "checked": "2026-12-30T19:17:53Z"
   },
   {
    "id": "ictjournal",
@@ -76,11 +76,11 @@
    "verified": true,
    "ok": true,
    "url": "https://api.lenouvelliste.ch/public-api/rss/all/?site=1&partner=false",
-   "entries": 72,
+   "entries": 73,
    "kept": 6,
    "error": null,
-   "newest": "2026-12-30T18:30:06Z",
-   "checked": "2026-12-30T18:48:07Z"
+   "newest": "2026-12-30T19:00:07Z",
+   "checked": "2026-12-30T19:17:53Z"
   },
   {
    "id": "letemps-cyber",
@@ -93,7 +93,7 @@
    "entries": 21,
    "kept": 6,
    "error": null,
-   "checked": "2026-12-30T18:48:07Z"
+   "checked": "2026-12-30T19:17:53Z"
   },
   {
    "id": "lfm",
@@ -107,7 +107,7 @@
    "kept": 9,
    "error": null,
    "newest": "2026-12-30T16:57:25Z",
-   "checked": "2026-12-30T18:48:07Z"
+   "checked": "2026-12-30T19:17:53Z"
   },
   {
    "id": "rts-tech",
@@ -120,7 +120,7 @@
    "entries": 75,
    "kept": 9,
    "error": null,
-   "checked": "2026-12-30T18:48:07Z"
+   "checked": "2026-12-30T19:17:53Z"
   },
   {
    "id": "watson-fr",
@@ -134,7 +134,7 @@
    "kept": 7,
    "error": null,
    "newest": "2026-12-30T18:01:34Z",
-   "checked": "2026-12-30T18:48:07Z"
+   "checked": "2026-12-30T19:17:53Z"
   },
   {
    "id": "20min-de",
@@ -148,7 +148,7 @@
    "kept": 12,
    "error": null,
    "newest": "2026-12-30T17:47:26Z",
-   "checked": "2026-12-30T18:48:07Z"
+   "checked": "2026-12-30T19:17:53Z"
   },
   {
    "id": "watson-de",
@@ -162,7 +162,7 @@
    "kept": 7,
    "error": null,
    "newest": "2026-12-30T18:38:23Z",
-   "checked": "2026-12-30T18:48:07Z"
+   "checked": "2026-12-30T19:17:53Z"
   },
   {
    "id": "nau",
@@ -173,10 +173,10 @@
    "ok": true,
    "url": "https://www.nau.ch/sitemap",
    "entries": 1000,
-   "kept": 24,
+   "kept": 23,
    "error": null,
-   "newest": "2026-12-30T18:30:24Z",
-   "checked": "2026-12-30T18:48:07Z"
+   "newest": "2026-12-30T19:00:11Z",
+   "checked": "2026-12-30T19:17:53Z"
   },
   {
    "id": "blick-de",
@@ -186,11 +186,11 @@
    "verified": true,
    "ok": true,
    "url": "https://www.blick.ch/rss.xml",
-   "entries": 35,
+   "entries": 31,
    "kept": 1,
    "error": null,
-   "newest": "2026-12-30T18:28:33Z",
-   "checked": "2026-12-30T18:48:07Z"
+   "newest": "2026-12-30T19:05:20Z",
+   "checked": "2026-12-30T19:17:53Z"
   },
   {
    "id": "inside-it",
@@ -203,7 +203,7 @@
    "entries": 20,
    "kept": 3,
    "error": null,
-   "checked": "2026-12-30T18:48:07Z"
+   "checked": "2026-12-30T19:17:53Z"
   },
   {
    "id": "netzwoche",
@@ -229,7 +229,7 @@
    "entries": 99,
    "kept": 8,
    "error": null,
-   "checked": "2026-12-30T18:48:07Z"
+   "checked": "2026-12-30T19:17:53Z"
   },
   {
    "id": "srf",
@@ -240,10 +240,10 @@
    "ok": true,
    "url": "https://www.srf.ch/news/bnf/rss/1646",
    "entries": 95,
-   "kept": 2,
+   "kept": 3,
    "error": null,
-   "newest": "2026-12-30T17:59:36Z",
-   "checked": "2026-12-30T18:48:07Z"
+   "newest": "2026-12-30T19:11:06Z",
+   "checked": "2026-12-30T19:17:53Z"
   },
   {
    "id": "itmagazine",
@@ -282,8 +282,8 @@
    "entries": 40,
    "kept": 2,
    "error": null,
-   "newest": "2026-12-30T18:01:54Z",
-   "checked": "2026-12-30T18:48:07Z"
+   "newest": "2026-12-30T19:00:00Z",
+   "checked": "2026-12-30T19:17:53Z"
   },
   {
    "id": "swissinfo",
@@ -296,8 +296,8 @@
    "entries": 22,
    "kept": 4,
    "error": null,
-   "newest": "2026-12-30T15:44:16Z",
-   "checked": "2026-12-30T18:48:07Z"
+   "newest": "2026-12-30T17:06:51Z",
+   "checked": "2026-12-30T19:17:53Z"
   },
   {
    "id": "thelocal",
@@ -353,11 +353,11 @@
   "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
   "ok": true,
   "error": null,
-  "labelled": 0,
+  "labelled": 1,
   "fallback": false,
   "triage": {
    "waiting": 0,
-   "read": 13,
+   "read": 21,
    "picked": 0,
    "kept": 0,
    "error": null
@@ -377,7 +377,7 @@
   "gateway": {
    "ok": true,
    "error": null,
-   "checked": "2026-12-30T18:48:07Z"
+   "checked": "2026-12-30T19:17:53Z"
   }
  }
 }

@@ -1,5 +1,34 @@
 [
  {
+  "id": "08838ed0746f4c57",
+  "title": "Nach Cyberangriff – Mobiliar ruft ihre Kunden zur Vorsicht auf",
+  "link": "https://www.srf.ch/news/wirtschaft/nach-cyberangriff-mobiliar-ruft-ihre-kunden-zur-vorsicht-auf",
+  "source": "srf",
+  "source_name": "SRF News",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-30T19:11:06Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Bern",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Mobiliar",
+  "ai_same": "37fdf2312734b68c",
+  "first_seen": "2026-12-30T19:17:53Z",
+  "cluster": "37fdf2312734b68c",
+  "places": [
+   "Bern"
+  ],
+  "place_seat": true,
+  "org": "Mobiliar",
+  "town": "Bern"
+ },
+ {
   "id": "f09763fa5dc9ed70",
   "title": "Hacker erbeutet zwei KI-Modelle von Google – die Folgen könnten gravierend sein",
   "link": "https://www.watson.ch/digital/google/234079225-hacker-erbeutet-ki-modelle-von-google-folgen-koennten-gravierend-sein",

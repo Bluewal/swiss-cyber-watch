@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-30T15:48:15Z</updated>
+  <updated>2026-12-30T19:11:06Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:37fdf2312734b68c</id>
+    <title>La Mobilière revoit nettement à la hausse le nombre de ses clients concernés par une cyberattaque</title>
+    <link rel="alternate" href="https://www.rts.ch/info/suisse/2026/article/la-mobiliere-revoit-nettement-a-la-hausse-le-nombre-de-ses-clients-concernes-par-une-cyberattaque-29462437.html?rts_source=rss_t"/>
+    <published>2026-12-11T11:17:52Z</published>
+    <updated>2026-12-30T19:11:06Z</updated>
+    <category term="incident"/>
+    <summary>Incident · SRF News, RTS, Blick Romandie, watson Romandie, LFM, tio.ch, Blick, nau.ch, watson, Swisscybersecurity.net, Netzwoche, Inside IT · 15 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:bc98de04da8ca9e0</id>
     <title>Cyberangriffe und Datenlecks – Mieterinnen- und Mieterverband meldet Cyberangriff</title>
@@ -33,15 +42,6 @@
     <updated>2026-12-30T12:49:36Z</updated>
     <category term="incident"/>
     <summary>Incident · nau.ch, watson, Swissinfo, SRF News, tio.ch, Le Nouvelliste, watson Romandie, 20 minutes, LFM, Blick Romandie, Le Temps · 18 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:37fdf2312734b68c</id>
-    <title>La Mobilière revoit nettement à la hausse le nombre de ses clients concernés par une cyberattaque</title>
-    <link rel="alternate" href="https://www.rts.ch/info/suisse/2026/article/la-mobiliere-revoit-nettement-a-la-hausse-le-nombre-de-ses-clients-concernes-par-une-cyberattaque-29462437.html?rts_source=rss_t"/>
-    <published>2026-12-11T11:17:52Z</published>
-    <updated>2026-12-30T12:01:39Z</updated>
-    <category term="incident"/>
-    <summary>Incident · RTS, Blick Romandie, watson Romandie, LFM, SRF News, tio.ch, Blick, nau.ch, watson, Swisscybersecurity.net, Netzwoche, Inside IT · 14 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:1c9a7a418eeda7d9</id>
