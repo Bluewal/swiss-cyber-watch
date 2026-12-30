@@ -380,6 +380,16 @@
      "link": "https://www.20min.ch/fr/story/cyberattaque-a-lausanne-des-donnees-personnelles-ont-bel-et-bien-ete-derobees-103694063"
     },
     {
+     "id": "921f88529f19dc6a",
+     "published": "2026-12-30T09:23:30Z",
+     "source": "watson-fr",
+     "source_name": "watson Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "On en sait plus sur la cyberattaque qui a frappé la Ville de Lausanne",
+     "link": "https://www.watson.ch/fr/suisse/vaud/536105895-on-en-sait-plus-sur-la-cyberattaque-qui-a-frappe-lausanne"
+    },
+    {
      "id": "b37bb6f732624d8d",
      "published": "2026-12-30T09:33:26Z",
      "source": "lenouvelliste",
@@ -398,6 +408,16 @@
      "category": "incident",
      "title": "Attacco informatico al Comune, sottratti dati personali",
      "link": "https://www.tio.ch/svizzera/cronaca/1971045/dati-losanna-svizzera-stati-autorita"
+    },
+    {
+     "id": "c789c9d32c6de448",
+     "published": "2026-12-30T10:03:43Z",
+     "source": "srf",
+     "source_name": "SRF News",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriffe und Datenlecks – Stadt Lausanne bestätigt Datendiebstahl",
+     "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-stadt-lausanne-bestaetigt-datendiebstahl"
     }
    ]
   },
@@ -2420,6 +2440,16 @@
      "category": "incident",
      "title": "Mobiliar sperrt Kundenportal und App nach Cyberangriff",
      "link": "https://www.swisscybersecurity.net/news/2026-12-11/mobiliar-sperrt-kundenportal-und-app-nach-cyberangriff"
+    },
+    {
+     "id": "b4e9a041ca328f2d",
+     "published": "2026-12-30T10:07:09Z",
+     "source": "watson-de",
+     "source_name": "watson",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriff gegen Mobiliar viel schlimmer als befürchtet: 700'000 Kunden betroffen",
+     "link": "https://www.watson.ch/schweiz/digital/786504144-cyberangriff-gegen-mobiliar-schlimmer-als-befuerchtet-700-000-kunden-betroffen"
     }
    ]
   },

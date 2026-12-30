@@ -5,16 +5,25 @@
   <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed-incidents.xml"/>
-  <updated>2026-12-30T09:42:34Z</updated>
+  <updated>2026-12-30T10:07:09Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:37fdf2312734b68c</id>
+    <title>La Mobilière limite ses services après une cyberattaque</title>
+    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/la-mobiliere-limite-ses-services-apres-une-cyberattaque/"/>
+    <published>2026-12-11T11:17:52Z</published>
+    <updated>2026-12-30T10:07:09Z</updated>
+    <category term="incident"/>
+    <summary>Incident · watson, Swisscybersecurity.net, Netzwoche, LFM, Inside IT · 5 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:c51d4273197eaeba</id>
     <title>Ville de Lausanne: vol de données confirmé lors de la cyberattaque</title>
     <link rel="alternate" href="https://www.lenouvelliste.ch/vaud/cyberattaque-a-lausanne-des-donnees-personnelles-ont-ete-volees-1527218"/>
     <published>2026-12-28T11:38:20Z</published>
-    <updated>2026-12-30T09:42:34Z</updated>
+    <updated>2026-12-30T10:03:43Z</updated>
     <category term="incident"/>
-    <summary>Incident · tio.ch, Le Nouvelliste, 20 minutes, LFM, Blick Romandie, Le Temps, nau.ch, watson, watson Romandie · 13 articles</summary>
+    <summary>Incident · SRF News, tio.ch, Le Nouvelliste, watson Romandie, 20 minutes, LFM, Blick Romandie, Le Temps, nau.ch, watson · 15 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:1c9a7a418eeda7d9</id>
@@ -384,15 +393,6 @@
     <updated>2026-12-14T09:38:02Z</updated>
     <category term="incident"/>
     <summary>Incident · Inside IT</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:37fdf2312734b68c</id>
-    <title>La Mobilière limite ses services après une cyberattaque</title>
-    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/la-mobiliere-limite-ses-services-apres-une-cyberattaque/"/>
-    <published>2026-12-11T11:17:52Z</published>
-    <updated>2026-12-11T16:29:21Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Swisscybersecurity.net, Netzwoche, LFM, Inside IT · 4 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:75f29816e141dba4</id>
