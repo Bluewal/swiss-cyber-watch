@@ -2,28 +2,6 @@
  "year": 2026,
  "incidents": [
   {
-   "id": "be39c1515f76333f",
-   "start": "2026-12-30T15:40:54Z",
-   "org": "Viseca",
-   "place": "Zurich",
-   "canton": "ZH",
-   "head_office": true,
-   "in_title": true,
-   "fixes": "",
-   "articles": [
-    {
-     "id": "be39c1515f76333f",
-     "published": "2026-12-30T15:40:54Z",
-     "source": "watson-de",
-     "source_name": "watson",
-     "lang": "de",
-     "category": "incident",
-     "title": "Cyber-Alarm bei Schweizer Kreditkarten-Anbieter: Viseca stellt Online-Service temporär ein",
-     "link": "https://www.watson.ch/schweiz/digital/800949058-cyber-alarm-bei-kreditkarten-anbieter-viseca-stellt-online-service-ein"
-    }
-   ]
-  },
-  {
    "id": "bc98de04da8ca9e0",
    "start": "2026-12-30T15:26:27Z",
    "org": "Mieterverband Deutschschweiz",
