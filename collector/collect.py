@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import functools
 import hashlib
 import json
 import os
@@ -442,8 +443,7 @@ def gateway_health(status: dict, previous: dict | None, now: dt.datetime, probe=
     tiny call (ai.probe) when it is older than GATEWAY_CHECK or was not ok."""
     if status.get("error") == "not configured":
         return {"ok": None, "error": "not configured", "checked": iso(now)}
-    errors = [e for e in (status.get("error"), (status.get("second") or {}).get("error"),
-                          (status.get("triage") or {}).get("error"))
+    errors = [e for e in (status.get("error"), *((status.get(k) or {}).get("error") for k in ("confirm", "second", "triage")))
               if e and e != "not configured" and str(e).startswith("HTTP")]
     if errors:
         return {"ok": False, "error": errors[0], "checked": iso(now)}
@@ -610,16 +610,21 @@ def ask_model(new_items: list[dict], fresh: list[dict], existing: list[dict], re
 
 def ask_again(items: list[dict], teasers: dict, known: dict, rules: Rules, now: dt.datetime, fetcher,
               ai_status: dict, last_gateway: dict | None) -> None:
-    """Step 5. The second question, for the Swiss incidents left with no organisation or no place: more context (the
-    start of the article where its outlet allows it), once each."""
-    second = ai.second(items, teasers, known, known_incidents(items, now), in_title, lead=lambda link: pages.lead(link, fetcher),
+    """Step 5. First the start of the articles that announce a new Swiss incident, where the outlet allows it: one that says
+    that no attack happened is not an incident (ai.confirm). Then the second question, for the Swiss incidents left with
+    no organisation or no place: more context (the start of the article too), once each."""
+    read = functools.lru_cache(maxsize=None)(lambda link: pages.lead(link, fetcher))  # an article asked twice is read once
+    confirm = ai.confirm(items, known, iso(now - dt.timedelta(hours=ai.CONFIRM_HOURS)), read)
+    log_status(not confirm["error"] or confirm["error"] == "not configured",
+               f"ai new incidents: {confirm['asked']} articles read, {confirm['refused']} with no attack", confirm["error"])
+    second = ai.second(items, teasers, known, known_incidents(items, now), in_title, lead=read,
                        headlines={i["id"]: i["title"] for i in items},
                        swiss_url=lambda link: rules.is_swiss(ai.url_words(link)))
     log_status(not second["error"] or second["error"] == "not configured",
                f"ai second question: {second['asked']} asked, {second['org']} organisations, {second['place']} places, "
                f"{second['same']} joined", second["error"])
     if ai_status:
-        ai_status["second"] = second
+        ai_status["confirm"], ai_status["second"] = confirm, second
         # The gateway's health: from this run's calls, or, when the run asked nothing, from one tiny call
         # once a day (GATEWAY_CHECK), so that a blocked gateway is reported even on a day without news.
         ai_status["gateway"] = gateway_health(ai_status, last_gateway, now)
