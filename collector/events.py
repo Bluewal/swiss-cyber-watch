@@ -8,7 +8,7 @@ Steps:
 1. clean_title: the outlet's kicker off ("Cyberangriffe und Datenlecks – …" at SRF), the format read
    (article, roundup, ticker "+++").
 2. Registry.resolve: the organisation's name, however written, to one entity: the names the AI model gave,
-   merged when its "same" answer joins two names that share a word or a correction (same_as) joins them;
+   merged when its "same" answer joins two names that share a word (near_words) or a correction (same_as) joins them;
    other pairs only when confirmed by hand in collector/entities.json (listed by the weekly check).
 3. build_events: entity + time window -> event; articles of another category join the event whose
    organisation their headline names (one only, within CLUSTER_WINDOW_DAYS).
@@ -16,6 +16,7 @@ Steps:
 from __future__ import annotations
 
 import datetime as dt
+import os
 import re
 
 from common import by_hand, fold, jaccard, parse_iso, tokens
@@ -83,6 +84,15 @@ def title_format(title: str) -> str:
     if ROUNDUP_RE.search(title) or OVERVIEW_RE.search(title):
         return "roundup"
     return "article"
+
+
+def near_words(a: frozenset, b: frozenset) -> bool:
+    """A word in common, the ending aside: "Mobiliar" and "Mobiliare" (tio.ch, 30.12.2026, one incident counted twice).
+    Six letters the same and at most two more on each side. Only to confirm a "same" of the AI model, never alone."""
+    def near(x: str, y: str) -> bool:
+        start = len(os.path.commonprefix((x, y)))
+        return start >= 6 and max(len(x), len(y)) - start <= 2
+    return bool(a & b) or any(near(x, y) for x in a - kind_of(a) for y in b - kind_of(b))
 
 
 class Registry:
@@ -197,7 +207,7 @@ def build_events(items: list[dict], answers: dict[str, dict], registry: Registry
         if concerned(item):
             first[item["id"]] = {registry.add(n) for n in answers.get(item["id"], {}).get("victims") or []}
     # One wrong "same" would merge two organisations and all their articles (20.12.2026 test: Feldschlösschen
-    # inside the tl): the model's answer merges only names that share a word (Abacus / Abacus Research); a
+    # inside the tl): the model's answer merges only names that share a word (Abacus / Abacus Research; near_words); a
     # "same_as" by hand always does. Other pairs wait for a yes (Registry.pending).
     for item in items:
         a = answers.get(item["id"], {})
@@ -206,7 +216,7 @@ def build_events(items: list[dict], answers: dict[str, dict], registry: Registry
             keep, gone = next(iter(first[same])), next(iter(first[item["id"]]))
             if keep not in registry.entities or gone not in registry.entities or keep == gone:
                 continue
-            if a.get("hand") or registry.words(keep) & registry.words(gone):
+            if a.get("hand") or near_words(registry.words(keep), registry.words(gone)):
                 registry.merge(keep, gone)
             else:
                 registry.pending.append({"id": item["id"], "name": registry.entities[gone]["name"],
