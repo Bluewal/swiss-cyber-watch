@@ -30,6 +30,26 @@
      "category": "incident",
      "title": "Magic Pass gehackt – Kundendaten betroffen",
      "link": "https://www.nau.ch/news/schweiz/magic-pass-gehackt-kundendaten-betroffen-67220288"
+    },
+    {
+     "id": "3045109d97684a1c",
+     "published": "2026-12-30T20:55:33Z",
+     "source": "watson-de",
+     "source_name": "watson",
+     "lang": "de",
+     "category": "incident",
+     "title": "Magic Pass von Cyberangriff betroffen",
+     "link": "https://www.watson.ch/wirtschaft/schweiz/465560396-magic-pass-von-cyberangriff-betroffen"
+    },
+    {
+     "id": "63b2d50bf856ab97",
+     "published": "2026-12-30T21:07:09Z",
+     "source": "watson-fr",
+     "source_name": "watson Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Magic Pass tombe aussi entre les mains des cybercriminels",
+     "link": "https://www.watson.ch/fr/suisse/cybercrime/966639355-magic-pass-tombe-aussi-entre-les-mains-des-cybercriminels"
     }
    ]
   },
