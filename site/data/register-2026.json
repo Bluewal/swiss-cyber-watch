@@ -378,6 +378,26 @@
      "category": "incident",
      "title": "Des données personnelles ont bel et bien été dérobées",
      "link": "https://www.20min.ch/fr/story/cyberattaque-a-lausanne-des-donnees-personnelles-ont-bel-et-bien-ete-derobees-103694063"
+    },
+    {
+     "id": "b37bb6f732624d8d",
+     "published": "2026-12-30T09:33:26Z",
+     "source": "lenouvelliste",
+     "source_name": "Le Nouvelliste",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Ville de Lausanne: vol de données confirmé lors de la cyberattaque",
+     "link": "https://www.lenouvelliste.ch/vaud/cyberattaque-a-lausanne-des-donnees-personnelles-ont-ete-volees-1527218"
+    },
+    {
+     "id": "41605147b7ccad9c",
+     "published": "2026-12-30T09:42:34Z",
+     "source": "tio-ticino",
+     "source_name": "tio.ch",
+     "lang": "it",
+     "category": "incident",
+     "title": "Attacco informatico al Comune, sottratti dati personali",
+     "link": "https://www.tio.ch/svizzera/cronaca/1971045/dati-losanna-svizzera-stati-autorita"
     }
    ]
   },
