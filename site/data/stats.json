@@ -686,10 +686,10 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-30T10:48:03Z",
+  "generated": "2026-12-30T11:17:54Z",
   "7": {
    "stories": 40,
-   "incidents": 13,
+   "incidents": 12,
    "incident_started": {
     "37fdf2312734b68c": "2026-12-11T11:17:52Z",
     "c51d4273197eaeba": "2026-12-28T11:38:20Z",
@@ -815,10 +815,10 @@
     {
      "name": "Zermatt",
      "stories": 1,
-     "incidents": 1,
+     "incidents": 0,
      "last": "d0fe0e639e8367ef",
      "newest": "2026-12-23T14:15:21Z",
-     "started": "2026-12-23T10:59:09Z"
+     "started": ""
     }
    ]
   },

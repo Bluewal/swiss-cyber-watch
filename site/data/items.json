@@ -199,6 +199,35 @@
   "town": "Bern"
  },
  {
+  "id": "ac794b9a0fa46b0b",
+  "title": "Cyberangriff auf die Mobiliar viel schlimmer als befürchtet: 700'000 Kunden betroffen",
+  "link": "https://www.watson.ch/schweiz/digital/786504144-cyberangriff-auf-mobiliar-schlimmer-als-befuerchtet-700-000-kunden-betroffen",
+  "source": "watson-de",
+  "source_name": "watson",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-30T10:07:09Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Bern",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Mobiliar",
+  "ai_same": "37fdf2312734b68c",
+  "first_seen": "2026-12-30T11:17:54Z",
+  "cluster": "37fdf2312734b68c",
+  "places": [
+   "Bern"
+  ],
+  "place_seat": true,
+  "org": "Mobiliar",
+  "town": "Bern"
+ },
+ {
   "id": "c789c9d32c6de448",
   "title": "Cyberangriffe und Datenlecks – Stadt Lausanne bestätigt Datendiebstahl",
   "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-stadt-lausanne-bestaetigt-datendiebstahl",
