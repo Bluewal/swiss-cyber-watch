@@ -2,6 +2,48 @@
  "year": 2026,
  "incidents": [
   {
+   "id": "bc98de04da8ca9e0",
+   "start": "2026-12-30T15:26:27Z",
+   "org": "Schweizer Mieterverband",
+   "place": "Zurich",
+   "canton": "ZH",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "bc98de04da8ca9e0",
+     "published": "2026-12-30T15:26:27Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Hacker klauen Zahlungsdaten beim Schweizer Mieterverband",
+     "link": "https://www.nau.ch/news/schweiz/hacker-klauen-zahlungsdaten-beim-schweizer-mieterverband-67220257"
+    },
+    {
+     "id": "48aebe02e3c79bde",
+     "published": "2026-12-30T15:44:46Z",
+     "source": "blick-de",
+     "source_name": "Blick",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriff auf Mieterverband Deutschschweiz",
+     "link": "https://www.blick.ch/schweiz/cyberangriff-auf-mieterverband-hacker-klauen-daten/s30v09j"
+    },
+    {
+     "id": "d4bba6860fc58c4a",
+     "published": "2026-12-30T15:48:15Z",
+     "source": "srf",
+     "source_name": "SRF News",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriffe und Datenlecks – Mieterinnen- und Mieterverband meldet Cyberangriff",
+     "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-mieterinnen-und-mieterverband-meldet-cyberangriff"
+    }
+   ]
+  },
+  {
    "id": "f05b7131e19ba438",
    "start": "2026-12-29T10:38:04Z",
    "org": "Stiftung für Konsumentenschutz",

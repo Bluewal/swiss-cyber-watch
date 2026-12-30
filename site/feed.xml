@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-30T12:49:36Z</updated>
+  <updated>2026-12-30T15:48:15Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:bc98de04da8ca9e0</id>
+    <title>Cyberangriffe und Datenlecks – Mieterinnen- und Mieterverband meldet Cyberangriff</title>
+    <link rel="alternate" href="https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-mieterinnen-und-mieterverband-meldet-cyberangriff"/>
+    <published>2026-12-30T15:26:27Z</published>
+    <updated>2026-12-30T15:48:15Z</updated>
+    <category term="incident"/>
+    <summary>Incident · SRF News, Blick, nau.ch · 3 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:c51d4273197eaeba</id>
     <title>Ville de Lausanne: vol de données confirmé lors de la cyberattaque</title>
@@ -447,14 +456,5 @@
     <updated>2026-12-22T14:03:00Z</updated>
     <category term="other"/>
     <summary>Context · Le Nouvelliste</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:6e78b10e5f33e8fc</id>
-    <title>Altdorf UR: Polizei nimmt mutmasslichen Telefonbetrüger fest</title>
-    <link rel="alternate" href="https://www.nau.ch/ort/altdorf-ur/altdorf-ur-mutmasslicher-geldabholer-nach-telefonbetrug-festgenommen-67218409"/>
-    <published>2026-12-21T12:43:38Z</published>
-    <updated>2026-12-22T10:33:02Z</updated>
-    <category term="law"/>
-    <summary>Law enforcement · nau.ch · 2 articles</summary>
   </entry>
 </feed>
