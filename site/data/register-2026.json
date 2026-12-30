@@ -420,6 +420,16 @@
      "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-stadt-lausanne-bestaetigt-datendiebstahl"
     },
     {
+     "id": "158a94d10f4a948e",
+     "published": "2026-12-30T10:49:34Z",
+     "source": "swissinfo",
+     "source_name": "Swissinfo",
+     "lang": "en",
+     "category": "incident",
+     "title": "Lausanne confirms personal data stolen in cyberattack",
+     "link": "https://www.swissinfo.ch/eng/various/city-of-lausanne-data-breach-confirmed-following-the-cyberattack/92614151"
+    },
+    {
      "id": "6dd8d626e1ffdb7f",
      "published": "2026-12-30T11:34:51Z",
      "source": "watson-de",
@@ -2540,6 +2550,16 @@
      "category": "incident",
      "title": "La cyberattaque contre la Mobilière est bien plus grave que prévu",
      "link": "https://www.blick.ch/fr/suisse/cyberattaque-contre-la-mobiliere-700000-clients-touches/dd0n09l"
+    },
+    {
+     "id": "3c595acb407cf9be",
+     "published": "2026-12-30T12:01:39Z",
+     "source": "rts-tech",
+     "source_name": "RTS",
+     "lang": "fr",
+     "category": "incident",
+     "title": "La Mobilière revoit nettement à la hausse le nombre de ses clients concernés par une cyberattaque",
+     "link": "https://www.rts.ch/info/suisse/2026/article/la-mobiliere-revoit-nettement-a-la-hausse-le-nombre-de-ses-clients-concernes-par-une-cyberattaque-29462437.html?rts_source=rss_t"
     }
    ]
   },
