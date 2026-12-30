@@ -3,7 +3,8 @@
 Run by .github/workflows/digest.yml every morning at 07:45 Zurich time (the clock is tools/cron-worker),
 weekends included: each post covers the day before. The stories are sorted with the dashboard's rules: a story is an incident when its
 lead article is one (lead_item() in collector/outputs.py), it is new when its first article falls in the
-period, developing when it began before and has new articles in it.
+period, back in the news when three outlets or more return to it two days later or more (the page's rule: BACK_OUTLETS,
+BACK_DAYS in site/js/incidents.js), else developing when it began before and has new articles in it.
 
 The post has no link: X charges a post with a URL about 13 times more than one without (pay-per-use, 2026),
 so it points to the link in the profile. It always fits in 280 characters as X counts them: whole lines are
@@ -47,6 +48,7 @@ LOCAL_DATA = ROOT / "site" / "data" / "items.json"
 LIVE_DATA = "https://swisscyberwat.ch/data/items.json"  # the latest run (KV), fresher than the repository copy
 ZURICH = ZoneInfo("Europe/Zurich")
 LIMIT = 280
+BACK_OUTLETS, BACK_DAYS = 3, 2
 POST_URL = "https://api.x.com/2/tweets"
 TOKEN_URL = "https://api.x.com/2/oauth2/token"
 AUTHORIZE_URL = "https://x.com/i/oauth2/authorize"
@@ -101,11 +103,13 @@ def digest_data(items: list[dict], days: list[dt.date]) -> dict:
         org = next((i.get("org") or i.get("ai_target") for i in [lead, *group] if i.get("org") or i.get("ai_target")), "")
         place = next((i["town"] for i in group if i.get("town")), "") or next((p for i in group for p in (i.get("places") or [])), "")
         story = {"org": org, "place": place, "title": lead["title"], "link": lead["link"], "total": len(group),
-                 "added": len(recent), "sources": list(dict.fromkeys(outlet(i) for i in group)), "start": start}
+                 "day_outlets": len({outlet(i) for i in recent if i["category"] == "incident"} or {outlet(i) for i in recent}),
+                 "sources": list(dict.fromkeys(outlet(i) for i in group)), "start": start}
+        story["back"] = story["day_outlets"] >= BACK_OUTLETS and (days[-1] - day_of(start)).days >= BACK_DAYS
         (fresh if day_of(start) in period else developing).append(story)
     # Most covered first: the number of outlets says how big a story is.
     fresh.sort(key=lambda s: (-len(s["sources"]), -s["total"], s["start"]))
-    developing.sort(key=lambda s: (-s["added"], -len(s["sources"]), -s["total"]))
+    developing.sort(key=lambda s: (not s["back"], -s["day_outlets"], -len(s["sources"]), -s["total"]))
     return {"days": days, "fresh": fresh, "developing": developing, "articles": len(recent_all),
             "outlets": len({outlet(i) for i in recent_all})}
 
@@ -117,9 +121,8 @@ def story_name(s: dict, limit: int = 34) -> str:
 
 def story_line(s: dict, kind: str) -> str:
     where = f" ({s['place']})" if s["place"] and s["place"].lower() not in s["org"].lower() else ""
-    if kind == "new":
-        return f"· {story_name(s)}{where}" + (f" · {len(s['sources'])} outlets" if len(s["sources"]) > 1 else "")
-    return f"· {story_name(s)}{where} · +{s['added']}"
+    n = len(s["sources"]) if kind == "new" else s["day_outlets"]
+    return f"· {story_name(s)}{where}" + (f" · {n} outlets" if n > 1 else "")
 
 
 URL_RE = re.compile(r"(?:https?://)?(?:[a-z0-9-]+\.)+(?:ch|swiss|com|org|net|io|eu|info)\b(?:/\S*)?", re.I)
@@ -147,29 +150,28 @@ def compose(d: dict, limit: int = LIMIT) -> str:
     head = f"{FLAG} Swiss cyber · {period_label(d['days'])}"
     stats = (f"{PAPER} {d['articles']} article{'s' if d['articles'] > 1 else ''} from "
              f"{d['outlets']} outlet{'s' if d['outlets'] > 1 else ''}") if d["articles"] else ""
-    fresh, dev = d["fresh"], d["developing"]
+    fresh = d["fresh"]
+    # The stories back in the news alone when there are some; else those with a few new articles.
+    back = [s for s in d["developing"] if s["back"]]
+    dev, title = (back, "Back in the news") if back else (d["developing"], "Developing (new articles)")
 
     def build(n_new: int, n_dev: int, with_stats: bool) -> str:
-        parts = [head, ""]
+        new, still = [f"{CALM} No new incident reported"], []
         if fresh:
-            parts.append(f"{NEW} New incident{'s' if len(fresh) > 1 else ''}")
-            parts += [story_line(s, "new") for s in fresh[:n_new]]
+            new = [f"{NEW} New incident{'s' if len(fresh) > 1 else ''}", *(story_line(s, "new") for s in fresh[:n_new])]
             if len(fresh) > n_new:
-                parts.append(f"· +{len(fresh) - n_new} more")
-        else:
-            parts.append(f"{CALM} No new incident reported")
+                new.append(f"· +{len(fresh) - n_new} more")
         if dev and not n_dev:
-            parts += ["", f"{DEV} +{len(dev)} developing stor{'ies' if len(dev) > 1 else 'y'}"]
+            still = [f"{DEV} +{len(dev)} back in the news" if back else f"{DEV} +{len(dev)} developing stor{'ies' if len(dev) > 1 else 'y'}"]
         elif dev:
-            parts += ["", f"{DEV} Developing (new articles)"]
-            parts += [story_line(s, "dev") for s in dev[:n_dev]]
+            still = [f"{DEV} {title}", *(story_line(s, "dev") for s in dev[:n_dev])]
             if len(dev) > n_dev:
-                parts.append(f"· +{len(dev) - n_dev} more")
-        parts.append("")
-        if with_stats and stats:
-            parts.append(stats)
-        parts.append(TAIL)
-        return "\n".join(parts)
+                still.append(f"· +{len(dev) - n_dev} more")
+        # No new incident, but the press is back on earlier ones: these first, and no green light (30.12.2026: 700,000
+        # customers of La Mobilière would have come under "No new incident").
+        blocks = [still, ["No new incident"]] if back and not fresh else [new, still]
+        end = [stats, TAIL] if with_stats and stats else [TAIL]
+        return "\n\n".join("\n".join(b) for b in ([head], *blocks, end) if b)
 
     n_new, n_dev, with_stats = len(fresh), len(dev), True
     text = build(n_new, n_dev, with_stats)
