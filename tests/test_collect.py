@@ -1119,6 +1119,15 @@ class AITests(unittest.TestCase):
         self.assertEqual(collect.ai.same_index("K7", 3), None)
         self.assertEqual(collect.ai.same_index(2, 3), 2)
 
+    def test_answer_cut_in_the_middle_is_a_feed_error(self):
+        """30.12.2026: a page cut in the middle raised IncompleteRead, which nothing caught."""
+        import http.client
+        import common
+        answer = mock.MagicMock()
+        answer.__enter__.return_value.read.side_effect = http.client.IncompleteRead(b"half")
+        with mock.patch("urllib.request.urlopen", return_value=answer), self.assertRaises(common.FeedError):
+            common.fetch("https://e.ch/")
+
     def test_second_question_gives_a_headline_of_each_incident(self):
         """"FMEP" alone does not say it is the Valais civil servants: the model could not tie the articles that say so."""
         item = {"id": "b", "title": "Tausende Daten von Walliser Kantonsangestellten gestohlen", "link": "https://x.ch/b", "source": "x",

@@ -6,6 +6,7 @@ import datetime as dt
 import email.utils
 import functools
 import html
+import http.client
 import json
 import re
 import unicodedata
@@ -140,7 +141,7 @@ def fetch(url: str, headers: dict | None = None) -> bytes:
             data = response.read(MAX_BYTES + 1)
     except urllib.error.HTTPError as exc:
         raise FeedError(f"HTTP {exc.code}") from None
-    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+    except (OSError, http.client.HTTPException) as exc:  # no answer, or one cut in the middle (IncompleteRead)
         raise FeedError(type(exc).__name__) from None
     if len(data) > MAX_BYTES:
         raise FeedError("response too large")
