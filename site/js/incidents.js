@@ -3,7 +3,7 @@
 
 // The incident log, by day, the latest first. Above it, the period day by day: a point for each incident first reported
 // that day; a day picked there shows that day alone, in the log and on the map. Under a day: the incidents first
-// reported that day, the organisation first, the most covered first; each one on one line, once. What the press wrote later
+// reported that day, the organisation first, the latest first; each one on one line, once. What the press wrote later
 // is on that line ("updated 26 Dec"), as on a status page, not under another day (28.12.2026). A fact, not a judgement: no
 // date or outlet tells whether an article brings news (four rules tried on 25.12.2026, each one wrong somewhere).
 // A line opens to show every article of the incident. Shown at first: every incident of today, at least INC_MIN and at
@@ -199,8 +199,8 @@ function logDays(list, started) {
       at(Date.parse(i.published)).still.push({ c, item: i, t: Date.parse(i.published), start, outlets, back: outlets >= BACK_OUTLETS && later >= BACK_DAYS });
     }
   }
-  const latest = (a, b) => b.t - a.t, covered = (a, b) => b.c.sources.size - a.c.sources.size || b.t - a.t;
-  for (const d of days.values()) { d.first.sort(covered); d.still.sort(latest); }
+  const latest = (a, b) => b.t - a.t;  // one rule, as in the register: an incident just reported is not under one with more outlets
+  for (const d of days.values()) { d.first.sort(latest); d.still.sort(latest); }
   return [...days.values()].sort(latest);
 }
 
@@ -395,8 +395,10 @@ function renderBand() {
   forgetBand();
   if (SEEN.base === null) { $("p-new").hidden = true; return; }
   const F = figures(), byId = swissStories(inPeriod(ITEMS));
-  BAND = F ? F.incident_stories.map((id) => byId.get(id)).filter((c) => c && (storyStatus(c) || {}).kind === "new") : [];
-  const back = !BAND.length && F ? logDays([...byId.values()].filter(isIncident), (c) => (F.incident_started || {})[c.items[0].cluster] || c.items[c.items.length - 1].published)
+  // Named in the order of the log: the latest reported first.
+  const began = (c) => (F.incident_started || {})[c.items[0].cluster] || c.items[c.items.length - 1].published;
+  BAND = F ? F.incident_stories.map((id) => byId.get(id)).filter((c) => c && (storyStatus(c) || {}).kind === "new").sort((x, y) => Date.parse(began(y)) - Date.parse(began(x))) : [];
+  const back = !BAND.length && F ? logDays([...byId.values()].filter(isIncident), began)
     .flatMap((d) => d.still).filter((e) => e.back && e.c.items.some((i) => localDay(i.published) === localDay(e.item.published) && isNewItem(i))) : [];
   if (back.length) BAND = [...new Set(back.map((e) => e.c))];
   $("p-new").classList.toggle("again", back.length > 0);
