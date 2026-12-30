@@ -1,5 +1,25 @@
 [
  {
+  "id": "fa81a7367024b483",
+  "title": "BKA jagt russische Hackerin (23) – ihre Gruppe griff über 200 Schweizer Webseiten an",
+  "link": "https://www.blick.ch/ausland/deutschland-bka-jagt-russische-hackerin-olga-evstratova/xrx5dch",
+  "source": "blick-de",
+  "source_name": "Blick",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-30T19:19:54Z",
+  "category": "law",
+  "swiss": true,
+  "ai_category": "law",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-30T19:47:58Z",
+  "places": [],
+  "cluster": "fa81a7367024b483"
+ },
+ {
   "id": "08838ed0746f4c57",
   "title": "Nach Cyberangriff – Mobiliar ruft ihre Kunden zur Vorsicht auf",
   "link": "https://www.srf.ch/news/wirtschaft/nach-cyberangriff-mobiliar-ruft-ihre-kunden-zur-vorsicht-auf",
