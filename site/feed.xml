@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-30T19:19:54Z</updated>
+  <updated>2026-12-30T20:30:53Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:86138042d5770612</id>
+    <title>Des données de clients Magic Pass ont été piratées</title>
+    <link rel="alternate" href="https://www.blick.ch/fr/suisse/ski-des-donnees-de-clients-magic-pass-ont-ete-piratees/cw6fvk5"/>
+    <published>2026-12-30T20:02:25Z</published>
+    <updated>2026-12-30T20:30:53Z</updated>
+    <category term="incident"/>
+    <summary>Incident · nau.ch, Blick Romandie · 2 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:fa81a7367024b483</id>
     <title>BKA jagt russische Hackerin (23) – ihre Gruppe griff über 200 Schweizer Webseiten an</title>
@@ -447,14 +456,5 @@
     <updated>2026-12-22T17:00:00Z</updated>
     <category term="incident"/>
     <summary>Incident · Le Nouvelliste, 20 Minuten, 20 minutes, The Local Switzerland, Swissinfo, SRF News, nau.ch, Blick Romandie, tio.ch, LFM · 11 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:1a8830a57f72e557</id>
-    <title>Derrière la vague de cyberattaques, les tentatives phishing vont exploser: comment s'en protéger</title>
-    <link rel="alternate" href="https://www.blick.ch/fr/tech/cyberattaque-que-faire-si-vos-donnees-clients-ont-ete-volees/348ccgv"/>
-    <published>2026-12-22T16:31:10Z</published>
-    <updated>2026-12-22T16:31:10Z</updated>
-    <category term="advisory"/>
-    <summary>Advisory · Blick Romandie</summary>
   </entry>
 </feed>
