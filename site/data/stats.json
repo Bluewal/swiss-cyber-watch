@@ -686,10 +686,10 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-30T17:17:58Z",
+  "generated": "2026-12-30T17:47:58Z",
   "7": {
-   "stories": 35,
-   "incidents": 10,
+   "stories": 34,
+   "incidents": 9,
    "incident_started": {
     "bc98de04da8ca9e0": "2026-12-30T15:26:27Z",
     "c51d4273197eaeba": "2026-12-28T11:38:20Z",
@@ -773,10 +773,10 @@
     {
      "name": "Burgdorf",
      "stories": 1,
-     "incidents": 1,
+     "incidents": 0,
      "last": "984f6f59eb242a7a",
      "newest": "2026-12-24T09:27:30Z",
-     "started": "2026-12-23T17:35:21Z"
+     "started": ""
     },
     {
      "name": "Lucerne",
