@@ -2,14 +2,36 @@
  "year": 2026,
  "incidents": [
   {
-   "id": "bc98de04da8ca9e0",
-   "start": "2026-12-30T15:26:27Z",
-   "org": "Schweizer Mieterverband",
+   "id": "be39c1515f76333f",
+   "start": "2026-12-30T15:40:54Z",
+   "org": "Viseca",
    "place": "Zurich",
    "canton": "ZH",
    "head_office": true,
    "in_title": true,
    "fixes": "",
+   "articles": [
+    {
+     "id": "be39c1515f76333f",
+     "published": "2026-12-30T15:40:54Z",
+     "source": "watson-de",
+     "source_name": "watson",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyber-Alarm bei Schweizer Kreditkarten-Anbieter: Viseca stellt Online-Service temporär ein",
+     "link": "https://www.watson.ch/schweiz/digital/800949058-cyber-alarm-bei-kreditkarten-anbieter-viseca-stellt-online-service-ein"
+    }
+   ]
+  },
+  {
+   "id": "bc98de04da8ca9e0",
+   "start": "2026-12-30T15:26:27Z",
+   "org": "Mieterverband Deutschschweiz",
+   "place": "Zurich",
+   "canton": "ZH",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "a8978a21",
    "articles": [
     {
      "id": "bc98de04da8ca9e0",
@@ -20,6 +42,16 @@
      "category": "incident",
      "title": "Hacker klauen Zahlungsdaten beim Schweizer Mieterverband",
      "link": "https://www.nau.ch/news/schweiz/hacker-klauen-zahlungsdaten-beim-schweizer-mieterverband-67220257"
+    },
+    {
+     "id": "abea984d56c474c5",
+     "published": "2026-12-30T15:32:57Z",
+     "source": "watson-de",
+     "source_name": "watson",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriff auf den Mieterverband: Auch IBAN-Nummern gestohlen",
+     "link": "https://www.watson.ch/schweiz/digital/950065255-cyberangriff-auf-den-mieterverband-auch-iban-nummern-gestohlen"
     },
     {
      "id": "48aebe02e3c79bde",

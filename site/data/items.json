@@ -17,7 +17,7 @@
   "ai_rev": "2026-12-28",
   "ai_swiss": "yes",
   "ai_place": "",
-  "ai_target": "Mieterinnen- und Mieterverband",
+  "ai_target": "Mieterverband Deutschschweiz",
   "ai_same": "",
   "first_seen": "2026-12-30T15:48:15Z",
   "cluster": "bc98de04da8ca9e0",
@@ -25,8 +25,12 @@
    "Zurich"
   ],
   "zefix": [],
+  "read": {
+   "ai_target": "Mieterinnen- und Mieterverband"
+  },
+  "corrected": true,
   "place_seat": true,
-  "org": "Schweizer Mieterverband",
+  "org": "Mieterverband Deutschschweiz",
   "town": "Zurich"
  },
  {
@@ -47,18 +51,80 @@
   "ai_rev": "2026-12-28",
   "ai_swiss": "yes",
   "ai_place": "",
-  "ai_target": "Mieterinnen- und Mieterverband Deutschschweiz",
+  "ai_target": "Mieterverband Deutschschweiz",
   "ai_same": "",
   "first_seen": "2026-12-30T15:48:15Z",
   "cluster": "bc98de04da8ca9e0",
   "places": [
    "Zurich"
   ],
-  "zefix": [
-   "Zürich"
-  ],
+  "zefix": [],
+  "read": {
+   "ai_target": "Mieterinnen- und Mieterverband Deutschschweiz"
+  },
+  "corrected": true,
   "place_seat": true,
-  "org": "Schweizer Mieterverband",
+  "org": "Mieterverband Deutschschweiz",
+  "town": "Zurich"
+ },
+ {
+  "id": "be39c1515f76333f",
+  "title": "Cyber-Alarm bei Schweizer Kreditkarten-Anbieter: Viseca stellt Online-Service temporär ein",
+  "link": "https://www.watson.ch/schweiz/digital/800949058-cyber-alarm-bei-kreditkarten-anbieter-viseca-stellt-online-service-ein",
+  "source": "watson-de",
+  "source_name": "watson",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-30T15:40:54Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Zürich",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Viseca",
+  "ai_same": "",
+  "first_seen": "2026-12-30T16:04:06Z",
+  "cluster": "be39c1515f76333f",
+  "places": [
+   "Zurich"
+  ],
+  "zefix": [],
+  "place_seat": true,
+  "org": "Viseca",
+  "town": "Zurich"
+ },
+ {
+  "id": "abea984d56c474c5",
+  "title": "Cyberangriff auf den Mieterverband: Auch IBAN-Nummern gestohlen",
+  "link": "https://www.watson.ch/schweiz/digital/950065255-cyberangriff-auf-den-mieterverband-auch-iban-nummern-gestohlen",
+  "source": "watson-de",
+  "source_name": "watson",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-30T15:32:57Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Zürich",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Mieterinnen- und Mieterverband Deutschschweiz (MV)",
+  "ai_same": "",
+  "first_seen": "2026-12-30T16:04:06Z",
+  "cluster": "bc98de04da8ca9e0",
+  "places": [
+   "Zurich"
+  ],
+  "zefix": [],
+  "place_seat": true,
+  "org": "Mieterverband Deutschschweiz",
   "town": "Zurich"
  },
  {
@@ -79,7 +145,7 @@
   "ai_rev": "2026-12-28",
   "ai_swiss": "yes",
   "ai_place": "",
-  "ai_target": "Schweizer Mieterverband",
+  "ai_target": "Mieterverband Deutschschweiz",
   "ai_same": "",
   "first_seen": "2026-12-30T15:48:15Z",
   "cluster": "bc98de04da8ca9e0",
@@ -87,9 +153,37 @@
    "Zurich"
   ],
   "zefix": [],
+  "read": {
+   "ai_target": "Schweizer Mieterverband"
+  },
+  "corrected": true,
   "place_seat": true,
-  "org": "Schweizer Mieterverband",
+  "org": "Mieterverband Deutschschweiz",
   "town": "Zurich"
+ },
+ {
+  "id": "b4ec19ed8352df96",
+  "title": "Premier: Grosse Welle von Cyberangriffen trifft Frankreich",
+  "link": "https://www.watson.ch/digital/international/204820834-grosse-welle-von-cyberangriffen-trifft-frankreich",
+  "source": "watson-de",
+  "source_name": "watson",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-30T15:24:26Z",
+  "category": "incident",
+  "swiss": false,
+  "ai_seat": "",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "no",
+  "ai_place": "",
+  "ai_target": "",
+  "ai_same": "",
+  "first_seen": "2026-12-30T16:04:06Z",
+  "places": [],
+  "cluster": "b6751bd44b70e840"
  },
  {
   "id": "b6751bd44b70e840",

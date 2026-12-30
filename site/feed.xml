@@ -14,7 +14,16 @@
     <published>2026-12-30T15:26:27Z</published>
     <updated>2026-12-30T15:48:15Z</updated>
     <category term="incident"/>
-    <summary>Incident · SRF News, Blick, nau.ch · 3 articles</summary>
+    <summary>Incident · SRF News, Blick, watson, nau.ch · 4 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:be39c1515f76333f</id>
+    <title>Cyber-Alarm bei Schweizer Kreditkarten-Anbieter: Viseca stellt Online-Service temporär ein</title>
+    <link rel="alternate" href="https://www.watson.ch/schweiz/digital/800949058-cyber-alarm-bei-kreditkarten-anbieter-viseca-stellt-online-service-ein"/>
+    <published>2026-12-30T15:40:54Z</published>
+    <updated>2026-12-30T15:40:54Z</updated>
+    <category term="incident"/>
+    <summary>Incident · watson</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:c51d4273197eaeba</id>
@@ -447,14 +456,5 @@
     <updated>2026-12-22T15:15:27Z</updated>
     <category term="incident"/>
     <summary>Incident · Blick Romandie, watson Romandie · 2 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:1735e1781c6c428e</id>
-    <title>A l’Hôpital du Valais les tentatives de cyberattaques font partie du quotidien</title>
-    <link rel="alternate" href="https://www.lenouvelliste.ch/valais/a-lhopital-du-valais-les-tentatives-de-cyberattaques-font-partie-du-quotidien-1526510"/>
-    <published>2026-12-22T14:03:00Z</published>
-    <updated>2026-12-22T14:03:00Z</updated>
-    <category term="other"/>
-    <summary>Context · Le Nouvelliste</summary>
   </entry>
 </feed>
