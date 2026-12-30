@@ -686,9 +686,9 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-30T16:47:58Z",
+  "generated": "2026-12-30T17:17:58Z",
   "7": {
-   "stories": 37,
+   "stories": 35,
    "incidents": 10,
    "incident_started": {
     "bc98de04da8ca9e0": "2026-12-30T15:26:27Z",
@@ -703,9 +703,7 @@
     "218b35aaa589f229": "2026-12-24T20:09:04Z",
     "3590d81e57d26a74": "2026-12-24T09:03:46Z",
     "984f6f59eb242a7a": "2026-12-23T17:35:21Z",
-    "dd4825a54e270e80": "2026-12-23T18:31:16Z",
-    "982675a174028fd7": "2026-12-22T13:50:14Z",
-    "238b98711d61f6ea": "2026-12-23T15:30:02Z"
+    "dd4825a54e270e80": "2026-12-23T18:31:16Z"
    },
    "official": 1,
    "incident_stories": [
@@ -721,14 +719,12 @@
     "218b35aaa589f229",
     "3590d81e57d26a74",
     "984f6f59eb242a7a",
-    "dd4825a54e270e80",
-    "982675a174028fd7",
-    "238b98711d61f6ea"
+    "dd4825a54e270e80"
    ],
    "places": [
     {
      "name": "Bern",
-     "stories": 7,
+     "stories": 6,
      "incidents": 2,
      "last": "37fdf2312734b68c",
      "newest": "2026-12-30T12:01:39Z",
@@ -736,7 +732,7 @@
     },
     {
      "name": "Zurich",
-     "stories": 4,
+     "stories": 3,
      "incidents": 2,
      "last": "bc98de04da8ca9e0",
      "newest": "2026-12-30T15:48:15Z",
