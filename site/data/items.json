@@ -1,5 +1,34 @@
 [
  {
+  "id": "8817d452ac026ffd",
+  "title": "Stadt Lausanne bestätigt Datendiebstahl",
+  "link": "https://www.nau.ch/politik/bundeshaus/stadt-lausanne-bestatigt-datendiebstahl-67220206",
+  "source": "nau",
+  "source_name": "nau.ch",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-30T12:49:36Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Lausanne",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "Lausanne",
+  "ai_target": "Stadt Lausanne",
+  "ai_same": "c51d4273197eaeba",
+  "first_seen": "2026-12-30T13:17:57Z",
+  "cluster": "c51d4273197eaeba",
+  "places": [
+   "Lausanne"
+  ],
+  "zefix": [],
+  "org": "Ville de Lausanne",
+  "town": "Lausanne"
+ },
+ {
   "id": "7360c4412a5fd909",
   "title": "Cyberangriffe bringen Nordkorea Beute in Milliardenhöhe",
   "link": "https://www.nau.ch/news/ausland/cyberangriffe-bringen-nordkorea-beute-in-milliardenhohe-67220186",

@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-30T12:01:39Z</updated>
+  <updated>2026-12-30T12:49:36Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:c51d4273197eaeba</id>
+    <title>Ville de Lausanne: vol de données confirmé lors de la cyberattaque</title>
+    <link rel="alternate" href="https://www.lenouvelliste.ch/vaud/cyberattaque-a-lausanne-des-donnees-personnelles-ont-ete-volees-1527218"/>
+    <published>2026-12-28T11:38:20Z</published>
+    <updated>2026-12-30T12:49:36Z</updated>
+    <category term="incident"/>
+    <summary>Incident · nau.ch, watson, Swissinfo, SRF News, tio.ch, Le Nouvelliste, watson Romandie, 20 minutes, LFM, Blick Romandie, Le Temps · 18 articles</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:37fdf2312734b68c</id>
     <title>La Mobilière revoit nettement à la hausse le nombre de ses clients concernés par une cyberattaque</title>
@@ -15,15 +24,6 @@
     <updated>2026-12-30T12:01:39Z</updated>
     <category term="incident"/>
     <summary>Incident · RTS, Blick Romandie, watson Romandie, LFM, SRF News, tio.ch, Blick, nau.ch, watson, Swisscybersecurity.net, Netzwoche, Inside IT · 14 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:c51d4273197eaeba</id>
-    <title>Ville de Lausanne: vol de données confirmé lors de la cyberattaque</title>
-    <link rel="alternate" href="https://www.lenouvelliste.ch/vaud/cyberattaque-a-lausanne-des-donnees-personnelles-ont-ete-volees-1527218"/>
-    <published>2026-12-28T11:38:20Z</published>
-    <updated>2026-12-30T11:34:51Z</updated>
-    <category term="incident"/>
-    <summary>Incident · watson, Swissinfo, SRF News, tio.ch, Le Nouvelliste, watson Romandie, 20 minutes, LFM, Blick Romandie, Le Temps, nau.ch · 17 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:1c9a7a418eeda7d9</id>
