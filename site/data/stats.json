@@ -747,6 +747,14 @@
      "started": "2026-12-28T11:38:20Z"
     },
     {
+     "name": "Sion",
+     "stories": 2,
+     "incidents": 1,
+     "last": "86138042d5770612",
+     "newest": "2026-12-30T21:07:09Z",
+     "started": "2026-12-30T20:02:25Z"
+    },
+    {
      "name": "Zurich",
      "stories": 2,
      "incidents": 1,
@@ -785,14 +793,6 @@
      "last": "3590d81e57d26a74",
      "newest": "2026-12-25T10:25:18Z",
      "started": "2026-12-24T09:03:46Z"
-    },
-    {
-     "name": "Sion",
-     "stories": 1,
-     "incidents": 0,
-     "last": "cd5d64acf0cc7cba",
-     "newest": "2026-12-29T12:30:56Z",
-     "started": ""
     },
     {
      "name": "Solothurn",
@@ -948,6 +948,14 @@
      "started": "2026-12-28T11:38:20Z"
     },
     {
+     "name": "Sion",
+     "stories": 4,
+     "incidents": 2,
+     "last": "86138042d5770612",
+     "newest": "2026-12-30T21:07:09Z",
+     "started": "2026-12-30T20:02:25Z"
+    },
+    {
      "name": "Baden",
      "stories": 3,
      "incidents": 3,
@@ -962,14 +970,6 @@
      "last": "5dde7c136199b363",
      "newest": "2026-12-29T14:34:59Z",
      "started": "2026-12-29T08:42:09Z"
-    },
-    {
-     "name": "Sion",
-     "stories": 3,
-     "incidents": 1,
-     "last": "cd5d64acf0cc7cba",
-     "newest": "2026-12-29T12:30:56Z",
-     "started": "2026-12-20T08:41:50Z"
     },
     {
      "name": "Lucerne",
@@ -1255,6 +1255,14 @@
      "started": "2026-12-28T11:38:20Z"
     },
     {
+     "name": "Sion",
+     "stories": 4,
+     "incidents": 2,
+     "last": "86138042d5770612",
+     "newest": "2026-12-30T21:07:09Z",
+     "started": "2026-12-30T20:02:25Z"
+    },
+    {
      "name": "Baden",
      "stories": 3,
      "incidents": 3,
@@ -1269,14 +1277,6 @@
      "last": "5dde7c136199b363",
      "newest": "2026-12-29T14:34:59Z",
      "started": "2026-12-29T08:42:09Z"
-    },
-    {
-     "name": "Sion",
-     "stories": 3,
-     "incidents": 1,
-     "last": "cd5d64acf0cc7cba",
-     "newest": "2026-12-29T12:30:56Z",
-     "started": "2026-12-20T08:41:50Z"
     },
     {
      "name": "Lucerne",

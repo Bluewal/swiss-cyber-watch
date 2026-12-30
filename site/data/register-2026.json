@@ -5,9 +5,9 @@
    "id": "86138042d5770612",
    "start": "2026-12-30T20:02:25Z",
    "org": "Magic Pass",
-   "place": "",
-   "canton": "",
-   "head_office": false,
+   "place": "Sion",
+   "canton": "VS",
+   "head_office": true,
    "in_title": true,
    "fixes": "",
    "articles": [
