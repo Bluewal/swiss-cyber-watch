@@ -5,25 +5,25 @@
   <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed-incidents.xml"/>
-  <updated>2026-12-30T10:44:57Z</updated>
+  <updated>2026-12-30T11:37:51Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:37fdf2312734b68c</id>
-    <title>La Mobilière: la cyberattaque du 11 décembre plus grave qu'estimé</title>
-    <link rel="alternate" href="https://www.lfm.ch/actualite/suisse/la-mobiliere-la-cyberattaque-du-11-decembre-plus-grave-questime/"/>
+    <title>La cyberattaque contre la Mobilière est bien plus grave que prévu</title>
+    <link rel="alternate" href="https://www.blick.ch/fr/suisse/cyberattaque-contre-la-mobiliere-700000-clients-touches/dd0n09l"/>
     <published>2026-12-11T11:17:52Z</published>
-    <updated>2026-12-30T10:44:57Z</updated>
+    <updated>2026-12-30T11:37:51Z</updated>
     <category term="incident"/>
-    <summary>Incident · LFM, SRF News, tio.ch, Blick, nau.ch, watson, Swisscybersecurity.net, Netzwoche, Inside IT · 11 articles</summary>
+    <summary>Incident · Blick Romandie, watson Romandie, LFM, SRF News, tio.ch, Blick, nau.ch, watson, Swisscybersecurity.net, Netzwoche, Inside IT · 13 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:c51d4273197eaeba</id>
     <title>Ville de Lausanne: vol de données confirmé lors de la cyberattaque</title>
     <link rel="alternate" href="https://www.lenouvelliste.ch/vaud/cyberattaque-a-lausanne-des-donnees-personnelles-ont-ete-volees-1527218"/>
     <published>2026-12-28T11:38:20Z</published>
-    <updated>2026-12-30T10:03:43Z</updated>
+    <updated>2026-12-30T11:34:51Z</updated>
     <category term="incident"/>
-    <summary>Incident · SRF News, tio.ch, Le Nouvelliste, watson Romandie, 20 minutes, LFM, Blick Romandie, Le Temps, nau.ch, watson · 15 articles</summary>
+    <summary>Incident · watson, SRF News, tio.ch, Le Nouvelliste, watson Romandie, 20 minutes, LFM, Blick Romandie, Le Temps, nau.ch · 16 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:1c9a7a418eeda7d9</id>

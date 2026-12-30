@@ -418,6 +418,16 @@
      "category": "incident",
      "title": "Cyberangriffe und Datenlecks – Stadt Lausanne bestätigt Datendiebstahl",
      "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-stadt-lausanne-bestaetigt-datendiebstahl"
+    },
+    {
+     "id": "6dd8d626e1ffdb7f",
+     "published": "2026-12-30T11:34:51Z",
+     "source": "watson-de",
+     "source_name": "watson",
+     "lang": "de",
+     "category": "incident",
+     "title": "Lausanne bestätigt Datendiebstahl und wird erpresst",
+     "link": "https://www.watson.ch/schweiz/digital/851931777-lausanne-bestaetigt-datendiebstahl-und-wird-erpresst"
     }
    ]
   },
@@ -2510,6 +2520,26 @@
      "category": "incident",
      "title": "La Mobilière: la cyberattaque du 11 décembre plus grave qu'estimé",
      "link": "https://www.lfm.ch/actualite/suisse/la-mobiliere-la-cyberattaque-du-11-decembre-plus-grave-questime/"
+    },
+    {
+     "id": "efafd16f9b01aa96",
+     "published": "2026-12-30T11:37:21Z",
+     "source": "watson-fr",
+     "source_name": "watson Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "La cyberattaque contre La Mobilière a touché 700 000 clients",
+     "link": "https://www.watson.ch/fr/suisse/cybercrime/662100889-la-cyberattaque-contre-la-mobiliere-a-touche-700-000-clients"
+    },
+    {
+     "id": "ba00a4f8d2ee269a",
+     "published": "2026-12-30T11:37:51Z",
+     "source": "blick-fr",
+     "source_name": "Blick Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "La cyberattaque contre la Mobilière est bien plus grave que prévu",
+     "link": "https://www.blick.ch/fr/suisse/cyberattaque-contre-la-mobiliere-700000-clients-touches/dd0n09l"
     }
    ]
   },
