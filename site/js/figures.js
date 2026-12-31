@@ -121,16 +121,16 @@ function renderBrief() {
     tiles[0].classList.toggle("nil", !F.incidents);
     tiles[0].classList.toggle("lit", starts.length > 0 && Date.now() - Date.parse(starts[starts.length - 1]) < 86400e3);
   }
-  // Mandatory reports to the OFCS: the last whole month, whatever the period (published by month only), and the 13
-  // months of the panel. In grey: not the press reports of the first tile. The tiles follow the panels, from the best
+  // Mandatory reports to the OFCS: the last whole month, whatever the period (published by month only), and a year
+  // of months (31.12.2026: "Nov" in the corner made its bars look like days of November). In grey: not the press reports of the first tile. The tiles follow the panels, from the best
   // established to the least: the press, the authorities, the claims of criminals, the automated traffic.
   const reports = latestReports();
   if (reports) {
-    const months = reportMonths();
+    const months = reportMonths(), year = months.slice(-12);
     tiles.push(tile("k-ofcs", "dim", ["", "critical infra", "structure"], reports.n,
-      dayBars(months.map((m) => m.n), C.dim, months.map((m) => (m.key === reports.key ? "var(--fg-strong)" : C.dim))),
+      dayBars(year.map((m) => m.n), C.dim, year.map((m) => (m.key === reports.key ? "var(--fg-strong)" : C.dim))),
       ["attacks ", `in ${reportMonth(reports.key, "short")} · usually ${usualMonth(months)}`], "h-reports", null,
-      [`${months.length}`, " months", "m"]));
+      [`${year.length}`, " months", "m"]));
     tiles[tiles.length - 1].classList.toggle("lit", reports.n > 2 * usualMonth(months));
   }
   if (claims != null) {
