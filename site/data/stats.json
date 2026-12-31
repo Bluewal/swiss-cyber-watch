@@ -447,7 +447,7 @@
   },
   {
    "day": "2026-12-31",
-   "incident": 0,
+   "incident": 1,
    "other": 2
   }
  ],
@@ -689,11 +689,12 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-31T07:17:56Z",
+  "generated": "2026-12-31T07:47:57Z",
   "7": {
-   "stories": 34,
-   "incidents": 9,
+   "stories": 35,
+   "incidents": 10,
    "incident_started": {
+    "6c4faa414e30e482": "2026-12-31T07:16:36Z",
     "86138042d5770612": "2026-12-30T20:02:25Z",
     "37fdf2312734b68c": "2026-12-11T11:17:52Z",
     "bc98de04da8ca9e0": "2026-12-30T15:26:27Z",
@@ -710,6 +711,7 @@
    },
    "official": 0,
    "incident_stories": [
+    "6c4faa414e30e482",
     "86138042d5770612",
     "37fdf2312734b68c",
     "bc98de04da8ca9e0",
@@ -808,9 +810,10 @@
    ]
   },
   "30": {
-   "stories": 137,
-   "incidents": 51,
+   "stories": 138,
+   "incidents": 52,
    "incident_started": {
+    "6c4faa414e30e482": "2026-12-31T07:16:36Z",
     "86138042d5770612": "2026-12-30T20:02:25Z",
     "37fdf2312734b68c": "2026-12-11T11:17:52Z",
     "bc98de04da8ca9e0": "2026-12-30T15:26:27Z",
@@ -865,6 +868,7 @@
    },
    "official": 12,
    "incident_stories": [
+    "6c4faa414e30e482",
     "86138042d5770612",
     "37fdf2312734b68c",
     "bc98de04da8ca9e0",
@@ -1113,9 +1117,10 @@
    ]
   },
   "90": {
-   "stories": 148,
-   "incidents": 52,
+   "stories": 149,
+   "incidents": 53,
    "incident_started": {
+    "6c4faa414e30e482": "2026-12-31T07:16:36Z",
     "86138042d5770612": "2026-12-30T20:02:25Z",
     "37fdf2312734b68c": "2026-12-11T11:17:52Z",
     "bc98de04da8ca9e0": "2026-12-30T15:26:27Z",
@@ -1171,6 +1176,7 @@
    },
    "official": 22,
    "incident_stories": [
+    "6c4faa414e30e482",
     "86138042d5770612",
     "37fdf2312734b68c",
     "bc98de04da8ca9e0",
