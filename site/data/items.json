@@ -1,5 +1,35 @@
 [
  {
+  "id": "8ae6d49363f4a364",
+  "title": "L'ASLOCA victime d'une cyberattaque, des données de membres dérobées en Suisse alémanique et romande",
+  "link": "https://www.letemps.ch/cyber/l-asloca-victime-d-une-cyberattaque-des-donnees-de-membres-derobees-en-suisse-alemanique-et-romande",
+  "source": "letemps-cyber",
+  "source_name": "Le Temps (Cyber)",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-31T07:50:38Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Lausanne",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "ASLOCA",
+  "ai_same": "",
+  "first_seen": "2026-12-31T08:17:52Z",
+  "cluster": "bc98de04da8ca9e0",
+  "places": [
+   "Zurich"
+  ],
+  "zefix": [],
+  "place_seat": true,
+  "org": "Mieterverband Deutschschweiz",
+  "town": "Zurich"
+ },
+ {
   "id": "ace1c53225560ac9",
   "title": "Au tour de l'ASLOCA de subir une cyberattaque",
   "link": "https://www.blick.ch/fr/suisse/au-tour-de-lasloca-de-subir-une-cyberattaque/2mrc08g",
@@ -25,6 +55,7 @@
    "Zurich"
   ],
   "ai2": "2026-12-22",
+  "zefix": [],
   "place_seat": true,
   "org": "Mieterverband Deutschschweiz",
   "town": "Zurich"
@@ -56,6 +87,7 @@
   ],
   "ai_attack": "yes",
   "ai2": "2026-12-22",
+  "zefix": [],
   "place_seat": true,
   "org": "Mieterverband Deutschschweiz",
   "town": "Zurich"
