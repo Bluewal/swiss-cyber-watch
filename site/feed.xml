@@ -5,8 +5,26 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-31T12:32:18Z</updated>
+  <updated>2026-12-31T13:12:04Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:2ca669f4c77af881</id>
+    <title>Comment se prémunir des piratages via des fausses factures envoyées par e-mail?</title>
+    <link rel="alternate" href="https://www.rts.ch/info/suisse/2026/article/la-confederation-alerte-sur-la-multiplication-d-escroqueries-aux-fausses-factures-29463164.html?rts_source=rss_t"/>
+    <published>2026-12-31T13:12:04Z</published>
+    <updated>2026-12-31T13:12:04Z</updated>
+    <category term="advisory"/>
+    <summary>Advisory · RTS</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:d8a7dcdfd33d49c6</id>
+    <title>Assura invoque la cybersécurité, mais ne dit pas combien de temps cela va durer</title>
+    <link rel="alternate" href="https://www.blick.ch/fr/suisse/romande/assura-en-panne-cyberattaque-ou-simple-maintenance/elxwtzx"/>
+    <published>2026-12-31T12:52:22Z</published>
+    <updated>2026-12-31T12:52:22Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Blick Romandie</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:b0bbd08633175077</id>
     <title>Unbefugte Zugriffe bei Immobilienportal Properstar – Namen und Passwörter betroffen</title>
@@ -438,23 +456,5 @@
     <updated>2026-12-23T09:34:59Z</updated>
     <category term="incident"/>
     <summary>Incident · nau.ch, Blick Romandie · 2 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:a555e07238049873</id>
-    <title>Swiss companies face surge in cyberattacks</title>
-    <link rel="alternate" href="https://www.swissinfo.ch/eng/swiss-economy/the-list-of-companies-that-have-been-hacked-is-growing/92587669"/>
-    <published>2026-12-23T09:21:20Z</published>
-    <updated>2026-12-23T09:21:20Z</updated>
-    <category term="other"/>
-    <summary>Context · Swissinfo</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:0acffb4fc877f968</id>
-    <title>Le Ministère public de la Confédération met en accusation un homme d'affaires pour escroquerie par métier portant sur un montant de 50 millions USD et pour faux dans les titres</title>
-    <link rel="alternate" href="https://www.admin.ch/fr/newnsb/xSacZvOIVr4L"/>
-    <published>2026-12-23T00:00:00Z</published>
-    <updated>2026-12-23T00:00:00Z</updated>
-    <category term="law"/>
-    <summary>Law enforcement · Swiss Federal Administration</summary>
   </entry>
 </feed>

@@ -2,6 +2,28 @@
  "year": 2026,
  "incidents": [
   {
+   "id": "d8a7dcdfd33d49c6",
+   "start": "2026-12-31T12:52:22Z",
+   "org": "Assura",
+   "place": "Pully",
+   "canton": "VD",
+   "head_office": false,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "d8a7dcdfd33d49c6",
+     "published": "2026-12-31T12:52:22Z",
+     "source": "blick-fr",
+     "source_name": "Blick Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Assura invoque la cybersécurité, mais ne dit pas combien de temps cela va durer",
+     "link": "https://www.blick.ch/fr/suisse/romande/assura-en-panne-cyberattaque-ou-simple-maintenance/elxwtzx"
+    }
+   ]
+  },
+  {
    "id": "b0bbd08633175077",
    "start": "2026-12-31T12:32:18Z",
    "org": "Properstar",

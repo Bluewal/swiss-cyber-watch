@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed-incidents.xml"/>
-  <updated>2026-12-31T12:32:18Z</updated>
+  <updated>2026-12-31T12:52:22Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:d8a7dcdfd33d49c6</id>
+    <title>Assura invoque la cybersécurité, mais ne dit pas combien de temps cela va durer</title>
+    <link rel="alternate" href="https://www.blick.ch/fr/suisse/romande/assura-en-panne-cyberattaque-ou-simple-maintenance/elxwtzx"/>
+    <published>2026-12-31T12:52:22Z</published>
+    <updated>2026-12-31T12:52:22Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Blick Romandie</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:b0bbd08633175077</id>
     <title>Unbefugte Zugriffe bei Immobilienportal Properstar – Namen und Passwörter betroffen</title>
@@ -447,14 +456,5 @@
     <updated>2026-12-11T10:06:45Z</updated>
     <category term="incident"/>
     <summary>Incident · Swisscybersecurity.net, Netzwoche · 2 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:6354878cc46cfeb8</id>
-    <title>Chocolatier Läderach meldet Abfluss von Kundendaten</title>
-    <link rel="alternate" href="https://www.swisscybersecurity.net/news/2026-12-11/chocolatier-laederach-meldet-abfluss-von-kundendaten"/>
-    <published>2026-12-10T12:19:16Z</published>
-    <updated>2026-12-11T09:36:43Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT · 3 articles</summary>
   </entry>
 </feed>
