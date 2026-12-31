@@ -167,15 +167,18 @@ const $ = (id) => document.getElementById(id);
 // iOS Safari shows :active (the press feedback) only on pages that listen to touches.
 document.addEventListener("touchstart", () => {}, { passive: true });
 
+// The interface's texts, in the reader's language (lang/fr.js); a headline goes through link(), as written.
+const SAY = (text) => (window.SAY ? window.SAY(text) : text);
 function el(tag, attrs, ...children) {
   const node = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs || {})) {
     if (v === undefined || v === null || v === false) continue;
     if (k === "class") node.className = v;
-    else if (k === "text") node.textContent = v;
+    else if (k === "text") node.textContent = SAY(String(v));
+    else if (k === "raw") node.textContent = v;
     else node.setAttribute(k, v);
   }
-  for (const child of children) if (child != null) node.append(child);
+  for (const child of children) if (child != null) node.append(typeof child === "string" ? SAY(child) : child);
   return node;
 }
 
@@ -195,7 +198,7 @@ function safeHref(url) {
 /* A link out opens in a new tab: the dashboard stays where it was, with its period and its place. */
 function link(url, text) {
   const href = safeHref(url);
-  return href ? el("a", { href, target: "_blank", rel: "noopener noreferrer", text }) : el("span", { text });
+  return href ? el("a", { href, target: "_blank", rel: "noopener noreferrer", raw: text }) : el("span", { raw: text });
 }
 
 // Under a day, in minutes or hours; beyond, in calendar days, like the day headings of the incident log

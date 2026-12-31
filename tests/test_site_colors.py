@@ -30,7 +30,7 @@ class ColoursComeFromThePalette(unittest.TestCase):
             self.assertEqual(found, [], f"colour written straight into js/{script.name}: read it from the palette (C.*)")
 
     def test_dark_only(self):
-        for page in ("index.html", "about.html", "changelog.html", "404.html"):
+        for page in ("index.html", "about.html", "a-propos.html", "changelog.html", "404.html"):
             html = (SITE / page).read_text("utf-8")
             self.assertNotIn("theme.js", html, page)
             self.assertNotIn("theme-switch", html, page)
