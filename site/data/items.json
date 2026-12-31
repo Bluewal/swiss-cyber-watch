@@ -20,10 +20,14 @@
   "ai_target": "ASLOCA",
   "ai_same": "bc98de04da8ca9e0",
   "first_seen": "2026-12-31T07:47:57Z",
-  "cluster": "6c4faa414e30e482",
-  "places": [],
+  "cluster": "bc98de04da8ca9e0",
+  "places": [
+   "Zurich"
+  ],
   "ai2": "2026-12-22",
-  "org": "Asloca"
+  "place_seat": true,
+  "org": "Mieterverband Deutschschweiz",
+  "town": "Zurich"
  },
  {
   "id": "6c4faa414e30e482",
@@ -46,11 +50,15 @@
   "ai_target": "Asloca",
   "ai_same": "ace1c53225560ac9",
   "first_seen": "2026-12-31T07:47:57Z",
-  "cluster": "6c4faa414e30e482",
-  "places": [],
+  "cluster": "bc98de04da8ca9e0",
+  "places": [
+   "Zurich"
+  ],
   "ai_attack": "yes",
   "ai2": "2026-12-22",
-  "org": "Asloca"
+  "place_seat": true,
+  "org": "Mieterverband Deutschschweiz",
+  "town": "Zurich"
  },
  {
   "id": "f20a65c99dc43c6f",

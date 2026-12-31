@@ -8,13 +8,13 @@
   <updated>2026-12-31T07:23:08Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:6c4faa414e30e482</id>
+    <id>tag:watch.lucienpannatier.ch,2026:bc98de04da8ca9e0</id>
     <title>Au tour de l'ASLOCA de subir une cyberattaque</title>
     <link rel="alternate" href="https://www.blick.ch/fr/suisse/au-tour-de-lasloca-de-subir-une-cyberattaque/2mrc08g"/>
-    <published>2026-12-31T07:16:36Z</published>
+    <published>2026-12-30T15:26:27Z</published>
     <updated>2026-12-31T07:23:08Z</updated>
     <category term="incident"/>
-    <summary>Incident · Blick Romandie, watson Romandie · 2 articles</summary>
+    <summary>Incident · Blick Romandie, watson Romandie, SRF News, Blick, watson, nau.ch · 6 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:86138042d5770612</id>
@@ -33,15 +33,6 @@
     <updated>2026-12-30T19:11:06Z</updated>
     <category term="incident"/>
     <summary>Incident · SRF News, RTS, Blick Romandie, watson Romandie, LFM, tio.ch, Blick, nau.ch, watson, Swisscybersecurity.net, Netzwoche, Inside IT · 15 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:bc98de04da8ca9e0</id>
-    <title>Cyberangriffe und Datenlecks – Mieterinnen- und Mieterverband meldet Cyberangriff</title>
-    <link rel="alternate" href="https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-mieterinnen-und-mieterverband-meldet-cyberangriff"/>
-    <published>2026-12-30T15:26:27Z</published>
-    <updated>2026-12-30T15:48:15Z</updated>
-    <category term="incident"/>
-    <summary>Incident · SRF News, Blick, watson, nau.ch · 4 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:c51d4273197eaeba</id>
@@ -456,5 +447,14 @@
     <updated>2026-12-11T09:36:43Z</updated>
     <category term="incident"/>
     <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT · 3 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:60b5bb6d5b156684</id>
+    <title>Computerschule Bern erleidet Ransomware-Angriff</title>
+    <link rel="alternate" href="https://www.inside-it.ch/computerschule-bern-erleidet-ransomware-angriff-20261209"/>
+    <published>2026-12-09T13:14:38Z</published>
+    <updated>2026-12-09T13:14:38Z</updated>
+    <category term="incident"/>
+    <summary>Incident · Inside IT</summary>
   </entry>
 </feed>
