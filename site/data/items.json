@@ -1,5 +1,58 @@
 [
  {
+  "id": "5f1531553b526c6b",
+  "title": "Cyberattaque contre Magic Pass: des données de clients volées",
+  "link": "https://www.letemps.ch/cyber/cyberattaque-contre-magic-pass-des-donnees-de-clients-volees",
+  "source": "letemps-cyber",
+  "source_name": "Le Temps (Cyber)",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-31T06:42:50Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Sion",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Magic Pass",
+  "ai_same": "86138042d5770612",
+  "first_seen": "2026-12-31T06:48:08Z",
+  "cluster": "86138042d5770612",
+  "places": [
+   "Sion"
+  ],
+  "ai2": "2026-12-22",
+  "read": {
+   "ai_seat": ""
+  },
+  "place_seat": true,
+  "org": "Magic Pass",
+  "town": "Sion"
+ },
+ {
+  "id": "ca72b0b6624bd555",
+  "title": "Face au record de cyberattaques, la Confédération conseille de garder du cash chez soi",
+  "link": "https://www.blick.ch/fr/economie/cyberattaques-combien-dargent-liquide-faut-il-garder-chez-soi/gms2szk",
+  "source": "blick-fr",
+  "source_name": "Blick Romandie",
+  "kind": "press",
+  "lang": "fr",
+  "published": "2026-12-31T06:13:30Z",
+  "category": "advisory",
+  "swiss": true,
+  "ai_category": "advisory",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "first_seen": "2026-12-31T06:48:08Z",
+  "places": [],
+  "cluster": "ca72b0b6624bd555"
+ },
+ {
   "id": "366404abdf76fe6b",
   "title": "Une cyberattaque a coûté 600 millions à ce magasin australien",
   "link": "https://www.watson.ch/fr/international/australie/696152602-une-cyberattaque-bien-placee-a-coute-tres-cher-a-woolworths",
