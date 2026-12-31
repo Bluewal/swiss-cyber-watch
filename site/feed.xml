@@ -17,13 +17,13 @@
     <summary>Advisory · RTS</summary>
   </entry>
   <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:d8a7dcdfd33d49c6</id>
-    <title>Assura invoque la cybersécurité, mais ne dit pas combien de temps cela va durer</title>
-    <link rel="alternate" href="https://www.blick.ch/fr/suisse/romande/assura-en-panne-cyberattaque-ou-simple-maintenance/elxwtzx"/>
-    <published>2026-12-31T12:52:22Z</published>
+    <id>tag:watch.lucienpannatier.ch,2026:15256a7a1e0c969d</id>
+    <title>Des pirates informatiques s’en prennent au Temps</title>
+    <link rel="alternate" href="https://www.watson.ch/fr/suisse/medias/167593864-des-pirates-informatiques-s-en-prennent-au-temps"/>
+    <published>2026-12-28T11:44:47Z</published>
     <updated>2026-12-31T12:52:22Z</updated>
     <category term="incident"/>
-    <summary>Incident · Blick Romandie</summary>
+    <summary>Incident · Blick Romandie, nau.ch, watson Romandie, Le Temps · 5 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:b0bbd08633175077</id>
@@ -222,15 +222,6 @@
     <updated>2026-12-29T04:46:55Z</updated>
     <category term="other"/>
     <summary>Context · SRF News</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:15256a7a1e0c969d</id>
-    <title>Des pirates informatiques s’en prennent au Temps</title>
-    <link rel="alternate" href="https://www.watson.ch/fr/suisse/medias/167593864-des-pirates-informatiques-s-en-prennent-au-temps"/>
-    <published>2026-12-28T11:44:47Z</published>
-    <updated>2026-12-28T16:17:08Z</updated>
-    <category term="incident"/>
-    <summary>Incident · nau.ch, watson Romandie, Blick Romandie, Le Temps · 4 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:eda4476268792a04</id>
@@ -456,5 +447,14 @@
     <updated>2026-12-23T09:34:59Z</updated>
     <category term="incident"/>
     <summary>Incident · nau.ch, Blick Romandie · 2 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:a555e07238049873</id>
+    <title>Swiss companies face surge in cyberattacks</title>
+    <link rel="alternate" href="https://www.swissinfo.ch/eng/swiss-economy/the-list-of-companies-that-have-been-hacked-is-growing/92587669"/>
+    <published>2026-12-23T09:21:20Z</published>
+    <updated>2026-12-23T09:21:20Z</updated>
+    <category term="other"/>
+    <summary>Context · Swissinfo</summary>
   </entry>
 </feed>

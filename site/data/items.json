@@ -28,7 +28,7 @@
   "kind": "press",
   "lang": "fr",
   "published": "2026-12-31T12:52:22Z",
-  "category": "incident",
+  "category": "other",
   "swiss": true,
   "ai_seat": "Pully",
   "ai_seat_q": 1,
@@ -40,13 +40,15 @@
   "ai_target": "Assura",
   "ai_same": "",
   "first_seen": "2026-12-31T13:17:52Z",
-  "cluster": "d8a7dcdfd33d49c6",
+  "cluster": "15256a7a1e0c969d",
   "places": [
-   "Lausanne"
+   "Geneva"
   ],
   "ai_attack": "unsure",
-  "org": "Assura",
-  "town": "Pully"
+  "corrected": true,
+  "place_seat": true,
+  "org": "Le Temps",
+  "town": "Geneva"
  },
  {
   "id": "b0bbd08633175077",
