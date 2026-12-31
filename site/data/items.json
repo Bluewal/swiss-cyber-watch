@@ -1,5 +1,25 @@
 [
  {
+  "id": "b1195c7730fc9396",
+  "title": "PODCAST «NZZ AKZENT» - Cyberangriffe: Wie Kriminelle mit unserer Identität Geld verdienen",
+  "link": "https://www.nzz.ch/podcast/akzent/cyberangriffe-wie-kriminelle-mit-unserer-identitaet-geld-verdienen-ld.10104641",
+  "source": "nzz-tech",
+  "source_name": "NZZ",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-31T04:30:00Z",
+  "category": "other",
+  "swiss": false,
+  "ai_category": "other",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "no",
+  "ai_place": "",
+  "first_seen": "2026-12-31T04:47:54Z",
+  "places": [],
+  "cluster": "b1195c7730fc9396"
+ },
+ {
   "id": "a4e5da079f76a71b",
   "title": "Cyberattaque en Australie: perte de 1 milliard pour Woolworths",
   "link": "https://www.lfm.ch/actualite/international/cyberattaque-en-australie-perte-de-1-milliard-pour-woolworths/",
