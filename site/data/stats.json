@@ -689,9 +689,9 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-31T05:47:56Z",
+  "generated": "2026-12-31T06:17:54Z",
   "7": {
-   "stories": 33,
+   "stories": 32,
    "incidents": 9,
    "incident_started": {
     "86138042d5770612": "2026-12-30T20:02:25Z",
@@ -727,7 +727,7 @@
    "places": [
     {
      "name": "Bern",
-     "stories": 6,
+     "stories": 5,
      "incidents": 2,
      "last": "37fdf2312734b68c",
      "newest": "2026-12-30T19:11:06Z",
