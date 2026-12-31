@@ -215,7 +215,7 @@ export function csv(entries) {
 export function sitemap(byYear, now) {
   const url = (path, mod) => `  <url><loc>${ORIGIN}${path}</loc>${mod ? `<lastmod>${mod.slice(0, 10)}</lastmod>` : ""}</url>`;
   const last = (list) => list.reduce((t, e) => (newest(e) > t ? newest(e) : t), "");
-  const lines = [url("/"), url("/about"), url("/changelog")];
+  const lines = [url("/"), url("/about"), url("/a-propos"), url("/changelog")];
   for (const [year, list] of byYear) lines.push(url(`/register/${year}`, last(list)), ...list.filter((e) => settled(e, now)).map((e) => url(address(e), newest(e))));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${lines.join("\n")}\n</urlset>\n`;
 }

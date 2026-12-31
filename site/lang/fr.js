@@ -53,12 +53,12 @@ const WORDS = {
   // ransomware
   "Ransomware in Switzerland": "Ransomware en Suisse", "Weekly ransomware claims in Switzerland": "Revendications de ransomware en Suisse, par semaine",
   "Leak-site claims per week.": "Revendications publiées par semaine.", "Claimed by criminal groups, not confirmed incidents.": "Ce sont des groupes criminels qui l'affirment, pas des incidents confirmés.",
-  "unusual: over twice the usual week": "inhabituel : plus du double d'une semaine normale", "latest claims · not confirmed": "dernières · non confirmées", "sector not given": "secteur non précisé", "posted in the last 24 hours": "publié ces dernières 24 heures",
+  "unusual: over twice the usual week": "inhabituel : plus du double d'habitude", "latest claims · not confirmed": "dernières · non confirmées", "sector not given": "secteur non précisé", "posted in the last 24 hours": "publié ces dernières 24 heures",
   "See who, on ransomware.live": "Voir qui, sur ransomware.live", "unknown": "inconnu",
   "Retail & E-Commerce": "Commerce", "Manufacturing": "Industrie", "Healthcare": "Santé", "Professional Services": "Services aux entreprises", "Other": "Autre", "Energy & Utilities": "Énergie", "Technology": "Technologie",
   "Transportation": "Transports", "Government & Defense": "État et défense", "Education": "Éducation", "Financial Services": "Finance", "Construction": "Construction", "Hospitality": "Hôtellerie", "Telecommunications": "Télécoms", "Agriculture and Food Production": "Agriculture et alimentation",
   // web attacks
-  "Web attacks on Swiss sites": "Attaques web contre des sites suisses", "Period of the web attacks": "Période des attaques web", "usual level (90 days)": "niveau habituel (90 jours)", "unusual: over twice the usual level": "inhabituel : plus du double du niveau habituel",
+  "Web attacks on Swiss sites": "Attaques web contre des sites suisses", "Period of the web attacks": "Période des attaques web", "usual level (90 days)": "niveau habituel (90 jours)", "unusual: over twice the usual level": "inhabituel : plus du double d'habitude",
   "Share of the web attacks blocked by Cloudflare worldwide that targeted Swiss sites.": "Part des attaques web bloquées par Cloudflare dans le monde qui visaient des sites suisses.",
   "Switzerland's daily share of web attacks mitigated by Cloudflare": "Part quotidienne de la Suisse dans les attaques web bloquées par Cloudflare",
   "most targeted": "pays le plus visé", "country": "", "outside the top 100": "hors du top 100", "no unusual day": "aucun jour inhabituel",
@@ -84,13 +84,14 @@ const WORDS = {
   "How to read it": "Comment le lire",
   "The date is that of the first article, not of the attack. Under \"head office\", the place is where the organisation is based: the attack is not known to have happened there.": "La date est celle du premier article, pas de l'attaque. Avec la mention « siège », le lieu est celui où l'organisation est établie : rien ne dit que l'attaque s'est passée là.",
   "Ransomware claims made by criminals are not listed: an incident enters when the press reports it. One whose organisation is not named is left out. The method is on the": "Les revendications des criminels n'y figurent pas : un incident entre quand la presse en parle. Sans nom d'organisation, il n'est pas retenu. La méthode est sur la",
-  "about page": "page Infos (en anglais)",
+  "about page": "page Infos",
   "Errors are corrected, and every correction is public. A fact reported by the press is not removed. Something wrong or missing?": "Les erreurs sont corrigées, et chaque correction est publique. Un fait rapporté par la presse n'est pas retiré. Une erreur, un oubli ?",
   "Report it": "Signalez-le", "To reuse it, naming the source:": "Pour le réutiliser, en citant la source :", "(opens in Excel),": "(s'ouvre dans Excel),",
   "(head office)": "(siège)", "Article": "Article", "Articles": "Articles", "Other incidents": "Autres incidents", "Also in the register:": "Aussi dans le registre :",
   "As reported by the press, not verified by this site. The titles are the original ones and belong to their publishers. An error?": "D'après la presse, sans vérification par ce site. Les titres sont ceux d'origine et appartiennent à leurs éditeurs. Une erreur ?",
   ": corrections are public.": " : les corrections sont publiques.", "(title not kept, at the outlet's request)": "(titre non conservé, à la demande du média)",
   "Not in the register": "Absent du registre", "Not in the register · Swiss Cyber Watch": "Absent du registre · Swiss Cyber Watch", "See the register": "Voir le registre",
+  "Not found · Swiss Cyber Watch": "Introuvable · Swiss Cyber Watch", "Page not found": "Page introuvable", "404: nothing here": "404 : rien ici", "This page does not exist. The dashboard is at": "Cette page n'existe pas. Le tableau de bord est sur",
   "There is no incident at this address. It may have been corrected: an article read as an incident by mistake is taken out.": "Il n'y a pas d'incident à cette adresse. Il a peut-être été corrigé : un article pris à tort pour un incident est retiré.",
 };
 
@@ -123,7 +124,7 @@ const FORMS = [
   [`no incidents found`, "aucun incident trouvé"], [`1 incident found`, "1 incident trouvé"], [`(\\d+) incidents found`, "$1 incidents trouvés"], [`nothing found in the (\\d+) incidents of`, "rien dans les $1 incidents du"], [`of (\\d+) in`, "sur $1 dans"], [`(\\d+) other (?:story|stories) in the feed →`, "$1 dans les autres articles →"],
   [`(.+): show its stories`, "[1] : voir ses incidents"], [`No new incident on (${W} \\d+)`, "Aucun nouvel incident le [1]"], [`No incident to place in the last (\\d+) days`, "Aucun incident à placer ces $1 derniers jours"],
   [`no article kept around (${DATE})`, "aucun article gardé autour du [1]"], [`no article kept around (${DATE}): the collection started on (${DATE})`, "aucun article gardé autour du [1] : la collecte a commencé le [2]"],
-  [`in (${M})`, (m) => (/^[AO]/.test(m[1]) ? "en " : "en ") + MONTHS[m[1]]], [`unusual · typical (\\d+)`, "inhabituel · d'habitude $1"], [`(\\d+) a year earlier`, "$1 un an plus tôt"], [`(\\d+) in (\\d{4})`, "$1 en $2"],
+  [`in (${M})`, (m) => `en ${MONTHS[m[1]]}`], [`unusual · typical (\\d+)`, "inhabituel · d'habitude $1"], [`(\\d+) a year earlier`, "$1 un an plus tôt"], [`(\\d+) in (\\d{4})`, "$1 en $2"],
   [`(${M} \\d{4}): (\\d+) reports`, "[1] : $2 annonces"], [`(${M} \\d{4}): (\\d+) reports · unusual \\(over twice the typical (\\d+)\\)`, "[1] : $2 annonces · inhabituel (plus du double des $3 habituelles)"],
   [`Week of (${DATE})(?: · unusual)?: (\\d+) claims`, (m) => `Semaine du ${dates(m[1])}${/unusual/.test(m[0]) ? " · inhabituel" : ""} : ${m[2]} revendication${m[2] > 1 ? "s" : ""}`],
   [`Over 2× the median \\((\\d+)/week\\):`, "Plus de 2× la médiane ($1 par semaine) :"], [`(\\d+) claims this week`, "$1 revendications cette semaine"], [`(\\d+) claims in (\\d+) weeks`, "$1 revendications en $2 semaines"], [`· (\\d+) by`, "· $1 par"], [`· (\\d+) in 30 days by`, "· $1 en 30 jours par"],
@@ -135,18 +136,19 @@ const FORMS = [
   [`(${DATE}(?:, \\d\\d:\\d\\d)?) by (.+)`, "[1] par $2"], [`(\\d+) outlets?`, (m) => `${m[1]} média${m[1] > 1 ? "s" : ""}`], [`(\\d+) outlets?, (\\d+) languages`, (m) => `${m[1]} médias, ${m[2]} langues`],
   [`(.+) · (French|German|Italian|English)`, (m) => `${m[1]} · ${say(m[2]).toLowerCase()}`], [`(.+) · (French|German|Italian|English) · covers several incidents`, (m) => `${m[1]} · ${say(m[2]).toLowerCase()} · parle de plusieurs incidents`],
   [`(.+), show only them`, "[1], ne montrer qu'eux"], [`other years:`, "autres années :"],
+  [`([\\d.]+) %`, "$1 %"],
   // a date alone, with its time or its organisation
   [`((?:January|February|March|April|May|June|July|August|September|October|November|December)) (\\d{4})`, (m) => MONTHS[m[1]][0].toUpperCase() + MONTHS[m[1]].slice(1) + ` ${m[2]}`],
   [`(${DATE}(?:,? \\d\\d:\\d\\d)?)`, (m) => dates(m[1])], [`(${W}(?: \\d+)?)`, (m) => dates(m[1])], [`(${M}(?: \\d\\d)?)`, (m) => dates(m[1])], [`(${DATE}) – (${DATE})`, "[1] – [2]"], [`(←.+, ${DATE}|.+, ${DATE} →)`, (m) => dates(m[1])],
 ].map(([form, to]) => [new RegExp(`^${form}$`), to]);
 // A day of the web attacks: "rank 11 · 1.13 % of mitigated web attacks · unusual (…)".
-const radar = (s) => s.replace("no data", "pas de données").replace(/^(\d+) incidents?/, (x) => x).replace(/^rank (\d+)/, "rang $1").replace("not in the top 100", "hors du top 100").replace("of mitigated web attacks", "des attaques web bloquées")
+const radar = (s) => s.replace("no data", "pas de données").replace(/^rank (\d+)/, "rang $1").replace("not in the top 100", "hors du top 100").replace("of mitigated web attacks", "des attaques web bloquées")
   .replace(/unusual \(over twice the typical ([\d.]+) %\)/, "inhabituel (plus du double des $1 % habituels)").replace("· unusual", "· inhabituel").replace("click to see the news around this day", "cliquez pour voir les articles autour de ce jour");
 
 const known = new Map();
 function say(text) {
   const t = text.trim();
-  if (!t || !/[A-Za-z]/.test(t)) return text;
+  if (!t || !/[A-Za-z%]/.test(t)) return text;
   if (!known.has(t)) known.set(t, find(t));
   const to = known.get(t);
   if (to === null) return text;
@@ -161,11 +163,17 @@ function find(t) {
   }
   return null;
 }
-// French puts a space before these marks; it must not break the line.
-const typo = (s) => s.replace(/ ([:;?!»%])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
+// French puts a space before these marks, which must not break the line, and a comma in the decimals of a share.
+const typo = (s) => s.replace(/(\d)\.(\d+ %)/g, "$1,$2").replace(/ ([:;?!»%])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
 
 // Never touched: what the press wrote, and names.
 const KEEP = "[translate=no]:not(#cmdline), .t a, .title a, .inc-group li > a, .mc-title, .mc-orgs, .org, #p-new-text, #p-alert-text, .reg-month tbody a, .reg-line a, .reg-org, #sources a, option:not([value=\"\"]), .src, .toast .p";
+// The pages that exist in French too.
+const LINKS = {
+  "about.html": "/a-propos", "/about": "/a-propos", "about.html#corrections": "/a-propos#corrections", "/about#corrections": "/a-propos#corrections",
+  "https://www.bacs.admin.ch/en/statistics-reporting-obligation": "https://www.bacs.admin.ch/fr/statistiques-obligation-de-signaler",
+  "https://www.bacs.admin.ch/en/reporting-obligation": "https://www.bacs.admin.ch/fr/obligation-de-signaler",
+};
 const ATTRS = ["title", "aria-label", "placeholder"];
 const kept = (node) => node.closest && node.closest(KEEP);
 function text(node) {
@@ -183,6 +191,7 @@ function attrs(node) {
     const v = node.getAttribute(a), to = v && say(v);
     if (v && to !== v) node.setAttribute(a, to);
   }
+  if (node.tagName === "A" && Object.hasOwn(LINKS, node.getAttribute("href"))) node.href = LINKS[node.getAttribute("href")];
   if (node.id === "lang") { node.href = "?lang=en"; node.lang = "en"; node.hreflang = "en"; }
 }
 function all(node) {

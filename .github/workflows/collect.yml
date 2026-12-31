@@ -190,22 +190,32 @@ jobs:
           ab=$(sha256sum site/about.js | cut -c1-12)
           # Every page of the site, so a new page cannot be forgotten.
           sed -i "s#href=\"style.css\"#href=\"style.css?v=${css}\"#; s#href=\"/style.css\"#href=\"/style.css?v=${css}\"#" /tmp/out/*.html
-          sed -i "s#src=\"about.js\"#src=\"about.js?v=${ab}\"#" /tmp/out/about.html
+          sed -i "s#src=\"about.js\"#src=\"about.js?v=${ab}\"#" /tmp/out/about.html /tmp/out/a-propos.html
           fi=$(sha256sum site/find.css | cut -c1-12)
           sed -i "s#href=\"find.css\"#href=\"find.css?v=${fi}\"#" /tmp/out/index.html
           grep -q "find.css?v=${fi}" /tmp/out/index.html || { echo "::error::index.html links find.css without its hash"; exit 1; }
+          # The French texts, named by js/lang.js: their hash goes in it first, as it changes its own.
+          fr=$(sha256sum site/lang/fr.js | cut -c1-12)
+          sed -i "s#\"/lang/fr.js\"#\"/lang/fr.js?v=${fr}\"#" /tmp/out/js/lang.js
+          grep -q "/lang/fr.js?v=${fr}" /tmp/out/js/lang.js || { echo "::error::lang.js loads fr.js without its hash"; exit 1; }
           # The page's scripts (site/js/), each with its own hash; each must be linked from index.html.
-          for f in site/js/*.js; do
+          for f in /tmp/out/js/*.js; do
             name=$(basename "$f"); h=$(sha256sum "$f" | cut -c1-12)
             sed -i "s#src=\"js/${name}\"#src=\"js/${name}?v=${h}\"#" /tmp/out/index.html
             grep -q "js/${name}?v=${h}" /tmp/out/index.html || { echo "::error::index.html links js/${name} without its hash"; exit 1; }
+          done
+          # The language comes first on the other pages too.
+          la=$(sha256sum /tmp/out/js/lang.js | cut -c1-12)
+          sed -i "s#src=\"/\?js/lang.js\"#src=\"/js/lang.js?v=${la}\"#" /tmp/out/about.html /tmp/out/a-propos.html /tmp/out/404.html functions/_lib/register.mjs
+          for page in /tmp/out/about.html /tmp/out/a-propos.html /tmp/out/404.html functions/_lib/register.mjs; do
+            grep -q "js/lang.js?v=${la}" "$page" || { echo "::error::$page links lang.js without its hash"; exit 1; }
           done
           # Every page must link them with the hash.
           for page in /tmp/out/*.html; do
             grep -q "style.css?v=${css}" "$page" || { echo "::error::$page links style.css without its hash"; exit 1; }
           done
           grep -q 'src="js/[^"?]*"' /tmp/out/index.html && { echo "::error::index.html links a script without its hash"; exit 1; }
-          grep -q "about.js?v=${ab}" /tmp/out/about.html || { echo "::error::about.html links about.js without its hash"; exit 1; }
+          [ "$(grep -l "about.js?v=${ab}" /tmp/out/about.html /tmp/out/a-propos.html | wc -l)" = 2 ] || { echo "::error::about.html or a-propos.html links about.js without its hash"; exit 1; }
           # The register's pages are written by a function, not in site/: same hashes, in the runner's copy only.
           for f in style.css register.css register.js; do
             h=$(sha256sum "site/$f" | cut -c1-12)

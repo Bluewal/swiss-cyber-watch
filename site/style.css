@@ -886,6 +886,7 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
    so the brand keeps its dot and its text is kept for screen readers only. */
 @media (max-width: 460px) {
   .topnav, .periods { gap: 11px; }
+  html[lang="fr"] .inc-day { gap: 7px; }
   html[lang="fr"] .kpi .k-lbl { letter-spacing: -.02em; white-space: nowrap; }  /* longer words */
 }
 @media (max-width: 385px) {
@@ -1014,6 +1015,7 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 .inc-day > span:first-child { font: 700 18px/1.4 var(--display); letter-spacing: -.01em; white-space: nowrap; }
 .inc-day .d-date { color: var(--fg-dim); font: 400 13px/1.4 var(--mono); letter-spacing: 0; margin-left: 4px; }
 .inc-day > span + span { white-space: nowrap; }
+html[lang="fr"] .inc-day > span:first-child::first-letter { text-transform: uppercase; }
 @media (max-width: 385px) { .inc-day > span:first-child { font-size: 16px; } .inc-day { gap: 8px; } }
 /* The smallest phones: "Today" alone when something is said at the end of its line. */
 @container (max-width: 285px) { .inc-day:has(> span + span) .d-date { display: none; } }
