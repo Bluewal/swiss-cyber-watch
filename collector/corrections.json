@@ -64,7 +64,8 @@
     "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-mieterinnen-und-mieterverband-meldet-cyberangriff": {"organisation": "Mieterverband Deutschschweiz", "note": "Wrong organisation (#457)"},
     "https://www.blick.ch/schweiz/cyberangriff-auf-mieterverband-hacker-klauen-daten/s30v09j": {"organisation": "Mieterverband Deutschschweiz", "note": "Wrong organisation (#457)"},
     "https://www.watson.ch/schweiz/digital/800949058-cyber-alarm-bei-kreditkarten-anbieter-viseca-stellt-online-service-ein": {"category": "other", "note": "Not an incident (#458)"},
-    "https://www.blick.ch/fr/suisse/romande/assura-en-panne-cyberattaque-ou-simple-maintenance/elxwtzx": {"category": "other", "note": "Not an incident: the article reports a preventive maintenance and confirms no attack"}
+    "https://www.blick.ch/fr/suisse/romande/assura-en-panne-cyberattaque-ou-simple-maintenance/elxwtzx": {"category": "other", "note": "Not an incident: the article reports a preventive maintenance and confirms no attack"},
+    "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-stadt-lausanne-betroffen": {"hide": true, "note": "A live ticker: its headline at this address went from the city of Lausanne to Datasport, two incidents told by other articles"}
   },
   "added": {
     "https://www.inside-it.ch/sicherheitsvorfall-bei-kirchgemeinde-bremgarten-20261215": {"title": "Sicherheitsvorfall bei Kirchgemeinde Bremgarten", "source": "inside-it", "published": "2026-12-15T10:00:00Z"},
