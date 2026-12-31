@@ -77,8 +77,10 @@ def main():
                 swiss_map[p] += 1
         diff = sum(1 for p in set(page_map) | set(swiss_map) if page_map[p] != swiss_map[p])
         check(diff == 0, f"map: {sum(page_map.values())} incident marks; places that a non-Swiss article adds: {diff}")
+        # The incidents that began in the period only: those back in the news are listed, never counted.
+        begun = Counter(p for cid in new for p in {p for i in swiss.get(cid, []) for p in i.get("places") or []})
         coll = {r["name"]: r["incidents"] for r in F["places"] if r["incidents"]}
-        diff = sum(1 for p in set(coll) | set(swiss_map) if coll.get(p, 0) != swiss_map[p])
+        diff = sum(1 for p in set(coll) | set(begun) if coll.get(p, 0) != begun[p])
         check(diff == 0, f"map: places where the collector's count differs from the map's: {diff}")
         # Day of a story: the page counts by the reader's calendar day (localDay in js/core.js, since 19.12.2026),
         # like the log's day headings; before, the charts counted by UTC day and moved these to the day before.
