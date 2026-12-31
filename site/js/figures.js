@@ -88,7 +88,10 @@ function renderBrief() {
       t.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); goTo(go, source); });
     }
     // Each tile has its own period, always the same: the summary does not move with the period of the log.
-    t.querySelector(".k-win").textContent = full || win;
+    // full: a period of its own, or [number, its unit, the unit on narrow screens].
+    const kwin = t.querySelector(".k-win");
+    if (Array.isArray(full)) kwin.replaceChildren(full[0], el("span", { class: "k-wide", text: full[1] }), el("span", { class: "k-narrow", text: full[2] }));
+    else kwin.textContent = full || win;
     // The figure in its own span: counting up rewrites its text, and took with it the "+N new" beside it
     // (21.12.2026: never seen on the ransomware tile, except with reduced motion, where nothing counts).
     countUp(t.querySelector(".num .v"), value);
@@ -126,7 +129,8 @@ function renderBrief() {
     const months = reportMonths();
     tiles.push(tile("k-ofcs", "dim", ["", "critical infra", "structure"], reports.n,
       dayBars(months.map((m) => m.n), C.dim, months.map((m) => (m.key === reports.key ? "var(--fg-strong)" : C.dim))),
-      ["attacks · ", `usually ${usualMonth(months)} a month`], "h-reports", null, reportMonth(reports.key, "short")));
+      ["attacks ", `in ${reportMonth(reports.key, "short")} · usually ${usualMonth(months)}`], "h-reports", null,
+      [`${months.length}`, " months", "m"]));
     tiles[tiles.length - 1].classList.toggle("lit", reports.n > 2 * usualMonth(months));
   }
   if (claims != null) {

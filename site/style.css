@@ -357,7 +357,9 @@ main { padding-bottom: 40px; }
 /* The end of a long label ("critical infra-structure") only where it fits on one line. */
 @media (min-width: 1001px) and (max-width: 1240px) { .kpi .k-end { display: none; } }
 @media (max-width: 380px) { .kpi .k-lbl { font-size: 11px; letter-spacing: 0; } }
-@media (max-width: 600px) { .kpi .k-wide { display: none; } }
+.kpi .k-narrow { display: none; }
+html[lang="fr"] .kpi .k-narrow::before { content: "\00a0"; }  /* "13 m", as "7 j" */
+@media (max-width: 600px) { .kpi .k-wide { display: none; } .kpi .k-narrow { display: inline; } }
 /* A panel reached from a key figure or a place stops below the sticky top bar, not under it. */
 .panel, .panel h2[id], #rw-right-head { scroll-margin-top: 72px; }
 

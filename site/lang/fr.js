@@ -22,7 +22,7 @@ const WORDS = {
   "new ·": "nouveaux ·", "none in 90 days": "aucun en 90 jours", "most targeted country": "pays le plus visé", "not in the top 100 targets": "hors des 100 pays les plus visés",
   "leak-site claims, not confirmed": "revendications, non confirmées",
   // the log
-  "Reported incidents": "Incidents signalés", "Period of the incidents and the map": "Période des incidents et de la carte", "days": "jours", "d": "j",
+  "Reported incidents": "Incidents signalés", "Period of the incidents and the map": "Période des incidents et de la carte", "days": "jours", "d": "j", "months": "mois", "attacks": "attaques",
   "Loading the incidents.": "Chargement des incidents.", "show more": "voir plus", "show less": "réduire", "open the register": "ouvrir le registre",
   "Press reports only, not verified by this site.": "D'après la presse uniquement, sans vérification par ce site.",
   "today": "auj.", "Today": "Aujourd'hui", "yesterday": "hier", "Yesterday": "Hier", "now": "auj.", "no new incident": "aucun", "Earlier": "Plus tôt", "just now": "à l'instant",
@@ -106,7 +106,7 @@ const dates = (s) => s.replace(new RegExp(`\\b${M}\\b`, "g"), (x) => MONTHS[x]).
 const FORMS = [
   [`(\\d+) min ago`, "il y a $1 min"], [`(\\d+) h ago`, "il y a $1 h"], [`(\\d+) h (\\d+) min ago`, "il y a $1 h $2"], [`(\\d+) days ago`, "il y a $1 jours"],
   [`(\\d+)d(\\*?)`, "$1 j$2"], [`(\\d+) weeks`, "$1 semaines"], [`(1|21|31|41|51)st`, (m) => (m[1] === "1" ? "1er" : `${m[1]}e`)], [`(\\d+)(?:nd|rd|th)`, "$1e"],
-  [`latest (${AGE})`, "dernier [1]"], [`claims · latest (${AGE})`, "dernière [1]"], [`attacks ·`, "attaques ·"], [`usually (\\d+) a month`, "d'habitude $1 par mois"],
+  [`latest (${AGE})`, "dernier [1]"], [`claims · latest (${AGE})`, "dernière [1]"], [`in (${M}) · usually (\\d+)`, "en [1] · d'habitude $2"],
   [`most targeted · 1 unusual day`, "pays le plus visé · 1 jour inhabituel"], [`most targeted · (\\d+) unusual days`, "pays le plus visé · $1 jours inhabituels"], [`1 unusual day`, "1 jour inhabituel"], [`(\\d+) unusual days`, "$1 jours inhabituels"],
   [`1 new`, "1 nouveau"], [`(\\d+) new`, "$1 nouveaux"], [`\\+1 new`, "+1 nouveau"], [`\\+(\\d+) new`, "+$1 nouveaux"],
   [`1 new article since you last saw it`, "1 nouvel article depuis votre dernière visite"], [`(\\d+) new articles since you last saw it`, "$1 nouveaux articles depuis votre dernière visite"],
