@@ -106,7 +106,7 @@ const dates = (s) => s.replace(new RegExp(`\\b${M}\\b`, "g"), (x) => MONTHS[x]).
 const FORMS = [
   [`(\\d+) min ago`, "il y a $1 min"], [`(\\d+) h ago`, "il y a $1 h"], [`(\\d+) h (\\d+) min ago`, "il y a $1 h $2"], [`(\\d+) days ago`, "il y a $1 jours"],
   [`(\\d+)d(\\*?)`, "$1 j$2"], [`(\\d+) weeks`, "$1 semaines"], [`(1|21|31|41|51)st`, (m) => (m[1] === "1" ? "1er" : `${m[1]}e`)], [`(\\d+)(?:nd|rd|th)`, "$1e"],
-  [`latest (${AGE})`, "dernier [1]"], [`claims · latest (${AGE})`, "dernière [1]"], [`attacks · usually (\\d+)`, "attaques · d'habitude $1"],
+  [`latest (${AGE})`, "dernier [1]"], [`claims · latest (${AGE})`, "dernière [1]"], [`attacks ·`, "attaques ·"], [`usually (\\d+) a month`, "d'habitude $1 par mois"],
   [`most targeted · 1 unusual day`, "pays le plus visé · 1 jour inhabituel"], [`most targeted · (\\d+) unusual days`, "pays le plus visé · $1 jours inhabituels"], [`1 unusual day`, "1 jour inhabituel"], [`(\\d+) unusual days`, "$1 jours inhabituels"],
   [`1 new`, "1 nouveau"], [`(\\d+) new`, "$1 nouveaux"], [`\\+1 new`, "+1 nouveau"], [`\\+(\\d+) new`, "+$1 nouveaux"],
   [`1 new article since you last saw it`, "1 nouvel article depuis votre dernière visite"], [`(\\d+) new articles since you last saw it`, "$1 nouveaux articles depuis votre dernière visite"],

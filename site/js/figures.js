@@ -126,7 +126,7 @@ function renderBrief() {
     const months = reportMonths();
     tiles.push(tile("k-ofcs", "dim", ["", "critical infra", "structure"], reports.n,
       dayBars(months.map((m) => m.n), C.dim, months.map((m) => (m.key === reports.key ? "var(--fg-strong)" : C.dim))),
-      `attacks · usually ${usualMonth(months)}`, "h-reports", null, reportMonth(reports.key, "short")));
+      ["attacks · ", `usually ${usualMonth(months)} a month`], "h-reports", null, reportMonth(reports.key, "short")));
     tiles[tiles.length - 1].classList.toggle("lit", reports.n > 2 * usualMonth(months));
   }
   if (claims != null) {
