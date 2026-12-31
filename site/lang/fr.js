@@ -1,4 +1,4 @@
-/* The interface in French (js/lang.js loads it, for those who asked for it only). English is the site's language and its
+/* The interface in French (js/lang.js loads it, for those who read the site in French only). English is the site's language and its
    text stays in the pages and the scripts; this file alone knows French. A text missing here is shown in English.
    Never translated: the headlines, the names of organisations and outlets (KEEP below). */
 const WORDS = {
