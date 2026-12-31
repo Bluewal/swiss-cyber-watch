@@ -1,9 +1,5 @@
 {
  "daily": {
-  "2026-10-01": {
-   "share": 0.2545,
-   "rank": 36
-  },
   "2026-10-02": {
    "share": 0.3974,
    "rank": 28
@@ -359,6 +355,10 @@
   "2026-12-29": {
    "share": 0.5509,
    "rank": 21
+  },
+  "2026-12-30": {
+   "share": 0.5441,
+   "rank": 22
   }
  },
  "attribution": "https://radar.cloudflare.com/security/ch"
