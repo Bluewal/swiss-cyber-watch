@@ -114,6 +114,7 @@ button, select, input { font: inherit; color: inherit; }
 .periods { display: flex; gap: 18px; }
 
 .topnav { display: flex; align-items: center; gap: 22px; }
+.lang-wait body { visibility: hidden; }  /* js/lang.js: the French, before the page shows */
 .navlink { color: var(--fg-dim); font-size: 13.5px; }
 .navlink::before { content: "/"; color: var(--fg-faint); margin-right: 2px; }
 .navlink:hover, .navlink.active { color: var(--fg-strong); }
@@ -884,7 +885,8 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 /* Small phones: the periods need the room in the top bar. The title right below already names the site,
    so the brand keeps its dot and its text is kept for screen readers only. */
 @media (max-width: 460px) {
-  .topnav, .periods { gap: 14px; }
+  .topnav, .periods { gap: 11px; }
+  html[lang="fr"] .kpi .k-lbl { letter-spacing: -.02em; white-space: nowrap; }  /* longer words */
 }
 @media (max-width: 385px) {
   .brand-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
