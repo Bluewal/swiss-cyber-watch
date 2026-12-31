@@ -613,5 +613,7 @@
     "\\brapporto\\b",
     "\\bsegnalazioni\\b",
     "\\baument"
-  ]
+  ],
+  "_comment_attack": "Words of a headline that say something happened, besides those of the incident category. Only for an article the AI model cannot settle (ai.confirm): its incident stays when the headline has one.",
+  "attack": ["hacker", "hacking", "cybercrim", "cyberangreif", "vorfall", "datenklau", "datenraub", "klau(?:en|t)\\b", "stehlen", "stiehlt", "erbeuten", "entwendet", "unbefugte", "vol de donnees", "\\bvolee?s?\\b", "derobee?s?\\b", "faille informatique", "incident de (?:cyber)?securite", "acces non autorise", "chantage", "\\brancon", "rubat[ei]", "stolen", "unauthori[sz]ed access", "security incident"]
 }

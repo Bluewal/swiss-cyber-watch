@@ -78,6 +78,7 @@ class Rules:
         self.swiss = compile_all(raw["swiss"])
         self.foreign = compile_all(raw.get("foreign", []))
         self.not_incident = compile_all(raw.get("not_incident", []))
+        self.attack = compile_all(raw.get("attack", []))
         # Order matters: the first category that matches wins.
         self.categories = [(name, compile_all(raw["categories"][name]))
                            for name in ("law", "incident", "advisory", "policy")]
@@ -92,6 +93,10 @@ class Rules:
             # 'Tesla Cybercab' is not cyber; 'Cyberangriff auf Tesla, Cybercab-Daten gestohlen' still is.
             folded = self.cyber_exclude.sub(" ", folded)
         return self._any(self.cyber, folded)
+
+    def names_attack(self, headline: str) -> bool:
+        """The headline itself says that something happened, whatever the category given to it."""
+        return self._any([*dict(self.categories)["incident"], *self.attack], fold(headline))
 
     def is_swiss(self, text: str) -> bool:
         return self._any(self.swiss, fold(text))
@@ -611,10 +616,11 @@ def ask_model(new_items: list[dict], fresh: list[dict], existing: list[dict], re
 def ask_again(items: list[dict], teasers: dict, known: dict, rules: Rules, now: dt.datetime, fetcher,
               ai_status: dict, last_gateway: dict | None) -> None:
     """Step 5. First the start of the articles that announce a new Swiss incident, where the outlet allows it: one that says
-    that no attack happened is not an incident (ai.confirm). Then the second question, for the Swiss incidents left with
-    no organisation or no place: more context (the start of the article too), once each."""
+    that no attack happened, or names none, is not an incident (ai.confirm). Then the second question,
+    for the Swiss incidents left with no organisation or no place: more context (the start of the article too), once each."""
     read = functools.lru_cache(maxsize=None)(lambda link: pages.lead(link, fetcher))  # an article asked twice is read once
-    confirm = ai.confirm(items, known, iso(now - dt.timedelta(hours=ai.CONFIRM_HOURS)), read)
+    confirm = ai.confirm(items, known, iso(now - dt.timedelta(hours=ai.CONFIRM_HOURS)), read,
+                         rules.names_attack)
     log_status(not confirm["error"] or confirm["error"] == "not configured",
                f"ai new incidents: {confirm['asked']} articles read, {confirm['refused']} with no attack", confirm["error"])
     second = ai.second(items, teasers, known, known_incidents(items, now), in_title, lead=read,
