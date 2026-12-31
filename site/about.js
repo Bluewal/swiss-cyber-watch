@@ -4,11 +4,18 @@
   const btn = document.getElementById("visit-toggle"), state = document.getElementById("visit-state");
   if (!btn) return;
   const KEY = "scw-seen", OFF = "scw-new-off";
+  const T = document.documentElement.lang === "fr" ? {
+    blocked: "Votre navigateur bloque le stockage : rien n'est gardé.", on: "Activé.", off: "Désactivé : rien n'est gardé de ce que vous avez vu.",
+    turnOn: "Activer « nouveau pour vous »", turnOff: "Désactiver « nouveau pour vous »",
+  } : {
+    blocked: "Your browser blocks storage: nothing is kept.", on: "On.", off: "Off: nothing is kept about what you have seen.",
+    turnOn: "Turn on \u201cnew to you\u201d", turnOff: "Turn off \u201cnew to you\u201d",
+  };
   const show = () => {
     let off;
-    try { off = localStorage.getItem(OFF) === "1"; } catch (e) { btn.hidden = true; state.textContent = "Your browser blocks storage: nothing is kept."; return; }
-    btn.textContent = off ? "Turn on \u201cnew to you\u201d" : "Turn off \u201cnew to you\u201d";
-    state.textContent = off ? "Off: nothing is kept about what you have seen." : "On.";
+    try { off = localStorage.getItem(OFF) === "1"; } catch (e) { btn.hidden = true; state.textContent = T.blocked; return; }
+    btn.textContent = off ? T.turnOn : T.turnOff;
+    state.textContent = off ? T.off : T.on;
     btn.hidden = false;
   };
   btn.addEventListener("click", () => {

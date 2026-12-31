@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="js/lang.js"></script>
+<title>À propos · Swiss Cyber Watch</title>
+<link rel="canonical" href="https://swisscyberwat.ch/a-propos">
+<link rel="alternate" hreflang="en" href="https://swisscyberwat.ch/about">
+<meta name="description" content="Comment Swiss Cyber Watch collecte, regroupe et classe l'actualité cyber suisse, ce qu'il ne fait pas, et comment signaler une erreur.">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="À propos · Swiss Cyber Watch">
+<meta property="og:description" content="La méthode, les limites et les corrections de Swiss Cyber Watch.">
+<meta property="og:image" content="https://swisscyberwat.ch/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0A0E17">
+<meta name="apple-mobile-web-app-title" content="Cyber Watch CH">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap topbar">
+    <a class="brand" href="./"><span class="dot" aria-hidden="true"></span><span class="brand-text" translate="no">swiss-cyber-watch</span></a>
+    <div class="topnav"><nav class="periods" aria-label="Pages"><a class="navlink" href="./">tableau</a><a class="navlink" href="/register">registre</a><a class="navlink active" href="/a-propos" aria-current="page">infos</a></nav><a class="navlink" id="lang" href="/about?lang=en" lang="en" hreflang="en" title="Read the site in English">en</a></div>
+  </div>
+</header>
+
+<main class="wrap prose-page">
+  <div class="about-top"><img src="mark.svg" width="76" height="76" alt=""><h1 class="name">À propos de <span translate="no">Swiss Cyber Watch</span></h1></div>
+  <section class="panel">
+    <h2>En bref</h2>
+    <ul class="steps">
+      <li>Swiss Cyber Watch montre les cyberattaques en Suisse dont parle la presse : qui a été touché, où et quand.</li>
+      <li>Il lit l'actualité suisse en quatre langues, toutes les 30 minutes. Chaque titre est celui d'origine et mène à son article.</li>
+      <li>Un modèle d'IA trie les articles : est-ce un incident, qui est touché, où. Il n'écrit rien sur ce site. Il peut se tromper, et les erreurs sont corrigées à la main.</li>
+      <li>Les faits rapportés ne sont pas vérifiés par ce site. Une victime de ransomware n'est jamais nommée sur la seule parole de criminels.</li>
+      <li>C'est un projet personnel et non commercial de <a target="_blank" href="https://lucienpannatier.ch" rel="noopener">Lucien Pannatier</a>, pas une source officielle. Pour les alertes officielles, voyez l'<a href="https://www.bacs.admin.ch/fr" target="_blank" rel="noopener noreferrer">OFCS</a>.</li>
+    </ul>
+    <p>Le <a href="https://github.com/Bluewal/swiss-cyber-watch" target="_blank" rel="noopener noreferrer">code</a> et les <a href="changelog.html" hreflang="en">changements</a> (en anglais) sont publics. Sur X, <a href="https://x.com/SwissCyberWatch" target="_blank" rel="noopener noreferrer">@SwissCyberWatch</a> publie chaque matin les incidents de la veille, en anglais.</p>
+  </section>
+
+  <section class="panel" id="corrections">
+    <h2>Signaler une erreur</h2>
+    <p>Un mauvais classement, un nom ou un lieu faux, un incident suisse qui manque (avec le lien vers l'article) : écrivez à <!--email_off--><a href="mailto:contact@lucienpannatier.ch">contact@lucienpannatier.ch</a><!--/email_off--> ou ouvrez un <a href="https://github.com/Bluewal/swiss-cyber-watch/issues" target="_blank" rel="noopener noreferrer">ticket sur GitHub</a>.</p>
+    <p>Chaque correction et sa raison sont dans un <a href="https://github.com/Bluewal/swiss-cyber-watch/blob/main/collector/corrections.json" target="_blank" rel="noopener noreferrer">fichier public</a>. Une demande sur le contenu d'un article s'adresse à son éditeur.</p>
+  </section>
+
+  <section class="panel" id="privacy">
+    <h2>Vie privée</h2>
+    <p>Pas de cookies, pas de statistiques, pas de traçage, aucun script, police ou image venant d'ailleurs. Votre navigateur garde trois petites choses, qui n'en sortent jamais : la langue choisie, le fait que l'animation d'ouverture a déjà été jouée, et ce qui était affiché lors de votre dernière visite (les incidents, l'heure du dernier article et de la dernière revendication, et le moment où un avis vous a été montré), pour marquer ce qui est nouveau. Le site est hébergé par Cloudflare Pages, qui tient des journaux de serveur habituels. Les liens vers les articles s'ouvrent sans indiquer d'où vous venez.</p>
+    <p class="visit-pref"><button type="button" id="visit-toggle" class="more" hidden></button> <span id="visit-state" class="muted"></span></p>
+  </section>
+
+  <details class="panel day">
+    <summary><h2>Comment les articles sont triés</h2></summary>
+    <p>L'essentiel de la méthode. Tous les détails sont dans la <a href="/about?lang=en" hreflang="en">version anglaise</a>.</p>
+    <ol class="steps">
+      <li><strong>La lecture.</strong> Toutes les 30 minutes, un script lit les flux publics des sources listées sur le tableau (toutes les deux heures pour les quelques médias qui limitent les lecteurs automatiques). Les alertes de l'OFCS sont lues sur sa page, avec son accord.</li>
+      <li><strong>Le tri.</strong> Chaque article reçoit une étiquette : incident, police et justice, conseil, politique ou contexte. Un modèle d'IA (DeepSeek V4.1 Flash, un modèle ouvert exécuté par Cloudflare) la choisit d'après le titre. En cas de doute, il doit préférer une autre étiquette qu'« incident ». Une correction faite à la main l'emporte toujours.</li>
+      <li><strong>Ce qui est suisse.</strong> Un article est gardé comme suisse quand son sujet l'est : une organisation, un lieu ou des personnes en Suisse.</li>
+      <li><strong>Un incident, une organisation touchée.</strong> Tous les articles sur la même organisation vont ensemble pendant 90 jours, quelle que soit leur langue. Deux organisations touchées par la même attaque font donc deux incidents. Un article qui en cite plusieurs est marqué « récap ».</li>
+      <li><strong>Le compte.</strong> Un incident compte une fois, le jour où la presse en parle pour la première fois. Si trois médias ou plus y reviennent le même jour, au moins deux jours plus tard, il réapparaît « de retour dans l'actu », sans être recompté.</li>
+      <li><strong>Le nom et le lieu.</strong> Le nom de l'organisation est affiché tel qu'il est écrit dans l'article, jamais traduit ni inventé. La carte place l'incident au siège de l'organisation : une liste vérifiée à la main, puis le registre du commerce (<a href="https://www.zefix.admin.ch/" target="_blank" rel="noopener noreferrer">Zefix</a>), puis le modèle d'IA s'il est certain. À défaut, c'est le lieu cité par l'article.</li>
+      <li><strong>Le début d'un article</strong> est parfois lu pour répondre à une question précise (y a-t-il vraiment eu une attaque, qui est touché), seulement chez les médias dont le site ne refuse pas les robots d'IA. Ce texte n'est ni affiché ni conservé sur ce site ; la passerelle d'IA garde un journal technique de chaque question.</li>
+    </ol>
+  </details>
+
+  <details class="panel day">
+    <summary><h2>D'où viennent les chiffres</h2></summary>
+    <p><strong>« Annoncé aux autorités »</strong> montre les cyberattaques que les infrastructures critiques (énergie, eau, transports, autorités et autres) doivent annoncer à l'OFCS dans les 24 heures, selon la loi, depuis le 1er avril 2025. L'OFCS en <a href="https://www.bacs.admin.ch/fr/statistiques-obligation-de-signaler" target="_blank" rel="noopener noreferrer">publie</a> le nombre par mois, sans les noms. Ces chiffres ne se comparent pas aux incidents de la presse : c'est un autre compte, et la plupart de ces attaques ne sont jamais rendues publiques. Plus d'annonces ne veut pas forcément dire plus d'attaques : l'obligation est récente et sans doute mieux connue qu'au début.</p>
+    <p><strong>Les ransomwares</strong> viennent de <a href="https://ransomware.live/" target="_blank" rel="noopener noreferrer">Ransomware.live</a> et sont réduits à des nombres par semaine, par groupe et par secteur. Une seule intrusion, chez un prestataire informatique par exemple, peut amener beaucoup de revendications d'un coup. Les semaines à plus du double de la médiane sont en rouge.</p>
+    <p><strong>Les attaques web</strong> viennent de <a href="https://radar.cloudflare.com/security/ch" target="_blank" rel="noopener noreferrer">Cloudflare Radar</a> (CC BY-NC 4.0). C'est la part de la Suisse dans les attaques que Cloudflare bloque dans le monde. Un jour est inhabituel, en rouge, quand cette part dépasse le double de sa médiane sur 90 jours.</p>
+  </details>
+
+  <details class="panel day">
+    <summary><h2>Ce qui est conservé</h2></summary>
+    <p>Les articles restent 120 jours sur le tableau. Les incidents suisses sont gardés pour de bon dans <a href="/register">le registre</a>, avec une adresse par incident : l'organisation, le lieu, et pour chaque article le titre, le média, la date et le lien. Il se télécharge (CSV, JSON). La recherche se fait dans votre navigateur : ce que vous tapez n'est envoyé nulle part. Une erreur y est corrigée aussi ; un fait rapporté par la presse n'est pas effacé. Un média qui ne veut pas que ses titres soient conservés peut le <a href="#corrections">demander</a> : ils sont retirés, son nom, la date et le lien restent. Des totaux par mois, sans titre ni nom, sont publiés dans <a href="data/history.json">data/history.json</a>.</p>
+  </details>
+
+  <details class="panel day">
+    <summary><h2>Limites</h2></summary>
+    <ul class="steps">
+      <li><strong>Rien n'est réécrit.</strong> Les titres sont affichés comme ils ont été publiés, dans leur langue. Rien n'est résumé, traduit ou généré. Aucune donnée des lecteurs n'est envoyée au modèle d'IA.</li>
+      <li><strong>Pas de nom de victime de ransomware.</strong> Les publications des groupes criminels servent à faire pression sur les victimes, et elles sont souvent fausses. Une organisation n'apparaît par son nom que si la presse ou une source officielle rapporte l'incident.</li>
+      <li><strong>Pas de comparaison des ransomwares d'une année à l'autre</strong> : on ne peut pas vérifier que les années passées sont complètes dans la source.</li>
+      <li><strong>Les attaques web sont une part, pas un nombre</strong>, et ne concernent que les sites protégés par Cloudflare dont le compte est facturé en Suisse. Une hausse peut aussi vouloir dire moins d'attaques ailleurs.</li>
+      <li><strong>Le classement peut être faux.</strong> <a href="#corrections">Signalez une erreur</a> et elle est corrigée à la main.</li>
+      <li><strong>Tout dépend des sources.</strong> Certains sites n'ont pas de flux ou refusent l'accès automatique : ils n'y sont pas. La collecte a commencé le 14 décembre 2026 : les chiffres d'avant sont incomplets, et le tableau le signale.</li>
+      <li>Ce site n'est ni une source officielle, ni un service de renseignement sur les menaces.</li>
+    </ul>
+  </details>
+
+  <details class="panel day">
+    <summary><h2>Crédits</h2></summary>
+    <p>Les titres et les articles appartiennent à leurs éditeurs. Ransomware — Source : <a href="https://ransomware.live/" target="_blank" rel="noopener noreferrer">Ransomware.live</a>. Attaques web — Source : <a href="https://radar.cloudflare.com/" target="_blank" rel="noopener noreferrer">Cloudflare Radar</a> (CC BY-NC 4.0). Communes suisses — Source : swisstopo (swissBOUNDARIES3D). Polices : JetBrains Mono et Space Mono (SIL Open Font License 1.1). Code sous licence MIT.</p>
+  </details>
+</main>
+<script src="about.js" defer></script>
+
+<footer>
+  <div class="wrap foot">
+    <span><span class="st">●</span> créé par <a target="_blank" href="https://lucienpannatier.ch" rel="noopener">Lucien Pannatier</a></span>
+    <span><a href="./">tableau</a> · <a href="changelog.html">nouveautés</a> · <a href="feed.xml">rss</a> (<a href="feed-incidents.xml">incidents seulement</a>) · <a target="_blank" href="https://x.com/SwissCyberWatch" rel="noopener noreferrer" title="@SwissCyberWatch : le résumé du jour et les pannes">x</a> · <a target="_blank" href="https://github.com/Bluewal/swiss-cyber-watch" rel="noopener noreferrer">code source</a></span>
+  </div>
+</footer>
+</body>
+</html>

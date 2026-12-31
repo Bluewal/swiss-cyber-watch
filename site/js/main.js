@@ -151,6 +151,7 @@ function watchForUpdates() {
 }
 
 async function init() {
+  await window.LANG_READY;  // nothing to wait for in English (js/lang.js)
   bind();
   boot();
   sourcesLink();
