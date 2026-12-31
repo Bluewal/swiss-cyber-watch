@@ -690,8 +690,9 @@
  "periods": {
   "generated": "2026-12-31T16:47:53Z",
   "7": {
-   "stories": 35,
-   "incidents": 9,
+   "since": "2026-12-24T23:00:00Z",
+   "stories": 34,
+   "incidents": 8,
    "incident_started": {
     "b0bbd08633175077": "2026-12-31T12:32:18Z",
     "bc98de04da8ca9e0": "2026-12-30T15:26:27Z",
@@ -727,7 +728,7 @@
     {
      "name": "Bern",
      "stories": 5,
-     "incidents": 2,
+     "incidents": 1,
      "last": "37fdf2312734b68c",
      "newest": "2026-12-30T19:11:06Z",
      "started": "2026-12-29T10:38:04Z"
@@ -799,6 +800,7 @@
    ]
   },
   "30": {
+   "since": "2026-12-01T23:00:00Z",
    "stories": 140,
    "incidents": 52,
    "incident_started": {
@@ -1106,6 +1108,7 @@
    ]
   },
   "90": {
+   "since": "2026-10-02T22:00:00Z",
    "stories": 151,
    "incidents": 53,
    "incident_started": {
