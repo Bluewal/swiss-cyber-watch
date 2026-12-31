@@ -184,6 +184,7 @@
   "Zürcher Kantonalbank": "Zürich"
  },
  "entities": {
+    "mieterverband": {"name": "Mieterverband Deutschschweiz", "aliases": ["Mieterinnen- und Mieterverband", "Mieterinnen- und Mieterverband Deutschschweiz", "Schweizer Mieterverband", "Mieterverband", "ASLOCA", "Association suisse des locataires", "Associazione svizzera inquilini"], "note": "31.12.2026: ASLOCA is its French name; the member system hit is the one of the German-speaking section"},
     "tcs": {"name": "TCS", "aliases": ["Touring Club Schweiz", "Touring Club Suisse", "Touring Club Svizzero", "TCS Camping", "TCS Schweiz"]},
     "visilab": {"name": "Visilab", "aliases": ["VisilabGroup"]},
     "vaudoise": {"name": "Vaudoise", "aliases": ["Vaudoise Assurances", "Vaudoise Versicherungen", "Vaudoise Assicurazioni"], "note": "22.12.2026; its French and German names share one word only"},
