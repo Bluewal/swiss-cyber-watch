@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed-incidents.xml"/>
-  <updated>2026-12-31T08:27:39Z</updated>
+  <updated>2026-12-31T12:32:18Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:b0bbd08633175077</id>
+    <title>Unbefugte Zugriffe bei Immobilienportal Properstar – Namen und Passwörter betroffen</title>
+    <link rel="alternate" href="https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-immobilienportal-properstar-betroffen"/>
+    <published>2026-12-31T12:32:18Z</published>
+    <updated>2026-12-31T12:32:18Z</updated>
+    <category term="incident"/>
+    <summary>Incident · watson</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:bc98de04da8ca9e0</id>
     <title>L'ASLOCA victime d'une cyberattaque, des données de membres dérobées en Suisse alémanique et romande</title>
@@ -447,14 +456,5 @@
     <updated>2026-12-11T09:36:43Z</updated>
     <category term="incident"/>
     <summary>Incident · Swisscybersecurity.net, Netzwoche, Inside IT · 3 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:60b5bb6d5b156684</id>
-    <title>Computerschule Bern erleidet Ransomware-Angriff</title>
-    <link rel="alternate" href="https://www.inside-it.ch/computerschule-bern-erleidet-ransomware-angriff-20261209"/>
-    <published>2026-12-09T13:14:38Z</published>
-    <updated>2026-12-09T13:14:38Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Inside IT</summary>
   </entry>
 </feed>

@@ -2,6 +2,28 @@
  "year": 2026,
  "incidents": [
   {
+   "id": "b0bbd08633175077",
+   "start": "2026-12-31T12:32:18Z",
+   "org": "Properstar",
+   "place": "Lausanne",
+   "canton": "VD",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "b0bbd08633175077",
+     "published": "2026-12-31T12:32:18Z",
+     "source": "watson-de",
+     "source_name": "watson",
+     "lang": "de",
+     "category": "incident",
+     "title": "Unbefugte Zugriffe bei Immobilienportal Properstar – Namen und Passwörter betroffen",
+     "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-immobilienportal-properstar-betroffen"
+    }
+   ]
+  },
+  {
    "id": "86138042d5770612",
    "start": "2026-12-30T20:02:25Z",
    "org": "Magic Pass",

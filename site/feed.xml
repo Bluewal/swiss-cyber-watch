@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-31T08:27:39Z</updated>
+  <updated>2026-12-31T12:32:18Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:b0bbd08633175077</id>
+    <title>Unbefugte Zugriffe bei Immobilienportal Properstar – Namen und Passwörter betroffen</title>
+    <link rel="alternate" href="https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-immobilienportal-properstar-betroffen"/>
+    <published>2026-12-31T12:32:18Z</published>
+    <updated>2026-12-31T12:32:18Z</updated>
+    <category term="incident"/>
+    <summary>Incident · watson</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:bc98de04da8ca9e0</id>
     <title>L'ASLOCA victime d'une cyberattaque, des données de membres dérobées en Suisse alémanique et romande</title>
@@ -447,14 +456,5 @@
     <updated>2026-12-23T00:00:00Z</updated>
     <category term="law"/>
     <summary>Law enforcement · Swiss Federal Administration</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:e4f3cae6e599bde7</id>
-    <title>Axpo victime d'une cyberattaque, ses infrastructures énergétiques fonctionnent normalement</title>
-    <link rel="alternate" href="https://www.rts.ch/info/economie/2026/article/axpo-victime-d-une-cyberattaque-29450533.html?rts_source=rss_t"/>
-    <published>2026-12-16T15:30:03Z</published>
-    <updated>2026-12-22T20:35:50Z</updated>
-    <category term="incident"/>
-    <summary>Incident · nau.ch, Swiss IT Magazine, Swisscybersecurity.net, Netzwoche, Inside IT, RTS, SRF News, Le Nouvelliste, LFM, 20 Minuten · 10 articles</summary>
   </entry>
 </feed>

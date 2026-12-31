@@ -1,5 +1,43 @@
 [
  {
+  "id": "b0bbd08633175077",
+  "title": "Unbefugte Zugriffe bei Immobilienportal Properstar – Namen und Passwörter betroffen",
+  "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-immobilienportal-properstar-betroffen",
+  "source": "watson-de",
+  "source_name": "watson",
+  "kind": "press",
+  "lang": "de",
+  "published": "2026-12-31T12:32:18Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Lausanne",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Properstar",
+  "ai_same": "",
+  "via": "ai",
+  "first_seen": "2026-12-31T12:47:53Z",
+  "cluster": "b0bbd08633175077",
+  "places": [
+   "Lausanne"
+  ],
+  "ai_attack": "yes",
+  "ai2": "2026-12-22",
+  "zefix": [
+   "Lausanne"
+  ],
+  "read": {
+   "ai_seat": ""
+  },
+  "place_seat": true,
+  "org": "Properstar",
+  "town": "Lausanne"
+ },
+ {
   "id": "2778a4a6d2896044",
   "title": "KI-gestützte Hackerangriffe treffen mehrere europäische Banken",
   "link": "https://www.nau.ch/news/europa/ki-gestutzte-hackerangriffe-treffen-mehrere-europaische-banken-67220481",
