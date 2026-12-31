@@ -211,6 +211,14 @@ class Grouping(unittest.TestCase):
                                         "aliases": ["tl", "Les transports publics lausannois"]}})
         self.assertEqual(len(ev.build_events(items_(), answers, confirmed)), 1)
 
+    def test_a_name_in_a_headline_is_written_as_a_name(self):
+        """31.12.2026: "combien de temps" put an article on Assura under the incident of the newspaper Le Temps."""
+        reg = ev.Registry({"le-temps": {"name": "Le Temps"}, "tl": {"name": "Transports publics lausannois", "aliases": ["les tl"]}})
+        for title, named in (("Assura ne dit pas combien de temps cela va durer", set()),
+                             ("Des pirates informatiques s’en prennent au Temps", {"le-temps"}), ("LE TEMPS PIRATÉ", {"le-temps"}),
+                             ("Une cyberattaque perturbe l'informatique des tl", {"tl"})):
+            self.assertEqual(reg.named_in(title), named, title)
+
     def test_wrong_same_never_merges_organisations(self):
         """20.12.2026 test: one wrong "same" put Feldschlösschen inside the tl."""
         items = [item("a", "Cyberangriff trifft Lausanner Verkehrsbetriebe", "2026-12-16T08:00:00Z"),

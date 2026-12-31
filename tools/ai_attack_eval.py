@@ -1,8 +1,8 @@
 """Test: does the start of the article take back a false incident, and no real one (ai.confirm)?
 
-Real incidents: every stored article of a Swiss incident, at the outlets that may be read. None may be answered "no": an
-attack hidden is worse than a precaution listed. 20 Minuten and Blick are read only for the first article of an incident,
-as the collection would: not in bulk. False ones: the articles corrected by hand to another category, and the stored
+Real incidents: the first stored articles of each Swiss incident (FIRST), at the outlets that may be read: the ones the
+collection asks about. None may be answered "no": the report also lists those answered "unsure". 20 Minuten and Blick are
+read only for the very first one: not in bulk. False ones: the articles corrected by hand to another category, and the stored
 Swiss headlines about precautions (PRECAUTION), whatever the model made of them.
 
 Changes nothing. Run by ai-eval.yml with test=attack. DRY=1 counts the articles and their size, and asks nothing.
@@ -25,13 +25,14 @@ import pages  # noqa: E402
 FIRST_ONLY = ("20min-", "blick-")
 PRECAUTION = re.compile(r"pr[ée]caution|vorsorglich|pr[äa]ventiv|schränken .* ein|restreint|se barricade|schalten ihre", re.I)
 BATCH = 8
+FIRST = 2  # articles per incident
 
 
 def cases() -> list[dict]:
     load = lambda *path: json.loads(ROOT.joinpath(*path).read_text(encoding="utf-8"))
     readable = {s["id"] for s in load("collector", "sources.json")["feeds"] if s.get("pages")}
     fixes = load("collector", "corrections.json")["items"]
-    out, begun = [], set()
+    out, begun, kept = [], set(), Counter()
     for item in sorted(load("site", "data", "items.json"), key=lambda i: i["published"]):
         if not item.get("swiss"):
             continue
@@ -42,7 +43,8 @@ def cases() -> list[dict]:
         if item["source"] not in readable:
             continue
         false = not real and (fixes.get(item["link"], {}).get("category") in ("other", "policy", "advisory") or PRECAUTION.search(item["title"]))
-        if false or real and (first or not item["source"].startswith(FIRST_ONLY)):
+        if false or real and kept[item["cluster"]] < FIRST and (first or not item["source"].startswith(FIRST_ONLY)):
+            kept[item["cluster"]] += real
             out.append({"title": item["title"], "link": item["link"], "source": item["source"], "real": real, "first": first})
     return out
 
@@ -79,6 +81,8 @@ def main() -> int:
         md.append(f"| {name} | {len(group)} | {n['no']} | {n['yes']} | {n['unsure']} | {n['']} |")
     md.append("\n## Real incidents answered no at least once\n")
     md += [f"- {'FIRST ' if c['first'] else ''}{c['source']}: {c['title']} -> {c['answers']}" for c in read if c["real"] and "no" in c["answers"]] or ["none"]
+    md.append("\n## Real incidents answered unsure at least once\n")
+    md += [f"- {'FIRST ' if c['first'] else ''}{c['source']}: {c['title']} -> {c['answers']}" for c in read if c["real"] and "unsure" in c["answers"]] or ["none"]
     md.append("\n## Not incidents\n")
     md += [f"- {c['source']}: {c['title']} -> {c['answers']}" for c in read if not c["real"]]
     report = "\n".join(md) + "\n"

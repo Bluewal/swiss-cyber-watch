@@ -148,10 +148,13 @@ class Registry:
         e["aliases"] += [a for a in [g["name"], *g.get("aliases", [])] if a != e["name"] and a not in e["aliases"]]
 
     def named_in(self, title: str) -> set[str]:
-        """Entities whose whole name (or an alias) is in the title's words."""
+        """Entities whose whole name (or an alias) is in the title's words, written as a name: with a capital, unless the
+        name has none ("les tl"). "Combien de temps cela va durer" is not about "Le Temps" (31.12.2026)."""
         words = org_key(title)
-        return {key for key in self.entities
-                if any(k <= words and not k <= self.ambiguous for k in self._keys(key))}
+        capital = {w for t in re.findall(r"[^\W_]+", title) if t != t.lower() for w in org_key(t)}
+        return {key for key, e in self.entities.items()
+                if any(k and k <= words and not k <= self.ambiguous and (a == a.lower() or k & capital)
+                       for a in [e["name"], *e.get("aliases", [])] for k in [org_key(a)])}
 
 
 def known_seats(items: list[dict], seats: dict | None, entities: dict | None = None) -> set[str]:
