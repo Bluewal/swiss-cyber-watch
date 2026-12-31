@@ -40,15 +40,12 @@
   "ai_target": "Assura",
   "ai_same": "",
   "first_seen": "2026-12-31T13:17:52Z",
-  "cluster": "15256a7a1e0c969d",
   "places": [
-   "Geneva"
+   "Lausanne"
   ],
   "ai_attack": "unsure",
   "corrected": true,
-  "place_seat": true,
-  "org": "Le Temps",
-  "town": "Geneva"
+  "cluster": "d8a7dcdfd33d49c6"
  },
  {
   "id": "b0bbd08633175077",

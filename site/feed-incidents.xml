@@ -5,17 +5,8 @@
   <id>https://watch.lucienpannatier.ch/feed-incidents.xml</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed-incidents.xml"/>
-  <updated>2026-12-31T12:52:22Z</updated>
+  <updated>2026-12-31T12:32:18Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:15256a7a1e0c969d</id>
-    <title>Des pirates informatiques s’en prennent au Temps</title>
-    <link rel="alternate" href="https://www.watson.ch/fr/suisse/medias/167593864-des-pirates-informatiques-s-en-prennent-au-temps"/>
-    <published>2026-12-28T11:44:47Z</published>
-    <updated>2026-12-31T12:52:22Z</updated>
-    <category term="incident"/>
-    <summary>Incident · Blick Romandie, nau.ch, watson Romandie, Le Temps · 5 articles</summary>
-  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:b0bbd08633175077</id>
     <title>Unbefugte Zugriffe bei Immobilienportal Properstar – Namen und Passwörter betroffen</title>
@@ -105,6 +96,15 @@
     <updated>2026-12-29T08:40:00Z</updated>
     <category term="incident"/>
     <summary>Incident · Swissinfo, 20 minutes, tio.ch, Blick Romandie, Le Nouvelliste, nau.ch, watson Romandie, SRF News, LFM · 9 articles</summary>
+  </entry>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:15256a7a1e0c969d</id>
+    <title>Des pirates informatiques s’en prennent au Temps</title>
+    <link rel="alternate" href="https://www.watson.ch/fr/suisse/medias/167593864-des-pirates-informatiques-s-en-prennent-au-temps"/>
+    <published>2026-12-28T11:44:47Z</published>
+    <updated>2026-12-28T16:17:08Z</updated>
+    <category term="incident"/>
+    <summary>Incident · nau.ch, watson Romandie, Blick Romandie, Le Temps · 4 articles</summary>
   </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:218b35aaa589f229</id>
