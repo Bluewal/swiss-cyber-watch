@@ -452,7 +452,7 @@
   }
  ],
  "ransomware": {
-  "last30": 49,
+  "last30": 48,
   "ytd": 148,
   "year": 2026,
   "top_group_30d": {
@@ -500,8 +500,7 @@
      "m3rx": 2,
      "emperador": 1,
      "bravox": 1,
-     "Inception": 1,
-     "Booba Project": 1
+     "Inception": 1
     }
    },
    {
@@ -689,7 +688,7 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-31T15:47:53Z",
+  "generated": "2026-12-31T16:17:56Z",
   "7": {
    "stories": 35,
    "incidents": 9,
