@@ -2857,35 +2857,6 @@
   "town": "Lausanne"
  },
  {
-  "id": "8e55dedf5b5a336e",
-  "title": "Hacker stehlen über eine Million Daten bei Datasport",
-  "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-stadt-lausanne-betroffen",
-  "source": "watson-de",
-  "source_name": "watson",
-  "kind": "press",
-  "lang": "de",
-  "published": "2026-12-28T14:37:31Z",
-  "category": "incident",
-  "swiss": true,
-  "ai_seat": "Lausanne",
-  "ai_seat_q": 1,
-  "ai_category": "incident",
-  "ai_model": "deepseek-v4.1-flash-1214",
-  "ai_rev": "2026-12-28",
-  "ai_swiss": "yes",
-  "ai_place": "Lausanne",
-  "ai_target": "Stadt Lausanne",
-  "ai_same": "c51d4273197eaeba",
-  "first_seen": "2026-12-28T15:17:51Z",
-  "cluster": "c51d4273197eaeba",
-  "places": [
-   "Lausanne"
-  ],
-  "zefix": [],
-  "org": "Ville de Lausanne",
-  "town": "Lausanne"
- },
- {
   "id": "766d534b5d718c9b",
   "title": "«Le Temps» victime d'une cyberattaque",
   "link": "https://www.blick.ch/fr/suisse/le-temps-noms-prenoms-et-adresses-e-mail-derobes-apres-une-cyberattaque/whepzh2",
