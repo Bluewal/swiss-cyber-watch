@@ -173,6 +173,8 @@ First check the feed with the manual workflow *Check a feed* ([`tools/check_feed
 
 Code under the [MIT licence](LICENSE). Titles and linked articles belong to their publishers.
 
+Reusing the code is welcome: keep the copyright notice. The name "Swiss Cyber Watch", its logo and its accounts are not part of the licence: please give your version its own name and look, and do not present it as this site. A visible link back is appreciated. The register can be reused, naming the source.
+
 Municipalities in `collector/communes.json`: swissBOUNDARIES3D, © swisstopo (free geodata), via [cividi/ch-municipalities](https://github.com/cividi/ch-municipalities).
 
 Fonts in `site/fonts/` (same files as lucienpannatier.ch): [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) and [Space Mono](https://github.com/googlefonts/spacemono), both under the SIL Open Font License 1.1.
