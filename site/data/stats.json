@@ -689,10 +689,10 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-31T08:47:58Z",
+  "generated": "2026-12-31T09:17:55Z",
   "7": {
    "stories": 33,
-   "incidents": 9,
+   "incidents": 8,
    "incident_started": {
     "bc98de04da8ca9e0": "2026-12-30T15:26:27Z",
     "86138042d5770612": "2026-12-30T20:02:25Z",
@@ -792,10 +792,10 @@
     {
      "name": "Lucerne",
      "stories": 1,
-     "incidents": 1,
+     "incidents": 0,
      "last": "3590d81e57d26a74",
      "newest": "2026-12-25T10:25:18Z",
-     "started": "2026-12-24T09:03:46Z"
+     "started": ""
     },
     {
      "name": "Solothurn",
