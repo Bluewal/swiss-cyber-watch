@@ -5,8 +5,17 @@
   <id>https://watch.lucienpannatier.ch/</id>
   <link rel="alternate" href="https://swisscyberwat.ch/"/>
   <link rel="self" href="https://swisscyberwat.ch/feed.xml"/>
-  <updated>2026-12-31T06:42:50Z</updated>
+  <updated>2026-12-31T07:01:35Z</updated>
   <author><name>Lucien Pannatier</name><uri>https://lucienpannatier.ch</uri></author>
+  <entry>
+    <id>tag:watch.lucienpannatier.ch,2026:f20a65c99dc43c6f</id>
+    <title>Cette jeune hackeuse russe est activement recherchée</title>
+    <link rel="alternate" href="https://www.20min.ch/fr/story/cyberattaques-en-suisse-cette-jeune-hackeuse-russe-est-activement-recherchee-103694630"/>
+    <published>2026-12-31T07:01:35Z</published>
+    <updated>2026-12-31T07:01:35Z</updated>
+    <category term="law"/>
+    <summary>Law enforcement · 20 minutes</summary>
+  </entry>
   <entry>
     <id>tag:watch.lucienpannatier.ch,2026:86138042d5770612</id>
     <title>Cyberattaque contre Magic Pass: des données de clients volées</title>
@@ -447,14 +456,5 @@
     <updated>2026-12-22T20:35:50Z</updated>
     <category term="incident"/>
     <summary>Incident · nau.ch, Swiss IT Magazine, Swisscybersecurity.net, Netzwoche, Inside IT, RTS, SRF News, Le Nouvelliste, LFM, 20 Minuten · 10 articles</summary>
-  </entry>
-  <entry>
-    <id>tag:watch.lucienpannatier.ch,2026:4d2493aa27829f71</id>
-    <title>La Vaudoise à son tour affectée par un vol de données</title>
-    <link rel="alternate" href="https://www.20min.ch/fr/story/assurances-la-vaudoise-a-son-tour-affectee-par-un-vol-de-donnees-103690225"/>
-    <published>2026-12-22T14:22:48Z</published>
-    <updated>2026-12-22T17:21:49Z</updated>
-    <category term="incident"/>
-    <summary>Incident · 20 minutes, Blick Romandie, watson, watson Romandie, nau.ch · 6 articles</summary>
   </entry>
 </feed>
