@@ -248,7 +248,7 @@ function setLight(box, hits) {
     p.dist = Float32Array.from(LIGHT.dots.list, (d) => Math.hypot(d.x - p.x, d.y - p.y));
     p.near = LIGHT.dots.list.map((_, n) => ({ n, dist: p.dist[n] })).filter((n) => n.dist < p.reach * 1.35);
   }
-  const end = Date.now(), from = Math.max(end - state.days * DAY_MS, coverageStart() || 0);
+  const end = Date.now(), from = Math.max(periodStart(), coverageStart() || 0);
   const start = hits.some((p) => p.starts.some((t) => t >= from)) ? openingFrom(from) : null;
   // The embers light up on opening and at each change of period; a live update leaves them as they are.
   const anew = LIGHT.days !== state.days;

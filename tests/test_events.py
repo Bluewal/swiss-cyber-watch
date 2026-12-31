@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "collector"))
+import common  # noqa: E402
 import events as ev  # noqa: E402
 from common import fold  # noqa: E402
 import collect  # noqa: E402
@@ -663,6 +664,13 @@ class WeekSummary(unittest.TestCase):
     stale for 4 hours). The same check runs on the real data after each collection (check_week), reported
     to healthchecks.io without stopping anything."""
 
+    def test_a_period_is_whole_swiss_days(self):
+        """31.12.2026: "7 days" had eight bars, 7 x 24 hours touch eight dates."""
+        for now, start in (("2026-12-31T16:15:00Z", "2026-12-24T23:00:00Z"),  # 25 December, midnight in Switzerland
+                           ("2026-12-31T22:59:59Z", "2026-12-24T23:00:00Z"), ("2026-12-31T23:00:00Z", "2026-12-25T23:00:00Z"),
+                           ("2027-03-30T10:00:00Z", "2027-03-23T23:00:00Z"), ("2027-07-15T10:00:00Z", "2027-07-08T22:00:00Z")):
+            self.assertEqual(common.iso(common.period_start(common.parse_iso(now), 7)), start, now)
+
     def test_bars_add_up_to_the_headline_at_any_hour(self):
         import datetime as dt
         import json
@@ -680,7 +688,8 @@ class WeekSummary(unittest.TestCase):
                 week = outputs.week_summary(items, {"periods": {"7": fig}},
                                             places, now, lambda x: x, lambda y: y, 1)
                 self.assertEqual(outputs.check_week(week), [])
-                self.assertEqual(week["daily"][-1]["day"], now.date().isoformat())
+                self.assertEqual(week["daily"][-1]["day"], common.swiss_day(now))
+                self.assertEqual(len(week["daily"]), 7)
                 self.assertLessEqual(len(week["incidents"]), 4)
 
     def test_places_carry_the_start_of_their_latest_incident(self):

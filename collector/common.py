@@ -13,8 +13,9 @@ import unicodedata
 import urllib.error
 import urllib.request
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
-
+ZURICH = ZoneInfo("Europe/Zurich")
 ROOT = Path(__file__).resolve().parent.parent
 COLLECTOR = ROOT / "collector"
 DATA = ROOT / "site" / "data"
@@ -78,6 +79,17 @@ def jaccard(a: set[str], b: set[str]) -> float:
 
 def iso(ts: dt.datetime) -> str:
     return ts.astimezone(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def period_start(now: dt.datetime, days: int) -> dt.datetime:
+    """The start of a period of whole days in Switzerland, today included: 7 days are today and the six before. It was
+    7 x 24 hours until 31.12.2026: eight dates, the first one in part, and eight bars under "7 days"."""
+    first = now.astimezone(ZURICH).date() - dt.timedelta(days=days - 1)
+    return dt.datetime.combine(first, dt.time(), ZURICH).astimezone(dt.timezone.utc)
+
+
+def swiss_day(when: dt.datetime) -> str:
+    return when.astimezone(ZURICH).date().isoformat()
 
 
 def parse_iso(value: str) -> dt.datetime:

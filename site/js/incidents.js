@@ -72,10 +72,10 @@ const linkedTo = (c) => ({ "data-ids": c.items.map((i) => i.id.slice(0, 8)).join
   "data-places": [...new Set(c.items.flatMap((i) => i.places || []))].join("|") });
 
 // The days of the period, oldest first ("2026-12-21"), as the strip above the log shows them.
-// The period is counted in hours back from the last collection, so it starts in the middle of a day: that first day is
-// shown only when something happened in it.
+// The period is whole Swiss days: for a reader in another time zone it starts in the middle of one of theirs, shown only
+// when something happened in it.
 function logDaysShown(begun) {
-  const end = dataTime(), days = localDays(end - state.days * 86400e3, end);
+  const end = dataTime(), days = localDays(periodStart(), end);
   if (days.length > state.days && !begun.get(days[0])) days.shift();
   return days;
 }
@@ -183,7 +183,7 @@ const BACK_OUTLETS = 3, BACK_DAYS = 2;
 
 // The log by day, the latest first: { t, first: [incidents first reported that day], still: [in the news again] }.
 function logDays(list, started) {
-  const since = dataTime() - state.days * 86400e3, days = new Map();
+  const since = periodStart(), days = new Map();
   const at = (t) => { const k = dayKey(t); if (!days.has(k)) days.set(k, { t, first: [], still: [] }); return days.get(k); };
   for (const c of list) {
     const byDay = new Map(), start = Date.parse(started(c));
@@ -209,7 +209,7 @@ function logDays(list, started) {
 // the period, under their own heading, so the log is never an empty box and never passes them off as recent.
 const QUIET_MIN = 3;
 function earlierIncidents(shown, n) {
-  const ids = new Set(shown.map((c) => c.items[0].cluster)), since = dataTime() - state.days * 86400e3;
+  const ids = new Set(shown.map((c) => c.items[0].cluster)), since = periodStart();
   return clusters(ITEMS.filter((i) => i.swiss))
     .filter((c) => c.latest.category === "incident" && !ids.has(c.items[0].cluster) && Date.parse(c.newest.published) < since)
     .sort((a, b) => b.newest.published.localeCompare(a.newest.published)).slice(0, n);
@@ -238,8 +238,8 @@ function quietBlock() {
   const wider = { 7: 30, 30: 90 }[state.days], F = wider && (STATS.periods || {})[String(wider)];
   if (F && F.incidents) {
     const end = dataTime(), start = coverageStart(), first = start === null ? "" : localDay(start);
-    const days = localDays(end - wider * 86400e3, end), count = new Map();
-    for (const t of Object.values(F.incident_started || {})) if (Date.parse(t) >= end - wider * 86400e3) count.set(localDay(t), (count.get(localDay(t)) || 0) + 1);
+    const days = localDays(periodStart(wider), end), count = new Map();
+    for (const t of Object.values(F.incident_started || {})) if (Date.parse(t) >= periodStart(wider)) count.set(localDay(t), (count.get(localDay(t)) || 0) + 1);
     const go = el("button", { type: "button", class: "quiet-go", title: `Show the last ${wider} days` },
       dayBars(days.map((d) => count.get(d) || 0), C.crit, null, days.map((d) => d < first)),
       el("span", { class: "quiet-ax" }, el("span", { text: shortDate(days[0]) }),
@@ -291,7 +291,7 @@ function renderIncidents(period) {
   // The last time each incident was written about after its first day; those that began before the period come last.
   const again = new Map();
   for (const d of days) for (const e of d.still) if (!again.has(e.c)) again.set(e.c, e);
-  const since = dataTime() - state.days * 86400e3, older = state.incDay ? [] : [...again.values()].filter((e) => e.start < since && !days.some((d) => d.still.some((x) => x.back && x.c === e.c)));
+  const since = periodStart(), older = state.incDay ? [] : [...again.values()].filter((e) => e.start < since && !days.some((d) => d.still.some((x) => x.back && x.c === e.c)));
   // Those are told whole: all their articles, not only the ones of the period.
   const whole = new Map(again.size ? clusters(ITEMS.filter((i) => i.swiss)).map((c) => [c.items[0].cluster, c]) : []);
   DAYS = logDaysShown(begun);

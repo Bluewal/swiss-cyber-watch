@@ -323,7 +323,7 @@ function coverageStart() {
 
 function partialPeriod(days = state.days) {
   const start = coverageStart();
-  return start !== null && start > Date.now() - days * 86400e3;
+  return start !== null && start > periodStart(days);
 }
 
 // Periods are counted from the time the data was collected, like the figures the collector computes.
@@ -333,8 +333,11 @@ const figures = (days = state.days) => (STATS.periods || {})[String(days)] || nu
 // Swiss-related stories of a period, by cluster id: what the collector's figures refer to.
 const swissStories = (period) => new Map(clusters(period.filter((i) => i.swiss)).map((c) => [c.items[0].cluster, c]));
 
+// Where a period starts: the first of its whole Swiss days, today included, as the collector counted it.
+const periodStart = (days = state.days) => Date.parse((figures(days) || {}).since || "") || dataTime() - days * 86400e3;
+
 function inPeriod(items) {
-  const since = dataTime() - state.days * 86400e3;
+  const since = periodStart();
   return items.filter((i) => Date.parse(i.published) >= since);
 }
 

@@ -32,7 +32,7 @@ const townOf = (c) => (c.items.find((i) => i.town) || {}).town || c.items.flatMa
 
 // The map: incident stories only, by place, with the organisations hit there (newest first).
 function incidentPlaces(period) {
-  const inc = incidentSet(), counts = new Map(), F = figures(), since = dataTime() - state.days * 86400e3;
+  const inc = incidentSet(), counts = new Map(), F = figures(), since = periodStart();
   // While searching, the incidents found, whatever the period (find.js).
   for (const c of FIND ? FOUND : clusters(period.filter((i) => inc.has(i.cluster)))) {
     // When it began (first article), not when it was last covered: the map says where and when it hit; a late repeat by
@@ -155,9 +155,9 @@ function focusIncident(id8, scroll = true) {
   // The period that holds the day it was first reported, where its line is; failing that, its last article.
   const newest = Math.max(...ITEMS.filter((i) => i.cluster === item.cluster).map((i) => Date.parse(i.published)));
   const began = Date.parse((((STATS.periods || {})["90"] || {}).incident_started || {})[item.cluster]);
-  const age = (dataTime() - (dataTime() - began < 90 * 86400e3 ? began : newest)) / 86400e3;
-  if (age > state.days) {
-    const days = [7, 30, 90].find((d) => d >= age);
+  const day = began >= periodStart(90) ? began : newest;
+  if (day < periodStart()) {
+    const days = [7, 30, 90].find((d) => day >= periodStart(d));
     if (!days) { toast("this incident is older than 90 days, the longest period shown"); return; }
     state.days = days;
   }

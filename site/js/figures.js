@@ -57,10 +57,10 @@ function shareBars(values, typical, odd) {
 }
 
 // The days of the period, oldest first, as "YYYY-MM-DD" (UTC, like the collector): from the day the
-// period starts (a rolling window, so that first day is partly in it) to the day of the data.
+// period starts to the day of the data.
 // `covered`: the collection ran that day; earlier days hold only what the feeds still listed.
 function periodDays(n) {
-  const end = dataTime(), since = end - n * 86400e3, start = coverageStart();
+  const end = dataTime(), since = periodStart(n), start = coverageStart();
   const startDay = start === null ? "" : localDay(start);
   return localDays(since, end).map((day) => ({ day, covered: day >= startDay }));
 }
@@ -69,7 +69,7 @@ function renderBrief() {
   const F = figures(TILE_DAYS) || {}, claims = claimsInPeriod(), partial = partialPeriod(TILE_DAYS);
   // Every tile's bars add up to its figure: the bars are counted from the same data, by day.
   const days = periodDays(TILE_DAYS), dim = days.map((d) => !d.covered);
-  const since = dataTime() - TILE_DAYS * 86400e3;
+  const since = periodStart(TILE_DAYS);
   const byDay = (times) => {
     const m = new Map();
     for (const t of times) if (Date.parse(t) >= since) { const d = localDay(t); m.set(d, (m.get(d) || 0) + 1); }

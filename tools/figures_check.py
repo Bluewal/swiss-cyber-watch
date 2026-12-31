@@ -13,6 +13,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "collector"))
+from common import period_start  # noqa: E402
 from outputs import lead_item  # noqa: E402
 
 SITE = "https://swisscyberwat.ch/data/"
@@ -49,7 +50,7 @@ def main():
 
     for days in (7, 30, 90):
         F = periods[str(days)]
-        since = now - dt.timedelta(days=days)
+        since = period_start(now, days)
         period = [i for i in items if ts(i["published"]) >= since]  # inPeriod()
         swiss = {}
         for i in period:
