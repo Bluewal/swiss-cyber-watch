@@ -7,7 +7,7 @@ import math
 import re
 from collections import defaultdict
 
-from common import KEEP_DAYS, iso, parse_iso
+from common import KEEP_DAYS, iso, parse_iso, period_start, swiss_day
 from stories import story_starts
 from places import place_patterns, places_in
 
@@ -163,7 +163,7 @@ def period_figures(items: list[dict], patterns, now: dt.datetime, days: int) -> 
 
     A story is grouped from its Swiss-related articles only, and labelled by their headline
     (lead_item). The page and the lucienpannatier.ch section only display these numbers."""
-    since = now - dt.timedelta(days=days)
+    since = period_start(now, days)
     recent = [i for i in items if parse_iso(i["published"]) >= since]
     starts = story_starts(items)
     groups: dict[str, list[dict]] = {}
@@ -202,6 +202,7 @@ def period_figures(items: list[dict], patterns, now: dt.datetime, days: int) -> 
     # of earlier incidents (started before the period, or on an earlier day), marked as updates.
     new_incidents = [cid for cid in incidents if parse_iso(starts[cid]) >= since]
     return {
+        "since": iso(since),  # the page counts from the same moment
         "stories": len(groups),
         "incidents": len(new_incidents),
         "incident_started": {cid: starts[cid] for cid in incidents},
@@ -216,7 +217,7 @@ def check_periods(periods: dict) -> list[str]:
     30 and 90 days, and every listed incident story has an incident start. Anything else is a bug."""
     problems = []
     new = {d: {c for c, t in periods[str(d)]["incident_started"].items()
-               if parse_iso(t) >= parse_iso(periods["generated"]) - dt.timedelta(days=d)} for d in PERIODS}
+               if parse_iso(t) >= period_start(parse_iso(periods["generated"]), d)} for d in PERIODS}
     for short, long in zip(PERIODS, PERIODS[1:]):
         if not new[short] <= new[long]:
             problems.append(f"{len(new[short] - new[long])} incident(s) counted in {short} days but not in {long}")
@@ -291,10 +292,9 @@ def week_summary(items: list[dict], stats: dict, places_cfg: dict, now: dt.datet
     its figures, incidents and ransomware claims per day, the places hit (with the start of their latest
     incident, for the map's heat and its 24-hour pings, and their newest article) and the latest incident stories. Counted in period_figures, as the page."""
     fig = (stats.get("periods") or {}).get("7") or period_figures(items, place_patterns(places_cfg), now, 7)
-    since = now - dt.timedelta(days=7)
-    # Every calendar day the rolling 7 days touch (8 unless it is exactly midnight UTC), so that the bars
-    # add up to the headline figure: an incident first reported 6 days and 20 hours ago still has its day.
-    days = [(since.date() + dt.timedelta(days=n)).isoformat() for n in range((now.date() - since.date()).days + 1)]
+    since = period_start(now, 7)
+    today = dt.date.fromisoformat(swiss_day(now))
+    days = [(today - dt.timedelta(days=n)).isoformat() for n in range(6, -1, -1)]
     started = [s for s in (fig.get("incident_started") or {}).values() if parse_iso(s) >= since]
     daily90 = (stats.get("ransomware") or {}).get("daily90") or {}
     where = {p["name"]: p for p in places_cfg.get("places", [])}
@@ -322,7 +322,7 @@ def week_summary(items: list[dict], stats: dict, places_cfg: dict, now: dt.datet
     return {
         "days": 7,
         "counts": {"stories": fig["stories"], "incidents": fig["incidents"]},
-        "daily": [{"day": d, "incidents": sum(1 for s in started if s[:10] == d), "ransomware": int(daily90.get(d, 0))}
+        "daily": [{"day": d, "incidents": sum(1 for s in started if swiss_day(parse_iso(s)) == d), "ransomware": int(daily90.get(d, 0))}
                   for d in days],
         "ransomware": sum(int(daily90.get(d, 0)) for d in days),
         "places": sorted(places, key=lambda r: (-r["incidents"], r["name"])),
