@@ -689,7 +689,7 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-31T08:17:52Z",
+  "generated": "2026-12-31T08:47:58Z",
   "7": {
    "stories": 33,
    "incidents": 9,
@@ -762,7 +762,7 @@
      "stories": 2,
      "incidents": 1,
      "last": "bc98de04da8ca9e0",
-     "newest": "2026-12-31T07:50:38Z",
+     "newest": "2026-12-31T08:27:39Z",
      "started": "2026-12-30T15:26:27Z"
     },
     {
@@ -923,7 +923,7 @@
      "stories": 13,
      "incidents": 11,
      "last": "bc98de04da8ca9e0",
-     "newest": "2026-12-31T07:50:38Z",
+     "newest": "2026-12-31T08:27:39Z",
      "started": "2026-12-30T15:26:27Z"
     },
     {
@@ -1230,7 +1230,7 @@
      "stories": 13,
      "incidents": 11,
      "last": "bc98de04da8ca9e0",
-     "newest": "2026-12-31T07:50:38Z",
+     "newest": "2026-12-31T08:27:39Z",
      "started": "2026-12-30T15:26:27Z"
     },
     {
