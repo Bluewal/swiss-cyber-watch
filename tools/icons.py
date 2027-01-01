@@ -5,7 +5,7 @@ Run after changing the design:
 Three drawings of one idea, each for its size:
   large()    the whole logo: site/mark.svg (pages, and the social preview by tools/og.py), icon-192/512, the phone icons
   small()    the rim, one ridge, the beam and the light: site/favicon.svg and icon-32/48/64 (a thin line blurs there)
-  horizon()  site/logo.svg, the top bar: no disc, the line under the bar rises into the mountain and comes back to it
+  horizon()  site/logo.svg, the top bar: no disc set on the bar, the radar is half risen from the bar's own line
 The beam starts at the centre of the disc, on the main summit's shoulder. Tried on 2027-01-01 and dropped: the light
 inside a mountain of dots (pretty, but it did not say "watch"), a long fading sweep instead of a beam (a searchlight),
 three even summits (a crown), a small version without the beam (the "picture" sign of every phone).
@@ -60,42 +60,53 @@ def small():
     d=hd+rad('c',C,C,236,(0,'#A9CFFF',1),(1,BLUE,.55))+rad('d',240,170,300,(0,'#1D2F57',1),(1,'#0C152B',1))+lin('m',0,230,0,490,(0,'#3A74D2',1),(1,'#14294F',1))+lin('r',0,190,0,420,(0,'#CFE3FF',1),(.6,BLUE,1))+'<clipPath id="i"><circle cx="256" cy="256" r="236"/></clipPath>'
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs>{d}</defs><circle cx="256" cy="256" r="236" fill="url(#d)"/><g clip-path="url(#i)"><path d="M{C} {C}L{a1:.1f} {b1:.1f}A236 236 0 0 1 {a2:.1f} {b2:.1f}Z" fill="url(#c)"/>{hs}<polygon points="{P(R)} 540,520 -20,520" fill="url(#m)"/><polyline points="{P(R)}" fill="none" stroke="url(#r)" stroke-width="34" stroke-linejoin="round"/></g><circle cx="256" cy="256" r="236" fill="none" stroke="{BLUE}" stroke-width="26"/></svg>\n'
 def horizon() -> str:
-    """The top bar, 2 units to the pixel. The foot of the drawing lies on the bar's own line: as thin as it at both ends
-    (1 pixel), then thicker and bluer as the line bends up into the slope, so that no join shows."""
-    line, width = 101, 5
-    left, right = ((-34, line), (16, line), (34, line), (48, 82)), ((140, 71), (166, line), (186, line), (290, line))
+    """The top bar, 2 units to the pixel: the same radar, half risen from the bar's own line, as from the horizon.
+    The line bends up into the rim, from its own thickness (1 pixel) to the rim's, so that no join shows."""
+    cx, line, rim, width, flare = 101, 101, 88, 4.2, 9
 
-    def bend(a, b, c, d):
-        """A tail, then a curve into the slope, its stroke going from the bar's line to the ridge's."""
-        path = [(a[0] + (b[0] - a[0]) * k / 4, a[1] + (b[1] - a[1]) * k / 4) for k in range(4)]
-        path += [tuple((1 - k / 12) ** 2 * p + 2 * k / 12 * (1 - k / 12) * q + (k / 12) ** 2 * r for p, q, r in zip(b, c, d))
-                 for k in range(13)]
-        up, down = [], []
-        for n, (x, y) in enumerate(path):
-            (x1, y1), (x2, y2) = path[max(0, n - 1)], path[min(len(path) - 1, n + 1)]
-            size = math.hypot(x2 - x1, y2 - y1)
-            far = max(0, n - 4) / 12
-            half = (2 + (width - 2) * far * far * (3 - 2 * far)) / 2
-            nx, ny = -(y2 - y1) / size * half, (x2 - x1) / size * half
-            up.append((round(x - nx, 2), round(y - ny, 2)))
-            down.append((round(x + nx, 2), round(y + ny, 2)))
-        return path, f'<polygon points="{P(up + down[::-1])}" fill="url(#r)"/>'
+    def on(angle, r=rim):
+        return cx + r * math.sin(math.radians(angle)), line - r * math.cos(math.radians(angle))
 
-    foot, rise = bend(*left)
-    back, fall = bend(*right[::-1])
-    ridge = [foot[-1], (53, 78), (64, 85), (96, 45), (114, 66), (125, 57), back[-1]]
-    light, lit = hot(56, 31, 8.5, 14.5, 3, 31)
-    top, reach = (101, 52), 52
-    (a1, b1), (a2, b2) = ((top[0] + reach * math.sin(math.radians(a)), top[1] - reach * math.cos(math.radians(a))) for a in (20, 64))
-    defs = (light + rad("c", *top, reach, (0, "#9CC9FF", .75), (.5, BLUE, .36), (1, BLUE, 0))
-            + lin("m", 0, 46, 0, 101, (0, "#3A74D2", .85), (.6, "#2350A0", .42), (1, "#1B3A78", 0))
-            + lin("r", -34, 0, 290, 0, (0, BLUE, 0), (.17, BLUE, .7), (.26, BLUE, 1), (.4, "#CFE3FF", 1), (.5, "#7DB5FF", 1),
-                  (.62, BLUE, .95), (.7, BLUE, .6), (1, BLUE, 0)))
-    body = foot[4:] + ridge[1:-1] + back[:3:-1]
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-34 0 324 102"><defs>{defs}</defs>'
-            f'<path d="M{top[0]} {top[1]}L{a1:.1f} {b1:.1f}A{reach} {reach} 0 0 1 {a2:.1f} {b2:.1f}Z" fill="url(#c)"/>{lit}'
-            f'<polygon points="{P([(round(x, 1), round(y, 1)) for x, y in body])}" fill="url(#m)"/>{rise}{fall}'
-            f'<polyline points="{P(ridge)}" fill="none" stroke="url(#r)" stroke-width="{width}" stroke-linejoin="round" stroke-linecap="round"/></svg>\n')
+    def rim_arc(a, b):
+        (x1, y1), (x2, y2) = on(a), on(b)
+        return f"M{x1:.1f} {y1:.1f}A{rim} {rim} 0 0 1 {x2:.1f} {y2:.1f}"
+
+    lift = math.degrees(math.asin(7.5 / rim))  # the rim starts this many degrees above the line
+
+    def foot(side):
+        (x, y), slope = on(90 - lift), math.tan(math.radians(lift))
+        start, corner = cx + rim + flare, x + (line - y) * slope
+        path = [((1 - k) ** 2 * start + 2 * k * (1 - k) * corner + k * k * x, line - k * k * (line - y)) for k in (n / 12 for n in range(13))]
+        outer, inner = [], []
+        for n, (px, py) in enumerate(path):
+            (x1, y1), (x2, y2) = path[max(0, n - 1)], path[min(12, n + 1)]
+            k, size = n / 12, math.hypot(x2 - x1, y2 - y1)
+            half = (2 + (width - 2) * k * k * (3 - 2 * k)) / 2
+            dx, dy = -(y2 - y1) / size * half, (x2 - x1) / size * half
+            outer.append((cx + side * (px - dx - cx), py - dy))
+            inner.append((cx + side * (px + dx - cx), py + dy))
+        return f'<polygon points="{P([(round(a, 2), round(b, 2)) for a, b in outer + inner[::-1]])}" fill="url(#o)"/>'
+
+    peaks = [(cx + (x - cx) * 1.16, line + (y - line) * 1.16) for x, y in ((40, 101), (58, 82), (68, 88), (97, 50), (114, 70), (126, 61), (170, 101))]
+    ridge = P([(round(x, 1), round(y, 1)) for x, y in peaks])
+    light, lit = hot(*on(-46), 9, 15.5, 3.2, 33)
+    (a1, b1), (a2, b2) = on(17), on(54)
+    left, right = cx - rim - flare, cx + rim + flare
+    defs = (light + lin("o", 0, 13, 0, 101, (0, "#A9D0FF", 1), (.5, BLUE, 1), (1, "#4A8AE0", 1))
+            + lin("t", right, 0, 294, 0, (0, "#4A8AE0", 1), (1, "#4A8AE0", 0)) + lin("s", left, 0, -47, 0, (0, "#4A8AE0", 1), (1, "#4A8AE0", 0))
+            + lin("d", 0, 13, 0, 101, (0, "#182B57", .95), (.55, "#14244A", .7), (1, "#14244A", 0))
+            + rad("c", cx, line, rim, (.3, "#9CC9FF", .72), (1, BLUE, .34))
+            + lin("m", 0, 42, 0, 101, (0, "#3A74D2", 1), (.55, "#2350A0", 1), (1, "#152A55", 1))
+            + lin("r", 0, 42, 0, 101, (0, "#DCEAFF", 1), (.45, "#8FC0FF", 1), (1, BLUE, 1))
+            + f'<clipPath id="i"><path d="M{cx - rim} 102A{rim} {rim} 0 0 1 {cx + rim} 102Z"/></clipPath>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-47 0 341 102"><defs>{defs}</defs>'
+            f'<path d="M{cx - rim} {line}A{rim} {rim} 0 0 1 {cx + rim} {line}Z" fill="url(#d)"/><g clip-path="url(#i)">'
+            f'<path d="M{cx} {line}L{a1:.1f} {b1:.1f}A{rim} {rim} 0 0 1 {a2:.1f} {b2:.1f}Z" fill="url(#c)"/>'
+            f'<polygon points="{ridge}" fill="url(#m)"/><polyline points="{ridge}" fill="none" stroke="url(#r)" stroke-width="4.4" stroke-linejoin="round"/></g>'
+            f'<path d="{rim_arc(-26, 90 - lift + .6)}" fill="none" stroke="url(#o)" stroke-width="{width}"/>'
+            f'<path d="{rim_arc(lift - 90.6, -66)}" fill="none" stroke="url(#o)" stroke-width="{width}"/>{foot(1)}{foot(-1)}'
+            + "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{width / 2}" fill="url(#o)"/>' for x, y in (on(-26), on(-66)))
+            + f'<path d="M{left - .2} 100H-47V102H{left - .2}Z" fill="url(#s)"/><path d="M{right - .2} 100H294V102H{right - .2}Z" fill="url(#t)"/>{lit}</svg>\n')
 
 
 def main() -> None:
