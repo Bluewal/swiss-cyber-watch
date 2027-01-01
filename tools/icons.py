@@ -8,7 +8,8 @@ site/apple-touch-icon.png (the whole logo, full bleed: the phone rounds the corn
 (Android: content inside the safe circle).
 The dots sit on a lattice whose diagonals are the slopes. Tried on 2027-01-01 and dropped: the light on the summit
 (a volcano), in the sky (a sunset), its heat on the dots around it (a volcano again), a ring around it all (the
-phone and X already cut a shape), the ridge as a monitored signal (a heartbeat), a viewfinder (a camera).
+phone and X already cut a shape), the ridge as a monitored signal (a heartbeat), a viewfinder (a camera),
+a radar behind the mountain (too much, or a beam of light when kept soft). The ring around the light is what stays of the radar.
 """
 import math
 from pathlib import Path
@@ -76,7 +77,8 @@ def svg(size: str = "large", shape: str = "", scale: float = 1.0) -> str:
     (x, y), light, line, glow, reach, grid = {
         "small": ((226, 300), 50, 40, 150, 330, ""),
         "medium": (LIGHT_MEDIUM, 42, 30, 125, 270, dots_medium()),
-        "large": (LIGHT, 31, 23, 105, 270, dots())}[size]
+        "large": (LIGHT, 23, 23, 105, 270, dots())}[size]
+    ring = f'<circle cx="{x}" cy="{y}" r="37" fill="none" stroke="#FF8A5E" stroke-width="6.5"/>' if size == "large" else ""  # blurs when small
     shift = 256 * (1 - scale)
     clip = f'<clipPath id="c">{shape}</clipPath>' if shape else ""
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{"34 98 484 414" if bare else "0 0 512 512"}"><defs>{clip}'
@@ -93,7 +95,7 @@ def svg(size: str = "large", shape: str = "", scale: float = 1.0) -> str:
             f'<g{" clip-path=" + chr(34) + "url(#c)" + chr(34) if shape else ""}>{"" if bare else BACK}'
             f'<g transform="translate({shift:.1f} {shift:.1f}) scale({scale})"><circle cx="{x}" cy="{y}" r="{glow}" fill="url(#g)"/>'
             f'<polyline points="{ridge(324 if bare else 0)}" fill="none" stroke="url(#l)" stroke-width="{line}" stroke-linejoin="round" stroke-linecap="round"/>'
-            f'{grid}<circle cx="{x}" cy="{y}" r="{light}" fill="url(#k)"/></g></g></svg>\n')
+            f'{grid}{ring}<circle cx="{x}" cy="{y}" r="{light}" fill="url(#k)"/></g></g></svg>\n')
 
 
 def main() -> None:
