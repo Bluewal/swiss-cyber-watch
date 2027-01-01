@@ -42,9 +42,9 @@
   "2027-01": {
    "complete": false,
    "press": {
-    "stories": 0,
+    "stories": 1,
     "by_category": {
-     "incident": 0,
+     "incident": 1,
      "law": 0,
      "advisory": 0,
      "policy": 0,

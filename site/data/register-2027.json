@@ -1,0 +1,27 @@
+{
+ "year": 2027,
+ "incidents": [
+  {
+   "id": "bf17e4670e3514e4",
+   "start": "2027-01-01T17:42:55Z",
+   "org": "Kühne+Nagel",
+   "place": "Feusisberg",
+   "canton": "SZ",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "bf17e4670e3514e4",
+     "published": "2027-01-01T17:42:55Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Kühne+Nagel von Cyberangriff betroffen",
+     "link": "https://www.nau.ch/news/wirtschaft/kuhnenagel-von-cyberangriff-betroffen-67220730"
+    }
+   ]
+  }
+ ]
+}
