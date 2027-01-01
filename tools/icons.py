@@ -15,10 +15,10 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parent.parent / "site"
 BLUE, RED = "#5AA2FF", "#F0563A"
 DX, DY = 22, 27  # half a column and a row: every other node, so the slopes run along the dots
-PEAK, SECOND = (200, 116), (200 + 7 * DX, 116 + 3 * DY)
+PEAK, SECOND = (220, 122), (220 + 7 * DX, 122 + 3 * DY)
 LIGHT = (PEAK[0], PEAK[1] + 6 * DY)
-LIGHT_MEDIUM = (PEAK[0], 308)
-FADE = ((0, "#FF7F55"), (.34, "#FF7F55"), (.42, "#D9634A"), (.56, "#A34A3E"), (.68, "#5E4466"), (.8, None), (1, None))
+LIGHT_MEDIUM = (PEAK[0], PEAK[1] + 4 * 48)
+FADE = ((0, "#FF7F55"), (.34, "#FF7F55"), (.42, "#DE6649"), (.56, "#A8493B"), (.62, "#A8493B"), (.63, None), (1, None))
 BACK = '<rect width="512" height="512" fill="url(#b)"/>'
 
 
@@ -64,7 +64,7 @@ def dots_medium() -> str:
         for col in range(-8, 9):
             x, away = PEAK[0] + col * 39, math.dist((PEAK[0] + col * 39, y), LIGHT_MEDIUM)
             inside = max(y - py - abs(x - px) * DY / DX for px, py in (PEAK, SECOND)) >= 62
-            if (row + col) % 2 or not inside or away < 5 or math.dist((x, y), (262, 272)) > 220:
+            if (row + col) % 2 or not inside or away < 5 or math.dist((x, y), (282, 278)) > 220:
                 continue
             colour = FADE[0][1] if away < 70 else "#B04F3F" if away < 100 else mix("#4A86E0", "#28509A", (y - 250) / 220)
             out.append(f'<circle cx="{x}" cy="{y}" r="{19 * (1 - .16 * max(0, (y - 330) / 130)):.1f}" fill="{colour}"/>')
@@ -76,12 +76,12 @@ def svg(size: str = "large", shape: str = "", scale: float = 1.0) -> str:
     Shape: the clip, when nothing rounds it."""
     bare = size == "medium"
     (x, y), light, line, glow, reach, grid = {
-        "small": ((206, 294), 52, 40, 210, 330, ""),
+        "small": ((226, 300), 52, 40, 210, 330, ""),
         "medium": (LIGHT_MEDIUM, 40, 30, 165, 270, dots_medium()),
-        "large": (LIGHT, 23, 20, 165, 270, dots())}[size]
+        "large": (LIGHT, 23, 23, 165, 270, dots())}[size]
     shift = 256 * (1 - scale)
     clip = f'<clipPath id="c">{shape}</clipPath>' if shape else ""
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{"14 92 484 414" if bare else "0 0 512 512"}"><defs>{clip}'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{"34 98 484 414" if bare else "0 0 512 512"}"><defs>{clip}'
             f'<radialGradient id="b" cx=".42" cy=".36" r=".8"><stop offset="0" stop-color="#1A2848"/>'
             f'<stop offset="1" stop-color="#0B1222"/></radialGradient>'
             f'<radialGradient id="g"><stop offset="0" stop-color="#FF6A45" stop-opacity=".8"/>'
@@ -94,7 +94,7 @@ def svg(size: str = "large", shape: str = "", scale: float = 1.0) -> str:
             f'<stop offset=".72" stop-color="{BLUE}"/></radialGradient></defs>'
             f'<g{" clip-path=" + chr(34) + "url(#c)" + chr(34) if shape else ""}>{"" if bare else BACK}'
             f'<g transform="translate({shift:.1f} {shift:.1f}) scale({scale})"><circle cx="{x}" cy="{y}" r="{glow}" fill="url(#g)"/>'
-            f'<polyline points="{ridge(318 if bare else 0)}" fill="none" stroke="url(#l)" stroke-width="{line}" stroke-linejoin="round" stroke-linecap="round"/>'
+            f'<polyline points="{ridge(324 if bare else 0)}" fill="none" stroke="url(#l)" stroke-width="{line}" stroke-linejoin="round" stroke-linecap="round"/>'
             f'{grid}<circle cx="{x}" cy="{y}" r="{light}" fill="url(#k)"/></g></g></svg>\n')
 
 
