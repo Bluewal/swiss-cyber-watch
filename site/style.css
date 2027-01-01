@@ -100,16 +100,13 @@ button, select, input { font: inherit; color: inherit; }
 .topbar { display: flex; align-items: center; justify-content: space-between; height: 56px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--fg-strong); letter-spacing: .02em; }
 .brand:hover { color: var(--fg-strong); }
-/* The lamp by the name breathes; on the dashboard it follows the state of the collection (js/top.js). */
 /* The light of the site, one recipe: a tight halo and a wide faint one, in the element's colour (--c). It is lit when
    something happened (an incident of the last 24 hours, an unusual day or month, something new to the reader, a
-   fault), never for decoration nor for the claims of criminals. What is fine stays unlit, but the lamp by the name. */
-.brand .dot, .id-st .st.warn, .lamp.ko, .reg-days i, .reg-line li::before {
+   fault), never for decoration nor for the claims of criminals. What is fine stays unlit. */
+.id-st .st.warn, .lamp.ko, .reg-days i, .reg-line li::before {
   box-shadow: 0 0 4px color-mix(in srgb, var(--c) 70%, transparent), 0 0 14px color-mix(in srgb, var(--c) 38%, transparent); }
 .kpi.lit .num { text-shadow: 0 0 6px color-mix(in srgb, currentColor 22%, transparent), 0 0 26px color-mix(in srgb, currentColor 38%, transparent); }
 .chart rect.bar.lit { filter: drop-shadow(0 0 2px color-mix(in srgb, var(--c) 35%, transparent)) drop-shadow(0 0 9px color-mix(in srgb, var(--c) 38%, transparent)); }
-.dot { --c: var(--ok); width: 9px; height: 9px; border-radius: 50%; background: var(--c); animation: pulse 2.4s ease-in-out infinite; }
-.dot.warn { --c: var(--warn); }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 .periods { display: flex; gap: 18px; }
 
@@ -464,7 +461,7 @@ html[lang="fr"] .kpi .k-narrow::before { content: "\00a0"; }  /* "13 m", as "7 j
 .inc-row summary { display: grid; grid-template-columns: 8px minmax(0, 1fr); column-gap: 10px; row-gap: 5px; padding: 13px 0; cursor: pointer; list-style: none; }
 .inc-row summary::-webkit-details-marker { display: none; }
 .inc-row summary > :not(.dot) { grid-column: 2; }
-.inc-row .dot { grid-row: 1 / span 2; align-self: start; margin-top: 11px; width: 8px; height: 8px; background: var(--ember, var(--crit)); animation: none; }
+.inc-row .dot { border-radius: 50%; grid-row: 1 / span 2; align-self: start; margin-top: 11px; width: 8px; height: 8px; background: var(--ember, var(--crit)); animation: none; }
 /* Who was hit, and where; the headline under it; how many outlets, at the end of the first line where there is room. */
 .inc-row .who { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; color: var(--fg-dim); font: 13px/1.6 var(--read); }
 .inc-row .org { color: var(--org-fg); font: 700 17px/1.6 var(--mono); }
@@ -886,13 +883,13 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 
 
 /* Small phones: the periods need the room in the top bar. The title right below already names the site,
-   so the brand keeps its dot and its text is kept for screen readers only. */
+   so the brand keeps its logo and its text is kept for screen readers only. */
 @media (max-width: 460px) {
   .topnav, .periods { gap: 11px; }
   html[lang="fr"] .inc-day { gap: 7px; }
   html[lang="fr"] .kpi .k-lbl { letter-spacing: -.02em; white-space: nowrap; }  /* longer words */
 }
-@media (max-width: 385px) {
+@media (max-width: 430px) {
   .brand-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 

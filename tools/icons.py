@@ -1,59 +1,90 @@
-"""Draw the app icons: a radar over an Alpine ridge with a red ping (the favicon, detailed when large).
+"""Draw the logo and the app icons: a mountain made of dots, and one of them lights up, like an incident on the map.
 
 Run after changing the design:
     python3 tools/icons.py        (needs: pip install cairosvg)
-Writes site/icon-32/48/64.png (small: the favicon, site/favicon.svg, as is), site/icon-192.png,
-site/icon-512.png, site/icon-maskable-512.png (Android: content inside the safe circle) and
-site/apple-touch-icon.png (large: the same with a fading sweep and an inner ring behind the ridge, and a ping ring).
-Tried on 2026-12-16 and dropped: a Swiss map in dots (blurs at taskbar size), the Matterhorn
-(too heavy); a red dot in the top right corner reads as a notification badge.
+Writes site/favicon.svg and site/icon-32/48/64.png (small: the ridge and the light alone, the dots blur there),
+site/mark.svg (the whole logo in a disc, for the pages), site/icon-192.png, site/icon-512.png and
+site/apple-touch-icon.png (the whole logo, full bleed: the phone rounds the corners) and site/icon-maskable-512.png
+(Android: content inside the safe circle).
+The dots sit on a lattice whose diagonals are the slopes. Tried on 2027-01-01 and dropped: the light on the summit
+(a volcano), in the sky (a sunset), a ring around it all (the phone and X already cut a shape), and no glow.
 """
+import math
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-SITE = ROOT / "site"
+SITE = Path(__file__).resolve().parent.parent / "site"
+BLUE, RED = "#5AA2FF", "#F0563A"
+DX, DY = 22, 27  # half a column and a row: every other node, so the slopes run along the dots
+PEAK, SECOND = (200, 116), (200 + 7 * DX, 116 + 3 * DY)
+LIGHT = (PEAK[0], PEAK[1] + 6 * DY)
+FADE = ((0, "#FF7F55"), (.34, "#FF7F55"), (.42, "#D9634A"), (.56, "#A34A3E"), (.68, "#5E4466"), (.8, None), (1, None))
 
-BG, BLUE, WHITE, RED, RIDGE = "#0A0E17", "#5AA2FF", "#EAF1FB", "#F0563A", "#1B3A66"
-SMALL = (32, 48, 64)
+
+def mix(a: str, b: str, t: float) -> str:
+    t = max(0, min(1, t))
+    pair = ((int(a[i:i + 2], 16), int(b[i:i + 2], 16)) for i in (1, 3, 5))
+    return "#" + "".join(f"{round(x + (y - x) * t):02x}" for x, y in pair)
 
 
-def svg(content_scale: float = 1.0) -> str:
-    """The large icon on a 160 x 160 full-bleed square (the phone or the OS rounds the corners):
-    a radar over an Alpine ridge, the ping inside the rings (a dot in a corner reads as a badge)."""
-    shift = 80 * (1 - content_scale)
-    ridge = "M18 112 L42 92 L52 99 L70 72 L79 84 L86 76 L100 98 L112 88 L142 112"
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">'
-            f'<defs><linearGradient id="sweep" x1="0" y1="1" x2="1" y2="0">'
-            f'<stop offset="0" stop-color="{BLUE}" stop-opacity="0"/>'
-            f'<stop offset="1" stop-color="{BLUE}" stop-opacity=".55"/></linearGradient>'
-            f'<clipPath id="radar"><circle cx="80" cy="80" r="58"/></clipPath></defs>'
-            f'<rect width="160" height="160" fill="{BG}"/>'
-            f'<g transform="translate({shift:.1f} {shift:.1f}) scale({content_scale})">'
-            # Back to front: sweep and inner ring in the sky, the ridge in front of them, then the rim and the ping.
-            f'<g clip-path="url(#radar)">'
-            f'<path d="M80 80 L80 22 A58 58 0 0 1 135 62 Z" fill="url(#sweep)"/>'
-            f'<circle cx="80" cy="80" r="36" fill="none" stroke="{BLUE}" stroke-width="3" opacity=".45"/>'
-            f'<path d="{ridge} L142 140 L18 140 Z" fill="{RIDGE}"/>'
-            f'<path d="{ridge}" fill="none" stroke="{BLUE}" stroke-width="3.5" stroke-linejoin="round"/></g>'
-            f'<circle cx="80" cy="80" r="58" fill="none" stroke="{BLUE}" stroke-width="4" opacity=".6"/>'
-            f'<circle cx="58" cy="56" r="15" fill="none" stroke="{RED}" stroke-width="3" opacity=".5"/>'
-            f'<circle cx="58" cy="56" r="8.5" fill="{RED}"/></g></svg>\n')
+def ridge() -> str:
+    """The two peaks, drawn well past the edges so that a smaller icon still runs off them."""
+    slope, far = DY / DX, 300
+    dip = (PEAK[0] + SECOND[0]) / 2 + (SECOND[1] - PEAK[1]) / slope / 2
+    points = ((-far, PEAK[1] + (PEAK[0] + far) * slope), PEAK, (dip, PEAK[1] + (dip - PEAK[0]) * slope), SECOND,
+              (512 + far, SECOND[1] + (512 + far - SECOND[0]) * slope))
+    return " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
+
+
+def dots() -> str:
+    out = []
+    for row in range(2, 15):
+        y = PEAK[1] + row * DY
+        for col in range(-20, 24):
+            x = PEAK[0] + col * DX
+            inside = max(y - py - abs(x - px) * DY / DX for px, py in (PEAK, SECOND)) >= 2 * DY - .5
+            away = math.dist((x, y), LIGHT)
+            if (row + col) % 2 or not inside or away < 5 or math.dist((x, y), (256, 256)) > 226:
+                continue
+            cold, t = mix("#3F78D0", "#1E3E78", (y - 250) / 190), min(1, away / 130)
+            (a, near), (b, next_) = next(pair for pair in zip(FADE, FADE[1:]) if t <= pair[1][0])
+            colour = mix(near or cold, next_ or cold, (t - a) / (b - a))
+            out.append(f'<circle cx="{x}" cy="{y}" r="{10.2 * (1 - .3 * max(0, (y - 300) / 170)):.1f}" fill="{colour}"/>')
+    return "".join(out)
+
+
+def svg(small: bool = False, shape: str = "", scale: float = 1.0) -> str:
+    """The logo on 512 x 512. Small: no dots, a thicker ridge, a larger light. Shape: the clip, when nothing rounds it."""
+    x, y = (206, 294) if small else LIGHT
+    light, line, glow, reach = (52, 40, 210, 330) if small else (23, 20, 165, 270)
+    shift = 256 * (1 - scale)
+    clip = f'<clipPath id="c">{shape}</clipPath>' if shape else ""
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs>{clip}'
+            f'<radialGradient id="b" cx=".42" cy=".36" r=".8"><stop offset="0" stop-color="#1A2848"/>'
+            f'<stop offset="1" stop-color="#0B1222"/></radialGradient>'
+            f'<radialGradient id="g"><stop offset="0" stop-color="#FF6A45" stop-opacity=".8"/>'
+            f'<stop offset=".2" stop-color="{RED}" stop-opacity=".42"/><stop offset=".5" stop-color="{RED}" stop-opacity=".12"/>'
+            f'<stop offset="1" stop-color="{RED}" stop-opacity="0"/></radialGradient>'
+            f'<radialGradient id="k"><stop offset="0" stop-color="#FFF6F0"/><stop offset=".35" stop-color="#FFDCCB"/>'
+            f'<stop offset=".72" stop-color="#FF9F7C"/><stop offset="1" stop-color="#FF7049"/></radialGradient>'
+            f'<radialGradient id="l" gradientUnits="userSpaceOnUse" cx="{x}" cy="{y}" r="{reach}">'
+            f'<stop offset="0" stop-color="#A9CCFF"/><stop offset=".4" stop-color="#7DB5FF"/>'
+            f'<stop offset=".72" stop-color="{BLUE}"/></radialGradient></defs>'
+            f'<g{" clip-path=" + chr(34) + "url(#c)" + chr(34) if shape else ""}><rect width="512" height="512" fill="url(#b)"/>'
+            f'<g transform="translate({shift:.1f} {shift:.1f}) scale({scale})"><circle cx="{x}" cy="{y}" r="{glow}" fill="url(#g)"/>'
+            f'<polyline points="{ridge()}" fill="none" stroke="url(#l)" stroke-width="{line}" stroke-linejoin="round"/>'
+            f'{"" if small else dots()}<circle cx="{x}" cy="{y}" r="{light}" fill="url(#k)"/></g></g></svg>\n')
 
 
 def main() -> None:
     import cairosvg
-    for name, size, source in (("icon-192.png", 192, svg()), ("icon-512.png", 512, svg()),
-                               ("icon-maskable-512.png", 512, svg(content_scale=0.8)),
-                               ("apple-touch-icon.png", 180, svg())):
+    tile = svg(small=True, shape='<rect width="512" height="512" rx="112"/>')
+    (SITE / "favicon.svg").write_text(tile, encoding="utf-8")
+    (SITE / "mark.svg").write_text(svg(shape='<circle cx="256" cy="256" r="256"/>'), encoding="utf-8")
+    for name, size, source in (("icon-32.png", 32, tile), ("icon-48.png", 48, tile), ("icon-64.png", 64, tile),
+                               ("icon-192.png", 192, svg()), ("icon-512.png", 512, svg()),
+                               ("icon-maskable-512.png", 512, svg(scale=.8)), ("apple-touch-icon.png", 180, svg())):
         cairosvg.svg2png(bytestring=source.encode(), write_to=str(SITE / name), output_width=size, output_height=size)
         print("wrote", name)
-    # The mark on the page, beside the title: the large icon without its tile, on transparent.
-    (SITE / "mark.svg").write_text(svg().replace(f'<rect width="160" height="160" fill="{BG}"/>', ""), encoding="utf-8")
-    print("wrote mark.svg")
-    radar = (SITE / "favicon.svg").read_bytes()
-    for size in SMALL:
-        cairosvg.svg2png(bytestring=radar, write_to=str(SITE / f"icon-{size}.png"), output_width=size, output_height=size)
-        print(f"wrote icon-{size}.png")
 
 
 if __name__ == "__main__":

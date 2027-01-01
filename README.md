@@ -160,7 +160,7 @@ Wrangler and its packages are pinned with their hashes in `tools/deploy/package-
 
 ## Home screen icon
 
-`site/manifest.webmanifest` lets phones add the dashboard to the home screen (no service worker: no offline mode, no background code). The icon is a radar over an Alpine ridge with a red ping. Small sizes use the browser-tab favicon (`site/favicon.svg`) as is; large ones are drawn by [`tools/icons.py`](tools/icons.py) (`pip install cairosvg`, then `python3 tools/icons.py`) with a sweep, an inner ring and a ping ring. The same script writes `site/mark.svg`, the drawing without its tile, shown at the top of the About page and in the social preview (`tools/og.py`). Tried and dropped: a Swiss map in dots (blurs at taskbar size), the Matterhorn (too heavy), a red dot in the top right corner (reads as a notification badge).
+`site/manifest.webmanifest` lets phones add the dashboard to the home screen (no service worker: no offline mode, no background code). The logo is a mountain made of dots, and one of them lights up, like an incident on the map. [`tools/icons.py`](tools/icons.py) draws every size (`pip install cairosvg`, then `python3 tools/icons.py`): the whole logo for the phones and for `site/mark.svg` (About page, social preview by `tools/og.py`), and a simpler one without the dots for the browser tab and the top bar (`site/favicon.svg`).
 
 ## Changelog
 
