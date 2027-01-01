@@ -100,7 +100,7 @@ button, select, input { font: inherit; color: inherit; }
 .topbar { display: flex; align-items: center; justify-content: space-between; height: 56px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--fg-strong); letter-spacing: .02em; }
 .brand:hover { color: var(--fg-strong); }
-/* Not the logo but an echo of it: the bar's lower line rises into the Alps, then flattens under the site's name. */
+/* Not the logo but an echo of it: the bar's lower line rises into the Alps and comes back to it. */
 .topbar .brand { align-self: stretch; }
 .brand img { align-self: flex-end; max-width: none; margin: 0 -284px -1px -36px; pointer-events: none; }
 /* The light of the site, one recipe: a tight halo and a wide faint one, in the element's colour (--c). It is lit when
