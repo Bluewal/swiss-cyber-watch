@@ -76,9 +76,10 @@ def svg(size: str = "large", shape: str = "", scale: float = 1.0) -> str:
     bare = size == "medium"
     (x, y), light, line, glow, reach, grid = {
         "small": ((226, 300), 50, 40, 150, 330, ""),
-        "medium": (LIGHT_MEDIUM, 42, 30, 125, 270, dots_medium()),
+        "medium": (LIGHT_MEDIUM, 27, 30, 125, 270, dots_medium()),
         "large": (LIGHT, 23, 23, 105, 270, dots())}[size]
-    ring = f'<circle cx="{x}" cy="{y}" r="37" fill="none" stroke="#FF8A5E" stroke-width="6.5"/>' if size == "large" else ""  # blurs when small
+    around, width = {"small": (0, 0), "medium": (46, 10), "large": (37, 6.5)}[size]  # a tab is too small for the ring
+    ring = f'<circle cx="{x}" cy="{y}" r="{around}" fill="none" stroke="#FF8A5E" stroke-width="{width}"/>' if around else ""
     shift = 256 * (1 - scale)
     clip = f'<clipPath id="c">{shape}</clipPath>' if shape else ""
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{"34 98 484 414" if bare else "0 0 512 512"}"><defs>{clip}'
