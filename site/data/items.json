@@ -1,5 +1,34 @@
 [
  {
+  "id": "4db68949512b6408",
+  "title": "Cyberangriffe und Datenlecks – Logistikkonzern Kühne+Nagel meldet Cyberangriff",
+  "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-logistikkonzern-kuehne-nagel-meldet-cyberangriff",
+  "source": "srf",
+  "source_name": "SRF News",
+  "kind": "press",
+  "lang": "de",
+  "published": "2027-01-01T19:55:10Z",
+  "category": "incident",
+  "swiss": true,
+  "ai_seat": "Feusisberg",
+  "ai_seat_q": 1,
+  "ai_category": "incident",
+  "ai_model": "deepseek-v4.1-flash-1214",
+  "ai_rev": "2026-12-28",
+  "ai_swiss": "yes",
+  "ai_place": "",
+  "ai_target": "Kühne+Nagel",
+  "ai_same": "bf17e4670e3514e4",
+  "first_seen": "2027-01-01T20:17:52Z",
+  "cluster": "bf17e4670e3514e4",
+  "places": [
+   "Feusisberg"
+  ],
+  "place_seat": true,
+  "org": "Kühne+Nagel",
+  "town": "Feusisberg"
+ },
+ {
   "id": "bf17e4670e3514e4",
   "title": "Kühne+Nagel von Cyberangriff betroffen",
   "link": "https://www.nau.ch/news/wirtschaft/kuhnenagel-von-cyberangriff-betroffen-67220730",
