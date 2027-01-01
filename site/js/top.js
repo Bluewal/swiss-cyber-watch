@@ -20,7 +20,6 @@ function renderStatus() {
   const degraded = ok < total * OPERATIONAL_SHARE || official.some((s) => !s.ok);
   $("p-status").textContent = stale ? "stale" : degraded ? "degraded" : "operational";
   lamp.className = "st " + (stale || degraded ? "warn" : "ok");
-  document.querySelector(".brand .dot").classList.toggle("warn", stale || degraded);
   $("p-status-item").classList.toggle("warn", stale || degraded);
   // "24 sources" when all work; "23/24 sources" when some do not, in amber only when the site is degraded.
   $("p-sources").textContent = ok === total ? `${total} sources` : `${ok}/${total} sources`;

@@ -19,7 +19,7 @@ const WORDS = {
   "A ransomware claim new to you: said by a criminal group, not confirmed. Only your browser keeps what you have seen.": "Une revendication nouvelle pour vous : c'est un groupe criminel qui le dit, rien n'est confirmé. Seul votre navigateur retient ce que vous avez vu.",
   // the tiles
   "Key figures": "Chiffres clés", "reported": "", "incidents": "incidents", "critical infra": "infra critiques", "structure": "", "web attacks": "attaques web",
-  "new ·": "nouveaux ·", "none in 90 days": "aucun en 90 jours", "most targeted country": "pays le plus visé", "not in the top 100 targets": "hors des 100 pays les plus visés",
+  "new ·": "nouveaux ·", "none in 90 days": "aucun en 90 jours", "· calm month": "· mois calme", "not in the top 100 targets": "hors des 100 pays les plus visés",
   "leak-site claims, not confirmed": "revendications, non confirmées",
   // the log
   "Reported incidents": "Incidents signalés", "Period of the incidents and the map": "Période des incidents et de la carte", "days": "jours", "d": "j", "months": "mois", "attacks": "attaques",
@@ -47,9 +47,9 @@ const WORDS = {
   "Solothurn": "Soleure", "St. Gallen": "Saint-Gall", "Thun": "Thoune", "Visp": "Viège", "Winterthur": "Winterthour", "Zug": "Zoug",
   // the reports to the authorities
   "Reported to the authorities": "Annoncé aux autorités", "by month": "par mois", "Mandatory reports of cyberattacks per month": "Annonces obligatoires de cyberattaques, par mois",
-  "Attacks that critical infrastructure must report by law to the OFCS, per month.": "Les attaques que les infrastructures critiques doivent annoncer à l'OFCS, par mois.",
-  "Names are not published.": "Les noms ne sont pas publiés.", "Source:": "Source :", "who must report, and how": "qui doit annoncer, et comment", "No data yet.": "Pas encore de données.",
-  "hacking": "piratage", "data leak": "fuite de données", "credential theft": "vol d'identifiants", "malware": "logiciel malveillant", "other or unknown": "autre ou inconnu",
+  "Mandatory for critical infrastructure.": "Obligatoire pour les infrastructures critiques.",
+  "Names are not published.": "Noms non publiés.", "Source:": "Source :", "who must report, and how": "qui doit annoncer, et comment", "No data yet.": "Pas encore de données.",
+  "hacking": "piratage", "data leak": "fuite de données", "credential theft": "vol d'identifiants", "malware": "logiciel malveillant", "other": "autre",
   // ransomware
   "Ransomware in Switzerland": "Ransomware en Suisse", "Weekly ransomware claims in Switzerland": "Revendications de ransomware en Suisse, par semaine",
   "Leak-site claims per week.": "Revendications publiées par semaine.", "Claimed by criminal groups, not confirmed incidents.": "Ce sont des groupes criminels qui l'affirment, pas des incidents confirmés.",
@@ -107,7 +107,7 @@ const FORMS = [
   [`(\\d+) min ago`, "il y a $1 min"], [`(\\d+) h ago`, "il y a $1 h"], [`(\\d+) h (\\d+) min ago`, "il y a $1 h $2"], [`(\\d+) days ago`, "il y a $1 jours"],
   [`(\\d+)d(\\*?)`, "$1 j$2"], [`(\\d+) weeks`, "$1 semaines"], [`(1|21|31|41|51)st`, (m) => (m[1] === "1" ? "1er" : `${m[1]}e`)], [`(\\d+)(?:nd|rd|th)`, "$1e"],
   [`latest (${AGE})`, "dernier [1]"], [`claims · latest (${AGE})`, "dernière [1]"], [`in (${M}) · usually (\\d+)`, "en [1] · d'habitude $2"],
-  [`most targeted · 1 unusual day`, "pays le plus visé · 1 jour inhabituel"], [`most targeted · (\\d+) unusual days`, "pays le plus visé · $1 jours inhabituels"], [`1 unusual day`, "1 jour inhabituel"], [`(\\d+) unusual days`, "$1 jours inhabituels"],
+  [`· 1 unusual day`, "· 1 j inhabituel"], [`· (\\d+) unusual days`, "· $1 j inhabituels"], [`1 unusual day`, "1 jour inhabituel"], [`(\\d+) unusual days`, "$1 jours inhabituels"],
   [`1 new`, "1 nouveau"], [`(\\d+) new`, "$1 nouveaux"], [`\\+1 new`, "+1 nouveau"], [`\\+(\\d+) new`, "+$1 nouveaux"],
   [`1 new article since you last saw it`, "1 nouvel article depuis votre dernière visite"], [`(\\d+) new articles since you last saw it`, "$1 nouveaux articles depuis votre dernière visite"],
   [`back in the news · first reported (${DATE})`, "de retour dans l'actu · signalé le [1]"], [`(yesterday|today|Yesterday|Today) · (${DATE})`, "[1] · [2]"], [`updated (${AGE})`, "mis à jour [1]"], [`updated (${DATE})`, "mis à jour le [1]"],
