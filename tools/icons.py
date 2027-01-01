@@ -60,15 +60,14 @@ def small():
     d=hd+rad('c',C,C,236,(0,'#A9CFFF',1),(1,BLUE,.55))+rad('d',240,170,300,(0,'#1D2F57',1),(1,'#0C152B',1))+lin('m',0,230,0,490,(0,'#3A74D2',1),(1,'#14294F',1))+lin('r',0,190,0,420,(0,'#CFE3FF',1),(.6,BLUE,1))+'<clipPath id="i"><circle cx="256" cy="256" r="236"/></clipPath>'
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs>{d}</defs><circle cx="256" cy="256" r="236" fill="url(#d)"/><g clip-path="url(#i)"><path d="M{C} {C}L{a1:.1f} {b1:.1f}A236 236 0 0 1 {a2:.1f} {b2:.1f}Z" fill="url(#c)"/>{hs}<polygon points="{P(R)} 540,520 -20,520" fill="url(#m)"/><polyline points="{P(R)}" fill="none" stroke="url(#r)" stroke-width="34" stroke-linejoin="round"/></g><circle cx="256" cy="256" r="236" fill="none" stroke="{BLUE}" stroke-width="26"/></svg>\n'
 def horizon() -> str:
-    """The top bar, 2 units to the pixel. Not the logo but an echo of it: the bar's own line rises into the Alps, the light
-    above them, then flattens under the site's name. The whole logo is on the About page, in the tab and on the phones."""
+    """The top bar, 2 units to the pixel. Not the logo but an echo of it: the bar's own line rises into the Alps, then
+    flattens under the site's name. Without the light: on the page, a red light means that something happened. The whole logo is on the About page, in the tab and on the phones."""
     line = 101
     front = ((-60, line), (-8, line), (16, 86), (30, 92), (72, 42), (92, 66), (108, 54), (150, 90), (172, 80), (204, 95), (236, 90),
              (276, 97), (322, 93), (372, 98.5), (430, 96.5), (500, 100), (580, line), (760, line))
     back = ((-60, 99), (-26, 94), (0, 78), (18, 84), (44, 66), (64, 76), (122, 38), (146, 60), (166, 52), (212, 84), (240, 78),
             (282, 89), (330, 84), (384, 92), (440, 89), (520, 97), (600, 96), (680, line), (760, line))
-    light, lit = hot(30, 32, 8.5, 15, 3, 32)
-    defs = (light + lin("f", 0, 46, 0, line, (0, "#3A74D2", .95), (.5, "#234F9F", .75), (1, "#14264C", .25))
+    defs = (lin("f", 0, 46, 0, line, (0, "#3A74D2", .95), (.5, "#234F9F", .75), (1, "#14264C", .25))
             + lin("b", 0, 44, 0, line, (0, "#24468A", .75), (1, "#14264C", .1))
             + lin("r", -60, 0, 640, 0, (0, BLUE, 0), (.07, BLUE, .9), (.2, "#CFE3FF", 1), (.28, "#8FC0FF", 1), (.42, BLUE, .85),
                   (.7, BLUE, .35), (1, BLUE, 0))
@@ -79,7 +78,7 @@ def horizon() -> str:
                 f'<polyline points="{P(points)}" fill="none" stroke="url(#{stroke})" stroke-width="{width}" stroke-linejoin="round"/>')
 
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 0 820 102"><defs>{defs}</defs>'
-            f'{ridge(back, "b", "q", 2.4)}{ridge(front, "f", "r", 3.6)}{lit}</svg>\n')
+            f'{ridge(back, "b", "q", 2.4)}{ridge(front, "f", "r", 3.6)}</svg>\n')
 
 
 def main() -> None:
