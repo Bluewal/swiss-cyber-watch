@@ -89,7 +89,7 @@ def main() -> None:
         (SITE / name).write_text(drawing, encoding="utf-8")
     for name, size, drawing in (("icon-32.png", 32, small()), ("icon-48.png", 48, small()), ("icon-64.png", 64, small()),
                                 ("icon-192.png", 192, large()), ("icon-512.png", 512, large()),
-                                ("icon-maskable-512.png", 512, large(scale=.82)), ("apple-touch-icon.png", 180, large(scale=.92))):
+                                ("icon-maskable-512.png", 512, large(scale=.82)), ("apple-touch-icon.png", 180, large(scale=.84))):
         cairosvg.svg2png(bytestring=drawing.encode(), write_to=str(SITE / name), output_width=size, output_height=size)
         print("wrote", name)
 
