@@ -103,15 +103,6 @@ button, select, input { font: inherit; color: inherit; }
 /* Not the logo but an echo of it: the bar's lower line rises into the Alps, then flattens under the site's name. */
 .topbar .brand { align-self: stretch; }
 .brand img { align-self: flex-end; max-width: none; margin: 0 -284px -1px -36px; pointer-events: none; }
-/* On the dashboard, once, when it opens: a beam passes over the summits, as a radar's. Nothing moves afterwards. */
-@media (prefers-reduced-motion: no-preference) {
-  .sweep { position: relative; }
-  .sweep::after { content: ""; position: absolute; left: -36px; bottom: -1px; width: 410px; height: 51px; pointer-events: none;
-    -webkit-mask: url(logo.svg) 0 0 / 100% 100% no-repeat; mask: url(logo.svg) 0 0 / 100% 100% no-repeat;
-    background: linear-gradient(105deg, transparent 42%, color-mix(in srgb, var(--blue) 24%, transparent) 47%, color-mix(in srgb, var(--fg-strong) 55%, transparent) 50%, transparent 50.6%) 100% 0 / 300% 100% no-repeat;
-    opacity: 0; animation: sweep 1.3s cubic-bezier(.35, .1, .3, 1) .35s 1; }
-}
-@keyframes sweep { from { background-position: 82% 0; opacity: 1; } 85% { opacity: 1; } to { background-position: 20% 0; opacity: 0; } }
 /* The light of the site, one recipe: a tight halo and a wide faint one, in the element's colour (--c). It is lit when
    something happened (an incident of the last 24 hours, an unusual day or month, something new to the reader, a
    fault), never for decoration nor for the claims of criminals. What is fine stays unlit. */

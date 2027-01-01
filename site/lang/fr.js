@@ -47,9 +47,9 @@ const WORDS = {
   "Solothurn": "Soleure", "St. Gallen": "Saint-Gall", "Thun": "Thoune", "Visp": "Viège", "Winterthur": "Winterthour", "Zug": "Zoug",
   // the reports to the authorities
   "Reported to the authorities": "Annoncé aux autorités", "by month": "par mois", "Mandatory reports of cyberattacks per month": "Annonces obligatoires de cyberattaques, par mois",
-  "Attacks that critical infrastructure must report by law to the OFCS, per month.": "Les attaques que les infrastructures critiques doivent annoncer à l'OFCS, par mois.",
-  "Names are not published.": "Les noms ne sont pas publiés.", "Source:": "Source :", "who must report, and how": "qui doit annoncer, et comment", "No data yet.": "Pas encore de données.",
-  "hacking": "piratage", "data leak": "fuite de données", "credential theft": "vol d'identifiants", "malware": "logiciel malveillant", "other or unknown": "autre ou inconnu",
+  "Mandatory for critical infrastructure.": "Obligatoire pour les infrastructures critiques.",
+  "Names are not published.": "Noms non publiés.", "Source:": "Source :", "who must report, and how": "qui doit annoncer, et comment", "No data yet.": "Pas encore de données.",
+  "hacking": "piratage", "data leak": "fuite de données", "credential theft": "vol d'identifiants", "malware": "logiciel malveillant", "other": "autre",
   // ransomware
   "Ransomware in Switzerland": "Ransomware en Suisse", "Weekly ransomware claims in Switzerland": "Revendications de ransomware en Suisse, par semaine",
   "Leak-site claims per week.": "Revendications publiées par semaine.", "Claimed by criminal groups, not confirmed incidents.": "Ce sont des groupes criminels qui l'affirment, pas des incidents confirmés.",

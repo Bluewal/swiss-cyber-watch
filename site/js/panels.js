@@ -257,12 +257,12 @@ function renderReports() {
       : last.before == null ? null : el("span", { class: "verdict", text: `${last.before} a year earlier` }));
   // One line, not a list: the site is about the incidents of the press. The types are published for the whole year.
   const total = Object.keys(REPORTS.months).filter((k) => k.startsWith(`${last.year}-`) && k <= last.key).reduce((sum, k) => sum + REPORTS.months[k], 0);
-  const types = (REPORTS.types || {})[last.year] || [], vague = (t) => /^(other|unknown)$/i.test(t.name);
-  const rest = types.filter(vague).reduce((sum, t) => sum + t.percent, 0);
+  // The first four, and the rest as one share, so that they add up; the detail is at the source, linked below.
+  const types = ((REPORTS.types || {})[last.year] || []).filter((t) => !/^(other|unknown)$/i.test(t.name)).slice(0, 4);
   // "DDoS" as written, "Credential Theft" in lower case.
   const name = (t) => (/^[A-Z][a-z]+( [A-Za-z][a-z]+)*$/.test(t.name) ? t.name.toLowerCase() : t.name);
-  const parts = types.filter((t) => !vague(t)).map((t) => [name(t), t.percent]);
-  if (rest) parts.push(["other or unknown", rest]);
+  const parts = types.map((t) => [name(t), t.percent]), rest = 100 - types.reduce((sum, t) => sum + t.percent, 0);
+  if (types.length && rest > 0) parts.push(["other", rest]);
   // A type and its share never part at the end of a line; the shares stand out, so the line is scanned, not read.
   $("reports-types").replaceChildren(el("b", { text: `${total} in ${last.year}` }),
     ...parts.map(([label, share]) => el("span", {}, `${label} `, el("b", { text: `${share} %` }))));
