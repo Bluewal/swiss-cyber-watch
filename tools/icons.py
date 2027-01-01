@@ -74,23 +74,26 @@ def svg(size: str = "large", shape: str = "", scale: float = 1.0) -> str:
     Shape: the clip, when nothing rounds it."""
     bare = size == "medium"
     (x, y), light, line, glow, reach, grid = {
-        "small": ((226, 300), 50, 40, 130, 330, ""),
-        "medium": (LIGHT_MEDIUM, 42, 30, 110, 270, dots_medium()),
-        "large": (LIGHT, 31, 23, 92, 270, dots())}[size]
+        "small": ((226, 300), 50, 40, 150, 330, ""),
+        "medium": (LIGHT_MEDIUM, 42, 30, 125, 270, dots_medium()),
+        "large": (LIGHT, 31, 23, 105, 270, dots())}[size]
     shift = 256 * (1 - scale)
     clip = f'<clipPath id="c">{shape}</clipPath>' if shape else ""
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{"34 98 484 414" if bare else "0 0 512 512"}"><defs>{clip}'
             f'<radialGradient id="b" cx=".42" cy=".36" r=".8"><stop offset="0" stop-color="#1A2848"/>'
             f'<stop offset="1" stop-color="#0B1222"/></radialGradient>'
-            f'<radialGradient id="g"><stop offset=".3" stop-color="{LIT}" stop-opacity=".26"/>'
+            f'<radialGradient id="g"><stop offset="0" stop-color="{LIT}" stop-opacity=".7"/>'
+            f'<stop offset=".38" stop-color="{LIT}" stop-opacity=".43"/><stop offset=".7" stop-color="{LIT}" stop-opacity=".11"/>'
             f'<stop offset="1" stop-color="{LIT}" stop-opacity="0"/></radialGradient>'
+            f'<radialGradient id="k"><stop offset="0" stop-color="#FFF6F0"/><stop offset=".35" stop-color="#FFDCCB"/>'
+            f'<stop offset=".72" stop-color="#FF9F7C"/><stop offset="1" stop-color="#FF7049"/></radialGradient>'
             f'<radialGradient id="l" gradientUnits="userSpaceOnUse" cx="{x}" cy="{y}" r="{reach}">'
             f'<stop offset="0" stop-color="#A9CCFF"/><stop offset=".4" stop-color="#7DB5FF"/>'
             f'<stop offset=".72" stop-color="{BLUE}"/></radialGradient></defs>'
             f'<g{" clip-path=" + chr(34) + "url(#c)" + chr(34) if shape else ""}>{"" if bare else BACK}'
             f'<g transform="translate({shift:.1f} {shift:.1f}) scale({scale})"><circle cx="{x}" cy="{y}" r="{glow}" fill="url(#g)"/>'
             f'<polyline points="{ridge(324 if bare else 0)}" fill="none" stroke="url(#l)" stroke-width="{line}" stroke-linejoin="round" stroke-linecap="round"/>'
-            f'{grid}<circle cx="{x}" cy="{y}" r="{light}" fill="{LIT}"/></g></g></svg>\n')
+            f'{grid}<circle cx="{x}" cy="{y}" r="{light}" fill="url(#k)"/></g></g></svg>\n')
 
 
 def main() -> None:
