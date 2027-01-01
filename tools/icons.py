@@ -3,7 +3,7 @@
 Run after changing the design:
     python3 tools/icons.py        (needs: pip install cairosvg)
 Writes site/favicon.svg and site/icon-32/48/64.png (small: the ridge and the light alone, the dots blur there),
-site/logo.svg (the top bar: fewer dots, larger), site/mark.svg (the whole logo in a disc, for the pages), site/icon-192.png, site/icon-512.png and
+site/logo.svg (the top bar: fewer dots, larger, straight on the page), site/mark.svg (the whole logo in a disc, for the pages), site/icon-192.png, site/icon-512.png and
 site/apple-touch-icon.png (the whole logo, full bleed: the phone rounds the corners) and site/icon-maskable-512.png
 (Android: content inside the safe circle).
 The dots sit on a lattice whose diagonals are the slopes. Tried on 2027-01-01 and dropped: the light on the summit
@@ -19,6 +19,7 @@ PEAK, SECOND = (200, 116), (200 + 7 * DX, 116 + 3 * DY)
 LIGHT = (PEAK[0], PEAK[1] + 6 * DY)
 LIGHT_MEDIUM = (PEAK[0], 308)
 FADE = ((0, "#FF7F55"), (.34, "#FF7F55"), (.42, "#D9634A"), (.56, "#A34A3E"), (.68, "#5E4466"), (.8, None), (1, None))
+BACK = '<rect width="512" height="512" fill="url(#b)"/>'
 
 
 def mix(a: str, b: str, t: float) -> str:
@@ -27,12 +28,14 @@ def mix(a: str, b: str, t: float) -> str:
     return "#" + "".join(f"{round(x + (y - x) * t):02x}" for x, y in pair)
 
 
-def ridge() -> str:
-    """The two peaks, drawn well past the edges so that a smaller icon still runs off them."""
+def ridge(foot: float = 0) -> str:
+    """The two peaks, drawn well past the edges so that a smaller icon still runs off them, or down to a foot."""
     slope, far = DY / DX, 300
     dip = (PEAK[0] + SECOND[0]) / 2 + (SECOND[1] - PEAK[1]) / slope / 2
-    points = ((-far, PEAK[1] + (PEAK[0] + far) * slope), PEAK, (dip, PEAK[1] + (dip - PEAK[0]) * slope), SECOND,
-              (512 + far, SECOND[1] + (512 + far - SECOND[0]) * slope))
+    left = PEAK[0] - (foot - PEAK[1]) / slope if foot else -far
+    right = SECOND[0] + (foot - SECOND[1]) / slope if foot else 512 + far
+    points = ((left, PEAK[1] + (PEAK[0] - left) * slope), PEAK, (dip, PEAK[1] + (dip - PEAK[0]) * slope), SECOND,
+              (right, SECOND[1] + (right - SECOND[0]) * slope))
     return " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
 
 
@@ -54,14 +57,14 @@ def dots() -> str:
 
 
 def dots_medium() -> str:
-    """The top bar, 36 pixels: the same mountain on a lattice nearly twice as wide."""
+    """The same mountain on a lattice nearly twice as wide, for 36 pixels."""
     out = []
-    for row in range(2, 8):
+    for row in range(2, 7):
         y = PEAK[1] + row * 48
         for col in range(-8, 9):
             x, away = PEAK[0] + col * 39, math.dist((PEAK[0] + col * 39, y), LIGHT_MEDIUM)
             inside = max(y - py - abs(x - px) * DY / DX for px, py in (PEAK, SECOND)) >= 62
-            if (row + col) % 2 or not inside or away < 5 or not 18 < x < 494:
+            if (row + col) % 2 or not inside or away < 5:
                 continue
             colour = FADE[0][1] if away < 70 else "#B04F3F" if away < 100 else mix("#4A86E0", "#28509A", (y - 250) / 220)
             out.append(f'<circle cx="{x}" cy="{y}" r="19" fill="{colour}"/>')
@@ -69,14 +72,16 @@ def dots_medium() -> str:
 
 
 def svg(size: str = "large", shape: str = "", scale: float = 1.0) -> str:
-    """The logo on 512 x 512. Small: no dots, a thicker ridge, a larger light. Shape: the clip, when nothing rounds it."""
+    """The logo on 512 x 512. Small: no dots, a thicker ridge, a larger light. Medium: the whole mountain, no background.
+    Shape: the clip, when nothing rounds it."""
+    bare = size == "medium"
     (x, y), light, line, glow, reach, grid = {
         "small": ((206, 294), 52, 40, 210, 330, ""),
         "medium": (LIGHT_MEDIUM, 40, 30, 165, 270, dots_medium()),
         "large": (LIGHT, 23, 20, 165, 270, dots())}[size]
     shift = 256 * (1 - scale)
     clip = f'<clipPath id="c">{shape}</clipPath>' if shape else ""
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs>{clip}'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{"-50 70 600 415" if bare else "0 0 512 512"}"><defs>{clip}'
             f'<radialGradient id="b" cx=".42" cy=".36" r=".8"><stop offset="0" stop-color="#1A2848"/>'
             f'<stop offset="1" stop-color="#0B1222"/></radialGradient>'
             f'<radialGradient id="g"><stop offset="0" stop-color="#FF6A45" stop-opacity=".8"/>'
@@ -87,9 +92,9 @@ def svg(size: str = "large", shape: str = "", scale: float = 1.0) -> str:
             f'<radialGradient id="l" gradientUnits="userSpaceOnUse" cx="{x}" cy="{y}" r="{reach}">'
             f'<stop offset="0" stop-color="#A9CCFF"/><stop offset=".4" stop-color="#7DB5FF"/>'
             f'<stop offset=".72" stop-color="{BLUE}"/></radialGradient></defs>'
-            f'<g{" clip-path=" + chr(34) + "url(#c)" + chr(34) if shape else ""}><rect width="512" height="512" fill="url(#b)"/>'
+            f'<g{" clip-path=" + chr(34) + "url(#c)" + chr(34) if shape else ""}>{"" if bare else BACK}'
             f'<g transform="translate({shift:.1f} {shift:.1f}) scale({scale})"><circle cx="{x}" cy="{y}" r="{glow}" fill="url(#g)"/>'
-            f'<polyline points="{ridge()}" fill="none" stroke="url(#l)" stroke-width="{line}" stroke-linejoin="round"/>'
+            f'<polyline points="{ridge(404 if bare else 0)}" fill="none" stroke="url(#l)" stroke-width="{line}" stroke-linejoin="round" stroke-linecap="round"/>'
             f'{grid}<circle cx="{x}" cy="{y}" r="{light}" fill="url(#k)"/></g></g></svg>\n')
 
 
@@ -98,7 +103,7 @@ def main() -> None:
     rounded = '<rect width="512" height="512" rx="112"/>'
     tile = svg("small", rounded)
     (SITE / "favicon.svg").write_text(tile, encoding="utf-8")
-    (SITE / "logo.svg").write_text(svg("medium", rounded), encoding="utf-8")
+    (SITE / "logo.svg").write_text(svg("medium"), encoding="utf-8")
     (SITE / "mark.svg").write_text(svg(shape='<circle cx="256" cy="256" r="256"/>'), encoding="utf-8")
     for name, size, source in (("icon-32.png", 32, tile), ("icon-48.png", 48, tile), ("icon-64.png", 64, tile),
                                ("icon-192.png", 192, svg()), ("icon-512.png", 512, svg()),
