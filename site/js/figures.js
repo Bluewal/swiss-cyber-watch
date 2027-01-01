@@ -35,8 +35,8 @@ function dayBars(values, color, colors, dim) {
   return root;
 }
 
-// Switzerland's daily share of web attacks: bars from zero (a small move stays small), the usual level
-// (the 90-day median) as a dashed line, unusual days (over twice that median) in red, as on the Radar chart.
+// Switzerland's daily share of web attacks: bars from zero (a small move stays small), unusual days
+// (over twice the usual level, the 90-day median) in red, as on the Radar chart. The usual level itself is drawn there only.
 function shareBars(values, typical, odd) {
   const W = 200, H = 30, n = values.length, gap = n > 40 ? 0.6 : 1.5, bw = W / n - gap;
   const max = Math.max(1e-9, ...values, typical * 1.25);
@@ -48,11 +48,6 @@ function shareBars(values, typical, odd) {
     r.style.setProperty("--i", k);
     root.append(r);
   });
-  if (typical > 0) {
-    const y = (H - (typical / max) * H).toFixed(1);
-    root.append(svg("line", { x1: 0, x2: W, y1: y, y2: y, stroke: C.line, "stroke-width": 1,
-      "stroke-dasharray": "3 3", "vector-effect": "non-scaling-stroke", opacity: 0.7, class: "typical" }));
-  }
   return root;
 }
 
@@ -157,10 +152,10 @@ function renderBrief() {
     const ranks = keys.map((k) => rd[k] && rd[k].rank).filter(Boolean).sort((a, b) => a - b);
     const rank = ranks.length ? ranks[Math.floor(ranks.length / 2)] : null;
     const n = odd.filter(Boolean).length;
-    // The figure is the median rank; the bars are the daily share (higher = more targeted), with the usual
-    // share dashed, so a reader sees at once whether the period was quiet.
+    // The figure is the median rank; the bars are the daily share (higher = more targeted). The line
+    // below says whether the period was quiet: "calm", or how many days were unusual.
     const t = tile("k-web", "", "web attacks", 0, shareBars(shares, typical, odd),
-      !rank ? "not in the top 100 targets" : n ? `most targeted · ${n} unusual ${n > 1 ? "days" : "day"}` : "most targeted country", "h-radar", null, `${RADAR_DAYS}d`);
+      !rank ? "not in the top 100 targets" : n ? `most targeted · ${n} unusual ${n > 1 ? "days" : "day"}` : "most targeted · calm", "h-radar", null, `${RADAR_DAYS}d`);
     const num = t.querySelector(".num .v");
     num.dataset.v = ""; num.textContent = rank ? ordinal(rank) : "100+";
     t.classList.toggle("lit", odd[odd.length - 1]);

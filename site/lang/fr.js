@@ -19,7 +19,7 @@ const WORDS = {
   "A ransomware claim new to you: said by a criminal group, not confirmed. Only your browser keeps what you have seen.": "Une revendication nouvelle pour vous : c'est un groupe criminel qui le dit, rien n'est confirmé. Seul votre navigateur retient ce que vous avez vu.",
   // the tiles
   "Key figures": "Chiffres clés", "reported": "", "incidents": "incidents", "critical infra": "infra critiques", "structure": "", "web attacks": "attaques web",
-  "new ·": "nouveaux ·", "none in 90 days": "aucun en 90 jours", "most targeted country": "pays le plus visé", "not in the top 100 targets": "hors des 100 pays les plus visés",
+  "new ·": "nouveaux ·", "none in 90 days": "aucun en 90 jours", "most targeted · calm": "pays visé · calme", "not in the top 100 targets": "hors des 100 pays les plus visés",
   "leak-site claims, not confirmed": "revendications, non confirmées",
   // the log
   "Reported incidents": "Incidents signalés", "Period of the incidents and the map": "Période des incidents et de la carte", "days": "jours", "d": "j", "months": "mois", "attacks": "attaques",
@@ -107,7 +107,7 @@ const FORMS = [
   [`(\\d+) min ago`, "il y a $1 min"], [`(\\d+) h ago`, "il y a $1 h"], [`(\\d+) h (\\d+) min ago`, "il y a $1 h $2"], [`(\\d+) days ago`, "il y a $1 jours"],
   [`(\\d+)d(\\*?)`, "$1 j$2"], [`(\\d+) weeks`, "$1 semaines"], [`(1|21|31|41|51)st`, (m) => (m[1] === "1" ? "1er" : `${m[1]}e`)], [`(\\d+)(?:nd|rd|th)`, "$1e"],
   [`latest (${AGE})`, "dernier [1]"], [`claims · latest (${AGE})`, "dernière [1]"], [`in (${M}) · usually (\\d+)`, "en [1] · d'habitude $2"],
-  [`most targeted · 1 unusual day`, "pays le plus visé · 1 jour inhabituel"], [`most targeted · (\\d+) unusual days`, "pays le plus visé · $1 jours inhabituels"], [`1 unusual day`, "1 jour inhabituel"], [`(\\d+) unusual days`, "$1 jours inhabituels"],
+  [`most targeted · 1 unusual day`, "pays visé · 1 j inhabituel"], [`most targeted · (\\d+) unusual days`, "pays visé · $1 j inhabituels"], [`1 unusual day`, "1 jour inhabituel"], [`(\\d+) unusual days`, "$1 jours inhabituels"],
   [`1 new`, "1 nouveau"], [`(\\d+) new`, "$1 nouveaux"], [`\\+1 new`, "+1 nouveau"], [`\\+(\\d+) new`, "+$1 nouveaux"],
   [`1 new article since you last saw it`, "1 nouvel article depuis votre dernière visite"], [`(\\d+) new articles since you last saw it`, "$1 nouveaux articles depuis votre dernière visite"],
   [`back in the news · first reported (${DATE})`, "de retour dans l'actu · signalé le [1]"], [`(yesterday|today|Yesterday|Today) · (${DATE})`, "[1] · [2]"], [`updated (${AGE})`, "mis à jour [1]"], [`updated (${DATE})`, "mis à jour le [1]"],
