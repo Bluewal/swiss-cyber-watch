@@ -19,7 +19,7 @@
    }
   },
   "2026-12": {
-   "complete": false,
+   "complete": true,
    "press": {
     "stories": 140,
     "by_category": {
@@ -34,10 +34,26 @@
    },
    "ransomware_claims": 50,
    "radar": {
-    "share_avg": 0.5701,
+    "share_avg": 0.5678,
     "rank_median": 18,
-    "days": 30
+    "days": 31
    }
+  },
+  "2027-01": {
+   "complete": false,
+   "press": {
+    "stories": 0,
+    "by_category": {
+     "incident": 0,
+     "law": 0,
+     "advisory": 0,
+     "policy": 0,
+     "other": 0
+    },
+    "official": 0,
+    "partial": false
+   },
+   "ransomware_claims": 0
   }
  },
  "note": "Monthly totals only. press: Swiss stories by first month (partial = collection started during that month); ransomware_claims: Ransomware.live claims against Swiss organisations; radar: Switzerland's share of web attacks mitigated by Cloudflare."

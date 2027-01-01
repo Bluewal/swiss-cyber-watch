@@ -1,11 +1,6 @@
 {
  "daily": [
   {
-   "day": "2026-10-03",
-   "incident": 0,
-   "other": 0
-  },
-  {
    "day": "2026-10-04",
    "incident": 0,
    "other": 0
@@ -449,12 +444,17 @@
    "day": "2026-12-31",
    "incident": 1,
    "other": 4
+  },
+  {
+   "day": "2027-01-01",
+   "incident": 0,
+   "other": 0
   }
  ],
  "ransomware": {
   "last30": 48,
-  "ytd": 148,
-  "year": 2026,
+  "ytd": 0,
+  "year": 2027,
   "top_group_30d": {
    "name": "ven0m",
    "count": 24
@@ -688,7 +688,7 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2026-12-31T23:47:49Z",
+  "generated": "2027-01-01T00:17:54Z",
   "7": {
    "since": "2026-12-25T23:00:00Z",
    "stories": 33,
