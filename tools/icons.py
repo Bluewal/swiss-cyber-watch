@@ -7,18 +7,18 @@ site/logo.svg (the top bar: fewer dots, larger, straight on the page), site/mark
 site/apple-touch-icon.png (the whole logo, full bleed: the phone rounds the corners) and site/icon-maskable-512.png
 (Android: content inside the safe circle).
 The dots sit on a lattice whose diagonals are the slopes. Tried on 2027-01-01 and dropped: the light on the summit
-(a volcano), in the sky (a sunset), a ring around it all (the phone and X already cut a shape), and no glow.
+(a volcano), in the sky (a sunset), its heat on the dots around it (a volcano again), a ring around it all (the
+phone and X already cut a shape), the ridge as a monitored signal (a heartbeat), a viewfinder (a camera).
 """
 import math
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / "site"
-BLUE, RED = "#5AA2FF", "#F0563A"
+BLUE, LIT = "#5AA2FF", "#FF6A3D"
 DX, DY = 22, 27  # half a column and a row: every other node, so the slopes run along the dots
 PEAK, SECOND = (220, 122), (220 + 7 * DX, 122 + 3 * DY)
 LIGHT = (PEAK[0], PEAK[1] + 6 * DY)
 LIGHT_MEDIUM = (PEAK[0], PEAK[1] + 4 * 48)
-FADE = ((0, "#FF7F55"), (.34, "#FF7F55"), (.42, "#DE6649"), (.56, "#A8493B"), (.62, "#A8493B"), (.63, None), (1, None))
 BACK = '<rect width="512" height="512" fill="url(#b)"/>'
 
 
@@ -47,11 +47,9 @@ def dots() -> str:
             x = PEAK[0] + col * DX
             inside = max(y - py - abs(x - px) * DY / DX for px, py in (PEAK, SECOND)) >= 2 * DY - .5
             away = math.dist((x, y), LIGHT)
-            if (row + col) % 2 or not inside or away < 5 or math.dist((x, y), (256, 256)) > 226:
+            if (row + col) % 2 or not inside or away < 46 or math.dist((x, y), (256, 256)) > 226:
                 continue
-            cold, t = mix("#3F78D0", "#1E3E78", (y - 250) / 190), min(1, away / 130)
-            (a, near), (b, next_) = next(pair for pair in zip(FADE, FADE[1:]) if t <= pair[1][0])
-            colour = mix(near or cold, next_ or cold, (t - a) / (b - a))
+            colour = mix("#3F78D0", "#1E3E78", (y - 250) / 190)
             out.append(f'<circle cx="{x}" cy="{y}" r="{10.2 * (1 - .3 * max(0, (y - 300) / 170)):.1f}" fill="{colour}"/>')
     return "".join(out)
 
@@ -64,9 +62,9 @@ def dots_medium() -> str:
         for col in range(-8, 9):
             x, away = PEAK[0] + col * 39, math.dist((PEAK[0] + col * 39, y), LIGHT_MEDIUM)
             inside = max(y - py - abs(x - px) * DY / DX for px, py in (PEAK, SECOND)) >= 62
-            if (row + col) % 2 or not inside or away < 5 or math.dist((x, y), (282, 278)) > 220:
+            if (row + col) % 2 or not inside or away < 64 or math.dist((x, y), (282, 278)) > 220:
                 continue
-            colour = FADE[0][1] if away < 70 else "#B04F3F" if away < 100 else mix("#4A86E0", "#28509A", (y - 250) / 220)
+            colour = mix("#4A86E0", "#28509A", (y - 250) / 220)
             out.append(f'<circle cx="{x}" cy="{y}" r="{19 * (1 - .16 * max(0, (y - 330) / 130)):.1f}" fill="{colour}"/>')
     return "".join(out)
 
@@ -76,26 +74,23 @@ def svg(size: str = "large", shape: str = "", scale: float = 1.0) -> str:
     Shape: the clip, when nothing rounds it."""
     bare = size == "medium"
     (x, y), light, line, glow, reach, grid = {
-        "small": ((226, 300), 52, 40, 210, 330, ""),
-        "medium": (LIGHT_MEDIUM, 40, 30, 165, 270, dots_medium()),
-        "large": (LIGHT, 23, 23, 165, 270, dots())}[size]
+        "small": ((226, 300), 50, 40, 130, 330, ""),
+        "medium": (LIGHT_MEDIUM, 42, 30, 110, 270, dots_medium()),
+        "large": (LIGHT, 31, 23, 92, 270, dots())}[size]
     shift = 256 * (1 - scale)
     clip = f'<clipPath id="c">{shape}</clipPath>' if shape else ""
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{"34 98 484 414" if bare else "0 0 512 512"}"><defs>{clip}'
             f'<radialGradient id="b" cx=".42" cy=".36" r=".8"><stop offset="0" stop-color="#1A2848"/>'
             f'<stop offset="1" stop-color="#0B1222"/></radialGradient>'
-            f'<radialGradient id="g"><stop offset="0" stop-color="#FF6A45" stop-opacity=".8"/>'
-            f'<stop offset=".2" stop-color="{RED}" stop-opacity=".42"/><stop offset=".5" stop-color="{RED}" stop-opacity=".12"/>'
-            f'<stop offset="1" stop-color="{RED}" stop-opacity="0"/></radialGradient>'
-            f'<radialGradient id="k"><stop offset="0" stop-color="#FFF6F0"/><stop offset=".35" stop-color="#FFDCCB"/>'
-            f'<stop offset=".72" stop-color="#FF9F7C"/><stop offset="1" stop-color="#FF7049"/></radialGradient>'
+            f'<radialGradient id="g"><stop offset=".3" stop-color="{LIT}" stop-opacity=".26"/>'
+            f'<stop offset="1" stop-color="{LIT}" stop-opacity="0"/></radialGradient>'
             f'<radialGradient id="l" gradientUnits="userSpaceOnUse" cx="{x}" cy="{y}" r="{reach}">'
             f'<stop offset="0" stop-color="#A9CCFF"/><stop offset=".4" stop-color="#7DB5FF"/>'
             f'<stop offset=".72" stop-color="{BLUE}"/></radialGradient></defs>'
             f'<g{" clip-path=" + chr(34) + "url(#c)" + chr(34) if shape else ""}>{"" if bare else BACK}'
             f'<g transform="translate({shift:.1f} {shift:.1f}) scale({scale})"><circle cx="{x}" cy="{y}" r="{glow}" fill="url(#g)"/>'
             f'<polyline points="{ridge(324 if bare else 0)}" fill="none" stroke="url(#l)" stroke-width="{line}" stroke-linejoin="round" stroke-linecap="round"/>'
-            f'{grid}<circle cx="{x}" cy="{y}" r="{light}" fill="url(#k)"/></g></g></svg>\n')
+            f'{grid}<circle cx="{x}" cy="{y}" r="{light}" fill="{LIT}"/></g></g></svg>\n')
 
 
 def main() -> None:
