@@ -94,8 +94,8 @@ function renderBrief() {
     countUp(t.querySelector(".num .v"), value);
     const spark = t.querySelector(".spark");
     spark.replaceChildren(bars);
-    // sub: a string, or [words left out on narrow screens, words].
-    if (Array.isArray(sub)) t.querySelector(".k-meta").replaceChildren(el("span", { class: "k-wide", text: sub[0] }), sub[1]);
+    // sub: a string, or [optional start, words, optional end]: the optional parts are left out on narrow screens.
+    if (Array.isArray(sub)) t.querySelector(".k-meta").replaceChildren(el("span", { class: "k-wide", text: sub[0] }), sub[1], el("span", { class: "k-wide", text: sub[2] || "" }));
     else t.querySelector(".k-meta").textContent = sub;
     return t;
   };
@@ -153,9 +153,9 @@ function renderBrief() {
     const rank = ranks.length ? ranks[Math.floor(ranks.length / 2)] : null;
     const n = odd.filter(Boolean).length;
     // The figure is the median rank; the bars are the daily share (higher = more targeted). The line
-    // below says whether the period was quiet: "calm", or how many days were unusual.
+    // below says whether the period was quiet: "calm month", or how many days were unusual.
     const t = tile("k-web", "", "web attacks", 0, shareBars(shares, typical, odd),
-      !rank ? "not in the top 100 targets" : n ? `most targeted · ${n} unusual ${n > 1 ? "days" : "day"}` : "most targeted · calm", "h-radar", null, `${RADAR_DAYS}d`);
+      !rank ? "not in the top 100 targets" : ["", "most targeted", n ? ` · ${n} unusual ${n > 1 ? "days" : "day"}` : " · calm month"], "h-radar", null, `${RADAR_DAYS}d`);
     const num = t.querySelector(".num .v");
     num.dataset.v = ""; num.textContent = rank ? ordinal(rank) : "100+";
     t.classList.toggle("lit", odd[odd.length - 1]);
