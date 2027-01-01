@@ -3,7 +3,7 @@
 Run after changing the design:
     python3 tools/icons.py        (needs: pip install cairosvg)
 Writes site/favicon.svg and site/icon-32/48/64.png (small: the ridge and the light alone, the dots blur there),
-site/mark.svg (the whole logo in a disc, for the pages), site/icon-192.png, site/icon-512.png and
+site/logo.svg (the top bar: fewer dots, larger), site/mark.svg (the whole logo in a disc, for the pages), site/icon-192.png, site/icon-512.png and
 site/apple-touch-icon.png (the whole logo, full bleed: the phone rounds the corners) and site/icon-maskable-512.png
 (Android: content inside the safe circle).
 The dots sit on a lattice whose diagonals are the slopes. Tried on 2027-01-01 and dropped: the light on the summit
@@ -17,6 +17,7 @@ BLUE, RED = "#5AA2FF", "#F0563A"
 DX, DY = 22, 27  # half a column and a row: every other node, so the slopes run along the dots
 PEAK, SECOND = (200, 116), (200 + 7 * DX, 116 + 3 * DY)
 LIGHT = (PEAK[0], PEAK[1] + 6 * DY)
+LIGHT_MEDIUM = (PEAK[0], 308)
 FADE = ((0, "#FF7F55"), (.34, "#FF7F55"), (.42, "#D9634A"), (.56, "#A34A3E"), (.68, "#5E4466"), (.8, None), (1, None))
 
 
@@ -52,10 +53,27 @@ def dots() -> str:
     return "".join(out)
 
 
-def svg(small: bool = False, shape: str = "", scale: float = 1.0) -> str:
+def dots_medium() -> str:
+    """The top bar, 36 pixels: the same mountain on a lattice nearly twice as wide."""
+    out = []
+    for row in range(2, 8):
+        y = PEAK[1] + row * 48
+        for col in range(-8, 9):
+            x, away = PEAK[0] + col * 39, math.dist((PEAK[0] + col * 39, y), LIGHT_MEDIUM)
+            inside = max(y - py - abs(x - px) * DY / DX for px, py in (PEAK, SECOND)) >= 62
+            if (row + col) % 2 or not inside or away < 5 or not 18 < x < 494:
+                continue
+            colour = FADE[0][1] if away < 70 else "#B04F3F" if away < 100 else mix("#4A86E0", "#28509A", (y - 250) / 220)
+            out.append(f'<circle cx="{x}" cy="{y}" r="19" fill="{colour}"/>')
+    return "".join(out)
+
+
+def svg(size: str = "large", shape: str = "", scale: float = 1.0) -> str:
     """The logo on 512 x 512. Small: no dots, a thicker ridge, a larger light. Shape: the clip, when nothing rounds it."""
-    x, y = (206, 294) if small else LIGHT
-    light, line, glow, reach = (52, 40, 210, 330) if small else (23, 20, 165, 270)
+    (x, y), light, line, glow, reach, grid = {
+        "small": ((206, 294), 52, 40, 210, 330, ""),
+        "medium": (LIGHT_MEDIUM, 40, 30, 165, 270, dots_medium()),
+        "large": (LIGHT, 23, 20, 165, 270, dots())}[size]
     shift = 256 * (1 - scale)
     clip = f'<clipPath id="c">{shape}</clipPath>' if shape else ""
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs>{clip}'
@@ -72,13 +90,15 @@ def svg(small: bool = False, shape: str = "", scale: float = 1.0) -> str:
             f'<g{" clip-path=" + chr(34) + "url(#c)" + chr(34) if shape else ""}><rect width="512" height="512" fill="url(#b)"/>'
             f'<g transform="translate({shift:.1f} {shift:.1f}) scale({scale})"><circle cx="{x}" cy="{y}" r="{glow}" fill="url(#g)"/>'
             f'<polyline points="{ridge()}" fill="none" stroke="url(#l)" stroke-width="{line}" stroke-linejoin="round"/>'
-            f'{"" if small else dots()}<circle cx="{x}" cy="{y}" r="{light}" fill="url(#k)"/></g></g></svg>\n')
+            f'{grid}<circle cx="{x}" cy="{y}" r="{light}" fill="url(#k)"/></g></g></svg>\n')
 
 
 def main() -> None:
     import cairosvg
-    tile = svg(small=True, shape='<rect width="512" height="512" rx="112"/>')
+    rounded = '<rect width="512" height="512" rx="112"/>'
+    tile = svg("small", rounded)
     (SITE / "favicon.svg").write_text(tile, encoding="utf-8")
+    (SITE / "logo.svg").write_text(svg("medium", rounded), encoding="utf-8")
     (SITE / "mark.svg").write_text(svg(shape='<circle cx="256" cy="256" r="256"/>'), encoding="utf-8")
     for name, size, source in (("icon-32.png", 32, tile), ("icon-48.png", 48, tile), ("icon-64.png", 64, tile),
                                ("icon-192.png", 192, svg()), ("icon-512.png", 512, svg()),
