@@ -59,15 +59,43 @@ def small():
     hd,hs=hot(150,168,50,0,0,112);R=[(-20,520),(250,232),(330,322),(376,278),(540,430)];(a1,b1),(a2,b2)=at(12,236),at(64,236)
     d=hd+rad('c',C,C,236,(0,'#A9CFFF',1),(1,BLUE,.55))+rad('d',240,170,300,(0,'#1D2F57',1),(1,'#0C152B',1))+lin('m',0,230,0,490,(0,'#3A74D2',1),(1,'#14294F',1))+lin('r',0,190,0,420,(0,'#CFE3FF',1),(.6,BLUE,1))+'<clipPath id="i"><circle cx="256" cy="256" r="236"/></clipPath>'
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs>{d}</defs><circle cx="256" cy="256" r="236" fill="url(#d)"/><g clip-path="url(#i)"><path d="M{C} {C}L{a1:.1f} {b1:.1f}A236 236 0 0 1 {a2:.1f} {b2:.1f}Z" fill="url(#c)"/>{hs}<polygon points="{P(R)} 540,520 -20,520" fill="url(#m)"/><polyline points="{P(R)}" fill="none" stroke="url(#r)" stroke-width="34" stroke-linejoin="round"/></g><circle cx="256" cy="256" r="236" fill="none" stroke="{BLUE}" stroke-width="26"/></svg>\n'
-def horizon():
-    """the top bar: no disc. The line under the bar rises into the mountain and comes back to it."""
-    B=99.5;R=[(0,B),(26,B),(50,80),(61,87),(94,45),(113,67),(124,57),(174,B),(212,B)]
-    hx,hy=54,32;hd,hs=hot(hx,hy,8.5,14.5,3,32)
-    o=(99,52);L=52
-    pt=lambda a:(o[0]+L*math.sin(math.radians(a)),o[1]-L*math.cos(math.radians(a)))
-    (a1,b1),(a2,b2)=pt(20),pt(64)
-    d=hd+rad('c',*o,L,(0,'#9CC9FF',.75),(.5,BLUE,.36),(1,BLUE,0))+lin('m',0,46,0,100,(0,'#3A74D2',.85),(1,'#1B3A78',.12))+lin('r',0,0,212,0,(0,BLUE,0),(.2,BLUE,1),(.46,'#CFE3FF',1),(.66,'#7DB5FF',1),(.84,BLUE,.9),(1,BLUE,0))
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 102"><defs>{d}</defs><path d="M{o[0]} {o[1]}L{a1:.1f} {b1:.1f}A{L} {L} 0 0 1 {a2:.1f} {b2:.1f}Z" fill="url(#c)"/>{hs}<polygon points="{P(R[1:-1])}" fill="url(#m)"/><polyline points="{P(R)}" fill="none" stroke="url(#r)" stroke-width="5" stroke-linejoin="round"/></svg>\n'
+def horizon() -> str:
+    """The top bar, 2 units to the pixel. The foot of the drawing lies on the bar's own line: as thin as it at both ends
+    (1 pixel), then thicker and bluer as the line bends up into the slope, so that no join shows."""
+    line, width = 101, 5
+    left, right = ((-34, line), (16, line), (34, line), (48, 82)), ((140, 71), (166, line), (186, line), (290, line))
+
+    def bend(a, b, c, d):
+        """A tail, then a curve into the slope, its stroke going from the bar's line to the ridge's."""
+        path = [(a[0] + (b[0] - a[0]) * k / 4, a[1] + (b[1] - a[1]) * k / 4) for k in range(4)]
+        path += [tuple((1 - k / 12) ** 2 * p + 2 * k / 12 * (1 - k / 12) * q + (k / 12) ** 2 * r for p, q, r in zip(b, c, d))
+                 for k in range(13)]
+        up, down = [], []
+        for n, (x, y) in enumerate(path):
+            (x1, y1), (x2, y2) = path[max(0, n - 1)], path[min(len(path) - 1, n + 1)]
+            size = math.hypot(x2 - x1, y2 - y1)
+            far = max(0, n - 4) / 12
+            half = (2 + (width - 2) * far * far * (3 - 2 * far)) / 2
+            nx, ny = -(y2 - y1) / size * half, (x2 - x1) / size * half
+            up.append((round(x - nx, 2), round(y - ny, 2)))
+            down.append((round(x + nx, 2), round(y + ny, 2)))
+        return path, f'<polygon points="{P(up + down[::-1])}" fill="url(#r)"/>'
+
+    foot, rise = bend(*left)
+    back, fall = bend(*right[::-1])
+    ridge = [foot[-1], (53, 78), (64, 85), (96, 45), (114, 66), (125, 57), back[-1]]
+    light, lit = hot(56, 31, 8.5, 14.5, 3, 31)
+    top, reach = (101, 52), 52
+    (a1, b1), (a2, b2) = ((top[0] + reach * math.sin(math.radians(a)), top[1] - reach * math.cos(math.radians(a))) for a in (20, 64))
+    defs = (light + rad("c", *top, reach, (0, "#9CC9FF", .75), (.5, BLUE, .36), (1, BLUE, 0))
+            + lin("m", 0, 46, 0, 101, (0, "#3A74D2", .85), (.6, "#2350A0", .42), (1, "#1B3A78", 0))
+            + lin("r", -34, 0, 290, 0, (0, BLUE, 0), (.17, BLUE, .7), (.26, BLUE, 1), (.4, "#CFE3FF", 1), (.5, "#7DB5FF", 1),
+                  (.62, BLUE, .95), (.7, BLUE, .6), (1, BLUE, 0)))
+    body = foot[4:] + ridge[1:-1] + back[:3:-1]
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-34 0 324 102"><defs>{defs}</defs>'
+            f'<path d="M{top[0]} {top[1]}L{a1:.1f} {b1:.1f}A{reach} {reach} 0 0 1 {a2:.1f} {b2:.1f}Z" fill="url(#c)"/>{lit}'
+            f'<polygon points="{P([(round(x, 1), round(y, 1)) for x, y in body])}" fill="url(#m)"/>{rise}{fall}'
+            f'<polyline points="{P(ridge)}" fill="none" stroke="url(#r)" stroke-width="{width}" stroke-linejoin="round" stroke-linecap="round"/></svg>\n')
 
 
 def main() -> None:
