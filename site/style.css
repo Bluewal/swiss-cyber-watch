@@ -100,6 +100,9 @@ button, select, input { font: inherit; color: inherit; }
 .topbar { display: flex; align-items: center; justify-content: space-between; height: 56px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--fg-strong); letter-spacing: .02em; }
 .brand:hover { color: var(--fg-strong); }
+/* The logo is not set on the bar, it grows out of it: its foot lies on the bar's lower line, which rises into the mountain. */
+.topbar .brand { align-self: stretch; }
+.brand img { align-self: flex-end; margin: 0 -4px -1px -10px; }
 /* The light of the site, one recipe: a tight halo and a wide faint one, in the element's colour (--c). It is lit when
    something happened (an incident of the last 24 hours, an unusual day or month, something new to the reader, a
    fault), never for decoration nor for the claims of criminals. What is fine stays unlit. */
@@ -891,7 +894,7 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
   html[lang="fr"] .inc-day { gap: 7px; }
   html[lang="fr"] .kpi .k-lbl { letter-spacing: -.02em; white-space: nowrap; }  /* longer words */
 }
-@media (max-width: 430px) {
+@media (max-width: 470px) {
   .brand-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 

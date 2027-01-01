@@ -1,115 +1,83 @@
-"""Draw the logo and the app icons: a mountain made of dots, and one of them lights up, like an incident on the map.
+"""Draw the logo and the app icons: a radar over the Alps, and the incident it has just found.
 
 Run after changing the design:
     python3 tools/icons.py        (needs: pip install cairosvg)
-Writes site/favicon.svg and site/icon-32/48/64.png (small: the ridge and the light alone, the dots blur there),
-site/logo.svg (the top bar: fewer dots, larger, straight on the page), site/mark.svg (the whole logo in a disc, for the pages), site/icon-192.png, site/icon-512.png and
-site/apple-touch-icon.png (the whole logo, full bleed: the phone rounds the corners) and site/icon-maskable-512.png
-(Android: content inside the safe circle).
-The dots sit on a lattice whose diagonals are the slopes. Tried on 2027-01-01 and dropped: the light on the summit
-(a volcano), in the sky (a sunset), its heat on the dots around it (a volcano again), a ring around it all (the
-phone and X already cut a shape), the ridge as a monitored signal (a heartbeat), a viewfinder (a camera),
-a radar behind the mountain (too much, or a beam of light when kept soft). The ring around the light is what stays of the radar.
+Three drawings of one idea, each for its size:
+  large()    the whole logo: site/mark.svg (pages, and the social preview by tools/og.py), icon-192/512, the phone icons
+  small()    the rim, one ridge, the beam and the light: site/favicon.svg and icon-32/48/64 (a thin line blurs there)
+  horizon()  site/logo.svg, the top bar: no disc, the line under the bar rises into the mountain and comes back to it
+The beam starts at the centre of the disc, on the main summit's shoulder. Tried on 2027-01-01 and dropped: the light
+inside a mountain of dots (pretty, but it did not say "watch"), a long fading sweep instead of a beam (a searchlight),
+three even summits (a crown), a small version without the beam (the "picture" sign of every phone).
 """
 import math
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / "site"
-BLUE, LIT = "#5AA2FF", "#FF6A3D"
-DX, DY = 22, 27  # half a column and a row: every other node, so the slopes run along the dots
-PEAK, SECOND = (220, 122), (220 + 7 * DX, 122 + 3 * DY)
-LIGHT = (PEAK[0], PEAK[1] + 6 * DY)
-LIGHT_MEDIUM = (PEAK[0], PEAK[1] + 4 * 48)
-BACK = '<rect width="512" height="512" fill="url(#b)"/>'
-
-
-def mix(a: str, b: str, t: float) -> str:
-    t = max(0, min(1, t))
-    pair = ((int(a[i:i + 2], 16), int(b[i:i + 2], 16)) for i in (1, 3, 5))
-    return "#" + "".join(f"{round(x + (y - x) * t):02x}" for x, y in pair)
-
-
-def ridge(foot: float = 0) -> str:
-    """The two peaks, drawn well past the edges so that a smaller icon still runs off them, or down to a foot."""
-    slope, far = DY / DX, 300
-    dip = (PEAK[0] + SECOND[0]) / 2 + (SECOND[1] - PEAK[1]) / slope / 2
-    left = PEAK[0] - (foot - PEAK[1]) / slope if foot else -far
-    right = SECOND[0] + (foot - SECOND[1]) / slope if foot else 512 + far
-    points = ((left, PEAK[1] + (PEAK[0] - left) * slope), PEAK, (dip, PEAK[1] + (dip - PEAK[0]) * slope), SECOND,
-              (right, SECOND[1] + (right - SECOND[0]) * slope))
-    return " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
-
-
-def dots() -> str:
-    out = []
-    for row in range(2, 15):
-        y = PEAK[1] + row * DY
-        for col in range(-20, 24):
-            x = PEAK[0] + col * DX
-            inside = max(y - py - abs(x - px) * DY / DX for px, py in (PEAK, SECOND)) >= 2 * DY - .5
-            away = math.dist((x, y), LIGHT)
-            if (row + col) % 2 or not inside or away < 46 or math.dist((x, y), (256, 256)) > 226:
-                continue
-            colour = mix("#3F78D0", "#1E3E78", (y - 250) / 190)
-            out.append(f'<circle cx="{x}" cy="{y}" r="{10.2 * (1 - .3 * max(0, (y - 300) / 170)):.1f}" fill="{colour}"/>')
-    return "".join(out)
-
-
-def dots_medium() -> str:
-    """The same mountain on a lattice nearly twice as wide, for 36 pixels; the dots narrow to a round foot."""
-    out = []
-    for row in range(2, 8):
-        y = PEAK[1] + row * 48
-        for col in range(-8, 9):
-            x, away = PEAK[0] + col * 39, math.dist((PEAK[0] + col * 39, y), LIGHT_MEDIUM)
-            inside = max(y - py - abs(x - px) * DY / DX for px, py in (PEAK, SECOND)) >= 62
-            if (row + col) % 2 or not inside or away < 64 or math.dist((x, y), (282, 278)) > 220:
-                continue
-            colour = mix("#4A86E0", "#28509A", (y - 250) / 220)
-            out.append(f'<circle cx="{x}" cy="{y}" r="{19 * (1 - .16 * max(0, (y - 330) / 130)):.1f}" fill="{colour}"/>')
-    return "".join(out)
-
-
-def svg(size: str = "large", shape: str = "", scale: float = 1.0) -> str:
-    """The logo on 512 x 512. Small: no dots, a thicker ridge, a larger light. Medium: fewer dots, short slopes, no background.
-    Shape: the clip, when nothing rounds it."""
-    bare = size == "medium"
-    (x, y), light, line, glow, reach, grid = {
-        "small": ((226, 300), 50, 40, 150, 330, ""),
-        "medium": (LIGHT_MEDIUM, 27, 30, 125, 270, dots_medium()),
-        "large": (LIGHT, 23, 23, 105, 270, dots())}[size]
-    around, width = {"small": (0, 0), "medium": (46, 10), "large": (37, 6.5)}[size]  # a tab is too small for the ring
-    ring = f'<circle cx="{x}" cy="{y}" r="{around}" fill="none" stroke="#FF8A5E" stroke-width="{width}"/>' if around else ""
-    shift = 256 * (1 - scale)
-    clip = f'<clipPath id="c">{shape}</clipPath>' if shape else ""
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{"34 98 484 414" if bare else "0 0 512 512"}"><defs>{clip}'
-            f'<radialGradient id="b" cx=".42" cy=".36" r=".8"><stop offset="0" stop-color="#1A2848"/>'
-            f'<stop offset="1" stop-color="#0B1222"/></radialGradient>'
-            f'<radialGradient id="g"><stop offset="0" stop-color="{LIT}" stop-opacity=".7"/>'
-            f'<stop offset=".38" stop-color="{LIT}" stop-opacity=".43"/><stop offset=".7" stop-color="{LIT}" stop-opacity=".11"/>'
-            f'<stop offset="1" stop-color="{LIT}" stop-opacity="0"/></radialGradient>'
-            f'<radialGradient id="k"><stop offset="0" stop-color="#FFF6F0"/><stop offset=".35" stop-color="#FFDCCB"/>'
-            f'<stop offset=".72" stop-color="#FF9F7C"/><stop offset="1" stop-color="#FF7049"/></radialGradient>'
-            f'<radialGradient id="l" gradientUnits="userSpaceOnUse" cx="{x}" cy="{y}" r="{reach}">'
-            f'<stop offset="0" stop-color="#A9CCFF"/><stop offset=".4" stop-color="#7DB5FF"/>'
-            f'<stop offset=".72" stop-color="{BLUE}"/></radialGradient></defs>'
-            f'<g{" clip-path=" + chr(34) + "url(#c)" + chr(34) if shape else ""}>{"" if bare else BACK}'
-            f'<g transform="translate({shift:.1f} {shift:.1f}) scale({scale})"><circle cx="{x}" cy="{y}" r="{glow}" fill="url(#g)"/>'
-            f'<polyline points="{ridge(324 if bare else 0)}" fill="none" stroke="url(#l)" stroke-width="{line}" stroke-linejoin="round" stroke-linecap="round"/>'
-            f'{grid}{ring}<circle cx="{x}" cy="{y}" r="{light}" fill="url(#k)"/></g></g></svg>\n')
+BLUE,LIT='#5AA2FF','#FF8A5E'
+C,RIM=256,240
+RIDGE=((-40,470),(96,344),(132,368),(244,230),(312,310),(350,276),(520,420))
+HOT,ORBIT=(-48,150)
+def at(a,r,c=C): return c+r*math.sin(math.radians(a)),c-r*math.cos(math.radians(a))
+P=lambda pts:' '.join(f'{x:g},{y:g}' for x,y in pts)
+def arc(a,b,r):
+    (x1,y1),(x2,y2)=at(a,r),at(b,r)
+    return f'M{x1:.1f} {y1:.1f}A{r} {r} 0 {int(b-a>180)} 1 {x2:.1f} {y2:.1f}'
+def stops(*s): return ''.join(f'<stop offset="{o}" stop-color="{c}"'+(f' stop-opacity="{a}"' if a<1 else '')+'/>' for o,c,a in s)
+def rad(i,cx,cy,r,*s): return f'<radialGradient id="{i}" gradientUnits="userSpaceOnUse" cx="{cx:.1f}" cy="{cy:.1f}" r="{r}">{stops(*s)}</radialGradient>'
+def lin(i,x1,y1,x2,y2,*s): return f'<linearGradient id="{i}" gradientUnits="userSpaceOnUse" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}">{stops(*s)}</linearGradient>'
+def hot(x,y,core,ring,w,glow):
+    d=rad('g',x,y,glow,(0,'#FF6A3D',.75),(.4,'#FF6A3D',.36),(.72,'#FF6A3D',.1),(1,'#FF6A3D',0))+rad('k',x,y,core,(0,'#FFF8F3',1),(.34,'#FFE0D0',1),(.74,'#FF9F7C',1),(1,'#FF7049',1))
+    s=f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{glow}" fill="url(#g)"/>'
+    if ring: s+=f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{ring}" fill="none" stroke="{LIT}" stroke-width="{w}"/>'
+    return d,s+f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{core}" fill="url(#k)"/>'
+def large(back=True,scale=1):
+    x,y=at(HOT,ORBIT);hd,hs=hot(x,y,29,48,8,104)
+    (a1,b1),(a2,b2)=at(18,RIM),at(62,RIM)
+    d=(rad('b',215,185,410,(0,'#1A2848',1),(1,'#0B1222',1))+rad('d',240,170,300,(0,'#1D2F57',1),(.6,'#132140',1),(1,'#0C152B',1))
+      +rad('c',C,C,RIM,(0,'#B9D8FF',.8),(.3,'#6FB0FF',.66),(1,BLUE,.26))
+      +lin('m',0,235,0,500,(0,'#3A74D2',1),(.45,'#2350A0',1),(1,'#10203F',1))
+      +lin('r',0,225,0,440,(0,'#CFE3FF',1),(.3,'#8FC0FF',1),(.75,BLUE,1))
+      +rad('w',x,y,205,(.35,'#FFB08F',.85),(1,'#FFB08F',0))
+      +lin('o',0,16,0,496,(0,'#8FC1FF',1),(.5,BLUE,1),(1,'#2C5CB0',1))
+      +lin('e',C,C,a2,b2,(0,'#E4F0FF',.95),(1,'#9CC9FF',.5))
+      +f'<clipPath id="i"><circle cx="{C}" cy="{C}" r="{RIM}"/></clipPath>'+hd)
+    shade=lambda p:f'<polygon points="{P(p)}" fill="#0E1D3C" opacity=".34"/>'
+    s=(f'<circle cx="{C}" cy="{C}" r="{RIM}" fill="url(#d)"/><g clip-path="url(#i)">'
+      f'<path d="M{C} {C}L{a1:.1f} {b1:.1f}A{RIM} {RIM} 0 0 1 {a2:.1f} {b2:.1f}Z" fill="url(#c)"/><path d="M{C} {C}L{a2:.1f} {b2:.1f}" stroke="url(#e)" stroke-width="5"/>'
+      f'<path d="{arc(HOT+27,125,ORBIT)}{arc(-130,HOT-27,ORBIT)}" fill="none" stroke="{BLUE}" stroke-width="7" stroke-linecap="round" opacity=".52"/>{hs}'
+      f'<polygon points="{P(RIDGE)} 520,520 -40,520" fill="url(#m)"/>'
+      +shade([(244,230),(312,310),(350,276),(326,352),(372,520),(300,520),(238,400),(268,322)])
+      +shade([(350,276),(520,420),(520,520),(440,520),(382,404),(392,340)])
+      +f'<polyline points="{P(RIDGE)}" fill="none" stroke="url(#r)" stroke-width="17" stroke-linejoin="round"/><polyline points="{P(RIDGE)}" fill="none" stroke="url(#w)" stroke-width="17" stroke-linejoin="round"/></g>'
+      f'<circle cx="{C}" cy="{C}" r="{RIM}" fill="none" stroke="url(#o)" stroke-width="10"/>')
+    t=256*(1-scale)
+    if scale!=1: s=f'<g transform="translate({t:.1f} {t:.1f}) scale({scale})">{s}</g>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs>{d}</defs>'+('<rect width="512" height="512" fill="url(#b)"/>' if back else '')+s+'</svg>\n'
+def small():
+    """16 to 64 pixels: the rim, one ridge, the light"""
+    hd,hs=hot(150,168,50,0,0,112);R=[(-20,520),(250,232),(330,322),(376,278),(540,430)];(a1,b1),(a2,b2)=at(12,236),at(64,236)
+    d=hd+rad('c',C,C,236,(0,'#A9CFFF',1),(1,BLUE,.55))+rad('d',240,170,300,(0,'#1D2F57',1),(1,'#0C152B',1))+lin('m',0,230,0,490,(0,'#3A74D2',1),(1,'#14294F',1))+lin('r',0,190,0,420,(0,'#CFE3FF',1),(.6,BLUE,1))+'<clipPath id="i"><circle cx="256" cy="256" r="236"/></clipPath>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs>{d}</defs><circle cx="256" cy="256" r="236" fill="url(#d)"/><g clip-path="url(#i)"><path d="M{C} {C}L{a1:.1f} {b1:.1f}A236 236 0 0 1 {a2:.1f} {b2:.1f}Z" fill="url(#c)"/>{hs}<polygon points="{P(R)} 540,520 -20,520" fill="url(#m)"/><polyline points="{P(R)}" fill="none" stroke="url(#r)" stroke-width="34" stroke-linejoin="round"/></g><circle cx="256" cy="256" r="236" fill="none" stroke="{BLUE}" stroke-width="26"/></svg>\n'
+def horizon():
+    """the top bar: no disc. The line under the bar rises into the mountain and comes back to it."""
+    B=99.5;R=[(0,B),(26,B),(50,80),(61,87),(94,45),(113,67),(124,57),(174,B),(212,B)]
+    hx,hy=54,32;hd,hs=hot(hx,hy,8.5,14.5,3,32)
+    o=(99,52);L=52
+    pt=lambda a:(o[0]+L*math.sin(math.radians(a)),o[1]-L*math.cos(math.radians(a)))
+    (a1,b1),(a2,b2)=pt(20),pt(64)
+    d=hd+rad('c',*o,L,(0,'#9CC9FF',.75),(.5,BLUE,.36),(1,BLUE,0))+lin('m',0,46,0,100,(0,'#3A74D2',.85),(1,'#1B3A78',.12))+lin('r',0,0,212,0,(0,BLUE,0),(.2,BLUE,1),(.46,'#CFE3FF',1),(.66,'#7DB5FF',1),(.84,BLUE,.9),(1,BLUE,0))
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 102"><defs>{d}</defs><path d="M{o[0]} {o[1]}L{a1:.1f} {b1:.1f}A{L} {L} 0 0 1 {a2:.1f} {b2:.1f}Z" fill="url(#c)"/>{hs}<polygon points="{P(R[1:-1])}" fill="url(#m)"/><polyline points="{P(R)}" fill="none" stroke="url(#r)" stroke-width="5" stroke-linejoin="round"/></svg>\n'
 
 
 def main() -> None:
     import cairosvg
-    rounded = '<rect width="512" height="512" rx="112"/>'
-    tile = svg("small", rounded)
-    (SITE / "favicon.svg").write_text(tile, encoding="utf-8")
-    (SITE / "logo.svg").write_text(svg("medium"), encoding="utf-8")
-    (SITE / "mark.svg").write_text(svg(shape='<circle cx="256" cy="256" r="256"/>'), encoding="utf-8")
-    for name, size, source in (("icon-32.png", 32, tile), ("icon-48.png", 48, tile), ("icon-64.png", 64, tile),
-                               ("icon-192.png", 192, svg()), ("icon-512.png", 512, svg()),
-                               ("icon-maskable-512.png", 512, svg(scale=.8)), ("apple-touch-icon.png", 180, svg())):
-        cairosvg.svg2png(bytestring=source.encode(), write_to=str(SITE / name), output_width=size, output_height=size)
+    for name, drawing in (("favicon.svg", small()), ("logo.svg", horizon()), ("mark.svg", large(back=False))):
+        (SITE / name).write_text(drawing, encoding="utf-8")
+    for name, size, drawing in (("icon-32.png", 32, small()), ("icon-48.png", 48, small()), ("icon-64.png", 64, small()),
+                                ("icon-192.png", 192, large()), ("icon-512.png", 512, large()),
+                                ("icon-maskable-512.png", 512, large(scale=.82)), ("apple-touch-icon.png", 180, large(scale=.92))):
+        cairosvg.svg2png(bytestring=drawing.encode(), write_to=str(SITE / name), output_width=size, output_height=size)
         print("wrote", name)
 
 
