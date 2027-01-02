@@ -50,6 +50,10 @@ const WORDS = {
   "Mandatory for critical infrastructure.": "Obligatoire pour les infrastructures critiques.",
   "Names are not published.": "Noms non publiés.", "Source:": "Source :", "who must report, and how": "qui doit annoncer, et comment", "No data yet.": "Pas encore de données.",
   "hacking": "piratage", "data leak": "fuite de données", "credential theft": "vol d'identifiants", "malware": "logiciel malveillant", "other": "autre",
+  // the type of an attack and the way in
+  "DDoS": "DDoS", "other type": "autre type", "via a supplier": "via un prestataire", "its own systems": "ses propres systèmes", "not said": "non précisé", "type not said": "type non précisé",
+  "type of attack": "type d'attaque", "way in": "voie d'entrée", "Type of attack": "Type d'attaque", "all types": "tous les types", "Period": "Période",
+  "The type of attack is the one an article states, in the words of the federal statistics. Most first reports only say \"cyberattack\": the type is then not said, rather than guessed. Stolen data followed by a ransom demand is a data leak; ransomware means that systems were encrypted.": "Le type d'attaque est celui qu'un article indique, avec les mots de la statistique fédérale. Les premiers articles parlent souvent de « cyberattaque » sans plus : le type est alors non précisé, plutôt que deviné. Un vol de données suivi d'une demande de rançon est une fuite de données ; un ransomware veut dire que des systèmes ont été chiffrés.",
   // ransomware
   "Ransomware in Switzerland": "Ransomware en Suisse", "Weekly ransomware claims in Switzerland": "Revendications de ransomware en Suisse, par semaine",
   "Leak-site claims per week.": "Revendications publiées par semaine.", "Claimed by criminal groups, not confirmed incidents.": "Ce sont des groupes criminels qui l'affirment, pas des incidents confirmés.",
@@ -125,6 +129,8 @@ const FORMS = [
   [`(.+): show its stories`, "[1] : voir ses incidents"], [`No new incident on (${W} \\d+)`, "Aucun nouvel incident le [1]"], [`No incident to place in the last (\\d+) days`, "Aucun incident à placer ces $1 derniers jours"],
   [`no article kept around (${DATE})`, "aucun article gardé autour du [1]"], [`no article kept around (${DATE}): the collection started on (${DATE})`, "aucun article gardé autour du [1] : la collecte a commencé le [2]"],
   [`in (${M})`, (m) => `en ${MONTHS[m[1]]}`], [`unusual · typical (\\d+)`, "inhabituel · d'habitude $1"], [`(\\d+) a year earlier`, "$1 un an plus tôt"], [`(\\d+) in (\\d{4})`, "$1 en $2"],
+  [`all of (\\d{4}) \\((\\d+)\\)`, "toute l'année $1 ($2)"], [`((?:January|February|March|April|May|June|July|August|September|October|November|December) \\d{4}) \\((\\d+)\\)`, "[1] ($2)"],
+  [`(ransomware|DDoS|malware|credential theft|data leak|hacking|other type|type not said) \\((\\d+)\\)`, "[1] ($2)"],
   [`(${M} \\d{4}): (\\d+) reports`, "[1] : $2 annonces"], [`(${M} \\d{4}): (\\d+) reports · unusual \\(over twice the typical (\\d+)\\)`, "[1] : $2 annonces · inhabituel (plus du double des $3 habituelles)"],
   [`Week of (${DATE})(?: · unusual)?: (\\d+) claims`, (m) => `Semaine du ${dates(m[1])}${/unusual/.test(m[0]) ? " · inhabituel" : ""} : ${m[2]} revendication${m[2] > 1 ? "s" : ""}`],
   [`Over 2× the median \\((\\d+)/week\\):`, "Plus de 2× la médiane ($1 par semaine) :"], [`(\\d+) claims this week`, "$1 revendications cette semaine"], [`(\\d+) claims in (\\d+) weeks`, "$1 revendications en $2 semaines"], [`· (\\d+) by`, "· $1 par"], [`· (\\d+) in 30 days by`, "· $1 en 30 jours par"],
@@ -132,7 +138,7 @@ const FORMS = [
   [`(${DATE}): (.+)`, (m) => `${dates(m[1])} : ${radar(m[2])}`], [`typical level: ([\\d.]+) % \\(90-day median\\)`, "niveau habituel : $1 % (médiane sur 90 jours)"], [`unusual above ([\\d.]+) % \\(twice the 90-day median\\)`, "inhabituel au-dessus de $1 % (deux fois la médiane sur 90 jours)"],
   // the register
   [`Cyberattacks in Switzerland, (\\d{4})`, "Cyberattaques en Suisse, $1"], [`Cyberattacks in Switzerland, (\\d{4}): the register · Swiss Cyber Watch`, "Cyberattaques en Suisse, $1 : le registre · Swiss Cyber Watch"],
-  [`cantons · last article (${DATE})`, "cantons · dernier article le [1]"], [`← register (\\d{4})`, "← registre $1"], [`← search: (.+)`, "← recherche : $1"], [`Cyber incident reported by the Swiss press on (${DATE})\\.`, "Cyberincident signalé par la presse suisse le [1]."], [`(.+): cyber incident reported on (${DATE}) · Swiss Cyber Watch`, "$1 : cyberincident signalé le [2] · Swiss Cyber Watch"],
+  [`(cantons?) · last article (${DATE})`, "$1 · dernier article le [2]"], [`← register (\\d{4})`, "← registre $1"], [`← search: (.+)`, "← recherche : $1"], [`Cyber incident reported by the Swiss press on (${DATE})\\.`, "Cyberincident signalé par la presse suisse le [1]."], [`(.+): cyber incident reported on (${DATE}) · Swiss Cyber Watch`, "$1 : cyberincident signalé le [2] · Swiss Cyber Watch"],
   [`(${DATE}(?:, \\d\\d:\\d\\d)?) by (.+)`, "[1] par $2"], [`(\\d+) outlets?`, (m) => `${m[1]} média${m[1] > 1 ? "s" : ""}`], [`(\\d+) outlets?, (\\d+) languages`, (m) => `${m[1]} médias, ${m[2]} langues`],
   [`(.+) · (French|German|Italian|English)`, (m) => `${m[1]} · ${say(m[2]).toLowerCase()}`], [`(.+) · (French|German|Italian|English) · covers several incidents`, (m) => `${m[1]} · ${say(m[2]).toLowerCase()} · parle de plusieurs incidents`],
   [`(.+), show only them`, "[1], ne montrer qu'eux"], [`other years:`, "autres années :"],
@@ -167,7 +173,7 @@ function find(t) {
 const typo = (s) => s.replace(/(\d)\.(\d+ %)/g, "$1,$2").replace(/ ([:;?!»%])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
 
 // Never touched: what the press wrote, and names.
-const KEEP = "[translate=no]:not(#cmdline), .t a, .title a, .inc-group li > a, .mc-title, .mc-orgs, .org, #p-new-text, #p-alert-text, .reg-month tbody a, .reg-line a, .reg-org, #sources a, option:not([value=\"\"]), .src, .toast .p";
+const KEEP = "[translate=no]:not(#cmdline), .t a, .title a, .inc-group li > a, .mc-title, .mc-orgs, .org, #p-new-text, #p-alert-text, .reg-month tbody a, .reg-line a, .reg-org, #sources a, option:not([value=\"\"]):not(#reg-k option):not(#reg-p option), .src, .toast .p";
 // The pages that exist in French too.
 const LINKS = {
   "about.html": "/a-propos", "/about": "/a-propos", "about.html#corrections": "/a-propos#corrections", "/about#corrections": "/a-propos#corrections",

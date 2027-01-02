@@ -62,7 +62,8 @@ class French(unittest.TestCase):
     def test_numbers_dates_and_places(self):
         cases = {"3 h ago": "il y a 3 h", "back in the news · first reported 28 Dec": "de retour dans l'actu · signalé le 28 déc.", "1st": "1er", "18th": "18e", "1.13 %": "1,13\u00a0%",
                  "Sion VS": "Sion VS", "Geneva GE": "Genève GE", "2 of 52": "2 sur 52", "December 2026": "Décembre 2026", "Mon 28 Dec": "lun. 28 déc.",
-                 "Week of 7 Dec · unusual: 20 claims": "Semaine du 7 déc. · inhabituel\u00a0: 20 revendications", "Some headline as written": "Some headline as written"}
+                 "Week of 7 Dec · unusual: 20 claims": "Semaine du 7 déc. · inhabituel\u00a0: 20 revendications", "Some headline as written": "Some headline as written",
+                 "all of 2026 (53)": "toute l'année 2026 (53)", "December 2026 (52)": "Décembre 2026 (52)", "data leak (31)": "fuite de données (31)"}
         self.assertEqual(dict(zip(cases, say(list(cases)))), cases)
 
     def test_about_page(self):

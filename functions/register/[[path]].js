@@ -16,7 +16,7 @@ export async function onRequest({ request, env, next }) {
   if (gone) return redirect(address(gone));
   const m = /^\/register\/(\d{4})(\.csv|\/[a-z0-9-]+)?$/.exec(path);
   const year = m && Number(m[1]), list = m && (byYear.find(([y]) => y === year) || [])[1];
-  if (list && !m[2]) return answer(yearPage(year, list, byYear.map(([y]) => y)));
+  if (list && !m[2]) return answer(yearPage(year, list, byYear));
   if (list && m[2] === ".csv") return answer(csv(list), "text/csv; charset=utf-8", 200, { "Content-Disposition": `attachment; filename="swiss-cyber-watch-${year}.csv"` });
   const id = m && m[2] && /-([0-9a-f]{8})$/.exec(m[2]);
   if (id) {

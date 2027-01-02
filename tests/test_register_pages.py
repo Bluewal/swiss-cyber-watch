@@ -62,11 +62,11 @@ class Pages(unittest.TestCase):
         year = {"year": 2026, "incidents": [
             entry(A, "Ikea", article(A), article(B, "Ikea, Vaudoise…", "2026-12-22T18:00:00Z", recap=True, lang="en", source_name="Y")),
             entry(C, '<b onclick="x">Evil & "Co"', article(C, "=1+1;<script>alert(1)</script>", "2026-12-20T00:00:00Z", link="javascript:alert(1)")),
-            entry(D, "IKEA", article(D, when="2026-10-08T05:46:13Z")),
+            entry(D, "IKEA", article(D, when="2026-10-08T05:46:13Z"), attack="leak", route="supplier"),
             entry("ffffffff66666666", "Warned", article("ffffffff66666666", ""), in_title=False),
             entry("eeeeeeee55555555", "", article("eeeeeeee55555555", "Minister among alleged victims"))]}
         cls.r = ask({"data/register-2026.json": year}, "/register", "/register/", "/register/2026", "/register/2026.csv", "/sitemap.xml",
-                    "/register/2026/ikea-aaaaaaaa", "/register/2026/old-name-bbbbbbbb", "/register/2026/b-onclick-x-evil-co-cccccccc",
+                    "/register/2026/ikea-aaaaaaaa", "/register/2026/ikea-dddddddd", "/register/2026/old-name-bbbbbbbb", "/register/2026/b-onclick-x-evil-co-cccccccc",
                     "/register/incident-bbbbbbbb", "/register/2026/warned-ffffffff", "/register/2026/ikea-99999999", "/register/2031", "/register/2026/a/b")
 
     def test_addresses(self):
@@ -101,6 +101,26 @@ class Pages(unittest.TestCase):
         for path in ("/register/2026", "/register/2026/ikea-aaaaaaaa"):
             self.assertIn(f"<loc>https://swisscyberwat.ch{path}</loc>", self.r["/sitemap.xml"]["body"])
             self.assertIn(f'<link rel="canonical" href="https://swisscyberwat.ch{path}">', self.r[path]["body"])
+
+    def test_type_of_attack(self):
+        year, one, other = (self.r[p]["body"] for p in ("/register/2026", "/register/2026/ikea-dddddddd", "/register/2026/ikea-aaaaaaaa"))
+        self.assertIn('<option value="leak" data-name="data leak">data leak (1)</option><option value="unknown" data-name="type not said">type not said (3)</option>', year)
+        self.assertIn('data-k="leak"', year)
+        self.assertIn("<b>data leak</b> · <b>via a supplier</b>", year)
+        self.assertIn("<dt>way in</dt><dd>via a supplier</dd>", one)
+        self.assertIn("<dt>type of attack</dt><dd>not said</dd>", other)  # an entry written before the types
+        self.assertNotIn("way in", other)
+        rows = self.r["/register/2026.csv"]["body"].split("\r\n")
+        self.assertTrue(rows[0].endswith(";page;attack_type;way_in"))
+        self.assertTrue(any(r.endswith(";data leak;supplier") for r in rows))
+
+    def test_period(self):
+        year = self.r["/register/2026"]["body"]
+        self.assertIn('<optgroup label="2026"><option value="2026" selected>all of 2026 (4)</option><option value="2026-12">December 2026 (3)</option>'
+                      '<option value="2026-10">October 2026 (1)</option></optgroup>', year)
+        # The figures of each period are on the page, those of the year shown: it reads without JavaScript.
+        self.assertEqual(re.findall(r'class="reg-fig" data-p="([\d-]+)"( hidden)?>\n<p class="reg-sum"><b class="hot">(\d+)', year),
+                         [("2026", "", "4"), ("2026-12", " hidden", "3"), ("2026-10", " hidden", "1")])
 
     def test_what_search_engines_get(self):
         """An organisation no headline names is on the site, not offered to search engines; nor is a single new report."""

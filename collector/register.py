@@ -18,6 +18,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
+import attacks
 from common import SPACE_RE, fold, write_json
 from outputs import lead_item
 from places import CANTON_PREFIX, ai_places, commune_index, km, place_patterns, places_in
@@ -25,6 +26,7 @@ from places import CANTON_PREFIX, ai_places, commune_index, km, place_patterns, 
 ARTICLE_FIELDS = ("id", "published", "source", "source_name", "lang", "category", "title", "link")
 # More entries than this leaving in one run is a bug or a broken data file, not corrections: nothing is written.
 MAX_WITHDRAWN = 3
+BY_HAND = ("organisation", "seat", "place", "type", "route")  # what a correction can say of an incident
 SAME_KM = 5
 COUNTRY_RE = re.compile(r"\s+(schweiz|suisse|svizzera|switzerland)$", re.I)
 
@@ -128,7 +130,8 @@ def describe(story: list[dict], gazetteer: Gazetteer, registry, patterns=()) -> 
     place, canton = by_hand or seat or named or on_map or ("", "")
     # Whether a headline names it, as the press writes it: what any reader can check without opening the article.
     in_title = any(fold(n) in fold(i["title"]) for n in {org, *names} if n for i in story)
-    return {"org": org, "place": place, "canton": canton, "head_office": bool(seat) and seat not in written, "in_title": in_title}
+    return {"org": org, "place": place, "canton": canton, "head_office": bool(seat) and seat not in written, "in_title": in_title,
+            **attacks.of_story(story)}
 
 
 def settle_stories(items: list[dict], registry, places_cfg: dict, communes: dict) -> list[dict]:
@@ -138,7 +141,7 @@ def settle_stories(items: list[dict], registry, places_cfg: dict, communes: dict
     in Burgdorf). Returns the places that are not in places.json, to add to the map."""
     gazetteer, patterns, index = Gazetteer(communes, places_cfg), place_patterns(places_cfg), commune_index(communes)
     for item in items:
-        for key in ("org", "town"):
+        for key in ("org", "town", "attack", "route"):
             item.pop(key, None)
     stories: dict[str, list[dict]] = {}
     for item in sorted(items, key=lambda i: (i["published"], i["id"])):
@@ -162,6 +165,10 @@ def settle_stories(items: list[dict], registry, places_cfg: dict, communes: dict
                 item["org"] = found["org"]
             if found["place"]:
                 item["town"] = found["place"]
+            if found["attack"] != "unknown":
+                item["attack"] = found["attack"]
+            if found["route"]:
+                item["route"] = found["route"]
     return list(extra.values())
 
 
@@ -171,10 +178,9 @@ def _article(item: dict) -> dict:
 
 
 def _hand(entry: dict, fixes: dict) -> list[tuple[str, dict]]:
-    """The corrections by hand that name an organisation or a place, for the articles of an entry."""
-    return [(a["link"], {k: f[k] for k in ("organisation", "seat", "place") if isinstance(f.get(k), str)})
-            for a in entry["articles"] if (f := fixes.get(a["link"])) and any(isinstance(f.get(k), str)
-                                                                              for k in ("organisation", "seat", "place"))]
+    """The corrections by hand that say something of the incident (BY_HAND), for the articles of an entry."""
+    return [(a["link"], {k: f[k] for k in BY_HAND if isinstance(f.get(k), str)})
+            for a in entry["articles"] if (f := fixes.get(a["link"])) and any(isinstance(f.get(k), str) for k in BY_HAND)]
 
 
 def _digest(hand: list) -> str:
@@ -185,6 +191,10 @@ def _apply(entry: dict, hand: list, gazetteer: Gazetteer) -> None:
     for _link, fix in hand:
         if "organisation" in fix:
             entry["org"] = fix["organisation"].strip()
+        if fix.get("type") in attacks.TYPES:
+            entry["attack"] = fix["type"]
+        if fix.get("route") in attacks.ROUTES:
+            entry["route"] = fix["route"]
         for key, office in (("seat", True), ("place", False)):
             found = gazetteer.find(fix.get(key))
             if found:
@@ -285,6 +295,8 @@ def update_register(entries: list[dict], items: list[dict], registry, places_cfg
         raise RegisterError(f"{len(withdrawn)} incidents would leave the register in one run "
                             f"({', '.join(e['org'] or e['id'] for e in withdrawn[:5])}…): nothing written")
     for entry in out:
+        if "attack" not in entry:  # settled before the types were read: from its headlines
+            entry.update(attacks.of_story(entry["articles"]))
         entry["articles"].sort(key=lambda a: (a["published"], a["id"]))
         entry["start"] = entry["articles"][0]["published"]
     return sorted(out, key=lambda e: (e["start"], e["id"]), reverse=True)

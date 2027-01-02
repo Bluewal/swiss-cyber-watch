@@ -469,6 +469,7 @@ html[lang="fr"] .kpi .k-narrow::before { content: "\00a0"; }  /* "13 m", as "7 j
 .inc-row .dot { border-radius: 50%; grid-row: 1 / span 2; align-self: start; margin-top: 11px; width: 8px; height: 8px; background: var(--ember, var(--crit)); animation: none; }
 /* Who was hit, and where; the headline under it; how many outlets, at the end of the first line where there is room. */
 .inc-row .who { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; color: var(--fg-dim); font: 13px/1.6 var(--read); }
+.inc-row .kind { padding: 0 8px; border: 1px solid var(--border); border-radius: 999px; color: var(--fg); font-size: 12px; white-space: nowrap; }
 .inc-row .org { color: var(--org-fg); font: 700 17px/1.6 var(--mono); }
 /* Headlines in a reading font, at most two lines: the full title is in the open line and on the article. */
 .inc-row .t { font-family: var(--read); font-size: 14.5px; font-weight: 400; letter-spacing: 0; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
