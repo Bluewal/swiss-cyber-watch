@@ -98,6 +98,7 @@ class Pages(unittest.TestCase):
         self.assertIn("22 Dec 15:19", one)  # Swiss time
         self.assertNotIn("(News)", one)
         self.assertIn("20 Dec by X", self.r["/register/2026/b-onclick-x-evil-co-cccccccc"]["body"])  # a day without a time gets none
+        self.assertIn("<loc>https://swisscyberwat.ch/fr</loc>", self.r["/sitemap.xml"]["body"])
         for path in ("/register/2026", "/register/2026/ikea-aaaaaaaa"):
             self.assertIn(f"<loc>https://swisscyberwat.ch{path}</loc>", self.r["/sitemap.xml"]["body"])
             self.assertIn(f'<link rel="canonical" href="https://swisscyberwat.ch{path}">', self.r[path]["body"])

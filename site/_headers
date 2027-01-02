@@ -13,6 +13,9 @@
 /index.html
   Cache-Control: no-cache
 
+/fr
+  Cache-Control: no-cache
+
 /about.html
   Cache-Control: no-cache
 
