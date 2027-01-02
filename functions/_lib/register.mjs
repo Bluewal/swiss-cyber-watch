@@ -40,6 +40,11 @@ export function lead(e) {
   return [...e.articles].sort((a, b) => { const x = rank(a), y = rank(b), i = x.findIndex((v, k) => v !== y[k]); return i < 0 ? 0 : x[i] - y[i]; })[0];
 }
 
+/** The type of the attack, in the words of the OFCS's statistics, and the way in: only what the press says ("" else). */
+const TYPES = { ransomware: "ransomware", ddos: "DDoS", malware: "malware", credentials: "credential theft", leak: "data leak", hacking: "hacking", other: "other type" };
+const typeOf = (e) => (Object.hasOwn(TYPES, e.attack) ? TYPES[e.attack] : "");
+const routeOf = (e) => ({ supplier: "via a supplier", direct: "its own systems" })[e.route] || "";
+
 /** The incidents shown: those with an organisation named by the press. */
 export const listed = (data) => ((data && data.incidents) || []).filter((e) => e.org && e.articles && e.articles.length);
 export const address = (e) => `/register/${e.start.slice(0, 4)}/${slug(e.org) || "incident"}-${e.id.slice(0, 8)}`;
@@ -116,36 +121,61 @@ function dayStrip(entries, month) {
 
 function row(e) {
   const a = lead(e), day = ISO_DAY(e.start);
-  return `<tr role="row" data-s="${esc(fold([e.org, e.place, e.canton, a.title].join(" ")))}" data-c="${esc(e.canton)}" data-d="${day}">
+  return `<tr role="row" data-s="${esc(fold([e.org, e.place, e.canton, a.title].join(" ")))}" data-c="${esc(e.canton)}" data-k="${typeOf(e) ? e.attack : "unknown"}" data-d="${day}">
 <td role="cell" class="d"><time datetime="${day}">${DAY(e.start)}</time></td>
 <th role="rowheader" scope="row"><a href="${address(e)}"><span>${esc(e.org)}</span></a></th>
 <td role="cell" class="p">${esc(e.place || (e.canton ? "canton" : "not named"))} <span>${esc(e.canton)}</span>${e.head_office ? "<small>head office</small>" : ""}</td>
-<td role="cell" class="t"><a target="_blank" href="${esc(safeUrl(a.link))}" rel="noopener noreferrer" lang="${esc(a.lang)}">${headline(a)}</a><small>${esc(outlet(a))}</small></td>
+<td role="cell" class="t"><a target="_blank" href="${esc(safeUrl(a.link))}" rel="noopener noreferrer" lang="${esc(a.lang)}">${headline(a)}</a><small>${esc(outlet(a))}${typeOf(e) ? ` · <b>${typeOf(e)}</b>` : ""}${e.route === "supplier" ? ` · <b>${routeOf(e)}</b>` : ""}</small></td>
 <td role="cell" class="n">${outlets(e).length}<span> source${outlets(e).length === 1 ? "" : "s"}</span></td>
 </tr>`;
 }
 
-/** entries: the incidents of the year, newest first. years: every year that has some. */
-export function yearPage(year, entries, years) {
+const byMonth = (entries) => {
   const months = new Map();
   for (const e of entries) { const m = ISO_DAY(e.start).slice(0, 7); months.set(m, [...(months.get(m) || []), e]); }
+  return [...months];
+};
+const cantonsOf = (entries) => {
   const cantons = new Map();
   for (const e of entries) if (e.canton) cantons.set(e.canton, (cantons.get(e.canton) || 0) + 1);
-  const articles = entries.reduce((n, e) => n + e.articles.length, 0);
-  const latest = entries.reduce((t, e) => (newest(e) > t ? newest(e) : t), "");
-  const others = years.filter((y) => y !== year);
+  return [...cantons].sort();
+};
+const typesOf = (entries) => {
+  const types = new Map(Object.keys(TYPES).map((k) => [k, 0]));  // every category, at zero too
+  for (const e of entries) { const k = typeOf(e) ? e.attack : "unknown"; types.set(k, (types.get(k) || 0) + 1); }
+  return [...types].sort((a, b) => (a[0] === "unknown") - (b[0] === "unknown") || b[1] - a[1]).map(([k, n]) => [k, TYPES[k] || "type not said", n]);
+};
+
+/** The figures of a year or of one of its months: how many, where, and the types of attack. */
+function figures(period, entries, hidden) {
+  const articles = entries.reduce((n, e) => n + e.articles.length, 0), cantons = cantonsOf(entries).length, types = typesOf(entries);
+  const latest = entries.reduce((t, e) => (newest(e) > t ? newest(e) : t), ""), max = Math.max(1, ...types.map(([, , n]) => n));
+  const suppliers = entries.filter((e) => e.route === "supplier").length;
+  return `<div class="reg-fig" data-p="${period}"${hidden ? " hidden" : ""}>
+<p class="reg-sum"><b class="hot">${entries.length}</b> incident${entries.length === 1 ? "" : "s"} · <b>${articles}</b> articles · <b>${cantons}</b> canton${cantons === 1 ? "" : "s"}${latest ? ` · last article ${LONG_DAY(latest)}` : ""}</p>
+<ol class="reg-types">${types.map(([k, name, n]) => `<li${k === "unknown" ? ' class="none"' : ""}><span>${name}</span><svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true"><rect width="${(100 * n / max).toFixed(1)}" height="1"/></svg><b>${n}</b></li>`).join("")}</ol>${suppliers ? `
+<p class="reg-sum reg-via"><b>${suppliers}</b> <span>via a supplier</span></p>` : ""}
+</div>`;
+}
+
+/** entries: the incidents of the year, newest first. byYear: every year that has some, as readAll gives them. */
+export function yearPage(year, entries, byYear) {
+  const months = byMonth(entries), others = byYear.map(([y]) => y).filter((y) => y !== year);
   const body = `<h1>Cyberattacks in Switzerland, ${year}</h1>
 <p class="reg-lede">The incidents reported by the Swiss press: who was hit, where, when, and by which outlets. One organisation hit is one incident. Nothing here expires.</p>
 <p class="reg-note">Press reports, not verified by this site.${year === FIRST_YEAR ? " Collection started on 14 December 2026: what came before is incomplete." : ""}</p>
-<p class="reg-sum"><b class="hot">${entries.length}</b> incident${entries.length === 1 ? "" : "s"} · <b>${articles}</b> articles · <b>${cantons.size}</b> cantons${latest ? ` · last article ${LONG_DAY(latest)}` : ""}</p>
+${figures(year, entries)}
+${months.map(([m, list]) => figures(m, list, true)).join("\n")}
 ${others.length ? `<p class="reg-years">other years: ${others.map((y) => `<a href="/register/${y}">${y}</a>`).join(" · ")}</p>` : ""}
 <form class="reg-find" hidden>
 <label>Organisation, place or headline<input type="search" id="reg-q" placeholder="grep register…" autocomplete="off"></label>
-<label>Canton<select id="reg-c"><option value="">all cantons</option>${[...cantons].sort().map(([c, n]) => `<option value="${esc(c)}">${esc(c)} (${n})</option>`).join("")}</select></label>
-<p role="status" id="reg-status" data-all="${entries.length}"></p>
+<label>Period<select id="reg-p">${byYear.map(([y, list]) => `<optgroup label="${y}"><option value="${y}"${y === year ? " selected" : ""}>all of ${y} (${list.length})</option>${byMonth(list).map(([m, l]) => `<option value="${m}">${MONTH(`${m}-15T12:00:00Z`)} (${l.length})</option>`).join("")}</optgroup>`).join("")}</select></label>
+<label>Canton<select id="reg-c"><option value="">all cantons</option>${cantonsOf(entries).map(([c, n]) => `<option value="${esc(c)}" data-name="${esc(c)}">${esc(c)} (${n})</option>`).join("")}</select></label>
+<label>Type of attack<select id="reg-k"><option value="">all types</option>${typesOf(entries).filter(([, , n]) => n).map(([k, name, n]) => `<option value="${k}" data-name="${name}">${name} (${n})</option>`).join("")}</select></label>
+<p role="status" id="reg-status"></p>
 </form>
 <p id="reg-none" hidden># No incident matches. The press may not have reported it, or this site missed it.</p>
-${[...months].map(([m, list], i) => `<details class="reg-month"${i === 0 ? " open" : ""}>
+${months.map(([m, list], i) => `<details class="reg-month"${i === 0 ? " open" : ""}>
 <summary><h2>${MONTH(`${m}-15T12:00:00Z`)}</h2><span>${plural(list.length, "incident")}</span></summary>
 ${list.length > 1 ? dayStrip(list, m) : ""}
 <div class="reg-box"><table role="table">
@@ -157,6 +187,7 @@ ${list.map(row).join("\n")}
 <section class="reg-how">
 <h2>How to read it</h2>
 <p>The date is that of the first article, not of the attack. Under "head office", the place is where the organisation is based: the attack is not known to have happened there.</p>
+<p>The type of attack is the one an article states, in the words of the federal statistics. Most first reports only say "cyberattack": the type is then not said, rather than guessed. Stolen data followed by a ransom demand is a data leak; ransomware means that systems were encrypted.</p>
 <p>Ransomware claims made by criminals are not listed: an incident enters when the press reports it. One whose organisation is not named is left out. The method is on the <a href="/about">about page</a>.</p>
 <p>Errors are corrected, and every correction is public. A fact reported by the press is not removed. Something wrong or missing? <a href="/about#corrections">Report it</a>.</p>
 <p>To reuse it, naming the source: <a href="/register/${year}.csv">CSV</a> (opens in Excel), <a href="/data/register-${year}.json">JSON</a>, <a href="/feed-incidents.xml">RSS</a>.</p>
@@ -183,7 +214,9 @@ export function incidentPage(e, all, now) {
 <dl class="reg-facts">
 <div><dt>first reported</dt><dd>${[DAY(first.published), hour(first.published)].filter(Boolean).join(", ")} by ${esc(outlet(first))}</dd></div>
 <div><dt>place</dt><dd>${esc(place)}${e.head_office ? " <span>(head office)</span>" : ""}</dd></div>
-<div><dt>reported by</dt><dd>${plural(out.length, "outlet")}${langs > 1 ? `, ${langs} languages` : ""}</dd></div>
+<div><dt>type of attack</dt><dd>${typeOf(e) || "not said"}</dd></div>
+${routeOf(e) ? `<div><dt>way in</dt><dd>${routeOf(e)}</dd></div>
+` : ""}<div><dt>reported by</dt><dd>${plural(out.length, "outlet")}${langs > 1 ? `, ${langs} languages` : ""}</dd></div>
 </dl>
 ${again.length ? `<p class="reg-again">Also in the register: ${again.map((x) => `<a href="${address(x)}">${LONG_DAY(x.start)}</a>`).join(", ")}</p>` : ""}
 <h2>${e.articles.length === 1 ? "Article" : "Articles"}</h2>
@@ -208,8 +241,8 @@ export const missingPage = () => page({
 // ";" and the mark at the start: Excel, set for Switzerland, opens it in columns with its accents.
 export function csv(entries) {
   const cell = (v) => { let s = String(v ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`; return /[";\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
-  const rows = entries.map((e) => { const a = lead(e); return [ISO_DAY(e.start), e.org, e.place, e.canton, e.head_office ? "head office" : "", a.title, a.link, e.articles.length, outlets(e).join(", "), ORIGIN + address(e)]; });
-  return "\ufeff" + [["first_reported", "organisation", "place", "canton", "place_is", "headline", "headline_link", "articles", "outlets", "page"], ...rows].map((r) => r.map(cell).join(";")).join("\r\n") + "\r\n";
+  const rows = entries.map((e) => { const a = lead(e); return [ISO_DAY(e.start), e.org, e.place, e.canton, e.head_office ? "head office" : "", a.title, a.link, e.articles.length, outlets(e).join(", "), ORIGIN + address(e), typeOf(e), e.route || ""]; });
+  return "\ufeff" + [["first_reported", "organisation", "place", "canton", "place_is", "headline", "headline_link", "articles", "outlets", "page", "attack_type", "way_in"], ...rows].map((r) => r.map(cell).join(";")).join("\r\n") + "\r\n";
 }
 
 export function sitemap(byYear, now) {

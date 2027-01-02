@@ -125,6 +125,11 @@ function placeFromHash() {
 const TARGET_MS = 3200;
 const idSlug = (text) => String(text || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
   .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40).replace(/-+$/, "");
+/* What the press says of the attack (collector/attacks.py), in the words of the OFCS's statistics: [] when it says nothing. */
+const ATTACKS = { ransomware: "ransomware", ddos: "DDoS", malware: "malware", credentials: "credential theft", leak: "data leak", hacking: "hacking", other: "other type" };
+const typeOf = (c) => { const key = (c.items.find((i) => i.attack) || {}).attack; return Object.hasOwn(ATTACKS, key || "") ? ATTACKS[key] : null; };
+const viaSupplier = (c) => c.items.some((i) => i.route === "supplier");
+const attackOf = (c) => [typeOf(c), viaSupplier(c) ? "via a supplier" : null].filter(Boolean);
 const storyOrg = (c) => [c.latest, ...c.items].map((i) => i.org || i.ai_target).find(Boolean);
 
 function incidentHash(c) {

@@ -76,6 +76,7 @@ The collector, in `collector/` (Python, standard library only):
 | `ai.py` | The one question asked of the AI model per article (category, Swiss, organisation, place). |
 | `events.py` | Stories of Swiss incidents: one organisation hit within 90 days, through a registry of organisations (`entities.json`: names confirmed by hand). |
 | `mandatory.py` | Mandatory reports to the OFCS: its monthly charts are images, read twice by the AI model, kept only if the numbers add up. |
+| `attacks.py` | The type of an attack and the way in (direct, via a supplier): from the AI model's reading of the article, else from the headlines, "unknown" otherwise. By hand: `type` and `route` in `corrections.json`. |
 | `stories.py` | Stories of the other articles (near-identical headlines), the check of every story after a run, and helpers shared with `events.py`. |
 | `places.py` | Places named in headlines (`places.json`) and the ones the AI model read. |
 | `external.py` | Ransomware.live (aggregates only), Cloudflare Radar. |

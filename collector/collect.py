@@ -29,6 +29,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import ai
+import attacks
 import events
 import pages
 import zefix
@@ -375,6 +376,11 @@ def apply_corrections(items: list[dict], corrections: dict) -> list[dict]:
         if isinstance(fix.get("place"), str):
             by_hand(item, "ai_place", fix["place"].strip())
             by_hand(item, "ai_seat", "")
+        # The type of the attack and the way in (collector/attacks.py), by hand.
+        if fix.get("type") in attacks.TYPES:
+            by_hand(item, "ai_type", fix["type"])
+        if fix.get("route") in attacks.ROUTES:
+            by_hand(item, "ai_route", fix["route"])
         if fix.get("separate") is True:
             item["separate"] = True
         if isinstance(fix.get("same_as"), str) and fix["same_as"] != item["link"]:
@@ -617,6 +623,9 @@ def ask_again(items: list[dict], teasers: dict, known: dict, rules: Rules, now: 
     confirm = ai.confirm(items, known, iso(now - dt.timedelta(hours=ai.CONFIRM_HOURS)), read)
     log_status(not confirm["error"] or confirm["error"] == "not configured",
                f"ai new incidents: {confirm['asked']} articles read, {confirm['refused']} with no attack", confirm["error"])
+    types = ai.attack_types(items, known, iso(now - dt.timedelta(hours=ai.TYPE_HOURS)), read)
+    log_status(not types["error"] or types["error"] == "not configured",
+               f"ai attack types: {types['asked']} articles read, {types['said']} say it", types["error"])
     second = ai.second(items, teasers, known, known_incidents(items, now), in_title, lead=read,
                        headlines={i["id"]: i["title"] for i in items},
                        swiss_url=lambda link: rules.is_swiss(ai.url_words(link)))
@@ -624,7 +633,7 @@ def ask_again(items: list[dict], teasers: dict, known: dict, rules: Rules, now: 
                f"ai second question: {second['asked']} asked, {second['org']} organisations, {second['place']} places, "
                f"{second['same']} joined", second["error"])
     if ai_status:
-        ai_status["confirm"], ai_status["second"] = confirm, second
+        ai_status["confirm"], ai_status["types"], ai_status["second"] = confirm, types, second
         # The gateway's health: from this run's calls, or, when the run asked nothing, from one tiny call
         # once a day (GATEWAY_CHECK), so that a blocked gateway is reported even on a day without news.
         ai_status["gateway"] = gateway_health(ai_status, last_gateway, now)

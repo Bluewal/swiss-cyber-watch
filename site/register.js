@@ -1,4 +1,4 @@
-// The register's page of a year: search, canton, one day. The page is complete without it.
+// The register's page of a year: a month or another year, search, canton, type of attack, one day. The page is complete without it.
 (() => {
   const rows = [...document.querySelectorAll(".reg-month tbody tr")], find = document.querySelector(".reg-find");
   // The organisation's name slides from the list to its page, where the browser can.
@@ -31,17 +31,39 @@
     }
   }
   if (!find) return;
-  const q = document.getElementById("reg-q"), canton = document.getElementById("reg-c"), status = document.getElementById("reg-status");
+  const q = document.getElementById("reg-q"), canton = document.getElementById("reg-c"), type = document.getElementById("reg-k"), status = document.getElementById("reg-status");
   const months = [...document.querySelectorAll(".reg-month")].map((node) => ({ node, open: node.open }));
   const fold = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  let day = "", was = false;
+  // The period: this year or one of its months, kept in the address (#2026-12) so that it can be shared; another year is its own page.
+  const period = document.getElementById("reg-p"), YEAR = location.pathname.slice(-4), others = document.querySelector(".reg-years");
+  let day = "", was = false, month = "";
+
+  function setPeriod(value) {
+    month = value === YEAR ? "" : value;
+    period.value = value;
+    if (!day.startsWith(month)) day = "";
+    document.querySelectorAll(".reg-fig").forEach((f) => { f.hidden = f.dataset.p !== value; });
+    // The counts of the two lists are those of the period; what it does not have leaves them.
+    const inside = rows.filter((r) => r.dataset.d.startsWith(month));
+    for (const [list, key] of [[canton, "c"], [type, "k"]]) {
+      for (const o of list.querySelectorAll("option[data-name]")) {
+        const n = inside.filter((r) => r.dataset[key] === o.value).length;
+        o.textContent = `${o.dataset.name} (${n})`;
+        o.hidden = o.disabled = !n;
+      }
+      if (list.selectedOptions[0]?.disabled) list.value = "";
+    }
+    apply();
+  }
+  const asked = () => { const m = location.hash.slice(1); return [...period.options].some((o) => o.value === m) && m.startsWith(`${YEAR}-`) ? m : YEAR; };
 
   function apply() {
-    const words = fold(q.value).split(/\s+/).filter(Boolean), on = Boolean(words.length || canton.value || day);
-    let n = 0;
+    const words = fold(q.value).split(/\s+/).filter(Boolean), on = Boolean(words.length || canton.value || type.value || day || month);
+    let n = 0, all = 0;
     for (const r of rows) {
-      const ok = (!canton.value || r.dataset.c === canton.value) && (!day || r.dataset.d === day) && words.every((w) => r.dataset.s.includes(w));
-      r.hidden = !ok; n += ok;
+      const inside = r.dataset.d.startsWith(month);
+      const ok = inside && (!canton.value || r.dataset.c === canton.value) && (!type.value || r.dataset.k === type.value) && (!day || r.dataset.d === day) && words.every((w) => r.dataset.s.includes(w));
+      r.hidden = !ok; n += ok; all += inside;
     }
     for (const { node, open } of months) {
       const left = node.querySelectorAll("tbody tr:not([hidden])").length;
@@ -50,14 +72,24 @@
     }
     was = on;
     document.querySelectorAll(".reg-days button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.day === day)));
-    status.textContent = on ? `${n} of ${status.dataset.all}` : "";
+    status.textContent = on && n < all ? `${n} of ${all}` : "";
     document.getElementById("reg-none").hidden = n > 0;
   }
 
   find.addEventListener("submit", (e) => e.preventDefault());
   q.addEventListener("input", apply);
   canton.addEventListener("change", apply);
+  type.addEventListener("change", apply);
   document.querySelectorAll(".reg-days button").forEach((b) => b.addEventListener("click", () => { day = day === b.dataset.day ? "" : b.dataset.day; apply(); }));
+  period.addEventListener("change", () => {
+    const value = period.value;
+    if (!value.startsWith(YEAR)) { location.href = `/register/${value.slice(0, 4)}${value.length > 4 ? `#${value}` : ""}`; return; }
+    history.replaceState(null, "", value === YEAR ? location.pathname : `#${value}`);
+    setPeriod(value);
+  });
+  addEventListener("hashchange", () => setPeriod(asked()));
+  addEventListener("pageshow", (e) => { if (e.persisted) period.value = month || YEAR; });  // back from another year
   find.hidden = false;
-  if (q.value || canton.value) apply();  // values the browser kept when coming back
+  if (others) others.hidden = true;  // the selector has them
+  setPeriod(asked());
 })();

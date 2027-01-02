@@ -153,7 +153,8 @@ function incidentLine(c, started, lead = c.latest, dated = false, updated = null
     el("summary", {},
       el("span", { class: "dot", "aria-hidden": "true" }),
       el("span", { class: "who" }, org ? el("strong", { class: "org", translate: "no", text: org }) : null, fresh ? statusPill(st) : null,
-        where ? el("span", { class: "where", text: where }) : null, ...rest),
+        where ? el("span", { class: "where", text: where }) : null,
+        ...attackOf(c).map((text) => el("span", { class: "kind", text })), ...rest),
       el("span", { class: "t" }, recapPill(lead), link(lead.link, lead.title)),
       el("span", { class: "cv" }, count)));
   row.style.setProperty("--ember", dayInk(localDay(started)));  // its age, as in the boxes and on the map
