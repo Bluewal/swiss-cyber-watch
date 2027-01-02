@@ -53,7 +53,12 @@
     "official": 0,
     "partial": false
    },
-   "ransomware_claims": 0
+   "ransomware_claims": 0,
+   "radar": {
+    "share_avg": 0.4904,
+    "rank_median": 21,
+    "days": 1
+   }
   }
  },
  "note": "Monthly totals only. press: Swiss stories by first month (partial = collection started during that month); ransomware_claims: Ransomware.live claims against Swiss organisations; radar: Switzerland's share of web attacks mitigated by Cloudflare."

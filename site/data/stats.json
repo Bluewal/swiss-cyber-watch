@@ -1,11 +1,6 @@
 {
  "daily": [
   {
-   "day": "2026-10-04",
-   "incident": 0,
-   "other": 0
-  },
-  {
    "day": "2026-10-05",
    "incident": 0,
    "other": 0
@@ -449,10 +444,15 @@
    "day": "2027-01-01",
    "incident": 1,
    "other": 0
+  },
+  {
+   "day": "2027-01-02",
+   "incident": 0,
+   "other": 0
   }
  ],
  "ransomware": {
-  "last30": 48,
+  "last30": 47,
   "ytd": 0,
   "year": 2027,
   "top_group_30d": {
@@ -499,8 +499,7 @@
      "thegentlemen": 2,
      "m3rx": 2,
      "emperador": 1,
-     "bravox": 1,
-     "Inception": 1
+     "bravox": 1
     }
    },
    {
@@ -688,7 +687,7 @@
  },
  "collection_start": "2026-12-14T11:46:54Z",
  "periods": {
-  "generated": "2027-01-01T23:47:51Z",
+  "generated": "2027-01-02T00:18:06Z",
   "7": {
    "since": "2026-12-26T23:00:00Z",
    "stories": 32,
