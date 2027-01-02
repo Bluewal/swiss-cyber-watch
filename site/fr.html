@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr" data-live>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="js/lang.js"></script>
+<title>Swiss Cyber Watch : les cyberattaques en Suisse, qui et quand</title>
+<meta name="description" content="Les cyberattaques et fuites de données en Suisse rapportées par la presse : quelle organisation a été touchée, où et quand. Mis à jour toutes les 30 minutes, à partir de médias en français, allemand, italien et anglais.">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Swiss Cyber Watch">
+<meta property="og:description" content="Les cyberincidents suisses, d'après la presse : qui a été touché, où et quand. Titres d'origine, avec un lien vers la source.">
+<meta property="og:site_name" content="Swiss Cyber Watch">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://swisscyberwat.ch/fr">
+<meta property="og:locale" content="fr_CH">
+<meta property="og:image" content="https://swisscyberwat.ch/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Swiss Cyber Watch : les cyberincidents suisses, d'après la presse.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://swisscyberwat.ch/fr">
+<link rel="alternate" hreflang="en" href="https://swisscyberwat.ch/">
+<link rel="alternate" hreflang="fr" href="https://swisscyberwat.ch/fr">
+<link rel="alternate" hreflang="x-default" href="https://swisscyberwat.ch/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0A0E17">
+<meta name="apple-mobile-web-app-title" content="Cyber Watch CH">
+<link rel="alternate" type="application/atom+xml" title="Swiss Cyber Watch" href="feed.xml">
+<link rel="alternate" type="application/atom+xml" title="Swiss Cyber Watch: incidents" href="feed-incidents.xml">
+<link rel="preload" href="fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="find.css">
+<script src="js/core.js" defer></script>
+<script src="js/map.js" defer></script>
+<script src="js/embers.js" defer></script>
+<script src="js/top.js" defer></script>
+<script src="js/incidents.js" defer></script>
+<script src="js/find.js" defer></script>
+<script src="js/panels.js" defer></script>
+<script src="js/figures.js" defer></script>
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<!-- Written by tools/french_page.mjs from index.html and lang/fr.js: change those, not this file. -->
+<a class="skip" href="#content">Aller au contenu</a>
+<header class="top">
+  <div class="wrap topbar">
+    <a class="brand" href="/fr"><img src="logo.svg" width="410" height="51" alt=""><span class="brand-text" translate="no">swiss-cyber-watch</span></a>
+    <div class="topnav">
+      <a class="navlink" href="/register" title="Tous les incidents depuis le début de la collecte, gardés pour de bon">registre</a>
+      <a class="navlink" href="/a-propos">infos</a>
+      <a target="_blank" class="navlink" href="https://x.com/SwissCyberWatch" rel="noopener noreferrer" title="Les incidents de la veille, chaque matin sur X">x</a>
+      <a class="navlink" id="lang" href="/?lang=en" lang="en" hreflang="en" title="Read the site in English">en</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="content" tabindex="-1">
+  <section class="idband" id="idband">
+    <div class="id-bar" id="id-bar">
+      <span class="win" aria-hidden="true"><span class="lamp"></span><span class="lamp"></span><span class="lamp b"></span><span class="path">~/watch<span class="zsh"> · zsh</span></span></span>
+      <div class="id-st">
+        <span class="it" id="p-status-item"><span class="st" id="p-status-lamp"></span><span id="p-status">chargement</span></span>
+        <a class="src" href="#sources-panel" id="p-sources-link"><span id="p-sources">–</span></a>
+        <span id="p-now"><span class="vh">mis à jour </span><span id="p-updated">–</span></span>
+      </div>
+    </div>
+    <form class="cmdline" id="cmdline" role="search" translate="no" autocomplete="off">
+      <span class="ps" aria-hidden="true"><span class="host"><span class="u">blueteam</span>@<span class="p">swisscyberwat.ch</span>:~</span>$</span>
+      <span class="idle" aria-hidden="true"><span class="typed" id="typed">watch <span class="wide">-n 1800 </span><span class="mid">cyber </span>--country CH --days 7</span><span class="cur"></span></span>
+      <button type="button" class="find-go" id="find-go" aria-label="Chercher un incident"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg><span>chercher</span><kbd aria-hidden="true">/</kbd></button>
+      <span class="find"><span aria-hidden="true">grep</span><input type="search" id="find" aria-label="Chercher un incident : une entreprise, un lieu, un canton, un mot du titre" placeholder="une entreprise, un lieu, un canton…" maxlength="60" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false"><span class="vh" id="find-said" role="status"></span><button type="button" id="find-x" aria-label="Fermer la recherche"><kbd>esc</kbd><b>✕</b></button></span>
+    </form>
+    <div class="id-l">
+      <h1 class="name" translate="no">Swiss Cyber Watch</h1>
+      <p class="tagline">Les cyberincidents suisses, d'après la presse<span>, toutes les 30 minutes. Toujours sourcé, sans traçage.</span></p>
+    </div>
+    <div class="id-r">
+      <div class="id-acts">
+        <a class="pill visit" id="p-new" href="#h-incidents" hidden title="Les incidents arrivés depuis votre dernière visite. Seul votre navigateur le sait ; cela se désactive sur la page Infos."><span class="d" aria-hidden="true"></span><span class="lbl" id="p-new-lbl">nouveau pour vous</span><span class="txt" id="p-new-text"></span><span id="p-new-more"></span><span aria-hidden="true">→</span></a>
+        <a class="pill claim" id="p-claim" href="#h-rw" hidden title="Une revendication nouvelle pour vous : c'est un groupe criminel qui le dit, rien n'est confirmé. Seul votre navigateur retient ce que vous avez vu."><span class="d" aria-hidden="true"></span><span class="lbl">revendication <span class="long">ransomware </span>non confirmée</span><span class="txt" id="p-claim-text"></span><span class="lbl when long" id="p-claim-when"></span><span aria-hidden="true">→</span></a>
+        <a target="_blank" class="pill ofcs" id="p-alert" hidden rel="noopener noreferrer"><span class="d" aria-hidden="true"></span><span class="lbl">alerte OFCS</span><span class="txt" id="p-alert-text"></span><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="kpis" id="brief" aria-label="Chiffres clés"></section>
+
+  <div class="grid board">
+    <section class="panel inc-panel" aria-labelledby="h-incidents">
+      <div class="p-head">
+        <h2 id="h-incidents">Incidents signalés</h2>
+        <div class="periods pick" role="group" aria-label="Période des incidents et de la carte">
+          <button type="button" data-days="7" class="active">7<span class="long"> jours</span><span class="short">j</span></button>
+          <button type="button" data-days="30">30<span class="long"> jours</span><span class="short">j</span></button>
+          <button type="button" data-days="90" hidden>90<span class="long"> jours</span><span class="short">j</span></button>
+        </div>
+        <button type="button" class="chip active find-chip" id="find-chip"><span></span><b aria-hidden="true">✕</b></button>
+      </div>
+      <div id="incidents" class="incidents"><p class="empty loading">Chargement des incidents.</p></div>
+      <div class="inc-ways"><button type="button" id="inc-more" class="more" hidden>voir plus</button>
+      <a class="more" href="/register" title="Tous les incidents depuis le début de la collecte, gardés pour de bon">ouvrir le registre</a></div>
+      <p class="panel-foot">D'après la presse uniquement, sans vérification par ce site.</p>
+    </section>
+    <div class="board-side">
+      <section class="panel map-panel" aria-labelledby="h-map">
+        <div class="p-head">
+          <h2 id="h-map">Où en Suisse</h2>
+          <span class="k-win per">par <span class="long">siège</span><span class="short">siège</span> · <span class="per on">7 j</span></span>
+        </div>
+        <div id="map" class="map" role="group" aria-label="Carte de la Suisse : les incidents, au siège de l'organisation touchée"></div>
+        <ol id="places" class="places"></ol>
+        <p class="panel-foot">Chaque lumière est un incident. <span class="cooling">Nouveau <i aria-hidden="true"></i> Il y a 2 semaines</span></p>
+      </section>
+      <section class="panel chart-panel" aria-labelledby="h-reports">
+        <div class="p-head">
+          <h2 id="h-reports">Annoncé aux autorités</h2>
+          <span class="k-win per">par mois</span>
+        </div>
+        <p class="lede">Obligatoire pour les infrastructures critiques. <strong>Noms non publiés.</strong></p>
+        <p class="radar-head" id="reports-head"></p>
+        <div id="reports-chart" class="chart tall" role="img" aria-label="Annonces obligatoires de cyberattaques, par mois"></div>
+        <p class="radar-sum" id="reports-types"></p>
+        <p class="source-note">Source : <a target="_blank" href="https://www.bacs.admin.ch/fr/statistiques-obligation-de-signaler" rel="noopener noreferrer">OFCS</a> · <a target="_blank" href="https://www.bacs.admin.ch/fr/obligation-de-signaler" rel="noopener noreferrer">qui doit annoncer, et comment</a></p>
+      </section>
+    </div>
+  </div>
+
+  <div class="grid even">
+    <section class="panel" aria-labelledby="h-rw">
+      <div class="p-head">
+        <h2 id="h-rw">Ransomware en Suisse</h2>
+        <span class="k-win per">13 semaines</span>
+      </div>
+      <p class="lede">Revendications publiées par semaine. <strong>Ce sont des groupes criminels qui l'affirment, pas des incidents confirmés.</strong> <span class="lg" id="rw-odd" hidden><span class="bar-inline"></span>inhabituel : plus du double d'habitude</span></p>
+      <p id="rw-alert" class="rw-alert" hidden></p>
+      <div id="rw-chart" class="chart" role="img" aria-label="Revendications de ransomware en Suisse, par semaine"></div>
+      <div class="rw-box"><div class="split rw-split">
+        <div><div class="subhead">groupes · 90 j</div><ol id="rw-groups" class="bars"></ol></div>
+        <div class="rw-right"><div class="subhead" id="rw-right-head">secteurs · 90 j</div><ol id="rw-sectors" class="bars"></ol></div>
+      </div></div>
+      <p class="source-note">Source : <a target="_blank" id="rw-attr" href="https://ransomware.live/" rel="noopener noreferrer">Ransomware.live</a></p>
+    </section>
+    <section class="panel chart-panel" aria-labelledby="h-radar">
+      <div class="p-head">
+        <h2 id="h-radar">Attaques web contre des sites suisses</h2>
+        <div class="pick" id="radar-pick" role="group" aria-label="Période des attaques web">
+          <button type="button" data-span="30">30<span class="long"> jours</span><span class="short">j</span></button>
+          <button type="button" data-span="90" class="active">90<span class="long"> jours</span><span class="short">j</span></button>
+        </div>
+      </div>
+      <p class="lede">Part des attaques web bloquées par Cloudflare dans le monde qui visaient des sites suisses. <span class="lg"><span class="dash-inline"></span>niveau habituel (90 jours)</span> <span class="lg" id="radar-odd" hidden><span class="bar-inline"></span>inhabituel : plus du double d'habitude</span></p>
+      <p class="radar-head" id="radar-head" aria-live="polite"></p>
+      <div id="radar-chart" class="chart tall" role="group" aria-label="Part quotidienne de la Suisse dans les attaques web bloquées par Cloudflare"></div>
+      <p class="source-note">Source : <a target="_blank" href="https://radar.cloudflare.com/security/ch" rel="noopener noreferrer">Cloudflare Radar</a> (CC BY-NC 4.0)</p>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="h-feed">
+    <div class="feed-head">
+      <h2 id="h-feed">Articles <span id="feed-count" class="count"></span></h2>
+      <div id="place-filter" class="place-filter"></div>
+      <div class="filters">
+        <label class="check"><input type="checkbox" id="f-swiss" checked> liés à la Suisse</label>
+        <select id="f-source" aria-label="Source"><option value="">toutes les sources</option></select>
+        <input type="search" id="f-search" placeholder="grep titres…" aria-label="Chercher dans les titres">
+      </div>
+    </div>
+    <div class="tabs" id="tabs">
+      <div class="chips" id="chips" role="group" aria-label="Catégorie"></div>
+      <button type="button" class="edge prev" tabindex="-1" aria-hidden="true">‹</button>
+      <button type="button" class="edge next" tabindex="-1" aria-hidden="true">›</button>
+    </div>
+    <ol id="feed" class="feed"></ol>
+    <button type="button" id="more" class="more" hidden>voir plus</button>
+  </section>
+
+  <details class="panel sources" id="sources-panel">
+    <summary><h2>Sources</h2></summary>
+    <p class="src-state" id="sources-state"></p>
+    <div id="sources" class="src-cols"></div>
+    <p class="panel-foot">Le nombre : les articles gardés sur 30 jours. Comment ils sont lus, classés et regroupés, et les limites : <a href="/a-propos">infos</a>.</p>
+  </details>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span><span class="st">●</span> créé par <a target="_blank" href="https://lucienpannatier.ch" rel="noopener">Lucien Pannatier</a></span>
+    <span><a href="/a-propos">infos</a> · <a href="changelog.html">nouveautés</a> · <a href="/a-propos#corrections">signaler une erreur</a> · <a href="feed.xml">rss</a> (<a href="feed-incidents.xml">incidents seulement</a>) · <a target="_blank" href="https://x.com/SwissCyberWatch" rel="noopener noreferrer" title="@SwissCyberWatch : le résumé du jour et les pannes">x</a> · <a target="_blank" href="https://github.com/Bluewal/swiss-cyber-watch" rel="noopener noreferrer">code source</a> · sans cookies ni statistiques · les titres appartiennent à leurs éditeurs</span>
+  </div>
+</footer>
+<noscript><p class="noscript">Ce tableau de bord a besoin de JavaScript pour afficher les données.</p></noscript>
+</body>
+</html>

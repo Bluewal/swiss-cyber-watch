@@ -59,6 +59,21 @@ class French(unittest.TestCase):
             left = [t for t, fr in zip(reader.found, say(reader.found)) if t == fr and t not in SAME and not re.match(r"(watch |blueteam|--|-n )", t)]
             self.assertEqual([t for t in left if t not in NEVER_FRENCH], [], f"{page}: add them to site/lang/fr.js")
 
+    def test_french_page(self):
+        """/fr is index.html with the French of fr.js: written by tools/french_page.mjs, and stable when the browser reads it again."""
+        made = subprocess.run(["node", "tools/french_page.mjs", "--print"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True).stdout
+        page, en = (SITE / "fr.html").read_text("utf-8"), (SITE / "index.html").read_text("utf-8")
+        self.assertEqual(page, made, "site/fr.html is behind index.html or fr.js: run node tools/french_page.mjs")
+        self.assertEqual(re.findall(r'\bid="([\w-]+)"', en), re.findall(r'\bid="([\w-]+)"', page))
+        reader = Texts()
+        reader.feed(page)
+        self.assertEqual([(t, again) for t, again in zip(reader.found, say(reader.found)) if t != again], [])
+        for lang, url in (("en", "/"), ("fr", "/fr"), ("x-default", "/")):
+            for html in (en, page):
+                self.assertIn(f'<link rel="alternate" hreflang="{lang}" href="https://swisscyberwat.ch{url}">', html)
+        self.assertIn('<link rel="canonical" href="https://swisscyberwat.ch/fr">', page)
+        self.assertNotIn("/fr ", (SITE / "_redirects").read_text("utf-8") if (SITE / "_redirects").exists() else "")
+
     def test_numbers_dates_and_places(self):
         cases = {"3 h ago": "il y a 3 h", "back in the news · first reported 28 Dec": "de retour dans l'actu · signalé le 28 déc.", "1st": "1er", "18th": "18e", "1.13 %": "1,13\u00a0%",
                  "Sion VS": "Sion VS", "Geneva GE": "Genève GE", "2 of 52": "2 sur 52", "December 2026": "Décembre 2026", "Mon 28 Dec": "lun. 28 déc.",

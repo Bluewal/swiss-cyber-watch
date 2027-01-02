@@ -1,12 +1,14 @@
 /* Swiss Cyber Watch: the language of the interface. French (lang/fr.js) for a browser set in French, English for all
-   others; "fr" or "en" at the top, or the address /fr, changes it for good. The choice stays in the browser (scw-lang) and
+   others; "fr" or "en" at the top, or a page written in French, changes it for good. The choice stays in the browser (scw-lang) and
    is sent nowhere. Read before the page, which waits for the French instead of showing English first; if it does not
    come, the page shows in English. */
 "use strict";
 (() => {
   const KEY = "scw-lang", page = document.documentElement, url = new URL(location.href), asked = url.searchParams.get("lang");
-  if (page.lang === "fr") {  // a page written in French (a-propos.html): the reader stays in French
+  if (page.lang === "fr") {  // a page written in French (a-propos.html, fr.html): the reader stays in French
     try { localStorage.setItem(KEY, "fr"); } catch (e) { /* storage blocked */ }
+    // The dashboard (/fr): its texts are there already, those the scripts write still need the French.
+    if ("live" in page.dataset) window.LANG_READY = import("/lang/fr.js").catch(() => {});
     return;
   }
   let lang = asked;

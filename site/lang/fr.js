@@ -170,6 +170,7 @@ const typo = (s) => s.replace(/(\d)\.(\d+ %)/g, "$1,$2").replace(/ ([:;?!»%])/g
 const KEEP = "[translate=no]:not(#cmdline), .t a, .title a, .inc-group li > a, .mc-title, .mc-orgs, .org, #p-new-text, #p-alert-text, .reg-month tbody a, .reg-line a, .reg-org, #sources a, option:not([value=\"\"]), .src, .toast .p";
 // The pages that exist in French too.
 const LINKS = {
+  "./": "/fr", "/": "/fr",
   "about.html": "/a-propos", "/about": "/a-propos", "about.html#corrections": "/a-propos#corrections", "/about#corrections": "/a-propos#corrections",
   "https://www.bacs.admin.ch/en/statistics-reporting-obligation": "https://www.bacs.admin.ch/fr/statistiques-obligation-de-signaler",
   "https://www.bacs.admin.ch/en/reporting-obligation": "https://www.bacs.admin.ch/fr/obligation-de-signaler",
@@ -192,7 +193,7 @@ function attrs(node) {
     if (v && to !== v) node.setAttribute(a, to);
   }
   if (node.tagName === "A" && Object.hasOwn(LINKS, node.getAttribute("href"))) node.href = LINKS[node.getAttribute("href")];
-  if (node.id === "lang") { node.href = "?lang=en"; node.lang = "en"; node.hreflang = "en"; }
+  if (node.id === "lang") { node.href = location.pathname === "/fr" ? "/?lang=en" : "?lang=en"; node.lang = "en"; node.hreflang = "en"; }
 }
 function all(node) {
   if (node.nodeType === 3) { text(node); return; }
