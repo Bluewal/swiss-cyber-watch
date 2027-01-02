@@ -896,6 +896,10 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
 }
 @media (max-width: 470px) {
   .brand-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* On a phone the range takes a third of the bar and stays there while one reads: a little smaller, and dimmed, it stays behind the list. */
+  .topbar .brand img { width: 346px; height: 43px; margin: 0 -240px -1px -36px; opacity: .55; }
+  /* Two lines cut a headline before its verb: three here, where a line is short. */
+  .inc-row .t { -webkit-line-clamp: 3; }
 }
 
 /* Controls: what can be clicked has an outline of at least 3:1 against what is around it
@@ -1002,7 +1006,7 @@ p, .inc-row .t, .title, .mc-title { text-wrap: pretty; }
   .wk:not(.many) .wk-l .wk-short { display: none; }
   .wk:not(.many) .wk-n { box-sizing: border-box; width: 34px; height: 34px; margin: 0; display: grid; place-items: center; border-radius: 50%; font-size: 15px;
     background: color-mix(in srgb, var(--ember) 88%, var(--bg-elevated)); }
-  .wk:not(.many) .wk-day.today:not(.none) .wk-n { color: var(--bg-elevated); }
+  .wk:not(.many) .wk-day:nth-last-child(-n + 3):not(.none) .wk-n { color: var(--bg-elevated); }  /* white is hard to read on the lightest embers */
   .wk:not(.many) .wk-day.none .wk-n { background: none; }
   .wk:not(.many) .wk-day.today:not(.none) .wk-n { box-shadow: 0 0 10px 1px color-mix(in srgb, var(--ember-2) 60%, transparent); }
 }
